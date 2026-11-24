@@ -68,11 +68,34 @@ def attributes(ob):
 
 
 def resolve(ob, attr):
-    """(data path, index, kind) of a simple attribute of ``ob`` (custom ones are ``["key"]``)."""
+    """(data path, index, kind) of a simple attribute of ``ob`` (custom ones are ``["key"]``). Y-up display: the
+    Blender component carrying the Maya axis (translateY -> location[2]); its sign is ``sign``."""
     if attr in SIMPLE:
-        return SIMPLE[attr]
+        path, i, kind = SIMPLE[attr]
+        if i >= 0:
+            from .. import axis_display
+            i = axis_display.channel_map(kind, i)[0]
+        return path, i, kind
     if ob is not None and attr in ob.keys():
         return (f'["{attr}"]', -1, "CUSTOM")
+    return None
+
+
+def sign(attr):
+    """+1 or -1 between the Maya value of ``attr`` and its Blender component (Y-up display: translateZ / rotateZ
+    read the negated Blender Y)."""
+    if attr not in SIMPLE or SIMPLE[attr][1] < 0:
+        return 1
+    from .. import axis_display
+    return axis_display.channel_map(SIMPLE[attr][2], SIMPLE[attr][1])[1]
+
+
+def leaf_of(path, index):
+    """The Maya leaf name whose Blender component is ``path[index]`` (``resolve`` reversed), else None."""
+    for name in SIMPLE:
+        p, i, _k = resolve(None, name)
+        if p == path and (i < 0 or i == index):
+            return name
     return None
 
 
@@ -89,9 +112,10 @@ def maya_factor(kind, unit):
     return 1.0
 
 
-def expression(src_kind, dst_kind, unit):
-    """The driver expression: Maya's unit conversion between the two attribute kinds."""
-    k = maya_factor(src_kind, unit) / maya_factor(dst_kind, unit)
+def expression(src_kind, dst_kind, unit, factor=1):
+    """The driver expression: Maya's unit conversion between the two attribute kinds (``factor``: the Y-up display
+    signs of both ends, ``sign``)."""
+    k = factor * maya_factor(src_kind, unit) / maya_factor(dst_kind, unit)
     return VAR if abs(k - 1.0) < 1e-12 else f"{VAR} * {k!r}"
 
 
@@ -122,7 +146,8 @@ def source_of(ob, attr):
     if var is None or not var.targets or var.targets[0].id is None:
         return None
     src, path = var.targets[0].id, var.targets[0].data_path
-    for name, (p, i, _k) in SIMPLE.items():
+    for name in SIMPLE:
+        p, i, _k = resolve(src, name)
         if path == (f"{p}[{i}]" if i >= 0 else p):
             return src, name
     if path.startswith('["') and path.endswith('"]'):
@@ -164,7 +189,7 @@ def connect(scene, src, src_attr, dst, dst_attr):
         var.targets[0].id_type = 'OBJECT'
         var.targets[0].id = src
         var.targets[0].data_path = f"{sres[0]}[{sres[1]}]" if sres[1] >= 0 else sres[0]
-        drv.expression = expression(sres[2], kind, unit)
+        drv.expression = expression(sres[2], kind, unit, sign(s) * sign(d))
         n += 1
     # a Python ID-property write tags nothing: a custom attribute made after the last evaluation
     # isn't on the evaluated source yet, and the driver reads it as invalid until the source is tagged

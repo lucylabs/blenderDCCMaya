@@ -139,7 +139,7 @@ def remove_attrs(scene, ob, layer, keys):
         if k.startswith(BONE):         # a joint leaves: all its layer curves go
             fcs = [fc for fc in compat.action_fcurves(act, _slot(act)) if bone_of(fc.data_path) == k[len(BONE):]]
         else:
-            path, idx, _kind = cb.channel_path(k)
+            path, idx, _kind = cb.channel_path(k, ob)
             fcs = [_fcurve(act, path, max(idx, 0))]
         for fc in fcs:
             if fc is None:

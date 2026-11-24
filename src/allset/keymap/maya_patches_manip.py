@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Maya manipulator, pivot and snapping keys: X / C / V / J snap holds, B soft select, A tap, D / Insert pivot,
 Shift+drag Smart Duplicate, MMB = last handle, Ctrl+LMB / Shift+MMB axis picks, edge slide / along normals,
-In-View drag. Run by ``maya_patches.apply`` in ``PATCHES`` order; shared state: ``maya_patches_base``. ``IC:<line>`` = a line of
+In-View drag, Y-up transform axis keys. Run by ``maya_patches.apply`` in ``PATCHES`` order; shared state: ``maya_patches_base``. ``IC:<line>`` = a line of
 ``$S\\presets\\keyconfig\\keymap_data\\industry_compatible_data.py``.
 """
 
@@ -182,3 +182,41 @@ def patch_component_slide(kd):
          {"mode": 'ROTATE'})
     _add(kd, "3D View Tool: Scale", "allset.component_local", make_event("MIDDLEMOUSE", "PRESS", ctrl=True),
          {"mode": 'SCALE'})
+
+
+# --- Y-up display: the transform's Y / Z keys (DCC Workflows fork) ----------------------------------------------------
+# With the Up Axis preference Y (axis_display) the artist's Y is Blender's Z: while moving / rotating / scaling,
+# Y constrains the vertical axis and Z the depth axis (Shift+Y / Shift+Z the planes). Blender's own header still
+# names the Blender axis. Built from axis_display at keymap build time; the preference rebuilds the keys.
+
+AXIS_SWAP = {"AXIS_Y": "AXIS_Z", "AXIS_Z": "AXIS_Y", "PLANE_Y": "PLANE_Z", "PLANE_Z": "PLANE_Y"}
+
+
+def patch_yup_transform_axes(kd):
+    from .. import axis_display
+    if not axis_display.on():
+        return
+    items = kd.items("Transform Modal Map")
+    for i, item in enumerate(items):
+        if item[0] in AXIS_SWAP and item[1].get("type") in ("Y", "Z"):
+            items[i] = (AXIS_SWAP[item[0]], *item[1:])
+
+
+def _rebuild_keys():
+    """UP_AXIS_HOOKS: the Maya keys built again with the new Y / Z keys (nothing while they are off)."""
+    import bpy
+    from .. import keymap
+    if keymap._state["applied"]:
+        keymap.reapply()
+        bpy.context.window_manager.keyconfigs.update()
+
+
+def _hook_up_axis():
+    from .. import preferences
+    hooks = preferences.UP_AXIS_HOOKS
+    hooks[:] = [h for h in hooks if getattr(h, "__qualname__", "") != _rebuild_keys.__qualname__
+                or getattr(h, "__module__", "") != __name__]
+    hooks.append(_rebuild_keys)
+
+
+_hook_up_axis()

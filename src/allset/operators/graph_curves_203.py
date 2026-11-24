@@ -386,7 +386,12 @@ def _euler_order(owner, snap=None):
     if snap and snap.get("order"):
         return snap["order"]
     mode = owner.rotation_mode
-    return mode if len(mode) == 3 else 'XYZ'
+    if len(mode) == 3:
+        return mode
+    if isinstance(owner, bpy.types.Object):         # Maya's rotate order xyz (Y-up display: Blender 'XZY')
+        from .. import axis_display
+        return axis_display.default_rotation_mode()
+    return 'XYZ'
 
 
 def _load_snap(owner):

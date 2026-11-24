@@ -203,7 +203,9 @@ class ALLSET_OT_orient_joint(bpy.types.Operator):
         col.enabled = not self.to_world
         col.prop(self, "primary")
         col.prop(self, "secondary")
-        col.prop(self, "world")
+        # stored on Blender's axes; named in the shown ones (Y-up display: "Z+" reads "Y+")
+        scene_axes.draw_axis_enum(col, self, "world", (*SAO_ROLL, "NONE"),
+                                  text="Secondary Axis World Orientation")
         col.prop(self, "auto_secondary")
         lay.prop(self, "children")
 
@@ -333,7 +335,7 @@ class ALLSET_OT_mirror_joints(bpy.types.Operator):
 
     def draw(self, context):
         lay = self.layout
-        lay.prop(self, "plane", expand=True)
+        scene_axes.draw_axis_enum(lay, self, "plane", ("XY", "YZ", "XZ"), text="Mirror Across")
         lay.prop(self, "function", expand=True)
         lay.label(text="Replacement names for duplicated joints")
         lay.prop(self, "search")

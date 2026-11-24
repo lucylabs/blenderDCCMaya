@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """maya.cmds look-alike 3 (Issue #122): freeze, constraints, joints, connections.
 
-Numbers follow the rest of the look-alike (cmds_shim.py): lengths in Maya units, Blender's axes as they are.
+Numbers follow the rest of the look-alike (cmds_shim.py): lengths in Maya units, Maya's axes with the Y-up display.
 
 - makeIdentity = Modify > Freeze / Reset Transformations (``operators/freeze.py``: channels 0 / 0 / 1, the pivot kept
   in ``delta_location``, children frozen too).
@@ -30,7 +30,7 @@ keeps makeIdentity and the DAG commands' view of joints and constraint nodes (``
 import bpy
 
 from .cmds_shim import (_Flags, _flatten, _object, _objects, _selection, _view_layer, _to_bu, _from_bu, _from_rad,
-                        linear_factor)
+                        linear_factor, matrix_to_maya)
 from .cmds_rig_common import (NODES, JOINT_RADIUS, JOINT_ORIENT, UP_PREFIX, CHANNELS, CONSTRAINT_TYPES, MAIN_KEYS,
                               _LONG, _KEY, _cb, _registry, _store, _owners, nodes_of, find_node, _node_of_type,
                               _cons, _target, _aliases, _taken_names, _new_node_name, _keys_of, _foreign_keys,
@@ -188,7 +188,8 @@ def _xform(fn, args, kwargs):
         raise RuntimeError("xform: moving a joint by script is not supported in Maya Workflow Kit")
     _view_layer()
     ws = _flag(kwargs, "worldSpace", "ws", False)
-    m = joint_world(arm, bone) if ws else joint_local(arm, bone)
+    # a joint's frame here is world-aligned (jointOrient 0, the pose turn): Maya's axes conjugate it (Y-up display)
+    m = matrix_to_maya(joint_world(arm, bone) if ws else joint_local(arm, bone))
     if _flag(kwargs, "rotatePivot", "rp") or _flag(kwargs, "scalePivot", "sp") or \
             _flag(kwargs, "translation", "t"):
         return [_from_bu(x) for x in m.translation]

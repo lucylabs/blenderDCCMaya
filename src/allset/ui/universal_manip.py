@@ -346,10 +346,16 @@ class ALLSET_GGT_universal_manip(GizmoGroup):
                 m = Matrix((x, y, z)).transposed().to_4x4()
                 gz.matrix_basis = Matrix.Translation(mid) @ m
         c = frame @ um.centre(lo, hi)
+        from .. import axis_display
+        yup = axis_display.on()               # world / object frames: Maya's axes with the Y-up display
+        colours = mp.display_colours(yup)
+        for e, gz in enumerate(self.edges):
+            gz.color = colours['XYZ'[um.edge_spec(e)[0]]]
         for i, gz in enumerate(self.arrows):
             gz.hide = False
             gz.scale_basis = s * MOVE_SCALE
-            gz.matrix_basis = Matrix.Translation(c) @ (frame @ mp._axis_rot('XYZ'[i])).to_4x4()
+            gz.color = colours['XYZ'[i]]
+            gz.matrix_basis = Matrix.Translation(c) @ (frame @ mp._axis_rot('XYZ'[i], yup)).to_4x4()
         self.circle.hide = False
         self.circle.scale_basis = s
         self.circle.matrix_basis = Matrix.Translation(c) @ rv3d.view_rotation.to_matrix().to_4x4()

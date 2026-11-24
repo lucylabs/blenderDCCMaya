@@ -91,7 +91,7 @@ def _extrude_object(context, ob, ids, params, world_t, name, history):
         extrude.place(moved, params["thickness"], params["local_translate_z"], params["offset"],
                       **{k: params[k] for k in extrude.MANIP_FIELDS})
         if world_t.length:
-            local = ob.matrix_world.to_3x3().inverted_safe() @ (world_t * unit)
+            local = ob.matrix_world.to_3x3().inverted_safe() @ (_shim.from_maya(world_t) * unit)
             for v in {v for cap in caps for v in cap.verts}:
                 v.co += local
         # Maya ids: the extruded faces keep theirs, new faces go after the old ones (bmesh made new caps); an
@@ -156,7 +156,7 @@ def _extrude_object(context, ob, ids, params, world_t, name, history):
 def polyExtrudeFacet(*args, **kwargs):
     """``polyExtrudeFacet pCube1.f[1] -ltz 2`` = Maya polyExtrudeFace through the kit's extrusion (the In-View
     Editor / Channel Box INPUTS show the node); returns [polyExtrudeFaceN]. ``-t`` / ``-tx`` … is a world move of
-    the extruded faces in the kit's axes (Blender's, like ``move``); the faces stay selected."""
+    the extruded faces in the Channel Box's axes (like ``move``); the faces stay selected."""
     from ..operators import extrude
     f = _Flags("polyExtrudeFacet", kwargs)
     params = dict(extrude.DEFAULTS, **extrude.MANIP_DEFAULTS)

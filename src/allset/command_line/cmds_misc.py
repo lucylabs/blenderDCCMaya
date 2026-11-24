@@ -42,7 +42,7 @@ _flatten = _shim._flatten
 
 def exactWorldBoundingBox(*args, **kwargs):
     """World bounding box of the shapes' points (evaluated, with everything under the objects), Maya units, in the
-    kit's axes like ``xform -q -bb`` (xmin ymin zmin xmax ymax zmax)."""
+    Channel Box's axes like ``xform -q -bb`` (xmin ymin zmin xmax ymax zmax)."""
     f = _Flags("exactWorldBoundingBox", kwargs)
     f.get("calculateExactly", "ce", False)
     f.get("ignoreInvisible", "ii", False)
@@ -64,6 +64,7 @@ def exactWorldBoundingBox(*args, **kwargs):
                 pts += _shim._corners(o)
     if not pts:
         return [0.0] * 6
+    pts = [_shim.to_maya(p) for p in pts]
     k = _shim.linear_factor()
     return [min(p[i] for p in pts) / k for i in range(3)] + [max(p[i] for p in pts) / k for i in range(3)]
 
@@ -85,6 +86,7 @@ def camera(*args, **kwargs):
         raise RuntimeError("camera: editing an existing camera is not supported")
     context = bpy.context
     ob = create.create(context, 'CAMERA')
+    _shim.new_rotation_mode(ob)
     data = ob.data
     film_fit.set_fit(data, 'HORIZONTAL')
     k = _shim.linear_factor()

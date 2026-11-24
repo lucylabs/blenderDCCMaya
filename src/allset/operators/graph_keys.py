@@ -580,9 +580,9 @@ class ALLSET_OT_curve_color(bpy.types.Operator):
             if self.action == "CHANGE":
                 fc.color_mode = 'CUSTOM'
                 fc.color = self.color
-            else:   # back to Blender's default for new curves (XYZ to RGB for transform channels)
-                fc.color_mode = 'AUTO_RGB' if fc.data_path.rsplit(".", 1)[-1] in {
-                    "location", "rotation_euler", "scale"} else 'AUTO_RAINBOW'
+            else:   # back to Blender's default for new curves (XYZ to RGB for transform channels, Y-up aware)
+                from ..ui import graph_channels
+                graph_channels.reset_curve_color(fc)
         _redraw(context)
         return {'FINISHED'}
 

@@ -1,10 +1,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Scene axes in option windows.
 
-Option windows and tool options read X / Y / Z as the scene's axes, the ones the Channel Box shows (Z up). Some kit
-code builds shapes in a Y-up frame (Y up, Z towards the front view): ``to_yup`` / ``from_yup`` turn a scene vector into
-that frame and back. ``OLD`` helpers convert option values saved while the windows read X / Y / Z in the Y-up frame,
-so a saved choice keeps its result (an upright Axis Y becomes Axis Z).
+Option windows and tool options read X / Y / Z as the axes the Channel Box shows. With the Up Axis preference Z
+those are Blender's (Z up); with Y (DCC Workflows fork, axis_display) they are Maya's, which is the Y-up frame below.
+Some kit code builds shapes in a Y-up frame (Y up, Z towards the front view): ``to_yup`` / ``from_yup`` turn a
+Blender vector into that frame and back (always: a change of basis). ``OLD`` helpers convert option values saved
+while the windows read X / Y / Z in the Y-up frame, so a saved choice keeps its result (an upright Axis Y becomes
+Axis Z).
+
+Y-up display: the same helpers turn what an option window shows (Maya axes) into the Blender-axis values its command
+works on, at run time (``option_windows_spec.Window``); saved values are not rewritten. ``shown_default`` gives a
+field's default in Maya axes (Axis Z = up reads Axis Y). Tool options read through ``tool_axis`` /
+``tool_vector``. ``new_object`` gives a new object Maya's default rotate order.
 """
 
 AXES = ("X", "Y", "Z")
@@ -91,3 +98,75 @@ def old_plane(values, name):
     v = values.get(name)
     if v in ("XY", "XZ"):
         values[name] = "XZ" if v == "XY" else "XY"
+
+
+# --- Y-up display (DCC Workflows fork) ---------------------------------------------------------------------------
+
+def yup():
+    from .. import axis_display
+    return axis_display.on()
+
+
+def shown_default(old, value):
+    """The default ``value`` of a field whose ``old`` converter reads scene (Blender) axes, as the window shows it
+    with the Y-up display: the inverse of ``old`` (Axis Z -> Y, (0, 0, 1) -> (0, 1, 0), plane XY -> XZ)."""
+    if not yup():
+        return value
+    if old is old_vector:
+        return tuple(c + 0.0 for c in to_yup(value))
+    values = {"v": value}
+    old(values, "v")                      # the other converters are their own inverse (a Y / Z swap)
+    return values["v"]
+
+
+def tool_axis(letter):
+    """(Blender axis letter, sign) of an X / Y / Z tool option: Maya's axis with the Y-up display (Y -> Z,
+    Z -> -Y), else the letter itself."""
+    from .. import axis_display
+    return axis_display.blender_axis(letter) if yup() else (letter.upper(), 1)
+
+
+def tool_vector(v):
+    """A tool option vector on the shown axes -> Blender axes (Y-up display: Maya (x, y, z) -> (x, -z, y))."""
+    return from_yup(v) if yup() else tuple(v)
+
+
+def new_object(ob):
+    """A new object starts with Maya's rotate order xyz (Y-up display: Blender 'XZY', axis_display); Z-up keeps
+    Blender's default."""
+    if ob is not None and yup() and getattr(ob, "rotation_mode", None) in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'):
+        from .. import axis_display
+        mode = axis_display.default_rotation_mode()
+        if ob.rotation_mode != mode:
+            e = tuple(ob.rotation_euler)
+            ob.rotation_mode = mode
+            if any(abs(c) > 1e-9 for c in e):    # keep the orientation (one-axis turns read the same in any order)
+                from mathutils import Euler
+                ob.rotation_euler = Euler(e, 'XYZ').to_matrix().to_euler(mode)
+    return ob
+
+
+def shown_label(ident):
+    """How a scene-axis enum identifier reads with the Y-up display: "Z+" -> "Y+", "Y+" -> "Z-", "XY" -> "XZ",
+    "Y" -> "Z"; anything else (and every identifier with Z up) unchanged."""
+    if not yup():
+        return ident
+    if len(ident) == 2 and ident[0] in AXES and ident[1] in "+-":
+        axis, sign = signed_to_yup(ident[0], ident[1])
+        return axis + sign
+    if ident in ("XY", "XZ", "YZ"):
+        return {"XY": "XZ", "XZ": "XY", "YZ": "YZ"}[ident]
+    if ident in ("Y", "Z"):
+        return "Z" if ident == "Y" else "Y"
+    return ident
+
+
+def draw_axis_enum(layout, holder, prop, idents, text=None):
+    """An enum whose identifiers are scene (Blender) axes, drawn as a row of buttons named in the shown axes (the
+    stored value keeps its meaning whatever the Up Axis preference), sorted by the shown name."""
+    row = layout.row(align=True)
+    if text:
+        row.label(text=text)
+    for ident in sorted(idents, key=lambda i: (i == "NONE", shown_label(i)[:1], shown_label(i)[1:] == "-")):
+        row.prop_enum(holder, prop, ident, text=shown_label(ident))
+    return row

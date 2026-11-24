@@ -244,7 +244,7 @@ def zero_key(scene, obs, frame=None):
             continue
         act = _strip(tracks(ob)[e.name]).action
         for k in member_keys(ob, e.name):
-            path, idx, _kind = cb.channel_path(k)
+            path, idx, _kind = cb.channel_path(k, ob)
             try:
                 v = ob.path_resolve(path)
                 v = v[idx] if idx >= 0 else v

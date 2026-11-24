@@ -25,11 +25,46 @@ def fcurves(anim_id):
     return import_module(MODULE + ".compat").id_fcurve_collection(anim_id)
 
 
+# Up Axis (preference ``display_up_axis``) the tests run with. The DCC Workflows fork defaults to 'Y' (Y-up display),
+# but the upstream tests expect Blender axes, so ``enable`` applies 'Z' (upstream behaviour). A test module opts in to
+# the Y-up display with a module-level ``UP_AXIS = 'Y'`` (tests/_bootstrap.py copies it here before enabling).
+UP_AXIS = 'Z'
+
+
+def set_up_axis(axis=None):
+    """Apply Up Axis ``axis`` (default: ``UP_AXIS``) through ``preferences.apply_up_axis`` WITHOUT writing the
+    preference: the add-on's preferences stay unset (tests of preference backup / reset see upstream state). Setting
+    ``display_up_axis`` itself afterwards (a test of the preference) re-applies from the preference."""
+    import types
+    from importlib import import_module
+    prefs_mod = import_module(MODULE + ".preferences")
+    if not hasattr(prefs_mod, "apply_up_axis"):
+        return                                   # an extension build without the Y-up display
+    prefs_mod.apply_up_axis(types.SimpleNamespace(display_up_axis=UP_AXIS if axis is None else axis))
+
+
+class Checks:
+    """Collects named checks and fails once with all failing names (tests that loop over several cases)."""
+
+    def __init__(self):
+        self.failed = []
+
+    def __call__(self, name, cond):
+        if not cond:
+            self.failed.append(name)
+        return bool(cond)
+
+    def done(self):
+        assert not self.failed, "failed checks: " + "; ".join(self.failed)
+
+
 def enable(maya=True):
-    """Enable the extension; ``maya`` also opts in to Maya mode (enabling alone changes nothing)."""
+    """Enable the extension; ``maya`` also opts in to Maya mode (enabling alone changes nothing). The Up Axis
+    ``UP_AXIS`` is applied first ('Z' unless the test module opts in to Y-up; ``set_up_axis``)."""
     mod = addon_utils.enable(MODULE, default_set=True, handle_error=_raise)
     assert mod is not None, f"addon_utils.enable({MODULE!r}) returned None"
     assert MODULE in bpy.context.preferences.addons, f"{MODULE} not in preferences.addons"
+    set_up_axis()
     if maya:
         maya_mode_on()
     return mod

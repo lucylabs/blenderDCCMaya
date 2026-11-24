@@ -8,7 +8,9 @@ circle. Maya's:
 - Move: thin axis lines with cones, a hollow centre square (free move), filled
   plane handles (normal-axis colour), the active handle drawn yellow.
 - Rotate: axis rings drawn on their front half only, a larger view ring, a grey trackball outline (a drag
-  inside it rotates freely). The handles use Maya's own axis colours (``MAYA_AXIS``).
+  inside it rotates freely). The handles use Maya's own axis colours (``MAYA_AXIS``); with the Y-up display
+  the vertical handle is green and the depth handle blue, pointing to Maya's +Z (Blender -Y) (``display_colours``,
+  ``yup_frame``).
 - Scale: axis lines with cubes at the ends, a yellow centre cube, plane handles.
 - Pivot edit mode (D / Insert): Move plus small rings to orient the pivot.
 - Constant screen size: 108 px for the Move Y arrow.
@@ -38,7 +40,7 @@ from .manipulator_shapes import (CENTER_HALF, CONE_LEN, CONE_R, CUBE_AT, CUBE_HA
                                  PLANE_AT, PLANE_HALF, RING_STEPS, _bar, _box, _cone, _disc, _ring, _square,
                                  _square_outline, front_arcs, shapes)
 from .manipulator_frame import (SLOT, _axis_rot, _edit_points, _has_selection, _object_points,  # noqa: F401
-                                _ring_rot, axes_of, center_of, follow_centre, gimbal_axes, pivot_axes, pivot_edit,
+                                _plane_rot, _ring_rot, yup_frame, axes_of, center_of, follow_centre, gimbal_axes, pivot_axes, pivot_edit,
                                 pivot_frame, slot_type)
 from .manipulator_tools import (GROUP, KINDS, MODES, TOOLS, _ensure_timer, _find_item,  # noqa: F401
                                 _on_load_post, active_tool, draw_tool_settings, ensure_tools, patch_tools,
@@ -88,6 +90,13 @@ def _srgb(hex_str):
 def axis_colours():
     """{'X' / 'Y' / 'Z': sRGB (r, g, b)} of the Maya manipulator axes (kit-fixed, whatever the theme is)."""
     return {axis: _srgb(value) for axis, value in MAYA_AXIS.items()}
+
+
+def display_colours(yup=False):
+    """``axis_colours`` keyed by the Blender axis a handle runs along: with Y-up display (``yup``) Blender Y is
+    Maya's Z (blue) and Blender Z Maya's Y (green)."""
+    c = axis_colours()
+    return {'X': c['X'], 'Y': c['Z'], 'Z': c['Y']} if yup else c
 
 
 def plane_fill(colour):
@@ -487,7 +496,8 @@ class ALLSET_GGT_xform(GizmoGroup):
             center = scale_drag._centre
         hide = center is None
         view = rv3d.view_rotation.to_matrix() if rv3d is not None else Matrix.Identity(3)
-        colours = axis_colours()
+        yup = yup_frame(context, otype)
+        colours = display_colours(yup)
         s = scale_basis(context)
         for gz, role, data in self.handles:
             gz.hide = hide
@@ -495,12 +505,12 @@ class ALLSET_GGT_xform(GizmoGroup):
                 continue
             gz.scale_basis = s
             if role == 'AXIS':
-                rot = frame @ _axis_rot(data)
+                rot = frame @ _axis_rot(data, yup)
                 active = _is_active(kind, tuple(a == data for a in 'XYZ'))
                 gz.color = ACTIVE if active else colours[data]
             elif role == 'PLANE':
                 axes, normal, local = PLANES[data]
-                rot = frame @ local
+                rot = frame @ _plane_rot(data, yup) @ local
                 gz.color = ACTIVE if _is_active(kind, axes) else colours[normal]
             elif role == 'RING':
                 rot = _ring_rot(rings, data)
@@ -520,7 +530,7 @@ class ALLSET_GGT_xform(GizmoGroup):
                 rot = frame if kind == 'RESIZE' else view
                 gz.color = ACTIVE if _is_active(kind, None) else CENTER_IDLE
             else:   # PIVOT_RING
-                rot = frame @ _axis_rot(data)
+                rot = frame @ _axis_rot(data, yup)
                 gz.color = colours[data]
                 gz.scale_basis = s * PIVOT_RING_R
             gz.matrix_basis = Matrix.Translation(center) @ rot.to_4x4()

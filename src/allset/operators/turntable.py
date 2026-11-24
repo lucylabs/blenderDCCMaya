@@ -96,7 +96,8 @@ def create_turntable(context, objects, frames=24, direction='COUNTERCLOCKWISE'):
     group.set_parent_keep_world(cam, grp)
 
     from . import graph_key_menu
-    grp.rotation_mode = 'XYZ'
+    from .. import axis_display
+    grp.rotation_mode = axis_display.default_rotation_mode()     # Maya's xyz (one-axis turn: same keys)
     for frame, degrees in turn_keys(frames, direction):
         grp.rotation_euler[2] = math.radians(degrees)
         grp.keyframe_insert("rotation_euler", index=2, frame=frame)

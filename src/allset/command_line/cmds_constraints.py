@@ -7,7 +7,8 @@ registry and channel values: cmds_rig_common.py; re-exported by cmds_rig.py."""
 import bpy
 from mathutils import Matrix, Vector
 
-from .cmds_shim import _Flags, _flatten, _object, _selection, _view_layer
+from .. import axis_display
+from .cmds_shim import _Flags, _flatten, _object, _selection, _view_layer, from_maya, matrix_to_maya
 from .cmds_rig_common import (UP_PREFIX, CHANNELS, _registry, _store, find_node, _node_of_type, _cons, _target,
                               _aliases, _new_node_name, _keys_of, _foreign_keys, _own_world, _no_scale,
                               evaluated_local)
@@ -45,12 +46,18 @@ def _bake(ob, keys):
     order = ob.rotation_mode if ob.rotation_mode in ('XYZ', 'YZX', 'ZXY', 'XZY', 'YXZ', 'ZYX') else 'XYZ'
     e = m.to_3x3().normalized().to_euler(order, ob.rotation_euler)
     for i, a in enumerate("xyz"):
+        a = _maya_letter(i)          # Blender component i carries this Maya axis (Y-up display)
         if "t" + a in keys:
             ob.location[i] = t[i]
         if "r" + a in keys and ob.rotation_mode == order:
             ob.rotation_euler[i] = e[i]
         if "s" + a in keys:
             ob.scale[i] = s[i]
+
+
+def _maya_letter(blender_index):
+    """The Maya axis letter (x / y / z) of Blender axis ``blender_index`` (Y-up display: Blender y is Maya z)."""
+    return axis_display.axis_letter(blender_index).lower()
 
 
 def _up_helper(node, world_up):
@@ -78,20 +85,20 @@ def _add_blender(owner, node, entry, target, mtype, mo, skip):
     _view_layer()
     tw = target.matrix_world.copy()
     if mtype == "aimConstraint":
-        a = _axis(entry["aim"], "aim")
+        a = _axis(from_maya(entry["aim"]), "aim")          # the node keeps Maya's numbers (Y-up display)
         track = ("TRACK_" if a[1] > 0 else "TRACK_NEGATIVE_") + a[0]
         if entry["wut"] == "none":
             con = cons.new('DAMPED_TRACK')
             con.track_axis = track
         else:
-            u = _axis(entry["up"], "up")
+            u = _axis(from_maya(entry["up"]), "up")
             if u[1] < 0 or u[0] == a[0]:
                 raise RuntimeError("aimConstraint: Blender's Track To needs an up vector along a positive axis other "
                                    "than the aim vector's")
             con = cons.new('TRACK_TO')
             con.track_axis, con.up_axis, con.use_target_z = track, "UP_" + u[0], False
             con.owner_space = con.target_space = 'CUSTOM'
-            con.space_object = _up_helper(node, entry["wu"])
+            con.space_object = _up_helper(node, from_maya(entry["wu"]))
         con.target = target
         return con
     if not mo and mtype == "pointConstraint":
@@ -104,14 +111,14 @@ def _add_blender(owner, node, entry, target, mtype, mo, skip):
         con = cons.new('CHILD_OF')
     con.target = target
     if con.type in ('COPY_LOCATION', 'COPY_ROTATION', 'COPY_SCALE'):
-        for a in "xyz":
-            setattr(con, "use_" + a, a not in skip.get(CHANNELS[mtype], ()))
+        for i, a in enumerate("xyz"):
+            setattr(con, "use_" + a, _maya_letter(i) not in skip.get(CHANNELS[mtype], ()))
         return con
     # Child Of: parent (t r), or the one channel group of a point / orient / scale node with Maintain Offset
     groups = CHANNELS[mtype]
     for c, prop in (("t", "use_location_"), ("r", "use_rotation_"), ("s", "use_scale_")):
-        for a in "xyz":
-            setattr(con, prop + a, c in groups and a not in skip.get(c, ()))
+        for i, a in enumerate("xyz"):
+            setattr(con, prop + a, c in groups and _maya_letter(i) not in skip.get(c, ()))
     if mtype == "parentConstraint":
         con.inverse_matrix = _no_scale(tw if mo else _own_world(owner)).inverted_safe()
     elif mtype == "pointConstraint":
@@ -311,8 +318,8 @@ def _constrain(mtype, args, kwargs):
             continue
         i = int(entry["next"])
         if mtype == "orientConstraint" and mo and not entry["targets"]:
-            off = (t.matrix_world.to_quaternion().to_matrix().inverted() @
-                   _own_world(owner).to_quaternion().to_matrix()).to_euler('XYZ')
+            off = matrix_to_maya((t.matrix_world.to_quaternion().to_matrix().inverted() @
+                                  _own_world(owner).to_quaternion().to_matrix()).to_4x4()).to_3x3().to_euler('XYZ')
             entry["offset"] = [off.x, off.y, off.z]        # Maya's q -offset reads radians
         con = _add_blender(owner, node, entry, t, mtype, mo, skip_by)
         con.name = node if not entry["targets"] else f"{node} {i}"

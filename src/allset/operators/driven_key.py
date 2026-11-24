@@ -44,7 +44,7 @@ from bpy.props import BoolProperty, CollectionProperty, EnumProperty, IntPropert
 
 from .. import results
 from ..ui import channel_box as cb
-from .driven_key_channels import (VAR, INPUT_PROP, SHAPE, WEIGHT, WEIGHT_PROP, HELPER, HELPER_NAME,  # noqa: F401
+from .driven_key_channels import (shown_value, VAR, INPUT_PROP, SHAPE, WEIGHT, WEIGHT_PROP, HELPER, HELPER_NAME,  # noqa: F401
                                   node_of, item_node, is_key, is_constraint, constraint_owner, node_ref, store,
                                   node_label, extra_nodes, channels, attr_label, Chan, chan, raw_value,
                                   set_raw_value, _id_type, is_sdk, is_blend, sdk_fcurve, input_curves,
@@ -371,7 +371,7 @@ class ALLSET_OT_sdk_key(bpy.types.Operator):
                     count += 1
         context.view_layer.update()
         results.result(self, f"Set Driven Key: {count} key(s) at {cb.channel_label(st.driver_attr)} = "
-                              f"{raw_value(drv, st.driver_attr):g}")
+                              f"{shown_value(drv, st.driver_attr):g}")
         return {'FINISHED'}
 
 

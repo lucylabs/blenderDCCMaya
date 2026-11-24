@@ -9,11 +9,11 @@ gives what the menus give.
 """
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Matrix
 
 from .cmds_shim import (_Flags, _flatten, _object, _objects, _selection, _select_only, _is_shape_name,
                         _long_name, _view_layer, channel_keys, set_name, shape_of, type_matches,
-                        unique_name, _to_bu)
+                        unique_name, _to_bu, from_maya, new_rotation_mode)
 
 
 # --- delete / rename / objExists -----------------------------------------------------------------------------------
@@ -240,6 +240,7 @@ def _parent_shape(names, relative):
 def _empty(context, kind, name):
     from ..operators import create
     ob = create.create(context, kind)
+    new_rotation_mode(ob)
     if name:
         set_name(ob, name, shape=False)
     return ob
@@ -348,7 +349,7 @@ def spaceLocator(*args, **kwargs):
         raise TypeError("spaceLocator takes no objects")
     ob = _empty(bpy.context, 'LOCATOR', name)
     if pos is not None:
-        ob.delta_location = Vector([_to_bu(float(x)) for x in pos])
+        ob.delta_location = from_maya([_to_bu(float(x)) for x in pos])
     _view_layer()
     _select_only([ob])
     return [ob.name]

@@ -244,7 +244,7 @@ def copy_base(scene):
         act = al._new_action(ob, new.name)
         al._add_track(ob, new.name, act)
         for k in keys:
-            path, idx, _kind = cb.channel_path(k)
+            path, idx, _kind = cb.channel_path(k, ob)
             idx = max(idx, 0)
             base = al.base_curve(ob, path, idx)
             if base is not None and len(base.keyframe_points):
@@ -261,7 +261,7 @@ def copy_base(scene):
 
 def _value_of(ob, key):
     from ..ui import channel_box as cb
-    path, idx, _kind = cb.channel_path(key)
+    path, idx, _kind = cb.channel_path(key, ob)
     try:
         v = ob.path_resolve(path)
         return v[idx] if idx >= 0 else v

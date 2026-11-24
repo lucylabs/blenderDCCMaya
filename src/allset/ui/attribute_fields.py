@@ -15,8 +15,9 @@ _generation = 0
 
 
 class NumericField:
-    def __init__(self, root, path, index):
-        self.root, self.path, self.index = root, path, index
+    def __init__(self, root, path, index, sign=1):
+        # sign: -1 for a Channel Box Translate Z / Rotate Z with Y-up display (the negated Blender Y component)
+        self.root, self.path, self.index, self.sign = root, path, index, sign
         custom_at = max(path.rfind('["'), path.rfind("['")) if path.endswith(']') else -1
         if custom_at >= 0:
             owner_path, self.name = path[:custom_at], path[custom_at:]
@@ -48,7 +49,7 @@ class NumericField:
         if self.custom_key is not None:
             return self.owner[self.custom_key]
         value = getattr(self.owner, self.name)
-        return value[self.index] if self.property.is_array and self.index >= 0 else value
+        return (value[self.index] * self.sign) if self.property.is_array and self.index >= 0 else value
 
     def writable(self):
         if self.custom_key is None and self.owner.is_property_readonly(self.name):
@@ -87,7 +88,7 @@ class NumericField:
             self.owner[self.custom_key] = value
             self.owner.id_data.update_tag()
         elif self.property.is_array:
-            getattr(self.owner, self.name)[self.index] = value
+            getattr(self.owner, self.name)[self.index] = value * self.sign
         else:
             setattr(self.owner, self.name, value)
 
@@ -147,11 +148,12 @@ def under_pointer(context):
         key, role = cell
         if role == 'VALUE' and key in channel_box.MAIN_BY_KEY:
             ob = channel_box.lead(context)
-            data_path, component, kind = channel_box.channel_path(key)
+            data_path, component, kind = channel_box.channel_path(key, ob)
             if ob is not None and kind in {'LOC', 'ROT', 'SCALE'}:
                 if channel_box.is_locked(ob, key) or channel_box._non_euler_rot(ob, kind):
                     return None
-                return NumericField(ob, data_path, component)
+                from .cb_keys import channel_sign
+                return NumericField(ob, data_path, component, channel_sign(key, ob))
     if path.startswith(('allset_history.', 'allset_creation.')) and path.endswith('_text'):
         return NodeField(context, path.rsplit('.', 1)[1][:-5])
     return NumericField(root, path, index)

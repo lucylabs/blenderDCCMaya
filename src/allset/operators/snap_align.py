@@ -130,23 +130,28 @@ def snap_points(context, count):
 
 def align_objects(context, axes=(True, False, False), mode='MID'):
     """Snap Align Objects > Align Objects with the default options (like Maya, S11): along world
-    ``axes``, the bounding boxes' min / mid / max lined up at their average."""
+    ``axes``, the bounding boxes' min / mid / max lined up at their average. ``axes`` are the Channel Box's (Y-up
+    display: Maya's; Maya Z min = Blender -Y max)."""
+    from .. import axis_display
     obs = list(context.selected_objects)
     if len(obs) < 2:
         return 0
     boxes = {ob: bbox_world(ob) for ob in obs}
 
-    def key(bb, i):
+    def key(bb, i, flip):
         lo, hi = bb
-        return lo[i] if mode == 'MIN' else hi[i] if mode == 'MAX' else (lo[i] + hi[i]) / 2
+        m = {'MIN': 'MAX', 'MAX': 'MIN'}.get(mode, mode) if flip else mode
+        return lo[i] if m == 'MIN' else hi[i] if m == 'MAX' else (lo[i] + hi[i]) / 2
 
-    for i, on in enumerate(axes):
+    for shown, on in enumerate(axes):
         if not on:
             continue
-        avg = sum(key(bb, i) for bb in boxes.values()) / len(obs)
+        i, sign = axis_display.channel_map("LOC", shown)
+        flip = sign < 0
+        avg = sum(key(bb, i, flip) for bb in boxes.values()) / len(obs)
         for ob, bb in boxes.items():
             d = Vector((0, 0, 0))
-            d[i] = avg - key(bb, i)
+            d[i] = avg - key(bb, i, flip)
             ob.matrix_world = Matrix.Translation(d) @ ob.matrix_world
     return len(obs)
 

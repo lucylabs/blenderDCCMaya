@@ -18,10 +18,20 @@ class F:
     """One Maya field: ``kind`` float / length (× maya_unit) / int / bool / enum / vec3 / vec3len / angle3."""
 
     def __init__(self, name, label, kind, default, items=None, lo=None, hi=None, text=None, heading=None, old=None):
-        self.name, self.label, self.kind, self.default = name, label, kind, default
         self.items, self.lo, self.hi, self.text, self.heading = items, lo, hi, text, heading
-        # old(values, name): turns this field's value saved with the Y-up reading into scene axes (scene_axes)
+        # old(values, name): turns this field's value saved with the Y-up reading into scene axes (scene_axes); with
+        # the Y-up display it also turns the shown (Maya-axis) value into Blender axes when the command runs (Window)
         self.old = old
+        self.name, self.label, self.kind, self.default = name, label, kind, default
+
+    @property
+    def default(self):
+        """The default as the window shows it: a scene-axis field reads Maya's axes with the Y-up display."""
+        return self._default if self.old is None else scene_axes.shown_default(self.old, self._default)
+
+    @default.setter
+    def default(self, value):
+        self._default = value
 
     def prop(self):
         kw = {"name": self.label.rstrip(":"), "default": self.default}
@@ -42,11 +52,15 @@ class F:
 
 class Window:
     def __init__(self, key, title, action, match, fields, run, paths=(), missing=(), width=440, apply_text="Apply",
-                 click_saved=True, pref_fields=None, enabled=None, extra=None, old_axes=None):
+                 click_saved=True, pref_fields=None, enabled=None, extra=None, old_axes=None, yup_axes=None):
         self.key, self.title, self.action = key, title, action
         # old_axes(values): turns option values saved while the window read X / Y / Z in the Y-up frame into scene
         # axes in place (scene_axes)
         self.old_axes = old_axes
+        # yup_axes(values, shown): Y-up display, for the values ``old_axes`` covers: shown False = the shown Maya-axis
+        # values -> Blender axes when the command runs, True = the defaults -> how the window shows them. Windows
+        # without it convert those values in their own commands.
+        self.yup_axes = yup_axes
         # field -> add-on preference that keeps its value (shown and set elsewhere too), not the saved option values
         self.pref_fields = dict(pref_fields or {})
         # a plain menu click runs the window's command with the saved values (Maya); False = the click keeps running
@@ -54,7 +68,8 @@ class Window:
         self.click_saved = click_saved
         self.apply_text = apply_text  # Maya's middle button (Offset Edge Loop: "Enter Tool")
         self.match = match            # (operator id, props subset) of the menu action this window belongs to
-        self.fields, self.run, self.paths = fields, run, tuple(paths)
+        self.fields, self.paths = fields, tuple(paths)
+        self.run = self._scene_run(run)
         self.missing = tuple(missing)   # Maya fields Blender has no equivalent for (drawn greyed, one line)
         self.width = width
         self.enabled = enabled
@@ -66,7 +81,32 @@ class Window:
         return f"allset.opt_{self.key}"
 
     def defaults(self):
-        return {f.name: f.default for f in self.fields}
+        out = {f.name: f.default for f in self.fields}
+        if self.yup_axes is not None and scene_axes.yup():
+            self.yup_axes(out, True)
+        return out
+
+    def to_scene(self, values):
+        """Y-up display: the window's shown (Maya-axis) values -> the Blender-axis values the command works on
+        (the fields' ``old`` converters, ``yup_axes``); unchanged with Z up."""
+        if not scene_axes.yup():
+            return values
+        out = dict(values)
+        for f in self.fields:
+            if f.old is not None and f.name in out:
+                f.old(out, f.name)
+        if self.yup_axes is not None:
+            self.yup_axes(out, False)
+        return out
+
+    def _scene_run(self, run):
+        if run is None:
+            return None
+
+        def scene_run(context, v):
+            return run(context, self.to_scene(v))
+        scene_run.__wrapped__ = run
+        return scene_run
 
 
 # --- shared run helpers -----------------------------------------------------------------------------
@@ -75,7 +115,8 @@ def _k(context):
     return units.maya_unit(context.scene)
 
 
-# Axis choice (scene axes) -> the creation node's axis, which the node keeps in the Y-up frame (prim_history)
+# Axis choice (scene axes; the run gets Blender axes, Window.to_scene) -> the creation node's axis, which the node keeps
+# in the Y-up frame (prim_history)
 _AXES = {a: scene_axes.to_yup(v) for a, v in (("X", (1.0, 0.0, 0.0)), ("Y", (0.0, 1.0, 0.0)), ("Z", (0.0, 0.0, 1.0)))}
 # option window field -> Maya creation node attribute (the window fills the node, operators/prim_history.py)
 _NODE_FIELDS = {

@@ -48,8 +48,7 @@ def connections():
         if ob is None or ob.animation_data is None:
             continue
         for fc in ob.animation_data.drivers:
-            leaf = next((n for n, (p, i, _k) in ce.SIMPLE.items() if p == fc.data_path and
-                         (i < 0 or i == fc.array_index)), None)
+            leaf = ce.leaf_of(fc.data_path, fc.array_index)
             if leaf is None and fc.data_path.startswith('["') and fc.data_path.endswith('"]'):
                 leaf = fc.data_path[2:-2]
             if leaf is None:

@@ -305,7 +305,10 @@ def _new_fcurve(ob, act, path, index):
             fc = act.fcurves.new(path, index=index)
         # Blender's keying gives transform channels X / Y / Z = red / green / blue (Maya's axis colours); a curve
         # made through the API starts AUTO_RAINBOW (a layer's Translate Y would draw red)
-        if _leaf(path) in {"location", "rotation_euler", "scale", "delta_location", "rotation_quaternion"}:
+        if _leaf(path) in {"location", "rotation_euler", "scale"}:
+            from ..ui import graph_channels
+            graph_channels.reset_curve_color(fc)     # Y-up display: the colour of the axis the curve reads as
+        elif _leaf(path) in {"delta_location", "rotation_quaternion"}:
             fc.color_mode = 'AUTO_RGB'
         return fc
     finally:

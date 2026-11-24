@@ -138,6 +138,11 @@ def bake_conversion(context, obs, conv):
                                                          (par.matrix_world if par else Matrix.Identity(4)))
             locals_.append(pw.inverted_safe() @ w)
         ob.matrix_parent_inverse = Matrix.Identity(4)
+        if ob.rotation_mode == 'XYZ':
+            # Y-up display: a Maya node's rotate order xyz is Blender 'XZY' (axis_display), so Rotate X / Y / Z read
+            # Maya's numbers; Z up keeps 'XYZ'
+            from .. import axis_display
+            ob.rotation_mode = axis_display.default_rotation_mode()
         static = all(_close(m, locals_[0]) for m in locals_[1:])
         if static:
             ob.matrix_basis = locals_[0]

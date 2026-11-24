@@ -63,6 +63,13 @@ def _old_secondary_world(v):
                                                                                v.get("secondary_sign", "+"))
 
 
+def _yup_secondary_world(v, shown):
+    """Y-up display: Secondary Axis World Orientation reads Maya's axes (shown True: a scene-axis default -> shown)."""
+    if v.get("secondary_world") in ("X", "Y", "Z"):
+        convert = scene_axes.signed_to_yup if shown else scene_axes.signed_from_yup
+        v["secondary_world"], v["secondary_sign"] = convert(v["secondary_world"], v.get("secondary_sign", "+"))
+
+
 def _run_joint_tool(context, v):
     props = joint_tool_props(v)
     if props["secondary_axis"] == "X":
@@ -229,12 +236,13 @@ WINDOWS = [
     Window("joint_tool", "Joint Tool", "Create Joints", None, [
         F("orient_world", "", "bool", False, text="Orient Joint to World"),
         F("secondary_axis", "Secondary Axis:", "enum", "Y", items=("X", "Y", "Z", "None")),
-        # the world orientation is a scene axis (Z = up)
+        # the world orientation is a scene axis (Z = up; Y with the Y-up display, Window yup_axes)
         F("secondary_world", "Secondary Axis World Orientation:", "enum", "Z", items=("X", "Y", "Z")),
         F("secondary_sign", "", "enum", "+", items=("+", "-")),
         F("auto_secondary", "", "bool", True, text="Auto orient secondary axis"),
         F("create_ik", "", "bool", False, text="Create IK handle"),
         *_ik_fields("ik_")], _run_joint_tool, paths=("Skeleton/Create Joints",), old_axes=_old_secondary_world,
+        yup_axes=_yup_secondary_world,
         missing=("Degrees of freedom", "Symmetry", "Scale compensate", "Auto joint limits",
                  "Variable Bone Radius Settings / Bone Radius Settings", "Projected Centering",
                  "Primary Axis (always the bone's Y = Maya X)") + _IK_MISSING),
@@ -338,6 +346,7 @@ WINDOWS = [
         F("y", "", "bool", False, text="Y"), F("z", "", "bool", False, text="Z"),
         F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)], _run_scale, paths=("Constrain/Scale",),
         missing=_ANIM_LAYER,
-        old_axes=lambda v: (scene_axes.old_vector(v, "offset", "scale"), scene_axes.old_swap(v, "y", "z"))),
+        old_axes=lambda v: (scene_axes.old_vector(v, "offset", "scale"), scene_axes.old_swap(v, "y", "z")),
+        yup_axes=lambda v, _shown: (scene_axes.old_vector(v, "offset", "scale"), scene_axes.old_swap(v, "y", "z"))),
 ]
 

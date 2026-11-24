@@ -6,7 +6,7 @@ Related: cb_values.py."""
 
 import bpy
 
-from .. import i18n
+from .. import axis_display, i18n
 
 from .cb_nodes import is_bone
 
@@ -88,7 +88,7 @@ def is_locked(ob, key):
     c = MAIN_BY_KEY.get(key)
     if c is None or c[4] not in _LOCK_PROP:
         return False
-    return bool(getattr(ob, _LOCK_PROP[c[4]])[c[3]])
+    return bool(getattr(ob, _LOCK_PROP[c[4]])[channel_path(key, ob)[1]])
 
 
 def set_locked(ob, key, locked):
@@ -107,7 +107,7 @@ def set_locked(ob, key, locked):
     if c is None or c[4] not in _LOCK_PROP:
         return False
     arr = getattr(ob, _LOCK_PROP[c[4]])
-    arr[c[3]] = locked
+    arr[channel_path(key, ob)[1]] = locked
     return True
 
 
@@ -178,8 +178,25 @@ def row_key(row):
     return None
 
 
-def channel_path(key):
-    """(data path, index, kind) for a channel key."""
+def yup_node(ob):
+    """True when Y-up display remaps this node's main channels: objects (and callers that pass no node). Joints
+    keep their bone axes; a root joint's Translate is remapped in cb_values (armature space)."""
+    return axis_display.on() and (ob is None or not is_bone(ob))
+
+
+def channel_sign(key, ob=None):
+    """+1 or -1: the sign between the Channel Box value and the Blender component ``channel_path`` names
+    (Y-up display: Translate Z / Rotate Z read the negated Blender Y component)."""
+    c = MAIN_BY_KEY.get(key)
+    if c is None or c[3] < 0 or not yup_node(ob):
+        return 1
+    return axis_display.channel_map(c[4], c[3])[1]
+
+
+def channel_path(key, ob=None):
+    """(data path, index, kind) for a channel key. With Y-up display on and ``ob`` an object (or None), the main
+    Translate / Rotate / Scale channels name the Blender component that carries the Maya axis (Translate Y ->
+    location[2]); the value's sign is ``channel_sign``."""
     if key.startswith(MODEL_PREFIX):
         return key.rsplit(':', 1)[1], -1, 'MODEL'
     if key.startswith(CUSTOM_PREFIX):
@@ -193,6 +210,8 @@ def channel_path(key):
     if is_blend_key(key):
         return blend_path(key[len(BLEND_PREFIX):]), -1, "BLEND"
     c = MAIN_BY_KEY[key]
+    if c[3] >= 0 and yup_node(ob):
+        return c[2], axis_display.channel_map(c[4], c[3])[0], c[4]
     return c[2], c[3], c[4]
 
 

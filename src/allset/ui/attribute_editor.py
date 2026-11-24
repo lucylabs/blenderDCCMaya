@@ -356,9 +356,13 @@ def register():
     notices.PANEL_NOTICES.update(AE_NOTICES)
     for cls in classes:
         bpy.utils.register_class(cls)
+    from . import ae_rows
+    ae_rows.register()          # Y-up display: computed Maya-axis transform fields (DCC Workflows)
 
 
 def unregister():
+    from . import ae_rows
+    ae_rows.unregister()
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)
     from . import notices

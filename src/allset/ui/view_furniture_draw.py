@@ -205,7 +205,8 @@ def draw_cube(context, hover=None, alpha=0.5):
 
 
 def _triad_plan(q, origin, s, colours):
-    """[(line, colour, letter ``_text`` arguments)] of the axis triad seen with rotation ``q``."""
+    """[(line, colour, letter ``_text`` arguments)] of the axis triad seen with rotation ``q``; ``colours`` are the
+    theme's x / y / z colours, given to the axes the artist reads (Y-up display: the vertical axis "y" is green)."""
     steps = []
     for i, end, _depth in triad(q, origin, TRIAD_LEN * s):
         rgb = colours[i]
@@ -244,7 +245,8 @@ def _draw_hud():
         ui = context.preferences.themes[0].user_interface
         colours = tuple(tuple(c)[:3] for c in (ui.axis_x, ui.axis_y, ui.axis_z))
         q = rv3d.view_rotation
-        for line, colour, letter in _plan(("triad", tuple(q), origin, s, colours),
+        from .. import axis_display
+        for line, colour, letter in _plan(("triad", tuple(q), origin, s, colours, axis_display.on()),
                                           lambda: _triad_plan(q, origin, s, colours)):
             gpu.state.blend_set('ALPHA')
             _draw_strip(line, colour, 1.0, region)

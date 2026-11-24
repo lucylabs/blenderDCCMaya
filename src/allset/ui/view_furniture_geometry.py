@@ -159,12 +159,14 @@ def layout(bounds, scale, size):
 
 
 def triad(q, origin, length):
-    """Axis lines on screen, back to front: [(axis index, end (x, y), depth)]."""
+    """Axis lines on screen, back to front: [(axis index, end (x, y), depth)]. The index is the axis the artist
+    reads (axis_display): with Y-up display index 1 ("y") is Blender +Z and index 2 ("z") Blender -Y."""
+    from .. import axis_display
     out = []
     for i in range(3):
-        d = [0.0, 0.0, 0.0]
-        d[i] = 1.0
-        p = _to_view(q, d)
+        m = [0.0, 0.0, 0.0]
+        m[i] = 1.0
+        p = _to_view(q, axis_display.from_maya(m))
         out.append((i, (origin[0] + p.x * length, origin[1] + p.y * length), p.z))
     out.sort(key=lambda a: a[2])
     return out

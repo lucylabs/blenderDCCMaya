@@ -60,7 +60,8 @@ def channel_key_of(data_path, index):
     from ..ui import channel_box as cb
     if data_path.startswith('["') and data_path.endswith('"]'):
         return cb.CUSTOM_PREFIX + data_path[2:-2]
-    for key, _label, path, idx, _kind in cb.MAIN:
+    for key, _label, path, _idx, _kind in cb.MAIN:
+        idx = cb.channel_path(key)[1]       # an object's component (Y-up display: location[1] is Translate Z)
         if path == data_path and (idx == index or (idx == -1 and index in (-1, 0))):
             return key
     return None
@@ -153,7 +154,7 @@ def node_paths(node, keys):
             if kb is not None:
                 yield kb.id_data, cb.blend_path(kb.name), 0       # keying-set paths keep a scalar at 0
             continue
-        path, idx, _kind = cb.channel_path(key)
+        path, idx, _kind = cb.channel_path(key, node)
         full = cb.full_path(node, path)
         if full is not None:
             yield node.id_data, full, idx

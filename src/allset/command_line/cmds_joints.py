@@ -7,7 +7,8 @@ operators/joint_tool.py; re-exported by cmds_rig.py."""
 import bpy
 from mathutils import Vector
 
-from .cmds_shim import _Flags, _flatten, _selection, _view_layer, _to_bu, _from_bu, _from_rad, linear_factor
+from .cmds_shim import (_Flags, _flatten, _selection, _view_layer, _to_bu, _from_bu, _from_rad, linear_factor,
+                        from_maya, to_maya)
 from .cmds_rig_common import (JOINT_RADIUS, JOINT_ORIENT, _KEY, _cb, _taken_names, _channel_values, find_joint,
                               joint_world, joint_local)
 
@@ -96,7 +97,7 @@ def joint(*args, **kwargs):
                 return float(bone.get(JOINT_RADIUS, 1.0))
             if pos:
                 _view_layer()
-                return [_from_bu(x) for x in joint_world(arm, bone).translation]
+                return [_from_bu(x) for x in to_maya(joint_world(arm, bone).translation)]
             if name:
                 return bone.name
             raise TypeError("joint -query needs -position, -radius or -name")
@@ -106,7 +107,7 @@ def joint(*args, **kwargs):
     if args:
         raise TypeError("joint takes no objects (it works on the selection)")
     _view_layer()
-    point = Vector([_to_bu(float(x)) for x in pos]) if pos is not None else Vector()
+    point = from_maya([_to_bu(float(x)) for x in pos]) if pos is not None else Vector()
     picked = _selected_joint(context)
     under = None
     if picked is None:

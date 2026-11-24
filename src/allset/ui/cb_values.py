@@ -13,7 +13,7 @@ from . import cb_entry
 
 from .cb_nodes import full_path, is_bone, is_root_joint, lead, root_translate, set_root_translate
 from .cb_keys import (BLEND_PREFIX, CUSTOM_PREFIX, HISTORY_PREFIX, MAIN_BY_KEY, MODEL_PREFIX, SHAPE_PREFIX, blend_path,
-                      channel_path, input_parts, is_blend_key, is_constraint_key, is_history_key, is_input_key,
+                      channel_path, channel_sign, input_parts, is_blend_key, is_constraint_key, is_history_key, is_input_key,
                       is_keyable, is_locked, is_shape_key, model_parts, nice_name)
 from .cb_inputs import (SHAPE_PROPS, _row_kind, _row_read, _row_write, _virtual, blend_target, input_label, row_owner,
                         shape_label)
@@ -248,7 +248,7 @@ def _non_euler_rot(ob, kind):
 
 
 def get_value(ob, key):
-    path, idx, kind = channel_path(key)
+    path, idx, kind = channel_path(key, ob)
     if kind == 'MODEL':
         return model_node(ob, key).params[path]
     if kind == "SHAPE":
@@ -266,12 +266,19 @@ def get_value(ob, key):
         return ob[key[len(CUSTOM_PREFIX):]]
     if kind == "VIS":
         return not (compat.bone_hidden(ob) if is_bone(ob) else ob.hide_viewport)
+    sign = channel_sign(key, ob)
     if _non_euler_rot(ob, kind):
         from .. import rotation_display
-        return rotation_display.shown_euler(ob)[idx]
+        return rotation_display.shown_euler(ob)[idx] * sign
     if kind == "LOC" and is_root_joint(ob):
-        return root_translate(ob)[idx]
-    return getattr(ob, path)[idx]
+        return _root_translate_shown(ob)[MAIN_BY_KEY[key][3]]
+    return getattr(ob, path)[idx] * sign
+
+
+def _root_translate_shown(pb):
+    """A root joint's Translate X / Y / Z as the Channel Box shows them (armature space, Y-up display aware)."""
+    from .. import axis_display
+    return axis_display.to_maya(root_translate(pb))
 
 
 # Called before the Channel Box writes a channel: (node, key). The Set Driven Key window keeps a
@@ -282,7 +289,8 @@ WRITE_HOOKS = []
 def set_value(ob, key, value):
     for hook in WRITE_HOOKS:
         hook(ob, key)
-    path, idx, kind = channel_path(key)
+    path, idx, kind = channel_path(key, ob)
+    sign = channel_sign(key, ob)
     if kind == 'MODEL':
         node = model_node(ob, key)
         node.preview(bpy.context, dict(node.params, **{path: node.descriptor(path).limit(value)}))
@@ -331,13 +339,14 @@ def set_value(ob, key, value):
             ob.hide_viewport = not value
     elif _non_euler_rot(ob, kind):
         from .. import rotation_display
-        rotation_display.set_component(ob, idx, value)
+        rotation_display.set_component(ob, idx, value * sign)
     elif kind == "LOC" and is_root_joint(ob):
-        t = root_translate(ob)
-        t[idx] = value
-        set_root_translate(ob, t)
+        from .. import axis_display
+        t = list(_root_translate_shown(ob))
+        t[MAIN_BY_KEY[key][3]] = value
+        set_root_translate(ob, axis_display.from_maya(t))
     else:
-        getattr(ob, path)[idx] = value
+        getattr(ob, path)[idx] = value * sign
 
 
 def keyframe(ob, key, keytype='KEYFRAME'):
@@ -349,7 +358,7 @@ def keyframe(ob, key, keytype='KEYFRAME'):
         # a one-target constraint's own weight: an ID property of the node, keyed like a custom attribute
         path, idx, kind = f'["{bpy.utils.escape_identifier(prop)}"]', -1, "CUSTOM"
     else:
-        path, idx, kind = channel_path(key)
+        path, idx, kind = channel_path(key, ob)
     if kind in {"HISTORY", "MODEL"}:
         return False
     if kind == "VIS" and is_bone(ob):
@@ -464,7 +473,7 @@ def fcurve(ob, key):
     fcs = _fcurves(ob)
     if fcs is None:
         return None
-    path, idx, kind = channel_path(key)
+    path, idx, kind = channel_path(key, ob)
     if _non_euler_rot(ob, kind):
         from .. import rotation_display
         path = full_path(ob, rotation_display.curve_path(ob))
@@ -517,7 +526,7 @@ def driver(ob, key):
     ad = ob.id_data.animation_data
     if ad is None:
         return None
-    path, idx, _kind = channel_path(key)
+    path, idx, _kind = channel_path(key, ob)
     path = full_path(ob, path)
     return None if path is None else ad.drivers.find(path, index=max(idx, 0))
 
@@ -543,7 +552,7 @@ def channel_state(ob, key, frame=None):
         from ..operators import anim_layers
         id_ob = ob.id_data
         if anim_layers.has_layers(id_ob):
-            path, idx, _kind = channel_path(key)
+            path, idx, _kind = channel_path(key, ob)
             path = full_path(ob, path) if path is not None else None
             if path is not None:
                 if anim_layers.member_of_layer(id_ob, path, idx):

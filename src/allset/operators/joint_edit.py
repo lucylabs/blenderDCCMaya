@@ -254,13 +254,26 @@ def lead_joint(context=None):
     return (ob, eb) if eb is not None else (ob, None)
 
 
+def shown_translate(eb):
+    """``joint_translate`` as the Channel Box shows it: a top joint's (armature space) in the display axes
+    (axis_display, Y-up: Translate Y = Blender Z); other joints keep their parent's joint frame."""
+    from .. import axis_display
+    t = joint_translate(eb)
+    return list(axis_display.to_maya(t)) if eb.parent is None else list(t)
+
+
+def _from_shown(eb, t):
+    from .. import axis_display
+    return axis_display.from_maya(t) if eb.parent is None else t
+
+
 def _translate_get(axis):
     def get(self):
         from ..ui import cb_entry
         ob, eb = lead_joint()
         if eb is None:
             return ""
-        return cb_entry.format_value(joint_translate(eb)[axis], "LENGTH", self)
+        return cb_entry.format_value(shown_translate(eb)[axis], "LENGTH", self)
     return get
 
 
@@ -270,12 +283,12 @@ def _translate_set(axis):
         ob, eb = lead_joint()
         if eb is None:
             return
-        t = joint_translate(eb)
+        t = shown_translate(eb)
         try:
             t[axis] = cb_entry.parse_entry(text, t[axis], "LENGTH", self)
         except (ValueError, TypeError):
             return
-        set_joint_translate(ob, eb, t, preserve_children())
+        set_joint_translate(ob, eb, _from_shown(eb, t), preserve_children())
     return set_
 
 

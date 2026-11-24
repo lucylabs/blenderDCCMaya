@@ -11,8 +11,8 @@ import bpy
 from ..operators import auto_key
 
 from .cb_nodes import targets
-from .cb_keys import (MAIN_BY_KEY, MODEL_PREFIX, channel_path, input_parts, is_constraint_key, is_hidden, is_input_key,
-                      is_locked)
+from .cb_keys import (MAIN_BY_KEY, MODEL_PREFIX, channel_path, channel_sign, input_parts, is_constraint_key, is_hidden,
+                      is_input_key, is_locked)
 from .cb_values import (_non_euler_rot, auto_keys, channel_label, entry_kind, get_value, has_channel, input_owner,
                         keyframe, model_node, set_value)
 from .cb_selection import _slider, _view3d_tool, selected_channels, slider_armed
@@ -80,14 +80,23 @@ AXIS_MIN_SHARE = 0.15     # an axis seen nearly end-on (shorter than this share 
 def node_axes(ob, key):
     """(world origin, world direction moved by one unit of the translate channel ``key``) of an object or pose
     bone, None for other channels."""
-    path, index, kind = channel_path(key) if key in MAIN_BY_KEY else (None, -1, None)
+    path, index, kind = channel_path(key, ob) if key in MAIN_BY_KEY else (None, -1, None)
     if kind != "LOC" or index < 0:
         return None
     from mathutils import Vector
+    from .. import axis_display
+    from .cb_nodes import is_root_joint
+    sign = channel_sign(key, ob)
     if isinstance(ob, bpy.types.PoseBone):
         arm = ob.id_data
         world = arm.matrix_world @ ob.matrix
         basis = ob.matrix_basis
+        if axis_display.on() and is_root_joint(ob):
+            # Y-up: a root joint's Translate is armature space (cb_values._root_translate_shown), Maya axes
+            index, sign = axis_display.channel_map("LOC", MAIN_BY_KEY[key][3])
+            axis = Vector((0.0, 0.0, 0.0))
+            axis[index] = sign
+            return world.translation.copy(), arm.matrix_world.to_3x3() @ axis
     else:
         world, basis = ob.matrix_world, ob.matrix_basis
     try:
@@ -95,7 +104,7 @@ def node_axes(ob, key):
     except ValueError:
         return None
     axis = Vector((0.0, 0.0, 0.0))
-    axis[index] = 1.0
+    axis[index] = sign       # Y-up: Translate Z moves along -Blender Y
     return world.translation.copy(), parent @ axis
 
 
@@ -126,7 +135,7 @@ def rotate_delta(dx, dy):
 def slider_apply(starts, dx, speed=1.0, ctrl=False, shift=False, hyperbolic=False):
     """starts: {(ob, key): start value}. Sets each to start + delta."""
     for (ob, key), start in starts.items():
-        kind = channel_path(key)[2]
+        kind = channel_path(key, ob)[2]
         set_value(ob, key, drag_limit(ob, key, start + slider_delta(dx, kind, speed, ctrl, shift, hyperbolic)))
 
 
@@ -173,9 +182,9 @@ class ALLSET_OT_cb_virtual_slider(bpy.types.Operator):
         self._tool = _view3d_tool(context)
         region, rv3d = context.region, context.region_data
         for ob, key in pairs:
-            kind = channel_path(key)[2]
+            kind = channel_path(key, ob)[2]
             if key.startswith(MODEL_PREFIX):
-                descriptor = self._nodes[ob].descriptor(channel_path(key)[0], soft=True)
+                descriptor = self._nodes[ob].descriptor(channel_path(key, ob)[0], soft=True)
             else:
                 descriptor = attribute_edit.Field(entry_kind(ob, key), SLIDER_STEP[kind])
             self._drags[(ob, key)] = attribute_edit.Drag(self._starts[(ob, key)], descriptor)
@@ -276,7 +285,7 @@ class ALLSET_OT_cb_virtual_slider(bpy.types.Operator):
                                                       event.shift, prefs.cb_hyperbolic)
                         value = drag_limit(ob, key, value)
                     if key.startswith(MODEL_PREFIX):
-                        pending[ob][channel_path(key)[0]] = value
+                        pending[ob][channel_path(key, ob)[0]] = value
                     elif get_value(ob, key) != value:
                         set_value(ob, key, value)
                 for ob, params in pending.items():

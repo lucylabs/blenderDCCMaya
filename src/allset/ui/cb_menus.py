@@ -283,6 +283,8 @@ class ALLSET_OT_cb_rotate_order(bpy.types.Operator):
     bl_label = "Rotate Order"
     bl_options = {'REGISTER', 'UNDO'}
 
+    # Maya's rotate order; with Y-up display an object's Blender rotation_mode is that order with Y / Z swapped
+    # (axis_display.ORDER_M2B), joints keep their bone axes
     order: EnumProperty(name="Rotate Order", items=[(m, m, "") for m in
                                                     ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX')])
 
@@ -291,8 +293,10 @@ class ALLSET_OT_cb_rotate_order(bpy.types.Operator):
         return lead(context) is not None
 
     def execute(self, context):
+        from .. import axis_display
+        from .cb_keys import yup_node
         for node in targets(context):
-            node.rotation_mode = self.order
+            node.rotation_mode = (axis_display.blender_order(self.order) if yup_node(node) else self.order)
         return {'FINISHED'}
 
 

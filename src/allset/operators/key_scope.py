@@ -83,7 +83,7 @@ def _channel_filter(context, node):
             allowed.update((p, max(i, 0)) for p, i in cb.input_curve_paths(node, k))
             continue
         try:
-            path, idx, _kind = cb.channel_path(k)
+            path, idx, _kind = cb.channel_path(k, node)
         except KeyError:
             continue
         full = cb.full_path(node, path)

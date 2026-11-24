@@ -214,12 +214,15 @@ def _run_duplicate_special(context, v):
             if res != {'FINISHED'}:
                 break
         return res
+    from .. import axis_display
     k = _k(context)
     return bpy.ops.allset.duplicate_special(
         'EXEC_DEFAULT', geometry_type=v["geometry_type"].upper(), group_under=group,
-        # X / Y / Z = the copy's Translate / Rotate / Scale X / Y / Z in the Channel Box
-        translate=Vector(v["translate"]) * k, rotate=tuple(math.radians(a) for a in v["rotate"]),
-        scale=tuple(v["scale"]), copies=v["copies"],
+        # X / Y / Z = the copy's Translate / Rotate / Scale X / Y / Z in the Channel Box (Y-up display: Maya's axes,
+        # the operator takes Blender's)
+        translate=Vector(axis_display.from_maya(v["translate"], "LOC")) * k,
+        rotate=axis_display.from_maya([math.radians(a) for a in v["rotate"]], "ROT"),
+        scale=axis_display.from_maya(v["scale"], "SCALE"), copies=v["copies"],
         input_graph=False, input_connections=False)
 
 

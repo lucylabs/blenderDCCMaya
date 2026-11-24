@@ -20,7 +20,8 @@ from .maya_patches_view import (  # noqa: F401
     patch_view_keys_3)
 from .maya_patches_manip import (  # noqa: F401
     GIZMO_KEYMAPS, HOLD_KEYS, MMB_TOOLS, patch_active_handle, patch_component_slide, patch_hold_snap,
-    patch_in_view_mmb, patch_manip_ctrl, patch_manip_duplicate, patch_soft_select, patch_tap_hold_and_pivot)
+    patch_in_view_mmb, patch_manip_ctrl, patch_manip_duplicate, patch_soft_select, patch_tap_hold_and_pivot,
+    patch_yup_transform_axes)
 from .maya_patches_commands import (  # noqa: F401
     BLENDER_KEYS, CTRL_A_MODES, MM_KEYMAPS, TOOL_KEYS, TOOL_KEY_KEYMAPS, patch_attribute_editor, patch_blender_render,
     patch_concepts, patch_global_keys_4, patch_group, patch_joints, patch_key_batch, patch_key_batch_2,
@@ -109,6 +110,7 @@ PATCHES += (patch_graph_handles,)
 PATCHES += (patch_graph_tools,)
 PATCHES += (patch_numpad_digits,)
 PATCHES += (patch_attribute_edit,)
+PATCHES += (patch_yup_transform_axes,)
 
 
 def apply(data, blender_keys=()):

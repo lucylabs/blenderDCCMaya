@@ -106,7 +106,8 @@ def build(context, target, image):
     k = units.maya_unit(context.scene)
     ob = create.create(context, 'IMAGE_PLANE', create._maya_naming(context))
     ob.data = image
-    ob.rotation_mode = 'XYZ'
+    from .. import axis_display
+    ob.rotation_mode = axis_display.default_rotation_mode()       # Maya's rotate order xyz
     cam = bpy.data.objects.get(target["camera"]) if target["kind"] == 'CAMERA' else None
     if cam is not None:
         depth = min(CAMERA_DEPTH * k, cam.data.clip_end * 0.9)
@@ -127,7 +128,7 @@ def build(context, target, image):
     else:
         w = (image.size[0] if image is not None and image.size[0] else PIXELS_PER_UNIT) / PIXELS_PER_UNIT
         ob.location = target["loc"]
-        ob.rotation_euler = Quaternion(target["rot"]).to_euler('XYZ')
+        ob.rotation_euler = Quaternion(target["rot"]).to_euler(ob.rotation_mode)
         ob.empty_display_size = _plane_size(image, w * k)
     if target["key"]:
         ob[TAG] = target["key"]

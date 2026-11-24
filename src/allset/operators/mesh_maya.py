@@ -19,8 +19,16 @@ from mathutils import Matrix, Vector
 from .. import results
 from . import freeze, naming, units
 
-# Mirror Axis (scene axes, like the Channel Box) -> (axis index, sign)
+# Mirror Axis (scene axes, like the Channel Box) -> (axis index, sign); with the Y-up display the Channel Box axes are
+# Maya's (``mirror_axis``: Y = Blender Z, Z = Blender -Y)
 AXES = {"X": (0, 1.0), "Y": (1, 1.0), "Z": (2, 1.0)}
+
+
+def mirror_axis(axis):
+    """(Blender axis index, sign) of a Mirror Axis on the axes the Channel Box shows."""
+    from .. import axis_display
+    index, sign = axis_display.channel_map("LOC", AXES[axis][0])
+    return index, float(sign)
 
 
 def _mesh_selection(context):
@@ -55,7 +63,8 @@ def _bake_world(ob):
     ob.parent = None
     ob.matrix_parent_inverse = Matrix.Identity(4)
     ob.location = ob.delta_location = (0, 0, 0)
-    ob.rotation_mode = 'XYZ'
+    from .. import axis_display
+    ob.rotation_mode = axis_display.default_rotation_mode()       # Maya's rotate order xyz
     ob.rotation_euler = ob.delta_rotation_euler = (0, 0, 0)
     ob.scale = ob.delta_scale = (1, 1, 1)
     ob.data.transform(mw)
@@ -140,7 +149,7 @@ def separate(context, ob):
 
 def mirror_plane(ob, axis, position, offset, direction):
     """(point, receiving-side direction) in world space; ``offset`` in Blender units along the axis."""
-    index, sign = AXES[axis]
+    index, sign = mirror_axis(axis)
     n = Vector((0.0, 0.0, 0.0))
     n[index] = sign
     d = n if direction == 'POSITIVE' else -n
@@ -199,8 +208,9 @@ class ALLSET_OT_mirror(bpy.types.Operator):
     offset: FloatProperty(name="Offset", description="Plane offset along the axis (Maya units)", default=0.0,
                           precision=4)
     axis: EnumProperty(name="Mirror Axis", default='X',
-                       items=(('X', "X", "The scene's X axis"), ('Y', "Y", "The scene's Y axis"),
-                              ('Z', "Z", "The scene's Z axis (up)")))
+                       items=(('X', "X", "The scene's X axis"),
+                              ('Y', "Y", "The scene's Y axis (up with the Up Axis preference Y)"),
+                              ('Z', "Z", "The scene's Z axis (up with the Up Axis preference Z)")))
     direction: EnumProperty(name="Mirror Direction", default='NEGATIVE',
                             items=(('POSITIVE', "+", "The copy goes to the + side"),
                                    ('NEGATIVE', "-", "The copy goes to the - side")))

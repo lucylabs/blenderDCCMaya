@@ -193,13 +193,38 @@ def axes_of(context, otype, rv3d=None):
     return ident
 
 
-def _axis_rot(axis):
-    """Rotation taking local +Z to the frame axis ``axis``."""
+def _axis_rot(axis, yup=False):
+    """Rotation taking local +Z to the frame axis ``axis``; ``yup`` (Y-up display, ``yup_frame``): the frame's Y
+    handle points along -Y, Maya's +Z."""
     if axis == 'X':
         return Matrix.Rotation(1.5707963267948966, 3, 'Y')
     if axis == 'Y':
-        return Matrix.Rotation(-1.5707963267948966, 3, 'X')
+        return Matrix.Rotation(1.5707963267948966 if yup else -1.5707963267948966, 3, 'X')
     return Matrix.Identity(3)
+
+
+def _plane_rot(plane, yup=False):
+    """Turn of a plane handle's placement so it sits on the +Maya-Z side with Y-up display (a half turn keeping the
+    plane, mirroring its Y)."""
+    if yup and plane == 'XY':
+        return Matrix.Diagonal((1.0, -1.0, -1.0))
+    if yup and plane == 'YZ':
+        return Matrix.Diagonal((-1.0, -1.0, 1.0))
+    return Matrix.Identity(3)
+
+
+def yup_frame(context, otype):
+    """The manipulator's axes read as Maya's (Y-up display, axis_display): Blender Z is "y" (green), -Y is "z"
+    (blue). World, parent, cursor and object axes are object space; the view axes, bone axes (pose / armature edit
+    Local, Gimbal, Normal) and the component Normal frame keep their own letters."""
+    from .. import axis_display
+    if not axis_display.on() or otype == 'VIEW':
+        return False
+    if context.mode in ('POSE', 'EDIT_ARMATURE') and otype in ('LOCAL', 'GIMBAL', 'NORMAL'):
+        return False
+    if context.mode == 'EDIT_MESH' and otype == 'NORMAL':
+        return False
+    return True
 
 
 def _ring_rot(axes, axis):

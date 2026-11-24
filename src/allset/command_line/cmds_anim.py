@@ -95,7 +95,7 @@ def _range(t):
 
 
 def _internal_value(ob, key):
-    path, idx, kind = _cb().channel_path(key)
+    path, idx, kind = _cb().channel_path(key, ob)
     if kind == "VIS":
         return 1.0 if ob.hide_viewport else 0.0
     if kind == "CUSTOM":
@@ -113,7 +113,7 @@ def refresh(touched):
         if fc is None or not len(fc.keyframe_points):
             continue
         value = fc.evaluate(frame)
-        path, idx, kind = cb.channel_path(key)
+        path, idx, kind = cb.channel_path(key, ob)
         if kind == "VIS":
             ob.hide_viewport = value >= 0.5
         elif kind == "CUSTOM":
@@ -138,7 +138,7 @@ def insert_key(ob, key, frame, value=None, breakdown=False):
     """One Maya key on channel ``key`` at ``frame`` (``value`` in Maya units, None = the current value)."""
     from ..operators import anim_layers, graph_key_menu
     cb = _cb()
-    path, idx, kind = cb.channel_path(key)
+    path, idx, kind = cb.channel_path(key, ob)
     if kind == "CUSTOM" and isinstance(ob.get(key[len(cb.CUSTOM_PREFIX):]), str):
         return False
     keytype = 'BREAKDOWN' if breakdown else 'KEYFRAME'
@@ -147,7 +147,7 @@ def insert_key(ob, key, frame, value=None, breakdown=False):
         if value is not None or abs(frame - scene.frame_current) > EPS:
             raise RuntimeError(f"{ob.name} is in an animation layer: key it at the current time without -value")
         return bool(cb.keyframe(ob, key, keytype))
-    internal = _internal_value(ob, key) if value is None else to_internal(key, value)
+    internal = _internal_value(ob, key) if value is None else to_internal(key, value, ob)
     if not ob.keyframe_insert(path, index=idx, frame=frame, keytype=keytype):
         return False
     fc = cb.fcurve(ob, key)
@@ -261,13 +261,13 @@ def keyframe(*args, **kwargs):
         if kc:
             return sum(len(p) for *_x, p in groups)
         out = []
-        for _ob, key, _fc, pts in groups:
+        for ob, key, _fc, pts in groups:
             for kp in sorted(pts, key=lambda p: p.co.x):
                 row = []
                 if tc:
                     row.append(float(kp.co.x))
                 if vc or not tc:
-                    v = from_internal(key, kp.co.y)
+                    v = from_internal(key, kp.co.y, ob)
                     row.append(float(v) if not isinstance(v, bool) else float(v))
                 out += row
         return out or None
@@ -285,9 +285,9 @@ def keyframe(*args, **kwargs):
                 kp.handle_right.x += dx
             if vc is not None:
                 if relative:
-                    y = kp.co.y + to_internal(key, float(vc)) - to_internal(key, 0.0)
+                    y = kp.co.y + to_internal(key, float(vc), ob) - to_internal(key, 0.0, ob)
                 else:
-                    y = to_internal(key, float(vc))
+                    y = to_internal(key, float(vc), ob)
                 _move_value(kp, y)
         fc.update()
         changed += 1

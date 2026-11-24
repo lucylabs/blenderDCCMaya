@@ -14,7 +14,16 @@ uses to rebuild rotation curves.
 from mathutils import Euler, Quaternion
 
 EULER_MODES = frozenset({'XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX'})
-SHOWN_ORDER = 'XYZ'          # rotate order xyz by default, like Maya
+SHOWN_ORDER = 'XYZ'          # rotate order xyz by default, like Maya (Z-up display; see shown_order)
+
+
+def shown_order(node):
+    """Euler order a non-Euler node is shown in: Maya's xyz. With Y-up display an object's xyz is Blender 'XZY'
+    (axis_display); joints keep their bone axes."""
+    from . import axis_display
+    if axis_display.on() and getattr(node, "bone", None) is None:
+        return axis_display.default_rotation_mode()
+    return SHOWN_ORDER
 
 _shown = {}                  # node key -> last Euler shown / typed (radians)
 
@@ -63,7 +72,10 @@ def shown_euler(node):
     prev = _shown.get(_key(node))
     if prev is not None and _same(prev.to_quaternion(), q):
         return prev.copy()                       # the user's own numbers stay exactly as typed
-    e = euler_from(q, prev)
+    order = shown_order(node)
+    if prev is not None and prev.order != order:
+        prev = None                              # the display axes changed: start a fresh compat chain
+    e = euler_from(q, prev, order)
     _shown[_key(node)] = e.copy()
     return e
 
@@ -72,8 +84,9 @@ def set_component(node, index, value):
     """Type ``value`` (radians) into Rotate X / Y / Z of a non-Euler node; writes the quaternion."""
     e = shown_euler(node)
     e[index] = value
-    write_quaternion(node, Euler(e, SHOWN_ORDER).to_quaternion())
-    _shown[_key(node)] = Euler(e, SHOWN_ORDER)
+    order = shown_order(node)
+    write_quaternion(node, Euler(e, order).to_quaternion())
+    _shown[_key(node)] = Euler(e, order)
 
 
 def curve_path(node):

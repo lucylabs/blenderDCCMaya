@@ -395,9 +395,11 @@ def place_handle(handle, ob, index, pivot):
     values = xforms(ob.data).get(index, IDENTITY)
     handle[CHAR] = index
     handle[PIVOT] = list(pivot)
-    handle.rotation_mode = 'XYZ'
+    from .. import axis_display
+    mode = axis_display.default_rotation_mode()        # the handle reads Maya's rotate order xyz (values stay XYZ)
+    handle.rotation_mode = mode
     handle.location = Vector(pivot) + Vector(values[0:3])
-    handle.rotation_euler = Euler(values[3:6], 'XYZ')
+    handle.rotation_euler = Euler(values[3:6], 'XYZ').to_matrix().to_euler(mode)
     handle.scale = values[6:9]
     _written[handle.as_pointer()] = _key(handle)
 
@@ -413,7 +415,9 @@ def write_back(handle):
     _written[handle.as_pointer()] = key
     pivot = list(handle.get(PIVOT, (0.0, 0.0, 0.0)))
     loc = handle.location
-    rot = handle.rotation_euler if handle.rotation_mode == 'XYZ' else handle.matrix_basis.to_euler('XYZ')
+    rot = (handle.rotation_euler if handle.rotation_mode == 'XYZ'
+           else handle.rotation_euler.to_matrix().to_euler('XYZ') if len(handle.rotation_mode) == 3
+           else handle.matrix_basis.to_euler('XYZ'))
     values = (loc[0] - pivot[0], loc[1] - pivot[1], loc[2] - pivot[2], rot[0], rot[1], rot[2], *handle.scale)
     set_xform(ob.data, int(handle[CHAR]), values)
     sync(ob)

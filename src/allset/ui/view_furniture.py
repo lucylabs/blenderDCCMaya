@@ -13,8 +13,9 @@ global like Maya's HUD / ViewCube preferences (add-on preferences ``maya_viewcub
 ``maya_camera_names``, ``maya_view_axis``). ``view_navigation`` = 'BLENDER' (#209) shows Blender's navigation gizmo
 in those views instead of the ViewCube.
 
-The triad shows Blender's axes (Z up): Maya's Y-up cannot be had and the
-letters have to match the Channel Box channels. The camera labels are Maya's camera names with Maya's
+The triad shows the axes the Channel Box shows (axis_display): with the Up Axis preference Y (default) it is
+Maya's Y-up triad ("y" up and green, "z" towards the front view = Blender -Y, blue); with Z it shows Blender's
+axes. The camera labels are Maya's camera names with Maya's
 Y-up view direction ("top -Y", "front -Z"): they name Maya's cameras, not axes.
 
 Code: view_furniture_geometry (sizes, projection, hit tests), view_furniture_state (Maya views, navigation

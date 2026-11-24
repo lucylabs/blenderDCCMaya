@@ -11,8 +11,9 @@ origin), read by edit-mode transforms and sculpt.
 - ``apply`` writes it to meshes in edit mode; a depsgraph handler applies it to meshes
   entering edit mode and reads back Blender's own header mirror buttons, so the two
   never disagree.
-- Axis names are Maya's = Blender's (X = X, Y = Y, Z = Z, like the Channel Box), not
-  swapped for Y-up. World = the local axis closest to that world axis;
+- Axis names are the Channel Box's: Blender's with the Up Axis preference Z, Maya's with Y
+  (axis_display: Y = Blender Z, Z = Blender Y, for the world and an object's own axes alike;
+  ``blender_index`` / ``shown_axis``). World = the local axis closest to that world axis;
   Blender mirrors through the object origin, so World matches Maya only when the origin
   lies on the world plane (``world_fit`` warns otherwise).
 """
@@ -104,9 +105,21 @@ def _closest_local(matrix, world_axis):
     return best, best_cos
 
 
+def blender_index(axis):
+    """Blender axis index (0-2) of a shown symmetry axis letter (Y-up display: Y -> 2, Z -> 1)."""
+    from .. import axis_display
+    return axis_display.channel_map("LOC", AXES.index(axis))[0]
+
+
+def shown_axis(index):
+    """The symmetry axis letter shown for Blender axis ``index``."""
+    from .. import axis_display
+    return AXES[axis_display.maya_index("LOC", index)[0]]
+
+
 def local_axis(ob, sym):
     """Index (0-2) of the mesh axis Blender should mirror for this object."""
-    w = AXES.index(sym.axis)
+    w = blender_index(sym.axis)
     if sym.about == 'WORLD':
         return _closest_local(ob.matrix_world, w)[0]
     return w
@@ -115,7 +128,7 @@ def local_axis(ob, sym):
 def world_fit(ob, sym):
     """True when Blender's local mirror equals Maya's world symmetry for ``ob``:
     the mirror axis is parallel to the world axis and the origin lies on the world plane."""
-    w = AXES.index(sym.axis)
+    w = blender_index(sym.axis)
     _i, cos = _closest_local(ob.matrix_world, w)
     return cos > 1 - _EPS and abs(ob.matrix_world.translation[w]) < _EPS
 
@@ -158,14 +171,14 @@ def pull(sym, ob):
     i = on_axes[0]
     if have[3]:
         sym.about = 'TOPOLOGY'
-        sym.axis = AXES[i]
+        sym.axis = shown_axis(i)
     elif sym.about == 'WORLD':
         m = ob.matrix_world.to_3x3()
         col = m.col[i]
-        sym.axis = AXES[max(range(3), key=lambda k: abs(col[k]))]
+        sym.axis = shown_axis(max(range(3), key=lambda k: abs(col[k])))
     else:
         sym.about = 'OBJECT'
-        sym.axis = AXES[i]
+        sym.axis = shown_axis(i)
     sym.on = True
     sym.last = mode_of(sym)
     return True

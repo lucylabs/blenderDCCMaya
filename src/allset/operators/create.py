@@ -19,7 +19,7 @@ import bpy
 from bpy.props import EnumProperty
 
 from .. import compat, results
-from . import film_fit, naming, prim_history, units
+from . import film_fit, naming, prim_history, scene_axes, units
 from .. import i18n
 
 HALF_PI = math.pi / 2
@@ -142,6 +142,7 @@ def create(context, kind, maya_naming=True, overrides=None):
     add = getattr(getattr(bpy.ops, mod), name)
     add(**compat.primitive_add_args(add, kw))
     ob = context.view_layer.objects.active
+    scene_axes.new_object(ob)        # Y-up display: Maya's rotate order xyz (Blender 'XZY'); joints keep theirs
     _scale_data(ob, k)
     if maya_naming:
         naming.apply_maya_name(ob, base, rename_data=kind not in NO_SHAPE_NAME)
@@ -170,6 +171,7 @@ def _aim_rig(cam, up, k):
     def node(suffix, location, size):
         ob = bpy.data.objects.new(f"{cam.name}_{suffix}", None)
         ob.location, ob.empty_display_size = location, size
+        scene_axes.new_object(ob)
         cam.users_collection[0].objects.link(ob)
         return ob
 

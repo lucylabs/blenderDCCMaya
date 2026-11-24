@@ -850,6 +850,8 @@ class ALLSET_OT_deformer(bpy.types.Operator):
         from . import option_windows
         window = next((w for w in option_windows.WINDOWS if w.match == (self.bl_idname, {"kind": self.kind})), None)
         values = option_windows.saved(window.key) if window is not None else None
+        if values is not None:
+            values = window.to_scene(values)        # Y-up display: the shown Maya axes -> Blender's
         try:
             create(context, self.kind, values)
         except RuntimeError as ex:

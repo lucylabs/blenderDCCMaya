@@ -10,7 +10,8 @@ import types
 import bpy
 from mathutils import Matrix, Vector
 
-from .cmds_shim import _from_bu, _from_rad, _view_layer
+from .. import axis_display
+from .cmds_shim import _from_bu, _from_rad, _view_layer, matrix_to_maya
 
 NODES = "allset_cmds_nodes"          # object ID property: Maya constraint nodes {name: {type, targets, ...}}
 JOINT_RADIUS = "allset_radius"       # bone ID property: Maya joint radius (default 1)
@@ -161,9 +162,11 @@ def maya_euler(m3, order='XYZ'):
 
 
 def _channel_values(ob, m):
-    """{key: Maya value} of the local matrix ``m`` (BU)."""
+    """{key: Maya value} of the local matrix ``m`` (BU, Blender axes), in Maya's axes (``matrix_to_maya``) and
+    ``ob``'s Maya rotate order."""
+    m = matrix_to_maya(m)
     t, _q, s = m.decompose()
-    order = ob.rotation_mode if ob.rotation_mode in ('XYZ', 'YZX', 'ZXY', 'XZY', 'YXZ', 'ZYX') else 'XYZ'
+    order = (axis_display.maya_order(ob.rotation_mode) or "xyz").upper()
     e = maya_euler(m.to_3x3().normalized(), order)
     out = {}
     for i, a in enumerate("xyz"):

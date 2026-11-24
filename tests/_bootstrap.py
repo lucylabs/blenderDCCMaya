@@ -2,7 +2,9 @@
 
     blender -b --factory-startup --python tests/_bootstrap.py -- <test_file.py> <result.json>
 
-Enables the extension unless the test module sets ``AUTO_ENABLE = False``,
+Enables the extension unless the test module sets ``AUTO_ENABLE = False``
+(with Up Axis 'Z' applied, upstream behaviour, unless the module sets
+``UP_AXIS = 'Y'``: kit.UP_AXIS / kit.set_up_axis),
 runs each top-level ``test_*`` function in definition order and writes
 ``[{"name", "ok", "error"}]`` to the result file; a test that raises
 ``kit.Skip`` (something this machine or clone lacks) is ``{"name", "ok": True,
@@ -28,6 +30,7 @@ def main():
         spec = importlib.util.spec_from_file_location(test_path.stem, test_path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
+        kit.UP_AXIS = getattr(mod, "UP_AXIS", 'Z')   # Blender axes (upstream) unless the module opts in to Y-up
         if getattr(mod, "AUTO_ENABLE", True):
             kit.enable()
         tests = [(n, f) for n, f in vars(mod).items() if n.startswith("test_") and callable(f)]

@@ -77,10 +77,10 @@ class ALLSET_OT_quad_draw_pick_seam(bpy.types.Operator):
                 _redraw(ctx)
                 if event.type=='LEFTMOUSE' and event.value=='PRESS' and picked:
                     reference,edge,_points=picked
-                    try:quad_draw_reference.bind(ctx,reference,edge,'XYZ'.index(ctx.scene.allset_symmetry.axis),ctx.scene.allset_symmetry.allow_partial)
+                    from . import symmetry
+                    try:quad_draw_reference.bind(ctx,reference,edge,symmetry.blender_index(ctx.scene.allset_symmetry.axis),ctx.scene.allset_symmetry.allow_partial)
                     except quad_draw_symmetry.SymmetryError as ex:
                         self.report({'WARNING'},str(ex));return {'RUNNING_MODAL'}
-                    from . import symmetry
                     sym=symmetry.state(ctx.scene);sym.on=True;sym.about='TOPOLOGY';sym.last='TOPOLOGY';symmetry.apply(sym,[ob])
                     _geometry_reset(None);results.result(self, 'Reference seam bound: '+reference.name)
                     return self._end(ctx,{'FINISHED'})

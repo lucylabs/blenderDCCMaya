@@ -188,7 +188,7 @@ def chan(node, key):
             return None
     elif key not in cb.MAIN_BY_KEY:
         return None
-    path, idx, _kind = cb.channel_path(key)
+    path, idx, _kind = cb.channel_path(key, node)
     full = cb.full_path(node, path)
     if full is None:
         return None
@@ -196,7 +196,14 @@ def chan(node, key):
 
 
 def raw_value(node, key):
+    """The Blender value a driver variable reads (SDK curve x / y stay in these numbers)."""
     return chan(node, key).get()
+
+
+def shown_value(node, key):
+    """``raw_value`` as the Channel Box shows it (Y-up display: Translate Z / Rotate Z are the negated Blender Y)."""
+    from ..ui.cb_keys import channel_sign
+    return raw_value(node, key) * channel_sign(key, node)
 
 
 def set_raw_value(node, key, value):

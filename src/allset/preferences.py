@@ -492,6 +492,21 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
         default=True, update=_update_dock_colors)
     maya_view_axis: bpy.props.BoolProperty(
         name="View Axis", description="Maya axis triad in the bottom left of the view", default=True)
+
+    # DCC Workflows fork: Maya's Y-up in everything the artist reads or types (axis_display.py). The scene data
+    # stays Blender's Z-up; Translate Y is up, Rotate Y spins about up, the triad / manipulator show Y up.
+    @_quiet
+    def _update_up_axis(self, context):
+        apply_up_axis(self)
+        _redraw_all(context)
+
+    display_up_axis: bpy.props.EnumProperty(
+        name="Up Axis",
+        items=(('Y', "Y (Maya)", "Show and type Maya's axes: Y is up, Z points towards the front view. The scene "
+                                 "data stays Blender's Z-up"),
+               ('Z', "Z (Blender)", "Show Blender's axes: Z is up")),
+        default='Y', update=_update_up_axis,
+        description="World Coordinate System up axis the Channel Box, manipulators, triad and commands use")
     # Maya Heads Up Display lines in the bottom right of the view (ui/view_furniture.hud_lines), off like Maya's
     maya_hud_current_frame: bpy.props.BoolProperty(
         name="Current Frame", description="Heads Up Display: the current frame in the bottom right of the view")
@@ -868,6 +883,7 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
         row.prop(self, "view_navigation", text="")
         row.prop(self, "maya_camera_names")
         row.prop(self, "maya_view_axis")
+        row.prop(self, "display_up_axis")
         row.prop(self, "maya_selection_wire")
         row.prop(self, "maya_component_colors")
         row = box.row()
@@ -1063,9 +1079,29 @@ def restore_backup():
     return done
 
 
+def apply_up_axis(prefs=None):
+    """Push the Up Axis preference into axis_display and drop what was cached in the other axes."""
+    from . import axis_display, rotation_display
+    if prefs is None:
+        addon = bpy.context.preferences.addons.get(__package__)
+        prefs = addon.preferences if addon else None
+    axis_display.set_on(prefs is None or getattr(prefs, "display_up_axis", 'Y') == 'Y')
+    rotation_display.forget()
+    for hook in UP_AXIS_HOOKS:
+        try:
+            hook()
+        except Exception as ex:          # a cache reset must never break the preference
+            print(f"DCC Workflows: up axis hook {hook!r} failed: {ex}")
+
+
+# Called after the Up Axis changes (caches keyed by axis: graph channel names, ...).
+UP_AXIS_HOOKS = []
+
+
 def register():
     _register_classes()
     restore_backup()
+    apply_up_axis()
 
 
 def unregister():

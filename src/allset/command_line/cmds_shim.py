@@ -4,8 +4,9 @@
 Re-implemented from Maya's documented command behaviour (flag long/short
 names, return values and Maya's results) — no Maya code. Numbers are in the
 scene's display units like Maya's current linear unit (cm by default) and angles in degrees (radians if
-the scene's rotation unit is radians). Attribute names match the Channel Box (``ui/cb_keys.py`` MAIN). Channel
-numbers are Blender's axes as they are (the Channel Box's convention); Maya's Y-up is not converted.
+the scene's rotation unit is radians). Attribute names match the Channel Box (``ui/cb_keys.py`` MAIN). Axes follow the
+Channel Box: with the Y-up display (``axis_display``) every number read or typed is in Maya's axes (translateY =
+Blender Z, translateZ = -Blender Y, matrices conjugated by ``YUP``); with Z-up they are Blender's as they are.
 
 Supported: ls, select, move, rotate, scale, setAttr, getAttr, addAttr, xform, polyCube, polySphere, polyCylinder,
 polyPlane, delete, rename, objExists, listRelatives, parent, group, duplicate, spaceLocator (``cmds_dag.py``),
@@ -21,6 +22,7 @@ import re
 import bpy
 from mathutils import Matrix, Vector
 
+from .. import axis_display as _axes
 from ..operators import units as _units
 
 __all__ = ["ls", "select", "move", "rotate", "scale", "setAttr", "getAttr", "addAttr", "xform",
@@ -66,6 +68,40 @@ def _to_rad(v):
 
 def _from_rad(v):
     return math.degrees(v) if _degrees() else v
+
+
+# --- Y-up display (axis_display): Maya axes in, Blender axes stored ----------------------------------------------
+
+YUP = Matrix.Rotation(math.pi / 2, 4, 'X')     # change of basis: blender = YUP @ maya
+YUP_INV = YUP.inverted()
+
+
+def to_maya(v, kind="LOC"):
+    """Blender (x, y, z) -> the Maya-axis numbers a command shows (as is with Z-up)."""
+    return list(_axes.to_maya(tuple(v), kind))
+
+
+def from_maya(v, kind="LOC"):
+    """Maya-axis numbers a command was given -> Blender (x, y, z) (as is with Z-up)."""
+    return Vector(_axes.from_maya(tuple(v), kind))
+
+
+def matrix_to_maya(m):
+    """A Blender matrix as Maya's (C^-1 M C with the Y-up display)."""
+    return YUP_INV @ m @ YUP if _axes.on() else m.copy()
+
+
+def matrix_from_maya(m):
+    return YUP @ m @ YUP_INV if _axes.on() else m.copy()
+
+
+def new_rotation_mode(ob):
+    """A node a command makes rotates in Maya's default order xyz (Y-up display: Blender 'XZY')."""
+    mode = _axes.default_rotation_mode()
+    if _axes.on() and getattr(ob, "rotation_mode", None) in ROTATE_ORDERS and ob.rotation_mode != mode:
+        rot = ob.rotation_euler.to_matrix()
+        ob.rotation_mode = mode
+        ob.rotation_euler = rot.to_euler(mode)     # the same rotation (a level camera's rx 90 stays rx 90)
 
 
 class _Flags:
@@ -354,7 +390,7 @@ def move(*args, **kwargs):
     os_ = f.get("objectSpace", "os", False)
     f.done()
     values, names = _split_values(args)
-    v = Vector([_to_bu(x) for x in values])
+    v = from_maya([_to_bu(x) for x in values])
     for ob in _objects(names):
         if os_ and relative:      # along the object's own axes (its rotate), in its parent's units
             ob.location = ob.location + ob.rotation_euler.to_matrix() @ v
@@ -373,7 +409,7 @@ def rotate(*args, **kwargs):
     f.get("objectSpace", "os", True)
     f.done()
     values, names = _split_values(args)
-    rad = [_to_rad(x) for x in values]
+    rad = from_maya([_to_rad(x) for x in values], "ROT")
     for ob in _objects(names):
         for i in range(3):
             ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
@@ -386,6 +422,7 @@ def scale(*args, **kwargs):
     f.get("absolute", "a", True)
     f.done()
     values, names = _split_values(args)
+    values = from_maya(values, "SCALE")
     for ob in _objects(names):
         for i in range(3):
             ob.scale[i] = ob.scale[i] * values[i] if relative else values[i]
@@ -426,8 +463,9 @@ def set_maya_world(ob, m):
 
 def _flat_matrix(m):
     """The 16 numbers of a Maya matrix: row-major with the translation in the last row (= Blender's columns), lengths in Maya
-    units."""
+    units, Maya's axes (``matrix_to_maya``)."""
     k = linear_factor()
+    m = matrix_to_maya(m)
     return [m[i][j] / k if (i < 3 and j == 3) else m[i][j] for j in range(4) for i in range(4)]
 
 
@@ -439,12 +477,13 @@ def _matrix_from_maya(values):
     m = Matrix([[v[j * 4 + i] for j in range(4)] for i in range(4)])
     for i in range(3):
         m[i][3] *= k
-    return m
+    return matrix_from_maya(m)
 
 
 def _euler_deg(ob, m):
-    order = ob.rotation_mode if ob.rotation_mode in ROTATE_ORDERS else 'XYZ'
-    return [_from_rad(a) for a in m.to_3x3().normalized().to_euler(order)]
+    """Maya rotate values (degrees) of the Blender matrix ``m`` in ``ob``'s rotate order."""
+    order = ob.rotation_mode if ob.rotation_mode in ROTATE_ORDERS else _axes.default_rotation_mode()
+    return [_from_rad(a) for a in to_maya(m.to_3x3().normalized().to_euler(order), "ROT")]
 
 
 def _corners(ob):
@@ -458,7 +497,7 @@ def _corners(ob):
 
 def bounding_box(ob):
     """World bounding box of ``ob`` and everything under it, Maya units (xmin ymin zmin xmax ymax zmax)."""
-    pts = [p for o in [ob, *ob.children_recursive] for p in _corners(o)]
+    pts = [to_maya(p) for o in [ob, *ob.children_recursive] for p in _corners(o)]
     k = linear_factor()
     return [min(p[i] for p in pts) / k for i in range(3)] + [max(p[i] for p in pts) / k for i in range(3)]
 
@@ -466,7 +505,7 @@ def bounding_box(ob):
 def pivot_object_space(ob):
     """Maya rotate pivot in object space: the pivot offset through the inverse rotate / scale."""
     lin = ob.matrix_basis.to_3x3()
-    return [_from_bu(x) for x in lin.inverted_safe() @ Vector(ob.delta_location)]
+    return [_from_bu(x) for x in to_maya(lin.inverted_safe() @ Vector(ob.delta_location))]
 
 
 def xform(*args, **kwargs):
@@ -498,24 +537,24 @@ def xform(*args, **kwargs):
         if bb:
             return bounding_box(ob)
         if rp or sp:
-            return [_from_bu(x) for x in ob.matrix_world.translation] if ws else pivot_object_space(ob)
+            return [_from_bu(x) for x in to_maya(ob.matrix_world.translation)] if ws else pivot_object_space(ob)
         if piv:
-            p = [_from_bu(x) for x in ob.matrix_world.translation] if ws else pivot_object_space(ob)
+            p = [_from_bu(x) for x in to_maya(ob.matrix_world.translation)] if ws else pivot_object_space(ob)
             return p + p   # the kit has one pivot for rotate and scale
         if t:
             loc = maya_world(ob).translation if ws else ob.location
-            return [_from_bu(x) for x in loc]
+            return [_from_bu(x) for x in to_maya(loc)]
         if ro:
-            return _euler_deg(ob, maya_world(ob)) if ws else [_from_rad(x) for x in ob.rotation_euler]
+            return _euler_deg(ob, maya_world(ob)) if ws else [_from_rad(x) for x in to_maya(ob.rotation_euler, "ROT")]
         if s:
-            return list(maya_world(ob).to_scale()) if ws else list(ob.scale)
+            return to_maya(maya_world(ob).to_scale() if ws else ob.scale, "SCALE")
         if sh:
             return [0.0, 0.0, 0.0]
         raise TypeError("xform -query needs -translation, -rotation, -scale, -matrix, -boundingBox or a pivot flag")
     from ..operators import freeze, pivot
     for ob in obs:
         if piv is not None:
-            p = Vector([_to_bu(x) for x in piv])
+            p = from_maya([_to_bu(x) for x in piv])
             pivot.match_pivot(ob, p if ws else maya_world(ob) @ p)
         if cp:
             freeze.center_pivot(bpy.context, [ob])
@@ -526,7 +565,7 @@ def xform(*args, **kwargs):
             else:
                 ob.matrix_basis = Matrix.Translation(Vector(ob.delta_location)) @ mat
         if t is not None:
-            v = Vector([_to_bu(x) for x in t])
+            v = from_maya([_to_bu(x) for x in t])
             if ws:
                 bpy.context.view_layer.update()
                 mw = maya_world(ob)
@@ -535,12 +574,13 @@ def xform(*args, **kwargs):
             else:
                 ob.location = ob.location + v if relative else v
         if ro is not None:
+            rad = from_maya([_to_rad(x) for x in ro], "ROT")
             for i in range(3):
-                r = _to_rad(ro[i])
-                ob.rotation_euler[i] = ob.rotation_euler[i] + r if relative else r
+                ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
         if s is not None:
+            sc = from_maya(s, "SCALE")
             for i in range(3):
-                ob.scale[i] = ob.scale[i] * s[i] if relative else s[i]
+                ob.scale[i] = ob.scale[i] * sc[i] if relative else sc[i]
         bpy.context.view_layer.update()
     return None
 
@@ -555,8 +595,21 @@ _SCALAR = {"translateX": "tx", "translateY": "ty", "translateZ": "tz",
            "rotateX": "rx", "rotateY": "ry", "rotateZ": "rz",
            "scaleX": "sx", "scaleY": "sy", "scaleZ": "sz", "visibility": "v",
            **{k: k for k in ("tx", "ty", "tz", "rx", "ry", "rz", "sx", "sy", "sz", "v")}}
-# Maya rotateOrder enum (xyz yzx zxy xzy yxz zyx) = Blender's Euler modes of the same names
+# Maya rotateOrder enum (xyz yzx zxy xzy yxz zyx) = Blender's Euler modes of the same names (Z-up display; with the
+# Y-up display the Blender mode is the Maya order with Y and Z swapped: ``axis_display.ORDER_M2B``)
 ROTATE_ORDERS = ('XYZ', 'YZX', 'ZXY', 'XZY', 'YXZ', 'ZYX')
+MAYA_ORDERS = ("xyz", "yzx", "zxy", "xzy", "yxz", "zyx")
+
+
+def rotate_order_index(ob):
+    """Maya rotateOrder enum value of ``ob`` (0 = xyz for quaternion / axis-angle)."""
+    maya = _axes.maya_order(ob.rotation_mode)
+    return MAYA_ORDERS.index(maya) if maya in MAYA_ORDERS else 0
+
+
+def rotation_mode_of(index):
+    """Blender rotation mode for Maya rotateOrder enum value ``index``."""
+    return _axes.blender_order(MAYA_ORDERS[int(index)])
 
 
 def _split_attr(attr):
@@ -569,6 +622,11 @@ def _split_attr(attr):
 def _cb():
     from ..ui import channel_box
     return channel_box
+
+
+def _sign(key, ob=None):
+    from ..ui.cb_keys import channel_sign
+    return channel_sign(key, ob)
 
 
 def channel_keys(ob, name):
@@ -584,24 +642,27 @@ def channel_keys(ob, name):
     return None
 
 
-def to_internal(key, value):
-    """Maya value of channel ``key`` -> the value Blender stores (property / F-curve)."""
-    kind = _cb().channel_path(key)[2]
+def to_internal(key, value, ob=None):
+    """Maya value of channel ``key`` -> the value Blender stores (property / F-curve; Y-up display: with the sign
+    of ``channel_sign``, ``ob`` the node or None for an object)."""
+    kind = _cb().channel_path(key, ob)[2]
+    sign = _sign(key, ob)
     if kind == "LOC":
-        return _to_bu(value)
+        return _to_bu(value) * sign
     if kind == "ROT":
-        return _to_rad(value)
+        return _to_rad(value) * sign
     if kind == "VIS":
         return 0.0 if value else 1.0          # hide_viewport
     return value
 
 
-def from_internal(key, value):
-    kind = _cb().channel_path(key)[2]
+def from_internal(key, value, ob=None):
+    kind = _cb().channel_path(key, ob)[2]
+    sign = _sign(key, ob)
     if kind == "LOC":
-        return _from_bu(value)
+        return _from_bu(value) * sign
     if kind == "ROT":
-        return _from_rad(value)
+        return _from_rad(value) * sign
     if kind == "VIS":
         return value < 0.5
     return value
@@ -611,10 +672,10 @@ def _get_key(ob, key, time=None):
     if time is not None:
         fc = _cb().fcurve(ob, key)
         if fc is not None:
-            v = from_internal(key, fc.evaluate(float(time)))
+            v = from_internal(key, fc.evaluate(float(time)), ob)
             return v if not key.startswith(_cb().CUSTOM_PREFIX) else type(_cb().get_value(ob, key))(v)
     value = _cb().get_value(ob, key)
-    kind = _cb().channel_path(key)[2]
+    kind = _cb().channel_path(key, ob)[2]
     if kind == "LOC":
         return _from_bu(value)
     if kind == "ROT":
@@ -623,7 +684,7 @@ def _get_key(ob, key, time=None):
 
 
 def _set_key(ob, key, value):
-    kind = _cb().channel_path(key)[2]
+    kind = _cb().channel_path(key, ob)[2]
     if kind == "LOC":
         value = _to_bu(value)
     elif kind == "ROT":
@@ -689,7 +750,7 @@ def getAttr(attr, **kwargs):
         bpy.context.view_layer.update()
         return "matrix" if typ else _flat_matrix(maya_world(ob) if _MATRIX_ATTRS[name] else maya_local(ob))
     if name in ("rotateOrder", "ro"):
-        return "enum" if typ else (ROTATE_ORDERS.index(ob.rotation_mode) if ob.rotation_mode in ROTATE_ORDERS else 0)
+        return "enum" if typ else rotate_order_index(ob)
     if name in ("inheritsTransform", "it"):
         return "bool" if typ else True
     if keys is None:
@@ -720,7 +781,7 @@ def setAttr(attr, *values, **kwargs):
         v = list(_flatten(values))
         if v:
             euler = tuple(ob.rotation_euler)
-            ob.rotation_mode = ROTATE_ORDERS[int(v[0])]
+            ob.rotation_mode = rotation_mode_of(v[0])
             ob.rotation_euler = euler       # Maya keeps the rotate values (Blender would convert them)
         return None
     if keys is None and (lock is not None or keyable is not None or in_cb is not None):
@@ -831,6 +892,7 @@ def _primitive(cmd, kwargs):
     ch = f.get("constructionHistory", "ch", True)
     f.done()
     ob = prim_history.create_object(bpy.context, kind, values)
+    new_rotation_mode(ob)
     node = prim_history.node_dict(prim_history.owner_of(ob))["name"]
     if name:
         # Maya: -n pCube with pCube1 present = pCube / pCubeShape; -n pCube1 taken -> pCube2 / pCube2Shape

@@ -19,8 +19,9 @@ def _aim_like(op_name):
     def run(context, v):
         up = Vector(v["world_up_vector"])
         if v["world_up_type"] == "Vector" and (up.length < 1e-9 or (up.normalized() - Vector((0, 0, 1))).length > 1e-6):
-            raise RuntimeError("The kit turns the up vector towards the scene up only: World up vector must be 0 0 1 "
-                               "(the scene's Z, up)")
+            shown = "0 1 0 (the scene's Y, up)" if scene_axes.yup() else "0 0 1 (the scene's Z, up)"
+            raise RuntimeError("The kit turns the up vector towards the scene up only: World up vector must be "
+                               + shown)
         return getattr(bpy.ops.allset, op_name)(
             'EXEC_DEFAULT', weight=v["weight"], aim_vector=v["aim_vector"], up_vector=v["up_vector"],
             world_up_type=v["world_up_type"])
@@ -31,7 +32,7 @@ def _aim_fields():
     return [F("aim_vector", "Aim vector:", "vec3", (1.0, 0.0, 0.0)),
             F("up_vector", "Up vector:", "vec3", (0.0, 0.0, 1.0)),      # the object's own Z (#453)
             F("world_up_type", "World up type:", "enum", "Vector", items=WORLD_UP),
-            # a world direction in scene axes (default 0 0 1 = the scene's up)
+            # a world direction in scene axes (default 0 0 1 = the scene's up; 0 1 0 with the Y-up display)
             F("world_up_vector", "World up vector:", "vec3", (0.0, 0.0, 1.0), old=scene_axes.old_vector),
             F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)]
 
@@ -76,7 +77,8 @@ WINDOWS = [
            ("allset.modify_constraint_axes", {}),
            [F("x", "Constrain:", "bool", True, text="X"), F("y", "", "bool", True, text="Y"),
             F("z", "", "bool", True, text="Z"), F("maintain_offset", "", "bool", False, text="Maintain offset")],
-           _run_axes, paths=("Constrain/Modify Constrained Axis...",)),
+           _run_axes, paths=("Constrain/Modify Constrained Axis...",),
+           yup_axes=lambda v, _shown: scene_axes.old_swap(v, "y", "z")),      # Channel Box axes (Y-up: Maya's)
     # Substitute Geometry Options
     Window("substitute_geometry", "Substitute Geometry Options", "Substitute Geometry",
            ("allset.substitute_geometry", {}),

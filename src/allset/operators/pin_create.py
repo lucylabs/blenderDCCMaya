@@ -11,7 +11,7 @@ import numpy as np
 from bpy.props import BoolProperty, EnumProperty
 
 from .. import results, undo_steps
-from . import deformers, units
+from . import deformers, scene_axes, units
 from .pin_geometry import Geo
 from .pin_update import (AXES, AXIS_ITEMS, ENVELOPE, GEOM, INPUT, INPUT_MATRIX, KIND, MODE, NODE, OFFSET, OFFSET_O,
                          OFFSET_T, OWNER, UV, _rescan, helpers, update)
@@ -61,7 +61,7 @@ def _empty(context, name, like, display='PLAIN_AXES', size=None):
     ob.empty_display_type = display
     ob.empty_display_size = units.maya_unit(context.scene) if size is None else size
     _link_like(ob, like, context)
-    return ob
+    return scene_axes.new_object(ob)
 
 
 def _clear_channels(ob):
@@ -78,6 +78,7 @@ def _pin_output(context, kind, node, i, owner, geom, props):
     h = bpy.data.objects.new(f"{node}Output{i}", None)
     h.empty_display_size = 0.0
     h.hide_viewport = h.hide_render = h.hide_select = True
+    scene_axes.new_object(h)
     h[KIND], h[NODE], h[OWNER], h[GEOM] = kind, node, owner, geom
     for k, v in props.items():
         h[k] = v

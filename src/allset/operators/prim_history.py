@@ -16,7 +16,7 @@ import hashlib
 import bpy
 
 from .. import compat
-from . import naming, prim_shapes, units
+from . import naming, prim_shapes, scene_axes, units
 
 KEY = "allset_history"        # the node, on the shape data or the group empty
 PART = "allset_history_part"  # nurbsSquare / nurbsCube part index, on the part objects
@@ -87,7 +87,8 @@ def attrs(owner):
 
 # The node keeps Axis / Pivot / Normal / Center in the Y-up frame its shapes are built in (Y up). The Channel Box
 # and the Attribute Editor show them on the scene's axes, like the Create option windows (#454): shown name ->
-# (stored name, sign); shown (x, y, z) = stored (x, -z, y) (scene_axes.from_yup).
+# (stored name, sign); shown (x, y, z) = stored (x, -z, y) (scene_axes.from_yup). With the Y-up display the shown axes
+# are Maya's: the node's own values are shown as they are.
 SCENE_VIEW = {f"{base}{shown}": (f"{base}{stored}", sign)
               for base in ("axis", "pivot", "normal", "center")
               for shown, stored, sign in (("Y", "Z", -1.0), ("Z", "Y", 1.0))}
@@ -96,6 +97,8 @@ SCENE_VIEW = {f"{base}{shown}": (f"{base}{stored}", sign)
 def to_scene(values):
     """Node values (Y-up) -> the values the Channel Box / Attribute Editor show."""
     out = dict(values)
+    if scene_axes.yup():
+        return out
     for shown, (stored, sign) in SCENE_VIEW.items():
         if stored in values:
             out[shown] = sign * values[stored] + 0.0       # + 0.0: no -0
@@ -104,6 +107,8 @@ def to_scene(values):
 
 def from_scene(changes):
     """Changes typed on the shown (scene axis) attributes -> node attribute changes."""
+    if scene_axes.yup():
+        return dict(changes)
     out = {}
     for name, v in changes.items():
         if name in SCENE_VIEW:
@@ -416,6 +421,7 @@ def create_object(context, kind, values=None, maya_naming=True, create_uvs=True)
             coll.objects.link(part)
             part.parent = ob
             part[PART] = i
+            scene_axes.new_object(part)
         owner = ob
     else:
         cu = new_curve_data(context, base + "Shape", shape[0], k)
@@ -424,6 +430,7 @@ def create_object(context, kind, values=None, maya_naming=True, create_uvs=True)
         owner = cu
     if maya_naming and node_type not in GROUPS:
         naming.apply_maya_name(ob, base)
+    scene_axes.new_object(ob)           # Y-up display: Maya's rotate order xyz (Blender 'XZY')
     if history_on(context):                  # off: Maya's -ch 0 primitive has no polyCube1 node
         _store(owner, node_type, _next_name(node_type), vals, k, extra)
     for o in context.selected_objects:

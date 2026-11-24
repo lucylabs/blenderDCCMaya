@@ -287,8 +287,15 @@ def weight_name(con):
     return f"{sub if target.type == 'ARMATURE' and sub else target.name}W0"
 
 
-def _axes(con, pattern):
-    return [a for a in "xyz" if getattr(con, pattern.format(a), True)]
+def _axes(con, pattern, node=None):
+    """Channel Box axis letters of the Blender axes a constraint uses (Y-up display: an object's Blender Y is its
+    Translate / Rotate / Scale Z; joints keep bone axes)."""
+    from .cb_keys import yup_node
+    from .. import axis_display
+    letters = [a for a in "xyz" if getattr(con, pattern.format(a), True)]
+    if not yup_node(node):
+        return letters
+    return [axis_display.axis_letter("xyz".index(a)).lower() for a in letters]
 
 
 def constrained_keys(node):
@@ -300,15 +307,15 @@ def constrained_keys(node):
         t = con.type
         if t == 'CHILD_OF':
             for k, pattern in (("t", "use_location_{}"), ("r", "use_rotation_{}"), ("s", "use_scale_{}")):
-                out.update(k + a for a in _axes(con, pattern))
+                out.update(k + a for a in _axes(con, pattern, node))
         elif t in ('COPY_TRANSFORMS', 'ARMATURE'):
             out.update(k for k in MAIN_BY_KEY if k != "v")
         elif t == 'COPY_LOCATION':
-            out.update("t" + a for a in _axes(con, "use_{}"))
+            out.update("t" + a for a in _axes(con, "use_{}", node))
         elif t == 'COPY_ROTATION':
-            out.update("r" + a for a in _axes(con, "use_{}"))
+            out.update("r" + a for a in _axes(con, "use_{}", node))
         elif t == 'COPY_SCALE':
-            out.update("s" + a for a in _axes(con, "use_{}"))
+            out.update("s" + a for a in _axes(con, "use_{}", node))
         elif t in _AIM:
             out.update(("rx", "ry", "rz"))
     return out

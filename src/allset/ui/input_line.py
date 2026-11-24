@@ -13,8 +13,9 @@ input field:
 
 The fields are Scene string properties with get / set (set = Enter), so an entry is one undo step.
 Numbers are display units like the Channel Box (``ui/cb_entry.py``): ``5`` = 5 cm in the Maya Workflow Kit
-layout, ``5 m`` and ``2*3`` work; rotations are degrees. X / Y / Z are Blender's axes (the Channel
-Box letters). Results and errors go to the Help Line.
+layout, ``5 m`` and ``2*3`` work; rotations are degrees. X / Y / Z are the Channel Box letters: Maya's axes
+with the Y-up display (Y = Blender Z, Z = -Blender Y; ``axis_display``), Blender's with Z-up. Results and errors
+go to the Help Line.
 """
 
 import fnmatch
@@ -146,6 +147,20 @@ def _values(texts, kind, scene, relative):
 
 # --- the transforms -----------------------------------------------------------------------------------
 
+_CHANNEL_KIND = {'MOVE': "LOC", 'ROTATE': "ROT", 'SCALE': "SCALE"}
+
+
+def blender_values(vals, kind):
+    """Typed [(axis, value)] on the shown X / Y / Z -> [(Blender axis, Blender value)] (Y-up display: Y = Blender Z,
+    Z = -Blender Y for Move / Rotate; Scale has no sign)."""
+    from .. import axis_display
+    out = []
+    for a, v in vals:
+        b, sign = axis_display.channel_map(_CHANNEL_KIND[kind], a)
+        out.append((b, v * sign))
+    return out
+
+
 def transform(context, texts, relative):
     """Apply typed X / Y / Z (``texts``) with the current tool. Returns the number of things changed."""
     scene = context.scene
@@ -154,6 +169,7 @@ def transform(context, texts, relative):
     vals = [(a, v) for a, v in _values(texts, unit, scene, relative) if v is not None]
     if not vals:
         return 0
+    vals = blender_values(vals, kind)
     if context.mode == 'EDIT_MESH':
         return _transform_components(context, kind, vals, relative)
     if context.mode != 'OBJECT':
@@ -195,7 +211,8 @@ def _transform_components(context, kind, vals, relative):
             offset[a] = v if relative else v - center[a]
         world = Matrix.Translation(offset)
     elif kind == 'ROTATE':
-        rot = Euler((0.0, 0.0, 0.0))
+        from .. import axis_display
+        rot = Euler((0.0, 0.0, 0.0), axis_display.default_rotation_mode())     # Maya's xyz
         for a, v in vals:
             rot[a] = v
         world = Matrix.Translation(center) @ rot.to_matrix().to_4x4() @ Matrix.Translation(-center)

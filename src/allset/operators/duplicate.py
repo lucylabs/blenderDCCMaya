@@ -447,9 +447,12 @@ def _plain(context, copies):
 
 
 def offset_channels(ob, k, translate, rotate, scale):
-    """k-th copy: channels t + k*T, r + k*R, s * S^k (Maya cumulative offsets)."""
+    """k-th copy: channels t + k*T, r + k*R, s * S^k (Maya cumulative offsets). ``translate`` / ``rotate`` / ``scale``
+    are Blender's components (the option window maps the Y-up display's Maya axes); a quaternion node turns by
+    Maya's xyz order (``axis_display.default_rotation_mode``)."""
+    from .. import axis_display
     ob.location = Vector(ob.location) + k * Vector(translate)
-    q = Euler(tuple(k * a for a in rotate)).to_quaternion()
+    q = Euler(tuple(k * a for a in rotate), axis_display.default_rotation_mode()).to_quaternion()
     if ob.rotation_mode == 'QUATERNION':
         ob.rotation_quaternion = q @ ob.rotation_quaternion
     elif ob.rotation_mode == 'AXIS_ANGLE':

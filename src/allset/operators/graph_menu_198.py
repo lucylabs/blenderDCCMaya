@@ -97,7 +97,16 @@ def _key(fc):
 
 
 def _auto_mode(fc):
-    return 'AUTO_RGB' if fc.data_path.rsplit(".", 1)[-1] in {"location", "rotation_euler", "scale"} else 'AUTO_RAINBOW'
+    """Back to the automatic colour (graph_channels.reset_curve_color: with Y-up display a transform curve whose
+    shown axis differs from its Blender index gets the CUSTOM colour of the axis it reads as)."""
+    from ..ui import graph_channels
+    graph_channels.reset_curve_color(fc)
+
+
+def auto_custom(fc):
+    """A CUSTOM colour that is the Y-up automatic axis colour counts as automatic, not as the user's colour."""
+    from ..ui import graph_channels
+    return graph_channels.is_auto_custom(fc)
 
 
 def _close(a, b):
@@ -120,7 +129,7 @@ def apply_rules(rules, actions=None):
         for fc in curves:
             k = _key(fc)
             ours = k in marks and fc.color_mode == 'CUSTOM' and _close(fc.color, marks[k])
-            user = fc.color_mode == 'CUSTOM' and not ours
+            user = fc.color_mode == 'CUSTOM' and not ours and not auto_custom(fc)
             want = by_attr.get(curve_attr(fc)) if by_attr else None
             if want is not None and not user:
                 if not ours or not _close(fc.color, want):
@@ -129,7 +138,7 @@ def apply_rules(rules, actions=None):
                     changed += 1
                 new_marks[k] = list(want)
             elif ours:
-                fc.color_mode = _auto_mode(fc)
+                _auto_mode(fc)
                 changed += 1
         if new_marks:
             act[RULE_PROP] = new_marks

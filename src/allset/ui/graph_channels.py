@@ -73,6 +73,22 @@ def _maya_names():
     return names, scalar
 
 
+# Vector attributes whose X / Y / Z follow the Y-up display on objects (axis_display kind of each)
+_YUP_KINDS = {"location": "LOC", "rotation_euler": "ROT", "scale": "SCALE", "delta_location": "LOC",
+              "delta_rotation_euler": "ROT", "delta_scale": "SCALE"}
+
+
+def shown_index(path, idx):
+    """The X / Y / Z (0 / 1 / 2) an F-curve's component reads as: with Y-up display an object's location[1] is
+    Translate Z (a negated curve: Blender draws the Blender Y values), location[2] Translate Y. Joints keep bone
+    axes."""
+    from .. import axis_display
+    if not axis_display.on() or path.startswith(_BONES) or not 0 <= idx < 3:
+        return idx
+    kind = _YUP_KINDS.get(path.rsplit(".", 1)[-1])
+    return idx if kind is None else axis_display.maya_index(kind, idx)[0]
+
+
 def attr_label(fc):
     """Maya name of an F-curve's attribute: "Translate X", "Visibility", custom properties and blend shape targets
     by name."""
@@ -89,7 +105,7 @@ def attr_label(fc):
         name = names[tail]
         if tail == "rotation_quaternion":
             return f"{name} {'WXYZ'[idx]}"
-        return f"{name} {AXES[idx]}" if idx < 3 else name
+        return f"{name} {AXES[shown_index(path, idx)]}" if idx < 3 else name
     return tail.replace("_", " ").title() + (f" {AXES[idx]}" if idx < 3 and fc.array_index else "")
 
 
@@ -102,8 +118,38 @@ def _themed(color, field, space=None):
 def attr_color(fc):
     tail = fc.data_path.rsplit(".", 1)[-1]
     if tail in MAYA_ATTR and tail != "rotation_quaternion" and fc.array_index < 3:
-        return AXIS_COLOR[fc.array_index]
+        return AXIS_COLOR[shown_index(fc.data_path, fc.array_index)]
     return _themed(TEXT, "text")
+
+
+def auto_curve_color(fc):
+    """(color_mode, colour or None) of Blender's default for a new curve: AUTO_RGB for transform channels, else
+    AUTO_RAINBOW. With Y-up display Blender's XYZ to RGB would draw an object's location[1] (Translate Z) green:
+    such a curve gets CUSTOM with the theme's colour of the axis it reads as instead (still "automatic")."""
+    tail = fc.data_path.rsplit(".", 1)[-1]
+    if tail not in {"location", "rotation_euler", "scale"}:
+        return 'AUTO_RAINBOW', None
+    shown = shown_index(fc.data_path, fc.array_index)
+    if shown == fc.array_index:
+        return 'AUTO_RGB', None
+    ui = bpy.context.preferences.themes[0].user_interface
+    return 'CUSTOM', tuple((ui.axis_x, ui.axis_y, ui.axis_z)[shown])[:3]
+
+
+def is_auto_custom(fc):
+    """True when a CUSTOM curve colour is the one ``reset_curve_color`` gives (Y-up display), not a user colour."""
+    if fc.color_mode != 'CUSTOM':
+        return False
+    mode, col = auto_curve_color(fc)
+    return mode == 'CUSTOM' and all(abs(a - b) < 1e-4 for a, b in zip(fc.color, col))
+
+
+def reset_curve_color(fc):
+    """Back to Blender's default colour for new curves (``auto_curve_color``)."""
+    mode, col = auto_curve_color(fc)
+    fc.color_mode = mode
+    if col is not None:
+        fc.color = col
 
 
 def object_curves(ob):
@@ -304,9 +350,11 @@ def curve_kinds(node, fc, driver=None, routed=()):
     if tail.startswith('["') and tail.endswith('"]'):
         kinds.add("user_defined")
         key = channel_box.CUSTOM_PREFIX + bpy.utils.unescape_identifier(tail[2:-2])
-    else:
-        key = next((c[0] for c in channel_box.MAIN if c[2] == tail and (c[3] < 0 or c[3] == fc.array_index)), None)
     owner = node if isinstance(node, (bpy.types.Object, bpy.types.PoseBone)) else None
+    if key is None:
+        # the channel whose Blender component this curve is (Y-up display: an object's location[1] is tz)
+        key = next((c[0] for c in channel_box.MAIN if c[2] == tail
+                    and (c[3] < 0 or channel_box.channel_path(c[0], owner)[1] == fc.array_index)), None)
     if key is not None and owner is not None and channel_box.is_hidden(owner, key):
         kinds.add("hidden")
     return kinds
@@ -347,5 +395,6 @@ ATTR_ORDER = ("location", "rotation_euler", "rotation_quaternion", "scale", "hid
 def maya_order(curves):
     def key(fc):
         tail = fc.data_path.rsplit(".", 1)[-1]
-        return (ATTR_ORDER.index(tail) if tail in ATTR_ORDER else len(ATTR_ORDER), fc.array_index)
+        return (ATTR_ORDER.index(tail) if tail in ATTR_ORDER else len(ATTR_ORDER),
+                shown_index(fc.data_path, fc.array_index))
     return sorted(curves, key=key)      # stable: other attributes keep Blender's order

@@ -109,7 +109,8 @@ PAGES = (
     ]),
     ("SETTINGS", "Settings", 0, "Settings: General Application Preferences", [
         ("World Coordinate System", [
-            ("missing", "Up axis: Y", "Blender's up axis is Z (Maya Y = Blender Z)"),
+            # the kit's Up Axis preference: Y = Maya's axes in everything shown / typed (the data stays Z-up)
+            ("pref", "display_up_axis", "Up axis"),
         ]),
         ("Working Units", [
             ("scene", "unit_settings.length_unit", "Linear"),

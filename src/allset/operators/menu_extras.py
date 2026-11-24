@@ -325,7 +325,46 @@ def project_faces(ob, faces, layer, normal=None):
 # Planar X / Y / Z project along the scene's X / Y / Z axis (the axes the Channel Box and the
 # manipulator show); each normal is picked so the projection reads upright: X = U along Y,
 # V along Z; Y = U along X, V along Z; Z = U along X, V along Y.
-AXIS_NORMALS = {'X': Vector((1, 0, 0)), 'Y': Vector((0, -1, 0)), 'Z': Vector((0, 0, 1))}
+_NORMALS_Z = {'X': Vector((1, 0, 0)), 'Y': Vector((0, -1, 0)), 'Z': Vector((0, 0, 1))}
+# Y-up display (axis_display): Maya's Y is up (U along X, V along Blender Y = Maya's -Z, the top view), Maya's Z is the
+# front view's axis (Blender -Y)
+_NORMALS_Y = {'X': Vector((1, 0, 0)), 'Y': Vector((0, 0, 1)), 'Z': Vector((0, -1, 0))}
+
+
+class _AxisNormals(dict):
+    """{'X' / 'Y' / 'Z': projection normal} on the axes the Channel Box shows (read when used: the Up Axis
+    preference can change)."""
+
+    def _table(self):
+        from .. import axis_display
+        return _NORMALS_Y if axis_display.on() else _NORMALS_Z
+
+    def __getitem__(self, key):
+        return self._table()[key]
+
+    def get(self, key, default=None):
+        return self._table().get(key, default)
+
+    def __contains__(self, key):
+        return key in self._table()
+
+    def __iter__(self):
+        return iter(self._table())
+
+    def __len__(self):
+        return len(self._table())
+
+    def items(self):
+        return self._table().items()
+
+    def keys(self):
+        return self._table().keys()
+
+    def values(self):
+        return self._table().values()
+
+
+AXIS_NORMALS = _AxisNormals()
 
 
 class ALLSET_OT_uv_planar(bpy.types.Operator):

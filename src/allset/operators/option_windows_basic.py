@@ -180,6 +180,23 @@ _CON_AXES = [F("all", "Constraint axes:", "bool", True, text="All"), F("x", "", 
 def _old_con_axes(v):
     scene_axes.old_swap(v, "y", "z")
 
+
+def _maya_axes(ctype):
+    """``_constraint`` whose X / Y / Z check boxes are the Channel Box's axes: with the Y-up display Maya's (Y =
+    Blender Z, Z = Blender Y; a constrained axis has no sign), so Y and Z trade places before the Blender
+    constraint is set."""
+    run = _constraint(ctype)
+
+    def run_maya_axes(context, v):
+        from .. import axis_display
+        if axis_display.on():
+            v = dict(v)
+            for a, b in (("ty", "tz"), ("ry", "rz"), ("y", "z")):
+                if a in v and b in v:
+                    v[a], v[b] = v[b], v[a]
+        return run(context, v)
+    return run_maya_axes
+
 WINDOWS = [
     Window("poly_cube", "Polygon Cube Options", "Create", ("allset.create", {"kind": 'CUBE'}), [
         F("width", "Width:", "length", 1.0, lo=0.0001, hi=100), F("height", "Height:", "length", 1.0, lo=0.0001, hi=100),
@@ -298,14 +315,14 @@ WINDOWS = [
         F("ty", "", "bool", False, text="Y"), F("tz", "", "bool", False, text="Z"),
         F("all_r", "Rotate:", "bool", True, text="All"), F("rx", "", "bool", False, text="X"),
         F("ry", "", "bool", False, text="Y"), F("rz", "", "bool", False, text="Z"),
-        F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)], _constraint('CHILD_OF'),
+        F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)], _maya_axes('CHILD_OF'),
         missing=("Decompose near object", "Animation Layer"),
         old_axes=lambda v: (scene_axes.old_swap(v, "ty", "tz"), scene_axes.old_swap(v, "ry", "rz"))),
     Window("point_constraint", "Point Constraint Options", "Add", ("allset.constrain", {"type": 'COPY_LOCATION'}),
-           [F("maintain_offset", "Maintain offset:", "bool", False)] + _CON_AXES, _constraint('COPY_LOCATION'),
+           [F("maintain_offset", "Maintain offset:", "bool", False)] + _CON_AXES, _maya_axes('COPY_LOCATION'),
            missing=("Offset", "Animation Layer"), old_axes=_old_con_axes),
     Window("orient_constraint", "Orient Constraint Options", "Add", ("allset.constrain", {"type": 'COPY_ROTATION'}),
-           [F("maintain_offset", "Maintain offset:", "bool", False)] + _CON_AXES, _constraint('COPY_ROTATION'),
+           [F("maintain_offset", "Maintain offset:", "bool", False)] + _CON_AXES, _maya_axes('COPY_ROTATION'),
            missing=("Offset", "Animation Layer"), old_axes=_old_con_axes),
     Window("set_key", "Set Key Options", "Set Key", ("allset.set_key", {}), [
         F("hierarchy", "Hierarchy:", "enum", "Selected", items=("Selected", "Below"))], _run_set_key,

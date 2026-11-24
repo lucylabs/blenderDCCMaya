@@ -148,6 +148,7 @@ WINDOWS = [
         F("along_x", "", "bool", False, text="Along X"), F("along_y", "", "bool", False, text="Along Y"),
         F("along_z", "", "bool", False, text="Along Z")], _create('SHRINK_WRAP'), paths=("Deform/ShrinkWrap",),
         old_axes=lambda v: scene_axes.old_swap(v, "along_y", "along_z"),
+        yup_axes=lambda v, _shown: scene_axes.old_swap(v, "along_y", "along_z"),
         missing=("Closest If No Intersection", "Target Inflation", "Bounding Box Center", "Axis Reference",
                  "Single ShrinkWrap Node (one modifier per object)", "Toward Center (Blender: closest point)",
                  ENVELOPE)),

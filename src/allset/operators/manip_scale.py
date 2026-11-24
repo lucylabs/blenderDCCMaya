@@ -478,6 +478,9 @@ class ALLSET_OT_manip_scale(bpy.types.Operator):
         self._dir, self._depth0, self._depth_tip = None, 1.0, 1.0
         if self.mode in ('AXIS', 'PLANE'):
             wpp_c = world_per_pixel(region, rv3d, center) or wpp      # the handles are drawn at the manipulator
+            if manipulator.yup_frame(context, otype):        # Y-up display: the Y handle points along -Y
+                from mathutils import Matrix
+                frame = frame @ Matrix.Diagonal((1.0, -1.0, 1.0))
             self._dir, self._depth_tip = self._handle_dir(region, rv3d, center, frame, wpp_c)
             self._depth0 = view_depth(rv3d, center)
             if self.mode == 'PLANE':
