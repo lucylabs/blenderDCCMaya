@@ -58,7 +58,8 @@ def test_create_paths_in_maya_units():
         text = _make('TEXT')
         assert abs(text.data.size - k) < 1e-5 * k and text.name == "typeMesh1", (setup, text.data.size)
         plane = _make('IMAGE_PLANE')
-        assert plane.empty_display_type == 'IMAGE' and abs(plane.empty_display_size - k) < 1e-5 * k
+        # Maya's free image plane: width / height 10 units
+        assert plane.empty_display_type == 'IMAGE' and abs(plane.empty_display_size - 10 * k) < 1e-5 * k
         assert plane.name == "imagePlane1"
 
 

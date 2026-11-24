@@ -14,10 +14,13 @@ filterCurve filters (``cmds_anim_ops2.filterCurve`` dispatches here, ``FILTERS``
 - gaussian (``-width`` frames, default 1; ``-sampleCount`` keys in the kernel, default 1): each key's value becomes
   the Gaussian-weighted mean of the keys within sampleCount // 2 either side. Maya's default leaves the keys as they
   are (its golden changes them by < 1e-6): so does sampleCount 1.
-- butterworth (``-cutoffFrequency`` Hz, default 7; ``-samplingRate`` samples a second, default the scene's fps): a
-  2nd-order low-pass run forwards and backwards (zero phase) on the curve sampled at the rate, end values held (edge
-  padding), the end keys kept, every other key takes the filtered value at its time. Maya's exact filter is not
-  documented: this matches its golden within ~0.02 (an approximation).
+- butterworth (``-cutoffFrequency`` Hz, default 7; ``-samplingRate`` keys a second, default the scene's fps): the
+  curve sampled every 1/10 frame, padded by straight-line extrapolation, a 4th-order Butterworth low-pass at 10x
+  the scene rate forwards and backwards (zero phase); new Auto keys every fps / samplingRate frames, end keys kept.
+  Identified from Maya 2027's impulse / step / ramp responses (parity/probes p14-p18, a33-a43): within 1e-9 for
+  linear-tangent curves and for any curve at samplingRate 10x fps. Open: with a lower samplingRate Maya treats the
+  ends of curves whose end tangents are not straight (auto / flat) differently (up to ~0.03 in the first / last
+  three keys); this pads with the end slopes of the sampled curve.
 - peakRemover (``-precision`` threshold, default 5 % of the value range): a key is a peak when it is further than the
   threshold from the straight line between the last good key and the next key; each run of peaks is replaced by the
   straight line between the good keys around it (matches Maya's golden exactly).
@@ -179,49 +182,75 @@ def _gaussian(ob, key, fc, fl):
     _set_values(ob, key, fc, out)
 
 
-def _biquad(xs, b, a):
-    y1 = y2 = x1 = x2 = 0.0
+def _butter_sections(cutoff, rate):
+    """4th-order Butterworth low-pass as two bilinear (pre-warped) biquads: ((b0, b1, b2), (a1, a2)) each."""
+    k = math.tan(math.pi * cutoff / rate)
     out = []
-    for x in xs:
-        y = b[0] * x + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2
-        x2, x1 = x1, x
-        y2, y1 = y1, y
-        out.append(y)
+    for q in (0.5 / math.cos(math.pi / 8), 0.5 / math.cos(3 * math.pi / 8)):
+        norm = 1.0 / (1.0 + k / q + k * k)
+        b0 = k * k * norm
+        out.append(((b0, 2 * b0, b0), (2 * (k * k - 1) * norm, (1 - k / q + k * k) * norm)))
     return out
 
 
+def _run_sections(xs, sections):
+    for (b0, b1, b2), (a1, a2) in sections:
+        x1 = x2 = y1 = y2 = 0.0
+        out = []
+        for x in xs:
+            y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+            x2, x1, y2, y1 = x1, x, y1, y
+            out.append(y)
+        xs = out
+    return xs
+
+
+BUTTER_OVERSAMPLE = 10              # curve samples per frame the filter runs at
+
+
 def _butterworth(ob, key, fc, fl):
+    """Maya's Butterworth smooth (identified from impulse / step / ramp responses, parity/probes a33-a38): the
+    curve sampled every 1/10 frame from its first key, padded both ends by straight-line extrapolation of the end
+    slopes, a 4th-order Butterworth low-pass (cutoff Hz at 10x the scene rate) run forwards then backwards (zero
+    phase); new Auto keys every fps / samplingRate frames from the first key plus one at the last key's time,
+    the end keys keeping their values."""
     scene = bpy.context.scene
     fps = scene.render.fps / scene.render.fps_base
     cutoff = float(fl.get("cutoffFrequency") or 7.0)
     rate = float(fl.get("samplingRate") or fps)
-    if cutoff <= 0 or cutoff >= rate / 2:
+    inner = fps * BUTTER_OVERSAMPLE
+    if cutoff <= 0 or cutoff >= inner / 2 or rate <= 0:
         return
     pts = _points(fc)
     if len(pts) < 3:
         return
     a0, b0 = pts[0].co.x, pts[-1].co.x
-    step = fps / rate                       # frames per sample
-    n = int(math.floor((b0 - a0) / step + 1e-9)) + 1
-    ts = [a0 + i * step for i in range(n)]
+    h = 1.0 / BUTTER_OVERSAMPLE
+    n = int(math.floor((b0 - a0) / h + 1e-6)) + 1
+    ts = [a0 + i * h for i in range(n)]
     xs = [_mv(ob, key, fc.evaluate(t)) for t in ts]
-    k = math.tan(math.pi * cutoff / rate)
-    norm = 1.0 / (1.0 + math.sqrt(2.0) * k + k * k)
-    b = (k * k * norm, 2 * k * k * norm, k * k * norm)
-    a = (1.0, 2.0 * (k * k - 1.0) * norm, (1.0 - math.sqrt(2.0) * k + k * k) * norm)
-    pad = 10
-    padded = [xs[0]] * pad + xs + [xs[-1]] * pad
-    ys = _biquad(_biquad(padded, b, a)[::-1], b, a)[::-1][pad:pad + n]
-    out = []
-    for i, kp in enumerate(pts):
-        if i in (0, len(pts) - 1):
-            out.append(_mv(ob, key, kp.co.y))
-            continue
-        f = (kp.co.x - a0) / step
-        j = min(int(math.floor(f)), n - 2)
+    first, last = _mv(ob, key, pts[0].co.y), _mv(ob, key, pts[-1].co.y)
+    xs[0] = first
+    if n < 2:
+        return
+    s0, s1 = xs[1] - xs[0], xs[-1] - xs[-2]
+    pad = int(math.ceil(40 * inner / cutoff))       # long enough for the filter to settle (< 1e-9)
+    ext = [xs[0] - s0 * i for i in range(pad, 0, -1)] + xs + [xs[-1] + s1 * i for i in range(1, pad + 1)]
+    sections = _butter_sections(cutoff, inner)
+    ys = _run_sections(_run_sections(ext, sections)[::-1], sections)[::-1][pad:pad + n]
+    step = fps / rate
+    times = []
+    while a0 + len(times) * step < b0 - 1e-6:
+        times.append(a0 + len(times) * step)
+    times.append(b0)
+    values = []
+    for t in times:
+        f = (t - a0) / h
+        j = max(0, min(int(math.floor(f + 1e-9)), n - 2))
         u = f - j
-        out.append(ys[j] * (1 - u) + ys[j + 1] * u)
-    _set_values(ob, key, fc, out)
+        values.append(ys[j] * (1 - u) + ys[j + 1] * u)
+    values[0], values[-1] = first, last
+    _replace_keys(ob, key, fc, times, values)
 
 
 def _peak_remover(ob, key, fc, fl):

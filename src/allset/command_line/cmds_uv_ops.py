@@ -1000,6 +1000,8 @@ def hyperShade(*args, **kwargs):
         mat = bpy.data.materials.get(str(objects)) or _material_of_group(str(objects))
         users = [o for o in bpy.data.objects if o.type == 'MESH' and any(s.material == mat for s in o.material_slots)]
         _shim._select_only(users)
+        from . import cmds_select_ops
+        cmds_select_ops._remember(users, shape_only=users)      # Maya selects the shapes (box0Shape)
         return None
     raise RuntimeError("hyperShade: give -assign or -objects")
 

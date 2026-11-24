@@ -77,8 +77,8 @@ KINDS = {
     # metre defaults. A joint = a bone in one armature: bone length 1.
     'JOINT': ("Joint", "skeleton", "object.armature_add", {"radius": 1.0}, None),
     'TEXT': ("Type", "typeMesh", "object.text_add", {"radius": 1.0}, None),
-    # Maya's Free Image Plane faces the front camera with no image yet: an image empty, no file browser.
-    'IMAGE_PLANE': ("Free Image Plane", "imagePlane", "object.empty_add", {"type": 'IMAGE', "radius": 1.0}, LEVEL),
+    # Maya's Free Image Plane faces the front camera with no image yet, 10 x 10 units: an image empty, no file browser.
+    'IMAGE_PLANE': ("Free Image Plane", "imagePlane", "object.empty_add", {"type": 'IMAGE', "radius": 10.0}, LEVEL),
 }
 # Kinds whose data keeps Blender's name (Maya has no "...Shape" node for them).
 NO_SHAPE_NAME = {'JOINT', 'TEXT'}

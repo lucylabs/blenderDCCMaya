@@ -6689,6 +6689,7 @@
    "Difference (B - A)": "Difference (B - A)",
    "Hole Punch": "Hole Punch",
    "Intersection": "Intersection",
+   "Local": "Local",
    "Merge Threshold": "Merge Threshold",
    "Merge border vertices": "Merge border vertices",
    "Mirror": "Mirror",
@@ -6699,9 +6700,11 @@
    "Offset": "Offset",
    "Operation": "Operation",
    "Plane offset along the axis (Maya units)": "Plane offset along the axis (Maya units)",
+   "Sample space": "Sample space",
    "Separate": "Separate",
    "Slice": "Slice",
    "Split Edges": "Split Edges",
+   "Transfer Shading Sets": "Transfer Shading Sets",
    "Union": "Union",
    "With Merge border vertices off: join each open border edge to its copy with a new face (Maya's Border Type Bridge)": "With Merge border vertices off: join each open border edge to its copy with a new face (Maya's Border Type Bridge)",
    "World": "World"
@@ -12528,7 +12531,8 @@
    "Maya Booleans: select the first object, then the others; the first meets all the others together": "Maya Booleans: select the first object, then the others; the first meets all the others together",
    "Maya Combine: the selected meshes become one new mesh (pivot at its centre)": "Maya Combine: the selected meshes become one new mesh (pivot at its centre)",
    "Maya Mirror: mirror the selected meshes across a world / object / bounding-box plane (applied to the mesh;\npress and hold the menu item for the Mirror Options)": "Maya Mirror: mirror the selected meshes across a world / object / bounding-box plane (applied to the mesh;\npress and hold the menu item for the Mirror Options)",
-   "Maya Separate: each piece of the selected meshes becomes its own object (under a group)": "Maya Separate: each piece of the selected meshes becomes its own object (under a group)"
+   "Maya Separate: each piece of the selected meshes becomes its own object (under a group)": "Maya Separate: each piece of the selected meshes becomes its own object (under a group)",
+   "Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face": "Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face"
   },
   "Tooltips/operators/mesh_tools": {
    "Crease the selected edges (vertices in vertex mode): MMB drag left = less, right = more (Maya Crease\nTool). Values are Maya's (sharp for that many smooth levels); Blender stores 0-1": "Crease the selected edges (vertices in vertex mode): MMB drag left = less, right = more (Maya Crease\nTool). Values are Maya's (sharp for that many smooth levels); Blender stores 0-1",

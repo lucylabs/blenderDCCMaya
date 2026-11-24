@@ -7762,6 +7762,9 @@ STRINGS = {
     'Select CVs of the selected curves (Maya Select > All CVs / First CV / Last CV)': '選取所選曲線的 CV (Maya 的 選取 > 所有 CV / 第一個 CV / 最後一個 CV)',
     'Set the picked Bezier anchors to a preset (Maya Curves > Bezier Curves > Anchor Presets)': '將選中的貝茲錨點設為預設 (Maya 的 曲線 > 貝茲曲線 > 錨點預設)',
     'Smooth, break, even or uneven the tangents of the picked Bezier anchors (Maya Curves > Bezier Curves > Tangent\nOptions)': '將選中貝茲錨點的切線設為平滑、斷開、均勻或不均勻 (Maya 的 曲線 > 貝茲曲線 > 切線\n選項)',
+    # Maya parity round 5, 2026-11-25 (not checked by a native speaker)
+    'Sample space': '取樣空間',
+    'Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face': 'Maya 傳遞著色集: 先選取來源網格，再選取按面接收其著色的網格',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

@@ -105,9 +105,10 @@ class ALLSET_OT_ae_modifier(bpy.types.Operator):
                 inputs.insert(0, reader)
             if self.action == 'APPLY':
                 from ..operators import history
-                keep = {m.name for m in ob.modifiers if m.name not in (md.name, base.name)}
+                keep = {m.name for m in ob.modifiers if m.name not in (md.name, base.name, mesh_maya.CUT_PART)}
                 history.bake_bool(context, ob, keep)
                 return {'FINISHED'}
+            mesh_maya.set_cut(ob, None)          # a Slice / Hole Punch / Cut Out / Split Edges part goes too
             ob.modifiers.remove(base)
         if self.action == 'REMOVE':
             ob.modifiers.remove(md)

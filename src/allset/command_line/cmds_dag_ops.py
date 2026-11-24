@@ -116,7 +116,6 @@ def matchTransform(*args, **kwargs):
     return None
 
 
-_BOOL_OPS = {1: 'UNION', 2: 'DIFFERENCE', 3: 'INTERSECT'}
 
 
 def prim_history_on():
@@ -125,8 +124,9 @@ def prim_history_on():
 
 
 def polyCBoolOp(*args, **kwargs):
-    """``polyCBoolOp a b -op 1`` (1 union, 2 difference, 3 intersection) = Mesh > Booleans; returns [new mesh
-    (polySurfaceN), its history node]; ``-ch 0``: no node (baked)."""
+    """``polyCBoolOp a b -op 1`` (1 union, 2 difference, 3 intersection, 4 difference B - A, 5 slice, 6 hole punch,
+    7 cut out, 8 split edges) = Mesh > Booleans; returns [new mesh (polySurfaceN), its history node]; ``-ch 0``: no
+    node (baked)."""
     f = _Flags("polyCBoolOp", kwargs)
     op = int(f.get("operation", "op", 1))
     ch = f.get("constructionHistory", "ch", prim_history_on())
@@ -134,16 +134,16 @@ def polyCBoolOp(*args, **kwargs):
     f.get("preserveColor", "pcr")
     name = f.get("name", "n")
     f.done()
-    if op not in _BOOL_OPS:
-        raise RuntimeError(f"polyCBoolOp: -operation {op} is not supported (1, 2, 3)")
+    from ..operators import mesh_maya, prim_history
+    if op not in mesh_maya.MAYA_OPS:
+        raise RuntimeError(f"polyCBoolOp: -operation {op} is not one of 1-8")
     _pick(list(_flatten(args)))
-    from ..operators import prim_history
     wm = bpy.context.window_manager
     was = prim_history.history_on(bpy.context)
     if hasattr(wm, "allset_construction_history"):
         wm.allset_construction_history = bool(ch)
     try:
-        _run("polyCBoolOp", bpy.ops.allset.boolean, operation=_BOOL_OPS[op])
+        _run("polyCBoolOp", bpy.ops.allset.boolean, operation=mesh_maya.MAYA_OPS[op])
     finally:
         if hasattr(wm, "allset_construction_history"):
             wm.allset_construction_history = was

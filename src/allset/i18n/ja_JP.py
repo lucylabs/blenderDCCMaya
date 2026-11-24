@@ -7761,6 +7761,9 @@ STRINGS = {
     'Select CVs of the selected curves (Maya Select > All CVs / First CV / Last CV)': '選択したカーブの CV を選択 (Maya の 選択 > すべての CV / 最初の CV / 最後の CV)',
     'Set the picked Bezier anchors to a preset (Maya Curves > Bezier Curves > Anchor Presets)': '選んだベジェ アンカーをプリセットに設定 (Maya の カーブ > ベジェ カーブ > アンカー プリセット)',
     'Smooth, break, even or uneven the tangents of the picked Bezier anchors (Maya Curves > Bezier Curves > Tangent\nOptions)': '選んだベジェ アンカーの接線をスムーズ、ブレーク、均等、不均等にする (Maya の カーブ > ベジェ カーブ > 接線\nオプション)',
+    # Maya parity round 5, 2026-11-25 (not checked by a native speaker)
+    'Sample space': 'サンプル空間',
+    'Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face': 'Maya のシェーディング セットの転送: 最初にソース メッシュを選択し、次にフェースごとにシェーディングを受け取るメッシュを選択します',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

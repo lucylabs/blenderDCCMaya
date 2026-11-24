@@ -475,16 +475,17 @@ def _signature(cycle, pts, uv):
     return ps, lens, tri, cross, sum(lens)
 
 
-def _match_shift(target, cand, tolerance):
-    """Shift k so cand's border UV (j + k) matches target's UV j, or None (no mirror match: Maya leaves mirrored
-    shells)."""
+def _match_shifts(target, cand, tolerance):
+    """Every shift k so cand's border UV (j + k) matches target's UV j (none for a mirror match: Maya leaves
+    mirrored shells)."""
     _tp, tl, tt, tc, tper = target
     _cp, cl, ct, cc, cper = cand
     n = len(tl)
     if len(cl) != n or cper <= 0:
-        return None
+        return []
     r = tper / cper
     lim_len, lim_cross = tolerance / 2, tolerance
+    out = []
     for k in range(n):
         ok = True
         for j in range(n):
@@ -495,16 +496,48 @@ def _match_shift(target, cand, tolerance):
                 ok = False
                 break
         if ok:
-            return k
-    return None
+            out.append(k)
+    return out
 
 
-def stack_similar(groups, uv, pts, where, tolerance=STACK_TOLERANCE):
-    """Each selected shell whose border matches an earlier selected shell's (same UV count, lengths within 5 %,
-    corner turns within 0.1 after scaling by the perimeter ratio) moves onto it: translate + rotate + uniform scale
-    (perimeter ratio), the first matched border UVs land on each other."""
+def _first_edge_angle(island, uv):
+    """UV direction of the shell's lowest-index mesh edge, from its first vertex to its second (None: no edge)."""
+    best = None
+    for f in island:
+        for l in f.loops:
+            e = l.edge
+            if best is None or e.index < best[0].index:
+                best = (e, l)
+    if best is None:
+        return None
+    e, l = best
+    a, b = l[uv].uv, l.link_loop_next[uv].uv
+    if l.vert is not e.verts[0]:
+        a, b = b, a
+    d = b - a
+    return math.atan2(d.y, d.x) if d.length > 1e-12 else None
+
+
+def _turn(a):
+    return abs(math.remainder(a, 2 * math.pi))
+
+
+def maya_shell_order(groups, where):
+    """Shells in Maya's order: by their lowest Maya UV index."""
+    return sorted(groups, key=lambda g: min((where[l] for f in g for l in f.loops if l in where), default=0))
+
+
+def stack_similar(groups, uv, pts, where, tolerance=STACK_TOLERANCE, stacked=None):
+    """Each selected shell whose border matches an earlier selected shell's (Maya shell order: lowest UV index;
+    same UV count, lengths within 5 %, corner turns within 0.1 after scaling by the perimeter ratio) moves onto it:
+    translate + rotate + uniform scale (perimeter ratio), matched border UVs on each other. Where several turns
+    match (a symmetric shell), the one nearest to lining up both shells' lowest-index mesh edge (first vertex to
+    second) wins, as in Maya (a cube's square shells: that edge runs along the target's). Returns the shells moved;
+    ``stacked`` (a list) gets the shells taking part, in order."""
+    stacked = [] if stacked is None else stacked
     if len(groups) < 2:
         return 0
+    groups = maya_shell_order(groups, where)
     kept = []
     moved = 0
     for g in groups:
@@ -515,28 +548,73 @@ def stack_similar(groups, uv, pts, where, tolerance=STACK_TOLERANCE):
         if sig[4] < 1e-4:
             continue
         hit = None
-        for tsig in kept:
-            k = _match_shift(tsig, sig, tolerance)
-            if k is not None:
-                hit = (tsig, k)
+        for tsig, tg, tedge in kept:
+            ks = _match_shifts(tsig, sig, tolerance)
+            if ks:
+                hit = (tsig, tg, tedge, ks)
                 break
         if hit is None:
-            kept.append(sig)
+            kept.append((sig, g, _first_edge_angle(g, uv)))
             continue
-        tsig, k = hit
+        tsig, tg, tedge, ks = hit
         n = len(sig[0])
         ta, tb = tsig[0][0], tsig[0][1]
-        ca, cb = sig[0][k], sig[0][(k + 1) % n]
-        scale = tsig[4] / sig[4]
-        vt, vc = tb - ta, cb - ca
-        ang = math.atan2(vt.y, vt.x) - math.atan2(vc.y, vc.x)
-        c, s = math.cos(ang), math.sin(ang)
 
-        def fn(p, ca=ca, ta=ta, c=c, s=s, scale=scale):
+        def angle(k):
+            vt, vc = tb - ta, sig[0][(k + 1) % n] - sig[0][k]
+            return math.atan2(vt.y, vt.x) - math.atan2(vc.y, vc.x)
+        cedge = _first_edge_angle(g, uv)
+        if tedge is not None and cedge is not None and len(ks) > 1:
+            want = tedge - cedge
+            k = min(ks, key=lambda k: _turn(angle(k) - want))
+        else:
+            k = ks[0]
+        ca = sig[0][k]
+        scale = tsig[4] / sig[4]
+        ang = angle(k)
+        c, s = math.cos(ang), math.sin(ang)
+        ta = tsig[0][0]
+
+        def fn(p, ca=ca.copy(), ta=ta.copy(), c=c, s=s, scale=scale):
             d = p - ca
             return ta + Vector((c * d.x - s * d.y, s * d.x + c * d.y)) * scale
         _transform(g, uv, fn)
+        if tg not in stacked:
+            stacked.append(tg)
+        stacked.append(g)
         moved += 1
+    return moved
+
+
+def split_joined(groups, uv):
+    """Blender joins the UVs of one vertex that share a coordinate, so shells that Maya stacks or lays edge to edge
+    would become one: where a later shell (``groups`` order) puts a vertex's UV on an earlier shell's, it steps NUDGE
+    per axis towards the middle of its own faces at that vertex (like Cut UVs / Unitize). Returns the UVs moved."""
+    owner = {f: i for i, g in enumerate(groups) for f in g}
+    moved = 0
+    for vert in {v for g in groups for f in g for v in f.verts}:
+        placed = []         # (coordinate, shell)
+        by_point = {}
+        for loop in sorted(vert.link_loops, key=lambda l: (owner.get(l.face, -1), l.face.index)):
+            key = (owner.get(loop.face, -1), round(loop[uv].uv.x, 6), round(loop[uv].uv.y, 6))
+            by_point.setdefault(key, []).append(loop)
+        for (rank, _x, _y), loops in by_point.items():
+            p = loops[0][uv].uv.copy()
+            if rank >= 0 and any(o != rank and _joined(p, q) for q, o in placed):
+                mids = [sum((m[uv].uv for m in l.face.loops), Vector((0.0, 0.0))) / len(l.face.loops)
+                        for l in loops]
+                mid = sum(mids, Vector((0.0, 0.0))) / len(mids)
+                step = Vector((math.copysign(NUDGE, mid.x - p.x) if abs(mid.x - p.x) > 1e-9 else 0.0,
+                               math.copysign(NUDGE, mid.y - p.y) if abs(mid.y - p.y) > 1e-9 else 0.0))
+                if step.length > 0:
+                    k = 1
+                    while any(o != rank and _joined(p + step * k, q) for q, o in placed):
+                        k += 1
+                    p = p + step * k
+                    for l in loops:
+                        l[uv].uv = p
+                    moved += 1
+            placed.append((p, rank))
     return moved
 
 
@@ -697,6 +775,8 @@ class ALLSET_OT_uv_match_grid(_ModOp, bpy.types.Operator):
     empty = "Select UVs"
 
     def run_points(self, context, ob, bm, uv, synced, pts, where):
+        if synced and context.tool_settings.mesh_select_mode[2]:     # faces picked: their UVs only (like Maya)
+            return match_grid([p for p in pts if any(l.face.select and not l.face.hide for l in p)], uv)
         return match_grid([pts[i] for i in selected_ids(bm, uv, synced, pts)], uv)
 
 
@@ -711,7 +791,10 @@ class ALLSET_OT_uv_layout_along(_ModOp, bpy.types.Operator):
     direction: EnumProperty(items=[('U', "U", ""), ('V', "V", "")], default='U', options={'SKIP_SAVE'})
 
     def run_points(self, context, ob, bm, uv, synced, pts, where):
-        return layout_along(target_shells(bm, uv, synced, self._fallback), uv, self.direction)
+        groups = target_shells(bm, uv, synced, self._fallback)
+        n = layout_along(groups, uv, self.direction)
+        split_joined(maya_shell_order(groups, where), uv)      # Maya keeps edge-to-edge shells apart
+        return n
 
 
 @undo_steps.no_redo_panel
@@ -724,7 +807,10 @@ class ALLSET_OT_uv_stack_similar(_ModOp, bpy.types.Operator):
     tolerance: FloatProperty(name="Tolerance", default=STACK_TOLERANCE, min=0.0, options={'SKIP_SAVE'})
 
     def run_points(self, context, ob, bm, uv, synced, pts, where):
-        return stack_similar(target_shells(bm, uv, synced, self._fallback), uv, pts, where, self.tolerance)
+        stacked = []
+        n = stack_similar(target_shells(bm, uv, synced, self._fallback), uv, pts, where, self.tolerance, stacked)
+        split_joined(stacked, uv)
+        return n
 
 
 @undo_steps.no_redo_panel

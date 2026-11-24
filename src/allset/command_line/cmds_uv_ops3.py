@@ -5,12 +5,12 @@ the current selection (what the menu item does) and leaves Maya's history node:
 - Modify: texGatherShells, DistributeShells, UVUnstackShells, UVStackSimilarShells, texLinearAlignUVs, AlignUV,
   MapUVBorder, texStraightenShell, texOrientEdge, MatchUVs, UVStraighten, DistributeUVs, LayoutUVAlong,
   polyRotateUVsByVertex (Cycle)
-- Cut/Sew: StitchTogether, GridUV (Create Shell (Grid)); Create: UVNormalBasedProjection
+- Cut/Sew: StitchTogether; Modify: GridUV (Match Grid); Create: UVNormalBasedProjection
 - Edit: CopyUVs, PasteUVs; Select: SelectUnmappedFaces, SelectUVBorderComponents
 - UV Sets: polyCopyUV (Copy UVs to UV Set)
 
 Like Maya, a runtime command the selection doesn't suit does nothing and raises no error (Maya prints a warning):
-StitchTogether on edges that are no UV border, GridUV without two corner UVs, Straighten Shell without an edge loop."""
+StitchTogether on edges that are no UV border, GridUV without selected UVs, Straighten Shell without an edge loop."""
 
 import bpy
 
@@ -141,8 +141,8 @@ def DistributeUVs():
 
 
 def LayoutUVAlong():
-    """UV Editor > Modify > Layout Along (default options: U)."""
-    return _run("LayoutUVAlong", "allset.uv_layout_along", quiet=True)
+    """UV Editor > Modify > Layout Along (default options: U); a polyLayoutUV node like Maya."""
+    return _run("LayoutUVAlong", "allset.uv_layout_along", nodes=("polyLayoutUV",), quiet=True)
 
 
 def polyRotateUVsByVertex():
@@ -159,13 +159,15 @@ def StitchTogether():
 
 
 def GridUV():
-    """UV Editor > Cut/Sew > Create Shell (Grid) between two selected corner UVs."""
-    return _run("GridUV", "allset.uv_grid_shell", nodes=("polyTweakUV+",), quiet=True)
+    """GridUV = UV Editor > Modify > Match Grid (GUI Maya, default options: 256 map, pixel centres): each UV of
+    the selected faces / UVs to its grid cell centre; a new polyTweakUV."""
+    return _run("GridUV", "allset.uv_match_grid", nodes=("polyTweakUV+",), quiet=True)
 
 
 def UVNormalBasedProjection():
-    """UV Editor > Create > Normal-based: a planar projection of the selected faces along their mean normal."""
-    return _run("UVNormalBasedProjection", "allset.uv_planar", nodes=("polyPlanarProj",))
+    """UV Editor > Create > Normal-based: a planar projection of the selected faces along their mean normal, then
+    Maya's polyLayoutUV (GUI Maya leaves both nodes)."""
+    return _run("UVNormalBasedProjection", "allset.uv_planar", nodes=("polyPlanarProj", "polyLayoutUV"))
 
 
 # --- Edit ------------------------------------------------------------------------------------------------------------

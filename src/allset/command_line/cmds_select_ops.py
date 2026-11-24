@@ -33,7 +33,7 @@ _SELECT_MODES = {'VERT': (True, False, False), 'EDGE': (False, True, False), 'FA
 
 # The selection list beside Blender's flags: pick order (session_uid), shapes picked with their transform (select
 # -hi) and nodes listed first (select -all's creation nodes). Kept while the object selection stays what it was.
-_STATE = {"order": [], "shapes": set(), "front": [], "sig": None}
+_STATE = {"order": [], "shapes": set(), "front": [], "sig": None, "shape_only": set()}
 
 
 # --- components -----------------------------------------------------------------------------------------------------
@@ -133,10 +133,14 @@ def _signature():
     return tuple(sorted(o.session_uid for o in vl.objects if o is not None and o.select_get()))
 
 
-def _remember(order, shapes=(), front=()):
+def _remember(order, shapes=(), front=(), shape_only=()):
+    """Keep Maya's selection list beside Blender's: the pick ``order``, the objects ``shapes`` whose shape follows
+    them (select -hi), the nodes listed ``front`` (select -all), and ``shape_only``: objects picked as their shape
+    (``select box0Shape``, hyperShade -objects), which Maya lists as the shape alone."""
     _STATE["order"] = [o.session_uid for o in order]
     _STATE["shapes"] = {o.session_uid for o in shapes}
     _STATE["front"] = list(front)
+    _STATE["shape_only"] = {o.session_uid for o in shape_only}
     _STATE["sig"] = _signature()
 
 
@@ -639,13 +643,17 @@ def select(*args, **kwargs):
         _remember(order, shapes=[s for s in shapes if s in after])
         return None
     kept_before = kept_hidden()
+    was_shapes = set(_STATE["shape_only"]) if _state_valid() else set()
     result = _ORIG["select"](*args, **kw)
-    picked = []
+    picked, as_shape, as_transform = [], set(), set()
     for n in names:
         try:
-            picked += [o for _k, o in _shim._match(n)]
+            hits = _shim._match(n)
         except (ValueError, RuntimeError):
             continue
+        picked += [o for _k, o in hits]
+        for k, o in hits:
+            (as_shape if k == 'S' else as_transform).add(o.session_uid)
     _keep_hidden(kept_before, picked, "replace" if clear or not names else how)
     after = set(_ORIG["_selection"]()) | set(kept_hidden())
     if how == "replace" or clear or not names:
@@ -661,7 +669,9 @@ def select(*args, **kwargs):
     seen += [o for o in _ORIG["_selection"]() if o not in seen]
     if seen:
         bpy.context.view_layer.objects.active = seen[-1]
-    _remember(seen)
+    shape_only = set() if how == "replace" or clear or not names else was_shapes - as_transform
+    shape_only = (shape_only | (as_shape - as_transform)) if how in ("replace", "add") else shape_only - as_shape
+    _remember(seen, shape_only=[o for o in seen if o.session_uid in shape_only])
     return result
 
 
@@ -795,7 +805,8 @@ def _joints_for_skeletons(out):
 
 
 def _with_shapes_and_front(out, kw):
-    """select -hi's shapes after their transforms; select -all's creation nodes first."""
+    """select -hi's shapes after their transforms, a shape picked alone instead of its transform; select -all's
+    creation nodes first."""
     long = kw.get("long", kw.get("l", False))
     typed = any(k in kw for k in ("type", "typ", "transforms", "tr", "shapes", "s"))
     if typed:
@@ -803,8 +814,11 @@ def _with_shapes_and_front(out, kw):
     shapes = _STATE["shapes"]
     res = []
     for n in out:
-        res.append(n)
         ob = bpy.data.objects.get(n.rsplit("|", 1)[-1])
+        if ob is not None and ob.session_uid in _STATE["shape_only"] and _shim.shape_of(ob):
+            res.append(f"{n}|{_shim.shape_of(ob)}" if long else _shim.shape_of(ob))    # picked as its shape
+            continue
+        res.append(n)
         if ob is not None and ob.session_uid in shapes and _shim.shape_of(ob):
             res.append(f"{n}|{_shim.shape_of(ob)}" if long else _shim.shape_of(ob))
     front = [n for n in _STATE["front"] if n not in res]

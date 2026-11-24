@@ -667,7 +667,7 @@ def boolean_node(context, first, rest, operation, history=True):
     if operation == 'DIFFERENCE_BA':
         a, operand, op = operand, a, 'DIFFERENCE'
     else:
-        op = operation
+        op = CUT_BOOLEAN.get(operation, operation)
     me = bpy.data.meshes.new("polySurfaceShape")
     res = bpy.data.objects.new("polySurface", me)
     for coll in first.users_collection or [context.scene.collection]:
@@ -683,6 +683,8 @@ def boolean_node(context, first, rest, operation, history=True):
     name = f"polyCBoolOp{naming.next_number('polyCBoolOp', taken)}"
     mod = res.modifiers.new(name, 'BOOLEAN')
     mod.operation, mod.object, mod.solver = op, operand, 'EXACT'
+    if operation in CUT_BOOLEAN:
+        set_cut(res, operation)
     _maya_rename(res, "polySurface")
     context.view_layer.update()
     freeze.center_pivot(context, [res])
@@ -708,6 +710,8 @@ def bool_inputs(ob):
         o = modifier_input(md)
         if o is not None and o.get(BOOL_INPUT) and o not in out:
             out.append(o)
+    if len(out) > 1 and ob.modifiers.get(CUT_PART) is not None and cut_kind(ob) == 'DIFFERENCE_BA':
+        out[:2] = out[1::-1]          # Maya order: the first input (here the Boolean's operand), then the others
     out += [o for o in history_inputs(ob) if o.get(BOOL_INPUT) and o not in out]
     return out
 
@@ -756,96 +760,165 @@ def _boolean_order(context, objs):
 
 # Maya 2026 Booleans that keep or drop parts of the first mesh's own surface: Slice = the Difference and the
 # Intersection as two closed shells; Hole Punch = the first mesh outside the others, left open; Cut Out = the first
-# mesh inside them, open; Split Edges = the first mesh cut along the intersection, nothing removed.
+# mesh inside them, open; Split Edges = the first mesh cut along the intersection, nothing removed. Live like the
+# others: the reader of the first input tags its faces (``BOOL_TAG``), the Boolean modifier (polyCBoolOpN) does the
+# Difference / Intersection and a Geometry Nodes part (``CUT_PART``) keeps the tagged faces / adds the other shell.
 CUTS = {'SLICE', 'HOLE_PUNCH', 'CUT_OUT', 'SPLIT_EDGES'}
+CUT_BOOLEAN = {'SLICE': 'DIFFERENCE', 'HOLE_PUNCH': 'DIFFERENCE', 'CUT_OUT': 'INTERSECT', 'SPLIT_EDGES': 'DIFFERENCE',
+               'DIFFERENCE_BA': 'DIFFERENCE'}      # Difference (B - A): the inputs swapped, the part only welds
+CUT_PART = BOOL_PART + "cut"
+BOOL_TAG = "allset_bool_first"
+# Maya polyCBoolOp -operation of every kit Boolean (the menu's Difference (B - A) and the cuts too)
+MAYA_OPS = {1: 'UNION', 2: 'DIFFERENCE', 3: 'INTERSECT', 4: 'DIFFERENCE_BA', 5: 'SLICE', 6: 'HOLE_PUNCH',
+            7: 'CUT_OUT', 8: 'SPLIT_EDGES'}
 
 
-def _bool_result(context, base, cutter, op, tag):
-    """BMesh (base local space) of ``base`` ``op`` ``cutter`` with only that Boolean evaluated; the cutter's faces
-    keep the ``tag`` material."""
-    others = [(md, md.show_viewport) for md in base.modifiers]
-    for md, _shown in others:
-        md.show_viewport = False
-    mod = base.modifiers.new("allset_cut", 'BOOLEAN')
-    mod.operation, mod.object, mod.solver, mod.material_mode = op, cutter, 'EXACT', 'TRANSFER'
-    try:
-        dg = context.evaluated_depsgraph_get()
-        dg.update()
-        ev = base.evaluated_get(dg)
-        me = ev.to_mesh()
-        bm = bmesh.new()
-        bm.from_mesh(me)
-        # the evaluated mesh lists evaluated copies of the materials
-        tagged = {i for i, m in enumerate(me.materials) if m is not None and m.original == tag}
-        ev.to_mesh_clear()
-    finally:
-        base.modifiers.remove(mod)
-        for md, shown in others:
-            md.show_viewport = shown
-    return bm, tagged
+def _tag_group():
+    """The reader of the first input for a cut: its faces carry ``BOOL_TAG``."""
+    name = BOOL_GROUP + "_tagged"
+    ng = bpy.data.node_groups.get(name)
+    if ng is not None and ng.bl_idname == 'GeometryNodeTree':
+        return ng
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    ng.interface.new_socket("Object", in_out='INPUT', socket_type='NodeSocketObject')
+    ng.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    gin = ng.nodes.new('NodeGroupInput')
+    gout = ng.nodes.new('NodeGroupOutput')
+    info = ng.nodes.new('GeometryNodeObjectInfo')
+    info.transform_space = 'RELATIVE'
+    tag = _store_tag(ng)
+    ng.links.new(gin.outputs["Object"], info.inputs["Object"])
+    ng.links.new(info.outputs["Geometry"], tag.inputs["Geometry"])
+    ng.links.new(tag.outputs["Geometry"], gout.inputs["Geometry"])
+    return ng
 
 
-def _cutter(context, base, operands, tag):
-    """One temporary object holding every operand (base local space), its faces on the ``tag`` material."""
-    bm = bmesh.new()
-    to_local = base.matrix_world.inverted()
-    dg = context.evaluated_depsgraph_get()
-    for ob in operands:
-        n = len(bm.verts)
-        ev = ob.evaluated_get(dg)
-        bm.from_mesh(ev.to_mesh())
-        ev.to_mesh_clear()
-        bm.verts.ensure_lookup_table()
-        bmesh.ops.transform(bm, matrix=to_local @ ob.matrix_world, verts=bm.verts[n:])
-    me = bpy.data.meshes.new("allset_cutter")
-    bm.to_mesh(me)
-    bm.free()
-    me.materials.append(tag)
-    for p in me.polygons:
-        p.material_index = 0
-    ob = bpy.data.objects.new("allset_cutter", me)
-    ob.matrix_world = base.matrix_world
-    context.scene.collection.objects.link(ob)
-    return ob
+def _store_tag(ng):
+    tag = ng.nodes.new('GeometryNodeStoreNamedAttribute')
+    tag.data_type, tag.domain = 'BOOLEAN', 'FACE'
+    tag.inputs["Name"].default_value = BOOL_TAG
+    tag.inputs["Value"].default_value = True
+    return tag
 
 
-def maya_cut(context, base, operands, kind):
-    """Apply a Maya Slice / Hole Punch / Cut Out / Split Edges to ``base`` (operands left in place)."""
-    ops = {'HOLE_PUNCH': ('DIFFERENCE',), 'CUT_OUT': ('INTERSECT',)}.get(kind, ('DIFFERENCE', 'INTERSECT'))
-    if base.data.users > 1:
-        base.data = base.data.copy()
-    slot_added = not base.data.materials   # material index 0 must not be the tag's
-    if slot_added:
-        base.data.materials.append(None)
-    tag = bpy.data.materials.new("allset_cut_tag")
-    cutter = _cutter(context, base, operands, tag)
-    try:
-        parts = [_bool_result(context, base, cutter, op, tag) for op in ops]
-    finally:
-        me = cutter.data
-        bpy.data.objects.remove(cutter)
-        bpy.data.meshes.remove(me)
-        bpy.data.materials.remove(tag)
-    out = bmesh.new()
-    for bm, tagged in parts:
-        if kind == 'SLICE':
-            for f in bm.faces:          # the caps take the first mesh's first material
-                if f.material_index in tagged:
-                    f.material_index = 0
-        else:                           # only the first mesh's own surface
-            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index in tagged], context='FACES')
-        tmp = bpy.data.meshes.new("allset_cut_part")
-        bm.to_mesh(tmp)
-        bm.free()
-        out.from_mesh(tmp)
-        bpy.data.meshes.remove(tmp)
-    if kind == 'SPLIT_EDGES':           # weld the two halves along the cut
-        bmesh.ops.remove_doubles(out, verts=out.verts, dist=1e-5)
-    out.to_mesh(base.data)
-    out.free()
-    if slot_added:
-        base.data.materials.pop()
-    base.data.update()
+def _cut_group(kind):
+    """The part after the Boolean modifier of a ``kind`` cut (Geometry, the first input, the cutter)."""
+    name = f"{BOOL_PART}{kind.lower()}"
+    ng = bpy.data.node_groups.get(name)
+    if ng is not None and ng.bl_idname == 'GeometryNodeTree':
+        return ng
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    ng.interface.new_socket("Geometry", in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket("Object", in_out='INPUT', socket_type='NodeSocketObject')
+    ng.interface.new_socket("Cutter", in_out='INPUT', socket_type='NodeSocketObject')
+    ng.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    gin = ng.nodes.new('NodeGroupInput')
+    gout = ng.nodes.new('NodeGroupOutput')
+    geo = gin.outputs[0]
+    if kind in {'SLICE', 'SPLIT_EDGES'}:     # the Intersection as the second shell
+        first = ng.nodes.new('GeometryNodeObjectInfo')
+        cutter = ng.nodes.new('GeometryNodeObjectInfo')
+        first.transform_space = cutter.transform_space = 'RELATIVE'
+        tag = _store_tag(ng)
+        both = ng.nodes.new('GeometryNodeMeshBoolean')
+        both.operation, both.solver = 'INTERSECT', 'EXACT'
+        join = ng.nodes.new('GeometryNodeJoinGeometry')
+        ng.links.new(gin.outputs[1], first.inputs["Object"])
+        ng.links.new(gin.outputs[2], cutter.inputs["Object"])
+        ng.links.new(first.outputs["Geometry"], tag.inputs["Geometry"])
+        ng.links.new(tag.outputs["Geometry"], both.inputs["Mesh 2"])
+        ng.links.new(cutter.outputs["Geometry"], both.inputs["Mesh 2"])
+        ng.links.new(geo, join.inputs["Geometry"])
+        ng.links.new(both.outputs["Mesh"], join.inputs["Geometry"])
+        geo = join.outputs["Geometry"]
+    if kind in {'HOLE_PUNCH', 'CUT_OUT', 'SPLIT_EDGES'}:     # only the first mesh's own surface
+        read = ng.nodes.new('GeometryNodeInputNamedAttribute')
+        read.data_type = 'BOOLEAN'
+        read.inputs["Name"].default_value = BOOL_TAG
+        other = ng.nodes.new('FunctionNodeBooleanMath')
+        other.operation = 'NOT'
+        drop = ng.nodes.new('GeometryNodeDeleteGeometry')
+        drop.domain = 'FACE'
+        ng.links.new(read.outputs["Attribute"], other.inputs[0])
+        ng.links.new(geo, drop.inputs["Geometry"])
+        ng.links.new(other.outputs[0], drop.inputs["Selection"])
+        geo = drop.outputs["Geometry"]
+    # Split Edges: weld the two halves along the cut; the others: the coincident corners the exact solver leaves
+    # where an input's vertex lies on the other's edge (Maya has one vertex there)
+    weld = ng.nodes.new('GeometryNodeMergeByDistance')
+    weld.inputs["Mode"].default_value = 'All' if kind == 'SPLIT_EDGES' else 'Connected'
+    weld.inputs["Distance"].default_value = 1e-5
+    ng.links.new(geo, weld.inputs["Geometry"])
+    geo = weld.outputs["Geometry"]
+    clear = ng.nodes.new('GeometryNodeRemoveAttribute')
+    clear.inputs["Name"].default_value = BOOL_TAG
+    ng.links.new(geo, clear.inputs["Geometry"])
+    ng.links.new(clear.outputs["Geometry"], gout.inputs["Geometry"])
+    return ng
+
+
+def _cut_sockets(ng):
+    return [i.identifier for i in ng.interface.items_tree
+            if getattr(i, "in_out", "") == 'INPUT' and i.socket_type == 'NodeSocketObject']
+
+
+def cut_kind(ob):
+    """The cut (``CUT_BOOLEAN``) a polyCBoolOp result does, or None."""
+    md = ob.modifiers.get(CUT_PART)
+    if md is None or md.type != 'NODES' or md.node_group is None:
+        return None
+    kind = md.node_group.name[len(BOOL_PART):].upper()
+    return kind if kind in CUT_BOOLEAN else None
+
+
+def set_cut(res, kind):
+    """Make polyCBoolOp result ``res`` do cut ``kind`` (None: none, a plain Boolean) with its first input and
+    cutter as they are."""
+    base = res.modifiers.get(BOOL_BASE)
+    mod = next((m for m in res.modifiers if m.type == 'BOOLEAN' and not is_bool_part(m)), None)
+    if base is None or mod is None:
+        return
+    first = base_input(base)
+    part = res.modifiers.get(CUT_PART)
+    base.node_group = _tag_group() if kind else _base_group()
+    compat.gn_input_set(base, _socket(base.node_group), first)
+    if not kind:
+        if part is not None:
+            res.modifiers.remove(part)
+        return
+    mod.operation = CUT_BOOLEAN[kind]
+    if part is None:
+        part = res.modifiers.new(CUT_PART, 'NODES')
+        index = list(res.modifiers).index(mod) + 1
+        if list(res.modifiers).index(part) != index:
+            with bpy.context.temp_override(object=res):
+                bpy.ops.object.modifier_move_to_index(modifier=part.name, index=index)
+    part.node_group = _cut_group(kind)
+    for key, value in zip(_cut_sockets(part.node_group), (first, mod.object)):
+        compat.gn_input_set(part, key, value)
+
+
+def maya_operation(md):
+    """Maya polyCBoolOp -operation of the kit Boolean modifier ``md`` (its result's cut included)."""
+    kind = cut_kind(md.id_data)
+    if kind is not None:
+        return next(n for n, k in MAYA_OPS.items() if k == kind)
+    return OPS.get(md.operation, 1)
+
+
+def set_maya_operation(md, value):
+    """Set the Maya -operation of a kit Boolean modifier (1-3, and 5-8 on a polyCBoolOp result)."""
+    kind = MAYA_OPS.get(int(round(value)))
+    ob = md.id_data
+    if 'DIFFERENCE_BA' in (kind, cut_kind(ob)):      # swapping the inputs is not a live edit
+        return
+    if kind in CUTS:
+        if ob.modifiers.get(BOOL_BASE) is not None:
+            set_cut(ob, kind)
+        return
+    if kind in OPS:
+        set_cut(ob, None)
+        md.operation = kind
 
 
 class ALLSET_OT_boolean(bpy.types.Operator):
@@ -873,17 +946,76 @@ class ALLSET_OT_boolean(bpy.types.Operator):
         from . import prim_history
         history = prim_history.history_on(context)
         first, rest = _boolean_order(context, _mesh_selection(context))
-        if self.operation in CUTS:          # baked: Blender has no live modifier for these (Maya with history off)
-            maya_cut(context, first, rest, self.operation)
-            for ob in rest:
-                delete_bool_input(ob)
-            first.select_set(True)
-            context.view_layer.objects.active = first
-            results.result(self, f"Boolean {self.operation.replace('_', ' ').title()}: {first.name}")
-            return {'FINISHED'}
         res = boolean_node(context, first, rest, self.operation, history)
-        results.result(self, f"Boolean {self.operation.title()}: {res.name}")
+        results.result(self, f"Boolean {self.operation.replace('_', ' ').title()}: {res.name}")
         return {'FINISHED'}
 
 
-classes = (ALLSET_OT_mirror, ALLSET_OT_combine, ALLSET_OT_separate, ALLSET_OT_boolean)
+# --- Transfer Shading Sets ------------------------------------------------------------------------------------------
+# Maya Mesh > Transfer Shading Sets (transferShadingSets, default Sample Space World, Search Method Closest Point):
+# each face of the other selected meshes takes the shading group of the first mesh's face nearest its centre. Maya
+# assigns them per face (the shading group then lists ``dst.f[0:399]``): ``SG_FACES`` marks such a mesh.
+SG_FACES = "allset_sg_faces"
+
+
+def transfer_shading_sets(context, source, targets, world=True):
+    """Give each face of ``targets`` the material of ``source``'s nearest face (world space, or the objects' local
+    spaces when not ``world``); returns the meshes changed."""
+    from mathutils.bvhtree import BVHTree
+    dg = context.evaluated_depsgraph_get()
+    ev = source.evaluated_get(dg)
+    me = ev.to_mesh()
+    try:
+        tree = BVHTree.FromPolygons([source.matrix_world @ v.co if world else v.co.copy() for v in me.vertices],
+                                    [tuple(p.vertices) for p in me.polygons])
+        mats = [source.material_slots[p.material_index].material if p.material_index < len(source.material_slots)
+                else None for p in me.polygons]
+    finally:
+        ev.to_mesh_clear()
+    done = []
+    for ob in targets:
+        if ob.type != 'MESH' or ob is source:
+            continue
+        picked = []
+        for p in ob.data.polygons:
+            c = ob.matrix_world @ p.center if world else p.center
+            _loc, _n, i, _d = tree.find_nearest(c)
+            picked.append(mats[i] if i is not None else None)
+        if ob.data.users > 1:
+            ob.data = ob.data.copy()
+        slots = list(dict.fromkeys(picked))
+        ob.data.materials.clear()
+        for m in slots:
+            ob.data.materials.append(m)
+        ob.data.polygons.foreach_set("material_index", [slots.index(m) for m in picked])
+        ob.data.update()
+        ob[SG_FACES] = True
+        done.append(ob)
+    return done
+
+
+class ALLSET_OT_transfer_shading_sets(bpy.types.Operator):
+    """Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face"""
+    bl_idname = "allset.transfer_shading_sets"
+    bl_label = "Transfer Shading Sets"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    sample_space: EnumProperty(name="Sample space", items=(('WORLD', "World", "Match faces where they are"),
+                                                           ('LOCAL', "Local", "Match faces in each object's space")),
+                               default='WORLD')
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == 'OBJECT' and len(_mesh_selection(context)) >= 2
+
+    def execute(self, context):
+        obs = _mesh_selection(context)
+        source = _first_selected(obs, context.view_layer.objects.active)
+        done = transfer_shading_sets(context, source, [o for o in obs if o is not source],
+                                     self.sample_space == 'WORLD')
+        results.result(self, f"Transfer Shading Sets: {source.name} -> {', '.join(o.name for o in done)}")
+        return {'FINISHED'}
+
+
+classes = (ALLSET_OT_mirror, ALLSET_OT_combine, ALLSET_OT_separate, ALLSET_OT_boolean,
+           ALLSET_OT_transfer_shading_sets)

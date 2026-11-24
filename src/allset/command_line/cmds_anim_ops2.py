@@ -364,39 +364,55 @@ def _euler_object(ob, curves):
     return True
 
 
+def simplify_keep(times, values, value_tol, time_tol, fps):
+    """Indices of the keys Maya's Simplify Curve keeps (identified on 300 random curves, parity/probes p19-p22,
+    a44-a48). One forward sweep from the last kept key ``a``: key ``j`` is dropped when it lies within
+    ``value_tol`` x (the curve's value range) of the straight line from ``a`` to key ``j + 1``; otherwise it is
+    still dropped when the next key is closer than ``time_tol`` seconds and the run of close keys (from the last
+    key dropped by value, else from the key after ``a``, restarting where two keys are ``time_tol`` apart) is
+    still shorter than ``time_tol``. The end keys stay."""
+    n = len(times)
+    if n < 3:
+        return list(range(n))
+    thr = value_tol * (max(values) - min(values))
+    gap = time_tol * fps
+    keep, a, start = [0], 0, None
+    for j in range(1, n - 1):
+        b = j + 1
+        line = values[a] + (values[b] - values[a]) * (times[j] - times[a]) / (times[b] - times[a])
+        if abs(values[j] - line) <= thr:
+            start = times[j]
+            continue
+        if j > a + 1 and times[j] - times[j - 1] >= gap - 1e-9:
+            start = times[j]
+        run_start = times[a + 1] if start is None else start
+        if times[b] - times[j] < gap - 1e-9 and times[j] - run_start < gap - 1e-9:
+            continue
+        keep.append(j)
+        a, start = j, None
+    keep.append(n - 1)
+    return keep
+
+
 def _simplify(ob, key, fc, value_tol, time_tol):
-    """Drop keys while the curve through the kept keys stays within ``value_tol`` of every original sample."""
+    """Graph Editor > Simplify Curve on one curve: Maya's key choice (``simplify_keep``), kept keys keep their
+    values and get Auto tangents."""
     pts = sorted(fc.keyframe_points, key=lambda p: p.co.x)
     if len(pts) < 3:
         return
+    scene = bpy.context.scene
+    fps = scene.render.fps / scene.render.fps_base
     times = [p.co.x for p in pts]
-    a, b = times[0], times[-1]
-    step = max(time_tol, 1e-3)
-    samples = []
-    x = a
-    while x <= b + 1e-9:
-        samples.append((x, fc.evaluate(x)))
-        x += step
-    tol = abs(_internal(ob, key, value_tol) - _internal(ob, key, 0.0))
+    values = [_maya_value(ob, key, p.co.y) for p in pts]
+    kept = set(simplify_keep(times, values, value_tol, time_tol, fps))
     from ..operators import maya_tangents
-    kept = [0]
-    i = 0
-    while i < len(pts) - 1:
-        j = i + 1
-        while j + 1 < len(pts):
-            # a linear stand-in for the segment without the keys between i and j + 1
-            x0, y0, x1, y1 = times[i], pts[i].co.y, times[j + 1], pts[j + 1].co.y
-            ok = all(abs(y0 + (y1 - y0) * (sx - x0) / (x1 - x0) - sy) <= tol
-                     for sx, sy in samples if x0 <= sx <= x1)
-            if not ok:
-                break
-            j += 1
-        kept.append(j)
-        i = j
-    drop = [p for k, p in enumerate(pts) if k not in kept]
-    for kp in sorted(drop, key=lambda p: -p.co.x):
-        fc.keyframe_points.remove(kp, fast=True)
+    for i in sorted((i for i in range(len(pts)) if i not in kept), reverse=True):
+        fc.keyframe_points.remove(pts[i], fast=True)
+    for kp in fc.keyframe_points:
+        kp.interpolation = 'BEZIER'
+        kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
     fc.update()
+    maya_tangents._store(fc, [kp.co.x for kp in fc.keyframe_points], ["-"] * (2 * len(fc.keyframe_points)))
     maya_tangents.apply(fc)
 
 
@@ -406,8 +422,8 @@ def filterCurve(*args, **kwargs):
     peakRemover are cmds_graph_ops'. Returns the number of curves filtered."""
     f = _Flags("filterCurve", kwargs)
     kind = str(f.get("filter", "f", "euler"))
-    time_tol = float(f.get("timeTolerance", "tto", 0.05))
-    value_tol = float(f.get("tolerance", "tol", 0.01))
+    time_tol = float(f.get("timeTolerance", "tto", 0.0))       # Maya's defaults (parity/probes a48)
+    value_tol = float(f.get("tolerance", "tol", 0.001))
     f.get("startTime", "stt")
     f.get("endTime", "end")
     f.get("selectedKeys", "sk", False)

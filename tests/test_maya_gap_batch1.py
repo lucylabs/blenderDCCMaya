@@ -94,7 +94,10 @@ def _cubes():
 
 def _stats(ob):
     bm = bmesh.new()
-    bm.from_mesh(ob.data)
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = ob.evaluated_get(dg)
+    bm.from_mesh(ev.to_mesh())
+    ev.to_mesh_clear()
     border = sum(1 for e in bm.edges if len(e.link_faces) == 1)
     area = sum(f.calc_area() for f in bm.faces)
     shells, seen = 0, set()
@@ -115,10 +118,17 @@ def _stats(ob):
 
 
 def _bool(label):
-    a = _cubes()
+    _cubes()
     _run(f"Mesh/Booleans/{label}")
-    assert "B" not in bpy.data.objects, "the cutter is used up (like Maya with history off)"
-    return _stats(a)
+    # Maya with history on: a new polySurface1 (world space, its pivot at the centre) whose polyCBoolOp node reads
+    # both inputs live; A and B stay as shapeless transforms
+    res = bpy.context.view_layer.objects.active
+    assert res.name == "polySurface1" and "A" in bpy.data.objects and "B" in bpy.data.objects
+    mesh_maya = import_module(kit.MODULE + ".operators.mesh_maya")
+    assert len(mesh_maya.bool_inputs(res)) == 2
+    shells, border, area, lo, hi = _stats(res)
+    x = res.matrix_world.translation.x
+    return shells, border, area, round(lo + x, 4), round(hi + x, 4)
 
 
 def test_boolean_slice():

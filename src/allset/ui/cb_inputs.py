@@ -91,12 +91,12 @@ def _virtual(owner, name):
 
 def _bool_op_get(md):
     from ..operators import mesh_maya
-    return mesh_maya.OPS.get(md.operation, 1)
+    return mesh_maya.maya_operation(md)
 
 
 def _bool_op_set(md, v):
     from ..operators import mesh_maya
-    md.operation = next((k for k, n in mesh_maya.OPS.items() if n == int(round(v))), md.operation)
+    mesh_maya.set_maya_operation(md, v)
 
 
 _BOOL_OPERATION = []
@@ -425,7 +425,7 @@ def _modifier_props(mod, limit=10):
     maya = deformers.attrs(mod)
     if maya is not None:
         return [deformers.PREFIX + a.key for a in maya]
-    if mod.type == 'BOOLEAN':        # polyCBoolOp: Maya's Operation (1 union, 2 difference, 3 intersection)
+    if mod.type == 'BOOLEAN':        # polyCBoolOp: Maya's Operation (1 union, 2 difference, 3 intersection, 5-8 cuts)
         return [BOOL_ROW]
     skip ={"name", "show_expanded", "show_on_cage", "show_in_editmode", "show_render",
             "use_apply_on_spline", "use_pin_to_last", "is_override_data_editable",

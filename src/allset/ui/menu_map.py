@@ -836,7 +836,7 @@ MAP.update({
     # Mesh
     "Mesh/Conform": _mod('SHRINKWRAP'),
     "Mesh/Retopologize": "object.quadriflow_remesh",
-    "Mesh/Transfer Shading Sets": ("object.make_links_data", {"type": 'MATERIAL'}),
+    "Mesh/Transfer Shading Sets": ("allset.transfer_shading_sets", {}),
     "Mesh/Cleanup...": "allset.poly_cleanup",   # Maya leaf + Cleanup Options window (#104)
     "Mesh/Smooth Proxy/Crease Tool": ("tool", "allset.crease_tool", True),
     "Mesh/Smooth Proxy/Toggle Proxy Display": ("allset.smooth_proxy", {"action": 'TOGGLE'}),

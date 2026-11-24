@@ -153,12 +153,19 @@ def is_locator(ob):
     return ob.type == 'EMPTY' and bool(ob.get(create.LOCATOR_PROP))
 
 
+def is_image_plane(ob):
+    """An image empty: a Maya image plane (Create > Free Image Plane, the panel's Image Plane button)."""
+    return getattr(ob, "type", None) == 'EMPTY' and ob.empty_display_type == 'IMAGE'
+
+
 def shape_of(ob):
     """Maya shape name under ``ob`` (its data, or a locator's), None for a plain transform. ``allset_shape_name``
     (an ID prop) names a shape Blender can't (a wire's base copy shares its curve's shape name; a positionMarker)."""
     own = ob.get("allset_shape_name") if hasattr(ob, "get") else None
     if isinstance(own, str) and own:
         return own
+    if is_image_plane(ob):
+        return shape_name_for(ob.name)    # imagePlane1 -> imagePlaneShape1 (the empty's data is its image)
     if ob.data is not None:
         return ob.data.name
     if _empty_shape(ob):
@@ -199,6 +206,8 @@ def shape_type(ob):
         return _empty_shape(ob)
     if is_locator(ob):
         return "locator"
+    if is_image_plane(ob):
+        return "imagePlane"
     if ob.type == 'LIGHT' and ob.data is not None:
         return ob.get("allset_maya_light") or _LIGHT_TYPES.get(ob.data.type, "light")   # ambientLight (cmds_edit_ops)
     return _OBJECT_SHAPE.get(ob.type) if ob.data is not None else None
@@ -299,7 +308,7 @@ def set_name(ob, name, shape=True):
     ob.name = unique_name(str(name), exclude=ob)
     if shape and old_shape is not None:
         new_shape = renamed_shape(old, old_shape, ob.name)
-        if ob.data is not None and ob.data.users == 1:
+        if ob.data is not None and ob.data.users == 1 and not is_image_plane(ob):    # not an image plane's image
             ob.data.name = new_shape
         elif is_locator(ob):
             from ..operators import create
@@ -1341,6 +1350,14 @@ globals().update({_n: getattr(_uv_ops3, _n) for _n in _uv_ops3.__all__})
 __all__ += [_n for _n in _uv_ops3.__all__ if _n not in __all__]
 # MEL procedures (not runtime commands) the shim has as commands: maya.mel.eval may run them bare
 MEL_PROCS = tuple(globals().get("MEL_PROCS", ())) + _uv_ops3.MEL_PROCS
+
+# parity round 5: imagePlane, blendShape on the base alone, CreateBlendShape / AddSelectionAsTargetShape,
+# transferShadingSets / TransferShadingSets and per-face shading-group members, joint displayLocalAxis
+# (cmds_r5_ops.py)
+from . import cmds_r5_ops as _r5_ops  # noqa: E402
+_r5_ops._extend_shim()
+globals().update({_n: getattr(_r5_ops, _n) for _n in _r5_ops.__all__})
+__all__ += [_n for _n in _r5_ops.__all__ if _n not in __all__]
 
 
 def _guarded(fn):
