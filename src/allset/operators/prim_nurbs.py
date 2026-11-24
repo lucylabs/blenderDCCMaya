@@ -251,6 +251,11 @@ def _grid(width, length, pu, pv, deg):
 def nurbs_plane(a):
     w = a["width"]
     rows = _grid(w, w * a["lengthRatio"], max(a["patchesU"], 1), max(a["patchesV"], 1), a["degree"])
+    ax = (a.get("axisX", 0.0), a.get("axisY", 1.0), a.get("axisZ", 0.0))
+    if ax[0] > max(abs(ax[1]), abs(ax[2])) + 1e-9:
+        # about +X (the command's default) Maya's U runs along -Z and V along +Y (checked against Maya 2027, parity
+        # row 1656): built so that the turn from +Y takes U to -Z and V to +Y (x, z) -> (z, x)
+        rows = [[(p[2], 0.0, -p[0]) for p in row] for row in rows]
     return [_finish(rows, a, False, False)]
 
 

@@ -30,6 +30,7 @@ from .. import depsgraph_filter
 from .. import update_summary
 
 MARK = "allset_hidden_by_parent"
+EYE_HIDDEN = 2                    # MARK of an IK effector that was eye-hidden (its own visibility off) before
 # a type filter of the panel Show menu hides only that node, never its children (ui/panel_state.SHOW_HIDDEN)
 SHOW_FILTER = "allset_hidden_by_show"
 
@@ -203,16 +204,18 @@ def sync(scene=None, view_layer=None):
             by_parent = walk.by_ancestor(ob)
             if not by_parent and MARK not in ob:
                 continue
-        want = by_parent or walk.layer_hidden(ob)
+        # an IK effector's own visibility is the eye (operators/ik_handle.make_effector): its MARK keeps it
+        want = by_parent or walk.layer_hidden(ob) or ob.get(MARK) == EYE_HIDDEN
         try:
-            if ob.hide_get(view_layer=view_layer) != want:
+            was = ob.hide_get(view_layer=view_layer)
+            if was != want:
                 ob.hide_set(want, view_layer=view_layer)
                 changed += 1
         except RuntimeError:          # not in this view layer
             continue
         if by_parent:
             if MARK not in ob:
-                ob[MARK] = True
+                ob[MARK] = EYE_HIDDEN if was and ob.get("allset_node_type") == "ikEffector" else True
             marked.append((ob.name, ob.session_uid))
         elif MARK in ob:
             del ob[MARK]

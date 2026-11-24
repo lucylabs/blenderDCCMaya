@@ -58,7 +58,7 @@ def lightlink(*args, **kwargs):
     shadow = bool(f.get("shadow", "sh", False))
     shapes = f.get("shapes", "shp", True)
     transforms = f.get("transforms", "t", True)
-    f.get("sets", "set", True)
+    sets = f.get("sets", "set", True)
     f.get("hierarchy", "h", True)
     f.get("useActiveLights", "ual", False)
     f.get("useActiveObjects", "uao", False)
@@ -68,7 +68,10 @@ def lightlink(*args, **kwargs):
     if query:
         if light is not None:
             L = _shim._object(light)
-            return _names([o for o in ll.geometry(ctx) if ll.is_linked(L, o, shadow)], transforms, shapes) or None
+            out = _names([o for o in ll.geometry(ctx) if ll.is_linked(L, o, shadow)], transforms, shapes)
+            if sets:      # Maya links every light to the default shading sets (Maya 2027.3, parity 1678)
+                out += ["initialParticleSE", "initialShadingGroup"]
+            return out or None
         if obj is None:
             raise RuntimeError("lightlink -query needs -light or -object")
         ob = _shim._object(obj)

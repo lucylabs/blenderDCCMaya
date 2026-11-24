@@ -55,6 +55,10 @@ def test_contour_unitize_pin_flip():
     g = cmds.polyPlane(n="grid", w=4, h=4, sx=4, sy=4)[0]
     assert cmds.polyContourProjection(g + ".f[*]") == ["polyContourProj1"]
     assert _face_uvs(g, 0) == [(0.0, 1.0), (0.0, 0.75), (0.25, 0.75), (0.25, 1.0)], "Maya 2027 (row 865)"
+    bump = cmds.polyPlane(n="bump", sx=4, sy=4)[0]
+    cmds.move(0, 0.5, 0, bump + ".vtx[12]", r=True)
+    cmds.polyContourProjection(bump + ".f[*]")
+    assert _face_uvs(bump, 1)[2] == (0.2, 0.5), "a bump counts 1.5 x its flat neighbours: Maya 2027 (row 1233)"
     s = cmds.polySphere(n="ball", sx=8, sy=6)[0]
     cmds.polyForceUV(s + ".f[*]", unitize=True)
     assert _inputs(s)[0] == "polyTweakUV1"

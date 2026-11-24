@@ -10,7 +10,8 @@ duplicate, trim, scale, cycle and blend them, reuse a source many times. Blender
   (``Clip Track N``) of its object; scale / cycle (repeat) / hold = the strip's own settings;
 - every new clip or instance goes on a new track (like Maya). The first strip of the bottom clip track holds before
   and after, the others hold forward only: a clip keeps its last value until a later clip takes over;
-- blend = the upper strip's blend in / out over the part where the two clips overlap (linear).
+- blend = the upper strip's blend in / out over the part where the two clips overlap (linear), added to the lower
+  clip like Maya's animBlendInOut (lower + weight * upper, parity 1673).
 
 Animation layers (operators/anim_layers.py) are NLA tracks too: clip tracks always stay below the layer tracks, so
 the layer stack applies on top of the clips (BaseAnimation only replaces the channels it has keys on). Objects whose
@@ -501,6 +502,7 @@ def blend(scene, a, b):
             if s1 <= s0:
                 raise RuntimeError(MSG_NO_OVERLAP)
             hi.use_auto_blend = False
+            hi.blend_type = 'ADD'           # Maya: the lower clip plus the blend weight times the upper (parity 1673)
             if hi.frame_start >= lo.frame_start:
                 hi.blend_in = s1 - s0
             else:

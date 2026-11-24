@@ -194,7 +194,8 @@ _OBJECT_SHAPE = {'MESH': "mesh", 'CAMERA': "camera", 'CURVE': "nurbsCurve", 'SUR
 def _empty_shape(ob):
     """The Maya shape type an empty stands for besides a locator ('clusterHandle', 'softModHandle'), else None."""
     try:
-        t = ob.get("allset_shape_type") if ob.data is None else None
+        # a Point Cloud stands for a Maya particle / nParticle shape (cmds_dyn_ops.py)
+        t = ob.get("allset_shape_type") if ob.data is None or ob.type == 'POINTCLOUD' else None
     except (AttributeError, TypeError):
         return None
     return t if isinstance(t, str) and t else None
@@ -334,7 +335,8 @@ def _match(pattern):
 
 # kit helper objects that are no Maya node: an RP handle's pole target, a 3+ bone RP chain's bone helpers
 # (operators/ik_rp.py)
-INTERNAL_KEYS = ("allset_pole_of", "allset_rp_rot_of", "allset_pin")   # allset_pin: a uvPin / proximityPin helper
+INTERNAL_KEYS = ("allset_pole_of", "allset_rp_rot_of", "allset_pin",   # allset_pin: a uvPin / proximityPin helper
+                 "allset_dyn_helper")       # a rigid-body interpenetration pair (cmds_dyn_ops.py)
 
 
 def internal(ob):
@@ -1398,6 +1400,46 @@ from . import cmds_r7p_ops as _r7p_ops  # noqa: E402
 _r7p_ops._extend_shim()
 globals().update({_n: getattr(_r7p_ops, _n) for _n in _r7p_ops.__all__})
 __all__ += [_n for _n in _r7p_ops.__all__ if _n not in __all__]
+
+# parity coverage batch 11: blendShape -e -rm, combinationShape, lattice -e -latticeReset / -removeTweaks,
+# MakeShadowLinks, ToggleJointLabels, OptimizeScene (cmds_cov11_ops.py)
+from . import cmds_cov11_ops as _cov11_ops  # noqa: E402
+_cov11_ops._extend_shim()
+globals().update({_n: getattr(_cov11_ops, _n) for _n in _cov11_ops.__all__})
+__all__ += [_n for _n in _cov11_ops.__all__ if _n not in __all__]
+
+# parity round 9: deformer edits (wire, wrap, blendShape selection, morph, curve warp, skin) (cmds_r9def_ops.py)
+from . import cmds_r9def_ops as _r9def_ops  # noqa: E402
+_r9def_ops._extend_shim()
+globals().update({_n: getattr(_r9def_ops, _n) for _n in _r9def_ops.__all__})
+__all__ += [_n for _n in _r9def_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r9def_ops.MEL_PROCS
+
+# parity round 9: Trax / time warp / Graph Editor / Bezier / arcs / playback (cmds_r9def_b_ops.py)
+from . import cmds_r9def_b_ops as _r9def_b_ops  # noqa: E402
+_r9def_b_ops._extend_shim()
+globals().update({_n: getattr(_r9def_b_ops, _n) for _n in _r9def_b_ops.__all__})
+__all__ += [_n for _n in _r9def_b_ops.__all__ if _n not in __all__]
+
+# parity round 9: display, LOD, lighting, texturing, constrain runtime commands (cmds_r9def_c_ops.py)
+from . import cmds_r9def_c_ops as _r9def_c_ops  # noqa: E402
+_r9def_c_ops._extend_shim()
+globals().update({_n: getattr(_r9def_c_ops, _n) for _n in _r9def_c_ops.__all__})
+__all__ += [_n for _n in _r9def_c_ops.__all__ if _n not in __all__]
+
+# parity round 9: Surfaces menu tools and curves on surfaces (cmds_srf_ops.py)
+from . import cmds_srf_ops as _srf_ops  # noqa: E402
+_srf_ops._extend_shim()
+globals().update({_n: getattr(_srf_ops, _n) for _n in _srf_ops.__all__})
+__all__ += [_n for _n in _srf_ops.__all__ if _n not in __all__]
+
+# parity round 9: dynamics: fields, legacy rigid bodies, particles / nParticles, nCloth, Fire, Select / Delete All
+# by Type (cmds_dyn_ops.py)
+from . import cmds_dyn_ops as _dyn_ops  # noqa: E402
+_dyn_ops._extend_shim()
+globals().update({_n: getattr(_dyn_ops, _n) for _n in _dyn_ops.__all__})
+__all__ += [_n for _n in _dyn_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _dyn_ops.MEL_PROCS
 
 
 def _guarded(fn):

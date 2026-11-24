@@ -212,6 +212,19 @@ def is_wire(md):
     return md.type == 'NODES' and md.node_group is not None and md.node_group.name.startswith(GROUP)
 
 
+def extra_of(md):
+    """The wire node an influence Wire > Add gave (modifier ``<node><curve>`` beside the node's own ``<node>``)
+    belongs to, else None: Maya has one wire node with several wires."""
+    if not is_wire(md):
+        return None
+    curve = get(md, "Wire")
+    if curve is None or not md.name.endswith(curve.name) or md.name == curve.name:
+        return None
+    node = md.name[:-len(curve.name)]
+    other = md.id_data.modifiers.get(node)
+    return node if other is not None and other is not md and is_wire(other) else None
+
+
 def wires_of_curve(curve):
     """[(object, modifier)] of the kit wires the curve object drives."""
     out = []
@@ -346,9 +359,20 @@ def add_locator(context, md, param, percent=1.0, envelope=1.0):
         loc.parent = curve
         loc.matrix_parent_inverse = curve.matrix_world.inverted()
     loc[LOC_PROP] = f"{md.id_data.name}|{md.name}"
+    # Maya: a dropoffLocator shape (locatorShapeN) in the wire curve's underworld (curveShape1->locatorShape1)
+    from ..command_line.cmds_shim import shape_name_for
+    loc["allset_shape_type"] = "dropoffLocator"
+    loc["allset_shape_name"] = shape_name_for(loc.name)
     loc["percent"] = float(percent)
     loc["param"] = float(param)
     return loc
+
+
+def underworld_name(loc):
+    """Maya's name of a dropoff locator's shape: ``<curve shape>-><locator shape>``."""
+    from ..command_line.cmds_shim import shape_of
+    curve = loc.parent
+    return f"{shape_of(curve)}->{shape_of(loc)}" if curve is not None else shape_of(loc)
 
 
 def point_at(curve, fraction):

@@ -485,7 +485,9 @@ def rotationInterpolation(*args, **kwargs):
     for ob, keys in targets.items():
         curves = {k: cb.fcurve(ob, k) for k in dict.fromkeys(keys)}
         if conv.startswith("quaternion"):
-            _slerp_curves(ob, curves, cubic=conv == "quaternionSquad")
+            # Quaternion Tangent Dependent (-c quaternion) follows the same spherical Bezier as quaternionSquad
+            # (Maya 2027.3, parity 1676)
+            _slerp_curves(ob, curves, cubic=conv in ("quaternionSquad", "quaternion", "quaternionTangentDependent"))
         else:
             for fc in curves.values():
                 _clear_envelopes(fc)

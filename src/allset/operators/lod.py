@@ -25,9 +25,11 @@ REDUCE = 100.0 / 3.0          # Maya's first generated level: 33.3% of the verti
 
 
 def _empty(context, name, parent=None):
+    from .. import axis_display
     ob = bpy.data.objects.new(name, None)
     (parent.users_collection[0] if parent else context.collection).objects.link(ob)
     ob.parent = parent
+    ob.rotation_mode = axis_display.default_rotation_mode()     # Maya xyz
     return ob
 
 
@@ -103,7 +105,8 @@ def ungroup(group):
     """Maya Ungroup LOD Group: every level's objects to the group's parent (world place kept), the level transforms
     and the group deleted; returns the objects moved."""
     moved = []
-    for lv in list(group.children):
+    # level by level (LOD_0 first): Maya selects the objects in that order
+    for lv in sorted(group.children, key=lambda c: (c.get(LEVEL) is None, c.get(LEVEL) or 0, c.name)):
         for ob in list(lv.children):
             _parent_keep(ob, group.parent)
             moved.append(ob)
@@ -123,7 +126,7 @@ def _select_only(context, objects):
     for o in objects:
         o.select_set(True)
     if objects:
-        context.view_layer.objects.active = objects[0]
+        context.view_layer.objects.active = objects[-1]      # the last one leads (Maya order)
 
 
 class ALLSET_OT_lod(bpy.types.Operator):

@@ -47,8 +47,9 @@ GEOMETRY_TYPES = {'MESH', 'CURVE', 'SURFACE', 'META', 'FONT', 'CURVES', 'POINTCL
 
 
 def _deforming(ob):
-    from .history import is_deformer
-    return ob.type in GEOMETRY_TYPES and any(is_deformer(md) for md in getattr(ob, "modifiers", ()))
+    """Maya's deforming geometry = skinned geometry: GUI Maya 2027.3 leaves cluster, lattice and nonlinear driven
+    shapes alone (parity 1604, 1618)."""
+    return ob.type in GEOMETRY_TYPES and any(md.type == 'ARMATURE' for md in getattr(ob, "modifiers", ()))
 
 
 def _nonlinear_handles(scene):
@@ -284,9 +285,9 @@ def apply(context, action, dependent=None, kind='NONE'):
     if action == 'SHOW_SELECTED':
         act = vl.objects.active
         return _show([ob for ob in hidden if KEPT in ob or ob == act], vl)
-    if action == 'SHOW_LAST':
+    if action == 'SHOW_LAST':           # Maya shows them without selecting them (GUI Maya 2027.3, parity 1626)
         _show_joints([ob for ob in objs if ob.type == 'ARMATURE'], last_only=True)
-        return _show([ob for ob in hidden if LAST in ob], vl)
+        return _show([ob for ob in hidden if LAST in ob], vl, select=False)
     if action == 'SHOW_ALL':
         _show_joints([ob for ob in objs if ob.type == 'ARMATURE'])
         return _show(hidden, vl, select=False)
@@ -296,8 +297,13 @@ def apply(context, action, dependent=None, kind='NONE'):
         _hide_joints([ob for ob in objs if ob.type == 'ARMATURE'], False, objs)
         return n
     if action == 'HIDE_TYPE':
-        return _hide([ob for ob in of_kind(context, kind) if not ob.hide_viewport], objs)
+        n = _hide([ob for ob in of_kind(context, kind) if not ob.hide_viewport], objs)
+        if kind in ('JOINTS', 'KINEMATICS'):   # Maya hides each joint (parity 1605, 1606)
+            _hide_joints([ob for ob in of_kind(context, 'JOINTS')], False, objs)
+        return n
     if action == 'SHOW_TYPE':
+        if kind in ('JOINTS', 'KINEMATICS'):   # the joints of a skeleton come back too (parity 1619, 1620)
+            _show_joints(of_kind(context, 'JOINTS'))
         return _show([ob for ob in of_kind(context, kind) if ob.hide_viewport], vl, select=False)
     raise ValueError(action)
 

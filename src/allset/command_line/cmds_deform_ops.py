@@ -907,6 +907,7 @@ def blendShape(*args, **kwargs):
                 blocks[int(i)].value = float(w)
         if target is not None:
             items = [target] if not isinstance(target[0], (list, tuple)) else list(target)
+            sel = _shim.ls(selection=True) or []   # Maya's -e -t leaves the selection alone (parity 1629)
             for _b, index, tname, w in items:
                 t_ob = _shim._object(tname)
                 if ib:
@@ -917,6 +918,7 @@ def blendShape(*args, **kwargs):
                 else:
                     _add_targets(context, base, [t_ob], "")
                     _targets_of(key)[-1].value = 0.0
+            _reselect(sel)
         _shim._view_layer()
         return None
     if str(origin).lower() not in ("local", "world"):

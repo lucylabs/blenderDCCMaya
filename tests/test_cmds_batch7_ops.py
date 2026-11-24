@@ -196,7 +196,7 @@ def test_lightlink_make_after_break_relinks():
     a = cmds.polyCube(n="boxA")[0]
     cmds.polySphere(n="ballB")
     lt = cmds.listRelatives(cmds.pointLight(n="key"), parent=True)[0]
-    lit = lambda: sorted(cmds.lightlink(q=True, light=lt, shapes=False) or [])      # noqa: E731
+    lit = lambda: sorted(cmds.lightlink(q=True, light=lt, shapes=False, sets=False) or [])      # noqa: E731
     cmds.lightlink(b=True, light=lt, object=a)
     assert lit() == ["ballB"]
     cmds.lightlink(make=True, light=lt, object=a)

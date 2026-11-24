@@ -509,6 +509,24 @@ def _counts(ob):
     return len(ob.data.vertices)
 
 
+MORPH_TWEAK = "allset_morph_tweak"       # deformed object: {morph node: Maya's tweak node under it}
+
+
+def _note_tweak(ob, name):
+    """Maya puts a tweak node (tweakN) under the morph when the deformed mesh's points were moved by hand."""
+    from . import prim_history
+    rec = prim_history.node_dict(prim_history.owner_of(ob))
+    if rec is None or not rec.get(prim_history.TWEAK):
+        return
+    taken = {n for o in bpy.data.objects for n in (o.get(MORPH_TWEAK, {}) or {}).values()}
+    k = 1
+    while f"tweak{k}" in taken:
+        k += 1
+    d = dict(ob.get(MORPH_TWEAK, {}) or {})
+    d[name] = f"tweak{k}"
+    ob[MORPH_TWEAK] = d
+
+
 def create_morph(context, mode="Absolute", space="Object", use_original=False):
     """Maya Morph: select the deformed object(s), then the target (Blender: the active object); Mirror mode needs only
     the deformed object. Returns the modifiers made."""
@@ -541,6 +559,7 @@ def create_morph(context, mode="Absolute", space="Object", use_original=False):
         set_(md, "Use Original Morph Target", bool(use_original))
         from .. import compat
         compat.gn_input_attribute(md, wire_deformer.ident(md, "Weight"), _vertex_group(ob, name, None))
+        _note_tweak(ob, name)
         made.append(md)
     deformers._select_only(context, bases + ([target] if target is not None else []), bases[0])  # pCube1, pCube2
     return made

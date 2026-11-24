@@ -73,6 +73,13 @@ def test_clean_remesh_retopo():
     assert cmds.polyRemesh(cube) == ["polyRemesh1"]
     assert all(len(p.vertices) == 3 for p in bpy.data.objects[cube].data.polygons)
     assert cmds.polyEvaluate(cube, face=True) > 6
+    assert _counts(cube) == (50, 144, 96)          # Maya 2027 (probes/p56): edges split to <= 1 cm
+    small = cmds.polyCube(w=1, h=1, d=1)[0]
+    cmds.polyRemesh(small)
+    assert _counts(small) == (14, 36, 24)
+    flat = cmds.polyPlane(w=2, h=2, sx=4, sy=4)[0]
+    cmds.polyRemesh(flat)
+    assert _counts(flat) == (25, 56, 32)           # short edges: triangulated only
     s = cmds.polySphere(sx=20, sy=20)[0]
     assert cmds.polyRetopo(s, targetFaceCount=200) == ["polyRetopo1"]
     assert 100 <= cmds.polyEvaluate(s, face=True) <= 300

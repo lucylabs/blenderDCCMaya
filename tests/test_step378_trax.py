@@ -141,10 +141,10 @@ def test_blend_overlap():
     st2 = tc.instances(sc, "clip2")[0][2]
     assert st2.blend_in == 9.0
     src = compat.action_fcurves(bpy.data.actions["clip1Source"])[0].evaluate
-    # blend start = clip1 (source 15), blend end = clip2 (source 10), halfway = the mix
+    # Maya 2027.3 (parity 1673): clip1 plus the blend weight times clip2 (blend start: clip1 alone)
     assert abs(x_at(sc, ob, 15) - round(src(15), 4)) < 1e-3
-    assert abs(x_at(sc, ob, 24) - round(src(10), 4)) < 1e-3
-    mid = 0.5 * src(19.5) + 0.5 * src(5.5)
+    assert abs(x_at(sc, ob, 24) - round(src(24) + src(10), 4)) < 1e-3
+    mid = src(19.5) + 0.5 * src(5.5)
     sc.frame_set(19, subframe=0.5)
     assert abs(ob.matrix_world.translation.x - mid) < 1e-3
     # far apart clips: Blender can't blend a gap

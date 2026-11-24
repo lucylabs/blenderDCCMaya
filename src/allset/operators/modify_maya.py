@@ -652,13 +652,21 @@ def _driver_owners():
                 yield ad
 
 
-def _set_expressions(_scene, on):
+def _mute_expressions(on):
     from .driven_key import VAR
     for ad in _driver_owners():
         for fc in ad.drivers:
             if any(v.name == VAR for v in fc.driver.variables):    # Set Driven Key: animCurves in Maya
                 continue
             fc.mute = not on
+
+
+def _set_expressions(_scene, on):
+    """Maya 2027 keeps evaluating expressions with Expressions off, like constraints with Constraints off: a time
+    change by script still runs them (GUI Maya, parity 1643). Only the check state is kept; turning it on brings
+    back the expression drivers a kit version before this one muted."""
+    if on:
+        _mute_expressions(True)
 
 
 def _modifiers(scene, mtype):
@@ -740,7 +748,9 @@ def set_all(scene, on):
         else:
             APPLY[kind](scene, on)
     if not on:
-        # Ignore All does stop the constraints (parity 1506), the Constraints item alone doesn't (1505)
+        # Ignore All does stop the constraints (parity 1506), the Constraints item alone doesn't (1505); the kit
+        # stops the expressions with them
+        _mute_expressions(False)
         for _ob, _bone, cons in _constraint_owners(scene):
             for con in cons:
                 if con.type not in _IK_TYPES:

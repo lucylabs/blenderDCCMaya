@@ -516,10 +516,15 @@ def _grid_coords(faces):
     return at
 
 
+CONTOUR_CAP = 1.5     # Contour Stretch: a grid segment counts at most this x its neighbour lines' segment
+
+
 def contour_grid(faces, uv, matrix):
     """Maya Contour Stretch on quads that form one rectangle of quads: U runs along the first face's edge from its
     first to its last corner, V down its first edge; each grid line spreads its UVs by 3D length over 0-1 (the
-    first corner at (0, 1)). Returns False (nothing changed) when the faces are not such a rectangle."""
+    first corner at (0, 1)); a segment counts at most 1.5 x the same segment of the neighbouring lines (Maya; the raised
+    vertex itself of an off-centre one-point bump keeps Maya's plain-length place, probes/p57 v6: not modelled).
+    Returns False (nothing changed) when the faces are not such a rectangle."""
     at = _grid_coords(faces)
     if at is None:
         return False
@@ -527,21 +532,35 @@ def contour_grid(faces, uv, matrix):
     ni = max(p[0] for p in grid)
     nj = max(p[1] for p in grid)
 
-    def spread(line):
-        pts = [matrix @ v.co for v in line]
+    def seg_lengths(lines):
+        """3D segment lengths of each grid line, each capped at 1.5 x the longest of the same segment on the
+        neighbouring lines (Maya: a bump in one line counts at most 1.5 x its flat neighbours, probes/p48, p57; a
+        ridge raised along every line keeps its full length; a sideways move is not capped)."""
+        raw = []
+        for line in lines:
+            pts = [matrix @ x.co for x in line]
+            raw.append([(b - a).length for a, b in zip(pts, pts[1:])])
+        out = []
+        for k, segs in enumerate(raw):
+            near = [raw[m] for m in (k - 1, k + 1) if 0 <= m < len(raw)]
+            out.append([min(seg, CONTOUR_CAP * max(n[i] for n in near)) if near else seg
+                        for i, seg in enumerate(segs)])
+        return out
+
+    def spread(segs):
         acc = [0.0]
-        for a, b in zip(pts, pts[1:]):
-            acc.append(acc[-1] + (b - a).length)
-        return [t / acc[-1] if acc[-1] > 1e-12 else k / max(len(line) - 1, 1) for k, t in enumerate(acc)]
+        for seg in segs:
+            acc.append(acc[-1] + seg)
+        return [t / acc[-1] if acc[-1] > 1e-12 else k / max(len(acc) - 1, 1) for k, t in enumerate(acc)]
 
     u, v = {}, {}
-    for j in range(nj + 1):
-        line = [grid[(i, j)] for i in range(ni + 1)]
-        for vert, t in zip(line, spread(line)):
+    rows = [[grid[(i, j)] for i in range(ni + 1)] for j in range(nj + 1)]
+    for line, segs in zip(rows, seg_lengths(rows)):
+        for vert, t in zip(line, spread(segs)):
             u[vert] = t
-    for i in range(ni + 1):
-        line = [grid[(i, j)] for j in range(nj + 1)]
-        for vert, t in zip(line, spread(line)):
+    cols = [[grid[(i, j)] for j in range(nj + 1)] for i in range(ni + 1)]
+    for line, segs in zip(cols, seg_lengths(cols)):
+        for vert, t in zip(line, spread(segs)):
             v[vert] = 1.0 - t
     for f in faces:
         for lp in f.loops:

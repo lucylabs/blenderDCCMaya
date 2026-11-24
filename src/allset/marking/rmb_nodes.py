@@ -53,13 +53,20 @@ def input_nodes(ob):
     own = [m for m in mods if m.id_data is ob]
     # newest first like Maya's history: the object's own modifiers in reverse stack order, then the deformers it
     # drives (a lattice's / handle's INPUTS)
+    from ..operators import deformers_205b, wire_deformer
     for md in own[::-1] + [m for m in mods if m.id_data is not ob]:
+        if wire_deformer.extra_of(md):
+            continue          # Wire > Add's influence: part of its wire node (Maya: one wire1 with two wires)
         owner = md.id_data
         try:
             name, mtype = ae.modifier_node(owner, md)
         except ValueError:
             name, mtype = md.name, md.type.lower()
         out.append((name, mtype, owner, "M:" + md.name, cb.mod_node(md), md))
+        tweak = (owner.get(deformers_205b.MORPH_TWEAK, {}) or {}).get(md.name) if owner is ob else None
+        if tweak:
+            # Maya's tweak node under the first deformer of a mesh whose points were moved (Deform > Morph)
+            out.append((tweak, "tweak", ob, "A:" + tweak, None, None))
     key = cb.blend_shape_key(ob)
     if key is not None:
         # shape keys are evaluated before every modifier: below them, above the creation node (Channel Box order)
@@ -110,12 +117,17 @@ def input_nodes(ob):
         out.extend(_target_inputs(ob, key))
     # a wrap / proximity wrap / shrink wrap reads its driver mesh live: the driver's history is upstream too
     seen = {ob.name}
-    for md in own:
+    # ... and so does each extra wrap influence (Wrap > Add Influence: wrap1Influence2, not listed itself)
+    extra = [m for m in getattr(ob, "modifiers", ()) if m not in own and m.type == 'NODES'
+             and m.name.rstrip("0123456789").endswith("Influence")]
+    for md in own + extra:
         src = getattr(md, "target", None) if md.type in ('SURFACE_DEFORM', 'SHRINKWRAP') else None
         if md.type == 'NODES':
             from ..operators import maya_deform_nodes
             src = maya_deform_nodes.target_of(md) if maya_deform_nodes.kind_of(md) in ("shrinkWrap", "wrap") \
                 else None
+            if src is None and deformers_205b.is_morph(md):
+                src = deformers_205b.get(md, "Target")          # Deform > Morph reads its target live
         if src is None or src.type != 'MESH' or src.name in seen:
             continue
         seen.add(src.name)
@@ -143,6 +155,11 @@ def history_nodes(ob):
         for kb in _cb().blend_shape_targets(key):
             if 'key_blocks["%s"].value' % kb.name in keyed:
                 add("%s_%s" % (key.name, kb.name), "animCurveTU", "A:" + kb.name)
+        from ..operators import blend_shapes_227
+        for k, target in enumerate(blend_shapes_227.combinations(key)):
+            # Shape Editor > Set as Combination Target: Maya's combinationShape node drives the target's weight
+            name = "combinationShape" if not k else f"combinationShape{k}"
+            add(name, "combinationShape", "A:" + name)
     for md in getattr(ob, "modifiers", ()):
         cache = getattr(md, "bake_directory", "") or ""
         if md.type == 'NODES' and cache.startswith("//") and cache.endswith("Cache") \
@@ -158,11 +175,19 @@ def history_nodes(ob):
                 if e[0] not in names:
                     names.add(e[0])
                     out.append(tuple(e))          # owned by the curve (its AE tab / Channel Box node)
+    from ..operators import wire_deformer
+    for md in getattr(ob, "modifiers", ()):
+        # a wire's dropoff locators feed the wire node (curveShape1->locatorShape1)
+        if wire_deformer.is_wire(md):
+            for loc in [o for o in bpy.data.objects if o.get(wire_deformer.LOC_PROP) == f"{ob.name}|{md.name}"]:
+                add(wire_deformer.underworld_name(loc), "dropoffLocator", "A:" + loc.name)
     from ..operators import color_sets_maya
     for name in color_sets_maya.key_curve_names(ob):
         # Set Keyframe for Vertex Color: the animCurveTU nodes keying polyColorPerVertexN's vertex-face colours
         add(name, "animCurveTU", "A:" + name)
-    return out
+    from ..operators import maya_dynamics
+    # an nCloth / nRigid / emitter / soft body's modifier is no history node of the mesh; time1 is (Maya)
+    return maya_dynamics.history(ob, out)
 
 
 def _target_inputs(ob, key):

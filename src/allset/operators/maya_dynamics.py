@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Maya dynamics nodes on Blender's own simulation data (command_line/cmds_dyn_ops.py makes them).
+
+- Fields (airField, dragField, gravityField, newtonField, radialField, turbulenceField, uniformField, vortexField,
+  volumeAxisField): a force-field Empty tagged ``allset_node_type`` with the Maya attributes in ``DYN_ATTRS``.
+- particle / nParticle shapes: a Point Cloud object (its data is the shape) tagged ``allset_shape_type``.
+- nCloth / nRigid: an Empty transform with the shape name (``nClothShape1``) whose mesh carries a Cloth / Collision
+  modifier of that name; ``nucleus1``, ``pointEmitter``, ``instancer``, ``rigidConstraint``: tagged Empties.
+- rigidBody: Blender's rigid body on the object, the Maya node name in ``RIGID_BODY``; ``rigidSolver``: the scene's
+  Rigid Body World.
+
+A mesh lists the modifiers these nodes put on it in ``DYN_MODS``: Maya's ``listHistory`` doesn't show the nCloth /
+nRigid / emitter node, it shows ``time1`` (an nCloth's output mesh: first; a soft body: last), see ``history``."""
+
+import bpy
+
+DYN_ATTRS = "allset_dyn_attrs"       # Maya attribute values of a dynamics node (a dict ID property)
+DYN_MODS = "allset_dyn_mods"         # names of the modifiers dynamics nodes put on a mesh
+DYN_INPUT = "allset_dyn_input"       # an nCloth / nRigid / soft body transform: its mesh object
+RIGID_BODY = "allset_rigid_body"     # the Maya rigidBody node name of an object's Blender rigid body
+RB_IGNORE = "allset_rb_ignore"
+HELPER = "allset_dyn_helper"         # a hidden Blender helper no Maya node stands for (interpenetration pair)
+TIME_FIRST = ('CLOTH',)
+TIME_LAST = ('SOFT_BODY',)
+
+
+def dyn_modifiers(ob):
+    names = ob.get(DYN_MODS) if hasattr(ob, "get") else None
+    if not names:
+        return []
+    names = set(names)
+    return [md for md in getattr(ob, "modifiers", ()) if md.name in names]
+
+
+def history(ob, entries):
+    """Maya ``listHistory`` order of ``entries`` (rmb_nodes tuples) for a mesh with dynamics modifiers: the
+    modifiers go, ``time1`` comes in (before the creation node for an nCloth, after it for a soft body)."""
+    mods = dyn_modifiers(ob)
+    if not mods:
+        return entries
+    mine = {md.name for md in mods}
+    out = [e for e in entries if not (len(e) > 5 and isinstance(e[5], bpy.types.Modifier) and e[5].id_data == ob
+                                      and e[5].name in mine)]
+    names = {e[0] for e in out}
+    if "time1" in names:
+        return out
+    entry = ("time1", "time", ob, "A:time1", None, None)
+    if any(md.type in TIME_FIRST for md in mods):
+        out.insert(0, entry)
+    elif any(md.type in TIME_LAST for md in mods):
+        out.append(entry)
+    return out

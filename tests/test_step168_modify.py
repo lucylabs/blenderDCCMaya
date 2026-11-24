@@ -350,9 +350,10 @@ def test_evaluate_nodes_switches():
     ev.constraint = True
     assert not con.mute
     ev.expression = False
-    assert fc.mute and not sdk.mute                      # Set Driven Key is a Maya animCurve
+    assert not fc.mute and not sdk.mute                  # Maya 2027 keeps evaluating expressions (parity 1643)
+    fc.mute = True                                       # muted by a kit version before that
     ev.expression = True
-    assert not fc.mute
+    assert not fc.mute and not sdk.mute                  # Set Driven Key is a Maya animCurve
     ev.ncloth = False
     assert not cloth.show_viewport and not cloth.show_render
     ev.nparticle = False

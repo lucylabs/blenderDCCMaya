@@ -806,15 +806,59 @@ def anchor_even(bp, left=True, right=True):
     return True
 
 
-def anchor_preset(bp, preset, left=True, right=True):
+def anchor_preset(bp, preset, left=True, right=True, before=None, after=None):
     """Anchor Presets: 0 Bezier (smooth tangents; a corner whose tangents sit on the anchor stays, like Maya),
-    1 Bezier Corner (the tangents break, nothing moves), 2 Corner (the tangents onto the anchor)."""
+    1 Bezier Corner (the tangents break, each halfway from the anchor to the CV next to it, ``before`` / ``after``:
+    Maya 2027, parity 1645), 2 Corner (the tangents onto the anchor)."""
     if preset == 0:
         return anchor_smooth(bp, left, right)
     _free(bp)
     if preset == 2:
         bp.handle_left, bp.handle_right = bp.co.copy(), bp.co.copy()
+    elif preset == 1:
+        if left and before is not None:
+            bp.handle_left = (bp.co + before) / 2
+        if right and after is not None:
+            bp.handle_right = (bp.co + after) / 2
     return True
+
+
+UNEVEN = "allset_bezier_uneven"     # curve data: indices of the Bezier points set Uneven (Tangent Options)
+
+
+def _point_index(bp):
+    data = bp.id_data
+    for sp in getattr(data, "splines", ()):
+        for k, other in enumerate(sp.bezier_points):
+            if other == bp:
+                return k
+    return None
+
+
+def set_uneven(bp, on):
+    k = _point_index(bp)
+    if k is None:
+        return
+    data = bp.id_data
+    have = set(int(i) for i in data.get(UNEVEN, ()))
+    have = have | {k} if on else have - {k}
+    data[UNEVEN] = sorted(have)
+
+
+def is_uneven(bp):
+    """Tangent Options > Uneven Anchor Tangents was set on ``bp`` (moving one tangent keeps the other's length)."""
+    k = _point_index(bp)
+    return k is not None and k in set(int(i) for i in bp.id_data.get(UNEVEN, ()))
+
+
+def _neighbours(sp, k):
+    """The CVs before the in tangent and after the out tangent of Bezier point ``k`` (Maya CV order)."""
+    bps = sp.bezier_points
+    n = len(bps)
+    prev = bps[k - 1] if k > 0 or sp.use_cyclic_u else None
+    nxt = bps[(k + 1) % n] if k < n - 1 or sp.use_cyclic_u else None
+    return (prev.handle_right.copy() if prev is not None else None,
+            nxt.handle_left.copy() if nxt is not None else None)
 
 
 def _picked_anchors(context):
@@ -844,6 +888,7 @@ class _AnchorOp:
         try:
             done = 0
             for sp, k in _picked_anchors(context):
+                self._near = _neighbours(sp, k)
                 done += bool(self.apply(sp.bezier_points[k], *_tangents(sp, k)))
             for ob in context.selected_objects:
                 if ob.type == 'CURVE':
@@ -864,7 +909,7 @@ class ALLSET_OT_bezier_anchor_preset(_AnchorOp, bpy.types.Operator):
                          options={'SKIP_SAVE'})
 
     def apply(self, bp, left, right):
-        return anchor_preset(bp, int(self.preset), left, right)
+        return anchor_preset(bp, int(self.preset), left, right, *self._near)
 
 
 class ALLSET_OT_bezier_anchor_state(_AnchorOp, bpy.types.Operator):
@@ -879,6 +924,8 @@ class ALLSET_OT_bezier_anchor_state(_AnchorOp, bpy.types.Operator):
     def apply(self, bp, left, right):
         if self.state == 'SMOOTH':
             return anchor_smooth(bp, left, right)
+        if self.state in ('EVEN', 'UNEVEN'):
+            set_uneven(bp, self.state == 'UNEVEN')
         if self.state == 'EVEN':
             return anchor_even(bp, left, right)
         if self.state == 'BREAK':

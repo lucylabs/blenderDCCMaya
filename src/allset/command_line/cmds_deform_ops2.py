@@ -603,8 +603,8 @@ def sculpt(*args, **kwargs):
         values["mode"] = {"flip": "Flip", "project": "Project", "stretch": "Stretch"}.get(str(mode).lower(), "Stretch")
     if inside is not None:
         values["inside_mode"] = {"ring": "Ring", "even": "Even"}.get(str(inside).lower(), "Even")
-    if md_ is not None:
-        values["max_displacement"] = float(md_)
+    # the command's default is 1 (Maya 2027, probes/p54); the menu's option window keeps its own 0.1
+    values["max_displacement"] = float(md_) if md_ is not None else 1.0
     if dd is not None:
         values["dropoff_distance"] = float(dd)
     if dt is not None:
@@ -726,9 +726,20 @@ def _curve_cvs(text):
         ob = next((o for o in bpy.data.objects if o.type == 'CURVE' and _shim.shape_of(o) == m.group(1)), None)
     if ob is None or ob.type != 'CURVE':
         return None
+    from .cmds_select_ops import _is_bezier
     pts = []
-    for sp in ob.data.splines:
-        pts += [(bp, True) for bp in sp.bezier_points] if sp.type == 'BEZIER' else [(p, False) for p in sp.points]
+    if _is_bezier(ob):
+        # a Maya bezierCurve: cv[3k] = anchor k, cv[3k - 1] / cv[3k + 1] its in / out tangent (none past the ends)
+        bps = ob.data.splines[0].bezier_points
+        for k, bp in enumerate(bps):
+            if k > 0:
+                pts.append((bp, "L"))
+            pts.append((bp, True))
+            if k < len(bps) - 1:
+                pts.append((bp, "R"))
+    else:
+        for sp in ob.data.splines:
+            pts += [(bp, True) for bp in sp.bezier_points] if sp.type == 'BEZIER' else [(p, False) for p in sp.points]
     if m.group(2) == "*":
         ids = range(len(pts))
     else:
@@ -737,6 +748,27 @@ def _curve_cvs(text):
     if any(i >= len(pts) for i in ids):
         raise RuntimeError(f"{text} does not exist")
     return ob, [pts[i] for i in ids]
+
+
+def _move_tangent(bp, side, mw, inv, v, rel):
+    """Move a bezierCurve tangent CV (``side`` "L" in, "R" out of anchor ``bp``). Like Maya, a smooth anchor (the
+    other tangent pointing the opposite way) keeps it smooth: the other tangent turns with this one, mirrored
+    (Even, the default) or keeping its length (Uneven, ``bezierAnchorState -even 0``; parity 1646, 1647)."""
+    from ..operators.curves_maya import is_uneven
+    attr, other = ("handle_left", "handle_right") if side == "L" else ("handle_right", "handle_left")
+    co = Vector(bp.co)
+    mine, theirs = Vector(getattr(bp, attr)) - co, Vector(getattr(bp, other)) - co
+    smooth = mine.length > 1e-9 and theirs.length > 1e-9 and \
+        mine.normalized().dot(theirs.normalized()) < -1.0 + 1e-6
+    new = inv @ ((mw @ (co + mine) + v) if rel else v)
+    lt, rt = bp.handle_left_type, bp.handle_right_type
+    bp.handle_left_type = bp.handle_right_type = 'FREE'
+    setattr(bp, attr, new)
+    d = new - co
+    if smooth and d.length > 1e-9:
+        length = theirs.length if is_uneven(bp) else d.length
+        setattr(bp, other, co - d.normalized() * length)
+    bp.handle_left_type, bp.handle_right_type = lt, rt
 
 
 def _move(fn, args, kwargs):
@@ -758,6 +790,9 @@ def _move(fn, args, kwargs):
         mw = ob.matrix_world
         inv = mw.inverted_safe()
         for p, bez in pts:
+            if bez in ("L", "R"):
+                _move_tangent(p, bez, mw, inv, v, rel)
+                continue
             co = Vector(p.co[:3])
             world = (mw @ co + v) if rel else v
             new = inv @ world

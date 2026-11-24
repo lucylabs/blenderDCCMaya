@@ -104,6 +104,7 @@ def test_sculpt_returns_maya_nodes():
     assert out == ["sculpt1", "sculptor1", "sculpt1StretchOrigin"] and cmds.ls(sl=True) == ["sculptor1"]
     assert cmds.nodeType("sphereShape1") == "implicitSphere"      # Maya names the sculptor's shape sphereShape1
     assert cmds.nodeType("sculpt1StretchOriginShape") == "locator"
+    assert abs(cmds.getAttr("sculpt1.maximumDisplacement") - 1.0) < 1e-6     # the command's default (Maya 2027)
 
 
 def test_blend_shape_and_nonlinear_handle_in_history():

@@ -193,24 +193,24 @@ def _remesh_run(cmd, args, kwargs, flags, run, node_type):
 
 
 def _remesh(context, ob, values):
-    """Maya Remesh (triangles of an even size): the mesh triangulated, then every triangle split in four until the
-    longest edge is under ``maxEdgeLength`` (Maya default: refine once for a coarse mesh)."""
+    """Maya Remesh (triangles of an even size): the mesh triangulated, then every edge longer than ``maxEdgeLength``
+    (Maya default 1 cm) split at its middle, the faces triangulated again, until none is longer (probes/p56: a 2 cm
+    cube -> 50 points / 96 triangles, edges 1 and 0.707; a mesh whose edges are all short is only triangulated)."""
     me = ob.data
     bm = bmesh.new()
     try:
         bm.from_mesh(me)
         bmesh.ops.triangulate(bm, faces=bm.faces[:])
         limit = values.get("max_edge")
-        rounds = 0
-        while rounds < 4:
-            longest = max((e.calc_length() for e in bm.edges), default=0.0)
-            if limit is not None and longest <= _shim._to_bu(float(limit)):
+        limit = _shim._to_bu(float(limit if limit is not None else 1.0))
+        for _round in range(16):
+            if limit <= 0.0:
                 break
-            bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
-            bmesh.ops.triangulate(bm, faces=bm.faces[:])
-            rounds += 1
-            if limit is None:
+            long_edges = [e for e in bm.edges if e.calc_length() > limit * (1.0 + 1e-6)]
+            if not long_edges:
                 break
+            bmesh.ops.subdivide_edges(bm, edges=long_edges, cuts=1, use_grid_fill=True)
+            bmesh.ops.triangulate(bm, faces=[fc for fc in bm.faces if len(fc.verts) > 3])
         bm.to_mesh(me)
         me.update()
     finally:
@@ -218,8 +218,9 @@ def _remesh(context, ob, values):
 
 
 def polyRemesh(*args, **kwargs):
-    """``polyRemesh pCube1``: Mesh > Remesh as evenly split triangles (the kit has no Maya remesher: counts and
-    vertex positions differ from Maya's, the shape and bounding box stay). Returns [polyRemeshN]."""
+    """``polyRemesh pCube1``: Mesh > Remesh as evenly split triangles: edges over ``maxEdgeLength``
+    (default 1) split in two until none is longer (Maya's counts on cubes and planes; no point relaxation).
+    Returns [polyRemeshN]."""
     flags = (("maxEdgeLength", "mel", "max_edge"), ("refineThreshold", "rft", "refine"),
              ("reduceThreshold", "rdt", "reduce"), ("smoothStrength", "smt", "smooth"),
              ("collapseThreshold", "cot", "collapse"), ("interpolationType", "ipt", "interp"),
