@@ -7765,6 +7765,9 @@ STRINGS = {
     # Maya parity round 5, 2026-11-25 (not checked by a native speaker)
     'Sample space': '取樣空間',
     'Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face': 'Maya 傳遞著色集: 先選取來源網格，再選取按面接收其著色的網格',
+    # Maya parity round 7b, 2026-11-25 (not checked by a native speaker)
+    'How many smoothing levels to take off (Maya Division levels)': '要撤銷的平滑級別數 (Maya 的細分級別)',
+    'Take smoothing levels back off the selected meshes (Maya Mesh > Unsmooth): the corners stay where the smooth\nput them, the faces and UVs are the ones before it': '從所選網格撤銷平滑級別 (Maya 的 網格 > 取消平滑): 角點留在平滑後的位置,\n面和 UV 恢復為平滑之前的樣子',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

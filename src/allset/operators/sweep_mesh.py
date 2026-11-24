@@ -19,7 +19,11 @@ at once.
 
 Interpolation (the rings along the curve): Start to End = Steps segments over the whole curve; EP to EP = Steps
 segments per span (Blender evaluates a NURBS span in ``resolution`` segments); Distance = one ring per Distance;
-Precision = more segments per span as the value rises (1 + Precision / 10, rounded up).
+Precision (Maya's default mode) = Maya's rule, measured through maya.cmds (parity/probes/p41-p45): the curve is cut at
+every ``degree``-th knot of Maya's knot list (knots[0], knots[d], knots[2d], ... clamped to the curve's range, so a
+cubic gives spans 0 | 1 | 2-4 | 5-7 | ...), each piece gets ``max(1, floor(arc length / h))`` rings evenly by arc
+length, and h is the cubic through (Precision 0, 100), (20, 50), (80, 1), (100, 0.01) in Maya units (75 -> 1.659).
+A closed curve gives an open tube whose first ring is repeated at the end (Maya: 11 rings on the default circle).
 """
 
 import bpy
@@ -29,9 +33,12 @@ from . import deformers, units, wire_deformer
 
 GROUP = ".Allset Sweep Mesh"
 VERSION_PROP = "allset_sweep_version"
-VERSION = 1
+VERSION = 2
 NODE = "sweepMeshCreator"
 FINE = 16                      # evaluated segments per span before an even resampling
+PRECISE = 128                  # evaluated segments per span for the Precision mode (chord error ~1e-5 on a span)
+# Precision mode ring spacing h(x = Precision / 100) = ((A x + B) x + C) x + 100 (Maya units, p44_sweep_h.out)
+H_CUBIC = (-114.52083333333333, 324.9375, -310.40666666666667)
 
 PROFILES = ("Poly", "Rectangle", "Line", "Arc", "Wave")
 POLY_TYPES = ("Circle", "Star")
@@ -68,10 +75,10 @@ INPUTS = (
     ("Translate Profile Y", 'NodeSocketFloat', 0.0, None, None),
     ("Twist", 'NodeSocketFloat', 0.0, None, None),
     ("Taper", 'NodeSocketFloat', 1.0, None, None),
-    ("Interpolation Mode", 'NodeSocketInt', 1, 0, len(INTERPOLATIONS) - 1),
-    ("Interpolation Steps", 'NodeSocketInt', 5, 1, 1000),
+    ("Interpolation Mode", 'NodeSocketInt', 3, 0, len(INTERPOLATIONS) - 1),     # Maya: Precision
+    ("Interpolation Steps", 'NodeSocketInt', 20, 1, 1000),
     ("Interpolation Precision", 'NodeSocketFloat', 75.0, 0.0, 100.0),
-    ("Interpolation Distance", 'NodeSocketFloat', 1.0, 0.0001, None),
+    ("Interpolation Distance", 'NodeSocketFloat', 3.0, 0.0001, None),
     ("Caps", 'NodeSocketBool', False, None, None),
     ("Reverse Normals", 'NodeSocketBool', False, None, None),
 )
@@ -104,6 +111,18 @@ class _B(wire_deformer._B):
         self._in(n.inputs["Index"], index)
         for i, v in enumerate(items):
             self._in(n.inputs[i + 1], v)
+        return n.outputs[0]
+
+    def named(self, name, data_type='FLOAT'):
+        n = self.node("GeometryNodeInputNamedAttribute", data_type=data_type)
+        self._in(n.inputs["Name"], name)
+        return n.outputs["Attribute"]
+
+    def store(self, geo, name, value, data_type='FLOAT', domain='POINT'):
+        n = self.node("GeometryNodeStoreNamedAttribute", data_type=data_type, domain=domain)
+        self.link(geo, n.inputs["Geometry"])
+        self._in(n.inputs["Name"], name)
+        self._in(n.inputs["Value"], value)
         return n.outputs[0]
 
     def combine(self, x, y, z):
@@ -192,6 +211,151 @@ def _profiles(b, I):                          # noqa: E741
     return [poly, rect, line.outputs["Curve"], arc.outputs["Curve"], wave]
 
 
+def _precision(b, I, curve):                  # noqa: E741
+    """Maya's Precision interpolation (see the module notes): rings evenly by arc length in each run of spans
+    between every ``degree``-th knot, ``max(1, floor(length / h))`` per run; one open poly spline per curve."""
+    # spans and degree of each source spline (a Poly spline is degree 1, a Bezier one is taken span by span)
+    count = b.node("GeometryNodeSplineLength").outputs["Point Count"]
+    nurbs = b.math('COMPARE', b.named("curve_type", 'INT'), 3.0)   # CURVE_TYPE_NURBS
+    deg = b.math('MAXIMUM', b.switch('FLOAT', nurbs, 1.0, b.math('SUBTRACT', b.named("nurbs_order", 'INT'), 1.0)),
+                 1.0)
+    curve = b.store(curve, ".sweep_deg", deg, domain='CURVE')
+    curve = b.store(curve, ".sweep_n", count, domain='CURVE')
+    fine = b.resample(b.resolution(curve, PRECISE), "evaluated")
+    # on the fine polyline: the run of the segment starting at each point
+    cyc = b.node("GeometryNodeInputSplineCyclic").outputs[0]
+    deg, n = b.named(".sweep_deg"), b.named(".sweep_n")
+    spans = b.switch('FLOAT', cyc, b.math('SUBTRACT', n, deg), n)
+    e = b.node("GeometryNodeSplineLength").outputs["Point Count"]
+    segs = b.switch('FLOAT', cyc, b.math('SUBTRACT', e, 1.0), e)
+    i = b.node("GeometryNodeSplineParameter").outputs["Index"]
+    on_curve = b.node("GeometryNodeFieldOnDomain", domain='CURVE', data_type='INT')
+    b.link(b.node("GeometryNodeInputIndex").outputs[0], on_curve.inputs[0])
+    spline = on_curve.outputs[0]                      # the spline's index, read on its points
+
+    def run(k):                                       # run of segment k (the last point keeps its segment's run)
+        mid = b.math('ADD', b.math('MINIMUM', k, b.math('SUBTRACT', segs, 1.0)), 0.5)
+        sf = b.math('DIVIDE', b.math('MULTIPLY', mid, spans), segs)
+        return b.math('MAXIMUM', b.math('ADD', b.math('FLOOR', b.math('DIVIDE', b.math('SUBTRACT', sf, 1.0), deg)),
+                                        1.0), 0.0)
+    g, gprev = run(i), run(b.math('SUBTRACT', i, 1.0))
+    first = b.math('LESS_THAN', i, 0.5)
+    boundary = b.math('MULTIPLY', b.math('SUBTRACT', 1.0, first), b.math('SUBTRACT', 1.0, b.math('COMPARE', g, gprev)))
+    closing = b.math('MULTIPLY', first, b.switch('FLOAT', cyc, 0.0, 1.0))
+    # the copy of a run's first point ends the run before it (the closing copy of point 0 ends the last run)
+    last = run(b.math('SUBTRACT', segs, 1.0))
+    copy_g = b.switch('FLOAT', b.math('GREATER_THAN', closing, 0.5), gprev, last)
+    copy_w = b.switch('FLOAT', b.math('GREATER_THAN', closing, 0.5), i, segs)
+    key = b.math('MULTIPLY', spline, 65536.0)
+    fine = b.store(fine, ".sweep_g", b.math('ADD', key, g))
+    fine = b.store(fine, ".sweep_cg", b.math('ADD', key, copy_g))
+    fine = b.store(fine, ".sweep_w", i)
+    fine = b.store(fine, ".sweep_cw", copy_w)
+    fine = b.store(fine, ".sweep_dup", b.math('ADD', 1.0, b.math('MAXIMUM', boundary, closing)))
+    # arc length of each point (the closing copy sits at the end): the rings read the true tangent there
+    arc = b.node("GeometryNodeSplineParameter").outputs["Length"]
+    total = b.node("GeometryNodeSplineLength").outputs["Length"]
+    fine = b.store(fine, ".sweep_s", arc)
+    fine = b.store(fine, ".sweep_cs", b.switch('FLOAT', b.math('GREATER_THAN', closing, 0.5), arc, total))
+    pts = b.node("GeometryNodeCurveToPoints")
+    _menu(pts, "Mode", "mode", "Evaluated", 'EVALUATED')
+    b.link(fine, pts.inputs["Curve"])
+    dup = b.node("GeometryNodeDuplicateElements", domain='POINT')
+    b.link(pts.outputs["Points"], dup.inputs["Geometry"])
+    b._in(dup.inputs["Amount"], b.named(".sweep_dup"))
+    is_copy = b.math('GREATER_THAN', dup.outputs["Duplicate Index"], 0.5)
+    grp = b.switch('FLOAT', is_copy, b.named(".sweep_g"), b.named(".sweep_cg"))
+    runs_geo = b.store(dup.outputs["Geometry"], ".sweep_g", grp)
+    runs_geo = b.store(runs_geo, ".sweep_s", b.switch('FLOAT', is_copy, b.named(".sweep_s"), b.named(".sweep_cs")))
+    weight = b.switch('FLOAT', is_copy, b.named(".sweep_w"), b.named(".sweep_cw"))
+    runs_geo = b.store(runs_geo, ".sweep_u", weight)        # the fine point index = curve parameter, scaled
+    p2c = b.node("GeometryNodePointsToCurves")
+    b.link(runs_geo, p2c.inputs["Points"])
+    b._in(p2c.inputs["Curve Group ID"], b.math('ROUND', grp))
+    b._in(p2c.inputs["Weight"], weight)
+    # rings per run: max(1, floor(length / h)), h in Maya units
+    x = b.math('DIVIDE', I["Interpolation Precision"], 100.0)
+    a, bb, c = H_CUBIC
+    h = b.math('ADD', b.math('MULTIPLY', b.math('ADD', b.math('MULTIPLY', b.math('ADD', b.math('MULTIPLY', x, a),
+                                                                                  bb), x), c), x), 100.0)
+    h = b.math('MULTIPLY', b.math('MAXIMUM', h, 1e-4), I["Unit"])
+    length = b.node("GeometryNodeSplineLength").outputs["Length"]
+    rings = b.math('ADD', b.math('MAXIMUM', b.math('FLOOR', b.math('DIVIDE', length, h)), 1.0), 1.0)
+    runs = b.resample(p2c.outputs["Curves"], "count", count=rings)
+    runs = _ring_guess(b, I, runs, fine)
+    # join the runs again in order, dropping each later run's first point (the previous run's last)
+    k = b.node("GeometryNodeSplineParameter").outputs["Index"]
+    runs = b.store(runs, ".sweep_k", k)
+    pts2 = b.node("GeometryNodeCurveToPoints")
+    _menu(pts2, "Mode", "mode", "Evaluated", 'EVALUATED')
+    b.link(runs, pts2.inputs["Curve"])
+    grp2 = b.math('ROUND', b.named(".sweep_g"))
+    drop = b.math('MULTIPLY', b.math('LESS_THAN', b.named(".sweep_k"), 0.5),
+                  b.math('GREATER_THAN', b.math('FLOORED_MODULO', grp2, 65536.0), 0.5))
+    keep = b.node("GeometryNodeDeleteGeometry", domain='POINT')
+    b.link(pts2.outputs["Points"], keep.inputs["Geometry"])
+    b._in(keep.inputs["Selection"], drop)
+    join = b.node("GeometryNodePointsToCurves")
+    b.link(keep.outputs[0], join.inputs["Points"])
+    b._in(join.inputs["Curve Group ID"], b.math('FLOOR', b.math('DIVIDE', grp2, 65536.0)))
+    b._in(join.inputs["Weight"], b.math('ADD', b.math('MULTIPLY', b.math('FLOORED_MODULO', grp2, 65536.0), 65536.0),
+                                        b.named(".sweep_k")))
+    # the curve's own tangent at each ring (the joined polyline's tangents bend toward its uneven neighbours)
+    sample = b.node("GeometryNodeSampleCurve", mode='LENGTH')
+    b.link(fine, sample.inputs["Curves"])
+    b._in(sample.inputs["Length"], b.named(".sweep_s"))
+    return b.store(join.outputs["Curves"], ".sweep_t", sample.outputs["Tangent"], data_type='FLOAT_VECTOR')
+
+
+def _ring_guess(b, I, runs, fine):              # noqa: E741
+    """Maya's ring spacing inside a run (p46/p47): the ring at the evenly spaced curve parameter, unless its arc
+    length misses the even arc-length spot by more than 0.001 Maya units; then the even arc-length spot. ``runs``
+    already sits on the even arc-length spots (``.sweep_s``) and carries ``.sweep_u`` (fine point index)."""
+    first = b.node("GeometryNodePointsOfCurve")
+    b.link(b.node("GeometryNodeCurveOfPoint").outputs["Curve Index"], first.inputs["Curve Index"])
+    b._in(first.inputs["Sort Index"], 0)
+    n = first.outputs["Total"]
+    u = b.named(".sweep_u")
+
+    def at(index):
+        f = b.node("GeometryNodeFieldAtIndex", data_type='FLOAT', domain='POINT')
+        b.link(index, f.inputs["Index"])
+        b.link(u, f.inputs["Value"])
+        return f.outputs[0]
+    ua = at(first.outputs["Point Index"])
+    ub = at(b.math('SUBTRACT', b.math('ADD', first.outputs["Point Index"], n), 1.0))
+    k = b.node("GeometryNodeSplineParameter").outputs["Index"]
+    f = b.math('ADD', ua, b.math('MULTIPLY', b.math('SUBTRACT', ub, ua),
+                                 b.math('DIVIDE', k, b.math('MAXIMUM', b.math('SUBTRACT', n, 1.0), 1.0))))
+    # arc length at fine index f: the polyline is even in curve parameter (one spline: Maya curves have one)
+    def fine_at(value, index, data_type='FLOAT', domain='POINT'):
+        si = b.node("GeometryNodeSampleIndex", data_type=data_type, domain=domain, clamp=True)
+        b.link(fine, si.inputs["Geometry"])
+        b._in(si.inputs["Value"], value)
+        b._in(si.inputs["Index"], index)
+        return si.outputs["Value"]
+    size = b.node("GeometryNodeAttributeDomainSize", component='CURVE')
+    b.link(fine, size.inputs[0])
+    e = size.outputs["Point Count"]
+    cyc = fine_at(b.node("GeometryNodeInputSplineCyclic").outputs[0], 0, domain='CURVE')
+    segs = b.math('SUBTRACT', e, b.math('SUBTRACT', 1.0, cyc))
+    lo = b.math('MAXIMUM', b.math('MINIMUM', b.math('FLOOR', f), b.math('SUBTRACT', segs, 1.0)), 0.0)
+    hi = b.math('FLOORED_MODULO', b.math('ADD', lo, 1.0), b.math('MAXIMUM', e, 1.0))
+    arc = b.node("GeometryNodeSplineParameter").outputs["Length"]
+    step = b.vmath('DISTANCE', fine_at(b.position(), lo, 'FLOAT_VECTOR'), fine_at(b.position(), hi, 'FLOAT_VECTOR'),
+                   out="Value")
+    guess = b.math('ADD', fine_at(arc, lo), b.math('MULTIPLY', b.math('SUBTRACT', f, lo), step))
+    even = b.named(".sweep_s")
+    off = b.math('GREATER_THAN', b.math('ABSOLUTE', b.math('SUBTRACT', guess, even)),
+                 b.math('MULTIPLY', 0.001, I["Unit"]))
+    s = b.switch('FLOAT', off, guess, even)
+    sample = b.node("GeometryNodeSampleCurve", mode='LENGTH')
+    b.link(fine, sample.inputs["Curves"])
+    b._in(sample.inputs["Length"], s)
+    runs = b.set_position(runs, position=sample.outputs["Position"])
+    return b.store(runs, ".sweep_s", s)
+
+
 def _path(b, I):                              # noqa: E741
     """The curve, resampled by the interpolation mode."""
     info = b.node("GeometryNodeObjectInfo", transform_space='RELATIVE')
@@ -202,8 +366,7 @@ def _path(b, I):                              # noqa: E741
     start_end = b.resample(fine, "count", count=b.math('ADD', steps, 1.0))
     ep = b.resample(b.resolution(curve, steps), "evaluated")
     distance = b.resample(fine, "length", length=b.math('MULTIPLY', I["Interpolation Distance"], I["Unit"]))
-    per_span = b.math('ADD', 1.0, b.math('CEIL', b.math('DIVIDE', I["Interpolation Precision"], 10.0)))
-    precision = b.resample(b.resolution(curve, per_span), "evaluated")
+    precision = _precision(b, I, curve)
     path = b.index_switch(I["Interpolation Mode"], [start_end, ep, distance, precision])
     # taper: radius 1 at the start to Taper at the end; twist: tilt grows by Twist (degrees) along the curve
     t = b.factor()
@@ -215,6 +378,50 @@ def _path(b, I):                              # noqa: E741
     old = b.node("GeometryNodeInputCurveTilt").outputs[0]
     b._in(tilt.inputs["Tilt"], b.math('ADD', old, b.math('MULTIPLY', b.math('RADIANS', I["Twist"]), t)))
     return tilt.outputs[0]
+
+
+def _true_tangents(b, I, mesh, path, profile):     # noqa: E741
+    """Precision mode: turn each ring of the swept ``mesh`` about its centre from the polyline tangent of ``path``
+    to the stored curve tangent ``.sweep_t`` (rotation taking a to b: v c + s x v + s (s . v) / (1 + c))."""
+    size = b.node("GeometryNodeAttributeDomainSize", component='CURVE')
+    b.link(profile, size.inputs[0])
+    ring = b.math('FLOOR', b.math('DIVIDE', b.node("GeometryNodeInputIndex").outputs[0],
+                                  b.math('MAXIMUM', size.outputs["Point Count"], 1.0)))
+
+    def at_ring(value, data_type='FLOAT_VECTOR'):
+        n = b.node("GeometryNodeSampleIndex", data_type=data_type, domain='POINT')
+        b.link(path, n.inputs["Geometry"])
+        b.link(value, n.inputs["Value"])
+        b.link(ring, n.inputs["Index"])
+        return n.outputs["Value"]
+    centre = at_ring(b.position())
+    a = b.vmath('NORMALIZE', at_ring(b.node("GeometryNodeInputTangent").outputs[0]))
+    t = b.vmath('NORMALIZE', at_ring(b.named(".sweep_t", 'FLOAT_VECTOR')))
+    v = b.vmath('SUBTRACT', b.position(), centre)
+    c = b.vmath('DOT_PRODUCT', a, t, out="Value")
+    sx = b.vmath('CROSS_PRODUCT', a, t)
+    turned = b.vmath('ADD', b.vmath('ADD', b.vmath('SCALE', v, scale=c), b.vmath('CROSS_PRODUCT', sx, v)),
+                     b.vmath('SCALE', sx, scale=b.math('DIVIDE', b.vmath('DOT_PRODUCT', sx, v, out="Value"),
+                                                       b.math('MAXIMUM', b.math('ADD', 1.0, c), 1e-6))))
+    fixed = b.set_position(mesh, position=b.vmath('ADD', centre, turned))
+    return b.switch('GEOMETRY', b.math('COMPARE', I["Interpolation Mode"], 3.0), mesh, fixed)
+
+
+def _maya_edge_order(b, mesh):
+    """Maya's edge ids for a mesh built from a face list: edges in order of first use, face by face, corner by corner
+    (the edge leaving each corner). Sort weight of an edge = min(face index * 4096 + corner in face) of its corners."""
+    face = b.node("GeometryNodeFaceOfCorner")
+    key = b.math('ADD', b.math('MULTIPLY', face.outputs["Face Index"], 4096.0), face.outputs["Index in Face"])
+    corners = b.node("GeometryNodeCornersOfEdge")
+    b._in(corners.inputs["Weights"], key)
+    b._in(corners.inputs["Sort Index"], 0)
+    at = b.node("GeometryNodeFieldAtIndex", data_type='FLOAT', domain='CORNER')
+    b.link(corners.outputs["Corner Index"], at.inputs["Index"])
+    b.link(key, at.inputs["Value"])
+    sort = b.node("GeometryNodeSortElements", domain='EDGE')
+    b.link(mesh, sort.inputs["Geometry"])
+    b.link(at.outputs[0], sort.inputs["Sort Weight"])
+    return sort.outputs[0]
 
 
 def build_group():
@@ -239,20 +446,23 @@ def build_group():
     s = b.math('MULTIPLY', I["Scale Profile"], I["Unit"])
     b._in(xf.inputs["Scale"], b.combine(b.math('MULTIPLY', s, I["Scale Profile X"]),
                                         b.math('MULTIPLY', s, I["Scale Profile Y"]), 1.0))
-    euler = b.combine(0.0, 0.0, b.math('RADIANS', I["Rotate Profile"]))
+    # Maya's profile frame: the profile's +X along the curve's binormal (up on a flat curve), +Y outward
+    euler = b.combine(0.0, 0.0, b.math('SUBTRACT', b.math('RADIANS', I["Rotate Profile"]), 1.5707963267948966))
     b._in(xf.inputs["Rotation"], euler)
     b._in(xf.inputs["Translation"], b.combine(b.math('MULTIPLY', I["Translate Profile X"], I["Unit"]),
                                               b.math('MULTIPLY', I["Translate Profile Y"], I["Unit"]), 0.0))
     cm = b.node("GeometryNodeCurveToMesh")
-    b.link(_path(b, I), cm.inputs["Curve"])
+    path = _path(b, I)
+    b.link(path, cm.inputs["Curve"])
     b.link(xf.outputs["Geometry"], cm.inputs["Profile Curve"])
     b._in(cm.inputs["Fill Caps"], I["Caps"])
     if cm.inputs.get("Scale") is not None:          # 5.x scales the profile by this input, not by the radius
         b.link(b.node("GeometryNodeInputRadius").outputs[0], cm.inputs["Scale"])
+    mesh = _true_tangents(b, I, cm.outputs["Mesh"], path, xf.outputs["Geometry"])
     flip = b.node("GeometryNodeFlipFaces")
-    b.link(cm.outputs["Mesh"], flip.inputs["Mesh"])
+    b.link(mesh, flip.inputs["Mesh"])
     b._in(flip.inputs["Selection"], I["Reverse Normals"])
-    b.link(flip.outputs["Mesh"], gout.inputs[0])
+    b.link(_maya_edge_order(b, flip.outputs["Mesh"]), gout.inputs[0])
     return ng
 
 

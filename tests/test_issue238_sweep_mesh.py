@@ -74,8 +74,9 @@ def test_default_sweep_is_a_live_node():
     assert [m.name for m in ob.modifiers] == ["sweepMeshCreator1"]
     md = ob.modifiers[0]
     assert sweep.is_sweep(md) and sweep.get(md, "Curve") == curve
-    # 8 sides, EP to EP 5 steps on a one-span curve = 6 rings; no caps
+    # 8 sides, Maya's default Precision 75 on a 9-unit one-span curve: floor(9 / 1.659) = 5 segments = 6 rings
     assert _counts(ob) == (48, 40), _counts(ob)
+    assert sweep.get(md, "Interpolation Mode") == 3 and sweep.get(md, "Interpolation Steps") == 20
     assert [m.name for m in ob.data.materials] == ["openPBR_shader1"]   # initialShadingGroup, like every new shape
     # a second sweep numbers on
     ob2 = _sweep(_curve(name="curve2"))
@@ -101,6 +102,8 @@ def test_interpolation_and_profile_change_topology():
     _clear()
     ob = _sweep(_curve(cvs=((0, 0, 0), (3, 0, 0), (6, 2, 0), (9, 0, 0), (12, 0, 0))))   # 2 spans
     md = ob.modifiers[0]
+    sweep.set_(md, "Interpolation Mode", 1)                         # EP to EP: Steps segments per span
+    sweep.set_(md, "Interpolation Steps", 5)
     assert _counts(ob)[0] == 8 * (2 * 5 + 1)
     sweep.set_(md, "Interpolation Steps", 2)
     assert _counts(ob)[0] == 8 * (2 * 2 + 1)
@@ -111,8 +114,8 @@ def test_interpolation_and_profile_change_topology():
     assert _counts(ob)[0] == 5 * 8
     sweep.set_(md, "Poly Type", 1)                                  # star: inner points between the outer ones
     assert _counts(ob)[0] == 10 * 8
-    sweep.set_(md, "Interpolation Mode", 3)                         # Precision 75 -> 9 segments per span
-    assert _counts(ob)[0] == 10 * (2 * 9 + 1)
+    sweep.set_(md, "Interpolation Mode", 3)                         # Precision 75: floor(6.104 / 1.659) per span
+    assert _counts(ob)[0] == 10 * (2 * 3 + 1), _counts(ob)
     sweep.set_(md, "Interpolation Mode", 2)                         # Distance: rings closer together = more rings
     sweep.set_(md, "Interpolation Distance", 1.0)
     a = _counts(ob)[0]
@@ -214,7 +217,7 @@ def test_channel_box_inputs_and_attribute_editor():
     lay = Layout()
     assert sweep.draw_ae(lay, md)
     for t in ("Profile Type", "Poly", "Wave", "Profile Poly Sides", "Scale Profile", "Rotate Profile", "Twist",
-              "Taper", "Steps", "Caps"):
+              "Taper", "Precision", "Caps"):                         # Maya's default mode: Precision
         assert t in lay.texts, (t, lay.texts)
     assert not sweep.draw_ae(Layout(), ob.modifiers.new("Bevel", 'BEVEL'))
 

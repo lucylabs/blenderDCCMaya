@@ -400,6 +400,7 @@ class ALLSET_OT_curve_cut(_CurveOp, bpy.types.Operator):
         world = [read_spline(o.data.splines[0], o.matrix_world) for o in obs]
         res = cm.cut_all([c.math() for c in world], last_only=self.last_only, keep_longest=self.keep_longest)
         cuts = 0
+        made = []           # Maya selects each cut curve's new pieces, then the curve itself
         for ob, c, pieces in zip(obs, world, res):
             if len(pieces) < 2:
                 if self.keep_longest and pieces and (abs(pieces[0][1][0] - c.knots[0]) > 1e-9
@@ -412,13 +413,23 @@ class ALLSET_OT_curve_cut(_CurveOp, bpy.types.Operator):
             inv = ob.matrix_world.inverted()
             ob.data.splines.clear()
             write_spline(ob.data, MCurve(*pieces[0], c.degree), inv)
-            for p in pieces[1:]:
-                new = _new_curve_object(context, f"{ob.name}detachedCurve", [MCurve(*p, c.degree)], ob.matrix_world,
-                                        select=False)
-                naming.apply_maya_name(new, f"{ob.name}detachedCurve")
+            for k, p in enumerate(pieces[1:], 2):
+                base = f"{ob.name}detachedCurve"
+                new = _new_curve_object(context, base, [MCurve(*p, c.degree)], ob.matrix_world, select=False)
+                naming.drop_orphans(bpy.data.curves, f"{base}Shape")
+                taken = {o.name for o in bpy.data.objects if o is not new}
+                shapes = {d.name for d in bpy.data.curves if d is not new.data}
+                while f"{base}{k}" in taken or f"{base}Shape{k}" in shapes:
+                    k += 1
+                new.name, new.data.name = f"{base}{k}", f"{base}Shape{k}"   # Maya: piece k is <curve>detachedCurve<k>
+                made.append(new)
+            made.append(ob)
         if not cuts:
             self.report({'WARNING'}, "The curves don't cross")
             return {'CANCELLED'}
+        for o in made:
+            o.select_set(True)
+        context.view_layer.objects.active = made[-1]
         return {'FINISHED'}
 
 

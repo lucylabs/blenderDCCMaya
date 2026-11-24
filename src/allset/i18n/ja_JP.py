@@ -7764,6 +7764,9 @@ STRINGS = {
     # Maya parity round 5, 2026-11-25 (not checked by a native speaker)
     'Sample space': 'サンプル空間',
     'Maya Transfer Shading Sets: select the source mesh first, then the meshes that take its shading per face': 'Maya のシェーディング セットの転送: 最初にソース メッシュを選択し、次にフェースごとにシェーディングを受け取るメッシュを選択します',
+    # Maya parity round 7b, 2026-11-25 (not checked by a native speaker)
+    'How many smoothing levels to take off (Maya Division levels)': '取り除くスムーズ レベルの数 (Maya の分割レベル)',
+    'Take smoothing levels back off the selected meshes (Maya Mesh > Unsmooth): the corners stay where the smooth\nput them, the faces and UVs are the ones before it': '選択メッシュからスムーズ レベルを取り除きます (Maya の メッシュ > スムーズ解除): コーナーはスムーズ後の位置に\n残り、フェースと UV はスムーズ前のものになります',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

@@ -639,7 +639,15 @@ def cluster(*args, **kwargs):
     handle.location = (0.0, 0.0, 0.0)
     _shim.new_rotation_mode(handle)
     if name:
-        _rename_deformer(ob, md, str(name), handle)
+        name = str(name)
+        # Maya 2027: a name that begins the word "cluster" (clu, clus...) leaves the node <name>HandleCluster (its
+        # ls -type cluster / history name) while the command still returns <name>; other names name the node as given
+        node = name + "HandleCluster" if "cluster".startswith(name) else name
+        _rename_deformer(ob, md, node, handle)
+        if node != name:
+            handle.name = name + "Handle"
+        _shim._select_only([handle])
+        return [name, handle.name]
     _shim._select_only([handle])
     return [md.name, handle.name]
 

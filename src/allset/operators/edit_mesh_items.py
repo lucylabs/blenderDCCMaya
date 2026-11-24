@@ -28,8 +28,14 @@ def detach(bm, mode):
     open). Returns how many elements were detached."""
     if mode == 'VERT':
         verts = [v for v in bm.verts if v.select and len(v.link_faces) > 1]
+        bm.verts.index_update()
+        bm.edges.index_update()
+        old = {v: v.index for v in bm.verts}
+        old_edges = {e: e.index for e in bm.edges}
+        fans = [_fan(bm, v) for v in verts]
         for v in verts:
             bmesh.utils.vert_separate(v, list(v.link_edges))
+        _split_numbering(bm, old, old_edges, verts, fans)
         return len(verts)
     if mode == 'EDGE':
         edges = [e for e in bm.edges if e.select and not e.is_boundary]
@@ -37,6 +43,58 @@ def detach(bm, mode):
             bmesh.ops.split_edges(bm, edges=edges)
         return len(edges)
     return 0
+
+
+def _fan(bm, v):
+    """[(face, corner index)] around ``v`` in Maya's vertex -> edge order (``vertex_edges``: each edge's face where it
+    leaves ``v``); None when ``v`` is no single fan."""
+    from .bevel_numbering import maya_edge_ids, vertex_edges
+    edges = vertex_edges(v, maya_edge_ids(bm))
+    if edges is None or len(edges) != len(v.link_faces):
+        return None             # an open fan (border): Blender's numbering
+    leave = {lp.edge: lp for lp in v.link_loops}
+    out = []
+    for e in edges:
+        lp = leave.get(e)
+        if lp is not None:
+            out.append((lp.face, list(lp.face.loops).index(lp)))
+    return out
+
+
+def _split_numbering(bm, old, old_edges, verts, fans):
+    """Maya's polySplitVert numbering (parity 834), as if the faces left the vertex one by one: the face where the
+    highest-id edge leaves a vertex keeps it; the others get the new vertices (after the old ones) in the order they
+    leave: first the face that edge enters, then on around the fan (``_fan``). An edge between two faces stays with
+    the face that leaves later; the earlier one gets a new edge (after the old ones, in Maya's vertex -> edge order).
+    Vertices taken in index order. ``old`` / ``old_edges``: {element: index} before the split."""
+    from . import maya_ids
+    vkey, ekey = dict(old), dict(old_edges)
+    nv, ne = len(old), len(old_edges)
+    for v, fan in zip(verts, fans):
+        if not fan or len(fan) < 2 or not all(f.is_valid for f, _k in fan):
+            continue
+        at = [f.loops[k].vert for f, k in fan]
+        vkey[at[0]] = old[v]
+        order = [len(fan) - 1] + list(range(1, len(fan) - 1))
+        rank = {i: r for r, i in enumerate(order)}
+        rank[0] = len(fan)
+        for i in order:
+            if at[i] is not at[0]:
+                vkey[at[i]] = nv
+                nv += 1
+        for i in range(len(fan)):
+            # edge i leaves the vertex in face i and enters it in face i - 1
+            f, k = fan[i]
+            g, j = fan[i - 1]
+            mine, theirs = f.loops[k].edge, g.loops[j].link_loop_prev.edge
+            if mine is theirs:
+                continue
+            first, later = (mine, theirs) if rank[i] < rank[(i - 1) % len(fan)] else (theirs, mine)
+            idx = old_edges.get(first, old_edges.get(later))
+            ekey[later] = idx
+            ekey[first] = ne
+            ne += 1
+    maya_ids.reorder(bm, vkey, ekey, None)
 
 
 class ALLSET_OT_detach(bpy.types.Operator):

@@ -1382,6 +1382,23 @@ from . import cmds_r6b_ops as _r6b_ops  # noqa: E402
 globals().update({_n: getattr(_r6b_ops, _n) for _n in _r6b_ops.__all__})
 __all__ += [_n for _n in _r6b_ops.__all__ if _n not in __all__]
 
+# parity round 7: CutCurve, Symmetrize, FlipMesh (cmds_r7a_ops.py)
+from . import cmds_r7a_ops as _r7a_ops  # noqa: E402
+globals().update({_n: getattr(_r7a_ops, _n) for _n in _r7a_ops.__all__})
+__all__ += [_n for _n in _r7a_ops.__all__ if _n not in __all__]
+
+# parity round 7 (modeling / deformers): polyUnsmooth, CreateJiggleDeformer (cmds_r7b_ops.py)
+from . import cmds_r7b_ops as _r7b_ops  # noqa: E402
+_r7b_ops._extend_shim()
+globals().update({_n: getattr(_r7b_ops, _n) for _n in _r7b_ops.__all__})
+__all__ += [_n for _n in _r7b_ops.__all__ if _n not in __all__]
+
+# parity round 7 (algorithm probes): nodeType / objExists / ls know the Sweep Mesh node (cmds_r7p_ops.py)
+from . import cmds_r7p_ops as _r7p_ops  # noqa: E402
+_r7p_ops._extend_shim()
+globals().update({_n: getattr(_r7p_ops, _n) for _n in _r7p_ops.__all__})
+__all__ += [_n for _n in _r7p_ops.__all__ if _n not in __all__]
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

@@ -291,14 +291,18 @@ def test_uvs_of_new_points_follow_their_face():
             b = (x1 * y - x * y1) / det
             want = uvs[0] + (uvs[1] - uvs[0]) * a + (uvs[2] - uvs[0]) * b
             assert (w - want).length < 1e-5, (f.index, tuple(w), tuple(want))
-    # the strip's rows share the UVs of the two faces next to the bevelled edge (no seam along them)
+    # Maya (parity 879): the strip's corners take the UVs of the faces at the strip's ends (the cube's sides across
+    # the bevelled edge's ends), not of the two faces next to the edge
     strip = [f for f in bm.faces if f.normal.copy().freeze() not in old_faces and abs(f.normal.y) > 0.1
              and abs(f.normal.z) > 0.1]
     assert len(strip) == 1
+    checked = 0
     for lp in strip[0].loops:
         for e2 in (lp.edge, lp.link_loop_prev.edge):
             for g in e2.link_faces:
-                if g is not strip[0] and (g.normal.y > 0.99 or g.normal.z > 0.99):
+                if g is not strip[0] and abs(g.normal.x) > 0.99:
                     other = next(x for x in g.loops if x.vert is lp.vert)
                     assert (other[uv].uv - lp[uv].uv).length < 1e-6
+                    checked += 1
+    assert checked == 4
     bm.free()

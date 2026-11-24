@@ -7330,6 +7330,11 @@
   "Labels/operators/poly_triangulate": {
    "Triangulate": "Triangulate"
   },
+  "Labels/operators/poly_unsmooth": {
+   "Division levels": "Division levels",
+   "How many smoothing levels to take off (Maya Division levels)": "How many smoothing levels to take off (Maya Division levels)",
+   "Unsmooth": "Unsmooth"
+  },
   "Labels/operators/pose_space_227": {
    "Add Pose": "Add Pose",
    "Add Shape": "Add Shape",
@@ -12687,6 +12692,9 @@
   },
   "Tooltips/operators/poly_triangulate": {
    "Split the selected faces (component mode) or the selected meshes into triangles (Maya Mesh > Triangulate,\na polyTriangulate node in Channel Box INPUTS)": "Split the selected faces (component mode) or the selected meshes into triangles (Maya Mesh > Triangulate,\na polyTriangulate node in Channel Box INPUTS)"
+  },
+  "Tooltips/operators/poly_unsmooth": {
+   "Take smoothing levels back off the selected meshes (Maya Mesh > Unsmooth): the corners stay where the smooth\nput them, the faces and UVs are the ones before it": "Take smoothing levels back off the selected meshes (Maya Mesh > Unsmooth): the corners stay where the smooth\nput them, the faces and UVs are the ones before it"
   },
   "Tooltips/operators/pose_space_227": {
    "Add a corrective shape for this pose on the skinned mesh, then sculpt it in the pose (Maya Pose Editor > Add\nShape)": "Add a corrective shape for this pose on the skinned mesh, then sculpt it in the pose (Maya Pose Editor > Add\nShape)",

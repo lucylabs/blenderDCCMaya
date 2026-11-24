@@ -127,7 +127,8 @@ def input_nodes(ob):
 def history_nodes(ob):
     """Maya ``listHistory`` of ``ob``: the Channel Box INPUTS (``input_nodes``) plus the upstream nodes the Channel
     Box doesn't list - the animCurveTU nodes keying a blendShape's weights (``faceShapes_smile``, target order) and a
-    menu-made jiggle's ``time1`` / ``jiggle1Cache`` (diskCache)."""
+    menu-made jiggle's ``time1`` / ``jiggle1Cache`` (diskCache), the animCurveTU nodes of Set Keyframe for Vertex
+    Color (``color_sets_maya.key_curve_names``)."""
     out = list(input_nodes(ob))
     names = {e[0] for e in out}
 
@@ -148,6 +149,19 @@ def history_nodes(ob):
                 and cache[2:-5] == md.name and md.name.startswith("jiggle"):
             add("time1", "time", "A:time1")
             add(cache[2:], "diskCache", "A:" + cache[2:])
+    from ..operators import sweep_mesh
+    for md in sweep_mesh.sweeps(ob):
+        # Maya listHistory goes on through sweepMeshCreator to the swept curve's own history (makeNurbCircle1)
+        curve = sweep_mesh.get(md, "Curve")
+        if curve is not None and curve is not ob:
+            for e in input_nodes(curve):
+                if e[0] not in names:
+                    names.add(e[0])
+                    out.append(tuple(e))          # owned by the curve (its AE tab / Channel Box node)
+    from ..operators import color_sets_maya
+    for name in color_sets_maya.key_curve_names(ob):
+        # Set Keyframe for Vertex Color: the animCurveTU nodes keying polyColorPerVertexN's vertex-face colours
+        add(name, "animCurveTU", "A:" + name)
     return out
 
 

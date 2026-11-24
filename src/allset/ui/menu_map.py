@@ -388,7 +388,7 @@ MAP = {
     **{f"Mesh/Booleans/{label}": ("allset.boolean", {"operation": op})
        for label, op in (("Slice", 'SLICE'), ("Hole Punch", 'HOLE_PUNCH'), ("Cut Out", 'CUT_OUT'),
                          ("Split Edges", 'SPLIT_EDGES'))},
-    "Mesh/Unsmooth": ("v3d", "mesh.unsubdivide", {}),        # UnsmoothPolygon -> Blender Un-Subdivide
+    "Mesh/Unsmooth": ("v3d", "allset.unsmooth", {}),         # UnsmoothPolygon: polyUnsmooth (poly_unsmooth.py)
     "Mesh/Fill Hole": "allset.fill_hole",     # every selected border loop, any number of edges (#337)
     "Mesh/Reduce": "allset.reduce",           # Decimate at Maya's Percentage 50
     "Mesh/Remesh": _mod('REMESH'),

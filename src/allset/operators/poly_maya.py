@@ -20,6 +20,7 @@ from .poly_connect import CONNECT_WARNING, ALLSET_OT_connect, connect, connect_i
 from .poly_smooth import SMOOTH, ALLSET_OT_smooth, ALLSET_OT_smooth_edit, smooth, smooth_targets  # noqa: F401
 from .poly_triangulate import TRIANGULATE, ALLSET_OT_triangulate, triangulate  # noqa: F401
 from .poly_reduce import ALLSET_OT_reduce  # noqa: F401
+from .poly_unsmooth import ALLSET_OT_unsmooth, unsmooth  # noqa: F401
 from .poly_average import AVERAGE, ALLSET_OT_average_vertices, ALLSET_OT_average_vertices_edit, average  # noqa: F401
 from .poly_symmetrize import (SYMMETRIZE_NO_COMPONENTS, SYMMETRIZE_PROMPT, ALLSET_OT_symmetrize,  # noqa: F401
                               mirror_plane, pick_edge, symmetrize, topo_mirror)
@@ -440,4 +441,4 @@ class ALLSET_OT_merge(bpy.types.Operator):
 
 classes = (ALLSET_OT_circularize, ALLSET_OT_connect, ALLSET_OT_make_hole, ALLSET_OT_merge, ALLSET_OT_smooth,
            ALLSET_OT_smooth_edit, ALLSET_OT_symmetrize, ALLSET_OT_average_vertices, ALLSET_OT_average_vertices_edit,
-           ALLSET_OT_triangulate, ALLSET_OT_reduce, ALLSET_OT_noted, ALLSET_OT_delete_edge_vertex)
+           ALLSET_OT_triangulate, ALLSET_OT_reduce, ALLSET_OT_noted, ALLSET_OT_delete_edge_vertex, ALLSET_OT_unsmooth)

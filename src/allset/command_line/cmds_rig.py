@@ -392,8 +392,8 @@ def _ls(fn, args, kwargs):
                 if active is not None and active.name in picked:
                     picked.remove(active.name)
                     picked.append(active.name)
-                out += picked
-            else:
+                out += [j for j in picked if j not in out]     # already listed in Maya's order (select_nodes)
+            elif n not in out:
                 out.append(n)
         return out
     if names and any(_is_joint(n) or find_node(n) for n in names):

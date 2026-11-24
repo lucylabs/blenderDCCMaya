@@ -252,6 +252,11 @@ def _sculpt(context, v):
     from .create import LOCATOR_PROP
     origin[LOCATOR_PROP] = True                     # Maya: a locator (sculpt1StretchOriginShape)
     sculptor["allset_shape_type"] = "implicitSphere"    # Maya's sphere shape (cmds_shim.shape_of)
+    shapes = {o.get("allset_shape_name") for o in bpy.data.objects if o is not sculptor}
+    k = 1
+    while f"sphereShape{k}" in shapes:
+        k += 1
+    sculptor["allset_shape_name"] = f"sphereShape{k}"   # Maya names it sphereShape1, not sculptor1Shape
     for e in (sculptor, origin):
         e.delta_scale = (u, u, u)                   # Maya units: Channel Box Scale 1 (like ffd1Lattice)
         e.location = centre

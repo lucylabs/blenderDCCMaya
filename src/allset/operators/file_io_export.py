@@ -9,7 +9,7 @@ import math
 import os
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from .. import compat
 
@@ -362,22 +362,34 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
 
 def _abc_rotate_orders(context, path, args):
     """Maya's rotate order in the Alembic file: the writer stores matrices only (``file_io_abc.maya_xform_ops``).
-    Y-up display only (the kit's Maya rotate orders); cameras / lights (axis correction in the matrix) stay."""
+    Y-up display only (the kit's Maya rotate orders); cameras / lights (axis correction in the matrix) stay.
+    Groups (empties, not locators) with a pivot get Maya's rotate / scale pivot ops back (the writer folds the pivot
+    into the matrix): the kit's pivot record (object-space pivot, its offset) in the file's axes and units."""
     from .. import axis_display
     if not axis_display.on():
         return 0
+    from ..command_line.cmds_shim import PIVOT_PROP
+    from . import create
+    from .file_io_xform import C3_INV
     obs = context.selected_objects if args.get("selected") else list(context.view_layer.objects)
-    orders = {}
+    s = args.get("global_scale", 1.0)
+    scaled = abs(s - 1.0) < 1e-9 or _abc_scalable(list(context.view_layer.objects))   # _AbcMayaScale: Maya's numbers
+    orders, pivots = {}, {}
     for ob in obs:
         if ob is None or ob.type in ('CAMERA', 'LIGHT') or axis_display.rest_offset(ob):
             continue
         ro = axis_display.maya_order(ob.rotation_mode)
         if ro and ro != "xyz":
             orders[ob.name] = ro
-    if not orders:
+        rec = ob.get(PIVOT_PROP)
+        if scaled and ob.type == 'EMPTY' and not ob.get(create.LOCATOR_PROP) and rec is not None and len(rec) == 6:
+            pv, dl = Vector(rec[:3]), Vector(ob.delta_location)
+            if pv.length > 1e-9 or dl.length > 1e-9:
+                pivots[ob.name] = (list(C3_INV @ pv * s), list(C3_INV @ dl * s))
+    if not orders and not pivots:
         return 0
     from . import file_io_abc
-    return file_io_abc.maya_xform_ops(path, orders)
+    return file_io_abc.maya_xform_ops(path, orders, pivots)
 
 
 def _exported(context, args):

@@ -263,7 +263,15 @@ class ALLSET_OT_sweep_mesh(bpy.types.Operator):
         if not obs:
             self.report({'WARNING'}, "Select curves to sweep.")
             return {'CANCELLED'}
-        _select(context, [sweep_mesh(context, ob) for ob in obs])
+        made = [sweep_mesh(context, ob) for ob in obs]
+        _select(context, made)
+        # Maya leaves the new sweepMeshCreator nodes as the selection (ls -sl); the sweeps stay active here
+        from . import sweep_mesh as sweep
+        nodes = [md.name for o in made for md in sweep.sweeps(o)]
+        if nodes:
+            from ..command_line import cmds_shim  # noqa: F401  (loads the shim and its node modules)
+            from ..command_line import cmds_nodes
+            cmds_nodes.select_nodes(nodes)
         return {'FINISHED'}
 
 

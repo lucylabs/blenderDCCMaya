@@ -317,7 +317,9 @@ def in_selection_order(names):
     Maya lists a mixed selection (Rivet: uvPin1 pinOutput); unchanged once that selection changed."""
     extra = extra_selection()
     kept = _EXTRA.get("order")
-    if not extra or not kept or kept[0] != extra:
+    if not kept or kept[0] != extra:
+        return names
+    if not extra and _EXTRA["sig"] != _selection_signature():    # objects only (CutCurve): until it changes
         return names
     pos = {n: i for i, n in enumerate(kept[1])}
     known = sorted((n for n in names if n in pos), key=pos.get)

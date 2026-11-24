@@ -113,29 +113,46 @@ def continuous(quats):
     return out
 
 
+def _double(p, q):
+    """Shoemake's Double(p, q): p reflected through q (2 (p . q) q - p)."""
+    d = 2.0 * _dot(p, q)
+    return tuple(d * y - x for x, y in zip(p, q))
+
+
+def _bisect(p, q):
+    """Shoemake's Bisect(p, q): the normalised mid point."""
+    m = tuple(x + y for x, y in zip(p, q))
+    n = math.sqrt(_dot(m, m))
+    return p if n < 1e-12 else tuple(x / n for x in m)
+
+
 def squad_controls(quats):
-    """Shoemake's inner quadrangle points; an end key counts itself as its missing neighbour (close to Maya's
-    quaternionSquad; mirrored ends are not)."""
+    """(outgoing, incoming) spherical Bezier control points of each key: Maya's quaternionSquad is Shoemake's 1985
+    construction (parity/probes/a58, a59: exact to 2e-8 on 2-4 keys, even and uneven times):
+    a_n = Bisect(Double(q_{n-1}, q_n), q_{n+1}), b_n = Double(a_n, q_n), the controls a third of the way from q_n
+    towards a_n / b_n; an end key counts itself as its missing neighbour."""
     out = []
     n = len(quats)
     for i, q in enumerate(quats):
-        inv = _conj(q)
-        nxt = quats[i + 1] if i + 1 < n else q
         prv = quats[i - 1] if i > 0 else q
-        a, b = _log(_mul(inv, nxt)), _log(_mul(inv, prv))
-        out.append(_mul(q, _exp(tuple(-(x + y) / 4.0 for x, y in zip(a, b)))))
+        nxt = quats[i + 1] if i + 1 < n else q
+        a = _bisect(_double(prv, q), nxt)
+        out.append((slerp(q, a, 1.0 / 3.0), slerp(q, _double(a, q), 1.0 / 3.0)))
     return out
 
 
 def segment_function(quats, kind):
-    """f(i, s) = the rotation between key i and i + 1 at s in [0, 1]."""
+    """f(i, s) = the rotation between key i and i + 1 at s in [0, 1] (s linear in time inside the segment)."""
     if kind == "SLERP":
         return lambda i, s: slerp(quats[i], quats[i + 1], s)
     ctrl = squad_controls(quats)
 
-    def squad(i, s):
-        return slerp(slerp(quats[i], quats[i + 1], s), slerp(ctrl[i], ctrl[i + 1], s), 2.0 * s * (1.0 - s))
-    return squad
+    def bezier(i, s):                      # de Casteljau with slerps
+        p = [quats[i], ctrl[i][0], ctrl[i + 1][1], quats[i + 1]]
+        while len(p) > 1:
+            p = [slerp(x, y, s) for x, y in zip(p, p[1:])]
+        return p[0]
+    return bezier
 
 
 def fit_segment(f, p0, p3, samples=16):

@@ -129,10 +129,11 @@ def set_uvs(bm, uv_maps, flay, mlay, ilay, tlay):
                 v = lp.vert
                 if v[ilay]:
                     continue
-                # the old face across one of this corner's two edges, a face next to a bevelled edge first (the
-                # strip's side, not the far face at its end)
+                # the old face across one of this corner's two edges, the face at the strip's end first (Maya: a
+                # one-edge bevel's strip ends take the side faces' UVs, golden 879), then a face next to a
+                # bevelled edge
                 olds = [g for e in (lp.edge, lp.link_loop_prev.edge) for g in e.link_faces if g is not f and not g[mlay]]
-                olds.sort(key=lambda g: (g[flay] - 1) not in beside)
+                olds.sort(key=lambda g: (g[flay] - 1) in beside)
                 for other in olds:
                     src = next((x for x in other.loops if x.vert is v), None)
                     if src is not None:

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """maya.cmds look-alike, Maya parity round 6 (select / display / modify / key runtime commands):
 
-- SelectSimilar = Select > Similar: on components the kit's component Select Similar (mesh.select_similar); an
-  object selection stays as it is, like Maya 2027 run from a script (parity 932).
+- SelectSimilar = Select > Similar: on components the kit's component Select Similar (mesh.select_similar); on
+  objects every object whose shape is of a selected one's type (mesh, locator...), like GUI Maya 2027 (parity 932).
 - ConvertSelectionToShellBorder = Select > Convert Selection > To Shell Border (operators/select_convert.py); a
   conversion that finds nothing leaves nothing selected, like Maya.
 - SelectAllWires = Select > All by Type > Wires: the wire deformer nodes (Maya selects the wire nodes, not the
@@ -42,11 +42,22 @@ def _components_picked():
 # --- Select ----------------------------------------------------------------------------------------------------------
 
 def SelectSimilar(*args, **kwargs):
-    """Select > Similar: components similar to the selected ones (the kit's component Select Similar); an object
-    selection is kept as it is."""
+    """Select > Similar: components similar to the selected ones (the kit's component Select Similar); on objects the
+    objects of the selected shapes' types."""
     _runtime("SelectSimilar", args, kwargs)
     if bpy.context.mode == 'EDIT_MESH' and _components_picked():
         bpy.ops.mesh.select_similar()
+        return None
+    if bpy.context.mode != 'OBJECT':
+        return None
+    # objects (GUI Maya 2027): every object whose shape is of a selected object's type, in scene order
+    sel = _shim._selection()
+    kinds = {_shim.shape_type(o) for o in sel} - {None}
+    if not kinds:
+        return None
+    vl = _shim._view_layer()
+    similar = [o for o in vl.objects if o is not None and o not in sel and _shim.shape_type(o) in kinds]
+    _shim._select_only(sel + similar)
     return None
 
 
@@ -81,9 +92,8 @@ def _select_all_by_type(cmd, kind, args, kwargs):
     picked = [str(n) for n in _shim.ls(selection=True) or []]
     cams = [c for c in _shim.DEFAULT_CAMERAS if bpy.data.objects.get(c) is None]
     if cams:
-        # joints stay the skeleton's pose selection (listed after the objects, like the kit's ls -sl)
-        cmds_nodes.select_nodes(sorted([n for n in picked if bpy.data.objects.get(n) is not None] + cams),
-                                keep_objects=True)
+        # joints stay the skeleton's pose selection; ls -sl lists them in name order with the rest, like Maya
+        cmds_nodes.select_nodes(sorted(set(picked) | set(cams)), keep_objects=True)
     return None
 
 

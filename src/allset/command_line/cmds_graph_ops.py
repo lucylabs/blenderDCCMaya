@@ -382,8 +382,9 @@ def _standard_euler(q, order):
     return out
 
 
-def _slerp_curves(ob, curves):
-    """Keys to Maya's standard Euler, in-between frames pinned to the slerp of the key rotations."""
+def _slerp_curves(ob, curves, cubic=False):
+    """Keys to Maya's standard Euler, in-between frames pinned to the slerp of the key rotations (``cubic``: Maya's
+    quaternionSquad, Shoemake's spherical Bezier through the keys, operators/graph_curves_203.segment_function)."""
     from .. import axis_display
     order = (axis_display.maya_order(ob.rotation_mode) or "xyz").lower()
     keys = ["r" + c for c in order]                       # rotate channels in rotation order
@@ -415,12 +416,17 @@ def _slerp_curves(ob, curves):
                 _move_value(kp, _iv(ob, k, v))
         _ops2()._rekey(fc)
     samples = []
+    seg = None
+    if cubic:
+        from ..operators import graph_curves_203
+        seg = graph_curves_203.segment_function([tuple(q) for q in quats], "SQUAD")
     for i in range(len(times) - 1):
         a, b = times[i], times[i + 1]
         f = math.floor(a) + 1
         while f < b - EPS:
             u = (f - a) / (b - a)
-            samples.append((f, _standard_euler(quats[i].slerp(quats[i + 1], u), order)))
+            q = mathutils.Quaternion(seg(i, u)) if seg is not None else quats[i].slerp(quats[i + 1], u)
+            samples.append((f, _standard_euler(q, order)))
             f += 1
     for i, t in enumerate(times):
         samples.append((t, _standard_euler(quats[i], order)))
@@ -479,7 +485,7 @@ def rotationInterpolation(*args, **kwargs):
     for ob, keys in targets.items():
         curves = {k: cb.fcurve(ob, k) for k in dict.fromkeys(keys)}
         if conv.startswith("quaternion"):
-            _slerp_curves(ob, curves)
+            _slerp_curves(ob, curves, cubic=conv == "quaternionSquad")
         else:
             for fc in curves.values():
                 _clear_envelopes(fc)

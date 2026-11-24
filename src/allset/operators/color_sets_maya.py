@@ -347,6 +347,53 @@ class ALLSET_OT_color_keyframe(bpy.types.Operator):
         return {'FINISHED'}
 
 
+_KEY_CHANNELS = ("vertexFaceColorR", "vertexFaceColorG", "vertexFaceColorB", "vertexFaceAlpha")
+
+
+def key_curve_names(ob):
+    """Maya's animCurveTU names of the colour keys Set Keyframe for Vertex Color made on ``ob`` (keys on the
+    polyColorPerVertex node's vertex-face colours: ``polyColorPerVertex1_vertexColor_0__vertexFaceColor_3__
+    vertexFaceColorR``), by vertex, face, then R G B Alpha, like Maya's listHistory. Empty without the node."""
+    import re
+    if getattr(ob, "type", None) != 'MESH':
+        return []
+    from .. import compat
+    me = ob.data
+    keyed = []
+    pat = re.compile(r'attributes\["(.+)"\]\.data\[(\d+)\]\.color$')
+    for fc in compat.id_fcurves(me):
+        m = pat.match(fc.data_path)
+        if m is None or not len(fc.keyframe_points) or not 0 <= fc.array_index < 4:
+            continue
+        attr = me.color_attributes.get(m.group(1))
+        if attr is None:
+            continue
+        i = int(m.group(2))
+        if attr.domain == 'CORNER' and i < len(me.loops):
+            corners = [(me.loops[i].vertex_index, i)]
+        elif attr.domain == 'POINT' and i < len(me.vertices):
+            corners = [(i, li) for li, lp in enumerate(me.loops) if lp.vertex_index == i]
+        else:
+            continue
+        keyed += [(v, li, fc.array_index) for v, li in corners]
+    if not keyed:
+        return []
+    from ..marking import rmb_nodes
+    node = next((n[0] for n in rmb_nodes.input_nodes(ob) if n[1] == "polyColorPerVertex"), None)
+    if node is None:
+        return []
+    face_of = {}
+    for p in me.polygons:
+        for li in p.loop_indices:
+            face_of[li] = p.index
+    out = []
+    for v, f, c in sorted({(v, face_of.get(li, -1), c) for v, li, c in keyed}):
+        name = f"{node}_vertexColor_{v}__vertexFaceColor_{f}__{_KEY_CHANNELS[c]}"
+        if name not in out:
+            out.append(name)
+    return out
+
+
 def bake_sets(scene):
     return scene.get(BAKE_SETS) or {}
 

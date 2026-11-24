@@ -257,6 +257,7 @@ def xforms(path, fps):
 
 _ROT_OP = {"x": 0x40, "y": 0x50, "z": 0x60}         # rotateX / Y / Z, hint 0 (rotate)
 _TRANSLATE_OP, _SCALE_OP, _MATRIX_OP = 0x10, 0x00, 0x30
+_SP_OP, _RP_OP, _RPT_OP = 0x11, 0x13, 0x14              # translate ops, hint scalePivot / rotatePivot / its translate
 
 
 def _decompose(vals, order, prev):
@@ -275,13 +276,20 @@ def _decompose(vals, order, prev):
     return list(loc), eul, list(scl)
 
 
-def maya_xform_ops(path, orders):
+def maya_xform_ops(path, orders, pivots=None):
     """Blender's Alembic writer stores every transform as one matrix op, so Maya's AbcImport reads rotate order xyz
     and the rotate values of that decomposition. Rewrite, in place, the Xforms named in ``orders`` {name: Maya rotate
     order} whose order isn't xyz as Maya's AbcExport writes them: translate, rotate<outer> .. rotate<inner>, scale
     ops (``channels`` reads the same stack), ``.animChans`` = the indices of the values that change. The new samples / op codes are appended to the file and the property
     groups pointed at them (Ogawa groups hold child offsets); the header's extent is patched in place. Xforms that
-    are not a plain matrix stack or don't decompose exactly stay as they are. Returns the number rewritten."""
+    are not a plain matrix stack or don't decompose exactly stay as they are. Returns the number rewritten.
+
+    ``pivots`` {name: (pv, dl)} (file axes and units): transforms without geometry whose kit pivot (object-space
+    rotate pivot ``pv``, offset ``dl`` = rotatePivot + rotatePivotTranslate) the writer folded into the matrix
+    (T(dl + t) R S, the children carrying T(-pv)). They get Maya's stack translate, rotatePivotTranslate, rotatePivot,
+    rotates, rotatePivot inverse, scalePivot, scale, scalePivot inverse (rotate pivot = scale pivot = pv), and their
+    child Xforms' matrices take T(pv) back, so AbcImport reads Maya's pivots and the children's own translate."""
+    pivots = pivots or {}
     import hashlib
     try:
         a = Archive(path)
@@ -305,32 +313,60 @@ def maya_xform_ops(path, orders):
 
     done = 0
 
-    def rewrite(ob):
+    def plain(ob):
+        """The Xform's properties when it is the writer's one matrix op (with animChans of the usual layout)."""
         props = ob["props"].get(".xform", {}).get("props", {})
         ops_p, vals_p = props.get(".ops"), props.get(".vals")
         if ops_p is None or vals_p is None or ops_p.get("type") != 1 or vals_p.get("type") != 1:
-            return False
+            return None
         if a.scalar(ops_p) != [_MATRIX_OP] or vals_p.get("pod") != 11 or vals_p.get("extent") != 16:
-            return False
+            return None
         anim = props.get(".animChans")
         if anim is not None and (anim.get("type") != 2 or anim.get("pod") != 5 or anim.get("n") != 1
                                  or len(a.group(anim["pos"])) != 2):
-            return False                    # animated value indices of another layout: left as written
-        order = orders[ob["name"]]
+            return None                     # animated value indices of another layout: left as written
+        if any(len(a.data(ptr)) != 144 for ptr in a.group(vals_p["pos"])):
+            return None                     # 16-byte key + 16 doubles per sample
+        return props
+
+    def rewrite(ob, shift=None, pivot=None):
+        props = plain(ob)
+        if props is None:
+            return 0
+        ops_p, vals_p, anim = props[".ops"], props[".vals"], props.get(".animChans")
+        order = orders.get(ob["name"], "xyz")
         slots = a.group(vals_p["pos"])
+        mats = [list(struct.unpack("<16d", a.data(ptr)[16:])) for ptr in slots]
+
+        def shifted_matrices():
+            for i, m in enumerate(mats):
+                struct.pack_into("<Q", buf, vals_p["pos"] + 8 + 8 * i, sample(struct.pack("<16d", *m)))
+            return 1
+        if shift is not None:               # the parent's pivot back on this child: T(pv) M (row vectors), written
+            for m in mats:                  # as Maya's ops like every Xform under a Maya pivot
+                m[12:15] = [m[12 + k] + shift[k] for k in range(3)]
         new_vals, prev = [], None
-        for ptr in slots:
-            d = a.data(ptr)[16:]
-            if len(d) != 128:
-                return False
-            got = _decompose(struct.unpack("<16d", d), order, prev)
+        for m in mats:
+            got = _decompose(m, order, prev)
             if got is None:
-                return False
+                return shifted_matrices() if shift is not None else 0
             loc, eul, scl = got
             prev = eul
             deg = {"xyz"[k]: math.degrees(eul[k]) for k in range(3)}
-            new_vals.append(loc + [deg[c] for c in reversed(order)] + scl)
-        ops = bytes([_TRANSLATE_OP] + [_ROT_OP[c] for c in reversed(order)] + [_SCALE_OP])
+            rot = [deg[c] for c in reversed(order)]
+            if pivot is None:
+                new_vals.append(loc + rot + scl)
+            else:
+                pv, dl = pivot
+                t = [loc[k] - dl[k] for k in range(3)]
+                rpt = [dl[k] - pv[k] for k in range(3)]
+                inv = [-x for x in pv]
+                new_vals.append(t + rpt + list(pv) + rot + inv + list(pv) + scl + inv)
+        rots = [_ROT_OP[c] for c in reversed(order)]
+        if pivot is None:
+            ops = bytes([_TRANSLATE_OP] + rots + [_SCALE_OP])
+        else:
+            ops = bytes([_TRANSLATE_OP, _RPT_OP, _RP_OP] + rots + [_RP_OP, _SP_OP, _SCALE_OP, _SP_OP])
         for i in range(len(a.group(ops_p["pos"]))):
             struct.pack_into("<Q", buf, ops_p["pos"] + 8 + 8 * i, sample(ops))
         for i, v in enumerate(new_vals):
@@ -341,14 +377,26 @@ def maya_xform_ops(path, orders):
             struct.pack_into("<Q", buf, anim["pos"] + 8, sample(struct.pack("<%dI" % len(moving), *moving)))
         set_extent(ops_p, len(ops))
         set_extent(vals_p, len(new_vals[0]))
-        return True
+        return 2 if pivot is not None else 1
 
-    def walk(ob):
+    def walk(ob, shift=None):
         nonlocal done
         for c in ob["children"]:
-            if "Xform" in c["md"] and orders.get(c["name"], "xyz") != "xyz" and rewrite(c):
-                done += 1
-            walk(c)
+            if "Xform" not in c["md"]:
+                walk(c)                     # a shape: not a transform child of the pivot's transform
+                continue
+            pivot = pivots.get(c["name"])
+            if pivot is not None and not all(plain(k) is not None for k in c["children"] if "Xform" in k["md"]):
+                pivot = None                # a child the pivot can't be taken back from: the writer's matrices
+            if pivot is not None and plain(c) is None:
+                pivot = None
+            got = 0
+            if orders.get(c["name"], "xyz") != "xyz" or pivot is not None or shift is not None:
+                got = rewrite(c, shift, pivot)
+            done += got > 0
+            if got != 2:
+                pivot = None                # pivot not written (no exact decomposition): the children stay as written
+            walk(c, list(pivot[0]) if pivot is not None else None)
     try:
         walk(a.top)
     except (struct.error, IndexError):

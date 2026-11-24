@@ -102,7 +102,7 @@ def test_sculpt_returns_maya_nodes():
     s = cmds.polySphere(r=1, sx=12, sy=8, n="s")[0]
     out = cmds.sculpt(s)
     assert out == ["sculpt1", "sculptor1", "sculpt1StretchOrigin"] and cmds.ls(sl=True) == ["sculptor1"]
-    assert cmds.nodeType("sculptor1Shape") == "implicitSphere"
+    assert cmds.nodeType("sphereShape1") == "implicitSphere"      # Maya names the sculptor's shape sphereShape1
     assert cmds.nodeType("sculpt1StretchOriginShape") == "locator"
 
 
