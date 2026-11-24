@@ -54,6 +54,11 @@ def connections():
             if leaf is None:
                 continue
             src = ce.source_of(ob, leaf)
+            if src is None and leaf == "ikBlend":
+                # Key > IK/FK Keys > Connect to IK/FK: ctl.ikBlend reads the handle's (operators/ik_fk.py)
+                from ..operators import ik_fk
+                handle = ik_fk.connected_handle(ob)
+                src = (handle, leaf) if handle is not None else None
             if src is not None:
                 out.append((src[0], src[1], ob, leaf))
     return out

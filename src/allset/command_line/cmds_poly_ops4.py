@@ -100,8 +100,14 @@ def _move_values(f, vertex):
     return vals
 
 
-def _check_pivot(ob, kind, ids, pvt):
-    """The kit's pivot is the selection's bounding-box centre (Maya's default -pivot): another one is refused."""
+def _pivot_shift(ob, kind, ids, pvt, vals):
+    """Maya scales and rotates about ``-pivot`` (default the origin), the kit's node about the selection's
+    bounding-box centre: put the difference into the node's world translate (Maya units, Maya axes)."""
+    from mathutils import Euler
+    m = Euler([math.radians(vals.get(f"rotate_{a}", 0.0)) for a in "xyz"], 'XYZ').to_matrix() @ Matrix.Diagonal(
+        [vals.get(f"scale_{a}", 1.0) for a in "xyz"])
+    if all(abs(x) < 1e-12 for row in (m - Matrix.Identity(3)) for x in row):
+        return
     me = ob.data
     vids = ids if kind == "vtx" else sorted({v for i in ids for v in (
         me.edges[i].vertices if kind == "e" else me.polygons[i].vertices)})
@@ -110,10 +116,11 @@ def _check_pivot(ob, kind, ids, pvt):
         return
     lo = Vector([min(p[i] for p in ws) for i in range(3)])
     hi = Vector([max(p[i] for p in ws) for i in range(3)])
-    c = [_shim._from_bu(x) for x in _shim.to_maya((lo + hi) / 2)]
-    if any(abs(a - float(b)) > 1e-4 for a, b in zip(c, pvt)):
-        raise RuntimeError(f"pivot {tuple(pvt)}: the kit's Transform Component pivot is the selection's centre "
-                           f"{tuple(round(x, 4) for x in c)}")
+    c = Vector([_shim._from_bu(x) for x in _shim.to_maya((lo + hi) / 2)])
+    d = Vector([float(x) for x in pvt]) - c if pvt is not None else -c
+    t = (Matrix.Identity(3) - m) @ d
+    for a, x in zip("xyz", t):
+        vals[f"translate_{a}"] = vals.get(f"translate_{a}", 0.0) + x
 
 
 def _move_component(cmd, kind):
@@ -130,19 +137,20 @@ def _move_component(cmd, kind):
         f.done()
 
         def run(ob, ids):
-            if pvt is not None:
-                ob.update_from_editmode()
-                _check_pivot(ob, kind, ids if ids is not None else range(_ops2._count(ob, kind)), pvt)
+            mine = dict(vals)
+            ob.update_from_editmode()
+            _pivot_shift(ob, kind, ids if ids is not None else range(_ops2._count(ob, kind)), pvt, mine)
             _ops2.call("allset.transform_component", cmd)
-            if vals:
-                _ops2.call("allset.transform_component_edit", cmd, **vals)
+            if mine:
+                _ops2.call("allset.transform_component_edit", cmd, **mine)
         nodes = _ops2.components(cmd, args, kind, run, cmd, ch)
         _reapply_normals(args)
         return nodes
     command.__name__ = cmd
     command.__doc__ = (f"``{cmd}`` = Edit Mesh > Transform (allset.transform_component) on the named components: "
                        "-t / -ro / -s (world, Maya axes) and -lt / -lr / -ls (local) with their X / Y / Z flags, "
-                       "-random; -pivot only at the selection's bounding-box centre. Returns [node].")
+                       "-random; -pivot (default the origin, like Maya) goes into the node's translate (the kit's node "
+                       "turns and scales about the selection's centre). Returns [node].")
     return command
 
 

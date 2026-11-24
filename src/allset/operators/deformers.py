@@ -49,12 +49,34 @@ OTHER_TYPES = {"bend": 'SIMPLE_DEFORM', "twist": 'SIMPLE_DEFORM', "squash": 'SIM
 _NAME = re.compile(r"^([A-Za-z]+?)(\d+)$")
 
 
+# a kit deformer named with ``-n`` (``lattice -n lat``, ``wire -n wr``): {modifier name: Maya node base} on the
+# deformed object, so the node keeps its Maya type; its lattice / wrap base Hook is noted as "<base>Base"
+NAMED_PROP = "allset_named_nodes"
+
+
+def note_name(ob, name, base):
+    """Modifier ``name`` of ``ob`` is kit node ``base`` (``ffd``, ``wire``, ...) under a name of the user's."""
+    names = dict(ob.get(NAMED_PROP, {}))
+    names[name] = base
+    ob[NAMED_PROP] = names
+
+
+def _named(md):
+    try:
+        return md.id_data.get(NAMED_PROP, {}).get(md.name)
+    except (AttributeError, ReferenceError, TypeError):
+        return None
+
+
 def base_of(md):
-    """The Maya node base of a kit deformer modifier (``bend`` for ``bend1``), or None."""
+    """The Maya node base of a kit deformer modifier (``bend`` for ``bend1``, a named one's noted base), or None."""
     m = _NAME.match(md.name)
     if m is None or m.group(1) not in BASES:
-        return None
-    base = m.group(1)
+        base = _named(md)
+        if base not in BASES:
+            return None
+    else:
+        base = m.group(1)
     return base if md.type in (BASES[base][0], OTHER_TYPES.get(base)) else None
 
 
@@ -75,6 +97,8 @@ def is_base(md):
         if maya_deform_nodes.is_part(md):        # ffd1Grid / ffd1Bernstein: parts of ffd1 (Maya's Bernstein lattice)
             return True
         return maya_deform_nodes.kind_of(md) == "wrap" and re.match(r"^wrap\d+Influence\d+$", md.name) is not None
+    if md.type == 'HOOK' and _named(md) in ("ffdBase", "wrapBase", "proximityWrapBase"):
+        return True
     return md.type == 'HOOK' and re.match(r"^((ffd|wrap|proximityWrap)\d+|wrap\d+Influence\d+)Base$",
                                           md.name) is not None
 
@@ -922,7 +946,19 @@ def _texture(context, v):
         md.space = TEX_SPACE.get(v["vector_space"], 'LOCAL')
         md.strength = strength
         md.mid_level = -float(v["offset"]) / strength if abs(strength) > 1e-12 else 0.0
+    _texture_handle(context, name)
     return items[0][0]
+
+
+def _texture_handle(context, name):
+    """Maya's textureDeformerHandleN beside textureDeformerN: a transform at the origin (an arrow empty, the
+    displacement direction; nodeType textureDeformerHandle)."""
+    handle = _link(context, bpy.data.objects.new(name.replace("textureDeformer", "textureDeformerHandle", 1), None))
+    handle.empty_display_type = 'SINGLE_ARROW'
+    from .. import axis_display
+    handle.rotation_mode = axis_display.default_rotation_mode()      # Maya's rotate order xyz
+    handle["allset_node_type"] = "textureDeformerHandle"
+    return handle
 
 
 # option window field defaults

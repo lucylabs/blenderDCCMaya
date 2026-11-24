@@ -41,6 +41,9 @@ PAIRS = {}
 
 # What a copy takes from the original's inputs (see the module docstring)
 PLAIN, INPUT_GRAPH, INPUT_CONNECTIONS = 'PLAIN', 'INPUT_GRAPH', 'INPUT_CONNECTIONS'
+# On an action that Duplicate input connections shared: the Maya node its curves are named after (the original's,
+# box_translateX on box and box1, as Maya keeps one animCurve feeding both)
+CURVE_NODE = "allset_curve_node"
 # Object types whose points take a shape-key mix and deforming modifiers in place (meshes get a baked mesh)
 _POINT_TYPES = {'CURVE', 'SURFACE', 'LATTICE'}
 
@@ -102,8 +105,10 @@ def copy_subtree(root, instance=False, inputs=PLAIN):
             new.pop(INSTANCE_TAG, None)     # a plain copy of an instance is no instance
         if ob.data is not None and not instance:
             new.data = ob.data.copy()
-        if not instance and inputs != INPUT_GRAPH:   # no polyCube1 on pCube2: the creation node is an input
-            _drop_creation_node(new)
+        if not instance and inputs == PLAIN:   # no polyCube1 on pCube2: the creation node is an input
+            _drop_creation_node(new)       # (input connections: Maya's polyCube1 feeds both shapes)
+        if inputs == INPUT_CONNECTIONS:
+            _share_curves(ob)
         for coll in ob.users_collection:
             coll.objects.link(new)
         if ob is not root:
@@ -118,6 +123,13 @@ def copy_subtree(root, instance=False, inputs=PLAIN):
         elif inputs == PLAIN:
             _plain(bpy.context, copies)
     return new_of[root]
+
+
+def _share_curves(ob):
+    """Name the curves of ``ob``'s action after ``ob`` while a copy shares them (Duplicate input connections)."""
+    ad = ob.animation_data
+    if ad is not None and ad.action is not None and CURVE_NODE not in ad.action:
+        ad.action[CURVE_NODE] = ob.name
 
 
 def _drop_creation_node(new):
@@ -144,6 +156,7 @@ def _own_action(action, made):
     """One copy of ``action`` per duplicate (IDs that shared it share the copy, each with its own slot)."""
     if action not in made:
         made[action] = action.copy()
+        made[action].pop(CURVE_NODE, None)
     return made[action]
 
 

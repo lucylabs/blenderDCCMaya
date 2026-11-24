@@ -463,8 +463,12 @@ def long_attr(key):
 
 
 def curve_name(ob, key):
-    """Maya animCurve name of a channel's curve (Maya names it <node>_<attribute>: pCube1_translateX)."""
-    return f"{ob.name}_{long_attr(key)}"
+    """Maya animCurve name of a channel's curve (Maya names it <node>_<attribute>: pCube1_translateX; a curve shared
+    by Duplicate input connections keeps the original's name)."""
+    from ..operators.duplicate import CURVE_NODE
+    ad = ob.animation_data
+    node = ad.action.get(CURVE_NODE) if ad is not None and ad.action is not None else None
+    return f"{node if isinstance(node, str) else ob.name}_{long_attr(key)}"
 
 
 def _value(key, y, ob):

@@ -378,9 +378,12 @@ def polyOptions(*args, **kwargs):
     shape's backfaceCulling at 0, so the kit does too."""
     f = _Flags("polyOptions", kwargs)
     query = f.get("query", "q", False)
+    edges = None          # the shape's displayEdges: Standard 0, Soft/Hard 1, Hard Edges (color) 3 (Maya 2027)
+    for long, short, code in (("allEdges", "ae", 0), ("softEdge", "se", 1), ("hardEdge", "hec", 3)):
+        if f.get(long, short, False):
+            edges = code
     for long, short in (("global", "gl"), ("activeObjects", "ao"), ("newPolymesh", "np"), ("relative", "r"),
-                        ("allEdges", "ae"), ("softEdge", "se"), ("hardEdge", "hec"), ("backCulling", "bc"),
-                        ("fullBack", "fb"), ("hardBack", "hb"), ("wireBackCulling", "wbc"),
+                        ("backCulling", "bc"), ("fullBack", "fb"), ("hardBack", "hb"), ("wireBackCulling", "wbc"),
                         ("displayItemNumbers", "din"), ("displayGeometry", "dg"), ("displayCreaseEdge", "dce"),
                         ("displayCreaseVertex", "dcv"), ("displayWarp", "dw"), ("materialBlend", "mb")):
         f.get(long, short)
@@ -406,6 +409,8 @@ def polyOptions(*args, **kwargs):
             return [value(ob, True, attr)]
         return None
     for ob in obs:
+        if edges is not None:
+            set_value(ob, True, "displayEdges", [edges])
         if show_normal is not None:
             set_value(ob, True, "displayNormal", [bool(show_normal)])
         if normal_type is not None:

@@ -456,9 +456,12 @@ def move(*args, **kwargs):
         # Maya ``move -a`` sets the world translate (the pivot keeps its offset from it: parity scenario 08, a group
         # with a centred pivot moved to 0 0 2 reads translate 0 0 2); the kit's world translate leaves out the
         # pivot offset (``maya_world``)
+        # with a turned pivot (rotate about a pivot off the origin) Maya puts the translate values, not the world
+        # matrix's translation, at the point (parity 301: a group rotated about its centred pivot, moved to 2 0 0,
+        # reads translate 2 0 0)
         bpy.context.view_layer.update()
         mw = maya_world(ob)
-        mw.translation = mw.translation + v if relative else v
+        mw.translation = mw.translation + (v if relative else v - _frame(ob) @ Vector(ob.location))
         set_maya_world(ob, mw)
     return None
 
@@ -1358,6 +1361,26 @@ from . import cmds_r5_ops as _r5_ops  # noqa: E402
 _r5_ops._extend_shim()
 globals().update({_n: getattr(_r5_ops, _n) for _n in _r5_ops.__all__})
 __all__ += [_n for _n in _r5_ops.__all__ if _n not in __all__]
+
+# parity round 6 (mesh): polyAverageVertex, polySetToFaceNormal, polyAverageNormal, polyMergeVertex
+# -mergeToComponents, MergeToCenter, DetachComponent, ChamferVertex, ConformPolygon (cmds_r6a_ops.py)
+from . import cmds_r6a_ops as _r6a_ops  # noqa: E402
+_r6a_ops._extend_shim()
+globals().update({_n: getattr(_r6a_ops, _n) for _n in _r6a_ops.__all__})
+__all__ += [_n for _n in _r6a_ops.__all__ if _n not in __all__]
+
+# parity round 6 (curves): fitBspline, alignCurve, LockCurveLength / UnlockCurveLength, move of a locked curve's CVs
+# (cmds_r6c_ops.py)
+from . import cmds_r6c_ops as _r6c_ops  # noqa: E402
+_r6c_ops._extend_shim()
+globals().update({_n: getattr(_r6c_ops, _n) for _n in _r6c_ops.__all__})
+__all__ += [_n for _n in _r6c_ops.__all__ if _n not in __all__]
+
+# parity round 6 (select / display / modify / keys): SelectSimilar, ConvertSelectionToShellBorder, SelectAllWires,
+# ConnectNodeToIKFK, Disable / EnableConstraints, makeLive, DeleteAllImagePlanes, geomToBBox (cmds_r6b_ops.py)
+from . import cmds_r6b_ops as _r6b_ops  # noqa: E402
+globals().update({_n: getattr(_r6b_ops, _n) for _n in _r6b_ops.__all__})
+__all__ += [_n for _n in _r6b_ops.__all__ if _n not in __all__]
 
 
 def _guarded(fn):

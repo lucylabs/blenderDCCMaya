@@ -458,18 +458,27 @@ class ALLSET_OT_position_along_curve(bpy.types.Operator):
 
 # --- Convert > Geometry to Bounding Box ----------------------------------------------------
 
-BBOX_FACES = ((0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0))
+# Maya's box (Maya axes): points bottom x0z0 x1z0 x1z1 x0z1, top x0z0 x0z1 x1z1 x1z0; its faces and edges in
+# Maya's order (geomToBBox vertex / face / edge ids)
+BBOX_POINTS = ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0))
+BBOX_FACES = ((0, 1, 2, 3), (4, 5, 6, 7), (3, 2, 6, 5), (0, 3, 5, 4), (0, 4, 7, 1), (1, 7, 6, 2))
+BBOX_EDGES = ((0, 1), (1, 2), (2, 3), (3, 0), (4, 5), (5, 6), (6, 7), (7, 4), (2, 6), (5, 3), (4, 0), (7, 1))
 
 
 def _box_mesh(name, lo, hi):
-    """A 6-face box mesh from ``lo`` to ``hi`` (outward normals)."""
+    """A 6-face box mesh from ``lo`` to ``hi`` with Maya's point / face / edge order (outward normals)."""
+    from .. import axis_display
+    corners = [axis_display.to_maya((x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1])
+               for z in (lo[2], hi[2])]
+    mlo = [min(c[i] for c in corners) for i in range(3)]
+    mhi = [max(c[i] for c in corners) for i in range(3)]
     bm = bmesh.new()
-    vs = [bm.verts.new((x, y, z)) for (x, y, z) in (
-        (lo[0], lo[1], lo[2]), (hi[0], lo[1], lo[2]), (hi[0], hi[1], lo[2]), (lo[0], hi[1], lo[2]),
-        (lo[0], lo[1], hi[2]), (hi[0], lo[1], hi[2]), (hi[0], hi[1], hi[2]), (lo[0], hi[1], hi[2]))]
+    vs = [bm.verts.new(axis_display.from_maya(tuple((mlo, mhi)[p[i]][i] for i in range(3))))
+          for p in BBOX_POINTS]
+    for a, b in BBOX_EDGES:
+        bm.edges.new((vs[a], vs[b]))
     for f in BBOX_FACES:
-        bm.faces.new([vs[i] for i in reversed(f)])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.faces.new([vs[i] for i in f])
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -523,9 +532,13 @@ def geometry_to_bbox(context, objects, name="", suffix="_BBox", per_shape=False,
 
     def add(base, lo, hi, matrix, coll):
         label = f"{name or base}{suffix}"
-        me = _box_mesh(f"{label}Shape", lo, hi)
+        # Maya 2027 names the single box's shape with the suffix twice (ball_BBoxShape_BBox)
+        me = _box_mesh(f"{label}Shape" if per_shape else f"{label}Shape{suffix}", lo, hi)
         me.materials.append(mat)
         ob = bpy.data.objects.new(label, me)
+        from .. import axis_display
+        if axis_display.on():
+            ob.rotation_mode = axis_display.default_rotation_mode()      # Maya's rotate order xyz
         ob.matrix_world = matrix
         coll.objects.link(ob)
         made.append(ob)
@@ -618,10 +631,15 @@ def _set_ik(scene, on):
 
 
 def _set_constraints(scene, on):
+    """Maya 2027 keeps evaluating constraints with Constraints off, like IK handles with IK Solvers off: a driver
+    moved by script still moves the constrained object (parity 1505). Only the check state is kept; turning it on
+    brings back the constraints a kit version before this one muted."""
+    if not on:
+        return
     for _ob, _bone, cons in _constraint_owners(scene):
         for con in cons:
             if con.type not in _IK_TYPES:
-                con.mute = not on
+                con.mute = False
 
 
 def _driver_owners():
@@ -721,6 +739,12 @@ def set_all(scene, on):
             setattr(ev, kind, on)
         else:
             APPLY[kind](scene, on)
+    if not on:
+        # Ignore All does stop the constraints (parity 1506), the Constraints item alone doesn't (1505)
+        for _ob, _bone, cons in _constraint_owners(scene):
+            for con in cons:
+                if con.type not in _IK_TYPES:
+                    con.mute = True
 
 
 @undo_steps.no_redo_panel

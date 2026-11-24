@@ -754,7 +754,8 @@ def bezierCurveToNurbs(*args, **kwargs):
 
 
 def _bezier_curve(points, name):
-    """``curve -bezier -p ...``: a bezierCurve shape (bezierShapeN) on curveN; points = anchor, out, in, anchor ..."""
+    """``curve -bezier -p ...``: a bezierCurve shape (bezierShapeN) on bezierN (Maya's name); points = anchor, out, in,
+    anchor ..."""
     cm = _ops()[2]
     pts = [_from_maya_pt(p) for p in points]
     if (len(pts) - 1) % 3 or len(pts) < 4:
@@ -764,10 +765,10 @@ def _bezier_curve(points, name):
     from ..operators import naming, scene_axes
     data = bpy.data.curves.new("bezierShape", 'CURVE')
     data.dimensions = '3D'
-    ob = bpy.data.objects.new("curve", data)
+    ob = bpy.data.objects.new("bezier", data)
     scene_axes.new_object(ob)
     (bpy.context.collection or bpy.context.scene.collection).objects.link(ob)
-    naming.apply_maya_name(ob, "curve", rename_data=False)
+    naming.apply_maya_name(ob, "bezier", rename_data=False)
     coll = bpy.data.curves
     n = 1
     while f"bezierShape{n}" in coll:

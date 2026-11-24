@@ -308,6 +308,15 @@ _DELETE_OBJECTS = {'JOINTS': lambda o: o.type == 'ARMATURE', 'LATTICES': lambda 
 _REMOVE_MODIFIERS = {'NONLINEARS': NONLINEARS, 'PARTICLES': {'PARTICLE_SYSTEM'}}
 
 
+def _drop_image_plane_shape(context, ob):
+    """Maya deletes an image plane's shape (imagePlaneShape1): its transform stays, an empty transform (a plain
+    empty like a group)."""
+    from . import units
+    ob.data = None
+    ob.empty_display_type = 'PLAIN_AXES'
+    ob.empty_display_size = units.maya_unit(context.scene)
+
+
 def _drop_lattice_nodes(scene, lattices):
     """Maya deletes a lattice's ffd node and its base lattice with the lattice: the Lattice modifiers using
     ``lattices``, their weights and ``<ffd>Base`` objects."""
@@ -375,7 +384,10 @@ def delete_by_type(context, kind, objects):
         if kind == 'LATTICES':
             _drop_lattice_nodes(context.scene, doomed)
         for ob in doomed:
-            bpy.data.objects.remove(ob)
+            if kind == 'IMAGE_PLANES':
+                _drop_image_plane_shape(context, ob)
+            else:
+                bpy.data.objects.remove(ob)
             n += 1
     elif kind in _REMOVE_MODIFIERS:
         from . import bend_deformer, nonlinear_nodes

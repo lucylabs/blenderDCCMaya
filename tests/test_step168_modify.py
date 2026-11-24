@@ -345,7 +345,8 @@ def test_evaluate_nodes_switches():
     ev.iksolver = True
     assert not ik.mute and ik2.mute
     ev.constraint = False
-    assert con.mute and not ik.mute
+    assert not con.mute and not ik.mute                  # Maya 2027 keeps evaluating constraints (parity 1505)
+    con.mute = True                                      # muted by a kit version before that
     ev.constraint = True
     assert not con.mute
     ev.expression = False

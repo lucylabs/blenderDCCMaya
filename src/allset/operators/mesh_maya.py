@@ -685,6 +685,7 @@ def boolean_node(context, first, rest, operation, history=True):
     mod.operation, mod.object, mod.solver = op, operand, 'EXACT'
     if operation in CUT_BOOLEAN:
         set_cut(res, operation)
+    set_order(res)
     _maya_rename(res, "polySurface")
     context.view_layer.update()
     freeze.center_pivot(context, [res])
@@ -850,10 +851,7 @@ def _cut_group(kind):
     weld.inputs["Distance"].default_value = 1e-5
     ng.links.new(geo, weld.inputs["Geometry"])
     geo = weld.outputs["Geometry"]
-    clear = ng.nodes.new('GeometryNodeRemoveAttribute')
-    clear.inputs["Name"].default_value = BOOL_TAG
-    ng.links.new(geo, clear.inputs["Geometry"])
-    ng.links.new(clear.outputs["Geometry"], gout.inputs["Geometry"])
+    ng.links.new(geo, gout.inputs["Geometry"])      # the tag stays for ``ORDER_PART``, which clears it
     return ng
 
 
@@ -896,6 +894,205 @@ def set_cut(res, kind):
     part.node_group = _cut_group(kind)
     for key, value in zip(_cut_sockets(part.node_group), (first, mod.object)):
         compat.gn_input_set(part, key, value)
+    if res.modifiers.get(ORDER_PART) is not None:
+        set_order(res)
+
+
+# Maya's polyCBoolOp lists its result in its own order (parity/probes p29-p39, a49-a52):
+# - faces sorted by key = (sum of x + y + z over the face's vertices) * vertex count / 16 in Maya's axes, compared as
+#   the raw bits of the float (positive keys ascending, then the negative ones by size); equal keys keep the input
+#   order: the first input's faces before the others', each input's faces by (smallest vertex index, that corner's
+#   place in the face), the other input's reversed for Difference / Intersection;
+# - each face starts at its lexicographically smallest (x, y, z) vertex;
+# - vertices and edges numbered as the faces first reach them.
+# ``ORDER_PART`` (the last part of the node) puts the evaluated result in that order: it sorts the faces, rotates
+# each face's corners (split, move each vertex to the next one's place, weld again by the original vertex ids) and
+# sorts the vertices and edges.
+ORDER_PART = BOOL_PART + "order"
+_ORDER_TMP = ("allset_bool_vid", "allset_bool_rot", "allset_bool_pos")
+
+
+def _order_group():
+    """The Geometry Nodes group of ``ORDER_PART`` (Geometry, First, Cutter, Reverse Cutter, Y Up, UV Map)."""
+    name = ORDER_PART
+    ng = bpy.data.node_groups.get(name)
+    if ng is not None and ng.bl_idname == 'GeometryNodeTree':
+        return ng
+    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    for sock, kind in (("Geometry", 'NodeSocketGeometry'), ("First", 'NodeSocketObject'),
+                       ("Cutter", 'NodeSocketObject'), ("Reverse Cutter", 'NodeSocketBool'),
+                       ("Y Up", 'NodeSocketBool'), ("UV Map", 'NodeSocketString')):
+        ng.interface.new_socket(sock, in_out='INPUT', socket_type=kind)
+    ng.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    nodes, links = ng.nodes, ng.links
+
+    def node(kind, inputs=(), **props):
+        n = nodes.new(kind)
+        for k, v in props.items():
+            setattr(n, k, v)
+        for key, value in inputs:
+            sock = n.inputs[key]
+            if isinstance(value, bpy.types.NodeSocket):
+                links.new(value, sock)
+            else:
+                sock.default_value = value
+        return n
+
+    def math(op, a, b=0.0, c=0.0):
+        return node('ShaderNodeMath', ((0, a), (1, b), (2, c)), operation=op).outputs[0]
+
+    def compare(op, a, b, data='FLOAT'):
+        n = node('FunctionNodeCompare', data_type=data, operation=op)
+        sockets = [s for s in n.inputs if s.enabled]
+        for sock, value in zip(sockets, (a, b)):
+            if isinstance(value, bpy.types.NodeSocket):
+                links.new(value, sock)
+            else:
+                sock.default_value = value
+        if op == 'EQUAL':
+            n.inputs["Epsilon"].default_value = 0.0
+        return n.outputs[0]
+
+    def switch(kind, cond, off, on):
+        return node('GeometryNodeSwitch', (("Switch", cond), ("False", off), ("True", on)), input_type=kind).outputs[0]
+
+    def on_domain(value, domain, data='FLOAT'):
+        return node('GeometryNodeFieldOnDomain', ((0, value),), domain=domain, data_type=data).outputs[0]
+
+    def at_index(value, index, domain, data='FLOAT'):
+        return node('GeometryNodeFieldAtIndex', (("Value", value), ("Index", index)), domain=domain,
+                    data_type=data).outputs[0]
+
+    def face_min(value, data='FLOAT'):
+        """The smallest corner value of each corner's face (a corner field)."""
+        face = node('GeometryNodeFaceOfCorner').outputs["Face Index"]
+        return node('GeometryNodeFieldMinAndMax', (("Value", value), ("Group Index", face)), domain='CORNER',
+                    data_type=data).outputs["Min"]
+
+    def store(geo, attr, value, domain, data):
+        return node('GeometryNodeStoreNamedAttribute', (("Geometry", geo), ("Name", attr), ("Value", value)),
+                    data_type=data, domain=domain).outputs[0]
+
+    def named(attr, data):
+        return node('GeometryNodeInputNamedAttribute', (("Name", attr),), data_type=data).outputs["Attribute"]
+
+    def sort(geo, domain, weight, group=None):
+        n = node('GeometryNodeSortElements', ((0, geo), (3, weight)), domain=domain)
+        if group is not None:
+            links.new(group, n.inputs[2])
+        return n.outputs[0]
+
+    gin = nodes.new('NodeGroupInput')
+    gout = nodes.new('NodeGroupOutput')
+    geo, first, cutter, reverse, yup, uv = (gin.outputs[i] for i in range(6))
+    index = node('GeometryNodeInputIndex').outputs[0]
+    position = node('GeometryNodeInputPosition').outputs[0]
+
+    # Maya's axes: the world position, (x, z, -y) when the scene shows Y up
+    me = node('GeometryNodeObjectInfo', (("Object", node('GeometryNodeSelfObject').outputs[0]),),
+              transform_space='ORIGINAL').outputs["Transform"]
+    world = node('ShaderNodeSeparateXYZ', ((0, node('FunctionNodeTransformPoint', (("Vector", position),
+                                                                                    ("Transform", me))).outputs[0]),))
+    mx = world.outputs[0]
+    my = switch('FLOAT', yup, world.outputs[1], world.outputs[2])
+    mz = switch('FLOAT', yup, world.outputs[2], math('MULTIPLY', world.outputs[1], -1.0))
+
+    # 1. the faces: (sign, size of the key), then (input, input order)
+    count = node('GeometryNodeCornersOfFace', (("Face Index", index),)).outputs["Total"]
+    total = math('MULTIPLY', on_domain(math('ADD', math('ADD', mx, my), mz), 'FACE'), count)
+    key = math('MULTIPLY', total, count)              # the sum * n (/ 16: a power of two, the order is the same)
+    centre = on_domain(position, 'FACE', 'FLOAT_VECTOR')
+
+    def rank(obj):
+        """The input order, in input ``obj``, of the face each face's centre lies on."""
+        info = node('GeometryNodeObjectInfo', (("Object", obj),), transform_space='RELATIVE').outputs["Geometry"]
+        corner = node('GeometryNodeFaceOfCorner').outputs["Index in Face"]
+        vert = node('GeometryNodeVertexOfCorner', (("Corner Index", index),)).outputs[0]
+        own = on_domain(face_min(math('ADD', math('MULTIPLY', vert, 1024.0), corner)), 'FACE')
+        near = node('GeometryNodeSampleNearest', (("Geometry", info), ("Sample Position", centre)),
+                    domain='FACE').outputs[0]
+        return node('GeometryNodeSampleIndex', (("Geometry", info), ("Value", own), ("Index", near)),
+                    domain='FACE', data_type='FLOAT').outputs[0]
+
+    order_a, order_b = rank(first), rank(cutter)
+    # the first input's faces carry ``BOOL_TAG`` (its reader, ``set_order``), the others' not
+    from_b = node('FunctionNodeBooleanMath', ((0, named(BOOL_TAG, 'BOOLEAN')),), operation='NOT').outputs[0]
+    order_b = switch('FLOAT', reverse, order_b, math('MULTIPLY', order_b, -1.0))
+    geo = sort(geo, 'FACE', switch('FLOAT', from_b, order_a, order_b), from_b)
+    negative = compare('LESS_THAN', key, 0.0)
+    geo = sort(geo, 'FACE', math('ABSOLUTE', key), negative)
+
+    # 2. each face from its lexicographically smallest vertex
+    c1 = compare('EQUAL', mx, face_min(mx))
+    c2 = node('FunctionNodeBooleanMath', ((0, c1), (1, compare('EQUAL', my, face_min(switch('FLOAT', c1, 1e30, my))))),
+              operation='AND').outputs[0]
+    c3 = node('FunctionNodeBooleanMath', ((0, c2), (1, compare('EQUAL', mz, face_min(switch('FLOAT', c2, 1e30, mz))))),
+              operation='AND').outputs[0]
+    in_face = node('GeometryNodeFaceOfCorner').outputs["Index in Face"]
+    start = face_min(switch('INT', c3, 1 << 30, in_face), 'INT')
+    geo = store(geo, _ORDER_TMP[1], on_domain(start, 'FACE', 'INT'), 'FACE', 'INT')
+    geo = store(geo, _ORDER_TMP[0], index, 'POINT', 'INT')
+    geo = node('GeometryNodeSplitEdges', (("Mesh", geo),)).outputs[0]
+    # every vertex now has one corner: it takes the place (and the id) of the vertex ``start`` corners on
+    rot = named(_ORDER_TMP[1], 'INT')
+    src = node('GeometryNodeOffsetCornerInFace', (("Corner Index", index), ("Offset", rot))).outputs[0]
+    geo = store(geo, uv, at_index(named(uv, 'FLOAT_VECTOR'), src, 'CORNER', 'FLOAT_VECTOR'), 'CORNER', 'FLOAT2')
+    own = node('GeometryNodeCornersOfVertex', (("Vertex Index", index),)).outputs["Corner Index"]
+    src = node('GeometryNodeOffsetCornerInFace', (("Corner Index", own), ("Offset", rot))).outputs[0]
+    src = node('GeometryNodeVertexOfCorner', (("Corner Index", src),)).outputs[0]
+    geo = store(geo, _ORDER_TMP[0], at_index(named(_ORDER_TMP[0], 'INT'), src, 'POINT', 'INT'), 'POINT', 'INT')
+    geo = store(geo, _ORDER_TMP[2], at_index(position, src, 'POINT', 'FLOAT_VECTOR'), 'POINT', 'FLOAT_VECTOR')
+    # weld the copies of each original vertex: moved apart to (id, 0, 0) for it, then put back
+    vid = node('ShaderNodeCombineXYZ', ((0, named(_ORDER_TMP[0], 'INT')),)).outputs[0]
+    geo = node('GeometryNodeSetPosition', (("Geometry", geo), ("Position", vid))).outputs[0]
+    geo = node('GeometryNodeMergeByDistance', (("Geometry", geo), ("Mode", 'All'), ("Distance", 0.25))).outputs[0]
+    geo = node('GeometryNodeSetPosition', (("Geometry", geo),
+                                           ("Position", named(_ORDER_TMP[2], 'FLOAT_VECTOR')))).outputs[0]
+
+    # 3. vertices and edges as the faces first reach them
+    geo = sort(geo, 'POINT', node('GeometryNodeCornersOfVertex', (("Vertex Index", index),)).outputs["Corner Index"])
+    geo = sort(geo, 'EDGE', node('GeometryNodeCornersOfEdge', (("Edge Index", index),)).outputs["Corner Index"])
+    for attr in _ORDER_TMP + (BOOL_TAG,):
+        geo = node('GeometryNodeRemoveAttribute', (("Geometry", geo), ("Name", attr))).outputs[0]
+    links.new(geo, gout.inputs[0])
+    return ng
+
+
+def set_order(res):
+    """Give polyCBoolOp result ``res`` Maya's element order (``ORDER_PART``, its last part), with its inputs as they
+    are now; returns the part or None."""
+    base = res.modifiers.get(BOOL_BASE)
+    mod = next((m for m in res.modifiers if m.type == 'BOOLEAN' and not is_bool_part(m)), None)
+    if base is None or mod is None:
+        return None
+    part = res.modifiers.get(ORDER_PART)
+    if part is None:
+        part = res.modifiers.new(ORDER_PART, 'NODES')
+        part.show_in_editmode = False
+    part.node_group = _order_group()
+    first, cutter = base_input(base), mod.object
+    kind = cut_kind(res)
+    if kind is None and base.node_group is not _tag_group():   # the first input's faces tagged (see _order_group)
+        base.node_group = _tag_group()
+        compat.gn_input_set(base, _socket(base.node_group), first)
+    if kind == 'DIFFERENCE_BA':
+        first, cutter = cutter, first
+    from .. import axis_display
+    uv = res.data.uv_layers.active.name if res.data.uv_layers.active is not None else ""
+    if not uv and first is not None and first.type == 'MESH' and first.data.uv_layers.active is not None:
+        uv = first.data.uv_layers.active.name
+    keys = [i.identifier for i in part.node_group.interface.items_tree if getattr(i, "in_out", "") == 'INPUT'
+            and i.socket_type != 'NodeSocketGeometry']
+    values = (first, cutter, OPS.get(mod.operation, 1) != 1, axis_display.on(), uv)     # no UVs: "" stores nothing
+    for key, value in zip(keys, values):
+        compat.gn_input_set(part, key, value)
+    return part
+
+
+def drop_order(ob):
+    md = ob.modifiers.get(ORDER_PART)
+    if md is not None:
+        ob.modifiers.remove(md)
 
 
 def maya_operation(md):
@@ -919,6 +1116,8 @@ def set_maya_operation(md, value):
     if kind in OPS:
         set_cut(ob, None)
         md.operation = kind
+        if ob.modifiers.get(ORDER_PART) is not None:
+            set_order(ob)
 
 
 class ALLSET_OT_boolean(bpy.types.Operator):

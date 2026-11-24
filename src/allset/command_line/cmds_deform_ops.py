@@ -645,9 +645,13 @@ def cluster(*args, **kwargs):
 
 
 def _rename_deformer(ob, md, name, handle=None, suffix="Handle"):
+    from ..operators import deformers
     old = md.name
+    base = deformers.base_of(md)
     new = _unique_modifier_name(name)
     md.name = new
+    if base is not None and deformers.base_of(md) is None:
+        deformers.note_name(ob, new, base)       # bnd stays a nonLinear node
     vg = ob.vertex_groups.get(old) if hasattr(ob, "vertex_groups") else None
     if vg is not None:
         vg.name = new
@@ -797,10 +801,13 @@ def lattice(*args, **kwargs):
             node = _unique_modifier_name(str(name))
             from ..operators import maya_deform_nodes
             old = md.name
+            from ..operators import deformers
             for o in targets:
                 for m in list(o.modifiers):
                     if m.name in (old, old + "Base"):
                         m.name = node + m.name[len(old):]
+                        if deformers.base_of(m) is None and not deformers.is_base(m):
+                            deformers.note_name(o, m.name, "ffd" if m.name == node else "ffdBase")
                         if m.type == 'LATTICE' and m.vertex_group == old:
                             m.vertex_group = node
                 maya_deform_nodes.rename_ffd_parts(o, old, node)
@@ -811,6 +818,8 @@ def lattice(*args, **kwargs):
             if base is not None and base.get("allset_shape_type") == "baseLattice":
                 base.name = node + "Base"
             lob.name = node + "Lattice"
+            if lob.data is not None and lob.data.users == 1:
+                lob.data.name = node + "LatticeShape"      # Maya: latLatticeShape
     _shim._select_only([lob])
     return [node, lob.name, node + "Base"]
 

@@ -86,7 +86,10 @@ def sets(*args, **kwargs):
     if query:
         if len(names) != 1:
             raise RuntimeError("sets -q needs one set")
-        return _set_members(_set_node(names[0])) or None
+        found = _set_node(names[0])
+        if text:                                  # -q -text: the set's annotation (Quick Select Set: gCharacterSet)
+            return str(found.data.get(kit_sets.TEXT, "")) if found.kind == 'SET' else ""
+        return _set_members(found) or None
     if member is not None:
         found = _set_node(member)
         have = set(_set_members(found))

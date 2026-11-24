@@ -343,9 +343,26 @@ def tweak(ob, listed):
 INPUT_ONLY = "input_only"
 
 
-def set_input_node(data, name, node_type):
-    """Make ``name`` (``node_type``) the history node of mesh ``data`` (replacing a creation node it carried)."""
+UPSTREAM = "upstream"     # an input node's upstream: [{"source": object name} | {"name", "type"}] in listHistory order
+
+
+def set_input_node(data, name, node_type, upstream=()):
+    """Make ``name`` (``node_type``) the history node of mesh ``data`` (replacing a creation node it carried).
+    ``upstream``: what Maya lists below it (``{"source": object}``: that object's history; ``{"name", "type"}``: a
+    node of its own)."""
     data[KEY] = {"name": str(name), "type": str(node_type), "attrs": {}, "sig": "", INPUT_ONLY: 1}
+    if upstream:
+        data[KEY][UPSTREAM] = [dict(u) for u in upstream]
+
+
+def upstream_names():
+    """Names of the upstream nodes ``set_input_node`` noted (outerStyleCurve1 ...)."""
+    out = set()
+    for coll in (bpy.data.meshes, bpy.data.curves):
+        for idb in coll:
+            if idb.users and KEY in idb:
+                out.update(u.get("name", "") for u in idb[KEY].to_dict().get(UPSTREAM, ()))
+    return out
 
 
 def any_node_name(node_type):

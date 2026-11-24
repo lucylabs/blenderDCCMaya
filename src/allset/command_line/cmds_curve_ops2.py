@@ -519,7 +519,10 @@ def bevelPlus(*args, **kwargs):
         naming.apply_maya_name(new, "bevelPolygon")
         if ch:
             node = node or prim_history.any_node_name("bevelPlus")
-            prim_history.set_input_node(me, node, "bevelPlus")
+            # Maya: bevelPlus1 reads the curve (its history upstream) and its outer style curve
+            style = "outerStyleCurve%d" % naming.next_number("outerStyleCurve", prim_history.upstream_names())
+            prim_history.set_input_node(me, node, "bevelPlus", [{"source": ob.name},
+                                                                {"name": style, "type": "styleCurve"}])
         made.append(new)
     if name and len(made) == 1:
         _shim.set_name(made[0], str(name))

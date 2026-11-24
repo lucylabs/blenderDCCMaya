@@ -219,10 +219,14 @@ def _rename(pairs, name):
     from .cmds_deform_ops import _unique_modifier_name
     if not pairs:
         return None
+    from ..operators import deformers
     old = pairs[0][1].name
     new = _unique_modifier_name(str(name))
     for ob, md in pairs:
+        base = deformers.base_of(md)
         md.name = new
+        if base is not None and deformers.base_of(md) is None:
+            deformers.note_name(ob, new, base)   # wr stays a wire node
         vg = ob.vertex_groups.get(old) if hasattr(ob, "vertex_groups") else None
         if vg is not None:
             vg.name = new

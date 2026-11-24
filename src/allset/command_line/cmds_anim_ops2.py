@@ -23,7 +23,7 @@ import bpy
 
 from . import cmds_shim as _shim
 from .cmds_shim import _Flags, _flatten, _cb, to_internal, from_internal
-from .cmds_anim import EPS, _range, _targets, _times, _move_value, curve_points, long_attr, refresh
+from .cmds_anim import EPS, _range, _targets, _times, _move_value, curve_name, curve_points, long_attr, refresh
 
 CURVES = "allset_character_curves"     # Scene: {"<object>|<channel key>": character name} (curve naming)
 
@@ -159,7 +159,7 @@ def _record_character_curves(ks):
 
 def _curve_name(ob, key):
     owner = _scene().get(CURVES, {}).get(f"{ob.name}|{key}")
-    base = f"{ob.name}_{long_attr(key)}"
+    base = curve_name(ob, key)
     return f"{owner}_{base}" if owner else base
 
 

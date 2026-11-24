@@ -74,6 +74,19 @@ def input_nodes(ob):
             else:
                 out.append((name, ntype, ob, "HC:" + name, cb.history_node(name), None))
         out.append((node["name"], node["type"], ob, "CH", cb.history_node(node["name"]), None))
+        for up in node.get(prim_history.UPSTREAM, ()):
+            # a node over kept inputs that reads another object and nodes of its own (bevelPlus1: the curve's
+            # makeNurbCircle1, then outerStyleCurve1)
+            src = bpy.data.objects.get(up.get("source", "")) if up.get("source") else None
+            if src is not None and src is not ob and src.name not in _READING:
+                _READING.add(ob.name)
+                try:
+                    out.extend(e for e in input_nodes(src) if not e[3].startswith("C:"))
+                finally:
+                    _READING.discard(ob.name)
+            elif up.get("name"):
+                out.append((up["name"], up.get("type", ""), ob, "HC:" + up["name"], cb.history_node(up["name"]),
+                            None))
     for con in cb.constraints(ob):
         out.append((cb.constraint_node_name(ob, con), cb.maya_constraint_type(con, con.type.lower()), ob,
                     "C:" + con.name, cb.con_node(ob, con), con))
