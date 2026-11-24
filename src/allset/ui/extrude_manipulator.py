@@ -151,8 +151,8 @@ def manip_frame(ob, rec, world=False):
     if frame is None:
         return None
     centre, nw, kz = frame
-    if world:
-        return centre, Matrix.Identity(3), (1.0, 1.0, 1.0)
+    if world:                   # Maya's world axes (Up Axis Y: Y = Blender Z), what Translate / Scale X Y Z mean
+        return centre, move_component.maya_world(), (1.0, 1.0, 1.0)
     mw3 = ob.matrix_world.to_3x3()
     inv = mw3.inverted_safe()
     n_obj = (inv @ nw)
@@ -584,7 +584,7 @@ class ALLSET_OT_extrude_drag(bpy.types.Operator):
                 mouse = Vector((event.mouse_region_x, event.mouse_region_y))
                 n2 = self._tan.length_squared
                 angle = 0.0 if n2 < 1e-9 else (mouse - self._mouse0).dot(self._tan) / n2
-            axis = self._axis if self._world else self._frame3.transposed() @ self._axis
+            axis = self._frame3.transposed() @ self._axis       # in the fields' frame (world: Maya axes)
             out.update(zip(self._rot, move_component.turned([start[f] for f in self._rot], axis, angle)))
         else:
             mouse = Vector((event.mouse_region_x, event.mouse_region_y))

@@ -564,10 +564,22 @@ def bakeResults(*args, **kwargs):
     f.done()
     from . import cmds_rig_common as rig
     from .cmds_shim import _get_key
-    targets = [(ob, [k for k in keys if not _cb().is_locked(ob, k)]) for ob, keys in _targets(args, at, "keyable")]
+    names = list(_flatten(args)) or None
+    joints = []
+    if names:
+        joints = [rig.find_joint(n) for n in names if isinstance(n, str) and "." not in n
+                  and bpy.data.objects.get(n.rsplit("|", 1)[-1]) is None and rig.find_joint(n) is not None]
+        names = [n for n in names if not (isinstance(n, str) and "." not in n
+                                          and bpy.data.objects.get(n.rsplit("|", 1)[-1]) is None
+                                          and rig.find_joint(n) is not None)]
     frames = _frames(t, sample)
     if not frames:
         return 0
+    n_joints = _bake_joints(joints, at, frames, keep_outside) if joints else 0
+    if joints and not names:
+        return n_joints
+    targets = [(ob, [k for k in keys if not _cb().is_locked(ob, k)])
+               for ob, keys in _targets(names if names is not None else args, at, "keyable")]
     scene = bpy.context.scene
     keep = (scene.frame_current, scene.frame_subframe)
     samples = {}
@@ -595,6 +607,76 @@ def bakeResults(*args, **kwargs):
             n += 1
     scene.frame_set(keep[0], subframe=keep[1])
     refresh([(ob, k) for ob, keys in targets for k in keys])
+    return n + n_joints
+
+
+_JOINT_GROUPS = {"t": "location", "r": "rotation", "s": "scale"}
+
+
+def _bake_joints(joints, at, frames, keep_outside):
+    """bakeResults on joints (pose bones): Blender's visual keying. Each frame's evaluated local pose (IK and
+    constraints included) is keyed on the bone's own channels, a whole translate / rotate / scale group when any of
+    its attributes is named (Maya rx ry rz -> the bone's rotation). Returns the number of Maya channels baked."""
+    attrs = [str(a) for a in _flatten([at])] if at is not None else ["tx", "ty", "tz", "rx", "ry", "rz",
+                                                                     "sx", "sy", "sz"]
+    short = {"translateX": "tx", "translateY": "ty", "translateZ": "tz", "rotateX": "rx", "rotateY": "ry",
+             "rotateZ": "rz", "scaleX": "sx", "scaleY": "sy", "scaleZ": "sz", "translate": "t", "rotate": "r",
+             "scale": "s"}
+    groups = sorted({short.get(a, a)[0] for a in attrs if short.get(a, a)[:1] in _JOINT_GROUPS})
+    if not groups:
+        return 0
+    scene = bpy.context.scene
+    keep = (scene.frame_current, scene.frame_subframe)
+    samples = {}
+    for x in frames:
+        scene.frame_set(int(math.floor(x)), subframe=x - math.floor(x))
+        bpy.context.view_layer.update()
+        for arm, bone in joints:
+            pb = arm.pose.bones[bone.name]
+            samples.setdefault((arm.name, bone.name), []).append(
+                (x, arm.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')))
+    a, b = frames[0], frames[-1]
+    n = 0
+    for arm, bone in joints:
+        pb = arm.pose.bones[bone.name]
+        paths = []
+        for g in groups:
+            if g == "t":
+                paths.append("location")
+            elif g == "s":
+                paths.append("scale")
+            else:
+                paths.append({"QUATERNION": "rotation_quaternion",
+                              "AXIS_ANGLE": "rotation_axis_angle"}.get(pb.rotation_mode, "rotation_euler"))
+        act = arm.animation_data.action if arm.animation_data else None
+        if act is not None:
+            from .. import compat
+            want = {f'pose.bones["{bone.name}"].{path}' for path in paths}
+            for fc in list(compat.action_fcurves(act) or ()):
+                if fc.data_path in want:
+                    lo, hi = (a, b) if keep_outside else (-math.inf, math.inf)
+                    for kp in sorted((p for p in fc.keyframe_points if lo - EPS <= p.co.x <= hi + EPS),
+                                     key=lambda p: -p.co.x):
+                        fc.keyframe_points.remove(kp, fast=True)
+        prev = None
+        for x, m in samples[(arm.name, bone.name)]:
+            loc, rot, sca = m.decompose()
+            if "location" in paths:
+                pb.location = loc
+            if "scale" in paths:
+                pb.scale = sca
+            if pb.rotation_mode == 'QUATERNION':
+                pb.rotation_quaternion = rot
+            elif pb.rotation_mode == 'AXIS_ANGLE':
+                ax, ang = rot.to_axis_angle()
+                pb.rotation_axis_angle = (ang, *ax)
+            else:
+                pb.rotation_euler = rot.to_euler(pb.rotation_mode, prev if prev is not None else pb.rotation_euler)
+                prev = pb.rotation_euler.copy()
+            for path in paths:
+                pb.keyframe_insert(path, frame=x)
+        n += 3 * len(groups)
+    scene.frame_set(keep[0], subframe=keep[1])
     return n
 
 
@@ -881,6 +963,8 @@ def setDrivenKeyframe(*args, **kwargs):
         _sdk_tangents(fc, input_x(fc), kinds)
         if v is not None:
             _set_key(ob, key, old)
+        from .cmds_rig_common import release_sdk
+        release_sdk(ob, [key])       # a setAttr value held on the driven channel is keyed now
     if dv is not None:
         _set_key(dob, dkey, old_driver)
     bpy.context.view_layer.update()

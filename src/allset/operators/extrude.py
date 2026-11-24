@@ -41,8 +41,8 @@ from . import units
 # the split-out parts, also read through this module by other operators and the tests (import order = SPECS order)
 from .extrude_spec import (COUNTER, DEFAULTS, FACE, FIELDS, LABELS, MANIP_DEFAULTS, MANIP_FIELDS,  # noqa: F401
                            MANIP_LABELS, MAYA_Z, NODE, NOTICE, SPECS, WORLD_X, BuildResult, Spec, add_spec)
-from .extrude_face import (_key, extrude, extrude_topology, face_axes, mesh_axes, moved_vertices,  # noqa: F401
-                           place, renumber)
+from .extrude_face import (_key, extrude, extrude_axes, extrude_topology, face_axes, mesh_axes,  # noqa: F401
+                           moved_vertices, place, renumber)
 from .extrude_edge_vertex import EDGE, VERTEX, deselect_all, edge_frame, extrude_edges, extrude_vertices  # noqa: F401
 from .extrude_record import (RECORDS, SHOWN, Record, _on_redo, _on_undo, _pre_signature, _store,  # noqa: F401
                              _store_generic, active, caps_selected, clear, coords_hash, current, dismiss, keep,
@@ -175,7 +175,7 @@ class ALLSET_OT_extrude(_ExtrudeProps, bpy.types.Operator):
             rec.mesh_uid = ob.data.session_uid
             try:
                 faces = [f for f in bm.faces if f.select]
-                caps, moved = extrude(bm, faces, unit=unit, history_id=node_id, **params, **mesh_axes(ob))
+                caps, moved = extrude(bm, faces, unit=unit, history_id=node_id, **params, **extrude_axes(ob))
                 _store(rec, bm, caps, moved, params)
                 keep(context, ob, rec)
             except Exception:

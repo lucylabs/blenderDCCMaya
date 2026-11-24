@@ -221,9 +221,11 @@ def _next_name(node_type):
 CHAIN = "chain"
 
 
-def note_node(ob, name, node_type):
+def note_node(ob, name, node_type, source=None):
     """Note kit node ``name`` (``polyBevel1``, ``transformGeometry1``) as made on ``ob`` after its creation node.
-    Nothing without a creation node, with Construction History off or with Persistent Modeling History on."""
+    Nothing without a creation node, with Construction History off or with Persistent Modeling History on.
+    ``source``: an object the node reads (transferAttributes, polyTransfer): its history is upstream too
+    (``chain_sources``)."""
     owner = owner_of(ob)
     if owner is None or not name or not history_on(bpy.context):
         return
@@ -234,14 +236,32 @@ def note_node(ob, name, node_type):
     entries = [dict(e) for e in node_dict(owner).get(CHAIN, ())]
     if any(e.get("name") == name for e in entries):
         return                                  # the same node again (Adjust Last Operation, a value change)
+    if node.get(TWEAK):
+        # points moved since the last node (``tweak``): Maya's polyTweakN goes in under the new node
+        node[TWEAK] = 0
+        entries.append({"name": next_node_name("polyTweak"), "type": "polyTweak"})
     from . import extrude
     rec = extrude.RECORDS.get(ob.name) if isinstance(ob, bpy.types.Object) else None
     if (rec is not None and rec.pre is not None and getattr(ob.data, "session_uid", None) == rec.mesh_uid
             and rec.name != name and not any(e.get("name") == rec.name for e in entries)):
         # the kit's last record (polyPlanarProj1) was made before this node: keep its place in the order
         entries.append({"name": str(rec.name), "type": str(rec.spec.node_type)})
-    entries.append({"name": str(name), "type": str(node_type)})
+    entry = {"name": str(name), "type": str(node_type)}
+    if source is not None:
+        entry["source"] = source.name
+    entries.append(entry)
     node[CHAIN] = entries
+
+
+def chain_sources(ob):
+    """The objects ``ob``'s noted nodes read (``note_node`` ``source``), newest node first."""
+    node = node_dict(owner_of(ob))
+    out = []
+    for e in reversed((node or {}).get(CHAIN, ())):
+        src = bpy.data.objects.get(e.get("source", "")) if e.get("source") else None
+        if src is not None and src is not ob and src not in out:
+            out.append(src)
+    return out
 
 
 def chain(ob, skip=()):
@@ -265,9 +285,40 @@ def listed_node(ob):
         return owner, node, True
     owner = owner_of(ob)
     node = node_dict(owner)
-    if node is not None and node.get(CHAIN):
+    if node is not None and (node.get(CHAIN) or TWEAK in node):
         return owner, node, False
     return None, None, False
+
+
+# Moved points (``move`` / ``scale`` / ``rotate`` of components): Maya keeps the creation node (polyCube1 stays in
+# ``listHistory``; the moves live in the shape) and puts a polyTweakN under the next node made. ``tweak`` marks the
+# node (listed read-only like one with a chain); ``note_node`` adds the polyTweak entry.
+TWEAK = "tweak"
+
+
+def keep_listed(ob, listed):
+    """``ob``'s data was moved as a whole for a pivot edit (Maya: only the transform's pivot changes, the shape and
+    its history stay): a creation node ``listed`` before stays listed (read-only), with no polyTweak."""
+    owner = owner_of(ob)
+    if owner is None or not listed:
+        return False
+    node = owner[KEY]
+    if TWEAK not in node:
+        node[TWEAK] = 0
+    return True
+
+
+def tweak(ob, listed):
+    """Points of ``ob`` were moved by hand. ``listed``: its creation node was listed before the move
+    (``listed_node``); it then stays listed (read-only) with a polyTweak pending, else it is forgotten (``drop``)."""
+    owner = owner_of(ob)
+    if owner is None:
+        return False
+    if not listed or not history_on(bpy.context):
+        return drop(ob)
+    node = owner[KEY]
+    node[TWEAK] = 1
+    return True
 
 
 # A node that combines kept inputs (polyUnite1, polySeparate1: operators/mesh_maya.py ``history_inputs``) stands in

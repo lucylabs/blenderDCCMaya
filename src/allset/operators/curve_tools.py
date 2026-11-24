@@ -18,7 +18,7 @@ selected) object is last, the others keep their name order.
 
 import bpy
 
-from . import naming, units
+from . import naming, scene_axes, units
 
 # Maya Bevel Plus defaults (bevelPlus node): bevel width / depth 0.1, extrude depth 0.25.
 BEVEL_WIDTH, BEVEL_DEPTH, EXTRUDE_DEPTH = 0.1, 0.1, 0.25
@@ -35,6 +35,7 @@ def _curves(context):
 
 
 def _link_new(context, ob, base, select=True):
+    scene_axes.new_object(ob)            # Maya's rotate order xyz (Y-up display: Blender 'XZY')
     context.collection.objects.link(ob)
     naming.apply_maya_name(ob, base)
     if select:

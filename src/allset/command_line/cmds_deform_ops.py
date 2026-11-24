@@ -18,6 +18,7 @@ import re
 
 import bmesh
 import bpy
+from mathutils import Vector
 
 from . import cmds_shim as _shim
 from .cmds_shim import _Flags, _flatten
@@ -147,6 +148,7 @@ def skinCluster(*args, **kwargs):
     geo = f.get("geometry", "g")
     name = f.get("name", "n")
     rui = f.get("removeUnusedInfluence", "rui", False)
+    fnw = f.get("forceNormalizeWeights", "fnw", False)
     for long, short in (("constructionHistory", "ch"), ("toSkeletonAndTransforms", "tst"), ("frontOfChain", "foc"),
                         ("heatmapFalloff", "hmf"), ("weightDistribution", "wd"), ("polySmoothness", "ps"),
                         ("smoothWeights", "sw"), ("smoothWeightsMaxIterations", "swi"), ("bindPose", "bp"),
@@ -164,6 +166,11 @@ def skinCluster(*args, **kwargs):
                 mesh[rig_maya.MAX_INFLUENCES_PROP] = int(mi)
             if omi is not None:
                 mesh[skin_basics.MAINTAIN_MAX] = bool(omi)
+            if nw is not None:
+                from ..operators.skin_cluster import NORMALIZE_PROP
+                mesh[NORMALIZE_PROP] = _NORMALIZE.get(int(nw), "INTERACTIVE")
+            if fnw:
+                normalize_all(mesh)
             return None
         if mi:
             return int(mesh.get(rig_maya.MAX_INFLUENCES_PROP, 5))
@@ -240,6 +247,35 @@ def skinCluster(*args, **kwargs):
     return out
 
 
+def normalize_all(mesh, ids=None):
+    """Skin > Normalize Weights (``skinCluster -e -forceNormalizeWeights``): each vertex's influence weights scaled to
+    sum to 1."""
+    infl = influences(mesh)
+    for vi in (range(len(mesh.data.vertices)) if ids is None else ids):
+        cur = dict(zip(infl, _weights(mesh, vi, infl)))
+        total = sum(cur.values())
+        if total > 1e-12 and abs(total - 1.0) > 1e-12:
+            _set_weights(mesh, vi, {n: w / total for n, w in cur.items()})
+    mesh.data.update()
+    _shim._view_layer()
+
+
+def prune(mesh, ids, below, normalize=True):
+    """Skin > Prune Small Weights (``skinPercent -pruneWeights``): weights under ``below`` set to 0, the rest
+    normalised (Maya, with the skin's normalization on)."""
+    infl = influences(mesh)
+    for vi in ids:
+        cur = dict(zip(infl, _weights(mesh, vi, infl)))
+        new = {n: (w if w >= below else 0.0) for n, w in cur.items()}
+        total = sum(new.values())
+        if normalize and total > 1e-12:
+            new = {n: w / total for n, w in new.items()}
+        if new != cur:
+            _set_weights(mesh, vi, new)
+    mesh.data.update()
+    _shim._view_layer()
+
+
 def _reselect(names):
     """The selection a command found (``ls -sl`` names: objects, joints) back after the kit operator."""
     if names:
@@ -277,7 +313,7 @@ def _set_weights(mesh, vi, values):
 def skinPercent(*args, **kwargs):
     """``skinPercent skinCluster1 pPlane1.vtx[0] -tv joint2 1`` sets weights (the other influences scaled to fill the
     rest, like Maya with normalization); ``-q -v`` = the weights in influence order (``-t joint`` = that one's),
-    ``-q -t`` = the influences; ``-pruneWeights`` / ``-normalize`` / ``-resetToDefault`` are refused."""
+    ``-q -t`` = the influences; ``-pruneWeights v`` = Prune Small Weights; ``-resetToDefault`` is refused."""
     f = _Flags("skinPercent", kwargs)
     query = f.get("query", "q", False)
     value = f.get("value", "v", False)
@@ -287,9 +323,9 @@ def skinPercent(*args, **kwargs):
     normalize = f.get("normalize", "nrm", True)
     rel = f.get("relative", "r", False)
     f.get("zeroRemainingInfluences", "zri")
-    for long, short in (("pruneWeights", "prw"), ("resetToDefault", "rtd")):
-        if f.get(long, short) is not None:
-            raise RuntimeError(f"skinPercent: -{long} is not supported in Maya Workflow Kit")
+    prw = f.get("pruneWeights", "prw")
+    if f.get("resetToDefault", "rtd") is not None:
+        raise RuntimeError("skinPercent: -resetToDefault is not supported in Maya Workflow Kit")
     f.done()
     names = list(_flatten(args))
     if len(names) < 1:
@@ -328,6 +364,11 @@ def skinPercent(*args, **kwargs):
                     sums[i] += w
             return [s / len(ids) for s in sums]
         return None
+    if prw is not None:
+        from ..operators.skin_cluster import NORMALIZE_PROP
+        prune(mesh, ids, float(prw), mesh.get(NORMALIZE_PROP, "INTERACTIVE") != "NONE")
+        if tv is None:
+            return None
     if tv is None:
         return None
     pairs = [tv] if tv and not isinstance(tv[0], (list, tuple)) else list(tv)
@@ -375,14 +416,16 @@ def copySkinWeights(*args, **kwargs):
     sa = f.get("surfaceAssociation", "sa", "closestPoint")
     ia = f.get("influenceAssociation", "ia")
     norm = f.get("normalize", "nr", False)
-    for long, short in (("mirrorMode", "mm"), ("mirrorInverse", "mi"), ("uvSpace", "uv"),
-                        ("sampleSpace", "spa"), ("noBlendWeight", "nbw"), ("smooth", "sm")):
+    mm = f.get("mirrorMode", "mm")
+    mi = f.get("mirrorInverse", "mi", False)
+    for long, short in (("uvSpace", "uv"), ("sampleSpace", "spa"), ("noBlendWeight", "nbw"), ("smooth", "sm")):
         v = f.get(long, short)
         if v not in (None, False) and long not in ("sampleSpace", "noBlendWeight", "smooth"):
             raise RuntimeError(f"copySkinWeights: -{long} is not supported in Maya Workflow Kit")
     f.done()
+    names = list(_flatten(args))
     if not no_mirror:
-        raise RuntimeError("copySkinWeights: mirroring is Skin > Mirror Skin Weights (use -noMirror)")
+        return _mirror_skin(ss, ds, names, mm or "XY", bool(mi), sa, ia, bool(norm))
     names = list(_flatten(args))
     if ss is not None and ds is not None:
         src, _m = _skin(ss)
@@ -414,6 +457,42 @@ def copySkinWeights(*args, **kwargs):
     if order and not dst.get(INFLUENCES_PROP):
         dst[INFLUENCES_PROP] = order
     _reselect(sel)
+    return None
+
+
+def _mirror_skin(ss, ds, names, mm, inverse, sa, ia, norm):
+    """``copySkinWeights -ss skinCluster1 -ds skinCluster1 -mirrorMode YZ [-mirrorInverse]`` = Skin > Mirror Skin
+    Weights on one skin (Maya: + side onto - side, -mirrorInverse the other way; selected vertices only, when some
+    are selected)."""
+    from ..operators import skin_copy_mirror as scm
+    if mm not in scm.PLANE_AXIS:
+        raise RuntimeError(f"copySkinWeights: -mirrorMode {mm} is not valid (XY, YZ, XZ)")
+    if sa != "closestPoint":
+        raise RuntimeError(f"copySkinWeights: mirroring with -surfaceAssociation {sa} is not supported")
+    if ss is not None:
+        src, _m = _skin(ss)
+        dst = _skin(ds)[0] if ds is not None else src
+    elif names:
+        src = _shim._object(names[0])
+        dst = _shim._object(names[-1])
+    else:
+        sel = [o for o in _shim._selection() if o.type == 'MESH']
+        if not sel:
+            raise RuntimeError("copySkinWeights: name the skin to mirror")
+        src = dst = sel[0]
+    if src is not dst:
+        raise RuntimeError("copySkinWeights: mirroring between two skins is not supported in Maya Workflow Kit")
+    modes = []
+    for m in ([ia] if isinstance(ia, str) else list(ia or ["closestJoint"])):
+        k = {"closestJoint": "CLOSEST_JOINT", "label": "LABEL"}.get(m)
+        if k is None:
+            raise RuntimeError(f"copySkinWeights: mirroring with -influenceAssociation {m} is not supported")
+        modes.append(k)
+    axis, p2n = scm.plane_axis(mm, not inverse)
+    from ..operators import skin_basics
+    with skin_basics._ObjectData(src):
+        scm.mirror_weights(src, axis, p2n, tuple(modes), [], None, norm)
+    _shim._view_layer()
     return None
 
 
@@ -895,11 +974,59 @@ _DIVS = {"sDivisions": "points_u", "sd": "points_u", "tDivisions": "points_w", "
          "uDivisions": "points_v", "ud": "points_v"}      # Maya S T U = Blender u w v (Maya Y = Blender Z)
 
 
+_SC_ATTRS = ("normalizeWeights", "nw", "maxInfluences", "mi", "maintainMaxInfluences", "mmi", "envelope", "en",
+             "skinningMethod", "sm")
+
+
+def _skin_node(node, name):
+    """(mesh, modifier) when ``node.name`` is an attribute of a skinCluster node, else None."""
+    if name not in _SC_ATTRS:
+        return None
+    ob, md = _modifier(node, {'ARMATURE'})
+    return (ob, md) if ob is not None else None
+
+
+def _skin_get(mesh, md, name):
+    from ..operators import rig_maya, skin_basics
+    from ..operators.skin_cluster import NORMALIZE_PROP
+    if name in ("normalizeWeights", "nw"):
+        return {"NONE": 0, "INTERACTIVE": 1, "POST": 2}.get(mesh.get(NORMALIZE_PROP, "INTERACTIVE"), 1)
+    if name in ("maxInfluences", "mi"):
+        return int(mesh.get(rig_maya.MAX_INFLUENCES_PROP, 5))
+    if name in ("maintainMaxInfluences", "mmi"):
+        return bool(mesh.get(skin_basics.MAINTAIN_MAX, False))
+    if name in ("envelope", "en"):
+        return 1.0 if md.show_viewport else 0.0
+    return {"CLASSIC_LINEAR": 0, "DUAL_QUATERNION": 1}.get(
+        'DUAL_QUATERNION' if md.use_deform_preserve_volume else 'CLASSIC_LINEAR', 0)
+
+
+def _skin_set(mesh, md, name, v):
+    from ..operators import rig_maya, skin_basics
+    from ..operators.skin_cluster import NORMALIZE_PROP
+    if name in ("normalizeWeights", "nw"):
+        mesh[NORMALIZE_PROP] = _NORMALIZE.get(int(v), "INTERACTIVE")
+    elif name in ("maxInfluences", "mi"):
+        mesh[rig_maya.MAX_INFLUENCES_PROP] = int(v)
+    elif name in ("maintainMaxInfluences", "mmi"):
+        mesh[skin_basics.MAINTAIN_MAX] = bool(v)
+    elif name in ("envelope", "en"):
+        if float(v) not in (0.0, 1.0):
+            raise RuntimeError("setAttr: a skinCluster envelope between 0 and 1 is not supported in Maya Workflow Kit")
+        md.show_viewport = md.show_render = bool(v)
+    else:
+        md.use_deform_preserve_volume = int(v) == 1
+    _shim._view_layer()
+
+
 def _get(fn, args, kwargs):
     from .cmds_rig import PASS
     node, name = _plug(args[0] if args else "")
     if node is None:
         return PASS
+    sk = _skin_node(node, name)
+    if sk is not None:
+        return _skin_get(sk[0], sk[1], name)
     key, kb = _bs_block(node, name)
     if key is not None:
         if name in ("envelope", "en"):
@@ -933,6 +1060,10 @@ def _set(fn, args, kwargs):
     if node is None:
         return PASS
     values = list(_flatten(args[1:]))
+    sk = _skin_node(node, name)
+    if sk is not None and values:
+        _skin_set(sk[0], sk[1], name, values[0])
+        return None
     key, kb = _bs_block(node, name)
     if key is not None and kb is not None and values:
         kb.value = float(values[0])
@@ -955,11 +1086,13 @@ def _set(fn, args, kwargs):
     return PASS
 
 
-_LATTICE_PT = re.compile(r"^(.+)\.pt\[(\d+|\*)\]\[(\d+|\*)\]\[(\d+|\*)\]$")
+_IDX = r"(\d+(?::\d+)?|\*)"
+_LATTICE_PT = re.compile(r"^(.+)\.pt\[" + _IDX + r"\]\[" + _IDX + r"\]\[" + _IDX + r"\]$")
 
 
 def _lattice_points(text):
-    """(lattice object, [point indices]) of ``ffd1Lattice.pt[s][t][u]`` (``*`` = every one on that axis), else None.
+    """(lattice object, [point indices]) of ``ffd1Lattice.pt[s][t][u]`` (``*`` = every one on that axis, ``a:b`` a
+    range), else None.
     Maya S T U run along Maya X Y Z = Blender u, w and v reversed (Maya +Z = Blender -Y)."""
     m = _LATTICE_PT.match(str(text))
     if m is None:
@@ -971,7 +1104,10 @@ def _lattice_points(text):
     nu, nv, nw = lat.points_u, lat.points_v, lat.points_w
 
     def rng(g, n):
-        return range(n) if g == "*" else [int(g)]
+        if g == "*":
+            return range(n)
+        a, _, b = g.partition(":")
+        return range(int(a), int(b or a) + 1)
     out = []
     for s in rng(m.group(2), nu):
         for t in rng(m.group(3), nw):
@@ -1009,10 +1145,42 @@ def _move(fn, args, kwargs):
     return None
 
 
+def _scale(fn, args, kwargs):
+    """``scale -r 1.6 1 1.6 ffd1Lattice.pt[0:1][3][0:1]``: lattice points scaled about their centre (Maya's default
+    component pivot), in world axes (Maya's axes)."""
+    from .cmds_rig import PASS
+    from .cmds_shim import _split_values
+    try:
+        values, names = _split_values(args)
+    except ValueError:
+        return PASS
+    names = [n for n in names if n is not None]
+    hits = [_lattice_points(n) for n in names]
+    if not names or any(h is None for h in hits) or len(values) != 3:
+        return PASS
+    if any(kwargs.get(k) for k in ("pivot", "p", "absolute", "a")):
+        return PASS
+    k = _shim.from_maya([float(x) for x in values], "SCALE")
+    bpy.context.view_layer.update()
+    pts = [(lob, i, lob.matrix_world @ lob.data.points[i].co_deform) for lob, ids in hits for i in ids]
+    if not pts:
+        return None
+    lo = Vector([min(p[2][a] for p in pts) for a in range(3)])
+    hi = Vector([max(p[2][a] for p in pts) for a in range(3)])
+    c = (lo + hi) / 2
+    for lob, i, w in pts:
+        d = w - c
+        lob.data.points[i].co_deform = lob.matrix_world.inverted_safe() @ (c + Vector([d[a] * k[a] for a in range(3)]))
+    for lob, _ids in hits:
+        lob.data.update_tag()
+    _shim._view_layer()
+    return None
+
+
 def _chain_intercept():
     """Run before the shim's getAttr / setAttr / move joint and constraint handling (cmds_rig.intercept)."""
     from . import cmds_rig
-    for command, mine in (("getAttr", _get), ("setAttr", _set), ("move", _move)):
+    for command, mine in (("getAttr", _get), ("setAttr", _set), ("move", _move), ("scale", _scale)):
         old = cmds_rig._INTERCEPT.get(command)
         if getattr(old, "_deform_ops", False):
             continue
@@ -1029,11 +1197,61 @@ def _chain_intercept():
 _chain_intercept()
 
 
+def _key_constraint_weights(names, kwargs):
+    """``setKeyframe <constraint> -at <target>W0 -t 1 -v 1`` (or ``<constraint>.<target>W0``): a key on the node's
+    target weight — the kit's weight property (a multi-target group's, or a one-target constraint's own weight,
+    operators/constrain_multi.ensure_single_weight). Returns the number of keys set."""
+    from ..operators import constrain_multi
+    from .cmds_rig_common import find_node, _aliases, _cons, weight_prop
+    f = _Flags("setKeyframe", kwargs)
+    attrs = f.get("attribute", "at")
+    t = f.get("time", "t")
+    v = f.get("value", "v")
+    f.get("breakdown", "bd")
+    f.get("inTangentType", "itt")
+    f.get("outTangentType", "ott")
+    f.done()
+    scene = bpy.context.scene
+    frames = t if isinstance(t, (list, tuple)) else [scene.frame_current if t is None else t]
+    count = 0
+    for n in names:
+        node, _dot, plug = n.partition(".")
+        owner, _node, entry = find_node(node)
+        aliases = _aliases(owner, entry)
+        want = [plug] if plug else ([attrs] if isinstance(attrs, str) else list(attrs or aliases))
+        for a in want:
+            if a not in aliases:
+                raise RuntimeError(f"setKeyframe: No attribute '{node}.{a}'")
+            prop = weight_prop(owner, entry, a)
+            if prop is None:
+                cons = _cons(owner, entry)
+                prop = constrain_multi.ensure_single_weight(cons[aliases.index(a)], owner) if cons else None
+            if prop is None:
+                raise RuntimeError(f"setKeyframe: '{node}.{a}' can't be keyed in Maya Workflow Kit")
+            if v is not None:
+                owner[prop] = max(0.0, float(v))
+            for fr in frames:
+                owner.keyframe_insert(data_path=f'["{bpy.utils.escape_identifier(prop)}"]', frame=float(fr))
+                count += 1
+    scene.frame_set(scene.frame_current)
+    return count
+
+
 def _set_keyframe_wrapper(old):
     """``setKeyframe blendShape1 -at smile -t 1 -v 0``: a key on the target's weight (its key block value)."""
     def setKeyframe(*args, **kwargs):
         names = [str(n) for n in _flatten(args)]
         attr = kwargs.get("attribute", kwargs.get("at"))
+        plugs = [n.split(".", 1) for n in names if "." in n]
+        if names and len(plugs) == len(names) and all(p[0] in bpy.data.shape_keys for p in plugs) \
+                and attr is None:
+            # ``setKeyframe face_bs.smile -t 1 -v 0``: the target weight alias as a plug
+            count = 0
+            for node, a in plugs:
+                kw = dict(kwargs)
+                kw["attribute"] = a
+                count += setKeyframe(node, **kw)
+            return count
         if names and all(n in bpy.data.shape_keys for n in names) and names:
             f = _Flags("setKeyframe", kwargs)
             attrs = f.get("attribute", "at")
@@ -1060,6 +1278,9 @@ def _set_keyframe_wrapper(old):
                     count += 1
             scene.frame_set(scene.frame_current)
             return count
+        from .cmds_rig_common import find_node
+        if names and all(find_node(n.split(".", 1)[0]) is not None for n in names):
+            return _key_constraint_weights(names, kwargs)
         del attr
         return old(*args, **kwargs)
     setKeyframe.__name__ = "setKeyframe"

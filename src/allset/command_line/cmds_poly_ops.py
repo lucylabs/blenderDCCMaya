@@ -164,6 +164,7 @@ _BEVEL_IGNORED = (("autoFit", "af", None), ("mitering", "m", None), ("miterAlong
 def _bevel(cmd, args, kwargs):
     f = _Flags(cmd, kwargs)
     props = {}
+    given_sa = "smoothingAngle" in kwargs or "sa" in kwargs
     for long, short, prop, default in _BEVEL:
         v = f.get(long, short)
         props[prop] = default if v is None else v
@@ -184,13 +185,31 @@ def _bevel(cmd, args, kwargs):
     with _history(context, ch):
         for ob, ids in targets.items():
             before = extrude.RECORDS.get(ob.name)
+            run = dict(props)
+            if not given_sa and _all_hard(ob):
+                # Maya's polyBevel3 command on a mesh with every edge hard (polyCube) leaves every new edge hard,
+                # also strip edges under 30 degrees (golden 303_io_bevel_uv: -sg 2, 22.5 degree edges hard)
+                run["smoothing_angle"] = 0.0
             with _edit(context, ob, "e", ids):
-                _run(lambda: bpy.ops.allset.bevel(**props), cmd)
+                _run(lambda: bpy.ops.allset.bevel(**run), cmd)
             node = _node_after(ob, before)
             if node is not None:
                 out.append(node)
     _shim._select_only(list(targets))
     return out
+
+
+def _all_hard(ob):
+    """Every edge of ``ob``'s mesh is hard (sharp, or next to a flat-shaded face)."""
+    me = ob.data
+    flat = {i for i, p in enumerate(me.polygons) if not p.use_smooth}
+    if len(flat) == len(me.polygons):
+        return True
+    by_edge = {}
+    for p in me.polygons:
+        for k in p.edge_keys:
+            by_edge.setdefault(k, []).append(p.index)
+    return all(e.use_edge_sharp or any(i in flat for i in by_edge.get(e.key, ())) for e in me.edges)
 
 
 def polyBevel3(*args, **kwargs):
@@ -205,7 +224,7 @@ def polyBevel(*args, **kwargs):
 
 # --- polySmooth -----------------------------------------------------------------------------------------------
 
-_SMOOTH_IGNORED = (("method", "mth", 0), ("continuity", "c", 1.0), ("keepBorder", "kb", None),
+_SMOOTH_IGNORED = (("keepBorder", "kb", None),
                    ("keepSelectionBorder", "ksb", None), ("keepHardEdge", "khe", None),
                    ("keepMapBorders", "kmb", None), ("keepTessellation", "kt", None), ("smoothUVs", "suv", None),
                    ("propagateEdgeHardness", "peh", None), ("subdivisionType", "sdt", None),
@@ -213,16 +232,21 @@ _SMOOTH_IGNORED = (("method", "mth", 0), ("continuity", "c", 1.0), ("keepBorder"
                    ("osdFvarPropagateCorners", "ofc", None), ("osdSmoothTriangles", "ost", None),
                    ("osdCreaseMethod", "ocr", None), ("osdIndependentUVChannels", "oiu", None),
                    ("pushStrength", "ps", None), ("roundness", "ro", None), ("degree", "deg", None),
-                   ("divisionsPerEdge", "dpe", None), ("subdivisionLevels", "sl", None),
+                   ("divisionsPerEdge", "dpe", None),
                    ("caching", "cch", None), ("nodeState", "nds", None))
 
 
 def polySmooth(*args, **kwargs):
-    """``polySmooth pCube1 -dv 1`` = Mesh > Smooth (the kit's Catmull-Clark, exponential method) on whole meshes or
-    the named faces; returns [polySmoothFaceN]."""
+    """``polySmooth pCube1 -dv 1`` = Mesh > Smooth (the kit's Catmull-Clark) on whole meshes or the named faces:
+    -divisions levels (-method 1 linear: -subdivisionLevels levels), -continuity 0-1; returns [polySmoothFaceN]."""
     from ..operators import extrude
     f = _Flags("polySmooth", kwargs)
     dv = int(f.get("divisions", "dv", 1))
+    mth = int(f.get("method", "mth", 0))
+    sl = f.get("subdivisionLevels", "sl")
+    if mth == 1:
+        dv = int(sl) if sl is not None else 1      # Maya: the linear method subdivides -sl levels
+    c = float(f.get("continuity", "c", 1.0))
     ch = f.get("constructionHistory", "ch", True)
     _ignored(f, "polySmooth", _SMOOTH_IGNORED)
     f.done()
@@ -236,10 +260,10 @@ def polySmooth(*args, **kwargs):
             before = extrude.RECORDS.get(ob.name)
             if _all(ob, "f", ids):
                 _activate(context, [ob])
-                _run(lambda: bpy.ops.allset.smooth(divisions=dv), "polySmooth")
+                _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0), "polySmooth")
             else:
                 with _edit(context, ob, "f", ids):
-                    _run(lambda: bpy.ops.allset.smooth(divisions=dv), "polySmooth")
+                    _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0), "polySmooth")
             node = _node_after(ob, before)
             if node is not None:
                 out.append(node)
@@ -416,6 +440,7 @@ def polyAutoProjection(*args, **kwargs):
 
 _PLANAR_IGNORED = (("insertBeforeDeformers", "ibd", None), ("keepImageRatio", "kir", False),
                    ("createNewMap", "cm", False), ("uvSetName", "uvs", None), ("caching", "cch", None),
+                   ("projectionHorizontalSweep", "phs", None),     # cylindrical only: no effect on a plane
                    ("nodeState", "nds", None))
 _MAP_DIRECTION = {"x": 'X', "y": 'Y', "z": 'Z', "p": 'NORMAL', "c": 'NORMAL'}
 

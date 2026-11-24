@@ -48,10 +48,23 @@ def fill_holes(bm, edges):
     if not border:
         return []
     border = list(border_run(border))
+    bm.edges.index_update()
     faces = bmesh.ops.holes_fill(bm, edges=border, sides=0)["faces"]
+    out = []
     for f in faces:
+        f = start_at_lowest_edge(bm, f)
         f.select_set(True)
-    return faces
+        out.append(f)
+    return out
+
+
+def start_at_lowest_edge(bm, f):
+    """Maya's Fill Hole face starts at the second vertex of its lowest-id edge, whichever way the face runs along it
+    (parity 441, 706-708: [33 .. 39, 32] over edges 32 (32, 33) .. 39; [1, 0, 7 .. 2] over edge 0 (0, 1)). Returns the
+    face to use."""
+    from . import maya_ids
+    low = min((lp.edge for lp in f.loops), key=lambda e: e.index)
+    return maya_ids.start_at(bm, f, low.verts[1])
 
 
 def _selected_edges(bm):

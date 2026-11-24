@@ -173,15 +173,17 @@ def _blender_light(kind):
 
 
 def test_new_lights_keep_blender_values():
+    """Maya's new light: Intensity 1 (the kit's Intensity is Blender's Power / Strength as is), a spot's Cone Angle 40
+    and Penumbra 0 (create.MAYA_LIGHT_INTENSITY / MAYA_SPOT_CONE); the area size and sun angle stay Blender's."""
     _clear()
     _cm()
     for kind, blender in (('POINT_LIGHT', 'POINT'), ('SPOT_LIGHT', 'SPOT'), ('AREA_LIGHT', 'AREA'),
                           ('DIRECTIONAL_LIGHT', 'SUN')):
         light = create.create(bpy.context, kind).data
         ref = _blender_light(blender)
-        assert _close(light.energy, ref.energy), (kind, light.energy, ref.energy)
+        assert _close(light.energy, 1.0), (kind, light.energy)
         if blender == 'SPOT':
-            assert _close(light.spot_size, ref.spot_size) and _close(light.spot_blend, ref.spot_blend), "Blender's cone"
+            assert _close(light.spot_size, math.radians(40.0)) and _close(light.spot_blend, 0.0), "Maya's cone"
         if blender == 'AREA':
             assert _close(light.size, ref.size) and light.shape == ref.shape, "Blender's area light size"
         if blender == 'SUN':

@@ -31,6 +31,7 @@ def _hook(context, ob, base, centre_world, vertex_indices=None):
     handle.empty_display_type = 'PLAIN_AXES'
     handle.empty_display_size = 0.5 * units.maya_unit(context.scene)
     handle.location = centre_world
+    handle["allset_shape_type"] = base + "Handle"     # Maya's clusterHandle / softModHandle shape (cmds_shim.shape_of)
     context.view_layer.update()
     md = ob.modifiers.new(name, 'HOOK')
     md.object = handle

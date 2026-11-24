@@ -18,7 +18,7 @@ from mathutils import Vector
 
 from .. import compat, results, undo_steps
 from .. import update_summary
-from . import curves_maya, naming, units
+from . import curves_maya, naming, scene_axes, units
 from . import surfaces_math as sm
 from .modify_maya import selection_order
 
@@ -61,6 +61,9 @@ def read_surface(ob):
     if s is None:
         s = sm.from_blender_grid(_rows_of(sp), sp.order_u, sp.order_v, sp.use_cyclic_u, sp.use_cyclic_v,
                                  sp.use_endpoint_u, sp.use_endpoint_v, sp.use_bezier_u, sp.use_bezier_v)
+        node = ob.data.get("allset_history")         # prim_history.KEY: Maya's makeNurbPlane runs 0..1 both ways
+        if node is not None and node.get("type") == "makeNurbPlane" and not (s.periodic_u or s.periodic_v):
+            s = sm.Surf(s.cvs, sm._normalise(s.knots_u), sm._normalise(s.knots_v), s.degree_u, s.degree_v)
     return _transform(s, ob.matrix_world)
 
 
@@ -125,6 +128,7 @@ def new_surface(context, base, s, select=True):
     """A new SURFACE object at the world origin (Maya: a new transform at the world root) holding world-space ``s``."""
     data = _new_data(context, base + "Shape", s)
     ob = bpy.data.objects.new(base, data)
+    scene_axes.new_object(ob)            # Maya's rotate order xyz (Y-up display: Blender 'XZY')
     (context.collection or context.scene.collection).objects.link(ob)
     naming.apply_maya_name(ob, base)
     if select:
@@ -294,6 +298,7 @@ def new_loft_mesh(context, s, curve_names, opts):
     me = bpy.data.meshes.new("loftedSurfaceShape")
     _write_mesh(me, s)
     ob = bpy.data.objects.new("loftedSurface", me)
+    scene_axes.new_object(ob)
     (context.collection or context.scene.collection).objects.link(ob)
     naming.apply_maya_name(ob, "loftedSurface")
     ob[LOFT_KEY] = json.dumps({"curves": list(curve_names), "opts": opts, "sig": _mesh_signature(me)})

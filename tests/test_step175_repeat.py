@@ -32,7 +32,9 @@ def _object_mode():
 
 
 def _meshes():
-    return sorted(o.name for o in bpy.context.scene.objects if o.type == 'MESH')
+    # not the hidden history inputs Combine / Separate keep with Construction History on, as Maya does
+    # (parity/golden/61_separate.json: transform1 / transform2 under pCube2 / pCube1, visibility off)
+    return sorted(o.name for o in bpy.context.scene.objects if o.type == 'MESH' and not o.get("allset_bool_input"))
 
 
 def _select(*names):

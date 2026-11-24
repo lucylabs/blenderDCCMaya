@@ -20,8 +20,9 @@ from .. import undo_steps
 
 def soften_harden(bm, angle, edges=None):
     """Maya polySoftEdge: an edge whose faces meet at less than ``angle`` degrees is soft, the rest hard;
-    the faces shade smooth (Soften/Harden on an object = every edge, angle 30)."""
-    limit = math.radians(angle) + 1e-6
+    the faces shade smooth (Soften/Harden on an object = every edge, angle 30). An edge at exactly ``angle`` is
+    hard (Maya: a 12-sided cylinder's 30 degree side edges stay hard at -angle 30); 180 softens every edge."""
+    limit = math.radians(angle) - 1e-5 if angle < 180.0 else math.pi + 1e-6
     for e in (bm.edges if edges is None else edges):
         e.smooth = len(e.link_faces) != 2 or e.calc_face_angle(0.0) <= limit
     for e in (bm.edges if edges is None else edges):

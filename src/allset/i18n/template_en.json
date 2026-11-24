@@ -6369,6 +6369,12 @@
    "Type": "Type",
    "Whole scene instead of the selection": "Whole scene instead of the selection"
   },
+  "Labels/operators/history_note": {
+   "Also delete the vertices left with two edges (Maya -cleanVertices)": "Also delete the vertices left with two edges (Maya -cleanVertices)",
+   "Clean Vertices": "Clean Vertices",
+   "Delete Edge/Vertex": "Delete Edge/Vertex",
+   "Modeling Command": "Modeling Command"
+  },
   "Labels/operators/hold": {
    "Hold": "Hold",
    "Maya Hold Key": "Maya Hold Key",
@@ -6591,6 +6597,7 @@
    "Assign New Material": "Assign New Material",
    "Convert Old Kit Materials": "Convert Old Kit Materials",
    "Cosine Power": "Cosine Power",
+   "Create Render Node": "Create Render Node",
    "Diffuse": "Diffuse",
    "Eccentricity": "Eccentricity",
    "From RMB Menu": "From RMB Menu",
@@ -6601,8 +6608,10 @@
    "Maya Ramp Shader eccentricity: the size of the highlight (Roughness = sqrt(eccentricity))": "Maya Ramp Shader eccentricity: the size of the highlight (Roughness = sqrt(eccentricity))",
    "Maya Ramp Shader specularity: the strength of the highlight (scales the Specular Color ramp into Specular Tint; the highlight's size is Eccentricity)": "Maya Ramp Shader specularity: the strength of the highlight (scales the Specular Color ramp into Specular Tint; the highlight's size is Eccentricity)",
    "Maya diffuse: the share of the colour reflected (Base Color = Color x Diffuse through the Maya Diffuse node)": "Maya diffuse: the share of the colour reflected (Base Color = Color x Diffuse through the Maya Diffuse node)",
+   "Maya node type: file, checker, ramp, noise, place2dTexture, bump2d, multiplyDivide, plusMinusAverage, reverse, condition, blendColors, clamp, remapValue or setRange": "Maya node type: file, checker, ramp, noise, place2dTexture, bump2d, multiplyDivide, plusMinusAverage, reverse, condition, blendColors, clamp, remapValue or setRange",
    "New Material": "New Material",
    "No materials in the scene": "No materials in the scene",
+   "Node Type": "Node Type",
    "Specularity": "Specularity",
    "Type": "Type",
    "Use the object under the RMB menu when nothing is selected": "Use the object under the RMB menu when nothing is selected"
@@ -6731,6 +6740,7 @@
    "Fluids": "Fluids",
    "Geometry to Bounding Box": "Geometry to Bounding Box",
    "IK Solvers": "IK Solvers",
+   "Instance to Object": "Instance to Object",
    "Keep original": "Keep original",
    "Max": "Max",
    "Mid": "Mid",
@@ -7252,6 +7262,13 @@
    "Wire Color": "Wire Color",
    "Wireframe Overlay": "Wireframe Overlay"
   },
+  "Labels/operators/poly_edit4": {
+   "How many steps each edge turns (Maya -offset)": "How many steps each edge turns (Maya -offset)",
+   "Offset": "Offset",
+   "Reverse": "Reverse",
+   "Spin Edge": "Spin Edge",
+   "Spin backward, against the face winding (Maya Spin Edge Backward)": "Spin backward, against the face winding (Maya Spin Edge Backward)"
+  },
   "Labels/operators/poly_maya": {
    "Add Divisions": "Add Divisions",
    "Always merge for two vertices": "Always merge for two vertices",
@@ -7265,14 +7282,25 @@
    "Threshold": "Threshold",
    "Twist": "Twist"
   },
+  "Labels/operators/poly_reduce": {
+   "Percentage": "Percentage",
+   "Reduce": "Reduce"
+  },
   "Labels/operators/poly_smooth": {
+   "0 exponential, 1 linear (Maya Method: the same faces, other numbering)": "0 exponential, 1 linear (Maya Method: the same faces, other numbering)",
+   "0 only subdivides, 1 smooths fully (Maya Continuity)": "0 only subdivides, 1 smooths fully (Maya Continuity)",
+   "Continuity": "Continuity",
    "Division levels": "Division levels",
    "Divisions": "Divisions",
+   "Method": "Method",
    "Smooth": "Smooth",
    "polySmoothFace": "polySmoothFace"
   },
   "Labels/operators/poly_symmetrize": {
    "Symmetrize": "Symmetrize"
+  },
+  "Labels/operators/poly_triangulate": {
+   "Triangulate": "Triangulate"
   },
   "Labels/operators/pose_space_227": {
    "Add Pose": "Add Pose",
@@ -9924,13 +9952,11 @@
   },
   "Labels/ui/shelf_map": {
    "Blender has no curve editing manipulator: edit the curve's points in Edit Mode (Tab).": "Blender has no curve editing manipulator: edit the curve's points in Edit Mode (Tab).",
-   "Blender has one material, the Principled BSDF: the Standard Surface Material button makes a new one.": "Blender has one material, the Principled BSDF: the Standard Surface Material button makes a new one.",
    "Blender masks are painted in Sculpt mode (Mask brush, Mask menu); there is no conversion from a component selection.": "Blender masks are painted in Sculpt mode (Mask brush, Mask menu); there is no conversion from a component selection.",
    "Blender reports render problems in the Info editor and the status bar; there is no diagnostics window.": "Blender reports render problems in the Info editor and the status bar; there is no diagnostics window.",
    "Curve edit mode": "Curve edit mode",
    "Info editor": "Info editor",
-   "Sculpt mode Mask": "Sculpt mode Mask",
-   "Standard Surface Material": "Standard Surface Material"
+   "Sculpt mode Mask": "Sculpt mode Mask"
   },
   "Labels/ui/shelf_run": {
    "Double-click or Ctrl+click: options": "Double-click or Ctrl+click: options",
@@ -12302,6 +12328,10 @@
    "Bake the modifier stack and shape keys into the mesh (Maya Edit > Delete by\nType > History, Alt+Shift+D)": "Bake the modifier stack and shape keys into the mesh (Maya Edit > Delete by\nType > History, Alt+Shift+D)",
    "Delete one kind of node from the selection or the whole scene\n(Maya Edit > Delete by Type / Delete All by Type)": "Delete one kind of node from the selection or the whole scene\n(Maya Edit > Delete by Type / Delete All by Type)"
   },
+  "Tooltips/operators/history_note": {
+   "Delete the selected edges / vertices and keep the faces whole (Maya Delete Edge/Vertex: polyDelEdge /\npolyDelVertex)": "Delete the selected edges / vertices and keep the faces whole (Maya Delete Edge/Vertex: polyDelEdge /\npolyDelVertex)",
+   "Run a Blender modeling command and name its Maya history node (Channel Box INPUTS)": "Run a Blender modeling command and name its Maya history node (Channel Box INPUTS)"
+  },
   "Tooltips/operators/hold": {
    "Enable a Maya hold mode; tap D to toggle custom pivot editing": "Enable a Maya hold mode; tap D to toggle custom pivot editing",
    "Toggle pivot edit mode (Maya Insert): objects = transform affects only origins; mesh edit mode =\nplace the component pivot with the 3D cursor": "Toggle pivot edit mode (Maya Insert): objects = transform affects only origins; mesh edit mode =\nplace the component pivot with the 3D cursor"
@@ -12422,6 +12452,7 @@
    "Assign this material to the selected objects or faces (Maya Assign Existing Material)": "Assign this material to the selected objects or faces (Maya Assign Existing Material)",
    "Create a material of a favourite type and assign it (Maya Assign Favorite Material)": "Create a material of a favourite type and assign it (Maya Assign Favorite Material)",
    "Create a material of this Maya type (Standard Surface when none is given) and assign it to the selected\nobjects or faces (Maya shelf material buttons, Assign Favorite Material)": "Create a material of this Maya type (Standard Surface when none is given) and assign it to the selected\nobjects or faces (Maya shelf material buttons, Assign Favorite Material)",
+   "Maya Hypershade Create: a 2D texture with its place2dTexture wired like Maya's, or a utility node\n(command_line/cmds_shading_nodes.py; the node is selected for the command line's getAttr / connectAttr)": "Maya Hypershade Create: a 2D texture with its place2dTexture wired like Maya's, or a utility node\n(command_line/cmds_shading_nodes.py; the node is selected for the command line's getAttr / connectAttr)",
    "Pick a material type, create it and assign it to the selected objects or faces (Maya Assign New Material,\nShift+T)": "Pick a material type, create it and assign it to the selected objects or faces (Maya Assign New Material,\nShift+T)",
    "Show the object's material in the Attribute Editor (Maya Material Attributes)": "Show the object's material in the Attribute Editor (Maya Material Attributes)",
    "Turn the materials made by older kit versions into plain Principled BSDF materials: the Maya Diffuse node in\nfront of Base Color is removed (a plain colour keeps its look, a texture now shows at full brightness)": "Turn the materials made by older kit versions into plain Principled BSDF materials: the Maya Diffuse node in\nfront of Base Color is removed (a plain colour keeps its look, a texture now shows at full brightness)"
@@ -12461,6 +12492,7 @@
    "Bake the Displace modifiers of the selected meshes into new polygon objects; the originals stay\n(Maya Modify > Convert > Displacement to Polygons)": "Bake the Displace modifiers of the selected meshes into new polygon objects; the originals stay\n(Maya Modify > Convert > Displacement to Polygons)",
    "Change the rotate order of the selected objects / joints, keeping their orientation (Maya Modify > Reorder\nRotation)": "Change the rotate order of the selected objects / joints, keeping their orientation (Maya Modify > Reorder\nRotation)",
    "Evaluate (on) or ignore (off) every IK solver, constraint, driver and simulation\n(Maya Modify > Evaluate Nodes > Evaluate All / Ignore All)": "Evaluate (on) or ignore (off) every IK solver, constraint, driver and simulation\n(Maya Modify > Evaluate Nodes > Evaluate All / Ignore All)",
+   "Give the selected instances their own copy of the shape, so editing the original no longer changes them\n(Maya Modify > Convert > Instance to Object)": "Give the selected instances their own copy of the shape, so editing the original no longer changes them\n(Maya Modify > Convert > Instance to Object)",
    "Line the selection up with the last selected object along this axis (Maya Align Tool handle)": "Line the selection up with the last selected object along this axis (Maya Align Tool handle)",
    "Replace the selected geometry with its bounding box (Maya Modify > Convert > Geometry to Bounding Box)": "Replace the selected geometry with its bounding box (Maya Modify > Convert > Geometry to Bounding Box)",
    "Set which manipulator the Show Manipulator Tool gives the selected objects\n(Maya Modify > Transformation Tools > Default Object Manipulator)": "Set which manipulator the Show Manipulator Tool gives the selected objects\n(Maya Modify > Transformation Tools > Default Object Manipulator)",
@@ -12582,10 +12614,16 @@
    "Maya Tool Settings of Create Polygon / Append to Polygon / Quad Draw.": "Maya Tool Settings of Create Polygon / Append to Polygon / Quad Draw.",
    "Reset the tool's options to their default values, like Maya": "Reset the tool's options to their default values, like Maya"
   },
+  "Tooltips/operators/poly_edit4": {
+   "Turn the selected inner edges one step around their two faces (Maya Edit Mesh > Spin Edge Forward /\nBackward, polySpinEdge)": "Turn the selected inner edges one step around their two faces (Maya Edit Mesh > Spin Edge Forward /\nBackward, polySpinEdge)"
+  },
   "Tooltips/operators/poly_maya": {
    "Arrange the selected loop of components evenly on a circle (Maya Edit Mesh > Circularize)": "Arrange the selected loop of components evenly on a circle (Maya Edit Mesh > Circularize)",
    "Cut the shape of the active (second) face as a hole into the other selected face of the same mesh\n(Maya Mesh Tools > Make Hole)": "Cut the shape of the active (second) face as a hole into the other selected face of the same mesh\n(Maya Mesh Tools > Make Hole)",
    "Merge the selected vertices closer than the threshold to their centre; two vertices always merge\n(Maya Edit Mesh > Merge)": "Merge the selected vertices closer than the threshold to their centre; two vertices always merge\n(Maya Edit Mesh > Merge)"
+  },
+  "Tooltips/operators/poly_reduce": {
+   "Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node": "Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node"
   },
   "Tooltips/operators/poly_smooth": {
    "Change the last Smooth (Maya: edit the polySmoothFace node). Blender keeps no history, so only the last one\ncan be changed": "Change the last Smooth (Maya: edit the polySmoothFace node). Blender keeps no history, so only the last one\ncan be changed",
@@ -12593,6 +12631,9 @@
   },
   "Tooltips/operators/poly_symmetrize": {
    "Click a mesh edge on the symmetry seam: the selected components' counterparts on the other side take their\nmirrored positions (Maya Edit Mesh > Symmetrize). Esc / right click cancels": "Click a mesh edge on the symmetry seam: the selected components' counterparts on the other side take their\nmirrored positions (Maya Edit Mesh > Symmetrize). Esc / right click cancels"
+  },
+  "Tooltips/operators/poly_triangulate": {
+   "Split the selected faces (component mode) or the selected meshes into triangles (Maya Mesh > Triangulate,\na polyTriangulate node in Channel Box INPUTS)": "Split the selected faces (component mode) or the selected meshes into triangles (Maya Mesh > Triangulate,\na polyTriangulate node in Channel Box INPUTS)"
   },
   "Tooltips/operators/pose_space_227": {
    "Add a corrective shape for this pose on the skinned mesh, then sculpt it in the pose (Maya Pose Editor > Add\nShape)": "Add a corrective shape for this pose on the skinned mesh, then sculpt it in the pose (Maya Pose Editor > Add\nShape)",

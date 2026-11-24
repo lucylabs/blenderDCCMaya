@@ -594,8 +594,8 @@ SHIFT_EDGE = MarkingMenu(
         }, options={"Merge Border Edges", "Target Weld Tool"})),
         "NE": ("Flip/Spin Edge", Sub(radial={
             "N": ("Flip Triangle Edge", "mesh.edge_rotate"),
-            "E": ("Spin Forward", ("mesh.edge_rotate", {"use_ccw": False})),
-            "W": ("Spin Backward", ("mesh.edge_rotate", {"use_ccw": True})),
+            "E": ("Spin Forward", ("allset.spin_edge", {"reverse": False})),
+            "W": ("Spin Backward", ("allset.spin_edge", {"reverse": True})),
         })),
         "W": ("Multi-Cut", MULTI_CUT),
         "NW": ("Paint Select Edges", PAINT_SELECT),

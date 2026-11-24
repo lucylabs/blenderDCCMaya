@@ -159,13 +159,17 @@ def unregister_handlers():
 
 
 def _link_like(ob, owner, context):
-    cols = list(owner.users_collection) or [context.scene.collection]
-    cols[0].objects.link(ob)
+    """The helper goes into the kit's hidden helper collection (no scene: not in the Outliner, not exported, still
+    evaluated as the Track To target): Maya's normal / tangent constraint is one node, with no extra object."""
+    from . import constrain_multi
+    constrain_multi._helper_collection().objects.link(ob)
 
 
 def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.AIM_VECTOR,
-                           up_vector=rig_tools.UP_VECTOR, world_up=rig_tools.WORLD_UP, weight=1.0):
-    """Kit normal / tangent constraint on ``owner`` from ``surface``: helper empty + Track To. Returns the constraint."""
+                           up_vector=rig_tools.UP_VECTOR, world_up=rig_tools.WORLD_UP, weight=1.0,
+                           world_up_vector=(0.0, 1.0, 0.0)):
+    """Kit normal / tangent constraint on ``owner`` from ``surface``: helper empty + Track To. Returns the constraint.
+    ``world_up_vector`` (Y-up frame, world up type Vector) like rig_tools.aim."""
     n = 1 + sum(1 for c in owner.constraints if helper_of(c) is not None and helper_of(c).get(KIND) == kind)
     helper = bpy.data.objects.new(f"{owner.name}_{MAYA_NODE[kind]}{n}Aim", None)
     helper.empty_display_size = 0.0
@@ -176,7 +180,7 @@ def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.A
     cons = owner.constraints
     con = cons.new('TRACK_TO')
     con.target = helper
-    con = rig_tools.aim(cons, con, aim_vector, up_vector, world_up)
+    con = rig_tools.aim(cons, con, aim_vector, up_vector, world_up, world_up_vector=tuple(world_up_vector))
     con.name = f"{LABEL[kind]} {surface.name}"
     from . import constrain_multi
     constrain_multi.set_weight(con, weight, owner)      # Maya: any weight above 0 = fully on the surface's normal

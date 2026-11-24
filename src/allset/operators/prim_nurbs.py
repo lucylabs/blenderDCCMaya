@@ -194,6 +194,16 @@ def _finish(rows, a, cyclic_u, cyclic_v, name=""):
     # built as rows = Maya U (profile / spans), each row along Maya V (around / sections); the Blender surface's u
     # (along a row) is Maya's U (surfaces_maya.py): transposed
     rows = [list(col) for col in zip(*rows)]
+    # a periodic direction about an X axis (the commands' default): Maya's CV 0 is the built point (0 - (degree - 1))
+    # mod n (checked against Maya: sphere / nurbsToPoly -f 3, pointOnSurface); written so that Blender's point 0 is
+    # Maya's CV 0 (both domains start on CVs 0..degree: surfaces_math_blender.blender_grid). About Y the built order
+    # is already Maya's (sphere / cylinder / cone / torus -ax 0 1 0).
+    ax = [abs(a.get("axis" + c, 0.0)) for c in "XYZ"]
+    shift = order - 2 if ax[0] > max(ax[1], ax[2]) + 1e-9 else 0
+    if cyclic_u and shift:
+        rows = rows[-shift:] + rows[:-shift]
+    if cyclic_v and shift:
+        rows = [row[-shift:] + row[:-shift] for row in rows]
     return Patch(name, rows, order, order, cyclic_v, cyclic_u)
 
 

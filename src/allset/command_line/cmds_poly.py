@@ -90,7 +90,7 @@ def _extrude_object(context, ob, ids, params, world_t, name, history):
             fc.select = True
         caps, moved = extrude.extrude(bm, faces, params["thickness"], params["local_translate_z"], params["offset"],
                                       params["divisions"], params["keep_faces_together"], unit,
-                                      **extrude.mesh_axes(ob), **{k: params[k] for k in extrude.MANIP_FIELDS})
+                                      **extrude.extrude_axes(ob), **{k: params[k] for k in extrude.MANIP_FIELDS})
         if world_t.length:
             local = ob.matrix_world.to_3x3().inverted_safe() @ (_shim.from_maya(world_t) * unit)
             for v in {v for cap in caps for v in cap.verts}:
@@ -128,6 +128,20 @@ def _extrude_object(context, ob, ids, params, world_t, name, history):
     return node
 
 
+def _extrude_curve(context, ob, ids, curve_ob, values, history):
+    """Edit Mesh > Extrude of faces ``ids`` along ``curve_ob`` (``operators/extrude_curve.run``: Divisions, Taper,
+    Twist ...). Returns the node name (None without history)."""
+    from ..operators import extrude_curve, units
+    from .cmds_poly_ops import _edit, _history
+    if curve_ob.type != 'CURVE':
+        raise RuntimeError(f"polyExtrudeFacet: -inputCurve {curve_ob.name} is not a curve")
+    with _history(context, history), _edit(context, ob, "f", ids):
+        bm = bmesh.from_edit_mesh(ob.data)
+        rec = extrude_curve.run(context, ob, bm, curve_ob, units.maya_unit(context.scene), **values)
+        bmesh.update_edit_mesh(ob.data)
+    return rec.name if rec is not None and history else None
+
+
 def polyExtrudeFacet(*args, **kwargs):
     """``polyExtrudeFacet pCube1.f[1] -ltz 2`` = Maya polyExtrudeFace through the kit's extrusion (the In-View
     Editor / Channel Box INPUTS show the node); returns [polyExtrudeFaceN]. ``-t`` / ``-tx`` … is a world move of
@@ -155,6 +169,12 @@ def polyExtrudeFacet(*args, **kwargs):
             t[i] = float(v)
     name = f.get("name", "n")
     history = f.get("constructionHistory", "ch", True)
+    curve = f.get("inputCurve", "inc")
+    taper = float(f.get("taper", "tp", 1.0))
+    twist = float(f.get("twist", "twt", 0.0))
+    for long, short in (("taperCurve_FloatValue", "cfv"), ("taperCurve_Position", "cp"),
+                        ("taperCurve_Interp", "ci")):
+        f.get(long, short)
     for long, short in (("worldSpace", "ws"), ("smoothingAngle", "sma"), ("localCenter", "lc"),
                         ("localDirection", "ld"), ("random", "ran"), ("pivot", "pvt"), ("rotate", "ro"),
                         ("scale", "s"), ("caching", "cch"), ("nodeState", "nds"), ("reverseAllFaces", "raf")):
@@ -171,6 +191,15 @@ def polyExtrudeFacet(*args, **kwargs):
     context = bpy.context
     from ..operators import prim_history
     history = bool(history) and prim_history.history_on(context)
+    context.view_layer.update()          # matrix_world after a scale just set (world-length extrusion)
+    if curve is not None:
+        values = {k: params[k] for k in ("local_translate_z", "offset", "keep_faces_together", "divisions",
+                                          "thickness")}
+        out = [n for ob, ids in targets.items()
+               if (n := _extrude_curve(context, ob, ids, _shim._object(curve), dict(values, taper=taper,
+                                                                                   twist=twist), history))]
+        _shim._select_only([_shim._object(curve), *targets])     # Maya: the curve stays selected with the mesh
+        return out
     out, picked = [], []
     for ob, ids in targets.items():
         node = _extrude_object(context, ob, ids, params, t, name, history)
@@ -182,6 +211,10 @@ def polyExtrudeFacet(*args, **kwargs):
     return out
 
 
+# UV sets made by polyUVSet -create (Maya: a set with no UVs yet; Blender's UV maps always have one per corner)
+EMPTY_UV_SETS = "allset_empty_uv_sets"
+
+
 def polyEvaluate(*args, **kwargs):
     """``polyEvaluate -v / -e / -f / -t / -uv``: counts of the mesh (Maya's shape = the kit's mesh without its
     display-only smooth preview); several flags / none = a dict like Maya's."""
@@ -189,12 +222,12 @@ def polyEvaluate(*args, **kwargs):
     wanted = []
     for long, short, key in (("vertex", "v", "vertex"), ("edge", "e", "edge"), ("face", "f", "face"),
                              ("triangle", "t", "triangle"), ("uvcoord", "uv", "uvcoord"),
-                             ("shell", "s", "shell")):
+                             ("shell", "s", "shell"), ("uvShell", "uvs", "uvShell")):
         if f.get(long, short, False):
             wanted.append(key)
     f.done()
     obs = _shim._objects(args)
-    counts = {"vertex": 0, "edge": 0, "face": 0, "triangle": 0, "uvcoord": 0, "shell": 0}
+    counts = {"vertex": 0, "edge": 0, "face": 0, "triangle": 0, "uvcoord": 0, "shell": 0, "uvShell": 0}
     for ob in obs:
         if ob.type != 'MESH':
             raise RuntimeError(f"polyEvaluate: {ob.name} is not a polygon mesh")
@@ -206,15 +239,16 @@ def polyEvaluate(*args, **kwargs):
         counts["face"] += len(me.polygons)
         counts["triangle"] += sum(len(p.vertices) - 2 for p in me.polygons)
         uv = me.uv_layers.active
-        if uv is not None:
+        if uv is not None and uv.name not in (ob.data.get(EMPTY_UV_SETS) or ()):      # polyUVSet -create: no UVs
             counts["uvcoord"] += len({(p.vertex_index, round(d.uv[0], 6), round(d.uv[1], 6))
                                       for p, d in zip(me.loops, uv.data)})
         counts["shell"] += _shells(me)
+        counts["uvShell"] += _uv_shells(me)
         if ev is not None:
             ev.to_mesh_clear()
     if len(wanted) == 1:
         return counts[wanted[0]]
-    return {k: counts[k] for k in (wanted or counts)}
+    return {k: counts[k] for k in (wanted or [k for k in counts if k != "uvShell"])}
 
 
 def _shape_mesh(ob):
@@ -250,6 +284,39 @@ def _shells(me):
         if a != b:
             parent[a] = b
     return len({find(i) for i in range(len(me.vertices))})
+
+
+def _uv_shells(me):
+    """UV shells of the active UV set: faces joined across an edge whose two ends have the same UVs on both
+    sides (Maya polyEvaluate -uvShell)."""
+    uv = me.uv_layers.active
+    if uv is None or not me.polygons:
+        return 0
+    parent = list(range(len(me.polygons)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    seen = {}
+    for p in me.polygons:
+        n = p.loop_total
+        for k in range(n):
+            a, b = p.loop_start + k, p.loop_start + (k + 1) % n
+            va, vb = me.loops[a].vertex_index, me.loops[b].vertex_index
+            ua = tuple(round(c, 5) for c in uv.data[a].uv)
+            ub = tuple(round(c, 5) for c in uv.data[b].uv)
+            key = (min(va, vb), max(va, vb))
+            ends = {va: ua, vb: ub}
+            for q, other in seen.get(key, ()):
+                if other == ends:
+                    x, y = find(p.index), find(q)
+                    if x != y:
+                        parent[x] = y
+            seen.setdefault(key, []).append((p.index, ends))
+    return len({find(i) for i in range(len(me.polygons))})
 
 
 def listHistory(*args, **kwargs):

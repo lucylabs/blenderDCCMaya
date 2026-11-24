@@ -631,14 +631,38 @@ def _surface(context, base, render_influence=True, select_driver=True):
         _base_hook(ob, md.name, drv, md.vertex_group)
     if not render_influence:
         drv.hide_render = True
+    if base == "wrap":
+        _driver_base(context, drv)
     deformed = [ob for ob, _i in items]
     _select_only(context, deformed + ([drv] if select_driver else []), deformed[0])
     return deformed[0]
 
 
+def _driver_base(context, drv):
+    """Maya's wrap base: a hidden copy ``<driver>Base`` of the influence mesh as it is now (Maya compares the
+    influence with it). The kit's Surface Deform keeps its own bind, so the copy is Maya's node only: same transform,
+    no history, hidden. Made once per influence."""
+    name = f"{drv.name}Base"
+    if bpy.data.objects.get(name) is not None:
+        return bpy.data.objects[name]
+    me = drv.data.copy()
+    for k in list(me.keys()):
+        del me[k]
+    me.name = f"{name}Shape"
+    base = _link(context, bpy.data.objects.new(name, me))
+    base.matrix_world = drv.matrix_world.copy()
+    base.rotation_mode = drv.rotation_mode
+    base.hide_set(True)
+    base.hide_viewport = True
+    base.hide_render = True
+    return base
+
+
 # Maya projection -> (wrap_method, positive, negative)
 PROJECTIONS = {
-    "Toward Inner Object": ('PROJECT', False, True), "Toward Center": ('NEAREST_SURFACEPOINT', False, True),
+    # Maya's Toward Inner Object (projection 0, the default) moves points toward the target's centre: the nearest
+    # surface point is that on a convex target (a radial ray cast would be exact)
+    "Toward Inner Object": ('NEAREST_SURFACEPOINT', False, True), "Toward Center": ('NEAREST_SURFACEPOINT', False, True),
     "Parallel To Axes": ('PROJECT', False, True), "Vertex Normals": ('PROJECT', True, True),
     "Closest": ('NEAREST_SURFACEPOINT', False, True),
 }
@@ -658,8 +682,9 @@ def _shrink_wrap(context, v):
         md = _add(ob, name, 'SHRINKWRAP', idx)
         md.target = drv
         md.wrap_method = method
+        # the directions are the node's Reverse / Bidirectional attributes (Channel Box rows) in every mode
+        md.use_positive_direction, md.use_negative_direction = pos, neg
         if method == 'PROJECT':
-            md.use_positive_direction, md.use_negative_direction = pos, neg
             if v["projection"] == "Parallel To Axes":
                 md.use_project_x, md.use_project_y, md.use_project_z = v["along_x"], v["along_y"], v["along_z"]
         md.offset = float(v["offset"]) * units.maya_unit(context.scene)
@@ -730,6 +755,7 @@ def _nonlinear(context, kind, v):
     handle = _link(context, bpy.data.objects.new(f"{name}Handle", None))
     handle.empty_display_type = 'SINGLE_ARROW'
     handle.empty_display_size = 1.0
+    handle["allset_shape_type"] = "deform" + base[:1].upper() + base[1:]   # Maya's deformBend ... shape (bend1HandleShape)
     handle.location = (lo + hi) / 2
     s = max(max(hi - lo) / 2, 1e-6)
     handle.scale = (s, s, s)

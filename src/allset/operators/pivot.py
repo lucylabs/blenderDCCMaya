@@ -127,7 +127,10 @@ def rewrite(ob, snap):
     b_final = ob.matrix_basis.copy()
     d = b_final.inverted_safe() @ b1
     if ob.type in freeze.BAKE_TYPES and ob.data is not None and not _close(d, Matrix.Identity(4)):
+        from . import prim_history
+        listed = prim_history.listed_node(ob)[1] is not None
         freeze.bake_into_data(ob, d)
+        prim_history.keep_listed(ob, listed)
     if not _close(b_final, b1) or snap.get("children"):
         _keep_children(ob, w_old, frame @ b_final, snap.get("children"))
     if world_axes is not None:

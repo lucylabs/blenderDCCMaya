@@ -551,7 +551,8 @@ def test_plain_commands_still_one_undo_step_from_the_ui():
 
 def _undo_steps():
     """(name, type, active) of every undo step, oldest first, as Blender prints them (to the C stdout only)."""
-    crt = ctypes.cdll.ucrtbase
+    # the C runtime Blender prints through: ucrtbase on Windows, the process's libc elsewhere
+    crt = ctypes.cdll.ucrtbase if sys.platform == "win32" else ctypes.CDLL(None)
     crt.fflush(None)
     sys.stdout.flush()
     fd, path = tempfile.mkstemp(suffix=".txt")

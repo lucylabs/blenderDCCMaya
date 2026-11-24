@@ -18,10 +18,13 @@ from .. import undo_steps
 # smoothed faces get the Catmull-Clark edge point, other edges their midpoint. Unsmoothed neighbours keep the new
 # midpoints as extra vertices (Maya's n-gons).
 
-def _smooth_once(bm, faces):
+def _smooth_once(bm, faces, continuity=1.0, linear=False):
     from mathutils import Vector
     bm.faces.index_update()
     bm.edges.index_update()
+    bm.verts.index_update()
+    whole = len(faces) == len(bm.faces)
+    counts = (len(bm.verts), len(bm.edges), len(bm.faces))
     S = set(faces)
     fp = {f: f.calc_center_median() for f in S}
     edges = {e for f in S for e in f.edges}
@@ -93,9 +96,14 @@ def _smooth_once(bm, faces):
     inner = 2 * len(bm.edges) + 2           # bmesh sorts by a number: face p, edge i -> inner + p * span + i
     span = max((len(f.verts) for f in S), default=0) + 1
     new_faces = []
+    built = []                  # per old face: (old id, centre, {corner i: quad}, {edge i: inner edge})
     for p, (f, corners, f_edges, uvs) in enumerate(plan):
         n = len(corners)
         c = bm.verts.new(fp[f])
+        built.append((f.index, c, {}, {}))
+        if linear and whole:        # Maya's linear numbering runs the inner edges edge point -> centre for the
+            for i, e in enumerate(f_edges):     # first edge, centre -> edge point for the others
+                bm.edges.new((mid[e], c) if i == 0 else (c, mid[e]))
         cuv = [sum((u[k] for u in uvs), uvs[0][k] * 0) / n for k in range(len(uv_layers))]
         for j in range(n):
             i = (j + 1) % n
@@ -104,6 +112,7 @@ def _smooth_once(bm, faces):
             nf = bm.faces.new(quad, f)
             nf.select = True
             new_faces.append(nf)
+            built[-1][2][i] = nf
             for k, layer in enumerate(uv_layers):
                 ls = list(nf.loops)
                 ls[0][layer].uv = (uvs[i][k] + uvs[prev][k]) / 2.0
@@ -114,23 +123,88 @@ def _smooth_once(bm, faces):
             got = bm.edges.get((c, mid[e]))
             if got is not None:
                 edge_key[got] = inner + p * span + i
+                built[-1][3][i] = got
     bmesh.ops.delete(bm, geom=[p[0] for p in plan], context='FACES_ONLY')
+    c = min(max(float(continuity), 0.0), 1.0)
+    if linear and whole:
+        # sort once, by Maya's linear numbering (a sort moves the elements: the wrappers kept above go stale)
+        for v, co in vp.items():
+            v.co = v.co.lerp(co, c)
+        for e, v in mid.items():
+            v.co = v.co.lerp(ep[e], c)
+        return _linear_order(bm, counts, ends, mid, built)
     last = float(inner + (len(plan) + 1) * span)
     bm.edges.sort(key=lambda e: edge_key.get(e, last))
+    # the faces left in their order, then the new ones as made: bmesh reuses the slots of deleted faces (last freed
+    # first), which reversed the first faces of a second level (polySmooth -dv 2: faces 0-5)
+    made = {f: i for i, f in enumerate(new_faces)}
+    kept = {f: i for i, f in enumerate(f for f in bm.faces if f not in made)}
+    bm.faces.sort(key=lambda f: len(kept) + made[f] if f in made else kept[f])
+    bm.faces.index_update()
+    # Maya Continuity: 0 only subdivides (edge midpoints, the corners stay), 1 smooths fully, between = a blend
     for v, co in vp.items():
-        v.co = co
+        v.co = v.co.lerp(co, c)
     for e, v in mid.items():
-        v.co = ep[e]
+        v.co = v.co.lerp(ep[e], c)
     return new_faces
 
 
-def smooth(bm, faces, divisions=1):
-    """Maya Smooth on ``faces`` (``divisions`` levels). Returns the new faces (selected)."""
+def _linear_order(bm, counts, ends, mid, built):
+    """Maya's numbering of a linear-method polySmooth (-mth 1) level of a whole mesh (parity 741 / 742): the old
+    vertices, then the edge points in reverse edge order, then the face points in reverse face order. Edges: the
+    old edges' halves at their first vertex (old ids), the other halves in reverse edge order, then the edges inside
+    each old face, faces in reverse order (its edges 0, 2, 1, 3 ...). Faces: each old face's quad at its first
+    corner (old id, starting at that corner), then the other quads, faces in reverse order (corners 2, 1, 3 ...),
+    each starting at its next edge point."""
+    from . import maya_ids
+    nv, ne, nf = counts
+    mids = set(mid.values())
+    vkey = {v: v.index for v in bm.verts if v.index < nv and v not in mids}
+    ekey, fkey, starts = {}, {}, {}
+    for e, (k, a, b) in ends.items():
+        m = mid[e]
+        vkey[m] = nv + (ne - 1 - k)
+        first, second = bm.edges.get((a, m)), bm.edges.get((m, b))
+        if first is not None:
+            ekey[first] = k
+        if second is not None:
+            ekey[second] = ne + (ne - 1 - k)
+    span = max((len(q) for _i, _c, q, _e in built), default=0) + 1
+
+    def rank(i, n):
+        order = [0] + [x for x in (2, 1) if x < n] + list(range(3, n))
+        return order.index(i)
+    for fid, centre, quads, inner in built:
+        vkey[centre] = nv + ne + (nf - 1 - fid)
+        n = len(quads)
+        back = nf - 1 - fid
+        for i, e in inner.items():
+            if e.is_valid:
+                ekey[e] = 2 * ne + back * span + rank(i, n)
+        for i, q in quads.items():
+            if not q.is_valid:
+                continue
+            loops = list(q.loops)
+            if i == 0:
+                fkey[q], starts[q] = fid, loops[1].vert
+            else:
+                fkey[q], starts[q] = nf + back * span + rank(i, n), loops[2].vert
+    for q, v in list(starts.items()):
+        g = maya_ids.start_at(bm, q, v)
+        if g is not q:
+            fkey[g] = fkey.pop(q)
+    maya_ids.reorder(bm, vkey, ekey, fkey)
+    return [f for f in bm.faces if f.select]
+
+
+def smooth(bm, faces, divisions=1, continuity=1.0, method=0):
+    """Maya Smooth on ``faces`` (``divisions`` levels, ``continuity`` 0-1; ``method`` 1 = linear: Maya's other
+    numbering). Returns the new faces (selected)."""
     faces = list(faces)
     for _ in range(max(0, divisions)):
         if not faces:
             break
-        faces = _smooth_once(bm, faces)
+        faces = _smooth_once(bm, faces, continuity, method == 1)
     bm.normal_update()
     return faces
 
@@ -152,14 +226,14 @@ def smooth_targets(bm):
 
 # polySmoothFace history node (#204): Maya's Mesh > Smooth leaves polySmoothFace1 in Channel Box INPUTS with its
 # Divisions editable. Like the kit's extrude / bevel nodes it is the last kit operation on the mesh (operators/extrude_record.py
-# records), editable while the mesh is still its result, in component and object mode. The kit's Catmull-Clark has no
-# Method / Continuity switch, so Divisions is its only row.
+# records), editable while the mesh is still its result, in component and object mode. Rows: Divisions and Continuity
+# (the kit's Catmull-Clark; Method 1 = Maya's linear numbering).
 
 def _build_smooth(bm, params, unit):
     targets = smooth_targets(bm)
     for el in (*bm.verts, *bm.edges, *bm.faces):
         el.select = False
-    faces = smooth(bm, targets, int(params["divisions"]))
+    faces = smooth(bm, targets, int(params["divisions"]), params.get("continuity", 1.0), int(params.get("method", 0)))
     bm.select_flush_mode()
     return list({v for f in faces if f.is_valid for v in f.verts})
 
@@ -167,8 +241,10 @@ def _build_smooth(bm, params, unit):
 def _smooth_spec():
     from . import extrude
     return extrude.add_spec(extrude.Spec(
-        'SMOOTH', "polySmoothFace", ("divisions",), {"divisions": "Divisions"}, {"divisions": 1},
-        {"divisions": "INT"}, None, "smooth_edit", _build_smooth, in_view=False))
+        'SMOOTH', "polySmoothFace", ("method", "divisions", "continuity"),
+        {"method": "Method", "divisions": "Divisions", "continuity": "Continuity"},
+        {"method": 0, "divisions": 1, "continuity": 1.0}, {"method": "INT", "divisions": "INT", "continuity": "NONE"},
+        None, "smooth_edit", _build_smooth, in_view=False))
 
 
 SMOOTH = _smooth_spec()
@@ -182,6 +258,10 @@ class ALLSET_OT_smooth(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     divisions: bpy.props.IntProperty(name="Division levels", default=1, min=0, soft_max=4, max=6)
+    continuity: bpy.props.FloatProperty(name="Continuity", default=1.0, min=0.0, max=1.0,
+                                        description="0 only subdivides, 1 smooths fully (Maya Continuity)")
+    method: bpy.props.IntProperty(name="Method", default=0, min=0, max=1,
+                                  description="0 exponential, 1 linear (Maya Method: the same faces, other numbering)")
 
     @classmethod
     def poll(cls, context):
@@ -192,7 +272,7 @@ class ALLSET_OT_smooth(bpy.types.Operator):
     def execute(self, context):
         from . import extrude, units
         unit = units.maya_unit(context.scene)
-        params = {"divisions": self.divisions}
+        params = {"method": self.method, "divisions": self.divisions, "continuity": self.continuity}
         if context.mode == 'EDIT_MESH':
             for ob in context.objects_in_mode_unique_data:
                 if ob.type != 'MESH':
@@ -219,6 +299,8 @@ class ALLSET_OT_smooth_edit(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     divisions: bpy.props.IntProperty(name="Divisions", default=1, min=0, max=6, options={'SKIP_SAVE'})
+    continuity: bpy.props.FloatProperty(name="Continuity", default=1.0, min=0.0, max=1.0, options={'SKIP_SAVE'})
+    method: bpy.props.IntProperty(name="Method", default=0, min=0, max=1, options={'SKIP_SAVE'})
 
     @classmethod
     def poll(cls, context):
@@ -226,7 +308,7 @@ class ALLSET_OT_smooth_edit(bpy.types.Operator):
 
     def execute(self, context):
         from . import extrude, units
-        params = {"divisions": self.divisions}
+        params = {"method": self.method, "divisions": self.divisions, "continuity": self.continuity}
         if context.mode == 'OBJECT':
             ok = extrude.edit_from_object_mode(context, "smooth_edit", lambda _spec: params)
             return {'FINISHED'} if ok else {'CANCELLED'}

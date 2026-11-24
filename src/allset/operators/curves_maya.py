@@ -14,7 +14,7 @@ from mathutils import Vector
 
 from .. import undo_steps
 from . import curves_math as cm
-from . import naming, units
+from . import naming, scene_axes, units
 
 
 # --- Blender spline <-> Maya curve -------------------------------------------------------------------
@@ -120,6 +120,74 @@ def write_spline(data, c, matrix_inv=None, bezier=False):
     return write_spline(data, MCurve(pts, cm.clamped_uniform(len(pts), 1), 1), matrix_inv)
 
 
+# --- Maya record: the exact knots / CVs of a curve the kit wrote ----------------------------------------------
+# A Bezier decomposition (non-uniform cubic) or an Endpoint spline on another parameter range (Rebuild -keepRange 0:
+# 0..1) loses Maya's knot vector; the curve data keeps it in ``KEY`` while its points are still what the kit wrote
+# (signature check, like surfaces_maya.KEY), so getAttr / pointOnCurve / later edits continue with Maya's numbers.
+
+KEY = "allset_nurbs"
+
+
+def _signature(sp):
+    if sp.type == 'BEZIER':
+        return [round(c, 5) for p in sp.bezier_points for v in (p.handle_left, p.co, p.handle_right) for c in v]
+    return [round(c, 5) for p in sp.points for c in p.co]
+
+
+def _plain(c):
+    """Would read_spline give ``c`` back exactly from the spline write_spline makes (no record needed)?"""
+    if c.periodic:
+        return [float(k) for k in c.knots] == _periodic_knots(len(c.cvs) - c.degree, c.degree)
+    return all(abs(a - b) < 1e-12 for a, b in zip(c.knots, cm.clamped_uniform(len(c.cvs), c.degree))) \
+        and len(c.knots) == len(cm.clamped_uniform(len(c.cvs), c.degree))
+
+
+def maya_curve(ob, world=False, index=0):
+    """Spline ``index`` of curve object ``ob`` as an MCurve (object space, world with ``world``): the kit's record
+    while the spline is still what the kit wrote, else read_spline."""
+    sp = ob.data.splines[index]
+    c = None
+    rec = ob.data.get(KEY) if index == 0 else None
+    if rec:
+        try:
+            import json
+            d = json.loads(rec)
+            if d.get("sig") == _signature(sp):
+                c = MCurve([tuple(p) for p in d["cvs"]], d["knots"], d["degree"], d.get("weights"),
+                           d.get("periodic", False))
+                c.closed = bool(d.get("closed", False))
+        except (ValueError, KeyError, TypeError):
+            c = None
+    if c is None:
+        c = read_spline(sp)
+    if world:
+        mw = ob.matrix_world
+        closed = getattr(c, "closed", False)
+        c = MCurve([tuple(mw @ Vector(p)) for p in c.cvs], c.knots, c.degree, c.weights, c.periodic)
+        c.closed = closed
+    return c
+
+
+def set_maya_curve(ob, c, world=False, closed=False):
+    """Replace ``ob``'s splines with MCurve ``c`` (object space; world with ``world``) and record its Maya knots;
+    ``closed``: Maya's form "closed" (an open curve whose ends meet, e.g. an offset of a periodic curve; Maya's
+    ``curve`` command keeps such a curve "open")."""
+    import json
+    if world:
+        inv = ob.matrix_world.inverted()
+        c = MCurve([tuple(inv @ Vector(p)) for p in c.cvs], c.knots, c.degree, c.weights, c.periodic)
+    data = ob.data
+    data.splines.clear()
+    sp = write_spline(data, c)
+    if KEY in data:
+        del data[KEY]
+    if not _plain(c) or sp.type == 'BEZIER' or closed:
+        data[KEY] = json.dumps({"cvs": [list(p) for p in c.cvs], "knots": list(c.knots), "degree": c.degree,
+                                "weights": c.weights, "periodic": c.periodic, "closed": bool(closed),
+                                "sig": _signature(sp)})
+    return sp
+
+
 def _new_curve_object(context, base, curves, matrix=None, select=True):
     data = bpy.data.curves.new(base + "Shape", 'CURVE')
     data.dimensions = '3D'
@@ -127,6 +195,7 @@ def _new_curve_object(context, base, curves, matrix=None, select=True):
     for c in curves:
         write_spline(data, c, inv)
     ob = bpy.data.objects.new(base, data)
+    scene_axes.new_object(ob)            # Maya's rotate order xyz (Y-up display: Blender 'XZY')
     if matrix is not None:
         ob.matrix_world = matrix
     (context.collection or context.scene.collection).objects.link(ob)
@@ -664,6 +733,7 @@ class ALLSET_OT_curve_insert_knot(bpy.types.Operator):
                     data.splines.remove(old)
             if self.keep_original:
                 new = bpy.data.objects.new(ob.name + "insertedKnotCurve", data)
+                new.rotation_mode = ob.rotation_mode
                 new.matrix_world = ob.matrix_world
                 for coll in ob.users_collection:
                     coll.objects.link(new)

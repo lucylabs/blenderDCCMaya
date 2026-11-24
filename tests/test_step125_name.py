@@ -1,4 +1,4 @@
-"""The product is "Maya Workflow Kit" — manifest name, layout folder, zip name, no user-visible "Allset"
+"""The product is "Maya Workflow Kit" (manifest name "DCC Workflows" in this fork) — manifest name, layout folder, zip name, no user-visible "Allset"
 left in the package. (There is no app template install / legacy-copy cleanup.)"""
 
 import os
@@ -22,10 +22,12 @@ def _mod(name):
 
 def test_manifest_and_constants():
     text = open(os.path.join(SRC, "blender_manifest.toml"), encoding="utf-8").read()
-    assert re.search(r'^name = "Maya Workflow Kit"$', text, re.M)
+    # DCC Workflows fork (LucyLabs): the manifest carries the fork's name and tagline; the extension id, package,
+    # zip names and in-app product strings stay the kit's (CLAUDE.md: rename, keep the GPL credit)
+    assert re.search(r'^name = "DCC Workflows"$', text, re.M)
     assert re.search(r'^id = "allset"$', text, re.M), "the extension id stays allset"
     tagline = re.search(r'^tagline = "([^"]+)"$', text, re.M).group(1)
-    assert tagline == "The whole Maya workflow in Blender, in one install"
+    assert tagline == "Maya and Nuke workflows in Blender (fork of Maya Workflow Kit)"
     assert len(tagline) <= 64 and not tagline.endswith(".")
     assert _mod("names").PRODUCT == "Maya Workflow Kit"
     app_template = _mod("app_template")
@@ -46,7 +48,7 @@ def test_zip_name():
 def test_no_allset_in_user_visible_text():
     hits = []
     for folder, dirs, files in os.walk(SRC):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".ruff_cache")]   # tool caches the build leaves out
         for name in files:
             if not name.endswith((".py", ".toml", ".txt")):
                 continue

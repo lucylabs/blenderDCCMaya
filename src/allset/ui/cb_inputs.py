@@ -229,7 +229,8 @@ def reset_open():
 MAYA_CONSTRAINT = {'CHILD_OF': "parentConstraint", 'COPY_TRANSFORMS': "parentConstraint",
                    'COPY_LOCATION': "pointConstraint", 'COPY_ROTATION': "orientConstraint",
                    'COPY_SCALE': "scaleConstraint", 'TRACK_TO': "aimConstraint",
-                   'DAMPED_TRACK': "aimConstraint", 'LOCKED_TRACK': "aimConstraint"}
+                   'DAMPED_TRACK': "aimConstraint", 'LOCKED_TRACK': "aimConstraint",
+                   'SHRINKWRAP': "geometryConstraint"}
 _AIM = ('TRACK_TO', 'DAMPED_TRACK', 'LOCKED_TRACK')
 
 
@@ -343,6 +344,8 @@ def constrained_keys(node):
             out.update("s" + a for a in _axes(con, "use_{}", node))
         elif t in _AIM:
             out.update(("rx", "ry", "rz"))
+        elif t == 'SHRINKWRAP':
+            out.update(("tx", "ty", "tz"))       # Maya geometryConstraint drives Translate
         elif t == 'FOLLOW_PATH':
             # a motion path (operators/motion_path_228.py) drives Translate, with Follow on Rotate too
             out.update(("tx", "ty", "tz"))

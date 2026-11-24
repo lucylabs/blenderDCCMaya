@@ -191,10 +191,15 @@ def test_separate_pieces_sit_in_the_groups_frame():
     ob.location = (1, 2, 0)
     ob.rotation_euler.z = math.radians(30)
     before = _sorted_world(ob)
+    name = ob.name
     _pick(ob)
     assert bpy.ops.allset.separate() == {'FINISHED'}
-    grp = next(o for o in bpy.context.scene.objects if o.type == 'EMPTY')
-    pieces = list(grp.children)
+    # the group keeps the combined mesh's name; with Construction History on (Maya's default) it also holds the hidden
+    # history input transformN next to the pieces, like Maya (parity/golden/61_separate.json: transform3, visibility
+    # off, under polySurface1 with polySurface2 / polySurface3), and Combine leaves part0 / part3 as empties
+    grp = bpy.data.objects[name]
+    assert grp.type == 'EMPTY'
+    pieces = [o for o in grp.children if not o.get("allset_bool_input")]
     assert len(pieces) == 2
     assert sorted(sum((_sorted_world(p) for p in pieces), [])) == before
     for p in pieces:

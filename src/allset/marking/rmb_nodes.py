@@ -32,6 +32,9 @@ def _cb():
     return channel_box
 
 
+_READING = set()        # meshes whose sources are being listed (a loop of sources stops)
+
+
 def input_nodes(ob):
     """[(Maya node name, Maya node type, owner object, AE tab key, Channel Box node key, struct)] in the Channel Box
     INPUTS order (newest first): extrusion, modifiers, creation node, constraints."""
@@ -46,13 +49,21 @@ def input_nodes(ob):
     elif stale is not None and stale.name not in chained:
         # a record a later edit left behind: still listed, read-only (Maya keeps polyBevel1)
         out.append((stale.name, stale.spec.node_type, ob, "HC:" + stale.name, cb.history_node(stale.name), None))
-    for md in cb._inputs(ob):
+    mods = list(cb._inputs(ob))
+    own = [m for m in mods if m.id_data is ob]
+    # newest first like Maya's history: the object's own modifiers in reverse stack order, then the deformers it
+    # drives (a lattice's / handle's INPUTS)
+    for md in own[::-1] + [m for m in mods if m.id_data is not ob]:
         owner = md.id_data
         try:
             name, mtype = ae.modifier_node(owner, md)
         except ValueError:
             name, mtype = md.name, md.type.lower()
         out.append((name, mtype, owner, "M:" + md.name, cb.mod_node(md), md))
+    key = cb.blend_shape_key(ob)
+    if key is not None:
+        # shape keys are evaluated before every modifier: below them, above the creation node (Channel Box order)
+        out.append((key.name, "blendShape", ob, "BS", cb.blend_shape_node(key), None))
     _owner, node, _live = prim_history.listed_node(ob)
     if node is not None:
         # the kit nodes made after the creation node, then the creation node (polyBevel1, polyCube1: #204); the
@@ -70,6 +81,43 @@ def input_nodes(ob):
     for src in mesh_maya.bool_inputs(ob):
         # a polyCBoolOp's inputs: their own history follows the node (polyCBoolOp1, polyCube1, polyCube2)
         out.extend(e for e in input_nodes(src) if not e[3].startswith("C:"))
+    for src in prim_history.chain_sources(ob):
+        # a noted node that read another mesh (transferAttributes1, polyTransfer1): its history is upstream too
+        if src.name in _READING:
+            continue
+        names = {x[0] for x in out}
+        _READING.add(ob.name)
+        try:
+            out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[0] not in names)
+        finally:
+            _READING.discard(ob.name)
+    if key is not None:
+        # Maya: a blendShape reads its live target shapes, so their history is upstream too (in-betweens, then the
+        # full target, in target order)
+        out.extend(_target_inputs(ob, key))
+    # a wrap / proximity wrap / shrink wrap reads its driver mesh live: the driver's history is upstream too
+    seen = {ob.name}
+    for md in own:
+        src = getattr(md, "target", None) if md.type in ('SURFACE_DEFORM', 'SHRINKWRAP') else None
+        if src is None or src.type != 'MESH' or src.name in seen:
+            continue
+        seen.add(src.name)
+        out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[3] != "BS"
+                   and e[0] not in {x[0] for x in out})
+    return out
+
+
+def _target_inputs(ob, key):
+    from ..operators import blend_shapes_227
+    ibs = blend_shapes_227.inbetweens(key)
+    out, seen = [], set()
+    for kb in blend_shapes_227.target_blocks(key):
+        for name in [n for _w, n in ibs.get(kb.name, ())] + [kb.name]:
+            src = bpy.data.objects.get(name)
+            if src is None or src is ob or src.type != 'MESH' or src.name in seen:
+                continue
+            seen.add(src.name)
+            out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[3] != "BS")
     return out
 
 

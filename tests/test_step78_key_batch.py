@@ -32,9 +32,10 @@ def test_keymap_items():
             it = _items(km, "Q", **mods)
             assert [k.idname for k in it] == ["allset.tap_hold"], (km, mods, it)
             assert it[0].properties.binding == binding
-    for key, ccw in (("LEFT_ARROW", True), ("RIGHT_ARROW", False)):
+    # Maya Spin Edge Backward / Forward (PolySpinEdgeBackward / Forward): the kit's polySpinEdge, not edge_rotate
+    for key, reverse in (("LEFT_ARROW", True), ("RIGHT_ARROW", False)):
         it = _items("Mesh", key, ctrl=True, alt=True)
-        assert [k.idname for k in it] == ["mesh.edge_rotate"] and it[0].properties.use_ccw == ccw, key
+        assert [k.idname for k in it] == ["allset.spin_edge"] and it[0].properties.reverse == reverse, key
     assert [k.idname for k in _items("3D View", "G", shift=True)] == ["allset.repeat_at_mouse"]
     assert [k.idname for k in _items("Object Mode", "C", shift=True, ctrl=True)] == ["allset.camera_from_view"]
     assert {"select_component", "select_polygon"} <= set(taphold.binding_names())

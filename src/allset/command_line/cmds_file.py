@@ -94,6 +94,9 @@ def file(*args, **kwargs):  # noqa: A001 - Maya's command name
     if new:
         _check_unsaved(force)
         _load(None)
+        from . import cmds_render_globals
+        if bpy.context.scene is not None:
+            cmds_render_globals.new_scene(bpy.context.scene)     # Maya's new-scene Render Settings (960 x 540)
         return "untitled"
     if open_:
         if not args:

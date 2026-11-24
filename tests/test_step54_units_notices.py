@@ -1,4 +1,4 @@
-"""Create paths in Maya units, Blender's own light power, and the shared "not in Blender"
+"""Create paths in Maya units, Maya's new-light Intensity 1, and the shared "not in Blender"
 notices. GUI: tests/gui/gui_step54_units_notices.py."""
 
 import types
@@ -62,18 +62,19 @@ def test_create_paths_in_maya_units():
         assert plane.name == "imagePlane1"
 
 
-def test_new_light_power_is_blenders():
+def test_new_light_power_is_mayas():
+    # Maya's new light: Intensity 1 whatever the units (the kit's Intensity is Blender's Power / a sun's Strength
+    # as is), not Blender's Add > Light power; a spot's Cone Angle 40
+    import math
     for setup in SETUPS:
         _fresh()
         _units(setup)
-        # Blender's own power whatever the units (Blender's Add > Light gives the same)
-        for kind, blender in (('POINT_LIGHT', 'POINT'), ('SPOT_LIGHT', 'SPOT'), ('AREA_LIGHT', 'AREA'),
-                              ('DIRECTIONAL_LIGHT', 'SUN')):
+        for kind in ('POINT_LIGHT', 'SPOT_LIGHT', 'AREA_LIGHT', 'DIRECTIONAL_LIGHT'):
             ob = _make(kind)
-            bpy.ops.object.light_add(type=blender)
-            ref = bpy.context.active_object
-            assert abs(ob.data.energy - ref.data.energy) < 1e-6, (setup, kind, ob.data.energy, ref.data.energy)
-            bpy.data.objects.remove(ref)
+            assert abs(ob.data.energy - create.MAYA_LIGHT_INTENSITY) < 1e-6, (setup, kind, ob.data.energy)
+            assert create.MAYA_LIGHT_INTENSITY == 1.0
+            if kind == 'SPOT_LIGHT':
+                assert abs(math.degrees(ob.data.spot_size) - 40.0) < 1e-3, (setup, math.degrees(ob.data.spot_size))
 
 
 def _actions():

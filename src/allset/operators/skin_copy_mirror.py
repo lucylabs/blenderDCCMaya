@@ -179,6 +179,17 @@ class ALLSET_OT_copy_skin_weights(bpy.types.Operator):
 PLANE_AXIS = {"YZ": 0, "XZ": 1, "XY": 2}
 
 
+def plane_axis(plane, positive_to_negative=True):
+    """(Blender axis index, positive_to_negative in Blender's sign) of Maya mirror plane ``plane`` (the Y-up display:
+    Maya XY mirrors Maya Z = Blender -Y, XZ mirrors Maya Y = Blender Z)."""
+    from .. import axis_display
+    normal = ({"YZ": "X", "XZ": "Y", "XY": "Z"}[plane])
+    if not axis_display.on():
+        return PLANE_AXIS[plane], positive_to_negative
+    b, sign = axis_display.blender_axis(normal)
+    return "XYZ".index(b), positive_to_negative if sign > 0 else not positive_to_negative
+
+
 def _reflect(v, axis):
     v = Vector(v)
     v[axis] = -v[axis]
@@ -339,8 +350,8 @@ class ALLSET_OT_mirror_skin_weights(bpy.types.Operator):
         rows = skin_basics.target_rows(mesh)             # Maya filterSelected: selected vertices, else all
         only = rows if len(rows) < len(mesh.data.vertices) else None
         with skin_basics._ObjectData(mesh):
-            n = mirror_weights(mesh, PLANE_AXIS[self.plane], self.positive_to_negative, modes, unmatched, only,
-                               self.normalize)
+            axis, p2n = plane_axis(self.plane, self.positive_to_negative)
+            n = mirror_weights(mesh, axis, p2n, modes, unmatched, only, self.normalize)
         if unmatched:
             self.report({'WARNING'}, "Not all influences could be matched up using the selected association "
                         "options. Weight transfer may be problematic near the unmatched influences.")

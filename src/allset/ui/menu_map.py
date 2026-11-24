@@ -23,6 +23,7 @@ time (not in the static menu data), e.g. Modify's Pivot section.
 
 import json
 import math
+import sys
 
 def _create(kind):
     # Default size at the origin like Maya, Maya names (operators/create.py).
@@ -311,7 +312,7 @@ MAP = {
     "Modify/Convert/Smooth Mesh Preview to Polygons": "allset.smooth_to_polygons",
     "Modify/Convert/Polygon Edges to Curve": ("object.convert", {"target": 'CURVE'}),
     "Modify/Convert/Type to Curves": ("object.convert", {"target": 'CURVE'}),
-    "Modify/Convert/Instance to Object": "object.duplicates_make_real",
+    "Modify/Convert/Instance to Object": "allset.instance_to_object",   # own copy of a shared shape
     # --- Display ---
     "Display/Grid": ("v3d", "allset.toggle_grid", {}),     # Maya grid (ui/maya_grid.py)
     # one Maya visibility = hide_viewport (operators/visibility.py, #26)
@@ -367,6 +368,7 @@ MAP = {
     "Windows/Settings/Preferences/Marking Menu Editor": "allset.marking_menu_editor",   # kit window
     "Windows/Settings/Preferences/Plug-in Manager": ("screen.userpref_show", {"section": 'ADDONS'}),
     "Windows/Playblast": ("v3d", "allset.playblast", {}),              # temp movie + player
+    # Windows-only, like Maya's (unmapped, so greyed out, on Linux/macOS: see the end of MAP)
     "Windows/Output Window": "wm.console_toggle",
     # Skin Tools (Maya 2027 Skin menu): the kit's skin weight layers window (ui/skin_tools.py)
     "Skin/Skin Tools...": "allset.skin_tools",
@@ -412,8 +414,8 @@ MAP = {
     "Edit Mesh/Chamfer Vertices": ("v3d", "mesh.bevel", {"affect": 'VERTICES'}),
     "Edit Mesh/Delete Edge/Vertex": "allset.delete_edge_vertex",   # mesh.dissolve_mode + polyDelEdge / polyDelVertex
     "Edit Mesh/Flip Triangle Edge": _noted("mesh.edge_rotate", "polyFlipEdge"),
-    "Edit Mesh/Spin Edge Backward": ("mesh.edge_rotate", {"use_ccw": True}),
-    "Edit Mesh/Spin Edge Forward": ("mesh.edge_rotate", {"use_ccw": False}),
+    "Edit Mesh/Spin Edge Backward": ("allset.spin_edge", {"reverse": True}),
+    "Edit Mesh/Spin Edge Forward": ("allset.spin_edge", {"reverse": False}),
     "Edit Mesh/Duplicate": ("v3d", "mesh.duplicate_move", {}),
     "Edit Mesh/Extract": ("mesh.separate", {"type": 'SELECTED'}),
     "Edit Mesh/Poke": _noted("mesh.poke", "polyPoke"),
@@ -1316,6 +1318,9 @@ MAP.setdefault("UV/Delete UVs", "allset.uv_delete")   # main menu twin of the UV
 for _twin, _source in TWINS.items():
     if _twin not in MAP and _source in MAP:
         MAP[_twin] = MAP[_source]
+if sys.platform != "win32":
+    # Blender's console window (wm.console_toggle) exists on Windows only, like Maya's Output Window
+    MAP.pop("Windows/Output Window", None)
 
 
 # Maya submenus drawn with their items although their own path is mapped (shelf buttons saved with that path)

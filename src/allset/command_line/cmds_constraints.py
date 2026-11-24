@@ -12,7 +12,13 @@ from .cmds_shim import (_Flags, _flatten, _object, _selection, _view_layer, from
                         matrix_from_maya)
 from .cmds_rig_common import (UP_PREFIX, CHANNELS, _registry, _store, find_node, _node_of_type, _cons, _target,
                               _aliases, _new_node_name, _keys_of, _foreign_keys, _own_world, _no_scale,
-                              evaluated_local)
+                              evaluated_local, target_weights, group_targets)
+
+# a node with two or more targets is a kit multi-target group (operators/constrain_multi.py: one weight property per
+# target, keyable; Maya's weighted average, geometric mean for scale, interpType for rotations, Maintain Offset per
+# target); a one-target node stays one plain Blender constraint
+GROUP_TYPE = {"parentConstraint": 'CHILD_OF', "pointConstraint": 'COPY_LOCATION',
+              "orientConstraint": 'COPY_ROTATION', "scaleConstraint": 'COPY_SCALE'}
 
 
 def _requested_keys(mtype, skip=(), skip_t=(), skip_r=()):
@@ -188,6 +194,10 @@ def _remove_node(owner, node, bake=True):
     cons = _cons(owner, entry)
     if bake:
         _bake(owner, _keys_of(cons))
+    if entry.get("group"):
+        from ..operators import constrain_multi
+        constrain_multi.remove_group(owner, entry["group"])
+        cons = []
     for con in cons:
         owner.constraints.remove(con)
     h = bpy.data.objects.get(UP_PREFIX + node)
@@ -216,6 +226,58 @@ def _resolve(mtype, names):
         return ob, _node_of_type(ob, mtype), []
     obs = [_object(n) for n in names]
     return obs[-1], _node_of_type(obs[-1], mtype), obs[:-1]
+
+
+def _target_index(owner, entry, target):
+    """Index of ``target`` among a node's targets, else None."""
+    return next((i for i, (t, _w) in enumerate(target_weights(owner, entry)) if t is target), None)
+
+
+def _groupable(mtype, entry, skip_by):
+    return (mtype in GROUP_TYPE and entry.get("offset") is None
+            and not any(skip_by.values()) and not entry.get("skip"))
+
+
+def _regroup(owner, entry, targets):
+    """Make node ``entry``'s Blender side the kit multi-target group of ``targets`` [(object, weight)] (Maya target
+    order): the old constraints / group go without baking (the owner is back on its own channels, the pose the node
+    was made at), then constrain_multi.build with the node's Maintain Offset and the weights."""
+    from ..operators import constrain_interp, constrain_multi
+    mode = None
+    if entry.get("group"):
+        mode = constrain_interp.mode_of(owner, entry["group"])
+        constrain_multi.remove_group(owner, entry["group"])
+    else:
+        for con in _cons(owner, entry):
+            owner.constraints.remove(con)
+    _view_layer()
+    first = constrain_multi.build(bpy.context, owner, [(t, "") for t, _w in targets], GROUP_TYPE[entry["type"]],
+                                  bool(entry.get("mo")), 1.0)
+    group = constrain_multi.member(first, owner).group
+    entry["group"] = group
+    entry["targets"] = {}
+    for (_t, prop, _a), (_t2, w) in zip(group_targets(owner, entry), targets):
+        owner[prop] = float(w)
+    if mode is not None and mode != constrain_interp.mode_of(owner, group) and \
+            group_kind_rot(owner, group):
+        constrain_interp.set_mode(bpy.context, owner, group, mode)
+    _group_changed(owner, entry)
+    return entry
+
+
+def group_kind_rot(owner, group):
+    from ..operators import constrain_interp
+    return constrain_interp.group_kind(owner, group) in ("orientConstraint", "parentConstraint")
+
+
+def _group_changed(owner, entry):
+    """Weights changed: drivers re-read them; the Interp Type blend (a handler-kept helper) is computed now."""
+    from ..operators import constrain_interp
+    owner.update_tag()
+    _view_layer()
+    if constrain_interp.blend_constraint(owner, entry["group"]) is not None:
+        constrain_interp.update(owner, entry["group"])
+        _view_layer()
 
 
 def _con_of_target(owner, entry, target):
@@ -259,6 +321,8 @@ def _constrain(mtype, args, kwargs):
         if node is None:
             return None
         entry = _registry(owner)[node]
+        if tl and entry.get("group"):
+            return [t.name if t is not None else "" for t, _w in target_weights(owner, entry)]
         if tl:
             out = []
             for con in _cons(owner, entry):
@@ -267,6 +331,12 @@ def _constrain(mtype, args, kwargs):
             return out
         if wal:
             return _aliases(owner, entry)
+        if weight and entry.get("group"):
+            tws = target_weights(owner, entry)
+            if targets:
+                picked = [tws[i][1] for i in (_target_index(owner, entry, t) for t in targets) if i is not None]
+                return float(picked[0]) if len(picked) == 1 else picked
+            return [w for _t, w in tws]
         if weight:
             infos = list(entry["targets"].items())
             if targets:
@@ -293,6 +363,16 @@ def _constrain(mtype, args, kwargs):
             raise RuntimeError(f"{mtype}: {owner.name} has no {mtype}")
         reg = _registry(owner)
         entry = reg[node]
+        if entry.get("group"):
+            rest = [(t, w) for t, w in target_weights(owner, entry) if t not in targets]
+            if not rest:
+                _remove_node(owner, node)
+                return None
+            if len(rest) < len(target_weights(owner, entry)):
+                _regroup(owner, entry, rest)
+                reg[node] = entry
+                _store(owner, reg)
+            return [node]
         for t in targets:
             cname = _con_of_target(owner, entry, t)
             if cname is None:
@@ -313,6 +393,12 @@ def _constrain(mtype, args, kwargs):
             raise RuntimeError(f"{mtype}: {owner.name} has no {mtype}")
         reg = _registry(owner)
         entry = reg[node]
+        if weight is not None and entry.get("group"):
+            for t, prop, _a in group_targets(owner, entry):
+                if not targets or t in targets:
+                    owner[prop] = max(0.0, float(weight))
+            _group_changed(owner, entry)
+            return [node]
         if weight is not None:
             for t in (targets or [_target(c) for c in _cons(owner, entry)]):
                 cname = _con_of_target(owner, entry, t)
@@ -356,6 +442,23 @@ def _constrain(mtype, args, kwargs):
         entry = reg[node]
     skip_by = {"t": tuple(set(skip) | set(skip_t)), "r": tuple(set(skip) | set(skip_r)), "s": tuple(skip)}
     _view_layer()
+    if any(skip_by.values()):
+        entry["skip"] = True
+    old = target_weights(owner, entry)
+    new = []
+    for t in targets:
+        if t is owner:
+            raise RuntimeError(f"{mtype}: an object can't constrain itself")
+        if any(o is t for o, _w in old + new):
+            continue
+        new.append((t, float(1.0 if weight is None else weight)))
+    if _groupable(mtype, entry, skip_by) and len(old) + len(new) > 1:
+        if new:
+            _regroup(owner, entry, old + new)
+        reg[node] = entry
+        _store(owner, reg)
+        _view_layer()
+        return [node]
     for t in targets:
         if t is owner:
             raise RuntimeError(f"{mtype}: an object can't constrain itself")

@@ -52,7 +52,7 @@ def test_no_sys_modules_writes_in_source():
     pat = re.compile(r"sys\.modules\[[^\]]+\]\s*=|sys\.modules\.(setdefault|update)\(|sys\.path\.(insert|append|extend)\(")
     hits = []
     for base, dirs, files in os.walk(PKG):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".ruff_cache")]   # tool caches the build leaves out
         for name in files:
             if name.endswith(".py"):
                 path = os.path.join(base, name)
@@ -65,7 +65,7 @@ def test_no_sys_modules_writes_in_source():
 def _assets():
     out = []
     for base, dirs, files in os.walk(PKG):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".ruff_cache")]   # tool caches the build leaves out
         for name in files:
             rel = os.path.relpath(os.path.join(base, name), PKG).replace(os.sep, "/")
             if os.path.splitext(name)[1] in CODE or rel in TEXT:
@@ -112,5 +112,6 @@ def test_extension_zip_has_no_bl_info():
     tail = build.legacy_bl_info()
     ns = {}
     exec(tail, ns)
-    assert ns["bl_info"]["name"] == "Maya Workflow Kit" and ns["bl_info"]["version"] == tuple(
+    # the legacy bl_info name follows the manifest (the DCC Workflows fork renamed it; the id stays allset)
+    assert ns["bl_info"]["name"] == build.manifest_value("name") == "DCC Workflows" and ns["bl_info"]["version"] == tuple(
         int(p) for p in version.split("."))

@@ -264,6 +264,8 @@ classes += lod.classes
 from . import nurbs_select, turntable  # noqa: E402  Select > NURBS CVs / Surface Border, Visualize > Turntable (#108)
 classes += nurbs_select.classes + turntable.classes
 from . import ik_fk_control  # noqa: E402  Skeleton > Enable IK/FK Control / Enable IK Handle Snap
+from . import poly_edit4  # noqa: E402  Edit Mesh > Spin Edge Forward / Backward with Maya's numbering
+classes += poly_edit4.classes
 
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(classes)
 

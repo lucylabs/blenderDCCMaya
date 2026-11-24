@@ -61,7 +61,8 @@ def new_scene_values():
 def apply_new_scene(scene, values, full, before=None):
     """Give a new Maya scene its New Scene Options: the working units (or ``before``, the previous scene's, when Do
     not reset working units is on; the linear / angular units when ``full``: options applied or saved) and the time
-    ranges (Maya's new scene: playback 1 - 120, animation 1 - 200, also when the options were never saved)."""
+    ranges (Maya's new scene: playback 1 - 120, animation 1 - 200, also when the options were never saved) and
+    Maya's new-scene Render Settings (``cmds_render_globals.new_scene``)."""
     us = scene.unit_settings
     if values["keep_units"]:
         if before:
@@ -80,6 +81,8 @@ def apply_new_scene(scene, values, full, before=None):
     scene.use_preview_range = True
     scene.frame_preview_start, scene.frame_preview_end = int(values["play_start"]), int(values["play_end"])
     scene.frame_current = int(values["play_start"])
+    from ..command_line import cmds_render_globals
+    cmds_render_globals.new_scene(scene)       # Maya's Render Settings: 960 x 540, frames 1-10, PNG
 
 
 # --- the windows: option_windows_basic first, then the other option_windows_* modules ------------

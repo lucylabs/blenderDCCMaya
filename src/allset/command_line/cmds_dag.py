@@ -454,6 +454,11 @@ def spaceLocator(*args, **kwargs):
     if args:
         raise TypeError("spaceLocator takes no objects")
     ob = _empty(bpy.context, 'LOCATOR', name)
+    if name:
+        # Maya: ``spaceLocator -n p0`` names its shape p0Shape (the default locator1 / locatorShape1 split the number)
+        from ..operators import create
+        from .cmds_shim import PLAIN_SHAPE
+        ob[create.LOCATOR_PROP] = PLAIN_SHAPE
     if pos is not None:
         ob.delta_location = from_maya([_to_bu(float(x)) for x in pos])
     _view_layer()

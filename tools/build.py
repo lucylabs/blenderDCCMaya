@@ -62,7 +62,7 @@ def blender_exe(name):
 # manifest id; the output path is passed explicitly.
 ZIP_STEM = "maya-workflow-kit"
 
-EXCLUDE_DIRS = {"__pycache__", ".git"}
+EXCLUDE_DIRS = {"__pycache__", ".git", ".ruff_cache"}   # as the manifest's paths_exclude_pattern
 EXCLUDE_SUFFIXES = {".pyc", ".zip", ".blend1"}
 
 

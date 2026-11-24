@@ -6,8 +6,11 @@
   makeNurb* node's attributes. The commands' own default axis (sphere / cylinder / cone / torus / nurbsPlane: X;
   circle / nurbsSquare normal: Z) differs from the menu's Y.
 - ``nurbsToPoly`` = Modify > Convert > NURBS to Polygons: ``-format 3`` (Control Points) gives the CV hull (one vertex
-  per CV, Maya's u-major order, quads or ``-pt 0`` triangles); the other formats give the surface as Blender
-  tessellates it (Maya's tolerance / count / general tessellation isn't reproduced). New transform nurbsToPolyN.
+  per CV, Maya's u-major order, quads or ``-pt 0`` triangles); ``-format 0`` (Count, ``-pc``) and ``-format 2``
+  (General: ``-ut`` / ``-vt`` 3 (and 1, Maya's "in 3D" spacing not modelled) = ``-un`` / ``-vn`` segments per span,
+  2 = per surface) sample the surface on a
+  parameter grid (Maya's counts; poles merged; Maya's vertex order isn't reproduced); ``-format 1`` (Standard fit,
+  chord height) gives the surface as Blender tessellates it. New transform nurbsToPolyN.
 - ``textCurves -t Hi [-f font]`` = Create > Type as curves: Text_Hi_1 > Char_H_1 (at the character's advance) >
   curveN per outline, in Maya's XY plane; the font is fontconfig's match for Maya's default Times New Roman
   (Blender's own font when none is found), one Blender unit per em.
@@ -83,6 +86,13 @@ def _nurbs_command(kind, cmd):
         node = prim_history.node_dict(prim_history.owner_of(ob))["name"]
         if name:
             _shim.set_name(ob, str(name))
+            if ob.data is not None and ob.data.users == 1:
+                # Maya names the new shape <name>Shape (circle -n c0: c0Shape, not a rename's cShape0)
+                taken = {d.name for d in bpy.data.curves if d is not ob.data}
+                shape, n = f"{ob.name}Shape", 1
+                while shape in taken:
+                    shape, n = f"{ob.name}Shape{n}", n + 1
+                ob.data.name = shape
         _shim._view_layer()
         _shim._select_only([ob])
         return [ob.name, node]
@@ -120,10 +130,8 @@ def _cv_hull(ob, triangles):
     pu, pv = sp.point_count_u, sp.point_count_v
     mw = ob.matrix_world
     bm = bmesh.new()
-    # a periodic direction: Maya's CV 0 is the kit's point (0 - (degree - 1)) mod n (Maya's periodic knots start at
-    # -(degree - 1); checked against Maya for the sphere's V)
-    su = (sp.order_u - 2) if sp.use_cyclic_u else 0
-    sv = (sp.order_v - 2) if sp.use_cyclic_v else 0
+    # a periodic direction: Blender's point 0 is Maya's CV 0 (prim_nurbs._finish writes the primitives so)
+    su = sv = 0
     verts = [bm.verts.new(mw @ Vector(sp.points[((v - sv) % pv) * pu + (u - su) % pu].co[:3]))
              for u in range(pu) for v in range(pv)]
     bm.verts.index_update()
@@ -151,6 +159,81 @@ def _cv_hull(ob, triangles):
     return bm
 
 
+def _spans_breaks(knots, degree):
+    a, b = knots[degree - 1], knots[len(knots) - degree]
+    return sorted({round(k, 12) for k in knots if a - 1e-12 <= k <= b + 1e-12})
+
+
+def _iso_params(s, direction, kind, number):
+    """Parameters of the tessellation lines along one direction (nurbsToPoly -f 2): uType 3 (and 1) = ``number``
+    segments per span (evenly in each span), 2 = ``number`` segments over the whole surface."""
+    knots = s.knots_u if direction == "U" else s.knots_v
+    degree = s.degree_u if direction == "U" else s.degree_v
+    brk = _spans_breaks(knots, degree)
+    number = max(1, int(number))
+    if kind != 2:
+        return [a + (b - a) * i / number for a, b in zip(brk, brk[1:]) for i in range(number)] + [brk[-1]]
+    a, b = brk[0], brk[-1]
+    return [a + (b - a) * i / number for i in range(number + 1)]
+
+
+def _count_params(s, quads):
+    """nurbsToPoly -f 0 (Count): about ``quads`` quads, split between U and V by the mean isoparm lengths (Maya's
+    split: a radius-2 sphere at 200 triangles gives 9 x 11)."""
+    import math
+    (a, b), (c, d) = s.domain_u(), s.domain_v()
+
+    def mean_length(along_u):
+        total = 0.0
+        for k in range(9):
+            t = (c + (d - c) * k / 8) if along_u else (a + (b - a) * k / 8)
+            pts = [s.point(a + (b - a) * i / 48, t) if along_u else s.point(t, c + (d - c) * i / 48)
+                   for i in range(49)]
+            total += sum(math.dist(p, q) for p, q in zip(pts, pts[1:]))
+        return total / 9.0
+    lu, lv = mean_length(True), mean_length(False)
+    nu = max(1, int(round(math.sqrt(quads * lu / lv)))) if lv > 1e-12 else max(1, quads)
+    nv = max(1, int(round(quads / nu)))
+    return [a + (b - a) * i / nu for i in range(nu + 1)], [c + (d - c) * j / nv for j in range(nv + 1)]
+
+
+def _grid_mesh(s, us, vs, triangles):
+    """bmesh of Surf ``s`` (world space) sampled on the parameter grid us x vs: a periodic direction drops its last
+    line, coinciding points (poles) are merged, quads with a merged edge become triangles."""
+    import bmesh
+    if s.periodic_u:
+        us = us[:-1]
+    if s.periodic_v:
+        vs = vs[:-1]
+    bm = bmesh.new()
+    verts, grid = [], []
+    for u in us:
+        row = []
+        for v in vs:
+            p = Vector(s.point(u, v))
+            hit = next((x for x in (row[-1:] + (grid[-1] if grid else [])) if (x.co - p).length < 1e-6), None)
+            if hit is None:
+                hit = bm.verts.new(p)
+                verts.append(hit)
+            row.append(hit)
+        grid.append(row)
+    nu, nv = len(us), len(vs)
+    for i in range(nu if s.periodic_u else nu - 1):
+        for j in range(nv if s.periodic_v else nv - 1):
+            i1, j1 = (i + 1) % nu, (j + 1) % nv
+            quad = [grid[i][j], grid[i1][j], grid[i1][j1], grid[i][j1]]     # Maya's winding
+            ring = [x for k, x in enumerate(quad) if x is not quad[k - 1]]
+            if len(set(ring)) < 3:
+                continue
+            faces = [ring] if not triangles or len(ring) == 3 else [ring[:3], [ring[0], ring[2], ring[3]]]
+            for fv in faces:
+                try:
+                    bm.faces.new(fv)
+                except ValueError:
+                    pass
+    return bm
+
+
 def nurbsToPoly(*args, **kwargs):
     """``nurbsToPoly nurbsSphere1 -f 3 -pt 1`` = Modify > Convert > NURBS to Polygons: a new mesh nurbsToPolyN (the
     surface stays); returns [transform]."""
@@ -159,11 +242,13 @@ def nurbsToPoly(*args, **kwargs):
     fmt = int(f.get("format", "f", 1))
     ptype = int(f.get("polygonType", "pt", 0))
     name = f.get("name", "n")
-    for long, short in (("constructionHistory", "ch"), ("object", "o"), ("polygonCount", "pc"),
+    count = int(f.get("polygonCount", "pc", 200))
+    ut, un = int(f.get("uType", "ut", 3)), int(f.get("uNumber", "un", 3))
+    vt, vn = int(f.get("vType", "vt", 3)), int(f.get("vNumber", "vn", 3))
+    for long, short in (("constructionHistory", "ch"), ("object", "o"),
                         ("chordHeight", "cht"), ("chordHeightRatio", "chr"), ("delta", "d"), ("edgeSwap", "es"),
                         ("fractionalTolerance", "ft"), ("minEdgeLength", "mel"), ("matchNormalDir", "mnd"),
-                        ("normalsReversed", "nr"), ("uType", "ut"), ("uNumber", "un"), ("vType", "vt"),
-                        ("vNumber", "vn"), ("useChordHeight", "uch"), ("useChordHeightRatio", "ucr"),
+                        ("normalsReversed", "nr"), ("useChordHeight", "uch"), ("useChordHeightRatio", "ucr"),
                         ("explicitTessellationAttributes", "ett"), ("curvatureTolerance", "cvt"),
                         ("useSurfaceShader", "uss"), ("mergeTolerance", "mrt"), ("smoothEdge", "se"),
                         ("smoothEdgeRatio", "ser"), ("polygon", "po")):
@@ -179,6 +264,14 @@ def nurbsToPoly(*args, **kwargs):
             raise RuntimeError(f"nurbsToPoly: {src.name} is not a NURBS surface")
         if fmt == 3:
             bm = _cv_hull(src, ptype == 0)
+        elif fmt in (0, 2):
+            from ..operators import surfaces_maya
+            srf = surfaces_maya.read_surface(src)
+            if fmt == 0:
+                us, vs = _count_params(srf, count // 2 if ptype == 0 else count)
+            else:
+                us, vs = _iso_params(srf, "U", ut, un), _iso_params(srf, "V", vt, vn)
+            bm = _grid_mesh(srf, us, vs, ptype == 0)
         else:
             dg = context.evaluated_depsgraph_get()
             ev = src.evaluated_get(dg)

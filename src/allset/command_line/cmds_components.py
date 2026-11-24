@@ -101,23 +101,26 @@ def _verts(bm, ob, kinds):
 
 def move_components(names, values, relative):
     """Maya ``move [-r] x y z comp...`` (world space)."""
-    from ..operators import prim_history
+    from ..operators import normals_maya, prim_history
     v = _shim.from_maya([_shim._to_bu(x) for x in values])
     bpy.context.view_layer.update()
     for ob, kinds in components(names).items():
         inv = ob.matrix_world.inverted_safe()
+        listed = prim_history.listed_node(ob)[1] is not None
         with _Mesh(ob) as bm:
             for vert in _verts(bm, ob, kinds):
                 world = ob.matrix_world @ vert.co
                 vert.co = inv @ (world + v if relative else v)
-        prim_history.drop(ob)        # moved points: the creation node no longer rebuilds this shape
+        # moved points: the creation node no longer rebuilds this shape; Maya still lists it (polyTweak later)
+        prim_history.tweak(ob, listed)
+        normals_maya.reapply_object(ob)        # locked normals stay as they are (Maya)
     return None
 
 
 def transform_components(names, values, kind, relative):
     """Maya ``scale`` / ``rotate`` of components about the centre of their bounding box (the manipulator's
     pivot), world axes; absolute values act like relative ones from the points' current places."""
-    from ..operators import prim_history
+    from ..operators import normals_maya, prim_history
     bpy.context.view_layer.update()
     if kind == "scale":
         sc = _shim.from_maya(values, "SCALE")
@@ -126,6 +129,7 @@ def transform_components(names, values, kind, relative):
         m = _shim.matrix_from_maya(Euler([_shim._to_rad(x) for x in values], 'XYZ').to_matrix().to_4x4()).to_3x3()
     for ob, kinds in components(names).items():
         inv = ob.matrix_world.inverted_safe()
+        listed = prim_history.listed_node(ob)[1] is not None
         with _Mesh(ob) as bm:
             vs = list(_verts(bm, ob, kinds))
             pts = [ob.matrix_world @ v.co for v in vs]
@@ -136,7 +140,8 @@ def transform_components(names, values, kind, relative):
             c = Vector([(lo[i] + hi[i]) / 2 for i in range(3)])
             for v, p in zip(vs, pts):
                 v.co = inv @ (c + m @ (p - c))
-        prim_history.drop(ob)
+        prim_history.tweak(ob, listed)
+        normals_maya.reapply_object(ob)
     return None
 
 

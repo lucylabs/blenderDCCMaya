@@ -19,7 +19,7 @@ JOINT_ORIENT = "allset_joint_orient"  # bone ID property: Maya jointOrient in ra
 UP_PREFIX = ".allset_up_"            # hidden helper (no scene, fake user): an aim node's world-up space
 
 CHANNELS = {"parentConstraint": "tr", "pointConstraint": "t", "orientConstraint": "r", "scaleConstraint": "s",
-            "aimConstraint": "r"}
+            "aimConstraint": "r", "geometryConstraint": "t", "normalConstraint": "r", "tangentConstraint": "r"}
 CONSTRAINT_TYPES = tuple(CHANNELS)
 MAIN_KEYS = tuple(c + a for c in "trs" for a in "xyz")
 
@@ -93,7 +93,13 @@ def _node_of_type(ob, mtype):
 
 
 def _cons(ob, entry):
-    """The node's Blender constraints, in target order."""
+    """The node's Blender constraints, in target order (a multi-target node: its kit group's members and its Interp
+    Type blend, operators/constrain_multi.py)."""
+    if entry.get("group"):
+        from ..operators import constrain_interp, constrain_multi
+        out = constrain_multi.members(ob, entry["group"])
+        blend = constrain_interp.blend_constraint(ob, entry["group"])
+        return out + ([blend] if blend is not None else [])
     return [c for c in (ob.constraints.get(n) for n in entry["targets"]) if c is not None]
 
 
@@ -101,7 +107,44 @@ def _target(con):
     return getattr(con, "target", None)
 
 
+def group_targets(ob, entry):
+    """[(target object, weight property, Maya weight alias <target>W<i>)] of a multi-target node, in target order."""
+    from ..operators import constrain_interp, constrain_multi
+    group = entry["group"]
+    first = {}
+    for c in constrain_multi.members(ob, group):
+        mb = constrain_multi.member(c, ob)
+        if mb is not None and mb.index not in first:
+            first[mb.index] = c
+    out = []
+    for i, (prop, alias) in enumerate(constrain_multi.weights(ob, group)):
+        con = first.get(sorted(first)[i]) if i < len(first) else None
+        tgt = constrain_interp._real_target(con)[0] if con is not None else None
+        out.append((tgt, prop, alias))
+    return out
+
+
+def target_weights(ob, entry):
+    """[(target object, weight)] of a node in target order."""
+    if entry.get("group"):
+        return [(t, float(ob.get(prop, 1.0))) for t, prop, _a in group_targets(ob, entry)]
+    out = []
+    for cname, info in entry["targets"].items():
+        con = ob.constraints.get(cname)
+        out.append((_target(con) if con is not None else None, float(info["w"])))
+    return out
+
+
+def weight_prop(ob, entry, alias):
+    """The owner ID property holding a multi-target node's weight ``alias``, else None."""
+    if not entry.get("group"):
+        return None
+    return next((p for _t, p, a in group_targets(ob, entry) if a == alias), None)
+
+
 def _aliases(ob, entry):
+    if entry.get("group"):
+        return [a for _t, _p, a in group_targets(ob, entry)]
     out = []
     for cname, info in entry["targets"].items():
         con = ob.constraints.get(cname)
@@ -136,11 +179,52 @@ def _keys_of(cons):
 
 def _foreign_keys(ob, node=None):
     """Channels of ``ob`` that something other than ``node`` drives: other constraints, connections / drivers."""
-    own = set(_registry(ob).get(node, {}).get("targets", {})) if node else set()
+    entry = _registry(ob).get(node) if node else None
+    own = {c.name for c in _cons(ob, entry)} if entry else set()
     keys = _keys_of(c for c in ob.constraints if c.name not in own)
     cb = _cb()
     keys |= {k for k in MAIN_KEYS + ("v",) if cb.driver(ob, k) is not None}
     return keys
+
+
+SDK_HELD = "allset_sdk_held"      # object: channel keys whose Set Driven Key curve is muted while a setAttr value holds
+
+
+def sdk_driver(ob, key):
+    """The Set Driven Key driver F-curve of ``ob``'s channel ``key`` (a driver with keys), else None."""
+    fc = _cb().driver(ob, key)
+    return fc if fc is not None and len(fc.keyframe_points) else None
+
+
+def hold_sdk(ob, keys):
+    """Maya: setAttr on a driven-key channel holds the value until the driver changes; Blender's driver would
+    overwrite it, so its curve is muted until ``release_sdk``."""
+    held = set(ob.get(SDK_HELD, ()))
+    for k in keys:
+        fc = sdk_driver(ob, k)
+        if fc is not None:
+            fc.mute = True
+            held.add(k)
+    ob[SDK_HELD] = sorted(held)
+
+
+def release_sdk(ob, keys=None):
+    """Unmute the held driven-key curves of ``ob`` (``keys`` None = all)."""
+    held = list(ob.get(SDK_HELD, ())) if SDK_HELD in ob else []
+    if not held:
+        return
+    rest = []
+    for k in held:
+        if keys is not None and k not in keys:
+            rest.append(k)
+            continue
+        fc = _cb().driver(ob, k)
+        if fc is not None:
+            fc.mute = False
+    if rest:
+        ob[SDK_HELD] = rest
+    else:
+        del ob[SDK_HELD]
 
 
 def _raw_frame(ob):

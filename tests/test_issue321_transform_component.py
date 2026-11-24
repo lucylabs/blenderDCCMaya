@@ -17,6 +17,7 @@ extrude = import_module(kit.MODULE + ".operators.extrude")
 mc = import_module(kit.MODULE + ".operators.move_component")
 in_view = import_module(kit.MODULE + ".ui.in_view")
 menu_map = import_module(kit.MODULE + ".ui.menu_map")
+axd = import_module(kit.MODULE + ".axis_display")
 
 S = 0.5773502691896258     # 1 / sqrt(3)
 H = 0.7071067811865476     # 1 / sqrt(2)
@@ -117,8 +118,13 @@ def test_top_face_translate_scale_rotate():
     _run(ob, local_translate_z=1.0)
     _has(ob, (1, 1, 2), (-1, -1, 2), (1, 1, -1))
     ob = _cube(_faces((0, 0, 1)))
-    _run(ob, translate_z=1.0)
+    up = "y" if axd.on() else "z"       # world fields are Maya axes with Up Axis Y (Maya Y = Blender Z)
+    _run(ob, **{"translate_" + up: 1.0})
     _has(ob, (1, 1, 2), (-1, -1, 2))
+    if axd.on():
+        ob = _cube(_faces((0, 0, 1)))
+        _run(ob, translate_z=1.0, scale_z=2.0)      # Maya Z = -Blender Y
+        _has(ob, (1, 1, 1), (-1, -3, 1), (1, 1, -1))
     ob = _cube(_faces((0, 0, 1)))
     _run(ob, local_scale_x=2.0)
     _has(ob, (2, 1, 1), (-2, -1, 1), (1, 1, -1))
@@ -126,7 +132,7 @@ def test_top_face_translate_scale_rotate():
     _run(ob, scale_x=2.0)
     _has(ob, (2, 1, 1), (-2, -1, 1))
     ob = _cube(_faces((0, 0, 1)))
-    _run(ob, rotate_z=45.0)          # about the pivot = the face centre (0, 0, 1)
+    _run(ob, **{"rotate_" + up: 45.0})          # about the pivot = the face centre (0, 0, 1)
     _has(ob, (0, 2 ** 0.5, 1), (2 ** 0.5, 0, 1), (1, 1, -1))
 
 
@@ -219,7 +225,8 @@ def test_world_axes_and_rings_change_what_handles_drive():
                      "VR": ("rotate_x", "rotate_y", "rotate_z"), "RZ": ("rotate_z",)}, world
     assert hf(rec, "S", world=True) == ("translate_x", "translate_y", "translate_z")
     assert in_view.handle_role("S", world=True) == 'FREE' and in_view.handle_role("S") == 'CENTER'
-    assert _frame_axes(ob, rec, world=True) == Matrix.Identity(3)
+    assert _frame_axes(ob, rec, world=True) == (
+        Matrix(((1, 0, 0), (0, 0, -1), (0, 1, 0))) if axd.on() else Matrix.Identity(3)), "Maya's world axes"
     # edges have them too; vertices (Maya's polyMoveVertex) have neither the ring nor the switch
     erec = _run(_cube(_edge((1, -1, 1), (1, 1, 1))))
     assert in_view.turnable(erec) and hf(erec, "VR") == in_view.LOCAL_ROT

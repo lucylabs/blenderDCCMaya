@@ -30,6 +30,7 @@ def make_effector(context, arm, ik_bone, end, handle):
     """Maya's ``effectorN`` (ikEffector): a hidden empty bone-parented to the end joint's parent joint, at the end
     joint, turned like that joint (Maya: translate = the end joint's offset, rotate 0); its parent inverse makes the
     kit's Maya local frame that joint's frame, so translate reads Maya's numbers."""
+    from ..command_line import cmds_shim  # noqa: F401  (load the shim first: cmds_rig_common alone is a cycle)
     from ..command_line.cmds_rig_common import joint_world
     taken = set(bpy.data.objects.keys())
     i = 1

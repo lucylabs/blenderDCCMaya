@@ -89,7 +89,22 @@ def node_type(name):
     if hit is not None:
         return hit[2]["type"]
     from .cmds_rig_common import pole_node
-    return "poleVectorConstraint" if pole_node(name) is not None else None
+    if pole_node(name) is not None:
+        return "poleVectorConstraint"
+    return _hook_deformer_type(name)
+
+
+def _hook_deformer_type(name):
+    """'cluster' / 'softMod' for the Hook modifier of a kit cluster / soft modification (its handle carries the
+    shape type, operators/cluster_soft_mod.py), else None."""
+    short = str(name).rsplit("|", 1)[-1]
+    for ob in bpy.context.scene.objects:
+        md = ob.modifiers.get(short) if hasattr(ob, "modifiers") else None
+        if md is not None and md.type == 'HOOK' and md.object is not None:
+            t = md.object.get("allset_shape_type")
+            if t in ("clusterHandle", "softModHandle"):
+                return t[:-len("Handle")]
+    return None
 
 
 def _is_joint(name):
@@ -114,8 +129,10 @@ def _get_attr(fn, args, kwargs):
         owner, n, entry = hit
         aliases = _aliases(owner, entry)
         if name in aliases:
-            info = list(entry["targets"].values())[aliases.index(name)]
-            return float(info["w"])
+            from .cmds_rig_common import target_weights
+            return float(target_weights(owner, entry)[aliases.index(name)][1])
+        if name in ("interpType", "int") and entry["type"] in ("orientConstraint", "parentConstraint"):
+            return _interp_type(owner, entry)
         if name in ("offset", "o") and "offset" in entry:
             return [tuple(_from_rad(float(x)) for x in entry["offset"])]
         raise ValueError(f"No attribute '{name}' on {n}")
@@ -142,6 +159,15 @@ def _get_attr(fn, args, kwargs):
     return vals.get(keys[0], res)
 
 
+def _interp_type(owner, entry):
+    """Maya interpType of an orient / parent node (default 1 Average)."""
+    if entry.get("group"):
+        from ..operators import constrain_interp
+        mode = constrain_interp.mode_of(owner, entry["group"])
+        return int(constrain_interp.AVERAGE if mode is None else mode)
+    return int(entry.get("interp", 1))
+
+
 def _set_attr(fn, args, kwargs):
     attr = str(args[0]) if args else ""
     if "." not in attr:
@@ -152,8 +178,25 @@ def _set_attr(fn, args, kwargs):
     if hit is not None:
         owner, n, entry = hit
         aliases = _aliases(owner, entry)
+        if name in ("interpType", "int") and values and entry.get("group"):
+            from ..operators import constrain_interp
+            constrain_interp.set_mode(bpy.context, owner, entry["group"], int(values[0]))
+            _view_layer()
+            return None
+        if name in ("interpType", "int") and values and entry["type"] in ("orientConstraint", "parentConstraint"):
+            entry["interp"] = int(values[0])          # one target: Maya keeps the value, the result is the same
+            reg = _registry(owner)
+            reg[n] = entry
+            _store(owner, reg)
+            return None
         if name not in aliases or not values:
             raise RuntimeError(f"setAttr: '{n}.{name}' can't be set in Maya Workflow Kit")
+        if entry.get("group"):
+            from .cmds_rig_common import weight_prop
+            from .cmds_constraints import _group_changed
+            owner[weight_prop(owner, entry, name)] = max(0.0, float(values[0]))
+            _group_changed(owner, entry)
+            return None
         reg = _registry(owner)
         cname = list(entry["targets"])[aliases.index(name)]
         reg[n]["targets"][cname]["w"] = float(values[0])
@@ -174,8 +217,18 @@ def _set_attr(fn, args, kwargs):
     except (ValueError, RuntimeError):
         return PASS
     from .cmds_shim import channel_keys
+    from .cmds_rig_common import sdk_driver, hold_sdk, release_sdk
     keys = channel_keys(ob, name) or ()
     busy = _foreign_keys(ob)
+    hit = [k for k in keys if k in busy]
+    if hit and all(sdk_driver(ob, k) is not None for k in hit) and \
+            not (set(hit) & _keys_of(c for c in ob.constraints)):
+        hold_sdk(ob, hit)          # Maya: a driven-key channel takes the value until its driver changes
+        return PASS
+    if keys and not hit:
+        for o in bpy.context.scene.objects:     # a driver value changed: held driven keys evaluate again
+            if "allset_sdk_held" in o:
+                release_sdk(o)
     if any(k in busy for k in keys):
         raise RuntimeError(f"setAttr: The attribute '{ob.name}.{name}' is locked or connected and cannot be "
                            f"modified.")

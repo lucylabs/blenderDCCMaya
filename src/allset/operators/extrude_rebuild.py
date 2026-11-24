@@ -11,7 +11,7 @@ import bpy
 
 from .. import compat
 from . import units
-from .extrude_face import extrude, mesh_axes, position
+from .extrude_face import extrude, extrude_axes, position
 from .extrude_record import (RECORDS, Record, _pre_signature, _store, _store_generic, _uv_signature, keep,
                              mesh_coords_hash, mesh_signature, next_name, object_record)
 from .extrude_spec import FACE
@@ -66,7 +66,7 @@ def _rebuild(ob, rec, bm, params, unit):
         return bool(tracked)
     restore_pre(bm, rec)
     faces = [f for f in bm.faces if f.select]
-    caps, moved = extrude(bm, faces, unit=unit, history_id=rec.history_id, **params, **mesh_axes(ob))
+    caps, moved = extrude(bm, faces, unit=unit, history_id=rec.history_id, **params, **extrude_axes(ob))
     _store(rec, bm, caps, moved, params)
     return bool(caps)
 

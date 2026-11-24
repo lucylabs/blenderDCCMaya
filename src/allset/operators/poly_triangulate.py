@@ -7,8 +7,9 @@ last kit node, Channel Box INPUTS, no attributes; the creation node stays listed
 
 Maya's order (cube, plane): each face becomes its triangles in place, the triangles of face i right after those of
 face i - 1; a quad [a, b, c, d] splits along b-d into [a, b, d], [d, b, c]; the new diagonal edges come after the
-old edges, in face order. Other polygons: Blender's Beauty triangulation, their triangles kept together in face
-order (Maya's own split of an n-gon is not matched).
+old edges, in face order. A convex n-gon [v0 .. vn-1] is a fan from its last corner: [v0, v1, vn-1], [v1, v2, vn-1], ...
+(Maya's Fill Hole cap then Triangulate; the quad rule is the same fan). Other polygons: Blender's Beauty triangulation, their triangles kept
+together in face order (Maya's own split of a concave n-gon is not matched).
 """
 
 import bmesh
@@ -24,9 +25,20 @@ def _targets(bm):
     return faces or list(bm.faces)
 
 
+def _convex(f):
+    """``f`` is a convex polygon (every corner turns the same way about its normal)."""
+    n = f.normal
+    vs = [lp.vert.co for lp in f.loops]
+    k = len(vs)
+    return all((vs[i] - vs[i - 1]).cross(vs[(i + 1) % k] - vs[i]).dot(n) > 1e-9 for i in range(k))
+
+
 def _split_quad(bm, f):
-    """[a, b, d], [d, b, c] in place of quad ``f`` (face data and corner data such as UVs kept)."""
+    """[a, b, d], [d, b, c] in place of quad ``f`` (face data and corner data such as UVs kept); an n-gon: the fan
+    [v0, v1, vn-1], [v1, v2, vn-1], ..."""
     vs = [lp.vert for lp in f.loops]
+    n = len(vs)
+    tris = ((0, 1, 3), (3, 1, 2)) if n == 4 else [(k, k + 1, n - 1) for k in range(n - 2)]
     ret = bmesh.ops.duplicate(bm, geom=[f])
     dup = next(g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace))
     vmap = ret["vert_map"]
@@ -34,7 +46,7 @@ def _split_quad(bm, f):
     bm.faces.remove(f)
     src = {lp.vert: lp for lp in dup.loops}
     made = []
-    for tri in ((0, 1, 3), (3, 1, 2)):
+    for tri in tris:
         g = bm.faces.new([vs[i] for i in tri], dup)
         g.smooth, g.material_index, g.select, g.hide = flags
         for lp in g.loops:
@@ -57,8 +69,8 @@ def triangulate(bm, faces):
         f[lay] = f.index + 1
     bm.faces.ensure_lookup_table()
     targets = [bm.faces[i] for i in targets]
-    quads = [f for f in targets if len(f.verts) == 4]
-    others = [f for f in targets if len(f.verts) > 4]
+    quads = [f for f in targets if len(f.verts) == 4 or _convex(f)]
+    others = [f for f in targets if f not in quads]
     rank = {}
     count = 0
     for f in quads:

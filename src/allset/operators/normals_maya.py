@@ -7,7 +7,10 @@ Maya keeps a normal per vertex-face (corner) with a "locked" (frozen, user) flag
 the same thing: a corner with a custom normal keeps it, a corner without one (custom value (0, 0) in its normal
 space) follows the computed normal. So locked = custom, unlocked = auto, and every command rewrites the mesh's
 custom normals with ``Mesh.normals_split_custom_set`` (an unlocked corner gets the computed normal). Blender can't tell a locked corner whose
-normal equals the computed one from an unlocked one (such a lock is lost; it looks the same).
+normal equals the computed one from an unlocked one, and its custom normals turn with their faces when vertices
+move, so the locked normals are also kept as object-space vectors in the corner attribute ``LOCK_ATTR`` (zero =
+unlocked): ``locked_corners`` reads it, and ``reapply`` (after moving vertices: the cmds move / Transform Component /
+Slide Edge, leaving Edit Mode) puts them back like Maya, whose locked normals stay as they are.
 
 Which corners: Object Mode = every corner of the selected meshes; Edit Mode = the corners of the selected vertices
 (Maya's conversion of a vertex selection); Set to Face = the selected faces' corners.
@@ -73,8 +76,21 @@ def distance_groups(positions, chosen, corners_of, distance):
 
 # --- Blender mesh access ----------------------------------------------------------------------------------------
 
+LOCK_ATTR = "allset_locked_normal"
+
+
+def _lock_attr(me):
+    attr = me.attributes.get(LOCK_ATTR)
+    if attr is not None and (attr.domain != 'CORNER' or attr.data_type != 'FLOAT_VECTOR'):
+        return None
+    return attr
+
+
 def locked_corners(me):
-    """Per corner: has a custom (locked) normal."""
+    """Per corner: has a locked normal (``LOCK_ATTR``, else a Blender custom normal)."""
+    lock = _lock_attr(me)
+    if lock is not None:
+        return [Vector(d.vector).length > 1e-9 for d in lock.data]
     attr = me.attributes.get("custom_normal")
     if attr is None or not me.has_custom_normals:
         return [False] * len(me.loops)
@@ -103,12 +119,49 @@ def write(me, normals, locked):
     """Custom normals = the locked corners' normals; the others get the computed normal (stored as "no custom
     normal": a zero vector isn't reliably taken as auto on hard edges). No locked corner = none at all."""
     attr = me.attributes.get("custom_normal")
+    lock = me.attributes.get(LOCK_ATTR)
     if not any(locked):
-        if attr is not None:
-            me.attributes.remove(attr)
+        for a in (lock, attr):
+            if a is not None:
+                me.attributes.remove(a)
         return
+    if lock is None or lock.domain != 'CORNER' or lock.data_type != 'FLOAT_VECTOR':
+        if lock is not None:
+            me.attributes.remove(lock)
+        lock = me.attributes.new(LOCK_ATTR, 'FLOAT_VECTOR', 'CORNER')
+    zero = (0.0, 0.0, 0.0)
+    lock.data.foreach_set("vector", [c for i in range(len(me.loops)) for c in (
+        unit(normals[i]) if locked[i] else zero)])
     auto = computed(me)
     me.normals_split_custom_set([normals[i] if locked[i] else auto[i] for i in range(len(me.loops))])
+
+
+def reapply(me):
+    """Locked normals back to their kept vectors, the others to the computed ones (after vertices moved).
+    Returns True when the mesh has locked normals."""
+    lock = _lock_attr(me)
+    if lock is None:
+        return False
+    vecs = [tuple(d.vector) for d in lock.data]
+    locked = [Vector(v).length > 1e-9 for v in vecs]
+    write(me, vecs, locked)
+    return any(locked)
+
+
+def reapply_object(ob):
+    """``reapply`` on a mesh object, in Object or Edit Mode (Edit Mode: written in Object Mode and back)."""
+    if ob is None or ob.type != 'MESH' or _lock_attr(ob.data) is None:
+        return False
+    if ob.mode != 'EDIT':
+        return reapply(ob.data)
+    ctx = bpy.context
+    with ctx.temp_override(active_object=ob, object=ob, edit_object=ob, selected_objects=[ob],
+                           selected_editable_objects=[ob]):
+        bpy.ops.object.mode_set(mode='OBJECT')
+        try:
+            return reapply(ob.data)
+        finally:
+            bpy.ops.object.mode_set(mode='EDIT')
 
 
 def _targets(context):

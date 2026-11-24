@@ -357,7 +357,9 @@ def s_world_point():
     rv3d = area.spaces.active.region_3d
     p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, c)
     w = view3d_utils.region_2d_to_location_3d(region, rv3d, p0 + Vector((1, 0)), c) - c
-    p = view3d_utils.location_3d_to_region_2d(region, rv3d, c + axes.col[2] * upx * w.length * 0.5)
+    up = 1 if mod(".axis_display").on() else 2          # Up Axis Y: the world frame is Maya's (Y = up)
+    C["up"] = "xyz"[up]
+    p = view3d_utils.location_3d_to_region_2d(region, rv3d, c + axes.col[up] * upx * w.length * 0.5)
     C["wz"] = (region.x + round(p.x), region.y + round(p.y), (p - p0).normalized())
 
 
@@ -368,8 +370,8 @@ _drag_steps("wz", 50)
 def s_world_done():
     r = rec()
     z, _xs = top()
-    tz = r.params["translate_z"] if r else None
-    check(f"on world axes the blue up arrow drives Translate Z, not Local Translate Z ({tz}, "
+    tz = r.params["translate_" + C["up"]] if r else None
+    check(f"on world axes the up arrow drives Translate {C['up'].upper()}, not Local Translate Z ({tz}, "
           f"{r and r.params['local_translate_z']}, z {C['z_before']} -> {z})",
           r is not None and tz > 0.05 and r.params["local_translate_z"] == C["ltz_before"] and z > C["z_before"] + 0.03)
 

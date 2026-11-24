@@ -5,6 +5,8 @@ zero-length extrusion with Divisions / Keep Faces Together (``extrude_topology``
 ``face_axes`` / ``mesh_axes`` give a face's local X / Y. Related: extrude_spec.py, extrude.py.
 """
 
+import math
+
 import bmesh
 from mathutils import Vector
 
@@ -233,11 +235,86 @@ def place(moved, thickness=0.0, ltz=0.0, offset=0.0, **manip):
         v.co = position(p0, vecs, params)
 
 
+def _scaled(matrix):
+    """``matrix`` (3x3) scales or shears (not a pure rotation) and keeps handedness: the extrusion is then measured
+    in world space."""
+    if matrix is None or matrix.determinant() <= 0.0:
+        return False
+    d = matrix @ matrix.transposed()
+    return any(abs(d[i][j] - (1.0 if i == j else 0.0)) > 1e-6 for i in range(3) for j in range(3))
+
+
+def _edge_components(faces):
+    """``faces`` split into groups joined by shared edges (a shared corner alone doesn't join), in face order."""
+    sel = set(faces)
+    seen, out = set(), []
+    for f in sorted(sel, key=lambda g: g.index):
+        if f in seen:
+            continue
+        part, todo = [], [f]
+        seen.add(f)
+        while todo:
+            g = todo.pop()
+            part.append(g)
+            for e in g.edges:
+                for h in e.link_faces:
+                    if h in sel and h not in seen:
+                        seen.add(h)
+                        todo.append(h)
+        out.append(sorted(part, key=lambda g: g.index))
+    return out
+
+
 def extrude(bm, faces, thickness=0.0, local_translate_z=0.0, offset=0.0, divisions=1, keep_faces_together=True,
-            unit=1.0, direction=WORLD_X, fallback=MAYA_Z, history_id=None, **manip):
+            unit=1.0, direction=WORLD_X, fallback=MAYA_Z, history_id=None, matrix=None, **manip):
     """Maya polyExtrudeFace on ``faces`` (bmesh). Returns (caps, moved); the caps end up selected. ``manip`` =
     Local Translate X / Y and Local Scale X / Y / Z (MANIP_FIELDS); ``direction`` / ``fallback`` = world X / Z
-    in mesh space (the faces' local X)."""
+    in mesh space (the faces' local X). ``matrix`` (the object's 3x3, ``extrude_axes``): on a scaled object
+    Maya's lengths (Local Translate, Thickness, Offset) are world lengths (a cube scaled 0.3 in Y extruded with
+    localTranslateZ 2.5 gets 2.5 cm legs), so the extrusion is built in world space and mapped back."""
+    if keep_faces_together:
+        parts = _edge_components([f for f in faces if f.is_valid])
+        owners = {}
+        for k, part in enumerate(parts):
+            for v in {v for f in part for v in f.verts}:
+                owners.setdefault(v, set()).add(k)
+        if len(parts) > 1 and any(len(o) > 1 for o in owners.values()):
+            # faces touching only at a corner (two diagonal faces of a plane): Maya extrudes each edge-connected
+            # group on its own, so the shared corner gets one new vertex per group (golden 305_io_extrude_uvs);
+            # groups apart (no shared vertex) extrude together as before (a whole mesh keeps its bottoms)
+            ids = [[f.index for f in part] for part in parts]
+            vmark, fmark = ".allset_extrude_part_v", ".allset_extrude_part_f"
+            bm.verts.layers.int.new(vmark)
+            bm.faces.layers.int.new(fmark)
+            rests, n_caps = {}, 0
+            for part in ids:        # a sort or a layer change moves elements under old references: marks instead
+                bm.faces.ensure_lookup_table()
+                c, m = extrude(bm, [bm.faces[i] for i in part], thickness, local_translate_z, offset, divisions,
+                               True, unit, direction, fallback, history_id, matrix, **manip)
+                vl, fl = bm.verts.layers.int[vmark], bm.faces.layers.int[fmark]
+                for v, *rest in m:
+                    rests[len(rests) + 1] = rest
+                    v[vl] = len(rests)
+                for f in c:
+                    n_caps += 1
+                    f[fl] = n_caps
+            vl, fl = bm.verts.layers.int[vmark], bm.faces.layers.int[fmark]
+            marked_v = {v[vl]: v.index for v in bm.verts if v[vl]}
+            marked_f = sorted((f[fl], f.index) for f in bm.faces if f[fl])
+            bm.verts.layers.int.remove(vl)
+            bm.faces.layers.int.remove(bm.faces.layers.int[fmark])
+            bm.verts.ensure_lookup_table()
+            bm.faces.ensure_lookup_table()
+            caps = [bm.faces[i] for _k, i in marked_f]
+            moved = [(bm.verts[marked_v[k]], *rest) for k, rest in rests.items() if k in marked_v]
+            for f in caps:
+                f.select_set(True)
+            return caps, moved
+    world = _scaled(matrix)
+    if world:
+        bmesh.ops.transform(bm, matrix=matrix.to_4x4(), verts=bm.verts)
+        bm.normal_update()
+        direction, fallback = matrix @ direction, matrix @ fallback
     lineage = None
     if history_id:
         from . import history_references as references
@@ -262,6 +339,10 @@ def extrude(bm, faces, thickness=0.0, local_translate_z=0.0, offset=0.0, divisio
     levels = [{key: v for key, v in found.items() if v.is_valid} for found in levels]
     moved = moved_vertices(levels, vectors, unit)
     place(moved, thickness, local_translate_z, offset, **manip)
+    if world:       # back to mesh space; the move vectors too (``position`` is linear in them)
+        inv = matrix.inverted_safe()
+        bmesh.ops.transform(bm, matrix=inv.to_4x4(), verts=bm.verts)
+        moved = [(v, inv @ p0, *(inv @ vec for vec in vecs)) for v, p0, *vecs in moved]
     for f in bm.faces:
         f.select = False
     for e in bm.edges:
@@ -282,7 +363,26 @@ def extrude(bm, faces, thickness=0.0, local_translate_z=0.0, offset=0.0, divisio
     moved = [(bm.verts[i], *rest) for i, rest in moved_ids]
     bm.select_flush_mode()
     bm.normal_update()
+    harden_sides(caps, moved)
     return caps, moved
+
+
+SMOOTHING_ANGLE = 30.0     # polyExtrudeFace smoothingAngle default
+
+
+def harden_sides(caps, moved, angle=SMOOTHING_ANGLE):
+    """Maya's hardness of the extrusion's side faces: each of their edges is hard when its faces meet at
+    ``angle`` degrees or more, else soft (a plane's extruded faces get hard walls; golden 305_io_extrude_uvs).
+    Edges inside the caps keep theirs."""
+    cap_set = set(caps)
+    sides = {f for v, *_r in moved if v.is_valid for f in v.link_faces if f not in cap_set}
+    if not any(f.smooth for f in sides):
+        return
+    limit = math.radians(angle) - 1e-5
+    for e in {e for f in sides for e in f.edges}:
+        if len(e.link_faces) == 2:
+            f0, f1 = e.link_faces
+            e.smooth = f0.normal.angle(f1.normal, 0.0) < limit
 
 
 # --- Maya's numbering of the result (#149) ---------------------------------------------------------------
@@ -375,7 +475,7 @@ def maya_plan(bm, picked, divisions=1, together=True):
         side_faces = [[("o", F[fi][0])] + [("o", v) for v in reversed(F[fi][1:])] for fi in sel] + side_faces
     return {"verts": [("o", v) for v in range(len(bm.verts)) if v not in gone] + new_verts,
             "edges": [(("o", p[0]), ("o", p[1])) for i, p in enumerate(E) if i not in removed] + new_edges,
-            "faces": out_faces + side_faces, "div": div}
+            "faces": out_faces + side_faces, "div": div, "sides": len(out_faces), "together": together}
 
 
 def renumber(bm, plan, levels, src, caps, moved, lineage=None):
@@ -434,10 +534,52 @@ def renumber(bm, plan, levels, src, caps, moved, lineage=None):
     bm.verts.ensure_lookup_table()
     bm.edges.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
+    if not plan.get("together", True):      # faces apart: the side faces start at their lower first corner
+        _start_corners(bm, [None] * plan["sides"] + [elem[f[0]] for f in plan["faces"][plan["sides"]:]])
     return [bm.faces[i] for i in cap_ids], [(bm.verts[i], *rest) for i, rest in moved_ids]
+
+
+def _start_corners(bm, firsts):
+    """Face i starts at vertex ``firsts[i]`` (None: as it is; Maya's first corner; a side face of Keep Faces Together off came
+    out of ``extrude_discrete_faces`` one corner on). A face that doesn't is made again from that corner (face and
+    corner data kept, through a loose copy) and put back at its index."""
+    faces = list(bm.faces)
+    redo = [i for i, v in enumerate(firsts) if v is not None and faces[i].loops[0].vert is not v]
+    if not redo:
+        return
+    rank = {f: i for i, f in enumerate(faces)}
+    for i in redo:
+        f = faces[i]
+        vs = [lp.vert for lp in f.loops]
+        if firsts[i] not in vs:
+            continue
+        k = vs.index(firsts[i])
+        vs = vs[k:] + vs[:k]
+        ret = bmesh.ops.duplicate(bm, geom=[f])
+        dup = next(g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace))
+        vmap = ret["vert_map"]
+        src = {vmap[lp.vert]: lp for lp in dup.loops}
+        flags = (f.select, f.hide)
+        del rank[f]
+        bm.faces.remove(f)
+        g = bm.faces.new(vs, dup)
+        for lp in g.loops:
+            lp.copy_from(src[lp.vert])
+        g.select, g.hide = flags
+        rank[g] = i
+        bmesh.ops.delete(bm, geom=list(dup.verts), context='VERTS')
+    bm.faces.sort(key=lambda f: rank[f])
+    for seq in (bm.verts, bm.edges, bm.faces):     # the copies' vertices went last and are gone again
+        seq.index_update()
+        seq.ensure_lookup_table()
 
 
 def mesh_axes(ob):
     """Maya world X / Z in ``ob``'s mesh space (Maya takes ``localDirection`` in world space)."""
     m = ob.matrix_world.to_3x3().inverted_safe()
     return {"direction": m @ WORLD_X, "fallback": m @ MAYA_Z}
+
+
+def extrude_axes(ob):
+    """``mesh_axes`` plus the object's 3x3 matrix for ``extrude`` (world-space lengths on a scaled object)."""
+    return dict(mesh_axes(ob), matrix=ob.matrix_world.to_3x3())

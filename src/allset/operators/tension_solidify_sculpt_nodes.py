@@ -18,7 +18,7 @@ SLOT_COUNT = ".allset_tension_n"     # partners per vertex
 
 TENSION_INPUTS = (
     ("Rest", 'NodeSocketVector', None), ("Weight", 'NodeSocketFloat', 1.0), ("Envelope", 'NodeSocketFloat', 1.0),
-    ("Smoothing Iterations", 'NodeSocketInt', 10), ("Smoothing Step", 'NodeSocketFloat', 0.5),
+    ("Smoothing Iterations", 'NodeSocketInt', 10), ("Smoothing Step", 'NodeSocketFloat', 1.0),
     ("Inward Constraint", 'NodeSocketFloat', 0.0), ("Outward Constraint", 'NodeSocketFloat', 0.0),
     ("Squash Constraint", 'NodeSocketFloat', 1.0), ("Stretch Constraint", 'NodeSocketFloat', 1.0),
     ("Shear Strength", 'NodeSocketFloat', 0.0), ("Bend Strength", 'NodeSocketFloat', 0.0),

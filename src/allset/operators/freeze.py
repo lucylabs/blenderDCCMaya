@@ -188,6 +188,8 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=()):
         bake = ob.type in BAKE_TYPES and ob.data is not None
         full = bake or (ob.type in FREEZE_TYPES and plain_empty(ob))
         t, q, s = b_eff.decompose()
+        # the Channel Box values (the pivot, delta_location, left out) are identity: nothing for Maya to freeze
+        untouched = not moved and _is_identity(Matrix.Translation(-Vector(ob.delta_location)) @ ob.matrix_basis)
 
         if translate:
             ob.location = (0.0, 0.0, 0.0)
@@ -212,8 +214,9 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=()):
         if bake and not _is_identity(d):
             copies += bake_into_data(ob, d)
         w_new[ob] = frame @ b_new
-        if bake and (translate or rotate or scale):
-            # Maya: a transformGeometry node between the creation node and the shape (transformGeometry1, polyCube1)
+        if bake and (translate or rotate or scale) and not untouched:
+            # Maya: a transformGeometry node between the creation node and the shape (transformGeometry1, polyCube1);
+            # none when translate / rotate / scale were already 0 0 0 / 0 0 0 / 1 1 1
             from . import prim_history
             prim_history.note_node(ob, prim_history.next_node_name("transformGeometry"), "transformGeometry")
         if full and translate and rotate and scale:
@@ -311,7 +314,10 @@ def shift_pivot(ob, c):
     lin = ob.matrix_basis.to_3x3()
     ob.delta_location = Vector(ob.delta_location) + lin @ c
     if ob.type in BAKE_TYPES and ob.data is not None:
+        from . import prim_history
+        listed = prim_history.listed_node(ob)[1] is not None
         bake_into_data(ob, Matrix.Translation(-c))
+        prim_history.keep_listed(ob, listed)      # Maya: a pivot edit leaves polyCube1 in the history
     w_new = {ob: w_old[ob] @ Matrix.Translation(c)}
     for ch in ob.children:
         if ch.parent_type == 'OBJECT':

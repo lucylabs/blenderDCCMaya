@@ -157,6 +157,8 @@ def shape_of(ob):
     """Maya shape name under ``ob`` (its data, or a locator's), None for a plain transform."""
     if ob.data is not None:
         return ob.data.name
+    if _empty_shape(ob):
+        return f"{ob.name}Shape"          # a cluster / softMod handle's shape (operators/cluster_soft_mod.py)
     if not is_locator(ob):
         return None
     from ..operators import create
@@ -178,8 +180,19 @@ _OBJECT_SHAPE = {'MESH': "mesh", 'CAMERA': "camera", 'CURVE': "nurbsCurve", 'SUR
                  'LATTICE': "lattice"}
 
 
+def _empty_shape(ob):
+    """The Maya shape type an empty stands for besides a locator ('clusterHandle', 'softModHandle'), else None."""
+    try:
+        t = ob.get("allset_shape_type") if ob.data is None else None
+    except (AttributeError, TypeError):
+        return None
+    return t if isinstance(t, str) and t else None
+
+
 def shape_type(ob):
     """Maya node type of ``ob``'s shape ("mesh", "locator", "pointLight", ...), None without one."""
+    if _empty_shape(ob):
+        return _empty_shape(ob)
     if is_locator(ob):
         return "locator"
     if ob.type == 'LIGHT' and ob.data is not None:
@@ -1156,6 +1169,11 @@ __all__ += ["skinCluster", "skinPercent", "copySkinWeights", "cluster", "percent
 from . import cmds_poly_ops2 as _poly_ops2  # noqa: E402
 globals().update({_n: getattr(_poly_ops2, _n) for _n in _poly_ops2.__all__})
 __all__ += _poly_ops2.__all__
+# pointPosition, displaySmoothness, polyEditEdgeFlow, polyClean, polyRemesh, polyRetopo, xform -q on components
+from . import cmds_poly_ops3 as _poly_ops3  # noqa: E402
+globals().update({_n: getattr(_poly_ops3, _n) for _n in _poly_ops3.__all__})
+__all__ += [_n for _n in _poly_ops3.__all__ if _n not in __all__]
+_poly_ops3._extend_shim()
 # selection: select / ls extensions, polySelect, polyListComponentConversion (cmds_select_ops.py)
 from . import cmds_select_ops as _select_ops  # noqa: E402
 globals().update({_n: getattr(_select_ops, _n) for _n in _select_ops.__all__})
@@ -1188,6 +1206,38 @@ _material_ops._extend_shim()
 from . import cmds_nurbs_ops as _nurbs_ops  # noqa: E402
 globals().update({_n: getattr(_nurbs_ops, _n) for _n in _nurbs_ops.__all__})
 __all__ += [_n for _n in _nurbs_ops.__all__ if _n not in __all__]
+# Hypershade textures / utilities (shadingNode, connections, evaluation) (cmds_shading_nodes.py)
+from . import cmds_shading_nodes as _shading_nodes  # noqa: E402
+_shading_nodes._extend_shim()
+# Render Settings nodes defaultRenderGlobals / defaultResolution (cmds_render_globals.py)
+from . import cmds_render_globals as _render_globals  # noqa: E402
+_render_globals._extend_shim()
+# display attributes, hide / showHidden / toggle / polyOptions, ls -assemblies / -visible (cmds_display_ops.py)
+from . import cmds_display_ops as _display_ops  # noqa: E402
+globals().update({_n: getattr(_display_ops, _n) for _n in _display_ops.__all__})
+__all__ += [_n for _n in _display_ops.__all__ if _n not in __all__]
+_display_ops._extend_shim()
+# rig / animation additions: deformers (cmds_deform_ops2.py), animation layers, character sets, Graph Editor
+# commands (cmds_anim_ops2.py)
+from . import cmds_deform_ops2 as _deform_ops2  # noqa: E402
+from . import cmds_anim_ops2 as _anim_ops2  # noqa: E402
+from . import cmds_rig_ops2 as _rig_ops2  # noqa: E402   geometry / normal / tangent constraints
+for _mod in (_deform_ops2, _anim_ops2, _rig_ops2):
+    globals().update({_n: getattr(_mod, _n) for _n in _mod.__all__})
+    __all__ += [_n for _n in _mod.__all__ if _n not in __all__]
+    _mod._extend_shim()
+del _mod
+# NURBS curve / surface editing and creation commands, curve / surface queries (cmds_curve_ops.py)
+from . import cmds_curve_ops as _curve_ops  # noqa: E402
+globals().update({_n: getattr(_curve_ops, _n) for _n in _curve_ops.__all__})
+__all__ += [_n for _n in _curve_ops.__all__ if _n not in __all__]
+_curve_ops._extend_shim()
+# Spin Edge, Transform Component, Slide / Offset / Merge Edge, Cut, Transfer, Lock Normals, UV sets,
+# polySelectConstraint, polyInfo (cmds_poly_ops4.py)
+from . import cmds_poly_ops4 as _poly_ops4  # noqa: E402
+globals().update({_n: getattr(_poly_ops4, _n) for _n in _poly_ops4.__all__})
+__all__ += [_n for _n in _poly_ops4.__all__ if _n not in __all__]
+_poly_ops4._extend_shim()
 
 
 def _guarded(fn):

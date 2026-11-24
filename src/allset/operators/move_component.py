@@ -5,9 +5,9 @@ on the selected components, editable afterwards like the kit's extrusions (opera
 Like Maya: the node acts on the selected component type; its pivot is the centre of the selection's bounding box;
 its local frame has Z = the selection's normal (faces: the face normals, edges: the mean normal of their faces,
 vertices: the vertex normals) and X / Y = world X projected into that plane (the extrude manipulator's frame).
-Translate / Rotate / Scale act in world space about the pivot; Local Translate X / Y move along the local axes,
-Local Translate Z moves every vertex along its own normal (a vertex shared by several selected faces moves by the
-mean of their normals); Local Rotate / Local Scale act in the local frame about the pivot (faces and edges only,
+Translate / Rotate / Scale act in world space (Maya axes when Up Axis is Y) about the pivot; Local Translate X / Y
+move along the local axes, Local Translate Z moves every vertex along its own normal (a vertex shared by several
+selected faces moves by the mean of their normals); Local Rotate / Local Scale act in the local frame about the pivot (faces and edges only,
 like Maya's polyMoveVertex). Random scales each vertex's move by a random amount. The menu item leaves the mesh as it
 is and shows the manipulator (Local Translate / Local Scale handles; faces and edges also a rotate ring and a world /
 local switch, ui/extrude_manipulator.py), the In-View Editor and the node in Channel Box INPUTS. Order: local scale, local rotate,
@@ -22,7 +22,7 @@ import bpy
 from bpy.props import FloatProperty
 from mathutils import Euler, Matrix, Vector
 
-from .. import undo_steps
+from .. import axis_display, undo_steps
 from . import extrude, units
 
 AXES = ("x", "y", "z")
@@ -84,6 +84,14 @@ def _pieces(bm, component):
     return list(dirs), dirs, normal
 
 
+def maya_world():
+    """3x3 matrix taking Maya world axes to Blender world axes (columns: Maya X / Y / Z in Blender): the world
+    Translate / Rotate / Scale fields are Maya axes when Up Axis is Y (Maya Y = Blender Z, Maya Z = -Blender Y)."""
+    if not axis_display.on():
+        return Matrix.Identity(3)
+    return Matrix(((1.0, 0.0, 0.0), (0.0, 0.0, -1.0), (0.0, 1.0, 0.0)))
+
+
 def move(bm, component, params, unit=1.0, matrix=None, direction=extrude.WORLD_X, fallback=extrude.MAYA_Z):
     """Maya polyMoveFace / polyMoveEdge / polyMoveVertex on the selection of ``bm`` (``component`` 'FACE' / 'EDGE' /
     'VERTEX'). ``matrix`` = the object's world matrix; ``direction`` / ``fallback`` = world X / Maya Z in mesh
@@ -103,9 +111,10 @@ def move(bm, component, params, unit=1.0, matrix=None, direction=extrude.WORLD_X
     frame = Matrix((x, y, normal)).transposed()          # local -> mesh (columns X, Y, Z)
     local_rs = (frame @ Euler([g(f"local_rotate_{a}") * 3.141592653589793 / 180.0 for a in AXES], 'XYZ').to_matrix()
                 @ Matrix.Diagonal([g(f"local_scale_{a}") for a in AXES]) @ frame.transposed())
-    world_rs = (Euler([g(f"rotate_{a}") * 3.141592653589793 / 180.0 for a in AXES], 'XYZ').to_matrix()
-                @ Matrix.Diagonal([g(f"scale_{a}") for a in AXES]))
-    shift = Vector([g(f"translate_{a}") for a in AXES]) * unit
+    to_b = maya_world()
+    world_rs = (to_b @ Euler([g(f"rotate_{a}") * 3.141592653589793 / 180.0 for a in AXES], 'XYZ').to_matrix()
+                @ Matrix.Diagonal([g(f"scale_{a}") for a in AXES]) @ to_b.transposed())
+    shift = to_b @ Vector([g(f"translate_{a}") for a in AXES]) * unit
     lt_x, lt_y, lt_z = (g(f) * unit for f in LOCAL_T)
     rnd = g("random")
     for v in verts:

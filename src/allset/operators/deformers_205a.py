@@ -169,7 +169,7 @@ def _attr_input(md, name, attribute):
 
 DEFAULTS = {
     # Tension Options (default values)
-    'TENSION': {"iterations": 10, "step": 0.5, "pin_border": True, "relative": 0.0, "inward": 0.0, "outward": 0.0,
+    'TENSION': {"iterations": 10, "step": 1.0, "pin_border": True, "relative": 0.0, "inward": 0.0, "outward": 0.0,
                 "squash": 1.0, "stretch": 1.0, "shear": 0.0, "bend": 0.0},
     # Solidify Options (default values)
     'SOLIDIFY': {"attachment": "Borders", "stabilization": 0, "border_falloff": True, "falloff_iterations": 2},
@@ -249,6 +249,9 @@ def _sculpt(context, v):
     origin = deformers._link(context, bpy.data.objects.new(f"{name}StretchOrigin", None))
     origin.empty_display_type = 'PLAIN_AXES'
     origin.empty_display_size = 1.0
+    from .create import LOCATOR_PROP
+    origin[LOCATOR_PROP] = True                     # Maya: a locator (sculpt1StretchOriginShape)
+    sculptor["allset_shape_type"] = "implicitSphere"    # Maya's sphere shape (cmds_shim.shape_of)
     for e in (sculptor, origin):
         e.delta_scale = (u, u, u)                   # Maya units: Channel Box Scale 1 (like ffd1Lattice)
         e.location = centre
@@ -506,7 +509,7 @@ def _windows():
         # Tension Options: Create / Apply / Close
         Window("deform_tension", "Tension Options", "Create", (match, {"kind": 'TENSION'}), [
             F("iterations", "Smoothing iterations:", "int", 10, lo=0, hi=100),
-            F("step", "Smoothing step:", "float", 0.5, lo=0.0, hi=1.0),
+            F("step", "Smoothing step:", "float", 1.0, lo=0.0, hi=1.0),
             F("pin_border", "", "bool", True, text="Pin border vertices"),
             F("relative", "Relative:", "float", 0.0, lo=0.0, hi=1.0),
             F("inward", "Inward constraint:", "float", 0.0, lo=0.0, hi=1.0, heading="Constraints"),

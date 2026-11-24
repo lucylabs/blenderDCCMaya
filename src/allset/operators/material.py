@@ -1024,6 +1024,31 @@ class ALLSET_MT_assign_existing_material_rmb(ALLSET_MT_assign_existing_material)
     rmb = True
 
 
-classes = (ALLSET_OT_shelf_material, ALLSET_OT_assign_new_material, ALLSET_OT_assign_material,
+class ALLSET_OT_create_render_node(bpy.types.Operator):
+    """Maya Hypershade Create: a 2D texture with its place2dTexture wired like Maya's, or a utility node
+    (command_line/cmds_shading_nodes.py; the node is selected for the command line's getAttr / connectAttr)"""
+    bl_idname = "allset.create_render_node"
+    bl_label = "Create Render Node"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    node_type: StringProperty(name="Node Type", default="checker",
+                              description="Maya node type: file, checker, ramp, noise, place2dTexture, bump2d, "
+                                          "multiplyDivide, plusMinusAverage, reverse, condition, blendColors, clamp, "
+                                          "remapValue or setRange")
+
+    def execute(self, context):
+        from ..command_line import cmds_shim  # noqa: F401  (loads the shim and its node modules)
+        from ..command_line import cmds_nodes, cmds_shading_nodes
+        if self.node_type not in cmds_shading_nodes.TYPES:
+            self.report({'WARNING'}, f"Can't create a '{self.node_type}' node.")
+            return {'CANCELLED'}
+        group = cmds_shading_nodes.create_render_node(self.node_type)
+        cmds_nodes.select_nodes([group.name], keep_objects=True)
+        from .. import results
+        results.result(self, f"Created {group.name}")
+        return {'FINISHED'}
+
+
+classes = (ALLSET_OT_shelf_material, ALLSET_OT_create_render_node, ALLSET_OT_assign_new_material, ALLSET_OT_assign_material,
            ALLSET_OT_material_attributes, ALLSET_OT_convert_old_materials, ALLSET_MT_assign_favorite_material,
            ALLSET_MT_assign_existing_material, ALLSET_MT_assign_existing_material_rmb)

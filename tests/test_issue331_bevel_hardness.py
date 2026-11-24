@@ -98,3 +98,4 @@ def test_bevel_operator_leaves_the_strips_smooth():
     assert all(f.smooth for f in bm.faces)
     bm.free()
     assert ob.modifiers.get("Maya Normals") is not None
+

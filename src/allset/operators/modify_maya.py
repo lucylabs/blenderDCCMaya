@@ -44,6 +44,9 @@ def smooth_to_polygons(context, obs):
         if ob.data.shape_keys is not None:
             problems.append((ob.name, "Blender can't apply a subdivision to a mesh with shape keys"))
             continue
+        if _smooth_as_node(context, ob):
+            done.append(ob)
+            continue
         for name in (display.PREVIEW_SHADE_NAME, display.PREVIEW_MOD_NAME):
             mod = ob.modifiers.get(name)
             if mod is None:
@@ -60,6 +63,72 @@ def smooth_to_polygons(context, obs):
             del ob[display._WIRE_FLAG]
         done.append(ob)
     return done, problems
+
+
+def _smooth_as_node(context, ob):
+    """Maya converts the preview into a polySmoothFace node at the preview's level (Divisions 2 by default), so
+    a mesh whose only modifiers are the kit's display ones gets Mesh > Smooth (``poly_smooth.SMOOTH``: Maya's
+    vertex order and the INPUTS node) instead of the applied Subsurf. False (nothing changed) when other
+    modifiers (skinCluster, deformers, history) sit in the stack: those keep the in-place apply."""
+    from . import display, extrude, poly_smooth, units
+    if any(not display.is_preview(md) for md in ob.modifiers) or ob.mode != 'OBJECT':
+        return False
+    sub = display.preview_modifier(ob, create=False)
+    level = sub.levels
+    for name in (display.PREVIEW_SHADE_NAME, display.PREVIEW_MOD_NAME):
+        md = ob.modifiers.get(name)
+        if md is not None:
+            ob.modifiers.remove(md)
+    if ob.get(display._WIRE_FLAG):
+        ob.show_wire = False
+        del ob[display._WIRE_FLAG]
+    if level > 0:
+        extrude.record_object(context, ob, poly_smooth.SMOOTH, {"divisions": level}, units.maya_unit(context.scene))
+    return True
+
+
+# --- Convert > Instance to Object ---------------------------------------------------------------------------
+
+def instance_to_object(context, obs):
+    """Each object of ``obs`` that shares its data with another object (Maya: an instanced shape) gets its own copy
+    of it, under the same name base; a collection instance is made real (Blender's instancer). Returns the objects
+    changed."""
+    done = []
+    for ob in obs:
+        if ob.instance_type == 'COLLECTION' and ob.instance_collection is not None:
+            with context.temp_override(selected_objects=[ob], active_object=ob, object=ob):
+                bpy.ops.object.duplicates_make_real()
+            done.append(ob)
+        elif ob.data is not None and ob.data.users > 1:
+            from ..command_line.cmds_shim import shape_name_for
+            from . import prim_history
+            ob.data = ob.data.copy()
+            ob.data.name = shape_name_for(ob.name)      # Blender names are unique: c_inst -> c_instShape
+            if prim_history.KEY in ob.data:            # Maya's copy has no history
+                del ob.data[prim_history.KEY]
+            done.append(ob)
+    return done
+
+
+@undo_steps.no_redo_panel
+class ALLSET_OT_instance_to_object(bpy.types.Operator):
+    """Give the selected instances their own copy of the shape, so editing the original no longer changes them
+    (Maya Modify > Convert > Instance to Object)"""
+    bl_idname = "allset.instance_to_object"
+    bl_label = "Instance to Object"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == 'OBJECT' and bool(context.selected_objects)
+
+    def execute(self, context):
+        done = instance_to_object(context, list(context.selected_objects))
+        if not done:
+            self.report({'WARNING'}, "No instances selected.")
+            return {'CANCELLED'}
+        results.result(self, " ".join(ob.name for ob in done))
+        return {'FINISHED'}
 
 
 @undo_steps.no_redo_panel
@@ -734,7 +803,8 @@ class ALLSET_OT_reorder_rotation(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = (ALLSET_OT_smooth_to_polygons, ALLSET_OT_displacement_to_polygons, ALLSET_OT_default_manip, ALLSET_OT_show_manipulator,
+classes = (ALLSET_OT_smooth_to_polygons, ALLSET_OT_instance_to_object, ALLSET_OT_displacement_to_polygons,
+           ALLSET_OT_default_manip, ALLSET_OT_show_manipulator,
            ALLSET_OT_align_to_lead, ALLSET_OT_align_tool, ALLSET_OT_position_along_curve, ALLSET_OT_geometry_to_bbox,
            ALLSET_PG_evaluate_nodes, ALLSET_OT_evaluate_all, ALLSET_OT_reorder_rotation)
 
