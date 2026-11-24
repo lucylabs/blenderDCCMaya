@@ -52,7 +52,13 @@ _MESH = {
     "displayTriangles": ("bool", False), "displayUVs": ("bool", False), "uvSize": ("float", 4.0),
     "displayMapBorders": ("bool", False), "displayInvisibleFaces": ("bool", False), "displayColors": ("bool", False),
     "useSmoothPreviewForRender": ("bool", True), "renderSmoothLevel": ("long", 2),
+    "materialBlend": ("long", 0), "displayColorChannel": ("string", "Diffuse"), "displayItemNumbers": ("long", 0),
+    "displayNonPlanar": ("bool", False), "vertexBackfaceCulling": ("bool", True), "displayTangent": ("bool", False),
 }
+# Mesh Display > Material Blend Setting / Color Material Channel (polyOptions -materialBlend / -colorMaterialChannel)
+_MATERIAL_BLEND = ("overwrite", "add", "subtract", "multiply", "divide", "average", "modulate2x")
+_COLOR_CHANNEL = {"none": "None", "ambient": "Ambient", "ambientdiffuse": "Ambient+Diffuse", "diffuse": "Diffuse",
+                  "specular": "Specular", "emission": "Emission"}
 
 
 def _cast(kind, v):
@@ -62,6 +68,8 @@ def _cast(kind, v):
         return int(v)
     if kind == "float":
         return float(v)
+    if kind == "string":
+        return str(v)
     return tuple(float(x) for x in v)
 
 
@@ -385,14 +393,25 @@ def polyOptions(*args, **kwargs):
     for long, short in (("global", "gl"), ("activeObjects", "ao"), ("newPolymesh", "np"), ("relative", "r"),
                         ("backCulling", "bc"), ("fullBack", "fb"), ("hardBack", "hb"), ("wireBackCulling", "wbc"),
                         ("displayItemNumbers", "din"), ("displayGeometry", "dg"), ("displayCreaseEdge", "dce"),
-                        ("displayCreaseVertex", "dcv"), ("displayWarp", "dw"), ("materialBlend", "mb")):
+                        ("displayCreaseVertex", "dcv"), ("displayWarp", "dw")):
         f.get(long, short)
+    blend = f.get("materialBlend", "mb")
+    channel = f.get("colorMaterialChannel", "cm")
     show_normal = f.get("displayNormal", "dn")
     normal_type = None
     for long, short, code in _NORMAL_TYPES:
         if f.get(long, short, False):
             normal_type = code
     sets = []
+    if blend is not None and blend is not True:
+        if str(blend).lower() not in _MATERIAL_BLEND:
+            raise RuntimeError(f"polyOptions: -materialBlend is one of {', '.join(_MATERIAL_BLEND)}")
+        sets.append(("materialBlend", int, _MATERIAL_BLEND.index(str(blend).lower())))
+    if channel is not None and channel is not True:
+        key = str(channel).lower().replace("+", "")
+        if key not in _COLOR_CHANNEL:
+            raise RuntimeError(f"polyOptions: -colorMaterialChannel is one of {', '.join(_COLOR_CHANNEL)}")
+        sets.append(("displayColorChannel", str, _COLOR_CHANNEL[key]))
     for long, short, attr, cast in _POLY_OPTION_ATTRS:
         v = f.get(long, short)
         if v is not None:

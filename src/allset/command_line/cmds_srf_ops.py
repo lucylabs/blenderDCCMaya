@@ -518,14 +518,16 @@ def globalStitch(*args, **kwargs):
 
 def stitchSurfacePoints(*args, **kwargs):
     """``stitchSurfacePoints srfA.cv[i][j] srfB.cv[k][l]``: Surfaces > Stitch > Stitch Surface Points: the CVs move
-    to their average (``-ew 0``: weighted by ``-w0`` / ``-w1``); the surfaces' shapes are renamed
-    <shape>stitchedSurfaceN (Maya's new shapes). Returns [shapes..., avgNurbsSurfacePointsN, stitchSrfN ...]."""
+    to their average (``-ew 0``: weighted by ``-w0`` / ``-w1``); ``-rpo 1`` keeps the surfaces' names (returns the
+    transforms), else their shapes are renamed <shape>stitchedSurfaceN (Maya's new shapes). Returns
+    [surfaces..., avgNurbsSurfacePointsN, stitchSrfN ...]."""
     f = _Flags("stitchSurfacePoints", kwargs)
     ch, _name = _common(f)
     ew = bool(f.get("equalWeight", "ew", True))
     w0, w1 = float(f.get("weight0", "wt0", 0.5)), float(f.get("weight1", "wt1", 0.5))
+    rpo = bool(f.get("replaceOriginal", "rpo", False))
     _pop(f, ("cascade", "c"), ("keepG0Continuity", "kg0"), ("keepG1Continuity", "kg1"), ("fixBoundary", "fb"),
-         ("toggleTolerance", "tt"), ("bias", "b"), ("replaceOriginal", "rpo"))
+         ("toggleTolerance", "tt"), ("bias", "b"))
     f.done()
     _shim._view_layer()
     items = _cops._items(args)
@@ -554,6 +556,9 @@ def stitchSurfacePoints(*args, **kwargs):
         _set_surface(ob, s)
     out = []
     for name, (ob, _s) in surfs.items():
+        if rpo:
+            out.append(ob.name)
+            continue
         base = f"{_shape(ob)}stitchedSurface"
         taken = {d.name for d in bpy.data.curves if d is not ob.data}
         ob.data.name = f"{base}{_number(base, taken)}"
@@ -561,6 +566,7 @@ def stitchSurfacePoints(*args, **kwargs):
     _shim._view_layer()
     if ch:
         out.append(_cops._node("avgNurbsSurfacePoints"))
+        _cops._node("stitchSrf")    # Maya makes one more stitchSrf first (left unconnected): stitchSrf2 ... returned
         out += [_cops._node("stitchSrf") for _ in surfs]
     return out
 

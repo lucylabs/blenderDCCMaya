@@ -1084,6 +1084,8 @@ def Fire(*args, **kwargs):
     _shim.aimConstraint(loc_dir, loc_ori, aimVector=(0, 1, 0), upVector=(1, 0, 0), worldUpVector=(1, 0, 0))
     grp = _shim.group(loc_dir, loc_ori, tex)
     grp = grp[0] if isinstance(grp, (list, tuple)) else grp
+    # Maya's Fire leaves the rig group's pivot at this fixed point whatever the burning object (p64_fire_pivot).
+    _shim.xform(grp, objectSpace=True, pivots=(-0.125, 119.0 / 480.0 - 0.625, -0.25))
     _shim.setAttr(grp + ".visibility", False)
     part[dyn.DYN_ATTRS] = {"fireDirection": loc_dir, "fireOrientation": loc_ori, "fireTexture": tex}
     _shim._view_layer()

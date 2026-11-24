@@ -1441,6 +1441,21 @@ globals().update({_n: getattr(_dyn_ops, _n) for _n in _dyn_ops.__all__})
 __all__ += [_n for _n in _dyn_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _dyn_ops.MEL_PROCS
 
+# parity round 10b: Modify > Convert > Displacement to Polygons (cmds_r10b_ops.py)
+from . import cmds_r10b_ops as _r10b_ops  # noqa: E402
+_r10b_ops._extend_shim()
+globals().update({_n: getattr(_r10b_ops, _n) for _n in _r10b_ops.__all__})
+__all__ += [_n for _n in _r10b_ops.__all__ if _n not in __all__]
+
+# parity coverage batch 12: Hypershade utility / texture nodes, Display NURBS / transform / lattice toggles, Per
+# Camera Visibility, Delete / Select All by Type, time warp, IK handle snap, Assign Favorite Material
+# (cmds_cov12_ops.py)
+from . import cmds_cov12_ops as _cov12_ops  # noqa: E402
+_cov12_ops._extend_shim()
+globals().update({_n: getattr(_cov12_ops, _n) for _n in _cov12_ops.__all__})
+__all__ += [_n for _n in _cov12_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov12_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

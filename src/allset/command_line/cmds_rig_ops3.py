@@ -241,12 +241,13 @@ def insertJoint(*args, **kwargs):
     if len(names) != 1:
         raise RuntimeError("insertJoint: name one joint")
     arm, bone = _hit(names[0], "insertJoint")
+    bname = bone.name           # the Bone is rebuilt when edit mode ends: keep its name, not the reference
     turns = _turns(arm)
     with _edit(arm) as ebs:
-        frames = _frames(ebs, {bone.name, *(c.name for c in ebs[bone.name].children)})
-        new, more = skeleton_menu.insert_joint(arm, bone.name)
+        frames = _frames(ebs, {bname, *(c.name for c in ebs[bname].children)})
+        new, more = skeleton_menu.insert_joint(arm, bname)
         frames.update(more)
-    _keep_orients(arm, turns, {new: turns[bone.name]})
+    _keep_orients(arm, turns, {new: turns[bname]})
     _finish(arm, frames)
     _shim.select(new, replace=True)
     return new

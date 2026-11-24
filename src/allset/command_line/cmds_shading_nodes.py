@@ -39,8 +39,10 @@ TAG = "allset_sn"                  # node in a material tree: the Maya node (gro
 AUX = "allset_sn_aux"              # helper node in a material tree (attribute conversion)
 
 F, B, I, S, V2, V3 = "float", "bool", "long", "string", "float2", "float3"
-TEXTURE, UTILITY = "texture", "utility"
-LISTS = {TEXTURE: ("defaultTextureList1", "textures"), UTILITY: ("defaultRenderUtilityList1", "utilities")}
+TEXTURE, UTILITY, SHADER = "texture", "utility", "shader"
+LISTS = {TEXTURE: ("defaultTextureList1", "textures"), UTILITY: ("defaultRenderUtilityList1", "utilities"),
+         SHADER: ("defaultShaderList1", "shaders")}
+LIST_BASE = {SHADER: 6}            # defaultShaderList1.shaders[0-5]: the default materials of a new scene (p67)
 
 
 def _c(base, suffixes):
@@ -397,6 +399,13 @@ TYPES.update({
                              _row("gain", F, 0.5), _row("frequencyRatio", F, 2.0), _row("noiseType", I, 0),
                              _row("threshold", F, 0.0)]),
 })
+# --- round 10b: displacementShader (shadingNode -asShader; attributes, short names and defaults from p67_disp_shader):
+# its ``displacement`` is both the input a texture feeds and the plug a shading group's displacementShader reads ---
+TYPES["displacementShader"] = {"cat": SHADER, "in": [
+    _row("displacementMode", I, 0), _row("displacement", F, 0.0), _xyz("vectorDisplacement"), _row("scale", F, 1.0),
+    _row("vectorEncoding", I, 0), _row("vectorSpace", I, 1), _row("yIsUp", B, True), _xyz("tangent")], "out": [],
+    "short": {"dm": "displacementMode", "d": "displacement", "vd": "vectorDisplacement", "scl": "scale",
+              "ve": "vectorEncoding", "vs": "vectorSpace", "yup": "yIsUp", "tan": "tangent"}}
 TEXTURE_TYPES = tuple(t for t, s in TYPES.items() if s["cat"] == TEXTURE)
 TEXTURE_3D = tuple(t for t, s in TYPES.items() if s.get("dim") == 3)
 _FILE_TYPES = ("file", "movie", "psdFileTex")
@@ -1356,8 +1365,55 @@ def involved(plugs):
     return False
 
 
+SG_DISP_PROP = "allset_sn_sg_disp"   # scene: {shading group: "displacementShader node.displacement" feeding it}
+
+
+def _sg_names():
+    from ..operators import material
+    from .cmds_uv_ops import _groups
+    return set(_groups()) | {material.shading_group_name(m) for m in bpy.data.materials if not m.is_grease_pencil}
+
+
+def _connect_sg_displacement(src_text, dst_text, force):
+    """``connectAttr disp.displacement blinn1SG.displacementShader``: stored per shading group (read by
+    ``displacement_source``); Maya's message, or None when ``dst_text`` isn't a shading group's displacementShader."""
+    node, attr = _nodes.split_plug(dst_text)
+    if attr not in ("displacementShader", "ds") or node not in _sg_names():
+        return None
+    snode, sattr = _nodes.split_plug(src_text)
+    group = group_of(snode)
+    plug = resolve(type_of(group), sattr) if group is not None and sattr else None
+    if plug is None or plug.compound:
+        raise RuntimeError(f"connectAttr: The attribute '{src_text}' cannot be connected to '{node}.{attr}'.")
+    store = _dict(bpy.context.scene, SG_DISP_PROP)
+    if node in store and not force:
+        raise RuntimeError(f"connectAttr: The destination attribute '{node}.displacementShader' is already "
+                           f"connected.")
+    store[node] = f"{group.name}.{plug.name}"
+    _put(bpy.context.scene, SG_DISP_PROP, store)
+    return f"Connected {store[node]} to {node}.displacementShader."
+
+
+def displacement_source(mat):
+    """(displacement node group, its plug) feeding the displacementShader of ``mat``'s shading group, or None."""
+    from ..operators import material
+    from .cmds_uv_ops import _groups
+    store = _dict(bpy.context.scene, SG_DISP_PROP)
+    names = [sg for sg, m in _groups().items() if m == mat.name] + [material.shading_group_name(mat)]
+    for sg in names:
+        if sg in store:
+            node, attr = _nodes.split_plug(store[sg])
+            group = group_of(node)
+            if group is not None:
+                return group, attr
+    return None
+
+
 def connect(src_text, dst_text, force=False):
     """connectAttr between shading nodes, a shading node and a material, or a shading node and an object."""
+    done = _connect_sg_displacement(src_text, dst_text, force)
+    if done is not None:
+        return done
     placed = _placement(src_text, dst_text)
     if placed is not None:
         group, conns = placed
@@ -1547,7 +1603,7 @@ def node_connections(name, source=True, destination=True):
     if destination and plug is None and list_entry(group) is not None:
         cat, index = list_entry(group)
         lst, field = LISTS[cat]
-        pairs.append(("message", f"{lst}.{field}[{int(index)}]"))
+        pairs.append(("message", f"{lst}.{field}[{int(index) + LIST_BASE.get(cat, 0)}]"))
     rows = []
     if source:
         for d, s in _dict(group, IN_PROP).items():

@@ -397,6 +397,12 @@ def _wrap_camera(old):
         ob = _shim._object(out[0])
         base = str(name)
         taken = {o.name for o in bpy.data.objects if o is not ob} | set(_shim.DEFAULT_CAMERAS)
+        if base[-1:].isdigit() and base not in taken:
+            # a name ending in a number is kept as given; the shape is numbered from 1 (cam2 / cam2Shape1, p1919)
+            _shim.set_name(ob, base, shape=False)
+            if ob.data is not None:
+                ob.data.name = f"{base}Shape1"
+            return [ob.name, _shim.shape_of(ob)]
         n = naming.next_number(base, taken)
         _shim.set_name(ob, f"{base}{n}", shape=False)
         if ob.data is not None:

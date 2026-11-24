@@ -221,6 +221,8 @@ def _rename(pairs, name):
         return None
     from ..operators import deformers
     old = pairs[0][1].name
+    if str(name) == old:            # -n wire1 on the node that is already wire1 (not wire2)
+        return old
     new = _unique_modifier_name(str(name))
     for ob, md in pairs:
         base = deformers.base_of(md)
