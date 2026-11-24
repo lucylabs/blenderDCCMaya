@@ -86,6 +86,8 @@ def _parent_matrix(owner, depsgraph):
 def _input_matrix(h):
     inp = h.get(INPUT)
     if isinstance(inp, bpy.types.Object):
+        if inp.parent is not None and inp.parent == h.get(GEOM):
+            return np.array(inp.matrix_local, dtype=np.float64)     # parented under the geometry (Maya)
         return np.array(inp.matrix_world, dtype=np.float64)
     flat = h.get(INPUT_MATRIX)
     if flat is not None and len(flat) == 16:

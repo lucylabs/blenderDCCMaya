@@ -208,25 +208,31 @@ def shrink_wrap_edit(context, action):
     surfaces = [o for o in context.selected_objects if o is not target and o.type in deformers._DEFORMABLE]
     if action in ("SET_TARGET", "ADD_SURFACES") and (target is None or target.type != 'MESH' or not surfaces):
         raise RuntimeError(SW_MSG_SET if action == "SET_TARGET" else SW_MSG_ADD)
+    from . import maya_deform_nodes as mdn
     n = 0
     if action == "SET_TARGET":
         for ob in surfaces:
             for md in _shrinkwraps(ob):
-                md.target = target
+                mdn.set_target(md, target)
                 n += 1
     elif action == "REMOVE_TARGET":
         for ob in surfaces + ([target] if target is not None else []):
             for md in _shrinkwraps(ob):
-                if md.target is not None:
-                    md.target = None
+                if mdn.target_of(md) is not None:
+                    mdn.set_target(md, None)
                     n += 1
     elif action == "ADD_SURFACES":
         # the node = a kit shrinkWrap that already wraps onto the target (its settings travel with it)
-        model = next((md for o in context.scene.objects for md in _shrinkwraps(o) if md.target == target), None)
+        model = next((md for o in context.scene.objects for md in _shrinkwraps(o) if mdn.target_of(md) == target),
+                     None)
         if model is None:
             raise RuntimeError(f"No shrinkwrap deformer is associated with surface {target.name}.")
         for ob in surfaces:
             if any(md.name == model.name for md in ob.modifiers):
+                continue
+            if model.type == 'NODES':
+                mdn.copy_shrink_wrap(model, ob, deformers._weights(ob, model.name, None))
+                n += 1
                 continue
             md = deformers._add(ob, model.name, 'SHRINKWRAP', None)
             for key in ("target", "wrap_method", "wrap_mode", "use_positive_direction", "use_negative_direction",
@@ -237,8 +243,9 @@ def shrink_wrap_edit(context, action):
         names = {md.name for md in _shrinkwraps(target)} if target is not None else set()
         for ob in surfaces:
             for md in _shrinkwraps(ob):
-                if md.target == target or md.name in names:
-                    vg = ob.vertex_groups.get(md.vertex_group) if md.vertex_group else None
+                if mdn.target_of(md) == target or md.name in names:
+                    group = deformers.weight_group(md)
+                    vg = ob.vertex_groups.get(group) if group else None
                     ob.modifiers.remove(md)
                     if vg is not None:
                         ob.vertex_groups.remove(vg)

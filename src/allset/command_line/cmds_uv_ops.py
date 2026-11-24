@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """maya.cmds look-alike: UV commands run through the kit's UV menu operators (what the menu item gives):
 polyMapCut, polyMapSewMove, polyCylindricalProjection, polySphericalProjection, polyNormalizeUV, polyLayoutUV,
-u3dLayout, u3dUnfold, u3dOptimize, polyOptUvs, polyEditUV, polyMoveUV; and material assignment:
+u3dLayout, u3dUnfold, u3dOptimize, polyOptUvs, polyEditUV, polyMoveUV, polyFlipUV, polyStraightenUVBorder,
+polyPinUV, unfold (legacy), polyEvaluate -boundingBoxComponent2d / -boundingBox2d; and material assignment:
 ``sets -e -forceElement``, ``sets -renderable -noSurfaceShader -empty`` (a shading group), ``hyperShade -assign``.
 
 UV components: ``pCube1.map[4]`` is Maya's UV id. Blender keeps one UV per face corner; the kit numbers Maya's UVs as
-the distinct (vertex, UV position) pairs, by vertex id then first corner (a fresh plane: map id = vertex id). UV
+the distinct (vertex, UV position) pairs in ``uv_modify.maya_order``: a primitive's UVs by vertex id (a fresh plane /
+cube: map id = vertex id), seam UVs after them, UVs made by a projection last in face-corner order (Maya numbers them
+anew). UV
 commands that edit UVs in place (polyEditUV, u3dLayout / Unfold / Optimize) leave one polyTweakUVN node, reused while
 it is the newest, like Maya; the others leave their own node (polyMapCutN ...)."""
 
@@ -13,6 +16,7 @@ import json
 import math
 from contextlib import contextmanager
 
+import bmesh
 import bpy
 from mathutils import Vector
 
@@ -325,8 +329,8 @@ def polyOptUvs(*args, **kwargs):
 # --- polyEditUV ---------------------------------------------------------------------------------------------------
 
 def uv_points(me, uv_layer=None):
-    """Maya UV ids of mesh ``me``: [[loop index, ...] per UV], the distinct (vertex, UV position) pairs ordered by
-    vertex id then first corner."""
+    """Maya UV ids of mesh ``me``: [[loop index, ...] per UV], the distinct (vertex, UV position) pairs in
+    ``uv_modify.maya_order`` (the numbering polyListComponentConversion -toUV gives)."""
     layer = uv_layer or me.uv_layers.active
     if layer is None:
         return []
@@ -337,8 +341,18 @@ def uv_points(me, uv_layer=None):
             uv = layer.data[li].uv
             key = (v, round(uv[0], 6), round(uv[1], 6))
             groups.setdefault(key, []).append(li)
-    keys = sorted(groups, key=lambda k: (k[0], groups[k][0]))
-    return [groups[k] for k in keys]
+    from ..operators.uv_modify import PROJECTED, maya_order
+    loops = me.loops
+    attr = me.attributes.get(PROJECTED)
+    projected = None
+    if attr is not None and attr.domain == 'FACE':
+        face_of = [0] * len(me.loops)
+        for p in me.polygons:
+            for li in p.loop_indices:
+                face_of[li] = p.index
+        flags = [d.value for d in attr.data]
+        projected = (lambda li: flags[face_of[li]])
+    return maya_order(sorted(groups.values(), key=lambda ls: ls[0]), lambda li: loops[li].vertex_index, projected)
 
 
 def _uv_targets(cmd, args):
@@ -432,6 +446,37 @@ def polyEditUV(*args, **kwargs):
     return None
 
 
+def polyEvaluate(*args, **kwargs):
+    """``polyEvaluate`` with Maya's UV bounding boxes on top of the counts (cmds_poly.polyEvaluate):
+    ``-boundingBoxComponent2d`` of the named UVs / faces, ``-boundingBox2d`` of every UV, as ((umin, umax),
+    (vmin, vmax))."""
+    from . import cmds_poly
+    kw = dict(kwargs)
+    bc2 = any(kw.pop(k, False) for k in ("boundingBoxComponent2d", "bc2"))
+    b2 = any(kw.pop(k, False) for k in ("boundingBox2d", "b2"))
+    if not (bc2 or b2):
+        return cmds_poly.polyEvaluate(*args, **kwargs)
+    f = _Flags("polyEvaluate", kw)
+    f.get("accurateEvaluation", "ae", False)
+    f.done()
+    found = _uv_targets("polyEvaluate", args)
+    us, vs = [], []
+    for ob, ids in found.items():
+        if ob.mode == 'EDIT':
+            ob.update_from_editmode()
+        layer = ob.data.uv_layers.active
+        if layer is None:
+            continue
+        pts = uv_points(ob.data)
+        for i in (range(len(pts)) if (ids is None or b2) else ids):
+            p = layer.data[pts[i][0]].uv
+            us.append(p[0])
+            vs.append(p[1])
+    if not us:
+        raise RuntimeError("polyEvaluate: no UVs to measure")
+    return ((min(us), max(us)), (min(vs), max(vs)))
+
+
 def polyMoveUV(*args, **kwargs):
     """``polyMoveUV pCube1.f[2:3] -tu 0.25 -tv -0.1 -ra 15 -pvu 0.5 -pvv 0.5`` = the UVs (of the faces: every UV they
     use, shared with neighbours too) scaled (-scaleU -scaleV) and turned (-rotationAngle, degrees counter-clockwise)
@@ -478,6 +523,259 @@ def polyMoveUV(*args, **kwargs):
             if node is not None:
                 out.append(node)
     return out
+
+
+def polyFlipUV(*args, **kwargs):
+    """``polyFlipUV pCube1.f[1] -ft 0 -local`` = UV Toolkit Flip U / V on the faces' UVs (-flipType 0 U / 1 V):
+    -local about the centre of their UV bounding box, else about (-pivotU, -pivotV) (0, 0 unless -usePivot gives
+    them). Only the named faces' corners change (a face flipped alone gets UVs of its own, like Maya); returns
+    [polyFlipUVN]."""
+    f = _Flags("polyFlipUV", kwargs)
+    ft = int(f.get("flipType", "ft", 0))
+    local = f.get("local", "l", False)
+    pu = float(f.get("pivotU", "pu", 0.0))
+    pv = float(f.get("pivotV", "pv", 0.0))
+    up = f.get("usePivot", "up", False)
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyFlipUV", (("uvSetName", "uvs", None), ("worldSpace", "ws", None), *_CACHE))
+    f.done()
+    if ft not in (0, 1):
+        raise RuntimeError(f"polyFlipUV: -flipType {ft} is not 0 (U) or 1 (V)")
+    found = targets("polyFlipUV", args, "f")
+    if not found:
+        raise RuntimeError("polyFlipUV: no mesh or faces given or selected")
+    context = bpy.context
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    out = []
+    with _history(context, ch):
+        for ob, ids in found.items():
+            me = ob.data
+            layer = me.uv_layers.active
+            if layer is None:
+                raise RuntimeError(f"polyFlipUV: {ob.name} has no UVs")
+            before = inputs(ob)
+            polys = me.polygons if ids is None else [me.polygons[i] for i in sorted(set(ids))]
+            loops = [li for p in polys for li in p.loop_indices]
+            if local and not up and loops:
+                vals = [layer.data[li].uv[ft] for li in loops]
+                c = (min(vals) + max(vals)) / 2
+            else:
+                c = (pu, pv)[ft]
+            for li in loops:
+                p = Vector(layer.data[li].uv)
+                p[ft] = 2 * c - p[ft]
+                layer.data[li].uv = p
+            me.update()
+            node = finish(context, ob, before, "polyFlipUV", ch)
+            if node is not None:
+                out.append(node)
+    _shim._select_only(list(found))
+    return out
+
+
+def polyStraightenUVBorder(*args, **kwargs):
+    """``polyStraightenUVBorder pPlane1.map[1:3] -c 0 -pl 1 -bo 0`` = UV Toolkit Straighten Border on the named border
+    UVs (runs joined across -gapTolerance unselected UVs, default 5; a run closing the whole border stays, like
+    Maya); only -curvature 0, -preserveLength 1, -blendOriginal 0 (the defaults). Returns
+    [polyStraightenUVBorderN]."""
+    import bmesh
+    from ..operators import uv_modify
+    f = _Flags("polyStraightenUVBorder", kwargs)
+    c = float(f.get("curvature", "c", 0.0))
+    pl = float(f.get("preserveLength", "pl", 1.0))
+    bo = float(f.get("blendOriginal", "bo", 0.0))
+    gap = int(f.get("gapTolerance", "gt", uv_modify.GAP_TOLERANCE))
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyStraightenUVBorder", (("uvSetName", "uvs", None), *_CACHE))
+    f.done()
+    if c != 0.0 or pl != 1.0 or bo != 0.0:
+        raise RuntimeError("polyStraightenUVBorder: only -curvature 0 -preserveLength 1 -blendOriginal 0 are supported")
+    found = _uv_targets("polyStraightenUVBorder", args)
+    context = bpy.context
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    out = []
+    with _history(context, ch):
+        for ob, ids in found.items():
+            before = inputs(ob)
+            bm = bmesh.new()
+            try:
+                bm.from_mesh(ob.data)
+                uv = bm.loops.layers.uv.active
+                if uv is None:
+                    raise RuntimeError(f"polyStraightenUVBorder: {ob.name} has no UVs")
+                uv_modify._index_loops(bm)
+                pts, where = uv_modify.all_points(bm, uv)
+                chosen = set(range(len(pts)) if ids is None else ids)
+                for g in uv_modify.shells(bm, uv):
+                    for cyc in uv_modify.border_cycles(g, uv, where):
+                        uv_modify.straighten(cyc, uv_modify.straighten_chains(cyc, chosen, gap), pts, uv)
+                bm.to_mesh(ob.data)
+            finally:
+                bm.free()
+            ob.data.update()
+            node = finish(context, ob, before, "polyStraightenUVBorder", ch)
+            if node is not None:
+                out.append(node)
+    return out
+
+
+def pinned(me):
+    """Face-corner indices of ``me`` whose UV is pinned (Blender's per-corner UV pins)."""
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(me)
+        uv = bm.loops.layers.uv.active
+        out, li = [], 0
+        for face in bm.faces:
+            for loop in face.loops:
+                if uv is not None and loop[uv].pin_uv:
+                    out.append(li)
+                li += 1
+        return out
+    finally:
+        bm.free()
+
+
+def polyPinUV(*args, **kwargs):
+    """``polyPinUV pPlane1.map[0] pPlane1.map[4] -value 1 1`` = UV Toolkit Pin: -operation 0 sets the named UVs'
+    pins (-value per UV, the last one repeats; -unpinned = 0), 1 unpins every UV of the meshes, 2 inverts the
+    named UVs' pins. Blender keeps a pin per face corner: every corner of the UV. Returns [polyPinUVN]."""
+    f = _Flags("polyPinUV", kwargs)
+    values = f.get("value", "v", None)
+    op = int(f.get("operation", "op", 0))
+    unpinned = f.get("unpinned", "unp", False)
+    ch = f.get("createHistory", "ch", True)
+    _ignored(f, "polyPinUV", (("uvSetName", "uvs", None), *_CACHE))
+    f.done()
+    if op not in (0, 1, 2):
+        raise RuntimeError(f"polyPinUV: -operation {op} is not 0 (set), 1 (unpin all) or 2 (invert)")
+    if values is None:
+        values = [1.0]
+    elif not isinstance(values, (list, tuple)):
+        values = [values]
+    values = [0.0 if unpinned else float(x) for x in values] or [1.0]
+    found = _uv_targets("polyPinUV", args)
+    context = bpy.context
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    out = []
+    with _history(context, ch):
+        for ob, ids in found.items():
+            me = ob.data
+            layer = me.uv_layers.active
+            if layer is None:
+                raise RuntimeError(f"polyPinUV: {ob.name} has no UVs")
+            before = inputs(ob)
+            pts = uv_points(me)
+            want = {}
+            if op != 1:
+                for n, i in enumerate(range(len(pts)) if ids is None else ids):
+                    for li in pts[i]:
+                        want[li] = values[min(n, len(values) - 1)] > 0.5
+            bm = bmesh.new()       # pins through BMesh: Blender makes the pin attribute on demand
+            try:
+                bm.from_mesh(me)
+                uv = bm.loops.layers.uv.active
+                li = 0
+                for face in bm.faces:
+                    for loop in face.loops:
+                        if op == 1:
+                            loop[uv].pin_uv = False
+                        elif li in want:
+                            loop[uv].pin_uv = (not loop[uv].pin_uv) if op == 2 else want[li]
+                        li += 1
+                bm.to_mesh(me)
+            finally:
+                bm.free()
+            me.update()
+            node = finish(context, ob, before, "polyPinUV", ch)
+            if node is not None:
+                out.append(node)
+    return out
+
+
+def _legacy_unfold(ob, ids, pin_border, pin_selected):
+    """Maya's legacy Unfold on the shells of UVs ``ids`` (None = all) of ``ob``: the free UVs settle where each is
+    the average of its neighbours, weighted by the square root of the 3D edge length (fits Maya's result on a
+    bumped plane to 7e-4); border / selected / pinned UVs hold. A shell with fewer than two held UVs is unfolded
+    by the kit's Unfold instead. Returns the shells changed."""
+    import bmesh
+    import numpy as np
+    from ..operators import uv_modify, uv_optimize_math
+    from ..operators.uv_islands import islands
+    me = ob.data
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(me)
+        uv = bm.loops.layers.uv.active
+        uv_modify._index_loops(bm)
+        pts, where = uv_modify.all_points(bm, uv)
+        chosen = set(range(len(pts)) if ids is None else ids)
+        mw = ob.matrix_world
+        done = 0
+        for isl in islands(bm, uv, list(bm.faces)):
+            mine = sorted({where[l] for f in isl for l in f.loops})
+            if not chosen & set(mine):
+                continue
+            pos = {g: k for k, g in enumerate(mine)}
+            P = np.array([tuple(mw @ pts[g][0].vert.co) for g in mine], float)
+            U = np.array([tuple(pts[g][0][uv].uv) for g in mine], float)
+            polys = [[pos[where[l]] for l in f.loops] for f in isl]
+            count = {}
+            for poly in polys:
+                for k, a in enumerate(poly):
+                    b = poly[(k + 1) % len(poly)]
+                    key = (a, b) if a < b else (b, a)
+                    count[key] = count.get(key, 0) + 1
+            held = np.array([any(l[uv].pin_uv for l in pts[g]) for g in mine])
+            if pin_border:
+                for (a, b), n in count.items():
+                    if n == 1:
+                        held[a] = held[b] = True
+            if pin_selected:
+                held |= np.array([g in chosen for g in mine])
+            if held.sum() < 2:
+                continue
+            W = {key: float(np.sqrt(np.linalg.norm(P[key[0]] - P[key[1]]))) for key in count}
+            new = uv_optimize_math.relax(U, W, held, iterations=max(4 * len(mine), 50))
+            for g, p in zip(mine, new):
+                for l in pts[g]:
+                    l[uv].uv = (float(p[0]), float(p[1]))
+            done += 1
+        bm.to_mesh(me)
+    finally:
+        bm.free()
+    me.update()
+    return done
+
+
+def unfold(*args, **kwargs):
+    """``unfold pPlane1.map[*] -pub 1 -ps 0`` = UV > Unfold, Legacy: relaxes the shells of the named UVs against the
+    3D surface (see ``_legacy_unfold``) with -pinUvBorder / -pinSelected; Blender's UV pins hold too. The UVs change
+    in the polyTweakUVN node; returns the number of shells changed."""
+    f = _Flags("unfold", kwargs)
+    pin_border = f.get("pinUvBorder", "pub", False)
+    pin_sel = f.get("pinSelected", "ps", True)
+    _ignored(f, "unfold", (("iterations", "i", None), ("stoppingThreshold", "ste", None),
+                           ("globalBlend", "gb", None), ("globalMethodBlend", "gmb", None),
+                           ("optimizeAxis", "oa", None), ("useScale", "us", None), ("scale", "s", None),
+                           ("areaWeight", "aw", None), ("uvSetName", "uvs", None)))
+    f.done()
+    found = _uv_targets("unfold", args)
+    context = bpy.context
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    total = 0
+    for ob, ids in found.items():
+        if ob.data.uv_layers.active is None:
+            raise RuntimeError(f"unfold: {ob.name} has no UVs")
+        before = inputs(ob)
+        total += _legacy_unfold(ob, ids, bool(pin_border), bool(pin_sel))
+        _tweak(context, ob, before)
+    _shim._select_only(list(found))
+    return total
 
 
 # --- material assignment ----------------------------------------------------------------------------------------
@@ -639,4 +937,5 @@ def hyperShade(*args, **kwargs):
 
 __all__ = ["polyMoveUV", "polyMapCut", "polyMapSewMove", "polyCylindricalProjection", "polySphericalProjection",
            "polyNormalizeUV", "polyLayoutUV", "u3dLayout", "u3dUnfold", "u3dOptimize", "polyOptUvs", "polyEditUV",
+           "polyEvaluate", "polyFlipUV", "polyStraightenUVBorder", "polyPinUV", "unfold",
            "sets", "connectAttr", "hyperShade"]

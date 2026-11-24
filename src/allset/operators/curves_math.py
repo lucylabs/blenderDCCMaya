@@ -7,8 +7,8 @@ Blender feeds its Z-up ones: every rule here is rotation-free except the two-poi
 
 Code: curves_math_eval (vectors, knots, evaluation, linear solve, interpolation), curves_math_cv_tools (Bend, Curl,
 Scale Curvature, CV Hardness, Fit B-spline, Align, Lock Length); this module keeps CV / EP curves and arcs, knot
-insertion, Detach and Bezier spans, Rebuild, Attach, Fillet, Straighten, Smooth, Move Seam and Cut, and re-exports
-the other modules' names.
+insertion and forced removal, the extend / close joins (bezier_join, close_preserve), Detach and Bezier spans,
+Rebuild, Attach, Fillet, Straighten, Smooth, Move Seam and Cut, and re-exports the other modules' names.
 """
 
 import math
@@ -140,6 +140,110 @@ def multiplicity(knots, u):
     return sum(1 for k in knots if abs(k - u) < 1e-9)
 
 
+def remove_knot(cvs, knots, degree, u):
+    """One removal of knot u (Piegl & Tiller A5.8), forced when the knot is not removable: the CVs are worked out
+    from both sides and where the two solutions meet the left one (lower parameters) is kept, as Maya's attach /
+    extend joints do. Returns (cvs, knots)."""
+    U = full(knots)
+    P = [tuple(c) for c in cvs]
+    p = degree
+    r = max(i for i, k in enumerate(U) if abs(k - u) < 1e-9)
+    s = sum(1 for k in U if abs(k - u) < 1e-9)
+    first, last = r - p, r - s
+    off = first - 1
+    temp = [None] * (last - off + 2)
+    temp[0], temp[last + 1 - off] = P[off], P[last + 1]
+    i, j, ii, jj = first, last, 1, last - off
+    while j - i > 0:
+        ai = (u - U[i]) / (U[i + p + 1] - U[i])
+        aj = (u - U[j]) / (U[j + p + 1] - U[j])
+        temp[ii] = mul(sub(P[i], mul(temp[ii - 1], 1.0 - ai)), 1.0 / ai)
+        temp[jj] = mul(sub(P[j], mul(temp[jj + 1], aj)), 1.0 / (1.0 - aj))
+        i, ii, j, jj = i + 1, ii + 1, j - 1, jj - 1
+    if j - i < 0:
+        temp[jj + 1] = temp[ii - 1]
+    i, j = first, last
+    while j - i > 0:
+        P[i], P[j] = temp[i - off], temp[j - off]
+        i, j = i + 1, j - 1
+    fout = (2 * r - s - p) // 2
+    return P[:fout] + P[fout + 1:], maya(U[:r] + U[r + 1:])
+
+
+def blossom(cvs, knots, degree, u_span, args):
+    """The polar form of the polynomial piece of the curve on the span holding ``u_span`` at ``args`` (degree
+    values): blossom(u, ..., u) is the curve point, blossom of a CV's knots that CV."""
+    U = full(knots)
+    p = degree
+    k = span(U, p, u_span, len(cvs))
+    d = [tuple(cvs[k - p + j]) for j in range(p + 1)]
+    for r in range(1, p + 1):
+        x = args[r - 1]
+        for j in range(p, r - 1, -1):
+            i = k - p + j
+            den = U[i + p - r + 1] - U[i]
+            a = (x - U[i]) / den if den else 0.0
+            d[j] = add(mul(d[j - 1], 1.0 - a), mul(d[j], a))
+    return d[p]
+
+
+def bezier_join(left, right, degree, rel=0.1):
+    """Maya's blend join of two curves meeting end to start (Extend Curve; ``attachCurve -bki``): a knot is inserted
+    at ``rel`` of each joint span, the two are connected (joint knot at full multiplicity) and the joint knot is then
+    removed degree - 1 times (forced, ``remove_knot``; in homogeneous space): C2 at the joint, the shape kept beyond
+    the inserted knots. ``left`` / ``right``: (cvs, Maya knots[, weights]); ``right``'s knots are shifted to continue
+    ``left``'s. Returns (cvs, knots, weights or None)."""
+    def homog(piece, u):
+        cvs, knots = piece[0], piece[1]
+        w = piece[2] if len(piece) > 2 and piece[2] else [1.0] * len(cvs)
+        cvs, knots, w = insert_knot(cvs, knots, degree, u, 1, w)
+        return [(*mul(c, wi), wi) for c, wi in zip(cvs, w)], knots
+
+    rational = any(len(x) > 2 and x[2] for x in (left, right))
+    end = left[1][-1]
+    prev = max(k for k in left[1] if k < end - 1e-12)
+    ca, ka = homog(left, end - rel * (end - prev))
+    kb = [k + end - right[1][0] for k in right[1]]
+    nxt = min(k for k in kb if k > end + 1e-12)
+    cb, kb = homog((right[0], kb) + tuple(right[2:]), end + rel * (nxt - end))
+    cvs = list(ca) + list(cb[1:])
+    knots = list(ka) + list(kb[degree:])
+    for _ in range(degree - 1):
+        cvs, knots = remove_knot(cvs, knots, degree, end)
+    pts = [mul(c[:3], 1.0 / c[3]) for c in cvs]
+    return pts, knots, ([c[3] for c in cvs] if rational else None)
+
+
+def close_preserve(cvs, knots, degree, step=None):
+    """Maya Open/Close with Preserve Shape (``closeCurve -ps 1``) of an open clamped curve: a periodic curve over as
+    many CVs as before whose knots continue past both ends at ``step`` (Maya: 0.05 of a span with the menu's default
+    0.1 parameter and 0.5 blend bias) - degree new spans, the last one closing the loop. Every CV is the polar form
+    of the original piece its knots fall in, so the original shape is kept exactly; the closing span is new.
+    Returns (cvs incl. the repeated ``degree`` CVs, Maya knots)."""
+    p = degree
+    n = len(cvs)
+    a, b = knots[0], knots[-1]
+    inner = list(knots[p:len(knots) - p])
+    if step is None:
+        step = 0.05 * (b - a) / max(1, n - p)
+    T = (b - a) + p * step
+    seq = [a - (p - 1 - i) * step for i in range(p - 1)] + [a] + inner + [b] + [b + step * (i + 1) for i in range(p - 1)]
+    while len(seq) < n + 2 * p - 1:
+        seq.append(seq[len(seq) - n] + T)
+    seq = seq[:n + 2 * p - 1]
+    out = []
+    for i in range(n):
+        args = seq[i:i + p]
+        if args[0] < a - 1e-12:
+            u = a
+        elif args[-1] > b + 1e-12:
+            u = b
+        else:
+            u = args[0]
+        out.append(blossom(cvs, knots, p, u, args))
+    return out + out[:p], seq
+
+
 def split(cvs, knots, degree, u):
     """Maya Detach at u: insert u up to multiplicity = degree, then cut. Pieces keep their parameters."""
     times = degree - multiplicity(knots, u)
@@ -187,61 +291,10 @@ def arc_length_points(cvs, knots, degree, count, weights=None, dense=400):
 
 
 def rebuild(cvs, knots, degree, spans=4, new_degree=3, weights=None):
-    """Maya Rebuild (default Uniform, 4 spans, degree 3, range 0-1, keep ends): least-squares fit of a clamped uniform
-    curve to equal-arc-length points with the end points fixed and the end legs kept on the original end tangents."""
-    p = new_degree
-    n = spans + p
-    knots_out = [k / spans for k in clamped_uniform(n, p)]
-    m = max(8 * spans + 1, 40)
-    pts, _ = arc_length_points(cvs, knots, degree, m, weights)
-    params = [i / (m - 1) for i in range(m)]
-    a, b = knots[0], knots[-1]
-    t0 = unit(evaluate(cvs, knots, degree, a, deriv=1)) if weights is None else unit(sub(cvs[1], cvs[0]))
-    t1 = unit(evaluate(cvs, knots, degree, b, deriv=1)) if weights is None else unit(sub(cvs[-1], cvs[-2]))
-    P0, Pn = tuple(cvs[0]), tuple(cvs[-1])
-    U = full(knots_out)
-    if p == 1 or n <= 4:
-        # degree 1 / a single cubic span: fixed ends, the rest least squares
-        free = list(range(1, n - 1))
-        fixed_end_legs = False
-    else:
-        free = list(range(2, n - 2))
-        fixed_end_legs = True
-    rows = [_row(U, p, n, u, 0) for u in params]
-    # unknowns: the interior CVs (3 coordinates each) + the two end-leg lengths (normal equations, small)
-    nf = len(free)
-    N = 3 * nf + (2 if fixed_end_legs else 0)
-    M = [[0.0] * N for _ in range(N)]
-    R = [0.0] * N
-    for row, q in zip(rows, pts):
-        base = mul(P0, row[0])
-        base = add(base, mul(Pn, row[n - 1]))
-        if fixed_end_legs:
-            base = add(base, mul(P0, row[1]))
-            base = add(base, mul(Pn, row[n - 2]))
-        r = sub(q, base)
-        for c in range(3):
-            coef = [0.0] * N
-            for j, idx in enumerate(free):
-                coef[3 * j + c] = row[idx]
-            if fixed_end_legs:
-                coef[3 * nf] = row[1] * t0[c]
-                coef[3 * nf + 1] = -row[n - 2] * t1[c]
-            for x in range(N):
-                if coef[x]:
-                    R[x] += coef[x] * r[c]
-                    for y in range(N):
-                        if coef[y]:
-                            M[x][y] += coef[x] * coef[y]
-    sol = solve(M, [(v, 0.0, 0.0) for v in R])
-    sol = [s[0] for s in sol]
-    out = [None] * n
-    out[0], out[-1] = P0, Pn
-    for j, idx in enumerate(free):
-        out[idx] = tuple(sol[3 * j:3 * j + 3])
-    if fixed_end_legs:
-        out[1] = add(P0, mul(t0, sol[3 * nf]))
-        out[n - 2] = sub(Pn, mul(t1, sol[3 * nf + 1]))
+    """Maya Rebuild (Uniform, range 0-1) of an open curve: Maya's own fit (curves_math_fit: per-span sample density
+    from arc length, chord parameters, least squares with the ends and end tangent lines kept)."""
+    from .curves_math_fit import rebuild_uniform
+    out, knots_out, p, _chord = rebuild_uniform(cvs, knots, degree, spans, new_degree, weights)
     return out, knots_out, p
 
 

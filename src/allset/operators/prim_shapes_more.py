@@ -162,7 +162,11 @@ def poly_pipe(a):
         for w in walls:
             for k in w[:-1]:
                 hard |= {frozenset((k * n + i, (k + 1) * n + i)) for i in range(n)}
-    return Mesh(orient_z(verts, a), faces, uvs, hard)
+    # polyPipe's edge ids (polyTorus's rule): every ring's edges, then the edges from each ring to the next (the
+    # last to the first)
+    edges = [(k * n + i, k * n + (i + 1) % n) for k in range(K) for i in range(n)]
+    edges += [(k * n + i, (k + 1) % K * n + i) for k in range(K) for i in range(n)]
+    return Mesh(orient_z(verts, a), faces, uvs, hard, edges)
 
 
 # Pipe wall verticals / helix lengthwise edges are hard from 30 degrees per side on (pipe 12 sides hard, 13 soft;
@@ -172,8 +176,10 @@ PIPE_FACET = 29.9
 
 # --- polyHelix ------------------------------------------------------------------------------------------------
 
-HELIX_SIDE_U, HELIX_SIDE_V = (0.375, 0.625), (0.3125, 0.688440)
-HELIX_CAP_R, HELIX_CAP_V, HELIX_CAP_DV = 0.15625, (0.15625, 0.84375), 0.00625
+# polyHelix UVs (Maya 2027, parity scenario 76): the body across u 0..1, v 0.25..0.75; the caps ellipses of u radius
+# 0.5 around u 0.5 + 1/532, v radius 0.125 around v 0.125 / 0.875 (polyCylinder's Normalize layout)
+HELIX_SIDE_U, HELIX_SIDE_V = (0.0, 1.0), (0.25, 0.75)
+HELIX_CAP_U, HELIX_CAP_RU, HELIX_CAP_R, HELIX_CAP_V, HELIX_CAP_DV = 0.5 + 1.0 / 532.0, 0.5, 0.125, (0.125, 0.875), 0.0
 
 
 def helix_steps(coils, per_coil):
@@ -240,10 +246,10 @@ def poly_helix(a):
 
     def cap_uv(k, top, frac):
         ang = -2 * math.pi * (k + 1) / n
-        rho = HELIX_CAP_R * frac
+        rho, rho_u = HELIX_CAP_R * frac, HELIX_CAP_RU * frac
         if top:
-            return (0.5 + rho * math.cos(ang), HELIX_CAP_V[1] - rho * math.sin(ang))
-        return (0.5 + rho * math.cos(ang), HELIX_CAP_V[0] + rho * math.sin(ang))
+            return (HELIX_CAP_U + rho_u * math.cos(ang), HELIX_CAP_V[1] - rho * math.sin(ang))
+        return (HELIX_CAP_U + rho_u * math.cos(ang), HELIX_CAP_V[0] + rho * math.sin(ang))
 
     faces, uvs = [], []
     for q in range(len(rings) - 1):
@@ -274,12 +280,12 @@ def poly_helix(a):
             k2 = (k + 1) % n
             faces.append([k2, k, cb])
             uvs.append([cap_uv(k2, False, bot_frac), cap_uv(k, False, bot_frac),
-                        (0.5, HELIX_CAP_V[0] - HELIX_CAP_DV)])
+                        (HELIX_CAP_U, HELIX_CAP_V[0] - HELIX_CAP_DV)])
         for k in range(n):
             k2 = (k + 1) % n
             faces.append([last * n + k, last * n + k2, ct])
             uvs.append([cap_uv(k, True, top_frac), cap_uv(k2, True, top_frac),
-                        (0.5, HELIX_CAP_V[1] - HELIX_CAP_DV)])
+                        (HELIX_CAP_U, HELIX_CAP_V[1] - HELIX_CAP_DV)])
     hard = set()
     if 360.0 / n > PIPE_FACET:
         for q in range(body0, body0 + N):
@@ -287,7 +293,11 @@ def poly_helix(a):
     if not rnd:
         for q in (body0, body0 + N):
             hard |= {frozenset((q * n + k, q * n + (k + 1) % n)) for k in range(n)}
-    return Mesh(ps._orient(verts, a), faces, uvs, hard)
+    # polyHelix's edge ids (n-gon caps, polyCylinder's rule): every ring's edges, then ring to ring
+    edges = [(q * n + k, q * n + (k + 1) % n) for q in range(len(rings)) for k in range(n)] if sc == 0 else None
+    if edges is not None:
+        edges += [(q * n + k, (q + 1) * n + k) for q in range(len(rings) - 1) for k in range(n)]
+    return Mesh(ps._orient(verts, a), faces, uvs, hard, edges)
 
 
 # --- polyGear -------------------------------------------------------------------------------------------------

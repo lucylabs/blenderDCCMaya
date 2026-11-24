@@ -118,8 +118,9 @@ def move_components(names, values, relative):
 
 
 def transform_components(names, values, kind, relative):
-    """Maya ``scale`` / ``rotate`` of components about the centre of their bounding box (the manipulator's
-    pivot), world axes; absolute values act like relative ones from the points' current places."""
+    """Maya ``scale`` / ``rotate`` of components about the object's pivot (the command's default without ``-p`` /
+    ``-cp``: parity 118, a cube's top vertices scaled Y 2 go from 0.5 to 1), world axes; absolute values act like
+    relative ones from the points' current places."""
     from ..operators import normals_maya, prim_history
     bpy.context.view_layer.update()
     if kind == "scale":
@@ -135,9 +136,7 @@ def transform_components(names, values, kind, relative):
             pts = [ob.matrix_world @ v.co for v in vs]
             if not pts:
                 continue
-            lo = [min(p[i] for p in pts) for i in range(3)]
-            hi = [max(p[i] for p in pts) for i in range(3)]
-            c = Vector([(lo[i] + hi[i]) / 2 for i in range(3)])
+            c = ob.matrix_world.translation.copy()
             for v, p in zip(vs, pts):
                 v.co = inv @ (c + m @ (p - c))
         prim_history.tweak(ob, listed)
@@ -199,10 +198,31 @@ def rotate_joints(hits, values, relative):
     return None
 
 
+def _free_connected(arm, bone):
+    """A connected bone can't take a pose translate; Maya joints always can (``move -r 0 1 0 joint2``, parity 116):
+    the bone is disconnected (rest unchanged). Returns the bone (fresh after the edit-mode round trip)."""
+    if not bone.use_connect:
+        return bone
+    from ..operators.joint_common import _InEditMode
+    vl = bpy.context.view_layer
+    prev = vl.objects.active
+    if prev is not None and prev != arm and prev.mode != 'OBJECT':
+        return bone
+    name = bone.name
+    vl.objects.active = arm
+    try:
+        with _InEditMode(arm) as ebs:
+            ebs[name].use_connect = False
+    finally:
+        vl.objects.active = prev
+    return arm.data.bones[name]
+
+
 def move_joints(hits, values, relative):
     from .cmds_rig_common import joint_world
     v = _shim.from_maya([_shim._to_bu(x) for x in values])
     for arm, bone in hits:
+        bone = _free_connected(arm, bone)
         bpy.context.view_layer.update()
         world = joint_world(arm, bone)
         world.translation = world.translation + v if relative else v

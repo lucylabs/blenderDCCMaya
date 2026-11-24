@@ -113,6 +113,7 @@ def character(*args, **kwargs):
     f.get("empty", "em", False)
     f.get("edit", "e", False)
     f.get("forceElement", "fe")
+    nodes_only = f.get("nodesOnly", "no", False)
     f.done()
     cs = _cs()
     scene = _scene()
@@ -121,7 +122,12 @@ def character(*args, **kwargs):
         ks = _character(str(names[0])) if names else cs.current(scene)
         if ks is None:
             raise RuntimeError("character: no character set")
-        return cs.member_names(scene, ks)
+        members = cs.member_names(scene, ks)
+        if nodes_only:
+            # Maya: the node of each member attribute (one entry per attribute, so a node repeats), the last
+            # added member first
+            return [str(m).split(".", 1)[0] for m in reversed(members or [])] or None
+        return members
     if add is not None or remove is not None:
         ks = _character(str(add if add is not None else remove))
         if ks is None:

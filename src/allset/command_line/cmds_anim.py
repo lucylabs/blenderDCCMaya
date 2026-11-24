@@ -250,8 +250,8 @@ def insert_shape_key(ob, key, frame, breakdown=False):
     if len(pts) < 2 or not pts[0].co.x + EPS < frame < pts[-1].co.x - EPS or _point_at(fc, frame) is not None:
         v = None if fc is None or not len(pts) else from_internal(key, fc.evaluate(frame), ob)
         return insert_key(ob, key, frame, v, breakdown)
-    k0 = max(p for p in pts if p.co.x < frame).co.x
-    k1 = min(p for p in pts if p.co.x > frame).co.x
+    k0 = max(p.co.x for p in pts if p.co.x < frame)
+    k1 = min(p.co.x for p in pts if p.co.x > frame)
     a = _point_at(fc, k0)
     if a.interpolation != 'BEZIER':
         v = from_internal(key, fc.evaluate(frame), ob)
@@ -302,7 +302,7 @@ def setKeyframe(*args, **kwargs):
     f.get("respectKeyable", "rk", False)
     f.get("minimizeRotation", "mr", False)
     f.get("identity", "id", False)
-    f.get("animated", "an", False)
+    animated = f.get("animated", "an", False)
     f.get("useCurrentLock", "ucl", False)
     f.done()
     kinds = (tangent_kind(itt) if itt is not None else None, tangent_kind(ott) if ott is not None else None)
@@ -310,7 +310,8 @@ def setKeyframe(*args, **kwargs):
     times = _times(t) or [scene.frame_current + scene.frame_subframe]
     cb = _cb()
     count, touched = 0, []
-    for ob, keys in _targets(args, at, "keyable"):
+    # Maya: -insert (Key > Hold Current Keys) and -animated key only channels that already have a curve
+    for ob, keys in _targets(args, at, "animated" if insert or animated else "keyable"):
         for key in keys:
             if cb.is_locked(ob, key):
                 continue                 # Maya skips locked attributes
@@ -352,6 +353,43 @@ def _remove_points(ob, key, a, b):
     return len(pts)
 
 
+def _third_handles(fc, kp):
+    """Maya's non-weighted tangents: each handle a third of its interval long, keeping its slope."""
+    pts = sorted(fc.keyframe_points, key=lambda p: p.co.x)
+    i = next(j for j, p in enumerate(pts) if p == kp)
+    for side, nb in ((0, pts[i - 1] if i > 0 else None), (1, pts[i + 1] if i + 1 < len(pts) else None)):
+        if nb is None:
+            continue
+        h = kp.handle_left if side == 0 else kp.handle_right
+        dx = h.x - kp.co.x
+        slope = (h.y - kp.co.y) / dx if abs(dx) > 1e-12 else 0.0
+        new_dx = (nb.co.x - kp.co.x) / 3.0
+        h.x, h.y = kp.co.x + new_dx, kp.co.y + slope * new_dx
+
+
+def _cut_curve(ob, key, a, b):
+    """``cutKey -option curve``: keys at the range ends keep the curve's shape there (``setKeyframe -insert``, fixed
+    tangents), then the keys inside the range go; the ends' inner handles span the new segment (Maya: 1 / 3)."""
+    cb = _cb()
+    fc = cb.fcurve(ob, key)
+    if fc is None:
+        return False
+    inside = [kp.co.x for kp in fc.keyframe_points if a + EPS < kp.co.x < b - EPS]
+    if not inside:
+        return False
+    for t in (a, b):
+        insert_shape_key(ob, key, t)
+    fc = cb.fcurve(ob, key)
+    _remove_points(ob, key, a + 2 * EPS, b - 2 * EPS)
+    for t in (a, b):
+        kp = _point_at(fc, t)
+        if kp is not None:
+            kp.handle_left_type = kp.handle_right_type = 'FREE'
+            _third_handles(fc, kp)
+    reapply(fc)
+    return True
+
+
 def cutKey(*args, **kwargs):
     """Remove keys (all, or in -time); returns the number of curves cut, 0 with -clear. Without -clear the keys go
     onto the command clipboard first (copyKey / pasteKey: cmds_anim_ops.py)."""
@@ -359,7 +397,7 @@ def cutKey(*args, **kwargs):
     at = f.get("attribute", "at")
     t = f.get("time", "t")
     clear = f.get("clear", "cl", False)
-    f.get("option", "o", "keys")
+    option = f.get("option", "o", "keys")
     f.get("index", None)
     f.get("hierarchy", "hi", "none")
     f.get("shape", "s", True)
@@ -372,6 +410,10 @@ def cutKey(*args, **kwargs):
     curves = 0
     for ob, keys in targets:
         for key in keys:
+            if option == "curve" and math.isfinite(a):
+                if _cut_curve(ob, key, a, b):
+                    curves += 1
+                continue
             if _remove_points(ob, key, a, b):
                 curves += 1
                 fc = _cb().fcurve(ob, key)
@@ -424,6 +466,24 @@ def _value(key, y, ob):
     return float(v)
 
 
+def _breakdown_spans(fc, moving):
+    """Maya: a breakdown keeps its relative time between the normal keys around it when one of them moves.
+    [(breakdown, key before, key after, fraction)] for the breakdowns that don't move themselves."""
+    moving = set(kp.as_pointer() for kp in moving)
+    pts = sorted(fc.keyframe_points, key=lambda p: p.co.x)
+    keys = [p for p in pts if p.type != 'BREAKDOWN']
+    out = []
+    for kp in pts:
+        if kp.type != 'BREAKDOWN' or kp.as_pointer() in moving:
+            continue
+        k0 = max((p for p in keys if p.co.x < kp.co.x), key=lambda p: p.co.x, default=None)
+        k1 = min((p for p in keys if p.co.x > kp.co.x), key=lambda p: p.co.x, default=None)
+        if k0 is None or k1 is None or not ({k0.as_pointer(), k1.as_pointer()} & moving):
+            continue
+        out.append((kp, k0, k1, (kp.co.x - k0.co.x) / (k1.co.x - k0.co.x)))
+    return out
+
+
 def keyframe(*args, **kwargs):
     """Query (-q -tc / -vc / -kc / -name / -eval / -breakdown, optional -time range and -index) or change (-e: -tc /
     -vc, -r relative or absolute, -breakdown on / off) keys."""
@@ -447,7 +507,7 @@ def keyframe(*args, **kwargs):
     f.get("shape", "s", True)
     f.get("controlPoints", "cp", False)
     f.get("includeUpperBound", "iub", True)
-    f.get("adjustBreakdown", "abd", True)
+    adjust_bd = f.get("adjustBreakdown", "abd", True)
     f.get("animation", "an", "keysOrObjects.")
     f.done()
     a, b = _range(t)
@@ -490,6 +550,7 @@ def keyframe(*args, **kwargs):
     for ob, key, fc, pts in groups:
         if not pts:
             continue
+        follow = _breakdown_spans(fc, pts) if tc is not None and adjust_bd else []
         for kp in pts:
             if tc is not None:
                 dx = float(tc) if relative else float(tc) - kp.co.x
@@ -504,6 +565,12 @@ def keyframe(*args, **kwargs):
                 _move_value(kp, y)
             if bd is not None:
                 kp.type = 'BREAKDOWN' if bd else 'KEYFRAME'
+        for kp, k0, k1, u in follow:
+            x = k0.co.x + u * (k1.co.x - k0.co.x)
+            dx = x - kp.co.x
+            kp.co.x += dx
+            kp.handle_left.x += dx
+            kp.handle_right.x += dx
         reapply(fc)
         changed += 1
         touched.append((ob, key))
@@ -519,10 +586,23 @@ def _playback(scene):
     return scene.frame_start, scene.frame_end
 
 
+# Maya's Playback speed ("Play every frame" = 0, else a multiple of real time) and Max Playback Speed (0 = free):
+# Blender plays every frame with sync mode NONE, else drops frames to keep real time; the numbers are kept here.
+SPEED_PROP = "allset_playback_speed"
+
+
+def _speeds(scene):
+    return dict(scene.get(SPEED_PROP) or {"ps": 1.0, "mps": 1.0})
+
+
 def playbackOptions(*args, **kwargs):
     """Maya's playback range (-min / -max = the Time Slider's) is the preview range, the animation range (-ast /
     -aet = the Range Slider's ends) the scene frame range. A min past the max pushes the max to min + 1
-    (Maya: min 90 with max 60 -> 90 / 91)."""
+    (Maya: min 90 with max 60 -> 90 / 91). Fractional Maya values (a time unit change, -by 0.5) are kept exactly
+    (``cmds_units.exact_range``); Blender's ranges and Playback By stay whole frames. -playbackSpeed 0 = play every
+    frame (Blender sync None), else Blender drops frames to keep real time; -fps queries the actual playback rate
+    (0 while stopped, as Maya)."""
+    from .cmds_units import exact_range, store_range
     f = _Flags("playbackOptions", kwargs)
     query = f.get("query", "q", False)
     f.get("edit", "e", False)
@@ -531,6 +611,9 @@ def playbackOptions(*args, **kwargs):
     ast = f.get("animationStartTime", "ast")
     aet = f.get("animationEndTime", "aet")
     by = f.get("by", "by")
+    ps = f.get("playbackSpeed", "ps")
+    mps = f.get("maxPlaybackSpeed", "mps")
+    fps = f.get("framesPerSecond", "fps")
     f.done()
     if args:
         raise TypeError("playbackOptions takes no objects")
@@ -538,37 +621,57 @@ def playbackOptions(*args, **kwargs):
     if query:
         start, end = _playback(scene)
         if lo:
-            return float(start)
+            return exact_range(scene, "min", start)
         if hi:
-            return float(end)
+            return exact_range(scene, "max", end)
         if ast:
-            return float(scene.frame_start)
+            return exact_range(scene, "ast", scene.frame_start)
         if aet:
-            return float(scene.frame_end)
+            return exact_range(scene, "aet", scene.frame_end)
         if by:
-            return float(scene.frame_step)
-        raise TypeError("playbackOptions -query needs -min, -max, -ast, -aet or -by")
+            return exact_range(scene, "by", scene.frame_step)
+        if ps:
+            return float(_speeds(scene)["ps"])
+        if mps:
+            return float(_speeds(scene)["mps"])
+        if fps:
+            screen = getattr(bpy.context, "screen", None)
+            playing = screen is not None and screen.is_animation_playing
+            return float(scene.render.fps / scene.render.fps_base) if playing else 0.0
+        raise TypeError("playbackOptions -query needs -min, -max, -ast, -aet, -by, -ps, -mps or -fps")
     if ast is not None or aet is not None:
         s = int(round(ast)) if ast is not None else scene.frame_start
         e = int(round(aet)) if aet is not None else scene.frame_end
         scene.frame_end = max(e, s)            # set the end first: Blender pushes start <= end
         scene.frame_start = s
         scene.frame_end = max(e, s)
+        store_range(scene, **{k: float(v) for k, v in (("ast", ast), ("aet", aet)) if v is not None})
     if lo is not None or hi is not None:
         start, end = _playback(scene)
-        s = int(round(lo)) if lo is not None else start
-        e = int(round(hi)) if hi is not None else end
-        if e <= s:
+        exact = {"min": float(lo) if lo is not None else exact_range(scene, "min", start),
+                 "max": float(hi) if hi is not None else exact_range(scene, "max", end)}
+        if exact["max"] <= exact["min"]:
             if lo is not None:
-                e = s + 1
+                exact["max"] = exact["min"] + 1
             else:
-                s = e - 1
+                exact["min"] = exact["max"] - 1
+        s, e = int(round(exact["min"])), int(round(exact["max"]))
         scene.use_preview_range = True
         scene.frame_preview_end = max(e, scene.frame_preview_start)
         scene.frame_preview_start = s
         scene.frame_preview_end = e
+        store_range(scene, **exact)
     if by is not None:
         scene.frame_step = max(1, int(round(by)))
+        store_range(scene, by=float(by))
+    if ps is not None or mps is not None:
+        sp = _speeds(scene)
+        if ps is not None:
+            sp["ps"] = float(ps)
+        if mps is not None:
+            sp["mps"] = float(mps)
+        scene[SPEED_PROP] = sp
+        scene.sync_mode = 'NONE' if sp["ps"] == 0 else 'FRAME_DROP'
     return None
 
 

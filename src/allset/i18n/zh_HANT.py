@@ -7723,7 +7723,6 @@ STRINGS = {
     'Pick a material type, create it and assign it to the selected objects or faces (Maya Assign New Material,\nShift+T)': '選擇材質類型，建立並指定給所選物件或面 (Maya Assign New Material，\nShift+T)',
     'Projection Height': '投影高度',
     'Projection Width': '投影寬度',
-    'Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node': '將所選網格的三角形減少一半 (Maya 網格 > 減少，百分比 50)：精簡\n修改器，其比率可作為 polyReduce 節點編輯',
     'Rotation Angle': '旋轉角度',
     'Run a Blender modeling command and name its Maya history node (Channel Box INPUTS)': '執行 Blender 建模指令並命名其 Maya 歷史節點 (通道盒輸入)',
     'Specularity': '鏡面反射度',
@@ -7736,6 +7735,13 @@ STRINGS = {
     '0 exponential, 1 linear (Maya Method: the same faces, other numbering)': '0 指數，1 線性 (Maya Method：面相同，編號不同)',
     '0 only subdivides, 1 smooths fully (Maya Continuity)': '0 僅細分，1 完全平滑 (Maya Continuity)',
     'Continuity': '連續性',
+    # Maya parity round 3, 2026-11-24: rivet, closest point, light links, reduce (not checked by a native speaker)
+    'Make a locator that stays on the selected mesh at the point nearest an input locator (Maya Constrain >\nClosest Point)': '建立一個定位器，停留在所選網格上距輸入定位器最近的點 (Maya 約束 >\n最近點)',
+    'Make or break light (shadow) links between the selected lights and the selected objects (Maya Lighting/\nShading > Make / Break Light / Shadow Links)': '在所選燈光與所選對象之間建立或斷開燈光 (陰影) 鏈接 (Maya 照明/\n著色 > 建立 / 斷開燈光 / 陰影鏈接)',
+    'Pin a new locator to each selected component, following the deforming surface (Maya Constrain > Rivet)': '將新定位器固定到每個所選元件上，跟隨變形的曲面 (Maya 約束 > 鉚釘)',
+    'Reduce the selected meshes to half their vertices (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node': '將所選網格的頂點減少一半 (Maya 網格 > 減少，百分比 50)：精簡\n修改器，其比率可作為 polyReduce 節點編輯',
+    'Select the objects the selected lights light (shadow) (Maya Lighting/Shading > Select Objects Illuminated /\nShadowed by Light)': '選擇所選燈光照亮 (投射陰影) 的對象 (Maya 照明/著色 > 選擇被燈光照亮 /\n投射陰影的對象)',
+    'Shadow': '陰影',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

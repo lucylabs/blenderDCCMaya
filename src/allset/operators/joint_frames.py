@@ -59,10 +59,24 @@ def store_end_orient(ob, ebs, names):
 
 
 def maya_frames(ob):
-    """{bone name: rotation Matrix in joint axes} of the joints whose Maya frame differs from the bone's."""
+    """{bone name: rotation Matrix in joint axes} of the joints whose Maya frame differs from the bone's.
+    Joints made by the ``joint`` command carry Maya's jointOrient (``allset_joint_orient``): their Maya frame is the
+    one those jointOrients give (``cmds_rig_common.rest_turn``; ``cmds.joint`` = 0 0 0 = world-aligned, whatever way
+    the bone points), the same axes ``getAttr`` reports; the other joints use ``MAYA_FRAME``."""
     from mathutils import Quaternion
+    try:
+        from ..command_line.cmds_rig_common import JOINT_ORIENT, rest_turn
+    except ImportError:
+        JOINT_ORIENT = rest_turn = None
+    world = armature_world(ob)
     out = {}
     for b in ob.data.bones:
+        if JOINT_ORIENT is not None and JOINT_ORIENT in b:
+            bone_axes = b.matrix_local.to_3x3().normalized() @ JOINT_AXES
+            turn = bone_axes.inverted() @ (rest_turn(b) @ world)
+            if turn.to_quaternion().angle > 1e-7:
+                out[b.name] = turn
+            continue
         q = b.get(MAYA_FRAME)
         if q is not None and len(q) == 4:
             out[b.name] = Quaternion(q).to_matrix()

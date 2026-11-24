@@ -281,10 +281,16 @@ def _channel_values(ob, m):
     return out
 
 
+def _pin_part(con):
+    t = getattr(con, "target", None)
+    return con.type == 'COPY_TRANSFORMS' and t is not None and "allset_pin" in t.keys()
+
+
 def constrained_values(ob):
     """{key: Maya channel value} for the channels of ``ob`` its constraints drive (Maya's channels hold the
     constraint's output; Blender's keep the object's own values under the constraint)."""
-    keys = _keys_of(ob.constraints) & set(MAIN_KEYS)
+    # a uvPin / proximityPin drives Maya's offsetParentMatrix, not the channels (they stay 0 / 1)
+    keys = _keys_of(c for c in ob.constraints if not _pin_part(c)) & set(MAIN_KEYS)
     if not keys:
         return {}
     _view_layer()

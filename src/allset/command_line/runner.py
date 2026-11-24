@@ -96,14 +96,19 @@ def _remember(source):
 
 # --- source rewriting (plain text edits on the parsed statement positions) ---------------------------------------
 
+RENDER_SETUP = "maya.app.renderSetup.model.renderSetup"
+
+
 def _maya_import(node):
     """Replacement text of an import statement that names ``maya`` / ``maya.cmds``, else None."""
     if isinstance(node, ast.Import):
-        if not any(a.name in ("maya", "maya.cmds") for a in node.names):
+        if not any(a.name in ("maya", "maya.cmds") or (a.name == RENDER_SETUP and a.asname) for a in node.names):
             return None
         parts = []
         for a in node.names:
-            if a.name == "maya.cmds" and a.asname:
+            if a.name == RENDER_SETUP and a.asname:        # Maya's Render Setup API (render_setup.py)
+                parts.append(f"from {_PKG} import render_setup as {a.asname}")
+            elif a.name == "maya.cmds" and a.asname:
                 parts.append(f"from {_PKG} import cmds_shim as {a.asname}")
             elif a.name in ("maya", "maya.cmds"):              # binds ``maya`` (with .cmds)
                 parts.append(f"from {_PKG} import maya_stub as {a.asname or 'maya'}")

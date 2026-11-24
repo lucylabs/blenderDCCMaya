@@ -83,7 +83,8 @@ def _smooth_as_node(context, ob):
         ob.show_wire = False
         del ob[display._WIRE_FLAG]
     if level > 0:
-        extrude.record_object(context, ob, poly_smooth.SMOOTH, {"divisions": level}, units.maya_unit(context.scene))
+        extrude.record_object(context, ob, poly_smooth.SMOOTH, {"divisions": level, "osd": 1},
+                              units.maya_unit(context.scene))
     return True
 
 

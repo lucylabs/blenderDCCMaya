@@ -99,11 +99,42 @@ def input_nodes(ob):
     seen = {ob.name}
     for md in own:
         src = getattr(md, "target", None) if md.type in ('SURFACE_DEFORM', 'SHRINKWRAP') else None
+        if md.type == 'NODES':
+            from ..operators import maya_deform_nodes
+            src = maya_deform_nodes.target_of(md) if maya_deform_nodes.kind_of(md) in ("shrinkWrap", "wrap") \
+                else None
         if src is None or src.type != 'MESH' or src.name in seen:
             continue
         seen.add(src.name)
         out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[3] != "BS"
                    and e[0] not in {x[0] for x in out})
+    return out
+
+
+def history_nodes(ob):
+    """Maya ``listHistory`` of ``ob``: the Channel Box INPUTS (``input_nodes``) plus the upstream nodes the Channel
+    Box doesn't list - the animCurveTU nodes keying a blendShape's weights (``faceShapes_smile``, target order) and a
+    menu-made jiggle's ``time1`` / ``jiggle1Cache`` (diskCache)."""
+    out = list(input_nodes(ob))
+    names = {e[0] for e in out}
+
+    def add(name, ntype, key):
+        if name not in names:
+            names.add(name)
+            out.append((name, ntype, ob, key, None, None))
+    key = _cb().blend_shape_key(ob)
+    if key is not None:
+        from .. import compat
+        keyed = {fc.data_path for fc in compat.id_fcurves(key)}
+        for kb in _cb().blend_shape_targets(key):
+            if 'key_blocks["%s"].value' % kb.name in keyed:
+                add("%s_%s" % (key.name, kb.name), "animCurveTU", "A:" + kb.name)
+    for md in getattr(ob, "modifiers", ()):
+        cache = getattr(md, "bake_directory", "") or ""
+        if md.type == 'NODES' and cache.startswith("//") and cache.endswith("Cache") \
+                and cache[2:-5] == md.name and md.name.startswith("jiggle"):
+            add("time1", "time", "A:time1")
+            add(cache[2:], "diskCache", "A:" + cache[2:])
     return out
 
 

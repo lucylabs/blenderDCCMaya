@@ -18,6 +18,18 @@ SOFT_MOD_RADIUS = 5.0          # Maya softMod falloffRadius default (Maya units)
 
 # --- Cluster / Soft Mod (Hook modifiers + handle empties) ------------------------------------------
 
+def _handle(context, name, base, centre_world):
+    """The handle empty ``<name>Handle`` of a kit cluster / softMod at ``centre_world``."""
+    handle = bpy.data.objects.new(f"{name}Handle", None)
+    context.view_layer.active_layer_collection.collection.objects.link(handle)
+    handle.empty_display_type = 'PLAIN_AXES'
+    handle.empty_display_size = 0.5 * units.maya_unit(context.scene)
+    handle.location = centre_world
+    handle["allset_shape_type"] = base + "Handle"     # Maya's clusterHandle / softModHandle shape (cmds_shim.shape_of)
+    context.view_layer.update()
+    return handle
+
+
 def _hook(context, ob, base, centre_world, vertex_indices=None):
     """Hook modifier ``<base>N`` driven by the empty ``<base>NHandle`` at ``centre_world`` (rest = no change).
 
@@ -26,13 +38,7 @@ def _hook(context, ob, base, centre_world, vertex_indices=None):
     indices moves nothing)."""
     from . import deformers
     name = deformers.new_name(base)
-    handle = bpy.data.objects.new(f"{name}Handle", None)
-    context.view_layer.active_layer_collection.collection.objects.link(handle)
-    handle.empty_display_type = 'PLAIN_AXES'
-    handle.empty_display_size = 0.5 * units.maya_unit(context.scene)
-    handle.location = centre_world
-    handle["allset_shape_type"] = base + "Handle"     # Maya's clusterHandle / softModHandle shape (cmds_shim.shape_of)
-    context.view_layer.update()
+    handle = _handle(context, name, base, centre_world)
     md = ob.modifiers.new(name, 'HOOK')
     md.object = handle
     # inverted_safe: an object scaled to 0 on an axis still gets its cluster1 in Maya
@@ -168,6 +174,19 @@ def cosine_falloff(curve_mapping, steps=10):
     curve_mapping.update()
 
 
+def soft_mod(context, ob, centre_world, radius):
+    """Kit softMod ``softModN`` on mesh ``ob`` (every vertex, weight 1 = vertex group ``softModN``) with its handle
+    ``softModNHandle`` at ``centre_world`` (the falloff centre too); ``radius`` in Blender units. Maya's maths in
+    Geometry Nodes (operators/maya_deform_nodes.py). Returns (modifier, handle)."""
+    from . import deformers, maya_deform_nodes
+    name = deformers.new_name("softMod")
+    handle = _handle(context, name, "softMod", centre_world)
+    vg = ob.vertex_groups.new(name=name)
+    vg.add(list(range(len(ob.data.vertices))), 1.0, 'REPLACE')
+    md = maya_deform_nodes.add_soft_mod(ob, name, handle, vg.name, radius, centre_world)
+    return md, handle
+
+
 class ALLSET_OT_soft_mod(bpy.types.Operator):
     """Soft modification at the selection: a Hook modifier ``softModN`` on the whole mesh with Maya's falloff
     (radius 5, smooth) driven by ``softModNHandle`` (Maya Deform > Soft Modification)"""
@@ -193,11 +212,7 @@ class ALLSET_OT_soft_mod(bpy.types.Operator):
         if centre is None:
             self.report({'WARNING'}, "Select components or an object")
             return {'CANCELLED'}
-        # a Hook with neither a vertex group nor indices moves nothing: every vertex, weighted by falloff
-        md, handle = _hook(context, ob, "softMod", centre, None)
-        md.falloff_type = 'CURVE'
-        md.falloff_radius = self.radius * units.maya_unit(context.scene)
-        cosine_falloff(md.falloff_curve)
+        md, handle = soft_mod(context, ob, centre, self.radius * units.maya_unit(context.scene))
         handle.empty_display_type = 'CUBE'
         _select_handle(context, handle)
         return {'FINISHED'}

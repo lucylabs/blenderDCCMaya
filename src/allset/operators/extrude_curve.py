@@ -6,7 +6,8 @@ Like Maya: step k of ``Divisions`` N puts the faces' centre on the curve point a
 range (even in parameter, not in length), wherever the curve is in the world (it is not moved to the faces). Each
 step turns the faces on from the previous step by the smallest turn from the previous chord onto this step's chord
 (from the previous step's centre to this one; the first chord starts at the faces' centre and turns from their
-normal), so the turns add up along the path; the faces keep their size. Taper scales step k by
+normal), so the turns add up along the path; a chord more than 90 degrees from the current heading is aimed at
+backwards (the smaller turn: the faces end up turned over); the faces keep their size. Taper scales step k by
 1 - (1 - Taper) k / N, Twist turns it about its normal by Twist k / N degrees (right-handed). Local Translate Z adds
 the faces' first normal x k / N, Thickness the last step's direction x k / N, and Offset the plain extrusion's offset
 of each vertex x k / N (its border edges move into the faces by Offset x k / N, in the faces' first plane; it is not
@@ -131,9 +132,12 @@ def place(groups, points, divisions, taper=1.0, twist=0.0, ltz=0.0, thickness=0.
         for p in points:
             d = p - prev
             if d.length > 1e-12:
-                turn = _turn(heading, d) @ turn
-                heading = d.normalized()
-            dirs.append(heading)
+                # Maya turns onto the chord or its reverse, whichever is the smaller turn (a chord leaving the faces
+                # at more than 90 degrees from their normal turns them over: the handle's caps face back, golden 426)
+                aim = d if heading.dot(d) >= 0.0 else -d
+                turn = _turn(heading, aim) @ turn
+                heading = aim.normalized()
+            dirs.append(d.normalized() if d.length > 1e-12 else heading)
             turns.append(turn)
             prev = p
         last = normal if thickness_along_normal else (dirs[-1] if dirs else normal)
@@ -174,6 +178,16 @@ def extrude_along(bm, faces, curve_ob, matrix, divisions=1, taper=1.0, twist=0.0
     groups = _groups(faces, keep_faces_together)
     inv = matrix.inverted_safe()
     n = max(1, int(divisions))
+    # Maya's vertex / edge / face order, as the plain extrusion's (extrude_face.renumber; left as it is when the
+    # result doesn't match, e.g. a kept bottom)
+    from .extrude_face import maya_plan, renumber
+    picked = sorted(f.index for f in faces)
+    plan = maya_plan(bm, picked, n, keep_faces_together)
+    src = bm.verts.layers.int.new(".allset_extrude_src")     # added before elements are collected again
+    for v in bm.verts:
+        v[src] = v.index + 1
+    bm.faces.ensure_lookup_table()
+    faces = [bm.faces[i] for i in picked]
     first = {f: f.normal.copy() for f in faces}
     # like Maya, faces with no neighbours (a one-face plane) keep their original face as the bottom
     caps, levels, vectors = extrude.extrude_topology(bm, faces, n, keep_faces_together, direction, fallback,
@@ -198,9 +212,14 @@ def extrude_along(bm, faces, curve_ob, matrix, divisions=1, taper=1.0, twist=0.0
     for f in caps:
         if f.is_valid:
             f.select_set(True)
+    caps, done = renumber(bm, plan, levels, src, [f for f in caps if f.is_valid], [(v,) for v in moved])
+    bm.verts.index_update()
+    done_ids = [v.index for v, *_r in done]
+    bm.verts.layers.int.remove(src)     # removing a layer invalidates element references too
+    bm.verts.ensure_lookup_table()
     bm.select_flush_mode()
     bm.normal_update()
-    return list(moved)
+    return [bm.verts[i] for i in done_ids]
 
 
 def _edge_group(edges):

@@ -26,9 +26,51 @@ GAP_TOLERANCE = 5          # Straighten Border default gap tolerance 5
 
 # --- Maya UVs ------------------------------------------------------------------------------------------------
 
+PROJECTED = "allset_uv_projected"    # face int attribute: 1 = the face's UVs were made by a UV projection
+
+
+def ensure_projected(me):
+    """The ``PROJECTED`` face attribute on mesh ``me``: made before a projection takes BMesh references (adding a
+    layer later would invalidate them)."""
+    if me.attributes.get(PROJECTED) is None:
+        me.attributes.new(PROJECTED, 'INT', 'FACE')
+
+
+def mark_projected(bm, faces):
+    """Note that ``faces`` got new UVs from a projection (Maya numbers those UVs anew, face corner by face corner);
+    needs the layer made by ``ensure_projected``."""
+    layer = bm.faces.layers.int.get(PROJECTED)
+    if layer is None:
+        return
+    for f in faces:
+        f[layer] = 1
+
+
+def maya_order(pts, vert_of, projected=None):
+    """Maya's UV-index order of UV groups ``pts`` (already in first-corner order): each vertex's first UV takes the
+    vertex's place (a fresh plane / cube: map id = vertex id), the extra seam UVs follow in first-corner order; UVs
+    of projected faces (``projected(loop)``: polyPlanarProjection & co. make new UVs) come last, in first-corner
+    order."""
+    first = {}
+    extra = []
+    late = []
+    for ls in pts:
+        if projected is not None and projected(ls[0]):
+            late.append(ls)
+            continue
+        v = vert_of(ls[0])
+        if v in first:
+            extra.append(ls)
+        else:
+            first[v] = ls
+    return [first[v] for v in sorted(first)] + extra + late
+
+
 def all_points(bm, uv):
     """Every Maya UV of the mesh (lists of loops), Maya UV-index order, and loop -> UV index."""
-    pts = uv_points(bm, uv, [l for f in bm.faces if not f.hide for l in f.loops])
+    layer = bm.faces.layers.int.get(PROJECTED)
+    pts = maya_order(uv_points(bm, uv, [l for f in bm.faces if not f.hide for l in f.loops]), lambda l: l.vert.index,
+                     (lambda l: l.face[layer]) if layer is not None else None)
     return pts, {l: i for i, ls in enumerate(pts) for l in ls}
 
 

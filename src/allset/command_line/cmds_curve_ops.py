@@ -220,7 +220,8 @@ def _rerange(c, kr, old):
 
 
 def rebuildCurve(*args, **kwargs):
-    """``rebuildCurve -rt 0 -s 4 -d 3 -kr 0``: Curves > Rebuild, uniform (the kit's equal-arc-length fit, ends kept);
+    """``rebuildCurve -rt 0 -s 4 -d 3 -kr 0``: Curves > Rebuild, uniform (Maya's fit, curves_math_fit: arc-length
+    sample density per span, chord parameters, least squares with the ends and end tangent lines kept);
     ``-kcp 1`` keeps the CVs (uniform knots of degree ``-d``); ``-kr`` 0 range 0..1 / 1 the original / 2 0..spans.
     ``-rpo 1`` edits in place (returns [curve]); ``-rpo 0`` makes <name>rebuiltCurveN (+ the node with history)."""
     _cmaya, _smaya, cm, _sm = _ops()
@@ -500,37 +501,43 @@ def detachCurve(*args, **kwargs):
 # --- smoothCurve ------------------------------------------------------------------------------------------------------
 
 def smoothCurve(*args, **kwargs):
-    """``smoothCurve crv.cv[*] -s 10``: Curves > Smooth on the named CVs (the kit's smoothing, ends kept)."""
-    _cmaya, _smaya, cm, _sm = _ops()
+    """``smoothCurve crv.cv[*] -s 10``: Curves > Smooth on the named CVs: Maya's knot fairing (curves_math_fit:
+    each pass moves every named CV a third of the way to the position that removes the derivative jump at its
+    knot; s <= 1 a fraction of one pass, else ceil(s) - 1 passes; the first / last two CVs stay)."""
+    from ..operators.curves_math_fit import smooth_curve
     f = _Flags("smoothCurve", kwargs)
     ch, _name = _common(f)
     _rpo(f, True)
     s = float(f.get("smoothness", "s", 10.0))
     f.done()
-    obs = []
+    sel = {}
     for ob, kind, a, _b in _items(args):
-        if ob in obs:
-            continue
-        obs.append(ob)
+        if kind != "cv" or a in ("*", ""):
+            sel[ob] = None
+        elif ob not in sel or sel[ob] is not None:
+            lo, _c, hi = a.partition(":")
+            sel.setdefault(ob, set()).update(range(int(lo), int(hi or lo) + 1))
+    for ob, ids in sel.items():
         c = _curve(ob)
-        if c.periodic or len(c.cvs) < 3:
+        if c.periodic or c.degree < 2:
             continue
-        new = _mc(cm.smooth_cvs(c.cvs, max(0, int(round(s)) - 1)), c.knots, c.degree, c.weights)
-        _set_curve(ob, new)
+        _set_curve(ob, _mc(smooth_curve(c.cvs, c.knots, c.degree, s, ids), c.knots, c.degree, c.weights))
     _select([])
-    return [o.name for o in obs]
+    return [o.name for o in sel]
 
 
 # --- closeCurve / openCurve -------------------------------------------------------------------------------------------
 
 def closeCurve(*args, **kwargs):
     """``closeCurve -ps 0|1``: Curves > Open/Close. An open curve becomes periodic over its CVs (``-ps 0``: the CVs
-    kept; ``-ps 1``: kept too, the kit has no shape-preserving fit); a periodic curve opens with its CVs kept (Maya:
-    the unique CVs as an open curve)."""
+    kept, uniform knots; ``-ps 1``: Maya's preserve shape, ``curves_math.close_preserve``: the knots run on past both
+    ends, the CVs are the original pieces' polar forms, one new closing span); a periodic curve opens with its CVs
+    kept (Maya: the unique CVs as an open curve)."""
     f = _Flags("closeCurve", kwargs)
     ch, _name = _common(f)
     rpo = _rpo(f, False)
-    for flags in (("preserveShape", "ps"), ("blendBias", "bb"), ("blendKnotInsertion", "bki"), ("parameter", "p")):
+    ps = int(f.get("preserveShape", "ps", 1))
+    for flags in (("blendBias", "bb"), ("blendKnotInsertion", "bki"), ("parameter", "p")):
         f.get(*flags)
     f.done()
     cm = _ops()[2]
@@ -551,6 +558,9 @@ def closeCurve(*args, **kwargs):
                 cvs, knots = o.cvs, o.knots
             new = _mc(cvs, knots, c.degree)
             sel.append(ob)
+        elif ps == 1 and not c.weights and len(c.cvs) > c.degree:
+            cvs, knots = cm.close_preserve(c.cvs, c.knots, c.degree)
+            new = _mc(cvs, knots, c.degree, None, True)
         else:
             cvs = list(c.cvs)
             if len(cvs) > 2 and (Vector(cvs[0]) - Vector(cvs[-1])).length < 1e-9:
@@ -595,29 +605,62 @@ def extendCurve(*args, **kwargs):
 
 
 def _extend(c, dist, et, at_start, cm):
-    if at_start:
-        a, b = c.knots[0], c.knots[-1]
-        c = _mc(c.cvs[::-1], [a + b - k for k in reversed(c.knots)], c.degree)
+    """Maya Extend Curve on one end of a cubic: a one-span Bezier extension whose parameter length is the distance
+    (linear: along the end tangent; circular: the arc of the end's osculating circle as an exact rational cubic;
+    extrapolate: the end piece's own polynomial), joined with ``curves_math.bezier_join`` (knot at 10 % of both joint
+    spans, the joint knot removed twice): the curve changes slightly near the old end, as Maya's does (a circular
+    extension leaves the result rational). Other degrees: connected at full joint multiplicity."""
     lo, hi = _domain(c)
-    p = Vector(_eval(c, hi))
-    t = Vector(_eval(c, hi, 1))
-    t.normalize()
-    if et == 1:
-        d2 = Vector(_eval(c, hi, 2))
-        d1 = Vector(_eval(c, hi, 1))
+    u_end = lo if at_start else hi
+    p = Vector(_eval(c, u_end))
+    d1 = Vector(_eval(c, u_end, 1))
+    if at_start:
+        d1 = -d1
+    t = d1.normalized()
+    wts = None
+    if et == 2:
+        speed = max(d1.length, 1e-12)
+        h = dist / speed * (-1.0 if at_start else 1.0)
+        args = [u_end + h * k / 3.0 for k in range(4)]
+        cvs = [cm.blossom(c.cvs, c.knots, c.degree, u_end, [u_end] * (3 - k) + [u_end + h] * k)
+               for k in range(4)] if c.degree == 3 and not c.weights else [tuple(_eval(c, x)) for x in args]
+        pts = [Vector(x) for x in cvs]
+    elif et == 1:
+        d2 = Vector(_eval(c, u_end, 2))
         k = d1.cross(d2).length / max(d1.length ** 3, 1e-12)
         if k < 1e-9:
-            pts = [tuple(p + t * dist * i / 3.0) for i in range(4)]
+            pts = [p + t * dist * i / 3.0 for i in range(4)]
         else:
+            from mathutils import Matrix
             R = 1.0 / k
             nrm = (d2 - d1 * (d2.dot(d1) / d1.dot(d1))).normalized()
             centre = p + nrm * R
             ang = dist / R
             axis = (p - centre).cross(t).normalized()
-            from mathutils import Matrix
-            pts = [tuple(centre + Matrix.Rotation(-ang * i / 3.0, 3, axis) @ (p - centre)) for i in range(4)]
+            rot = Matrix.Rotation(ang, 3, axis)            # +angle turns p - centre towards t
+            e = centre + rot @ (p - centre)
+            te = rot @ t
+            # the arc as a rational cubic (the quadratic arc degree-raised): middle CVs (end + 2 w C) / (1 + 2 w),
+            # weights (1 + 2 w) / 3, w = cos(angle / 2), C where the end tangents meet
+            w = math.cos(ang / 2.0)
+            C = p + t * (R * math.tan(ang / 2.0))
+            pts = [p, (p + C * (2 * w)) / (1 + 2 * w), (e + C * (2 * w)) / (1 + 2 * w), e]
+            wts = [1.0, (1 + 2 * w) / 3.0, (1 + 2 * w) / 3.0, 1.0]
     else:
-        pts = [tuple(p + t * dist * i / 3.0) for i in range(4)]
+        pts = [p + t * dist * i / 3.0 for i in range(4)]
+    pts = [tuple(x) for x in pts]
+    if c.degree == 3:
+        span = dist / _k()          # the extension's parameter length: the distance in Maya's units
+        if at_start:
+            ext = (pts[::-1], [lo - span] * 3 + [lo] * 3, wts[::-1] if wts else None)
+            cvs, knots, w = cm.bezier_join(ext, (c.cvs, c.knots, c.weights), 3)
+        else:
+            cvs, knots, w = cm.bezier_join((c.cvs, c.knots, c.weights), (pts, [hi] * 3 + [hi + span] * 3, wts), 3)
+        return _mc(cvs, knots, 3, w)
+    if at_start:
+        a, b = c.knots[0], c.knots[-1]
+        c = _mc(c.cvs[::-1], [a + b - k for k in reversed(c.knots)], c.degree, c.weights[::-1] if c.weights else None)
+        lo, hi = _domain(c)
     ext_knots = [hi, hi, hi, hi + dist, hi + dist, hi + dist]
     ext = (pts, ext_knots) if c.degree == 3 else cm.cv_curve(pts, c.degree)[:2]
     cvs, knots = cm.attach((c.cvs, c.knots), ext, c.degree, "CONNECT")
@@ -1106,8 +1149,10 @@ def _periodic_rebuild(line, knots, degree, spans, new_degree):
 
 
 def rebuildSurface(*args, **kwargs):
-    """``rebuildSurface -su 4 -sv 4 -du 3 -dv 3 -kr 0 -dir 2``: Surfaces > Rebuild, uniform (the kit's fit; a periodic
-    direction stays periodic: a periodic uniform fit at the new Greville points). ``-dir`` 0 U, 1 V, 2 both."""
+    """``rebuildSurface -su 4 -sv 4 -du 3 -dv 3 -kr 0 -dir 2``: Surfaces > Rebuild, uniform: an open direction is
+    Maya's control-point least squares (curves_math_fit.rebuild_lines; with -dir 2 V first, then U with the V-boundary
+    lines keeping the corners); a periodic direction stays periodic (the kit's fit at the new Greville points, not
+    Maya's yet). ``-dir`` 0 U, 1 V, 2 both."""
     sm = _ops()[3]
     f = _Flags("rebuildSurface", kwargs)
     ch, _name = _common(f)
@@ -1127,7 +1172,9 @@ def rebuildSurface(*args, **kwargs):
     for ob in _objects(args, 'SURFACE'):
         s = _surf(ob)
         old = (s.domain_u(), s.domain_v())
-        for dname, spans, deg, on in (("U", su, du, direction in (0, 2)), ("V", sv, dv, direction in (1, 2))):
+        orig = s
+        # Maya: V first, then U (with both, the U lines on the V boundaries keep the original corners)
+        for dname, spans, deg, on in (("V", sv, dv, direction in (1, 2)), ("U", su, du, direction in (0, 2))):
             if not on:
                 continue
             w, back = sm._along(s, dname)
@@ -1138,7 +1185,11 @@ def rebuildSurface(*args, **kwargs):
                     lines.append(cvs)
                 w = sm._from_lines_u(lines, knots, w, degree_u=deg, periodic_u=True)
             else:
-                w = _rebuild_u(sm, w, max(1, spans), deg)
+                ends = None
+                if dname == "U" and direction == 2 and not orig.periodic_v and not w.periodic_u:
+                    c = orig.cvs
+                    ends = {0: (c[0][0], c[-1][0]), len(w.cvs[0]) - 1: (c[0][-1], c[-1][-1])}
+                w = _rebuild_u(sm, w, max(1, spans), deg, ends)
             s = back(w)
         s = _surf_range(sm, s, kr, old)
         target = ob if rpo else _copy_object(ob, f"{ob.name}rebuiltSurface")
@@ -1147,13 +1198,15 @@ def rebuildSurface(*args, **kwargs):
     return [o.name for o in out] + ([_node("rebuildSurface")] if ch and not rpo else [])
 
 
-def _rebuild_u(sm, w, spans, deg):
-    """U of ``w`` rebuilt uniform (the kit's rule: each CV line mapped onto 0..1, interpolated at the Greville points)."""
-    cm = _ops()[2]
+def _rebuild_u(sm, w, spans, deg, ends=None):
+    """U of ``w`` rebuilt uniform: Maya's control-point least squares in the common spline space (curves_math_fit
+    .rebuild_lines); a periodic U is opened first (the kit's rule; Maya's periodic fit is not matched yet)."""
+    from ..operators.curves_math_fit import rebuild_lines
     if w.periodic_u:
         w = sm.open_periodic(w, "U")
-    knots = [k / spans for k in cm.clamped_uniform(spans + deg, deg)]
-    lines = [sm.project(sm._remap(sm.Crv(line, w.knots_u, w.degree_u), 0.0, 1.0), knots, deg) for line in w.lines_u()]
+    a, b = w.knots_u[w.degree_u - 1], w.knots_u[len(w.knots_u) - w.degree_u]
+    k01 = [(k - a) / (b - a) for k in w.knots_u]
+    lines, knots = rebuild_lines(w.lines_u(), k01, w.degree_u, spans, deg, ends)
     return sm._from_lines_u(lines, knots, w, degree_u=deg, periodic_u=False)
 
 

@@ -100,8 +100,12 @@ def _hook_deformer_type(name):
     short = str(name).rsplit("|", 1)[-1]
     for ob in bpy.context.scene.objects:
         md = ob.modifiers.get(short) if hasattr(ob, "modifiers") else None
-        if md is not None and md.type == 'HOOK' and md.object is not None:
-            t = md.object.get("allset_shape_type")
+        if md is None or md.type not in ('HOOK', 'NODES'):
+            continue
+        from ..operators import maya_deform_nodes
+        h = md.object if md.type == 'HOOK' else maya_deform_nodes.handle_of(md)
+        if h is not None:
+            t = h.get("allset_shape_type")
             if t in ("clusterHandle", "softModHandle"):
                 return t[:-len("Handle")]
     return None

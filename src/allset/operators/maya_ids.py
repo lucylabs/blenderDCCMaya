@@ -284,8 +284,8 @@ def collapse_prepare_full(bm):
 # --- Delete Edge / Vertex -----------------------------------------------------------------------------------------
 
 def dissolve_prepare(bm):
-    """Delete Edge: where two faces join, Maya starts the joined face at the corner before the deleted edge in the
-    second face (by id)."""
+    """Delete Edge: where two faces join, Maya starts the joined face at the deleted edge's first corner in the
+    second face (by id); when that vertex goes too (Clean Vertices), at the corner before it."""
     snap = Snapshot(bm)
     snap.joins = {}
     for e in snap.selected['EDGE']:
@@ -294,7 +294,7 @@ def dissolve_prepare(bm):
             continue
         lp = next(x for x in e.link_loops if x.face is fs[1])
         for f in fs:
-            snap.joins.setdefault(f.index, lp.link_loop_prev.vert)
+            snap.joins.setdefault(f.index, (lp.vert, lp.link_loop_prev.vert))
     return snap
 
 
@@ -314,9 +314,10 @@ def dissolve_finish(bm, snap):
         if target is None or target in fkey:
             continue
         fkey[target] = i
-        s = snap.joins.get(i)
-        if s is None or not s.is_valid or s not in target.verts:
-            s = next((c for c in surv if c in target.verts), None)
+        s = next((x for x in snap.joins.get(i, ()) if x.is_valid and x in target.verts), None)
+        if s is None:       # the old first corner, else (it went) the corner before it, like Maya
+            s = next((c for c in reversed(surv) if c in target.verts), None) if not corners[0].is_valid else None
+            s = s or next((c for c in surv if c in target.verts), None)
         if s is not None:
             starts[target] = s
     for f, v in starts.items():
@@ -428,6 +429,13 @@ def bridge_renumber(bm, source, old_edges):
         seq.index_update()
     new_v = {v for r in rails.values() for v in r[1:-1]}
     n_old_v = len(bm.verts) - len(new_v)
+    if all(sum(1 for e in source if v in e.verts) == 2 for v in rails) and \
+            all(source[i].verts[1] is source[(i + 1) % len(source)].verts[0] for i in range(len(source))):
+        _bridge_loop_ids(bm, source, old_edges, rails, k, new_v)
+        return True
+    if len(source) > 1 and all(source[i].verts[1] is source[i + 1].verts[0] for i in range(len(source) - 1)):
+        _bridge_chain_ids(bm, source, old_edges, rails, k, new_v)
+        return True
     vkey = {v: v.index for v in bm.verts if v not in new_v}
     ends = [(e.verts[1], e.verts[0]) for e in source]            # (b, a)
     for j in range(1, k + 1):
@@ -470,6 +478,103 @@ def bridge_renumber(bm, source, old_edges):
             fkey[nf] = fkey.pop(f)
     reorder(bm, vkey, ekey, fkey)
     return True
+
+
+def _bridge_chain_ids(bm, source, old_edges, rails, k, new_v):
+    """``bridge_renumber`` from an open chain of source edges a_i - b_i (id order, each b the next edge's a; Maya
+    2027, parity scenario 462): the chain's vertices walked from its last end back to its first (``back``); new
+    points level by level in that order; new edges: the first rail steps of the two ends (last end first), then of
+    the inner vertices, then per level each vertex's next step followed by the rung to the vertex before it; new
+    faces: the first level in edge order, the others in reverse, each face starting on a's rail. One edge: Maya's
+    rule for a single edge (b before a)."""
+    back = [source[-1].verts[1]] + [e.verts[0] for e in reversed(source)]
+    vkey = {v: v.index for v in bm.verts if v not in new_v}
+    for j in range(1, k + 1):
+        for v in back:
+            vkey.setdefault(rails[v][j], len(vkey))
+    ekey = {e: e.index for e in old_edges if e.is_valid}
+    count = [len(ekey)]
+
+    def add(e):
+        if e is not None and e not in ekey:
+            ekey[e] = count[0]
+            count[0] += 1
+    for v in [back[0], back[-1]] + back[1:-1]:
+        add(_between(rails[v][0], rails[v][1]))
+    for j in range(1, k + 1):
+        for i, v in enumerate(back):
+            add(_between(rails[v][j], rails[v][j + 1]))
+            if i:
+                add(_between(rails[back[i - 1]][j], rails[v][j]))
+    made = {f for r in rails.values() for x, y in zip(r, r[1:]) for e in [_between(x, y)] if e is not None
+            for f in e.link_faces}
+    n_f = len(bm.faces) - len(made)
+    fkey = {f: f.index for f in bm.faces if f not in made}
+    starts = {}
+    for j in range(k + 1):
+        for e in (source if j == 0 else list(reversed(source))):
+            a, b = e.verts[0], e.verts[1]
+            quad = next((f for f in rails[a][j].link_faces if f in made and f not in fkey
+                         and all(x in f.verts for x in (rails[b][j], rails[a][j + 1], rails[b][j + 1]))), None)
+            if quad is None:
+                continue
+            fkey[quad] = n_f
+            n_f += 1
+            starts[quad] = rails[a][j]
+    for f, v in list(starts.items()):
+        nf = start_at(bm, f, v)
+        if nf is not f:
+            fkey[nf] = fkey.pop(f)
+    reorder(bm, vkey, ekey, fkey)
+
+
+def _bridge_loop_ids(bm, source, old_edges, rails, k, new_v):
+    """``bridge_renumber`` between two closed borders (source edges a_i - b_i in id order, each b the next edge's a;
+    polyBridgeEdge of a cylinder's removed row, #337): new points level by level in b order; new edges: the first
+    rail steps (b order), then per level each b's next step followed by the rung of its edge, the first edge's rung
+    last; new faces: the level at the other border first, then the levels from the source border, each level from
+    the second edge on, the first edge last, each face starting on a's rail."""
+    n = len(source)
+    bs = [e.verts[1] for e in source]
+    vkey = {v: v.index for v in bm.verts if v not in new_v}
+    for j in range(1, k + 1):
+        for b in bs:
+            vkey.setdefault(rails[b][j], len(vkey))
+    ekey = {e: e.index for e in old_edges if e.is_valid}
+    count = [len(ekey)]
+
+    def add(e):
+        if e is not None and e not in ekey:
+            ekey[e] = count[0]
+            count[0] += 1
+    for b in bs:
+        add(_between(rails[b][0], rails[b][1]))
+    for j in range(1, k + 1):
+        for i, b in enumerate(bs):
+            add(_between(rails[b][j], rails[b][j + 1]))
+            if i:
+                add(_between(rails[bs[i - 1]][j], rails[b][j]))
+        add(_between(rails[bs[-1]][j], rails[bs[0]][j]))
+    made = {f for r in rails.values() for x, y in zip(r, r[1:]) for e in [_between(x, y)] if e is not None
+            for f in e.link_faces}
+    n_f = len(bm.faces) - len(made)
+    fkey = {f: f.index for f in bm.faces if f not in made}
+    starts = {}
+    for j in [k] + list(range(k)):
+        for i in list(range(1, n)) + [0]:
+            a, b = bs[i - 1], bs[i]
+            quad = next((f for f in rails[a][j].link_faces if f in made and f not in fkey
+                         and all(x in f.verts for x in (rails[b][j], rails[a][j + 1], rails[b][j + 1]))), None)
+            if quad is None:
+                continue
+            fkey[quad] = n_f
+            n_f += 1
+            starts[quad] = rails[a][j]
+    for f, v in list(starts.items()):
+        nf = start_at(bm, f, v)
+        if nf is not f:
+            fkey[nf] = fkey.pop(f)
+    reorder(bm, vkey, ekey, fkey)
 
 
 # --- Add Divisions (exponential, 1 level) --------------------------------------------------------------------------

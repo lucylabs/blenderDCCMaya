@@ -7722,7 +7722,6 @@ STRINGS = {
     'Pick a material type, create it and assign it to the selected objects or faces (Maya Assign New Material,\nShift+T)': 'マテリアル タイプを選んで作成し、選択したオブジェクトまたはフェースに割り当て (Maya の Assign New Material、\nShift+T)',
     'Projection Height': '投影の高さ',
     'Projection Width': '投影の幅',
-    'Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node': '選択したメッシュの三角形を半分に削減 (Maya の メッシュ > 削減、パーセンテージ 50): デシメート\nモディファイアで、比率は polyReduce ノードとして編集できます',
     'Rotation Angle': '回転角度',
     'Run a Blender modeling command and name its Maya history node (Channel Box INPUTS)': 'Blender のモデリング コマンドを実行し、その Maya ヒストリ ノードに名前を付けます (チャネル ボックスの入力)',
     'Specularity': 'スペキュラリティ',
@@ -7735,6 +7734,13 @@ STRINGS = {
     '0 exponential, 1 linear (Maya Method: the same faces, other numbering)': '0 指数、1 線形 (Maya の Method: 同じフェースで番号付けが異なる)',
     '0 only subdivides, 1 smooths fully (Maya Continuity)': '0 は細分化のみ、1 は完全にスムーズ (Maya の Continuity)',
     'Continuity': '連続性',
+    # Maya parity round 3, 2026-11-24: rivet, closest point, light links, reduce (not checked by a native speaker)
+    'Make a locator that stays on the selected mesh at the point nearest an input locator (Maya Constrain >\nClosest Point)': '入力ロケータに最も近いポイントで選択したメッシュ上にとどまるロケータを作成 (Maya の コンストレイン >\n最近接ポイント)',
+    'Make or break light (shadow) links between the selected lights and the selected objects (Maya Lighting/\nShading > Make / Break Light / Shadow Links)': '選択したライトと選択したオブジェクトの間のライト (シャドウ) リンクを作成または解除 (Maya の ライティング/\nシェーディング > ライト / シャドウ リンクの作成 / 解除)',
+    'Pin a new locator to each selected component, following the deforming surface (Maya Constrain > Rivet)': '選択した各コンポーネントに新しいロケータをピン留めし、変形するサーフェスに追従させます (Maya の コンストレイン > リベット)',
+    'Reduce the selected meshes to half their vertices (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node': '選択したメッシュの頂点を半分に削減 (Maya の メッシュ > 削減、パーセンテージ 50): デシメート\nモディファイアで、比率は polyReduce ノードとして編集できます',
+    'Select the objects the selected lights light (shadow) (Maya Lighting/Shading > Select Objects Illuminated /\nShadowed by Light)': '選択したライトが照らす (影を落とす) オブジェクトを選択 (Maya の ライティング/シェーディング > ライトが照らす /\n影を落とすオブジェクトを選択)',
+    'Shadow': 'シャドウ',
 }
 
 # (context, English): translation for texts that read differently in one place (i18n.CTX_*)

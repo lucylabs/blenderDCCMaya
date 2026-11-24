@@ -53,7 +53,10 @@ def joint_segments(arm, bones=None, bound_children=False):
 
 def closest_distance_weights(points, segments, dropoff=DROPOFF, max_influences=5, hierarchy=None):
     """(names, weights (V, J)) for world ``points`` (V, 3) - the Maya closest-distance rule above. ``hierarchy`` =
-    {name: (parent name or None, [child names])} turns on Maya's Closest in hierarchy (``hierarchy_candidates``)."""
+    {name: (parent name or None, [child names])} turns on Maya's Closest in hierarchy (``hierarchy_candidates``).
+    Which joints are kept (the closest joint, the ``max influences`` largest) follows Maya's single-precision
+    distances (``_rank_distances``), so equal distances break the way Maya's do (#417 knee vertices: the child joint;
+    a joint shared by two segments: the first joint); the weights use the exact distances."""
     import numpy as np
     names = list(segments)
     pts = np.asarray(points, dtype=np.float64).reshape(-1, 3)
@@ -65,17 +68,47 @@ def closest_distance_weights(points, segments, dropoff=DROPOFF, max_influences=5
             ll = float(ab @ ab)
             t = np.clip((pts - a) @ ab / ll, 0.0, 1.0)[:, None] if ll > 0.0 else 0.0
             dist[:, j] = np.minimum(dist[:, j], np.linalg.norm(pts - (a + t * ab), axis=1))
+    rank = _rank_distances(pts, segments, names)
     if hierarchy is not None:
-        dist = np.where(hierarchy_candidates(dist, names, hierarchy, max_influences), dist, np.inf)
+        keep = hierarchy_candidates(rank, names, hierarchy, max_influences)
+        dist = np.where(keep, dist, np.inf)
+        rank = np.where(keep, rank, np.inf)
     on = dist <= ON_JOINT
     with np.errstate(divide='ignore'):
         w = np.where(on.any(axis=1)[:, None], on.astype(np.float64), dist ** -float(dropoff))
     w = np.where(np.isfinite(w), w, 0.0)
     if 0 < max_influences < len(names):
-        cut = np.argsort(-w, axis=1)[:, max_influences:]
-        np.put_along_axis(w, cut, 0.0, axis=1)
+        # closest first; equal single-precision distances: the joint listed first (stable order)
+        order = np.argsort(np.where(on, -1.0, rank), axis=1, kind='stable')
+        np.put_along_axis(w, order[:, max_influences:], 0.0, axis=1)
     total = w.sum(axis=1, keepdims=True)
     return names, np.divide(w, total, out=np.zeros_like(w), where=total > 0)
+
+
+def _rank_distances(pts, segments, names):
+    """(V, J) distances as Maya ranks them: single precision, the point projected on the segment's unit direction
+    (sqrt(|ap|^2 - s^2) inside, the end distance outside)."""
+    import numpy as np
+    f = np.float32
+    p32 = pts.astype(f)
+    out = np.full((len(pts), len(names)), np.inf, dtype=f)
+    for j, name in enumerate(names):
+        for a, b in segments[name]:
+            a = np.asarray(a, dtype=np.float64).astype(f)
+            b = np.asarray(b, dtype=np.float64).astype(f)
+            ap = p32 - a
+            ab = b - a
+            n = f(np.sqrt(f(ab @ ab)))
+            apl = np.sqrt(np.einsum('ij,ij->i', ap, ap))
+            if n <= 0.0:
+                d = apl
+            else:
+                s = ap @ (ab / n)
+                bp = p32 - b
+                inner = np.sqrt(np.maximum(np.einsum('ij,ij->i', ap, ap) - s * s, f(0.0)))
+                d = np.where(s <= 0.0, apl, np.where(s >= n, np.sqrt(np.einsum('ij,ij->i', bp, bp)), inner))
+            out[:, j] = np.minimum(out[:, j], d.astype(f))
+    return out.astype(np.float64)
 
 
 def hierarchy_candidates(dist, names, hierarchy, max_influences):

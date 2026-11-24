@@ -232,6 +232,9 @@ def make_base(context, curve):
     for coll in curve.users_collection or (context.scene.collection,):
         coll.objects.link(base)
     base.matrix_world = curve.matrix_world.copy()
+    # Maya duplicates the curve's shape under the new transform, so it keeps the curve's shape name
+    # (wire_crvBaseWire|curveShape1); Blender data names are unique, the Maya name is kept on the object
+    base["allset_shape_name"] = curve.data.name
     base.hide_set(True)
     base.hide_render = True
     return base

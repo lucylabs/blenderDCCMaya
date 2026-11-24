@@ -35,7 +35,9 @@ def is_deformer(md):
     from . import skin_tools_199, wire_deformer
     if wire_deformer.is_wire(md) or skin_tools_199.is_part(md):
         return True
-    from . import deformers, sweep_mesh           # every kit GN deformer of deformers.BASES (morph1, ...)
+    from . import deformers, maya_deform_nodes, sweep_mesh   # every kit GN deformer of deformers.BASES (morph1, ...)
+    if maya_deform_nodes.kind_of(md) is not None:   # Maya's maths in nodes, their parts (ffd1Grid, wrap1Influence2)
+        return True
     if sweep_mesh.is_sweep(md):                   # sweepMeshCreator1 is creation history, not a deformer
         return False
     return deformers.base_of(md) is not None
@@ -60,6 +62,14 @@ def _helper(md):
         return None
     ob = deformers.handle_of(md) if md.type == 'NODES' else getattr(md, rule[0], None)      # a mesh's bend: nodes
     return ob if ob is not None and ob.type in rule[1] else None
+
+
+def base_lattice(md):
+    """The ``<ffd>Base`` object (Maya's baseLattice transform) of kit lattice node ``md``, or None."""
+    if md.type != 'LATTICE':
+        return None
+    ob = bpy.data.objects.get(md.name + "Base")
+    return ob if ob is not None and ob.get("allset_shape_type") == "baseLattice" else None
 
 
 def _used(ob, scene):
@@ -129,6 +139,7 @@ def _bake(context, ob, keep, share=False):
     removed = [md for md in ob.modifiers if md.name not in keep]
     removed_names = [md.name for md in removed]
     helpers = [h for h in (_helper(md) for md in removed) if h is not None]
+    helpers += [b for b in (base_lattice(md) for md in removed) if b is not None]
     weights = [md.name for md in removed if deformers.base_of(md) is not None and md.name in ob.vertex_groups]
     saved = {}
     for md in ob.modifiers:

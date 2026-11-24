@@ -93,14 +93,14 @@ def test_layer_list_add_duplicate_move_remove():
     assert [lay.name for lay in st.layers] == ["Layer 1", "Layer", layers.BASE_NAME]
     st.active_index = 2
     bpy.ops.allset.skin_layer_add(duplicate=True)          # a copy of the base above it
-    assert [lay.name for lay in st.layers] == ["Layer 1", "Layer", "Base Weights 1", layers.BASE_NAME]
+    assert [lay.name for lay in st.layers] == ["Layer 1", "Layer", "Base weights 1", layers.BASE_NAME]
     assert np.allclose(layers.layer_matrix(ob, st.layers[2], NAMES), layers.layer_matrix(ob, st.layers[3], NAMES))
     bpy.ops.allset.skin_layer_move(direction="UP")
-    assert st.layers[1].name == "Base Weights 1" and st.active_index == 1
+    assert st.layers[1].name == "Base weights 1" and st.active_index == 1
     # the weights travel with the moved item
     assert np.allclose(layers.layer_matrix(ob, st.layers[1], NAMES), layers.layer_matrix(ob, st.layers[3], NAMES))
     bpy.ops.allset.skin_layer_remove()
-    assert len(st.layers) == 3 and "Base Weights 1" not in [lay.name for lay in st.layers]
+    assert len(st.layers) == 3 and "Base weights 1" not in [lay.name for lay in st.layers]
     while len(st.layers) > 1:
         bpy.ops.allset.skin_layer_remove()
     assert bpy.ops.allset.skin_layer_remove() == {'CANCELLED'}       # the last layer stays

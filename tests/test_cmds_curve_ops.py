@@ -128,3 +128,35 @@ def test_surface_cv_move_and_point_position():
     crv = cmds.curve(d=3, p=P5, n="crv")
     cmds.move(0, 1, 0, crv + ".cv[2]", r=True)
     _close(cmds.pointPosition(crv + ".cv[2]"), (4, 0, 0))
+
+
+def test_extend_close_preserve_and_general_tessellation_order():
+    # Maya's extend: knot at 10 % of both joint spans, joint knot removed twice (left solution kept); circular = an
+    # exact rational arc. Close -ps 1: knots run on 0.05 past both ends, CVs = the original pieces' polar forms.
+    _new()
+    crv = cmds.curve(d=3, p=P5, n="crv")
+    cmds.extendCurve(crv, d=2, em=0, et=0, s=1, rpo=True)
+    for got, want in zip(_cvs(crv), [(-1.1094, -1.664101, 0), (-0.77658, -1.16487, 0), (-0.40678, -0.61017, 0),
+                                     (-0.01849, -0.027735, 0), (2.1, 2.8, 0), (4.1, -0.85, 0), (6, 2, 0), (8, 0, 0)]):
+        _close(got, want, 1e-4)
+    _new()
+    crv = cmds.curve(d=3, p=P5, n="crv")
+    cmds.extendCurve(crv, d=1, et=1, s=0, rpo=True)
+    assert cmds.getAttr(crv + ".spans") == 5
+    for got, want in zip(_cvs(crv)[4:], [(7.99, 0.035, 0), (8.257707, -0.261179, 0), (8.473736, -0.515395, 0),
+                                         (8.652563, -0.756541, 0)]):
+        _close(got, want, 1e-4)
+    _new()
+    crv = cmds.curve(d=3, p=P5, n="crv")
+    cmds.closeCurve(crv, ch=True, ps=1, rpo=True, bb=0.5, bki=False, p=0.1)
+    assert cmds.getAttr(crv + ".form") == 2 and cmds.getAttr(crv + ".spans") == 5
+    for got, want in zip(_cvs(crv), [(-0.305, -0.475, 0), (1.95, 3.1, 0), (4, -1, 0), (6.05, 2.075, 0),
+                                     (8.305, -0.3175, 0)]):
+        _close(got, want, 1e-4)
+    # nurbsToPoly General on an open surface: Maya's recursive split order (vertices / faces), parity row 675
+    _new()
+    pl = cmds.nurbsPlane(ax=(0, 1, 0), w=4, u=2, v=2, n="pl")[0]
+    poly = cmds.nurbsToPoly(pl, f=2, pt=1, un=6, vn=6, ut=3, vt=3)[0]
+    assert cmds.polyEvaluate(poly, v=True, f=True) == {"vertex": 169, "face": 144}
+    for i, want in ((4, (2, 0, 0)), (7, (0, 0, 0)), (8, (0, 0, 1)), (18, (-5 / 3, 0, 1)), (19, (-2, 0, 4 / 3))):
+        _close(cmds.pointPosition(f"{poly}.vtx[{i}]"), want, 1e-4)

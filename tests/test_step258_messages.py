@@ -210,8 +210,10 @@ def test_closest_point_on_hidden_object_works():
     target.select_set(True)
     bpy.context.view_layer.objects.active = cube
     assert _run("Constrain/Closest Point") is None
-    assert [c.type for c in cube.constraints] == ['SHRINKWRAP']
-    assert cube.constraints[0].target is target
+    # Maya 2027: cpConstraintIn / cpConstraintPos locators on the mesh; the hidden object isn't touched
+    pos = bpy.data.objects["cpConstraintPos"]
+    assert [c.type for c in pos.constraints] == ['COPY_LOCATION', 'SHRINKWRAP']
+    assert pos.constraints[1].target is target and not cube.constraints
 
 
 # --- Skin > Bind Skin without a joint ---------------------------------------------------------------------------------

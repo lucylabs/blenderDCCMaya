@@ -25,10 +25,19 @@ def _influence_parts(ob, md):
     extra influences ``<md>Influence<k>`` in stack order."""
     out = [(md, ob.modifiers.get(f"{md.name}Base"))]
     for m in ob.modifiers:
-        if m.type == 'SURFACE_DEFORM' and m.name.startswith(f"{md.name}Influence") \
+        if m.type in ('SURFACE_DEFORM', 'NODES') and m.name.startswith(f"{md.name}Influence") \
                 and m.name[len(md.name) + 9:].isdigit():
             out.append((m, ob.modifiers.get(f"{m.name}Base")))
     return out
+
+
+def _target(sd):
+    from . import maya_deform_nodes
+    return maya_deform_nodes.target_of(sd)
+
+
+def _group(sd):
+    return deformers.weight_group(sd)
 
 
 def _wraps(ob):
@@ -66,8 +75,8 @@ def _partition(context, ob, parts, weights):
     """Give each wrapped point (weights = Maya wrap weight) to the vertex group of its nearest influence."""
     depsgraph = context.evaluated_depsgraph_get()
     idx = sorted(weights)
-    dist = [_distances(ob, idx, sd.target, depsgraph) for sd, _hk in parts]
-    groups = [ob.vertex_groups.get(sd.vertex_group) for sd, _hk in parts]
+    dist = [_distances(ob, idx, _target(sd), depsgraph) for sd, _hk in parts]
+    groups = [ob.vertex_groups.get(_group(sd)) for sd, _hk in parts]
     for k, vg in enumerate(groups):
         mine = [i for j, i in enumerate(idx) if min(range(len(parts)), key=lambda q: dist[q][j]) == k]
         others = [i for i in idx if i not in set(mine)]
@@ -86,17 +95,24 @@ def _move_after(context, ob, names, after):
 
 def add_wrap_influence(context, ob, md, infl):
     parts = _influence_parts(ob, md)
-    if any(sd.target == infl for sd, _hk in parts):
+    if any(_target(sd) == infl for sd, _hk in parts):
         return None
     weights = {}
     for sd, _hk in parts:
-        for i, w in _weights(ob, sd.vertex_group).items():
+        for i, w in _weights(ob, _group(sd)).items():
             weights[i] = weights.get(i, 0.0) + w
     k = 2
     while ob.modifiers.get(f"{md.name}Influence{k}") or ob.vertex_groups.get(f"{md.name}Influence{k}"):
         k += 1
     name = f"{md.name}Influence{k}"
     ob.vertex_groups.new(name=name)
+    if md.type == 'NODES':                     # the kit's Geometry Nodes wrap: one more of it on the influence
+        from . import maya_deform_nodes
+        last = max(ob.modifiers.find(m.name) for sd, hk in parts for m in (sd, hk) if m is not None)
+        new = maya_deform_nodes.add_wrap(ob, name, infl, deformers._driver_base(context, infl), name)
+        _partition(context, ob, parts + [(new, None)], weights)
+        _move_after(context, ob, [new.name], last)
+        return new
     new = ob.modifiers.new(name, 'SURFACE_DEFORM')
     new.target = infl
     new.vertex_group = name
@@ -110,15 +126,17 @@ def add_wrap_influence(context, ob, md, infl):
 
 def remove_wrap_influence(context, ob, md, infl):
     parts = _influence_parts(ob, md)
-    hit = next(((sd, hk) for sd, hk in parts if sd.target == infl), None)
+    hit = next(((sd, hk) for sd, hk in parts if _target(sd) == infl), None)
     if hit is None:
         return False
     weights = {}
     for sd, _hk in parts:
-        for i, w in _weights(ob, sd.vertex_group).items():
+        for i, w in _weights(ob, _group(sd)).items():
             weights[i] = weights.get(i, 0.0) + w
+    from . import maya_deform_nodes
     if len(parts) == 1:                        # the last influence: the wrap node goes (Maya keeps an empty wrap1)
-        group = md.vertex_group
+        group = _group(md)
+        maya_deform_nodes.drop_bind(md)
         for m in (md, hit[1]):
             if m is not None:
                 ob.modifiers.remove(m)
@@ -130,7 +148,11 @@ def remove_wrap_influence(context, ob, md, infl):
     if sd == md:
         # the node's own influence goes: its first extra influence takes the node's modifier (target, bind, hook)
         extra, extra_hk = parts[1]
-        md.target = extra.target
+        if md.type == 'NODES':
+            maya_deform_nodes.set_(md, "Base", maya_deform_nodes.get(extra, "Base"))
+            maya_deform_nodes.set_(md, "Driver", _target(extra))
+        else:
+            md.target = extra.target
         main_hk = parts[0][1]
         if main_hk is not None and extra_hk is not None:
             main_hk.object = extra_hk.object
@@ -140,7 +162,8 @@ def remove_wrap_influence(context, ob, md, infl):
         parts = [(md, main_hk)] + parts[2:]
     else:
         parts = [p for p in parts if p[0] != sd]
-    group = sd.vertex_group
+    group = _group(sd)
+    maya_deform_nodes.drop_bind(sd)
     for m in (sd, hk):
         if m is not None:
             ob.modifiers.remove(m)
@@ -155,6 +178,10 @@ def remove_wrap_influence(context, ob, md, infl):
 
 def _rebind(ob, md):
     """Bind ``md`` again to its (new) target: Blender's bind operator toggles, so unbind first."""
+    if md.type == 'NODES':
+        from . import maya_deform_nodes
+        maya_deform_nodes.bind_wrap(md)
+        return
     if md.is_bound:
         with bpy.context.temp_override(object=ob, active_object=ob):
             bpy.ops.object.surfacedeform_bind(modifier=md.name)

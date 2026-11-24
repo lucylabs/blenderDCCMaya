@@ -266,6 +266,10 @@ classes += nurbs_select.classes + turntable.classes
 from . import ik_fk_control  # noqa: E402  Skeleton > Enable IK/FK Control / Enable IK Handle Snap
 from . import poly_edit4  # noqa: E402  Edit Mesh > Spin Edge Forward / Backward with Maya's numbering
 classes += poly_edit4.classes
+from . import light_links  # noqa: E402  Lighting/Shading > Make / Break Light / Shadow Links (Maya's linking)
+classes += light_links.classes
+from . import rig_pins  # noqa: E402  Constrain > Rivet (2027 uvPin locator) / Closest Point (closestPointOnMesh)
+classes += rig_pins.classes
 
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(classes)
 

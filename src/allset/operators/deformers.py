@@ -26,9 +26,11 @@ from .. import i18n
 
 # Maya node base name -> (Blender modifier type, Maya node type)
 BASES = {
-    "ffd": ('LATTICE', "ffd"), "deltaMush": ('CORRECTIVE_SMOOTH', "deltaMush"), "wrap": ('SURFACE_DEFORM', "wrap"),
-    "proximityWrap": ('SURFACE_DEFORM', "proximityWrap"), "shrinkWrap": ('SHRINKWRAP', "shrinkWrap"),
-    "cluster": ('HOOK', "cluster"), "softMod": ('HOOK', "softMod"),
+    # wrap / shrinkWrap / softMod / deltaMush: Maya's maths in Geometry Nodes (operators/maya_deform_nodes.py); ffd1
+    # stays a Lattice modifier with two hidden Geometry Nodes parts that make it Maya's Bernstein lattice
+    "ffd": ('LATTICE', "ffd"), "deltaMush": ('NODES', "deltaMush"), "wrap": ('NODES', "wrap"),
+    "proximityWrap": ('SURFACE_DEFORM', "proximityWrap"), "shrinkWrap": ('NODES', "shrinkWrap"),
+    "cluster": ('HOOK', "cluster"), "softMod": ('NODES', "softMod"),
     "bend": ('NODES', "nonLinear"),       # on a mesh: Geometry Nodes, operators/bend_deformer.py
     # on a mesh / curve: Geometry Nodes, operators/nonlinear_nodes.py
     "twist": ('NODES', "nonLinear"), "squash": ('NODES', "nonLinear"), "flare": ('NODES', "nonLinear"),
@@ -40,7 +42,10 @@ BASES = {
 # Simple Deform / Wave modifier with no effect of its own + a shape key, operators/nonlinear_math.py), and every one
 # made by earlier versions, is a Simple Deform (Sine / Wave: a Wave modifier)
 OTHER_TYPES = {"bend": 'SIMPLE_DEFORM', "twist": 'SIMPLE_DEFORM', "squash": 'SIMPLE_DEFORM',
-               "flare": 'SIMPLE_DEFORM', "sine": 'WAVE', "wave": 'WAVE'}
+               "flare": 'SIMPLE_DEFORM', "sine": 'WAVE', "wave": 'WAVE',
+               # made by earlier versions as Blender's own modifier
+               "wrap": 'SURFACE_DEFORM', "shrinkWrap": 'SHRINKWRAP', "softMod": 'HOOK',
+               "deltaMush": 'CORRECTIVE_SMOOTH'}
 _NAME = re.compile(r"^([A-Za-z]+?)(\d+)$")
 
 
@@ -65,6 +70,11 @@ def is_base(md):
     operators/wrap_influence.py): part of that node, not an INPUTS node of its own."""
     if md.type == 'SURFACE_DEFORM':
         return re.match(r"^wrap\d+Influence\d+$", md.name) is not None
+    if md.type == 'NODES':
+        from . import maya_deform_nodes
+        if maya_deform_nodes.is_part(md):        # ffd1Grid / ffd1Bernstein: parts of ffd1 (Maya's Bernstein lattice)
+            return True
+        return maya_deform_nodes.kind_of(md) == "wrap" and re.match(r"^wrap\d+Influence\d+$", md.name) is not None
     return md.type == 'HOOK' and re.match(r"^((ffd|wrap|proximityWrap)\d+|wrap\d+Influence\d+)Base$",
                                           md.name) is not None
 
@@ -322,6 +332,66 @@ def sd_bend_set(md, curvature=None, low=None, high=None):
     sd_bend_apply(md)
 
 
+class _GNInput(Attr):
+    """A Maya attribute held by an input of a kit Geometry Nodes deformer (operators/maya_deform_nodes.py);
+    ``scale``: Maya value x scale = the input's value; ``lo``: the attribute's lower limit."""
+
+    def __init__(self, key, label, kind, socket, kit, lo=None, cast=float):
+        self.key, self.label, self.kind = key, label, kind
+        self.socket, self.kit, self.lo, self.cast = socket, kit, lo, cast
+
+    def get(self, md):
+        from . import maya_deform_nodes
+        v = maya_deform_nodes.get(md, self.socket)
+        return self.cast(v) if v is not None else self.cast(0)
+
+    def set(self, md, v):
+        from . import maya_deform_nodes
+        v = self.cast(v)
+        if self.lo is not None:
+            v = max(self.lo, v)
+        maya_deform_nodes.set_(md, self.socket, v)
+
+    @property
+    def paths(self):
+        from . import maya_deform_nodes
+        from .. import compat
+        ng = bpy.data.node_groups.get(maya_deform_nodes.GROUPS[self.kit])
+        item = ng.interface.items_tree.get(self.socket) if ng is not None else None
+        return ((compat.gn_input_path(item.identifier), -1),) if item is not None else ()
+
+
+def _gn_rows(kit, rows):
+    return [_GNInput(key, label, kind, socket, kit, lo, cast) for key, label, kind, socket, lo, cast in rows]
+
+
+# the kit's Geometry Nodes forms (operators/maya_deform_nodes.py): Channel Box rows -> group inputs
+GN_ATTRS = {
+    "softMod": _gn_rows("softMod", (
+        ("envelope", "Envelope", "NONE", "Envelope", None, float),
+        ("falloffRadius", "Falloff Radius", "LENGTH", "Falloff Radius", 0.0, float))),
+    "shrinkWrap": _gn_rows("shrinkWrap", (
+        ("envelope", "Envelope", "NONE", "Envelope", None, float),
+        ("projection", "Projection", "INT", "Projection", 0, int),
+        ("closestIfNoIntersection", "Closest If No Intersection", "BOOL", "Closest If No Intersection", None, bool),
+        ("reverse", "Reverse", "BOOL", "Reverse", None, bool),
+        ("bidirectional", "Bidirectional", "BOOL", "Bidirectional", None, bool),
+        ("boundingBoxCenter", "Bounding Box Center", "BOOL", "Bounding Box Center", None, bool),
+        ("alongX", "Along X", "BOOL", "Along X", None, bool),
+        ("alongY", "Along Y", "BOOL", "Along Y", None, bool),
+        ("alongZ", "Along Z", "BOOL", "Along Z", None, bool),
+        ("offset", "Offset", "LENGTH", "Offset", None, float),
+        ("targetInflation", "Target Inflation", "LENGTH", "Target Inflation", None, float))),
+    "wrap": _gn_rows("wrap", (("envelope", "Envelope", "NONE", "Envelope", None, float),)),
+    "deltaMush": _gn_rows("deltaMush", (
+        ("envelope", "Envelope", "NONE", "Envelope", None, float),
+        ("smoothingIterations", "Smoothing Iterations", "INT", "Smoothing Iterations", 0, int),
+        ("smoothingStep", "Smoothing Step", "NONE", "Smoothing Step", 0.0, float),
+        ("pinBorderVertices", "Pin Border Vertices", "BOOL", "Pin Border Vertices", None, bool),
+        ("displacement", "Displacement", "NONE", "Displacement", None, float))),
+}
+
+
 _SD_BEND = [Attr("curvature", "Curvature", "ROTATION", lambda md: sd_bend_values(md)[0],
                  lambda md, v: sd_bend_set(md, curvature=v), ((f'origin["{SD_PROPS[0]}"]', -1),)),
             Attr("lowBound", "Low Bound", "NONE", lambda md: sd_bend_values(md)[1],
@@ -361,11 +431,21 @@ def _nl_rows(kind):
     return rows
 
 
+# a deltaMush made by earlier versions (Blender's Corrective Smooth): Maya smoothingStep s = factor 0.9 s (Maya moves a
+# point 0.9 s of the way to its neighbours' mean, parity 575 / 576; the kit's own form: operators/maya_deform_nodes.py)
+DM_STEP = 0.9
+
+def _dm_step():
+    """smoothingStep <-> factor / DM_STEP, rounded to float32 precision (0.45 / 0.9 reads 0.5)."""
+    a = _prop("smoothingStep", "Smoothing Step", "NONE", "factor", scale=DM_STEP)
+    return Attr(a.key, a.label, a.kind, lambda md: round(md.factor / DM_STEP, 6), a.set, a.paths)
+
+
 # Maya deformers made with default options: their Channel Box rows (only those Blender can hold)
 ATTRS = {
     "ffd": [_ENVELOPE],
     "deltaMush": [_prop("smoothingIterations", "Smoothing Iterations", "INT", "iterations"),
-                  _prop("smoothingStep", "Smoothing Step", "NONE", "factor"),
+                  _dm_step(),
                   _prop("pinBorderVertices", "Pin Border Vertices", "BOOL", "use_pin_boundary")],
     "wrap": [_ENVELOPE],
     "proximityWrap": [_ENVELOPE],
@@ -404,6 +484,8 @@ def attrs(md):
     if base in _OLD_NONLINEAR and md.type != 'NODES':
         from . import nonlinear_math
         return nonlinear_math.rows(md) if nonlinear_math.kind_of(md) else _OLD_NONLINEAR[base]
+    if base in GN_ATTRS and md.type == 'NODES':
+        return GN_ATTRS[base]
     return ATTRS.get(base) if base else None
 
 
@@ -424,7 +506,9 @@ _HANDLE_FIELDS = ("object", "origin", "start_position_object")
 def handle_of(md):
     """The lattice / handle object kit deformer modifier ``md`` takes, or None."""
     if md.type == 'NODES':
-        from . import bend_deformer, nonlinear_nodes
+        from . import bend_deformer, maya_deform_nodes, nonlinear_nodes
+        if maya_deform_nodes.kind_of(md) == "softMod":
+            return maya_deform_nodes.handle_of(md)
         return bend_deformer.handle_of(md) or nonlinear_nodes.handle_of(md)
     return next((h for p in _HANDLE_FIELDS for h in [getattr(md, p, None)] if h is not None), None)
 
@@ -574,6 +658,7 @@ def _lattice(context, v):
     lob.scale = tuple(max(c, big * 1e-3) / u for c in size)
     lob.location = (lo + hi) / 2 if v["center"] else Vector()
     context.view_layer.update()
+    _base_lattice(context, lob)
     for ob, idx in items:
         group = _weights(ob, name, idx)
         if group:
@@ -586,6 +671,10 @@ def _lattice(context, v):
         md.object = lob
         if group:
             md.vertex_group = group
+        if ob.type == 'MESH':
+            # Maya's ffd: the Bezier (Bernstein) sum over the whole lattice, not Blender's local B-spline
+            from . import maya_deform_nodes
+            maya_deform_nodes.add_ffd_parts(ob, md, lob, group)
     if v["auto_parent"]:
         from .parenting import set_parent_maya
         set_parent_maya(lob, items[0][0])
@@ -593,18 +682,33 @@ def _lattice(context, v):
     return lob
 
 
+def _base_lattice(context, lob):
+    """Maya's ``ffd1Base`` transform (a baseLattice shape): an empty box where the lattice was made. The kit's
+    ``ffd1Base`` Hook keeps that transform for the deformation, so this is Maya's node only (history deletes it
+    with ffd1)."""
+    name = lob.name[:-len("Lattice")] + "Base" if lob.name.endswith("Lattice") else lob.name + "Base"
+    base = _link(context, bpy.data.objects.new(name, None))
+    base.empty_display_type = 'CUBE'
+    base.empty_display_size = 0.5
+    base["allset_shape_type"] = "baseLattice"
+    base.rotation_mode = lob.rotation_mode
+    base.delta_scale = lob.delta_scale
+    base.scale = lob.scale
+    base.location = lob.location
+    base.hide_select = True
+    return base
+
+
 def _delta_mush(context, v):
     items = [(ob, idx) for ob, idx in _deformed(context) if ob.type == 'MESH']
     if not items:
         raise RuntimeError("Select a mesh to deform.")
+    from . import maya_deform_nodes
     name = new_name("deltaMush")
     for ob, idx in items:
-        md = _add(ob, name, 'CORRECTIVE_SMOOTH', idx)
-        md.smooth_type = 'SIMPLE'
-        md.rest_source = 'ORCO'
-        md.iterations = int(v["iterations"])
-        md.factor = float(v["step"])
-        md.use_pin_boundary = bool(v["pin_border"])
+        # Maya's delta mush in Geometry Nodes (operators/maya_deform_nodes.py: Maya's smoothing and frames)
+        maya_deform_nodes.add_delta_mush(ob, name, _weights(ob, name, idx), v["iterations"], v["step"],
+                                         v["pin_border"])
     return items[0][0]
 
 
@@ -622,6 +726,18 @@ def _surface(context, base, render_influence=True, select_driver=True):
     if drv is None or drv.type != 'MESH' or not items:
         raise RuntimeError("Select the object(s) to deform, then the influence object (a mesh).")
     name = new_name(base)
+    if base == "wrap":
+        # Maya's wrap (exclusive bind: barycentric on the nearest driver triangle) in Geometry Nodes against the
+        # driver's base copy; it follows the driver's transform by itself (operators/maya_deform_nodes.py)
+        from . import maya_deform_nodes
+        copy = _driver_base(context, drv)
+        for ob, idx in items:
+            maya_deform_nodes.add_wrap(ob, name, drv, copy, _weights(ob, name, idx))
+        if not render_influence:
+            drv.hide_render = True
+        deformed = [ob for ob, _i in items]
+        _select_only(context, deformed + ([drv] if select_driver else []), deformed[0])
+        return deformed[0]
     for ob, idx in items:
         md = _add(ob, name, 'SURFACE_DEFORM', idx)
         md.target = drv
@@ -669,25 +785,17 @@ PROJECTIONS = {
 
 
 def _shrink_wrap(context, v):
+    """Maya's shrinkWrap as the kit's Geometry Nodes form (operators/maya_deform_nodes.py: rays toward the
+    target's centre by default, which Blender's Shrinkwrap modifier has no mode for)."""
+    from . import maya_deform_nodes
     items, drv = _driver(context)
     if drv is None or drv.type != 'MESH' or not items:
         raise RuntimeError("Select the object(s) to deform, then the target object (a mesh).")
-    method, pos, neg = PROJECTIONS[v["projection"]]
-    if v["bidirectional"]:
-        pos, neg = True, True
-    elif v["reverse"]:
-        pos, neg = neg, pos
     name = new_name("shrinkWrap")
+    values = dict(v)
+    values["offset"] = float(v["offset"]) * units.maya_unit(context.scene)
     for ob, idx in items:
-        md = _add(ob, name, 'SHRINKWRAP', idx)
-        md.target = drv
-        md.wrap_method = method
-        # the directions are the node's Reverse / Bidirectional attributes (Channel Box rows) in every mode
-        md.use_positive_direction, md.use_negative_direction = pos, neg
-        if method == 'PROJECT':
-            if v["projection"] == "Parallel To Axes":
-                md.use_project_x, md.use_project_y, md.use_project_z = v["along_x"], v["along_y"], v["along_z"]
-        md.offset = float(v["offset"]) * units.maya_unit(context.scene)
+        maya_deform_nodes.add_shrink_wrap(ob, name, drv, _weights(ob, name, idx), values)
     _select_only(context, [ob for ob, _i in items] + [drv], items[0][0])   # Maya: pCube1, pCube2
     return items[0][0]
 

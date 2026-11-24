@@ -27,6 +27,7 @@ from mathutils import Vector
 
 from .. import results
 from .. import undo_steps
+from . import history_note
 from . import units
 from .uv_islands import (EPS, NUDGE, _edit_meshes, _island_loops, _picked_faces, _same, _uv_area,  # noqa: F401
                          _uv_at, _with_faces, islands, picked_anywhere, selected_edges, selected_faces, sync,
@@ -193,9 +194,16 @@ def unfold(context, ob, fallback=True, iterations=1, no_flip=True):
         return 0
     faces = [f for isl in shells for f in isl]
     mark_shell_borders(bm, uv, faces)
-    # Maya Unfold (Unfold3D) keeps each shell's UV area and the mean of its UVs
-    # (Unfold); its solver turn can't be reproduced, Blender's unwrap orientation stays.
-    before = [([f.index for f in isl], _point_mean(isl, uv), sum(_uv_area(f, uv) for f in isl)) for isl in shells]
+    # Maya Unfold (Unfold3D) keeps each shell's UV area and the mean of its UVs (Unfold); its exact solver turn
+    # can't be reproduced: each shell is turned back onto its old UVs (best fit) instead.
+    before = [([f.index for f in isl], _point_mean(isl, uv), sum(_uv_area(f, uv) for f in isl),
+               {(f.index, k): l[uv].uv.copy() for f in isl for k, l in enumerate(f.loops)}) for isl in shells]
+    # pinned UVs: the shell unwraps freely and is then fitted onto its pins (Blender's pinned unwrap with only a
+    # few pins twists the shell)
+    pins = {(f.index, k) for f in faces for k, l in enumerate(f.loops) if l[uv].pin_uv}
+    for f in faces:
+        for l in f.loops:
+            l[uv].pin_uv = False
     bmesh.update_edit_mesh(ob.data)
     if iterations <= 0:
         kw = {"method": 'CONFORMAL'}
@@ -207,16 +215,56 @@ def unfold(context, ob, fallback=True, iterations=1, no_flip=True):
     bm.faces.ensure_lookup_table()
     # one factor for all unfolded shells: Maya's rule keeps the *total* area (one-shell cases), and a common
     # factor keeps the even texel density Blender's unwrap gives the shells (sweep M66-3: Unfold then Layout)
-    area = sum(a for _i, _m, a in before)
-    now = sum(_uv_area(bm.faces[i], uv) for idx, _m, _a in before for i in idx)
+    held = [b for b in before if any((i, k) in pins for i in b[0] for k in range(len(bm.faces[i].loops)))]
+    free = [b for b in before if b not in held]
+    for idx, _mean, _area, old in held:
+        _fit_to_pins(bm, uv, idx, old, pins)
+    area = sum(a for _i, _m, a, _o in free)
+    now = sum(_uv_area(bm.faces[i], uv) for idx, _m, _a, _o in free for i in idx)
     k = math.sqrt(area / now) if now > 1e-12 and area > 1e-12 else 1.0
-    for idx, mean, _area in before:
+    for idx, mean, _area, old in free:
         isl = [bm.faces[i] for i in idx]
         c = _point_mean(isl, uv)
-        for loop in _island_loops(isl):
-            loop[uv].uv = mean + (loop[uv].uv - c) * k
+        loops = _island_loops(isl)
+        # Maya's solver starts from the current UVs, so a shell keeps its orientation: the best-fit turn back
+        # onto the UVs before (least squares over the corners)
+        cross = dot = 0.0
+        for f in isl:
+            for j, loop in enumerate(f.loops):
+                a = old[(f.index, j)] - mean
+                b = loop[uv].uv - c
+                cross += b.x * a.y - b.y * a.x
+                dot += b.x * a.x + b.y * a.y
+        t = math.atan2(cross, dot) if abs(cross) + abs(dot) > 1e-18 else 0.0
+        ct, st = math.cos(t), math.sin(t)
+        for loop in loops:
+            d = (loop[uv].uv - c) * k
+            loop[uv].uv = mean + Vector((d.x * ct - d.y * st, d.x * st + d.y * ct))
     bmesh.update_edit_mesh(ob.data)
     return len(shells)
+
+
+def _fit_to_pins(bm, uv, idx, old, pins):
+    """Move / turn / scale an unwrapped shell (faces ``idx``) so its pinned corners land on their old UVs (least
+    squares; one pin: no turn or scale), pinned corners exactly there and pinned again."""
+    src, dst = [], []
+    for i in idx:
+        for k, l in enumerate(bm.faces[i].loops):
+            if (i, k) in pins:
+                src.append(complex(*l[uv].uv))
+                dst.append(complex(*old[(i, k)]))
+    n = len(src)
+    ms, md = sum(src) / n, sum(dst) / n
+    den = sum(abs(z - ms) ** 2 for z in src)
+    a = sum((w - md) * (z - ms).conjugate() for z, w in zip(src, dst)) / den if n > 1 and den > 1e-18 else 1
+    for i in idx:
+        for k, l in enumerate(bm.faces[i].loops):
+            if (i, k) in pins:
+                l[uv].uv = old[(i, k)]
+                l[uv].pin_uv = True
+            else:
+                w = md + a * (complex(*l[uv].uv) - ms)
+                l[uv].uv = (w.real, w.imag)
 
 
 def _point_mean(island, uv):
@@ -282,7 +330,9 @@ def density(faces, uv, mw, map_size, unit):
 
 
 def scale_island(island, uv, factor):
-    c = uv_centre(island, uv)
+    """Scale a shell about the centre of its UV bounding box (Maya's texSetTexelDensity pivot)."""
+    lo, hi = uv_bounds(island, uv)
+    c = (lo + hi) / 2
     for loop in _island_loops(island):
         loop[uv].uv = c + (loop[uv].uv - c) * factor
 
@@ -419,6 +469,7 @@ class ALLSET_OT_uv_texel_get(bpy.types.Operator):
         return {'FINISHED'}
 
 
+@history_note.node("polyTweakUV")        # Maya: the UVs change in a polyTweakUV node
 class ALLSET_OT_uv_texel_set(bpy.types.Operator):
     """Scale the selected UV shells (all when none are selected) to the texel density (pixels per Maya unit)"""
     bl_idname = "allset.uv_texel_set"

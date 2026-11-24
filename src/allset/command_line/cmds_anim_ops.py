@@ -263,8 +263,13 @@ def copy_to_clipboard(targets, t, index=None):
             i = next(j for j, p in enumerate(order) if p == kp)
             r = list(_record(fc, kp, origin, unit, chars, i))
             r[1] = from_internal(key, kp.co.y, ob)
-            recs.append(tuple(r))
-        clip.append((ob.name, key, unit, recs))
+            recs.append(r)
+        if len(pts) < len(order):
+            # Maya: part of a curve pastes with the tangents it had (fixed) on the inner sides of its end keys
+            for r, side in ((recs[0], 1), (recs[-1], 0)):
+                r[4 + side] = 'FREE'
+                r[8 + side] = "-"
+        clip.append((ob.name, key, unit, [tuple(r) for r in recs]))
     _CLIP.update(start=origin, span=span, curves=clip)
     return len(clip)
 
@@ -316,6 +321,12 @@ def _paste_record(fc, at, rec, key, ob, unit, dv):
             maya_tangents.mark(fc, kp, kind, "IN" if side == 0 else "OUT")
 
 
+def _remove_keys(fc, kps):
+    """Remove keys of ``fc``, last first: a removal shifts the keys after it, so earlier references stay valid."""
+    for kp in sorted(kps, key=lambda p: -p.co.x):
+        fc.keyframe_points.remove(kp, fast=True)
+
+
 def pasteKey(*args, **kwargs):
     """Paste the clipboard at -time (default: the current time) + -timeOffset; -option insert (default: keys after
     the paste time move right by the pasted length), merge, replace (the pasted range's keys go first),
@@ -361,24 +372,18 @@ def pasteKey(*args, **kwargs):
         if fc is None:
             continue
         pts = list(fc.keyframe_points)
-        if made:
-            for kp in pts:
-                fc.keyframe_points.remove(kp, fast=True)
+        if made or option == "replaceCompletely":
+            _remove_keys(fc, pts)
         elif option == "insert":
-            for kp in [p for p in pts if abs(p.co.x - base) <= EPS]:
-                fc.keyframe_points.remove(kp, fast=True)
+            _remove_keys(fc, [p for p in pts if abs(p.co.x - base) <= EPS])
             for kp in fc.keyframe_points:
                 if kp.co.x > base + EPS:
                     kp.co.x += length
                     kp.handle_left.x += length
                     kp.handle_right.x += length
-        elif option == "replaceCompletely":
-            for kp in pts:
-                fc.keyframe_points.remove(kp, fast=True)
         elif option == "replace":
             hi = base + to + copies * (span + to)
-            for kp in [p for p in pts if base - EPS <= p.co.x <= hi + EPS]:
-                fc.keyframe_points.remove(kp, fast=True)
+            _remove_keys(fc, [p for p in pts if base - EPS <= p.co.x <= hi + EPS])
         placed = []
         for k in range(copies):
             origin = base + to + k * (span + to)

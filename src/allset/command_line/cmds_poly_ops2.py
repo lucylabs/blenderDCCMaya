@@ -400,45 +400,9 @@ def polyQuad(*args, **kwargs):
 
 def _linear_divide(bm, faces, du, dv):
     """Maya Add Divisions, linear: each quad into a ``du`` x ``dv`` grid (its edges split, the neighbours' too);
-    other faces: each edge into ``du``."""
-    for face in list(faces):
-        if not face.is_valid:
-            continue
-        if len(face.verts) != 4:
-            bmesh.ops.subdivide_edges(bm, edges=list(face.edges), cuts=du - 1)
-            continue
-        corners = [lp.vert for lp in face.loops]
-        for k in range(4):
-            start, end = corners[k], corners[(k + 1) % 4]
-            n = du if k % 2 == 0 else dv
-            edge = bm.edges.get((start, end))
-            for step in range(n - 1):
-                # the new vertex 1 / (segments left) of the way from ``start``: equal divisions
-                _e, start = bmesh.utils.edge_split(edge, start, 1.0 / (n - step))
-                edge = bm.edges.get((start, end))
-        # the face is now a ring: corner 0, du - 1 new, corner 1, dv - 1 new, corner 2, ... (its own loop order)
-        ring = face
-        seq = [lp.vert for lp in ring.loops]
-        start = seq.index(corners[0])
-        seq = seq[start:] + seq[:start]
-        grid = [[None] * (du + 1) for _ in range(dv + 1)]
-        for i in range(du + 1):
-            grid[0][i] = seq[i]
-            grid[dv][du - i] = seq[du + dv + i]
-        for j in range(dv + 1):
-            grid[j][du] = seq[du + j]
-            grid[dv - j][0] = seq[(2 * du + dv + j) % len(seq)]
-        for j in range(1, dv):
-            for i in range(1, du):
-                a = grid[j][0].co.lerp(grid[j][du].co, i / du)
-                grid[j][i] = bm.verts.new(a)
-        mat, smooth = ring.material_index, ring.smooth
-        bm.faces.remove(ring)
-        for j in range(dv):
-            for i in range(du):
-                nf = bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
-                nf.material_index, nf.smooth = mat, smooth
-    bm.normal_update()
+    other faces: each edge into ``du``. Maya's ids: operators/subdivide_linear."""
+    from ..operators.subdivide_linear import linear_divide
+    linear_divide(bm, faces, du, dv)
 
 
 def polySubdivideFacet(*args, **kwargs):
@@ -852,7 +816,9 @@ def polyChipOff(*args, **kwargs):
         groups = [faces] if kft else [[fa] for fa in faces]
         bm.faces.index_update()
         orig = {fa: fa.index for fa in bm.faces}
-        moved, keep = set(), {}
+        bm.edges.index_update()
+        old_edge = {e: e.index for e in bm.edges}
+        moved, keep, keep_edge = set(), {}, {}
         for group in groups:
             if dup:
                 res = bmesh.ops.duplicate(bm, geom=group)
@@ -860,11 +826,22 @@ def polyChipOff(*args, **kwargs):
             else:
                 # Maya: an extracted face keeps its id (Blender's split adds it at the end)
                 old = [(fa.index, fa.calc_center_median()) for fa in group]
+                gset = set(group)
+                inner = [(old_edge[e], (e.verts[0].co + e.verts[1].co) / 2) for fa in group for e in fa.edges
+                         if all(x in gset for x in e.link_faces)]
                 res = bmesh.ops.split(bm, geom=group, use_only_faces=True)
                 new_faces = [g for g in res["geom"] if isinstance(g, bmesh.types.BMFace)]
                 for fa in new_faces:
                     c = fa.calc_center_median()
                     keep[fa] = min(old, key=lambda o: (o[1] - c).length)[0]
+                # Maya: an edge inside the extracted piece keeps its id too; only the piece's border edges are new
+                for fa in new_faces:
+                    for e in fa.edges:
+                        if e not in keep_edge:
+                            mid = (e.verts[0].co + e.verts[1].co) / 2
+                            hit = [i for i, m in inner if (m - mid).length < 1e-6]
+                            if hit and all(x in new_faces for x in e.link_faces):
+                                keep_edge[e] = hit[0]
             moved |= {v for fa in new_faces for v in fa.verts}
         for el in (*bm.verts, *bm.edges, *bm.faces):
             el.select = False
@@ -873,6 +850,11 @@ def polyChipOff(*args, **kwargs):
         bm.select_flush(True)
         if keep:
             bm.faces.sort(key=lambda fa: keep.get(fa, orig.get(fa, len(orig))))
+        if keep_edge:
+            bm.edges.index_update()
+            big = len(old_edge) + len(bm.edges)
+            bm.edges.sort(key=lambda e: 2 * keep_edge[e] if e in keep_edge else (
+                2 * old_edge[e] + 1 if e in old_edge else 2 * (big + e.index)))
         bm.verts.index_update()
         bm.edges.index_update()
         bm.faces.index_update()
@@ -918,8 +900,10 @@ def polyMirrorFace(*args, **kwargs):
                 raise RuntimeError(f"polyMirrorFace: {ob.name} is not a polygon mesh")
             before = inputs(ob)
             _activate(context, [ob])
+            # from cmds Maya's bounding box mode puts the plane at -mirrorPosition (the menu fills it in from the
+            # bounding box), i.e. in world space like -mirrorAxis 2
             call("allset.mirror", "polyMirrorFace", cut=cut, axis="XYZ"[axis],
-                 position=('BOUNDING_BOX', 'OBJECT', 'WORLD')[where], offset=position,
+                 position=('WORLD', 'OBJECT', 'WORLD')[where], offset=position,
                  direction='NEGATIVE' if direction else 'POSITIVE', combine=True, merge=bool(merge),
                  auto_threshold=auto, threshold=threshold)
             node = finish(context, ob, before, "polyMirror", ch)

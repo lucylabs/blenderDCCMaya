@@ -3,11 +3,11 @@
 Deform menu builders, and every kit deformer node in ``getAttr`` / ``setAttr``, ``ls -type``, ``nodeType`` /
 ``objectType``. Registered into cmds_shim by ``_extend_shim``.
 
-Kit mapping (Maya node -> Blender), operators/deformers*.py: deltaMushN = a Corrective Smooth modifier, tensionN /
-sculptN = the kit's Geometry Nodes deformers (deformers_205a), softModN = a Hook + softModNHandle
-(cluster_soft_mod), proximityWrapN / wrapN = Surface Deform, wireN = the kit wire (wire_deformer); the node name is
-the modifier name. A deformer node is listed by the Maya name the Attribute Editor gives its modifier
-(``ae_nodes.modifier_node``); a blendShape node is the base's shape keys.
+Kit mapping (Maya node -> Blender), operators/deformers*.py: deltaMushN / wrapN / shrinkWrapN = Geometry Nodes
+(maya_deform_nodes), tensionN / sculptN = the kit's Geometry Nodes deformers (deformers_205a), softModN = Geometry
+Nodes + softModNHandle (cluster_soft_mod, maya_deform_nodes), proximityWrapN = Surface Deform, wireN = the kit wire
+(wire_deformer); the node name is the modifier name. A deformer node is listed by the Maya name the Attribute Editor
+gives its modifier (``ae_nodes.modifier_node``); a blendShape node is the base's shape keys.
 
 Node attributes: the kit's Channel Box rows (``deformers.attrs``: envelope, smoothingIterations, falloffRadius ...)
 read / write the modifier; Maya attributes the kit has no form for (deltaMush inwardConstraint, softMod
@@ -331,7 +331,8 @@ _DM_FLAGS = (("smoothingIterations", "si"), ("smoothingStep", "ss"), ("pinBorder
 
 
 def deltaMush(*args, **kwargs):
-    """``deltaMush pPlane1`` = Deform > Delta Mush (Corrective Smooth, rest = the shape before deformers): returns
+    """``deltaMush pPlane1`` = Deform > Delta Mush (the kit's Geometry Nodes delta mush, rest = the shape before
+    deformers): returns
     [deltaMushN] and selects it; flags = the node's attributes (-si -ss -pbv -ic -oc -en)."""
     r = _query_or_edit("deltaMush", args, kwargs)
     if r is not None:
@@ -375,7 +376,7 @@ def tension(*args, **kwargs):
 # --- softMod --------------------------------------------------------------------------------------------------------
 
 def softMod(*args, **kwargs):
-    """``softMod pPlane1 -fr 2 -fc 0 0 0`` = Deform > Soft Modification: a Hook ``softModN`` with Maya's smooth
+    """``softMod pPlane1 -fr 2 -fc 0 0 0`` = Deform > Soft Modification: the kit softMod ``softModN`` with Maya's smooth
     falloff around the falloff centre (default the object's pivot) and its handle ``softModNHandle`` there (translate 0,
     the pivot at the centre like Maya's); returns [softModN, softModNHandle] and selects the handle."""
     r = _query_or_edit("softMod", args, kwargs)
@@ -412,8 +413,9 @@ def softMod(*args, **kwargs):
     _activate(context, [ob], ob)
     if bpy.ops.allset.soft_mod(radius=radius) != {'FINISHED'}:
         raise RuntimeError("softMod: the kit's Soft Modification did not run")
+    from ..operators import maya_deform_nodes
     md = next(m for m in ob.modifiers if m.name not in before)
-    handle = md.object
+    handle = maya_deform_nodes.handle_of(md)
     c = (Vector(_shim.from_maya([_shim._to_bu(float(x)) for x in centre])) if centre is not None
          else ob.matrix_world.translation.copy())
     # Maya: the handle's translate is 0 and its pivot at the falloff centre (the kit's pivot offset = delta_location)
@@ -422,10 +424,9 @@ def softMod(*args, **kwargs):
     _shim.new_rotation_mode(handle)
     _shim.note_pivot(handle)
     context.view_layer.update()
-    md.center = ob.matrix_world.inverted_safe() @ c
-    md.matrix_inverse = handle.matrix_world.inverted() @ ob.matrix_world
+    maya_deform_nodes.bind_soft_mod(md, c)
     if env is not None:
-        md.strength = float(env)
+        maya_deform_nodes.set_(md, "Envelope", float(env))
     node = md.name
     if name:
         node = _rename_deformer(ob, md, str(name), handle)

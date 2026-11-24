@@ -116,14 +116,37 @@ def ensure_sum_modifier(mesh):
     return md
 
 
-def remove_sum_modifier(mesh):
+def remove_sum_modifier(mesh, keep_tree=False):
+    """Remove the weight-sum modifier and its node group. ``keep_tree`` (a depsgraph handler): the group is only
+    left unused and removed after the round (``_drop_unused_trees``): the round's update still lists it, and the
+    handlers after this one read every listed data-block, so freeing it there crashes Blender when one of them
+    touches it (test_step199_skin, a segfault while printing that handler's error)."""
     md = sum_modifier(mesh)
     if md is None:
         return
     tree = md.node_group
     mesh.modifiers.remove(md)
-    if tree is not None and tree.users == 0:
+    if tree is None or tree.users != 0:
+        return
+    if not keep_tree:
         bpy.data.node_groups.remove(tree)
+        return
+    _UNUSED.add(tree.name)
+    if not bpy.app.timers.is_registered(_drop_unused_trees):
+        bpy.app.timers.register(_drop_unused_trees, first_interval=0.0)
+
+
+_UNUSED = set()      # names of weight-sum groups left unused during a depsgraph round
+
+
+def _drop_unused_trees():
+    """Remove the weight-sum groups ``remove_sum_modifier(keep_tree=True)`` left (still unused) - outside any round."""
+    for name in list(_UNUSED):
+        tree = bpy.data.node_groups.get(name)
+        if tree is not None and tree.users == 0 and SUM_TAG in tree:
+            bpy.data.node_groups.remove(tree)
+    _UNUSED.clear()
+    return None
 
 
 def set_normalize_mode(context, mesh, mode):

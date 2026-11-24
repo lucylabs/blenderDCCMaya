@@ -6,7 +6,7 @@ surfaces_math.py.
 """
 
 from . import curves_math as cm
-from .surfaces_math_base import (Crv, EPS, add, mul, _dist, _from_lines_u, transpose, _along, _remap, project,
+from .surfaces_math_base import (Crv, EPS, add, mul, _dist, _from_lines_u, transpose, _along,
                                  open_periodic_curve)
 
 
@@ -154,22 +154,25 @@ def sub_patch(s, u0, u1, v0, v1):
 # --- Rebuild ---------------------------------------------------------------------------------------------------
 
 def rebuild(s, spans_u=4, spans_v=4, degree_u=3, degree_v=3):
-    """Maya Rebuild (default Uniform, 4 x 4 spans, cubic, range 0..1, keep ends; the kit's own algorithm): per
-    direction, every CV line is mapped linearly onto 0..1 and interpolated at the Greville points of the default knots (clamped
-    uniform over 0..1, exact). Exact when the new space contains the old one (e.g. 2 -> 4 spans); otherwise
-    an approximation (the curve model, equal-arc-length least squares per line, fits worse: per-line arc
-    lengths disagree)."""
+    """Maya Rebuild (default Uniform, 4 x 4 spans, cubic, range 0..1, both directions): Maya's control-point least
+    squares per direction (curves_math_fit.rebuild_lines), V first, then U with the two V-boundary U lines keeping the
+    original corners. A periodic direction is opened first (the kit's rule; Maya's periodic fit is not matched)."""
+    from .curves_math_fit import rebuild_lines
     out = s
-    for direction, spans, deg in (("U", spans_u, degree_u), ("V", spans_v, degree_v)):
+    corners_kept = not (s.periodic_u or s.periodic_v)
+    for direction, spans, deg in (("V", spans_v, degree_v), ("U", spans_u, degree_u)):
         w, _back = _along(out, direction)
         if w.periodic_u:
             out = open_periodic(out, direction)
             w, _back = _along(out, direction)
-        deg = max(1, int(deg))
-        spans = max(1, int(spans))
-        knots = [k / spans for k in cm.clamped_uniform(spans + deg, deg)]
-        lines = [project(_remap(Crv(line, w.knots_u, w.degree_u), 0.0, 1.0), knots, deg) for line in w.lines_u()]
-        out = _back(_from_lines_u(lines, knots, w, degree_u=deg, periodic_u=False))
+        a, b = w.knots_u[w.degree_u - 1], w.knots_u[len(w.knots_u) - w.degree_u]
+        ends = None
+        if direction == "U" and corners_kept:
+            c = s.cvs
+            ends = {0: (c[0][0], c[-1][0]), len(w.cvs[0]) - 1: (c[0][-1], c[-1][-1])}
+        lines, knots = rebuild_lines(w.lines_u(), [(k - a) / (b - a) for k in w.knots_u], w.degree_u,
+                                     max(1, int(spans)), max(1, int(deg)), ends)
+        out = _back(_from_lines_u(lines, knots, w, degree_u=max(1, int(deg)), periodic_u=False))
     return out
 
 

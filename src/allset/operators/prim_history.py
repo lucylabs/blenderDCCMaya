@@ -253,6 +253,23 @@ def note_node(ob, name, node_type, source=None):
     node[CHAIN] = entries
 
 
+def note_tweak(ob):
+    """A modifier node (polyReduceN, listed from the modifier stack) is about to be made on ``ob``: points moved since
+    the last node go in a polyTweakN under it, like ``note_node`` does for a noted node."""
+    owner = owner_of(ob)
+    if owner is None or not history_on(bpy.context):
+        return
+    from . import model_history
+    if model_history.enabled():
+        return
+    node = owner[KEY]
+    if node.get(TWEAK):
+        node[TWEAK] = 0
+        entries = [dict(e) for e in node_dict(owner).get(CHAIN, ())]
+        entries.append({"name": next_node_name("polyTweak"), "type": "polyTweak"})
+        node[CHAIN] = entries
+
+
 def chain_sources(ob):
     """The objects ``ob``'s noted nodes read (``note_node`` ``source``), newest node first."""
     node = node_dict(owner_of(ob))

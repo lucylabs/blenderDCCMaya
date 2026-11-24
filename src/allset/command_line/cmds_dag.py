@@ -394,6 +394,7 @@ def duplicate(*args, **kwargs):
     f.done()
     inputs = dup.INPUT_GRAPH if upstream else dup.INPUT_CONNECTIONS if connections else dup.PLAIN
     obs = _objects(args)
+    picked = set(_selection())
     out, made, pairs = [], [], {}
     bpy.context.view_layer.update()
     for root in dup.selected_roots(obs):
@@ -433,7 +434,8 @@ def duplicate(*args, **kwargs):
     dup.PAIRS.clear()
     dup.PAIRS.update(pairs)
     _view_layer()
-    _select_only(made)
+    if not args or any(o in picked for o in obs):
+        _select_only(made)          # Maya: the copies replace a selected original; else the selection stays
     return out
 
 

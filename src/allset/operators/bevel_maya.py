@@ -25,7 +25,7 @@
   corner and chain-end faces; in each group of old faces, a face whose vertex list starts at a chain end (and that
   doesn't hold that end's bevelled edge) comes last. Maya's edge ids = the mesh's edge index (``maya_edge_ids``)
   unless the caller passes them. A new vertex that Merge Vertices joins to an old one keeps the old one's number.
-  Not renumbered: Segments > 1.
+  Segments > 1: ``bevel_numbering_multi``.
 - Border edges (one face) are left out, like Maya.
 - Hard edges: new edges, and edges of faces holding profile points between a profile's ends, are hard when their
   faces meet at more than the Smoothing angle (30 degrees); the rest keep their hardness (``set_hardness``).
@@ -49,6 +49,7 @@ from .bevel_width import (FIT, NEAR_LINE, ZERO, _corner, _corner_reach, _half_si
 from .bevel_corners import (CORNER_SPLIT, TRIPLE_SPLIT, corner_offsets, corner_pairs, corner_splits,  # noqa: F401
                             corner_triples, gap_merges)
 from .bevel_numbering import _plan, _renumber, maya_edge_ids, vertex_edges  # noqa: F401
+from .bevel_numbering_multi import plan_multi, renumber_multi
 from .bevel_profiles import (flat_corners, hub_profile_frames, profile_interior, true_arcs)  # noqa: F401
 from .bevel_hardness_uvs import face_uv_maps, input_hardness, is_hard, set_hardness, set_uvs  # noqa: F401
 
@@ -79,6 +80,7 @@ def bevel_edges(bm, edges, fraction=0.5, offset_as_fraction=True, offset=0.2, se
     if not chamfer:
         bseg += bseg % 2
     plan = _plan(bm, edges, ids) if ids is not None and int(segments) == 1 and chamfer else None
+    plan_m = plan_multi(bm, edges, ids, chamfer) if ids is not None and bseg > 1 else None
     bm.edges.index_update()
     picked = [e.index for e in edges]
     # face source indices ride along as custom data (bevel copies them onto what it makes); added before elements are
@@ -115,9 +117,9 @@ def bevel_edges(bm, edges, fraction=0.5, offset_as_fraction=True, offset=0.2, se
     triples = corner_triples(edges, ids) if triples else {}
     splits = corner_splits(edges, ids) if splits else {}
     moves = ([m + (None,) for m in terminal_moves(edges, pairs2)[0]]
-             if chamfer and int(segments) == 1 and offset_as_fraction else [])
+             if chamfer and offset_as_fraction else [])
     # an end whose slide edge runs near the bevelled edge's line: Maya's offsets there, in both modes
-    moves += end_moves(edges, pairs2)[0] if chamfer and int(segments) == 1 else []
+    moves += end_moves(edges, pairs2)[0] if chamfer else []
     offsets = corner_offsets(edges, ids) if chamfer and int(segments) == 1 and not offset_as_fraction else {}
     moves += [m + (None,) for c in offsets.values() for m in c["ends"]]
     pair_moves = [(c["origin"], c["ray"], c["k_ray"], c["u3"], c["k_u3"])
@@ -229,6 +231,9 @@ def bevel_edges(bm, edges, fraction=0.5, offset_as_fraction=True, offset=0.2, se
     if plan is not None:
         _renumber(bm, plan, old_verts, flay, {f for f in ret["faces"] if f.is_valid}, {v for v in made if v.is_valid},
                   merged=bool(pairs))
+    elif plan_m is not None and not pairs:
+        renumber_multi(bm, plan_m, old_verts, flay, {f for f in bm.faces if f[mlay]},
+                       {v for v in made if v.is_valid})
     bm.verts.index_update()
     set_hardness(bm, hard_in, {v for v in bm.verts if v[ilay]}, {v for v in bm.verts if v[tlay]}, smoothing_angle)
     set_uvs(bm, uv_maps, flay, mlay, ilay, tlay)

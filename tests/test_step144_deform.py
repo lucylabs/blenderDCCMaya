@@ -16,6 +16,7 @@ import kit
 ow = import_module(kit.MODULE + ".operators.option_windows")
 owd = import_module(kit.MODULE + ".operators.option_windows_deform")
 deformers = import_module(kit.MODULE + ".operators.deformers")
+mdn = import_module(kit.MODULE + ".operators.maya_deform_nodes")
 cb = import_module(kit.MODULE + ".ui.channel_box")
 ae = import_module(kit.MODULE + ".ui.attribute_editor")
 menu_map = import_module(kit.MODULE + ".ui.menu_map")
@@ -239,16 +240,17 @@ def test_delta_mush_starting_values_and_inputs():
     cube = _cube()
     assert bpy.ops.allset.deformer(kind='DELTA_MUSH') == {'FINISHED'}
     md = cube.modifiers["deltaMush1"]
-    assert md.type == 'CORRECTIVE_SMOOTH' and md.iterations == 10 and abs(md.factor - 0.5) < 1e-6
-    assert md.use_pin_boundary and md.smooth_type == 'SIMPLE' and md.rest_source == 'ORCO'
-    assert md.vertex_group == "deltaMush1"
+    assert mdn.kind_of(md) == "deltaMush" and mdn.get(md, "Smoothing Iterations") == 10    # Maya's maths in nodes
+    assert abs(mdn.get(md, "Smoothing Step") - 0.5) < 1e-6 and mdn.get(md, "Pin Border Vertices")
+    assert deformers.weight_group(md) == "deltaMush1"
     assert bpy.context.active_object == cube                                      # Maya: pCube1 stays selected
-    assert _rows(cube, md) == [("Smoothing Iterations", "10"), ("Smoothing Step", "0.5"),
-                               ("Pin Border Vertices", "on")], _rows(cube, md)
+    assert _rows(cube, md) == [("Envelope", "1"), ("Smoothing Iterations", "10"), ("Smoothing Step", "0.5"),
+                               ("Pin Border Vertices", "on"), ("Displacement", "1")], _rows(cube, md)
     assert ae.modifier_node(cube, md) == ("deltaMush1", "deltaMush")
     _run("deform_delta_mush", iterations=4, step=0.25, pin_border=False)
     md2 = cube.modifiers["deltaMush2"]
-    assert (md2.iterations, round(md2.factor, 4), md2.use_pin_boundary) == (4, 0.25, False)
+    assert (mdn.get(md2, "Smoothing Iterations"), round(mdn.get(md2, "Smoothing Step"), 4),
+            mdn.get(md2, "Pin Border Vertices")) == (4, 0.25, False)
 
 
 # --- Cluster / Soft Mod -------------------------------------------------------------------------------
@@ -283,7 +285,8 @@ def test_soft_mod_inputs():
     cube = _cube()
     _run("deform_soft_mod", radius=2.0)
     md = cube.modifiers["softMod1"]
-    assert md.type == 'HOOK' and abs(md.falloff_radius - 2.0) < 1e-6 and md.vertex_group == "softMod1"
+    assert mdn.kind_of(md) == "softMod" and abs(mdn.get(md, "Falloff Radius") - 2.0) < 1e-6
+    assert deformers.weight_group(md) == "softMod1" and mdn.handle_of(md).name == "softMod1Handle"
     assert bpy.context.active_object.name == "softMod1Handle"
     assert _rows(cube, md) == [("Envelope", "1"), ("Falloff Radius", "2")], _rows(cube, md)
     assert ae.modifier_node(cube, md) == ("softMod1", "softMod")
@@ -358,7 +361,8 @@ def test_wrap_binds_to_the_influence():
     _select(cube, infl)
     assert bpy.ops.allset.deformer(kind='WRAP') == {'FINISHED'}
     md = cube.modifiers["wrap1"]
-    assert md.type == 'SURFACE_DEFORM' and md.target == infl and md.is_bound
+    assert mdn.kind_of(md) == "wrap" and mdn.target_of(md) == infl            # Maya's wrap maths: Geometry Nodes
+    assert f"{mdn.get(md, 'Bind')}_bary" in cube.data.attributes               # bound now
     assert infl.hide_render                                       # Render influence objects: off
     assert list(bpy.context.selected_objects) == [cube]            # Maya: pCube1
     before = _evaluated(cube)
@@ -388,19 +392,20 @@ def test_proximity_wrap_and_shrink_wrap():
     _select(cube, drv)
     assert bpy.ops.allset.deformer(kind='SHRINK_WRAP') == {'FINISHED'}
     sw = cube.modifiers["shrinkWrap1"]
-    assert sw.type == 'SHRINKWRAP' and sw.target == drv and sw.wrap_method == 'NEAREST_SURFACEPOINT'
-    assert sw.use_negative_direction and not sw.use_positive_direction and sw.vertex_group == "shrinkWrap1"
+    assert mdn.kind_of(sw) == "shrinkWrap" and mdn.target_of(sw) == drv and mdn.get(sw, "Projection") == 0
+    assert not mdn.get(sw, "Reverse") and not mdn.get(sw, "Bidirectional")
+    assert deformers.weight_group(sw) == "shrinkWrap1"
     assert set(bpy.context.selected_objects) == {cube, drv}
     rows = dict(_rows(cube, sw))
     assert rows["Offset"] == "0" and rows["Bidirectional"] == "off" and rows["Along X"] == "off", rows
     _select(cube, drv)
     _run("deform_shrink_wrap", projection="Closest", offset=0.1)
     sw2 = cube.modifiers["shrinkWrap2"]
-    assert sw2.wrap_method == 'NEAREST_SURFACEPOINT' and abs(sw2.offset - 0.1) < 1e-6
+    assert mdn.get(sw2, "Projection") == 4 and abs(mdn.get(sw2, "Offset") - 0.1) < 1e-6
     _select(cube, drv)
     _run("deform_shrink_wrap", projection="Parallel To Axes", along_y=True)
     sw3 = cube.modifiers["shrinkWrap3"]
-    assert sw3.wrap_method == 'PROJECT' and sw3.use_project_y and not sw3.use_project_z   # Along Y = the scene's Y
+    assert mdn.get(sw3, "Projection") == 2 and mdn.get(sw3, "Along Y") and not mdn.get(sw3, "Along Z")  # scene's Y
     assert dict(_rows(cube, sw3))["Along Y"] == "on" and dict(_rows(cube, sw3))["Along Z"] == "off"
 
 

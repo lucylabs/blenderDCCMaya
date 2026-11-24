@@ -227,7 +227,9 @@ def skinCluster(*args, **kwargs):
     skinning = _SKIN_METHOD.get(int(sm), 'CLASSIC_LINEAR') if sm is not None else 'CLASSIC_LINEAR'
     order = joints if tsb and joints else [b.name for b in arm.data.bones if only is None or b.name in only]
     _object_mode(context)
-    skin_bind.bind_skin(context, arm, meshes, int(mi) if mi is not None else 5, only,
+    # the command's default maxInfluences is 2 (Maya goldens 115 / 255 / 417: two weights per vertex without -mi);
+    # the Bind Skin option box passes its own value (5)
+    skin_bind.bind_skin(context, arm, meshes, int(mi) if mi is not None else 2, only,
                         _NORMALIZE.get(int(nw), "INTERACTIVE") if nw is not None else "INTERACTIVE",
                         bool(rui), False, bind, float(dr) if dr is not None else skin_bind.DROPOFF, skinning,
                         bool(omi) if omi is not None else False)
@@ -543,6 +545,9 @@ def _rename_deformer(ob, md, name, handle=None, suffix="Handle"):
         vg.name = new
         if getattr(md, "vertex_group", None) == old:
             md.vertex_group = new
+        if md.type == 'NODES':
+            from ..operators import maya_deform_nodes
+            maya_deform_nodes.rename_group(md, old, new)
     if handle is not None:
         handle.name = new + suffix
     return new
@@ -671,6 +676,9 @@ def lattice(*args, **kwargs):
     lob = _deformer(context, 'LATTICE', {"divisions": tuple(int(x) for x in dv), "center": bool(oc)}, targets)
     _shim.new_rotation_mode(lob)
     node = lob.name[:-len("Lattice")] if lob.name.endswith("Lattice") else lob.name
+    base = bpy.data.objects.get(node + "Base")
+    if base is not None and base.get("allset_shape_type") == "baseLattice":
+        _shim.new_rotation_mode(base)
     if name:
         ob, md = _new_modifier(list(targets), before)
         while md is not None and md.type != 'LATTICE':
@@ -678,13 +686,21 @@ def lattice(*args, **kwargs):
             ob, md = _new_modifier(list(targets), before)
         if md is not None:
             node = _unique_modifier_name(str(name))
+            from ..operators import maya_deform_nodes
+            old = md.name
             for o in targets:
-                for m in o.modifiers:
-                    if m.name in (md.name, md.name + "Base"):
-                        m.name = node + m.name[len(md.name):]
-                vg = o.vertex_groups.get(md.name) if hasattr(o, "vertex_groups") else None
+                for m in list(o.modifiers):
+                    if m.name in (old, old + "Base"):
+                        m.name = node + m.name[len(old):]
+                        if m.type == 'LATTICE' and m.vertex_group == old:
+                            m.vertex_group = node
+                maya_deform_nodes.rename_ffd_parts(o, old, node)
+                vg = o.vertex_groups.get(old) if hasattr(o, "vertex_groups") else None
                 if vg is not None:
                     vg.name = node
+            base = bpy.data.objects.get(old + "Base")
+            if base is not None and base.get("allset_shape_type") == "baseLattice":
+                base.name = node + "Base"
             lob.name = node + "Lattice"
     _shim._select_only([lob])
     return [node, lob.name, node + "Base"]

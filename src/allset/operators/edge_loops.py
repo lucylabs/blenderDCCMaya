@@ -31,6 +31,7 @@ from . import mesh_tools
 from .menu_items import edge_flow
 from .select_convert import loop_next
 from . import history_note
+from . import offset_loop_numbering
 
 INSERT_TOOL = "allset.insert_edge_loop_tool"
 OFFSET_TOOL = "allset.offset_edge_loop_tool"
@@ -412,6 +413,7 @@ def offset_loops(bm, edges, offset=0.5, position='RELATIVE', delete_edge=True, s
         return None
     offset = min(max(offset, 0.001), 0.999)
     shortest = min(s.calc_length() for pair in sides for s in pair)
+    snap = offset_loop_numbering.snapshot(bm)       # Maya's ids afterwards (offset_loop_numbering)
     # path ends inside the mesh: the continuation edge and the faces beyond the side edges (before any split)
     ends = []
     if not closed:
@@ -450,6 +452,8 @@ def offset_loops(bm, edges, offset=0.5, position='RELATIVE', delete_edge=True, s
         if delete_edge and cont.is_valid:
             bmesh.ops.dissolve_edges(bm, edges=[cont], use_verts=False, use_face_split=False)
     new = [e for e in new if e.is_valid]
+    if delete_edge:
+        offset_loop_numbering.renumber(bm, snap, verts, path, closed, fa, new_points, ends)
     _smooth(new, smoothing)
     if flow is not None and loops_only:
         edge_flow(bm, [e for e in loops_only if e.is_valid], flow)

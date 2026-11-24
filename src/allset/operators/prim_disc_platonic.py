@@ -218,7 +218,9 @@ def poly_platonic(a):
                         b.faces.append([b.v(a0), b.v(a1), b.v(c)])
                     else:
                         b.faces.append([b.v(a0), b.v(a1), b.v(_lerp(c, p[j], s1)), b.v(_lerp(c, p[i], s1))])
-    elif sub == 0:
+    elif sub == 0:      # Maya keeps the solid's own vertex order
+        for q in base_v:
+            b.v(q)
         for p in polys:
             b.faces.append([b.v(q) for q in p])
     elif mode == 0:   # Quads: each n-gon -> n quads, then each quad -> 4 per further level
@@ -270,6 +272,23 @@ def poly_platonic(a):
         n = math.sqrt(sum(x * x for x in p)) or 1.0
         s = (1 - infl) + infl / n
         verts.append(tuple(x * s * r for x in p))
-    uvs = [[(0.5 + math.atan2(verts[v][2], verts[v][0]) / (2 * math.pi),
-             0.5 + math.asin(max(-1.0, min(1.0, verts[v][1] / (r or 1)))) / math.pi) for v in f] for f in b.faces]
-    return Mesh(verts, b.faces, uvs, ALL if sub == 0 else ())
+    # UVs (Maya 2027, icosahedron, parity scenario 77): u = 0.75 - atan2(z, x) / 2 pi in (0.25, 1.25], v = 0.5 +
+    # asin(y) / pi; a face spanning more than half the width has its corners past the middle moved back by 1
+    uvs = []
+    for f in b.faces:
+        us = [0.75 - math.atan2(verts[v][2], verts[v][0]) / (2 * math.pi) for v in f]
+        lo = min(us)
+        if max(us) - lo > 0.5 + 1e-6:
+            us = [u - 1.0 if u > lo + 0.5 else u for u in us]
+        uvs.append([(u, 0.5 + math.asin(max(-1.0, min(1.0, verts[v][1] / (r or 1)))) / math.pi)
+                    for u, v in zip(us, f)])
+    edges = None
+    if sub == 0:        # a mesh made from a face list: edges as the faces' corners first meet them
+        seen, edges = set(), []
+        for f in b.faces:
+            for i in range(len(f)):
+                key = frozenset((f[i], f[(i + 1) % len(f)]))
+                if key not in seen:
+                    seen.add(key)
+                    edges.append((f[i], f[(i + 1) % len(f)]))
+    return Mesh(verts, b.faces, uvs, ALL if sub == 0 else (), edges)

@@ -285,7 +285,9 @@ def prepare(context, ob, record, params):
         cvs = [a, a+start/5, a+start*2/5, b-end*2/5, b-end/5, b]
         from .curves_maya import MCurve, _new_curve_object
         data = MCurve([tuple(point) for point in cvs], curves_math.clamped_uniform(6, 5), 5)
-        curve = _new_curve_object(context, ob.name+'_BridgeCurve', [data], select=False)
+        curve = _new_curve_object(context, 'curve', [data], select=False)
+        from . import naming
+        naming.apply_maya_name(curve, 'curve')      # Maya's curve1 / curveShape1 under the mesh
         curve.parent = ob
         curve.matrix_basis = Matrix.Identity(4)
         values = dict(params, input_curve=curve.name)

@@ -395,7 +395,8 @@ def test_soft_mod_falloff_matches_maya():
     assert bpy.ops.allset.soft_mod() == {'FINISHED'}
     h = bpy.data.objects["softMod1Handle"]
     md = ob.modifiers["softMod1"]
-    assert md.falloff_type == 'CURVE' and abs(md.falloff_radius - 5.0) < 1e-6
+    mdn = import_module(kit.MODULE + ".operators.maya_deform_nodes")
+    assert mdn.kind_of(md) == "softMod" and abs(mdn.get(md, "Falloff Radius") - 5.0) < 1e-6
     h.location.z += 1.0
     bpy.context.view_layer.update()
     ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())

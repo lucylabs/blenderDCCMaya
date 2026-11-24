@@ -188,6 +188,50 @@ def _before_update(_scene, _depsgraph=None):
             fc.mute = True
 
 
+# A driven key whose driver and driven channels are transform channels of one object (ball.scaleY driven by
+# ball.translateY, parity 419) is a dependency cycle for Blender: the driver reads the object's final transform,
+# so its matrix keeps the previous frame's driven values. Maya evaluates translateY's curve, then the driven curves.
+# After a frame change such objects are evaluated once more (the driver now reads this frame's translate).
+_XFORM = ("location", "rotation_euler", "rotation_quaternion", "scale", "delta_location", "delta_rotation_euler",
+          "delta_scale")
+_REEVAL = []
+
+
+def self_driven(objects=None):
+    """Objects with a driver on their own transform channel that reads another of their transform channels."""
+    out = []
+    for ob in (bpy.data.objects if objects is None else objects):
+        ad = ob.animation_data
+        if ad is None or not ad.drivers:
+            continue
+        for fc in ad.drivers:
+            if fc.data_path not in _XFORM or fc.mute:
+                continue
+            if any(t.id == ob and t.data_path.split("[", 1)[0] in _XFORM
+                   for v in fc.driver.variables for t in v.targets if v.type == 'SINGLE_PROP'):
+                out.append(ob)
+                break
+    return out
+
+
+@bpy.app.handlers.persistent
+def _self_driven_frame(_scene, depsgraph=None):
+    if _REEVAL or depsgraph is None:
+        return
+    try:
+        obs = self_driven()
+        if not obs:
+            return
+        _REEVAL.append(1)
+        for ob in obs:
+            ob.update_tag(refresh={'OBJECT'})
+        depsgraph.update()
+    except (AttributeError, ReferenceError, RuntimeError):
+        pass
+    finally:
+        _REEVAL.clear()
+
+
 @bpy.app.handlers.persistent
 def _after_update(_scene, _depsgraph=None):
     try:
@@ -438,6 +482,7 @@ def register_props():
     bpy.app.handlers.load_post.append(_on_load)
     bpy.app.handlers.depsgraph_update_pre.append(_before_update)
     bpy.app.handlers.depsgraph_update_post.append(_after_update)
+    bpy.app.handlers.frame_change_post.append(_self_driven_frame)
     _COUNTS[0] = None
     bpy.app.timers.register(_first_sync, first_interval=0.0)   # the open file (register can't edit data)
 
@@ -456,7 +501,8 @@ def unregister_props():
     bpy.msgbus.clear_by_owner(_MSG)
     bpy.app.handlers.load_post.remove(_on_load)
     for lst, fn in ((bpy.app.handlers.depsgraph_update_pre, _before_update),
-                    (bpy.app.handlers.depsgraph_update_post, _after_update)):
+                    (bpy.app.handlers.depsgraph_update_post, _after_update),
+                    (bpy.app.handlers.frame_change_post, _self_driven_frame)):
         if fn in lst:
             lst.remove(fn)
     _SEEN.clear()

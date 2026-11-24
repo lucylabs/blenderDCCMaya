@@ -59,11 +59,23 @@ def face_axes(normal, direction=WORLD_X, fallback=MAYA_Z):
 
 def _face_parts(f, v, direction, fallback):
     """(X, Y, SX, SY, SZ) of vertex ``v`` in face ``f``: the face's local X / Y and the move of ``v`` per unit of
-    Local Scale - 1 along X / Y / Z about the face's vertex mean."""
+    Local Scale - 1 along X / Y / Z about the face's centre: its edges' midpoints weighted by edge length (Maya's;
+    a sphere's trapezoid face scales about a point 0.01 below its vertex mean, golden 458)."""
     n = f.normal.normalized()
     x, y = face_axes(n, direction, fallback)
-    r = v.co - f.calc_center_median()
+    r = v.co - perimeter_centre(f)
     return x, y, x * r.dot(x), y * r.dot(y), n * r.dot(n)
+
+
+def perimeter_centre(f):
+    """``f``'s edge midpoints weighted by edge length (the vertex mean for a degenerate face)."""
+    total, acc = 0.0, Vector()
+    for lp in f.loops:
+        a, b = lp.vert.co, lp.link_loop_next.vert.co
+        w = (b - a).length
+        total += w
+        acc += (a + b) * (0.5 * w)
+    return acc / total if total > 1e-12 else f.calc_center_median()
 
 
 def _translate_dir(v, faces, normals, perps):
@@ -523,6 +535,11 @@ def renumber(bm, plan, levels, src, caps, moved, lineage=None):
             part = references.fraction(level/plan['div']) if level else (1, 1)
             references.assign(elem[descriptor], handles,
                               references.generated(node_id, ('FACE', parent, part)))
+    # Maya's edges run as the plan has them: a side edge from the old vertex up to the new one, a ring edge like the
+    # old edge it copies (polySmooth and others number by edge direction)
+    flips = [(e, elem[plan["edges"][i][0]]) for e, i in erank.items() if e.verts[0] is not elem[plan["edges"][i][0]]]
+    faces_new = orient_edges(bm, flips, erank, frank)
+    caps = [faces_new.get(f, f) for f in caps]
     cap_ids = [frank[f] for f in caps]
     moved_ids = [(vrank[v], rest) for v, *rest in moved]
     bm.verts.sort(key=lambda v: vrank[v])
@@ -537,6 +554,45 @@ def renumber(bm, plan, levels, src, caps, moved, lineage=None):
     if not plan.get("together", True):      # faces apart: the side faces start at their lower first corner
         _start_corners(bm, [None] * plan["sides"] + [elem[f[0]] for f in plan["faces"][plan["sides"]:]])
     return [bm.faces[i] for i in cap_ids], [(bm.verts[i], *rest) for i, rest in moved_ids]
+
+
+def orient_edges(bm, flips, erank=None, frank=None):
+    """Make each edge of ``flips`` ((BMEdge, vertex it must start at)) start at that vertex: BMesh fixes an edge's
+    vertex order when it is made, so the edge and its faces are made again (edge, face and corner data kept through a
+    loose copy). ``erank`` / ``frank`` ({element: rank}) follow the new elements. Returns {old face: new face}."""
+    faces_new = {}
+    for e, first in flips:
+        if not e.is_valid or first not in e.verts or e.verts[0] is first:
+            continue
+        other = e.other_vert(first)
+        faces = list(e.link_faces)
+        ret = bmesh.ops.duplicate(bm, geom=faces)
+        fmap, vmap, emap = ret["face_map"], ret["vert_map"], ret["edge_map"]
+        kept = [([lp.vert for lp in f.loops], fmap[f], (f.smooth, f.material_index, f.select, f.hide),
+                 frank.pop(f, None) if frank is not None else None, f) for f in faces]
+        er = erank.pop(e, None) if erank is not None else None
+        dup_edge = emap[e]
+        bm.edges.remove(e)
+        ne = bm.edges.new((first, other), dup_edge)
+        if er is not None:
+            erank[ne] = er
+        for verts, dup, flags, fr, f in kept:
+            g = bm.faces.new(verts, dup)
+            g.smooth, g.material_index, g.select, g.hide = flags
+            src = {lp.vert: lp for lp in dup.loops}
+            for lp in g.loops:
+                lp.copy_from(src[vmap[lp.vert]])
+            if fr is not None:
+                frank[g] = fr
+            for old, new in list(faces_new.items()):
+                if new is f:
+                    faces_new[old] = g
+            faces_new[f] = g
+        bmesh.ops.delete(bm, geom=list({v for d in (x[1] for x in kept) for v in d.verts}), context='VERTS')
+        for g in set(faces_new.values()):
+            if g.is_valid:
+                g.normal_update()
+    return faces_new
 
 
 def _start_corners(bm, firsts):

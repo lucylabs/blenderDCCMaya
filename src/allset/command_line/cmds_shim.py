@@ -154,7 +154,11 @@ def is_locator(ob):
 
 
 def shape_of(ob):
-    """Maya shape name under ``ob`` (its data, or a locator's), None for a plain transform."""
+    """Maya shape name under ``ob`` (its data, or a locator's), None for a plain transform. ``allset_shape_name``
+    (an ID prop) names a shape Blender can't (a wire's base copy shares its curve's shape name; a positionMarker)."""
+    own = ob.get("allset_shape_name") if hasattr(ob, "get") else None
+    if isinstance(own, str) and own:
+        return own
     if ob.data is not None:
         return ob.data.name
     if _empty_shape(ob):
@@ -321,7 +325,7 @@ def _match(pattern):
 
 # kit helper objects that are no Maya node: an RP handle's pole target, a 3+ bone RP chain's bone helpers
 # (operators/ik_rp.py)
-INTERNAL_KEYS = ("allset_pole_of", "allset_rp_rot_of")
+INTERNAL_KEYS = ("allset_pole_of", "allset_rp_rot_of", "allset_pin")   # allset_pin: a uvPin / proximityPin helper
 
 
 def internal(ob):
@@ -1238,6 +1242,33 @@ from . import cmds_poly_ops4 as _poly_ops4  # noqa: E402
 globals().update({_n: getattr(_poly_ops4, _n) for _n in _poly_ops4.__all__})
 __all__ += [_n for _n in _poly_ops4.__all__ if _n not in __all__]
 _poly_ops4._extend_shim()
+# display layers: createDisplayLayer, editDisplayLayerMembers, layer node attributes (cmds_layers_ops.py); DAG /
+# sets / node attribute additions: parent -add / -shape, sets with components and -union / -intersection,
+# partition, history node attributes, joint keys (cmds_dag_ops2.py)
+from . import cmds_layers_ops as _layers_ops  # noqa: E402
+from . import cmds_dag_ops2 as _dag_ops2  # noqa: E402
+for _mod in (_layers_ops, _dag_ops2):
+    globals().update({_n: getattr(_mod, _n) for _n in _mod.__all__})
+    __all__ += [_n for _n in _mod.__all__ if _n not in __all__]
+    _mod._extend_shim()
+del _mod
+
+# batch-7 parity: findKeyframe / mute (cmds_key_ops.py), sound / audio nodes (cmds_audio_ops.py), lightlink and
+# legacy render layers (cmds_render_layers.py)
+from . import cmds_key_ops as _key_ops  # noqa: E402
+from . import cmds_audio_ops as _audio_ops  # noqa: E402
+from . import cmds_render_layers as _render_layers  # noqa: E402
+from . import cmds_cache_ops as _cache_ops  # noqa: E402   loadPlugin, AbcExport / AbcImport
+for _mod in (_key_ops, _audio_ops, _render_layers, _cache_ops):
+    globals().update({_n: getattr(_mod, _n) for _n in _mod.__all__})
+    __all__ += [_n for _n in _mod.__all__ if _n not in __all__]
+    _mod._extend_shim()
+del _mod
+# Maya 2027 skin layers: ngst2Layers and the ngst2SkinLayerData node (cmds_skinlayer_ops.py)
+from . import cmds_skinlayer_ops as _skinlayer_ops  # noqa: E402
+globals().update({_n: getattr(_skinlayer_ops, _n) for _n in _skinlayer_ops.__all__})
+__all__ += [_n for _n in _skinlayer_ops.__all__ if _n not in __all__]
+_skinlayer_ops._extend_shim()
 
 
 def _guarded(fn):

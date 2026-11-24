@@ -984,8 +984,8 @@ MAP.update({
     "Constrain/Remove Target": "allset.remove_constraint_target",
     "Constrain/Set Rest Position": "allset.set_constraint_rest",
     "Constrain/Modify Constrained Axis...": "allset.modify_constraint_axes",
-    "Constrain/Rivet": "object.vertex_parent_set",
-    "Constrain/Closest Point": _con('SHRINKWRAP'),
+    "Constrain/Rivet": "allset.rivet",
+    "Constrain/Closest Point": "allset.closest_point",
     "Constrain/Point On Poly": _con('SHRINKWRAP'),
     # Key / Playback / Visualize
     "Key/Insert Key on Translate": ("anim.keyframe_insert_by_name", {"type": "Location"}),
@@ -1023,12 +1023,12 @@ MAP.update({
     # Light / shadow linking = Blender's light linking operators: the active object is the light, the other
     # selected objects are linked (Include) or unlinked (Exclude)
     "Lighting/Shading/Light Linking Editor": _LIGHT_LINKS,
-    "Lighting/Shading/Make Light Links": ("object.light_linking_receivers_link", {"link_state": 'INCLUDE'}),
-    "Lighting/Shading/Break Light Links": ("object.light_linking_receivers_link", {"link_state": 'EXCLUDE'}),
-    "Lighting/Shading/Select Objects Illuminated by Light": "object.light_linking_receivers_select",
-    "Lighting/Shading/Make Shadow Links": ("object.light_linking_blockers_link", {"link_state": 'INCLUDE'}),
-    "Lighting/Shading/Break Shadow Links": ("object.light_linking_blockers_link", {"link_state": 'EXCLUDE'}),
-    "Lighting/Shading/Select Objects Shadowed by Light": "object.light_linking_blockers_select",
+    "Lighting/Shading/Make Light Links": ("allset.light_links", {"make": True, "shadow": False}),
+    "Lighting/Shading/Break Light Links": ("allset.light_links", {"make": False, "shadow": False}),
+    "Lighting/Shading/Select Objects Illuminated by Light": ("allset.light_linked_select", {"shadow": False}),
+    "Lighting/Shading/Make Shadow Links": ("allset.light_links", {"make": True, "shadow": True}),
+    "Lighting/Shading/Break Shadow Links": ("allset.light_links", {"make": False, "shadow": True}),
+    "Lighting/Shading/Select Objects Shadowed by Light": ("allset.light_linked_select", {"shadow": True}),
     "Toon/Assign Outline": ("v3d", "object.grease_pencil_add", {"type": 'LINEART_OBJECT'}),
     "Create/Cameras/Stereo Camera": "allset.stereo_camera",
     # Cache (Alembic / GPU cache = Alembic files; Geometry Cache = Alembic too, with a notice)

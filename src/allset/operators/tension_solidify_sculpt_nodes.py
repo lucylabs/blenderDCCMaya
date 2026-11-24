@@ -11,7 +11,7 @@ import bpy
 from . import wire_deformer
 
 VERSION_PROP = "allset_205a_version"
-VERSION = 1
+VERSION = 2
 GROUPS = {"tension": ".Allset Tension", "solidify": ".Allset Solidify", "sculpt": ".Allset Sculpt"}
 SLOT = ".allset_tension_p"          # + k: partner * 8 + flags, -1 = none
 SLOT_COUNT = ".allset_tension_n"     # partners per vertex
@@ -192,9 +192,9 @@ def _slot(b, I, k):
     edge = b.cmp(fl, 1.0, 0.25)
     diag = b.math('GREATER_THAN', b.math('MODULO', fl, 4.0), 1.5)
     bend = b.math('GREATER_THAN', fl, 3.5)
-    extra = b.math('MAXIMUM', b.math('MULTIPLY', diag, I["Shear Strength"]),
-                   b.math('MULTIPLY', bend, I["Bend Strength"]))
-    strength = b.mix(edge, extra, 1.0)
+    # Maya (parity 577 / 585, exact): every other point of a face the point is on pulls like an edge neighbour,
+    # shearStrength 0 or not; bend partners only by Bend Strength
+    strength = b.mix(b.math('MAXIMUM', edge, diag), b.math('MULTIPLY', bend, I["Bend Strength"]), 1.0)
     inc = b.math('MULTIPLY', valid, b.math('GREATER_THAN', strength, 0.0))
     return inc, strength, j
 

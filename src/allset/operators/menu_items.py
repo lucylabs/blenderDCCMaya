@@ -395,7 +395,9 @@ class ALLSET_OT_import_audio(bpy.types.Operator, ImportHelper):
         scene = context.scene
         strips = _strips(scene, create=True)
         try:
-            strip = strips.new_sound(os.path.basename(self.filepath), self.filepath, 1, scene.frame_start)
+            # Maya names the audio node after the file, without its extension
+            strip = strips.new_sound(os.path.splitext(os.path.basename(self.filepath))[0], self.filepath, 1,
+                                     scene.frame_start)
         except RuntimeError as ex:
             self.report({'ERROR'}, str(ex).strip())
             return {'CANCELLED'}

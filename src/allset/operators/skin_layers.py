@@ -28,7 +28,7 @@ from . import skin, skin_layers_math as math_
 PROP = "allset_skin_layers"
 WORK = ".st:"
 WORK_MASK = WORK + "Mask"
-BASE_NAME = "Base Weights"
+BASE_NAME = "Base weights"           # Maya 2027 Skin Layers casing
 F32 = np.float32
 
 

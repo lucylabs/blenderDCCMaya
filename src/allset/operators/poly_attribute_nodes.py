@@ -285,7 +285,7 @@ def bridge(bm, params, unit, ob=None):
     if params['divisions']:
         connectors = list({edge for face in faces for edge in face.edges if edge not in old_edges})
         profiles = _shape_bridge(bm, connectors, groups, source, int(params['divisions']), params, ob)
-    if not closed:
+    if not closed or not params.get('use_faces'):     # Maya's ids for edge bridges (a face bridge keeps Blender's)
         _maya_bridge_ids(bm, groups, edges, old_edges, profiles)
     tracked = _select_new_faces(bm, before)
     bm.edges.index_update()
@@ -315,11 +315,16 @@ def _maya_bridge_ids(bm, groups, edges, old_edges, profiles):
         source += grow
         todo.difference_update(grow)
     source.sort(key=lambda e: e.index)
-    before = {v: v.index for v in bm.verts}
-    if not maya_ids.bridge_renumber(bm, source, old_edges):
+    tag = bm.verts.layers.int.new("_bridge_old_index")     # the sort below can leave vertex wrappers stale
+    for v in bm.verts:
+        v[tag] = v.index
+    done = maya_ids.bridge_renumber(bm, source, old_edges)
+    bm.verts.index_update()
+    moved = {v[tag]: v.index for v in bm.verts}
+    bm.verts.layers.int.remove(tag)
+    if not done:
         return
     if profiles is not None and profiles.get('rows'):
-        moved = {i: v.index for v, i in before.items() if v.is_valid}
         profiles['rows'] = [(t, [(moved.get(i, i), a, b) for i, a, b in row]) for t, row in profiles['rows']]
 
 

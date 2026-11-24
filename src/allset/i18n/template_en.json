@@ -6539,6 +6539,12 @@
   "Labels/operators/lattice_pick": {
    "Box Select": "Box Select"
   },
+  "Labels/operators/light_links": {
+   "Make": "Make",
+   "Make Light Links": "Make Light Links",
+   "Select Objects Illuminated by Light": "Select Objects Illuminated by Light",
+   "Shadow": "Shadow"
+  },
   "Labels/operators/live": {
    "Add Selected": "Add Selected",
    "Live Surfaces": "Live Surfaces",
@@ -7411,6 +7417,10 @@
    "Hierarchy": "Hierarchy",
    "Reroot Skeleton": "Reroot Skeleton",
    "Set Preferred Angle": "Set Preferred Angle"
+  },
+  "Labels/operators/rig_pins": {
+   "Closest Point": "Closest Point",
+   "Rivet": "Rivet"
   },
   "Labels/operators/rig_tools": {
    "Add Attribute": "Add Attribute",
@@ -12413,6 +12423,10 @@
   "Tooltips/operators/lattice_pick": {
    "Marquee on lattice points where they are drawn (Shift toggles, Ctrl removes, Ctrl+Shift adds)": "Marquee on lattice points where they are drawn (Shift toggles, Ctrl removes, Ctrl+Shift adds)"
   },
+  "Tooltips/operators/light_links": {
+   "Make or break light (shadow) links between the selected lights and the selected objects (Maya Lighting/\nShading > Make / Break Light / Shadow Links)": "Make or break light (shadow) links between the selected lights and the selected objects (Maya Lighting/\nShading > Make / Break Light / Shadow Links)",
+   "Select the objects the selected lights light (shadow) (Maya Lighting/Shading > Select Objects Illuminated /\nShadowed by Light)": "Select the objects the selected lights light (shadow) (Maya Lighting/Shading > Select Objects Illuminated /\nShadowed by Light)"
+  },
   "Tooltips/operators/live": {
    "Live surface history; middle-click to toggle the most recent live list": "Live surface history; middle-click to toggle the most recent live list",
    "Recall, add, remove or clear Make Live surfaces": "Recall, add, remove or clear Make Live surfaces"
@@ -12623,7 +12637,7 @@
    "Merge the selected vertices closer than the threshold to their centre; two vertices always merge\n(Maya Edit Mesh > Merge)": "Merge the selected vertices closer than the threshold to their centre; two vertices always merge\n(Maya Edit Mesh > Merge)"
   },
   "Tooltips/operators/poly_reduce": {
-   "Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node": "Reduce the selected meshes to half their triangles (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node"
+   "Reduce the selected meshes to half their vertices (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node": "Reduce the selected meshes to half their vertices (Maya Mesh > Reduce, Percentage 50): a Decimate\nmodifier, its Ratio editable as the polyReduce node"
   },
   "Tooltips/operators/poly_smooth": {
    "Change the last Smooth (Maya: edit the polySmoothFace node). Blender keeps no history, so only the last one\ncan be changed": "Change the last Smooth (Maya: edit the polySmoothFace node). Blender keeps no history, so only the last one\ncan be changed",
@@ -12698,6 +12712,10 @@
    "Make the selected joint the root of its skeleton (Maya Skeleton > Reroot Skeleton)": "Make the selected joint the root of its skeleton (Maya Skeleton > Reroot Skeleton)",
    "Remember the selected joints' current rotation as their preferred angle (Maya Skeleton > Set Preferred\nAngle)": "Remember the selected joints' current rotation as their preferred angle (Maya Skeleton > Set Preferred\nAngle)",
    "Turn the selected joints back to their preferred angle (Maya Skeleton > Assume Preferred Angle)": "Turn the selected joints back to their preferred angle (Maya Skeleton > Assume Preferred Angle)"
+  },
+  "Tooltips/operators/rig_pins": {
+   "Make a locator that stays on the selected mesh at the point nearest an input locator (Maya Constrain >\nClosest Point)": "Make a locator that stays on the selected mesh at the point nearest an input locator (Maya Constrain >\nClosest Point)",
+   "Pin a new locator to each selected component, following the deforming surface (Maya Constrain > Rivet)": "Pin a new locator to each selected component, following the deforming surface (Maya Constrain > Rivet)"
   },
   "Tooltips/operators/rig_tools": {
    "Maya Add Attribute: a new keyable attribute on the selected objects / joints (a Channel Box channel)": "Maya Add Attribute: a new keyable attribute on the selected objects / joints (a Channel Box channel)",

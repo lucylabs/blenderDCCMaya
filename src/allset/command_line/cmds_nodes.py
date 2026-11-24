@@ -297,9 +297,22 @@ def select_nodes(items, keep_objects=False):
         _shim._select_only([bpy.data.objects[n] for n in objects])
     _EXTRA["items"] = extra
     _EXTRA["sig"] = _selection_signature()
+    _EXTRA["order"] = (list(extra), list(items))      # Maya's selection order, objects and nodes mixed
 
 
 def extra_selection():
     if _EXTRA["sig"] is not None and _EXTRA["sig"] != _selection_signature():
         _EXTRA["items"], _EXTRA["sig"] = [], None
     return list(_EXTRA["items"])
+
+
+def in_selection_order(names):
+    """``ls -sl`` names (objects, then the kit's non-DAG nodes) in the order ``select_nodes`` was given them, as
+    Maya lists a mixed selection (Rivet: uvPin1 pinOutput); unchanged once that selection changed."""
+    extra = extra_selection()
+    kept = _EXTRA.get("order")
+    if not extra or not kept or kept[0] != extra:
+        return names
+    pos = {n: i for i, n in enumerate(kept[1])}
+    known = sorted((n for n in names if n in pos), key=pos.get)
+    return known + [n for n in names if n not in pos]

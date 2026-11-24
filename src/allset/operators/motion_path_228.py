@@ -328,7 +328,32 @@ def attach(context, objects, cob, time_range='TIME_SLIDER', start=1.0, end=30.0,
                 _key(ob, c, f, v)
             _finish_auto(ob, c)
         made.append(c)
+    for _f, _v in keys:
+        _position_marker(context, cob)
     return made
+
+
+MARKER = "positionMarker"
+MARKER_PROP = "allset_position_marker"   # empty ID prop: the path curve's name
+
+
+def _position_marker(context, cob):
+    """Maya's positionMarkerN (one per motion path key) under the path curve: an empty (Maya shape type
+    positionMarker, shape positionMarkerShapeN) parented to the curve at its origin (a small empty, Maya draws the
+    marker on the path); the time it marks is the key."""
+    taken = {o.name for o in bpy.data.objects}
+    n = naming.next_number(MARKER, taken)
+    ob = bpy.data.objects.new(f"{MARKER}{n}", None)
+    from .. import axis_display
+    ob.rotation_mode = axis_display.default_rotation_mode()
+    ob.empty_display_size = 0.1
+    ob["allset_shape_type"] = MARKER
+    ob["allset_shape_name"] = f"{MARKER}Shape{n}"
+    ob[MARKER_PROP] = cob.name
+    coll = cob.users_collection[0] if cob.users_collection else context.scene.collection
+    coll.objects.link(ob)
+    ob.parent = cob
+    return ob
 
 
 def set_path_key(context, ob, frame=None):

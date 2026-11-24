@@ -197,6 +197,17 @@ def _count_params(s, quads):
     return [a + (b - a) * i / nu for i in range(nu + 1)], [c + (d - c) * j / nv for j in range(nv + 1)]
 
 
+def _has_pole(s, us, vs):
+    """True when a boundary line of the grid collapses to a point (a sphere's or cone's pole)."""
+    import math
+    for line in ([(us[0], v) for v in vs], [(us[-1], v) for v in vs], [(u, vs[0]) for u in us],
+                 [(u, vs[-1]) for u in us]):
+        p0 = s.point(*line[0])
+        if all(math.dist(p0, s.point(*q)) < 1e-6 for q in line[1:]):
+            return True
+    return False
+
+
 def _grid_mesh(s, us, vs, triangles):
     """bmesh of Surf ``s`` (world space) sampled on the parameter grid us x vs: a periodic direction drops its last
     line, coinciding points (poles) are merged, quads with a merged edge become triangles."""
@@ -231,6 +242,75 @@ def _grid_mesh(s, us, vs, triangles):
                     bm.faces.new(fv)
                 except ValueError:
                     pass
+    return bm
+
+
+def _quadtree_order(nu, nv):
+    """Maya's order of a quad tessellation of an nu x nv grid of an open surface (nurbsToPoly General / Count, quads):
+    the whole patch is split recursively along its longer index direction (V on a tie) at the lower half (n // 2);
+    a split makes the two end points of the cut (the one on the face's earlier edge first) and keeps the face id on
+    the part holding the (max u, max v) corner, the other part becoming the next face id, which is split first.
+    Returns (grid points [(i, j)] in creation order, faces as lists of indices into it)."""
+    import sys
+    pts = [(0, 0), (nu, 0), (nu, nv), (0, nv)]
+    index = {c: k for k, c in enumerate(pts)}
+    faces = [[0, 1, 2, 3]]
+
+    def vert(c):
+        if c not in index:
+            index[c] = len(pts)
+            pts.append(c)
+        return index[c]
+
+    def split(fi):
+        f = faces[fi]
+        cs = [pts[k] for k in f]
+        i0, i1 = min(c[0] for c in cs), max(c[0] for c in cs)
+        j0, j1 = min(c[1] for c in cs), max(c[1] for c in cs)
+        ni, nj = i1 - i0, j1 - j0
+        if ni <= 1 and nj <= 1:
+            return
+        along_v = nj >= ni
+        at = j0 + nj // 2 if along_v else i0 + ni // 2
+        axis = 0 if along_v else 1          # a cut edge runs along v (same i) / along u (same j)
+        k = next(e for e in range(4) if pts[f[e]][axis] == pts[f[(e + 1) % 4]][axis])
+
+        def mid(e):
+            c = pts[f[e]]
+            return (c[0], at) if along_v else (at, c[1])
+        ma, mb = vert(mid(k)), vert(mid(k + 2))
+        a = [f[k], ma, mb, f[(k + 3) % 4]]
+        b = [ma, f[k + 1], f[k + 2], mb]
+        if k == 1:
+            a = a[3:] + a[:3]
+        keep, new = (a, b) if any(pts[x] == (i1, j1) for x in a) else (b, a)
+        faces[fi] = keep
+        faces.append(new)
+        split(len(faces) - 1)
+        split(fi)
+
+    limit = sys.getrecursionlimit()
+    sys.setrecursionlimit(max(limit, 4 * (nu + nv) + 1000))
+    try:
+        split(0)
+    finally:
+        sys.setrecursionlimit(limit)
+    return pts, faces
+
+
+def _quadtree_mesh(s, us, vs):
+    """bmesh of open Surf ``s`` (world space) on the parameter grid us x vs, vertices and faces in Maya's order
+    (``_quadtree_order``); edges in face order."""
+    import bmesh
+    pts, faces = _quadtree_order(len(us) - 1, len(vs) - 1)
+    bm = bmesh.new()
+    verts = [bm.verts.new(Vector(s.point(us[i], vs[j]))) for i, j in pts]
+    for f in faces:
+        fv = [verts[k] for k in f]
+        for e in zip(fv, fv[1:] + fv[:1]):
+            if bm.edges.get(e) is None:
+                bm.edges.new(e)
+        bm.faces.new(fv)
     return bm
 
 
@@ -271,7 +351,10 @@ def nurbsToPoly(*args, **kwargs):
                 us, vs = _count_params(srf, count // 2 if ptype == 0 else count)
             else:
                 us, vs = _iso_params(srf, "U", ut, un), _iso_params(srf, "V", vt, vn)
-            bm = _grid_mesh(srf, us, vs, ptype == 0)
+            if ptype == 1 and not (srf.periodic_u or srf.periodic_v) and not _has_pole(srf, us, vs):
+                bm = _quadtree_mesh(srf, us, vs)
+            else:
+                bm = _grid_mesh(srf, us, vs, ptype == 0)
         else:
             dg = context.evaluated_depsgraph_get()
             ev = src.evaluated_get(dg)
@@ -319,6 +402,27 @@ def _font_path(family):
         pass
     _FONT_CACHE[family] = path
     return path
+
+
+def _em_factor(path):
+    """Blender lays text out in units of the font's bounding-box height (head yMax - yMin), Maya in ems: the factor
+    from Blender's units to ems, read from the TrueType / OpenType ``head`` table (1.0 when it can't be read)."""
+    import struct
+    try:
+        with open(path, "rb") as fh:
+            data = fh.read()
+        base = struct.unpack(">I", data[12:16])[0] if data[:4] == b"ttcf" else 0     # a collection: its first font
+        n = struct.unpack(">H", data[base + 4:base + 6])[0]
+        for i in range(n):
+            at = base + 12 + 16 * i
+            tag, _sum, off, _len = struct.unpack(">4sIII", data[at:at + 16])
+            if tag == b"head":
+                upem = struct.unpack(">H", data[off + 18:off + 20])[0]
+                y_min, y_max = struct.unpack(">h", data[off + 38:off + 40])[0], struct.unpack(">h", data[off + 42:off + 44])[0]
+                return (y_max - y_min) / upem if upem and y_max > y_min else 1.0
+    except (OSError, TypeError, struct.error):
+        pass
+    return 1.0
 
 
 def _glyph_curves(text, font):
@@ -380,7 +484,7 @@ def textCurves(*args, **kwargs):
     context = bpy.context
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
-    k = _shim.linear_factor()
+    k = _shim.linear_factor() * (_em_factor(path) if path else 1.0)     # glyphs in ems, as Maya's
     full = _glyph_curves(text, font)
     top = _group(_unique_suffix("Text_" + "".join(c if c.isalnum() else "_" for c in text)))
     curves, i = [], 0

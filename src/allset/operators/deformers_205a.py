@@ -12,7 +12,7 @@ is made, kept in a hidden point attribute ``.allset_rest_<node>`` (component edi
 not rest); a topology change (Delete Non-Deformer History of a bevel, ...) re-takes it with the partner table.
 
 - **Tension** (the node group repeats Maya's Jacobi passes in a
-  Repeat zone): partner table per vertex = edge neighbours (strength 1), face diagonals (Shear Strength), bend partners
+  Repeat zone): partner table per vertex = edge neighbours and face diagonals (strength 1, like Maya), bend partners
   (Bend Strength) as hidden INT point attributes ``.allset_tension_p<k>`` = partner · 8 + flags (1 edge, 2 diagonal,
   4 bend, -1 none), computed from the topology in Python (operators can't build variable lists in Geometry Nodes).
   Vertex normals = Maya's corner rule (cross(f[k+h] - p, f[k-h] - p), h = max(1, m // 2 - 1)), recomputed each pass.

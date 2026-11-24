@@ -246,6 +246,9 @@ def _usd_stage_info(path):
     return UsdGeom.GetStageUpAxis(stage) == UsdGeom.Tokens.y, UsdGeom.GetStageMetersPerUnit(stage), scopes
 
 
+ALEMBIC_NODE = "allset_alembic_node"     # Object: the AlembicNode name Maya would drive its keyed channels with
+
+
 def after_import(context, fmt, path, obs, materials, args):
     """Maya channels and names on what a Maya-preset import made (``obs`` = the new objects)."""
     if fmt == 'OBJ':
@@ -268,6 +271,13 @@ def after_import(context, fmt, path, obs, materials, args):
         for ob in removed:
             obs.remove(ob)
         default_uv_set(obs, ("uv", "UVMap"))
+        # Maya drives a cached transform with the file's AlembicNode (<file>_AlembicNode); the kit keys the channels
+        # and remembers the node name (listConnections reports it, as Maya)
+        node = os.path.splitext(os.path.basename(path))[0] + "_AlembicNode"
+        for ob in obs:
+            ad = ob.animation_data
+            if ad is not None and ad.action is not None:
+                ob[ALEMBIC_NODE] = node
         # the reader leaves the objects at the cache's last sample until the time changes
         context.scene.frame_set(context.scene.frame_current)
     elif fmt == 'USD':

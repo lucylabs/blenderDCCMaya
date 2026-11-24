@@ -181,11 +181,12 @@ def _cap(verts, faces, uvs, rim, centre_y, sc, r, top, uv_c, uv_r, dome=0.0, cen
     sign = 1 if top else -1
     rim_r = math.hypot(verts[rim[0]][0], verts[rim[0]][2]) or 1.0
 
+    ru, rv = uv_r if isinstance(uv_r, tuple) else (uv_r, uv_r)     # a tuple: an ellipse (prism / pyramid caps)
+
     def cap_uv(p):
         if abs(p[0]) < 1e-12 and abs(p[2]) < 1e-12:
             return (uv_c[0], uv_c[1] - centre_dv)
-        k = uv_r / rim_r
-        return (uv_c[0] + k * p[0], uv_c[1] - sign * k * p[2])
+        return (uv_c[0] + ru / rim_r * p[0], uv_c[1] - sign * rv / rim_r * p[2])
 
     if sc == 0:
         f = list(rim) if top else list(reversed(rim))
@@ -443,8 +444,14 @@ def poly_plane(a):
 
 
 def _apex_uv(i, j, n, rows):
-    """Cone / pyramid side UVs (menu layout): a fan from u 0.25..0.75 at v 0.5 to the apex (0.5, 1)."""
+    """Cone side UVs (menu layout): a fan from u 0.25..0.75 at v 0.5 to the apex (0.5, 1)."""
     return (0.5 + (i / n - 0.5) * 0.5 * (1 - j / rows), 0.5 + 0.5 * j / rows)
+
+
+# polyPyramid / polyPrism UVs (no Create UVs option): the sides across u 0..1 (pyramid: a fan from v 0.5 to the apex
+# (0.5, 1); prism: v 0.25..0.75), the caps as ellipses of u radius 0.5 around u 0.5 + 1/532 (pyramid base: v radius 0.25
+# around v 0.25; prism: v radius 0.125 around v 0.125 / 0.875)
+NGON_CAP_U = 0.5 + 1.0 / 532.0
 
 
 def _ngon_solid(a, n, side, length, sh, sc, apex):
@@ -455,30 +462,36 @@ def _ngon_solid(a, n, side, length, sh, sc, apex):
     for j in range(rows):
         f = j / sh
         verts += _ring(n, R * (1 - f) if apex else R, -length / 2 + length * f)
+
+    def side_uv(i, j):
+        if apex:
+            return (0.5 + (i / n - 0.5) * (1 - j / sh), 0.5 + 0.5 * j / sh)
+        return (i / n, 0.25 + 0.5 * j / sh)
+
     for j in range(rows - 1):
         for i in range(n):
             k = (i + 1) % n
             faces.append([j * n + i, j * n + k, (j + 1) * n + k, (j + 1) * n + i])
-            if apex:
-                uvs.append([_apex_uv(i, j, n, sh), _apex_uv(i + 1, j, n, sh), _apex_uv(i + 1, j + 1, n, sh),
-                            _apex_uv(i, j + 1, n, sh)])
-            else:
-                uvs.append([_side_uv(i, j, n, sh), _side_uv(i + 1, j, n, sh), _side_uv(i + 1, j + 1, n, sh),
-                            _side_uv(i, j + 1, n, sh)])
+            uvs.append([side_uv(i, j), side_uv(i + 1, j), side_uv(i + 1, j + 1), side_uv(i, j + 1)])
+    edges = None
     if apex:
-        _cap(verts, faces, uvs, list(range(n)), -length / 2, sc, R, False, (0.5, 0.25), 0.25)
+        _cap(verts, faces, uvs, list(range(n)), -length / 2, sc, R, False, (NGON_CAP_U, 0.25), (0.5, 0.25))
         top = len(verts)
         verts.append((0.0, length / 2, 0.0))
         last = (rows - 1) * n
         for i in range(n):
             k = (i + 1) % n
             faces.append([last + i, last + k, top])
-            uvs.append([_apex_uv(i, rows - 1, n, sh), _apex_uv(i + 1, rows - 1, n, sh), (0.5, 1.0)])
+            uvs.append([side_uv(i, rows - 1), side_uv(i + 1, rows - 1), (0.5, 1.0)])
+        if not sc:      # polyCone's rule: the rings, ring to ring, then the apex spokes
+            edges = _cylinder_edges(rows, n, None) + [(last + i, top) for i in range(n)]
     else:
-        _cap(verts, faces, uvs, list(range(n)), -length / 2, sc, R, False, (0.5, CAP_V[0]), CAP_R, 0.0, CAP_DV)
-        _cap(verts, faces, uvs, list(range(sh * n, sh * n + n)), length / 2, sc, R, True, (0.5, CAP_V[1]), CAP_R,
-             0.0, CAP_DV)
-    return Mesh(_orient(verts, a), faces, uvs, ALL)
+        _cap(verts, faces, uvs, list(range(n)), -length / 2, sc, R, False, (NGON_CAP_U, 0.125), (0.5, 0.125))
+        _cap(verts, faces, uvs, list(range(sh * n, sh * n + n)), length / 2, sc, R, True, (NGON_CAP_U, 0.875),
+             (0.5, 0.125))
+        if not sc:      # polyCylinder's rule (n-gon caps): the rings, then ring to ring
+            edges = _cylinder_edges(rows, n, None)
+    return Mesh(_orient(verts, a), faces, uvs, ALL, edges)
 
 
 def poly_pyramid(a):

@@ -416,11 +416,12 @@ _AUTO_IGNORED = (("layoutMethod", "lm", 0), ("projectBothDirections", "pb", Fals
 
 
 def polyAutoProjection(*args, **kwargs):
-    """``polyAutoProjection pCube1.f[0:5] -p 6 -ps 0.2`` = UV > Automatic; returns [polyAutoProjN]."""
+    """``polyAutoProjection pCube1.f[0:5] -p 6 -ps 0.2`` = UV > Automatic (the command's -ps default is 0; the menu
+    passes its own); returns [polyAutoProjN]."""
     from ..operators.uv_projection import PLANE_COUNTS
     f = _Flags("polyAutoProjection", kwargs)
     planes = int(f.get("planes", "p", 6))
-    ps = float(f.get("percentageSpace", "ps", 0.2))
+    ps = float(f.get("percentageSpace", "ps", 0.0))
     optimize = f.get("optimize", "o", 1)
     ch = f.get("constructionHistory", "ch", True)
     _ignored(f, "polyAutoProjection", _AUTO_IGNORED)

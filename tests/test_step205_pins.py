@@ -16,6 +16,7 @@ cb = import_module(kit.MODULE + ".ui.channel_box")
 ae = import_module(kit.MODULE + ".ui.attribute_editor")
 menu_map = import_module(kit.MODULE + ".ui.menu_map")
 history = import_module(kit.MODULE + ".operators.history")
+mdn = import_module(kit.MODULE + ".operators.maya_deform_nodes")
 
 TOL = 1e-5
 
@@ -263,6 +264,8 @@ def test_maya_node_names():
     d = _empty("locator4", (0.2, 0.3, 1))
     _select(plane, d)
     bpy.ops.allset.proximity_pin('EXEC_DEFAULT', True)
+    assert [o.name for o in bpy.context.selected_objects] == ["pinInput"]     # Maya selects what it made
+    _select(plane, d)
     bpy.ops.allset.proximity_pin('EXEC_DEFAULT', True)        # d is pinned twice: second pinInput = pinInput1
     assert [x.name for x in d.constraints] == ["proximityPin1", "proximityPin2"]
     assert "pinInput1" in bpy.data.objects
@@ -328,7 +331,7 @@ def test_wrap_add_and_remove_influence():
     _select(target, right)
     assert bpy.ops.allset.wrap_influence('EXEC_DEFAULT', True, action='ADD') == {'FINISHED'}
     names = [m.name for m in target.modifiers]
-    assert names == ["wrap1", "wrap1Base", "wrap1Influence2", "wrap1Influence2Base"], names
+    assert names == ["wrap1", "wrap1Influence2"], names      # Geometry Nodes wraps follow their transforms
     assert target.select_get() and not right.select_get()   # Maya: the influence leaves the selection
     # INPUTS: still one wrap node; Delete History keeps the parts (deformers)
     assert [m.name for m in cb._inputs(target)] == ["wrap1"]
@@ -341,7 +344,7 @@ def test_wrap_add_and_remove_influence():
     assert all(abs(z + 0.5) < 1e-4 for z in lz), lz          # the left side still follows pPlane2
     _select(target, right)
     assert bpy.ops.allset.wrap_influence('EXEC_DEFAULT', True, action='REMOVE') == {'FINISHED'}
-    assert [m.name for m in target.modifiers] == ["wrap1", "wrap1Base"]
+    assert [m.name for m in target.modifiers] == ["wrap1"]
     assert "wrap1Influence2" not in target.vertex_groups
     bpy.context.view_layer.update()
     lz, rz = _z(target)
@@ -359,7 +362,7 @@ def test_wrap_remove_the_first_influence_keeps_the_second():
     _select(target, left)
     assert bpy.ops.allset.wrap_influence('EXEC_DEFAULT', True, action='REMOVE') == {'FINISHED'}
     md = target.modifiers["wrap1"]
-    assert md.target == right and md.is_bound and len(target.modifiers) == 2
+    assert mdn.target_of(md) == right and len(target.modifiers) == 1
     right.location.z += 1.0
     bpy.context.view_layer.update()
     lz, rz = _z(target)

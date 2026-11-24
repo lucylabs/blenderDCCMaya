@@ -28,7 +28,7 @@ from .cmds_nodes import split_plug
 from .cmds_nodes import (HISTORY_PROP, TEXTURE_PROP, FILE_NAME_PROP, DEFAULT_SETS, DEFAULT_NODES, CHAINS, Node,
                          _chain, _dag, _node, _materials, _material_type, _textures, _shading_groups,
                          _extrusion_nodes, nodeType, objectType, unique_node_name, _EXTRA, _selection_signature,
-                         select_nodes, extra_selection)  # noqa: F401
+                         select_nodes, extra_selection, in_selection_order)  # noqa: F401
 from .cmds_attributes import (TRANSFORM_ATTRS, nice_name, attributeQuery, _MISSING, EXTRUDE_ATTRS,
                               _node_attr_value, _set_node_attr)  # noqa: F401
 from .cmds_units import LINEAR, ANGLE, TIME, currentUnit  # noqa: F401
@@ -156,7 +156,10 @@ def _extend_shim():
             found = _node(n)
             if found is not None and (not types or any(x in _chain(found.type) for x in types)):
                 extra.append(found.name)
-        return out + [n for n in extra if n not in out]
+        out = out + [n for n in extra if n not in out]
+        if (kw.get("selection") or kw.get("sl")) and not names and not types:
+            out = in_selection_order(out)
+        return out
 
     def select(*args, **kwargs):
         names = list(_flatten(args))
@@ -173,7 +176,7 @@ def _extend_shim():
             result = select0(clear=True)
         else:
             result = select0(*dag, **kwargs) if (dag or not names) else None
-        _EXTRA["items"], _EXTRA["sig"] = [], None
+        _EXTRA["items"], _EXTRA["sig"], _EXTRA["order"] = [], None, None
         if nodes:
             _EXTRA["items"], _EXTRA["sig"] = nodes, _selection_signature()
         return result

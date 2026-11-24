@@ -57,9 +57,13 @@ def _link_like(ob, other, context):
 
 
 def _empty(context, name, like, display='PLAIN_AXES', size=None):
+    """A new empty: a Maya locator (``size`` None) or a plain transform (size 0)."""
+    from .create import LOCATOR_PROP
     ob = bpy.data.objects.new(_maya_unique(name), None)
     ob.empty_display_type = display
     ob.empty_display_size = units.maya_unit(context.scene) if size is None else size
+    if size is None:
+        ob[LOCATOR_PROP] = True
     _link_like(ob, like, context)
     return scene_axes.new_object(ob)
 
@@ -220,7 +224,10 @@ def proximity_pin(context, setup='TRANSFORMS', output='CURRENT', input_='LOCATOR
             props[INPUT_MATRIX] = [x for row in rel for x in row]
         else:
             inp = _empty(context, "pinInput", geom, size=None if input_ == 'LOCATOR' else 0.0)
-            inp.matrix_world = rel
+            # Maya parents pinInput under the geometry at the target's place (it moves with the geometry)
+            inp.parent = geom
+            inp.matrix_parent_inverse.identity()
+            inp.matrix_basis = rel
             props[INPUT] = inp
             inputs.append(inp)
         if output != 'CURRENT':
@@ -231,9 +238,18 @@ def proximity_pin(context, setup='TRANSFORMS', output='CURRENT', input_='LOCATOR
         pinned.append(target)
     update(depsgraph)
     context.view_layer.update()
-    for o in inputs:
-        o.select_set(True)                       # Maya selects the created nodes
     return node, pinned, inputs, inherit
+
+
+def select_created(context, node, obs):
+    """Maya selects the new pin node and the objects it made (uvPin1 pinOutput; proximityPin1 pinInput): the
+    objects in Blender, the node beside them (the cmds shim's non-DAG selection)."""
+    deformers._select_only(context, obs, obs[-1] if obs else None)
+    try:
+        from ..command_line import cmds_nodes
+        cmds_nodes.select_nodes([node] + [o.name for o in obs])
+    except (ImportError, AttributeError, ReferenceError):
+        pass
 
 
 _AXIS_ENUM = [(a, a, "") for a in AXIS_ITEMS]
@@ -297,6 +313,7 @@ class ALLSET_OT_proximity_pin(bpy.types.Operator):
             return {'CANCELLED'}
         if inherit:
             self.report({'WARNING'}, MSG_INHERIT.format(inherit))
+        select_created(context, node, list(_inputs))
         results.result(self, node)
         return {'FINISHED'}
 

@@ -53,6 +53,18 @@ def _maya_shells(faces, k_unit, optimize=True, planes=6):
     return out
 
 
+def _with_projected_attr(obs):
+    from .uv_modify import ensure_projected
+    for ob in obs:
+        ensure_projected(ob.data)
+    return obs
+
+
+def _mark_projected(bm, faces):
+    from .uv_modify import mark_projected       # Maya numbers projected UVs anew (Maya UV ids, uv_modify.all_points)
+    mark_projected(bm, faces)
+
+
 def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
     """Maya's UV > Automatic on ``faces`` (object space) with its start options: faces take their planes
     and form shells Maya's way for every Planes choice (``_maya_shells``: candidate planes within the plane count's
@@ -74,6 +86,7 @@ def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
     for i, pts in enumerate(flat):
         for lp, (x, y) in pts.items():
             lp[uv].uv = lay.transform(i, x, y)
+    _mark_projected(bm, faces)
     return len(flat)
 
 
@@ -99,6 +112,9 @@ class _ObjectFaces:
         self.entered = False
 
     def __enter__(self):
+        return _with_projected_attr(self._enter())
+
+    def _enter(self):
         context = self.context
         if context.mode == 'EDIT_MESH':
             return [o for o in context.objects_in_mode_unique_data if o.type == 'MESH']
@@ -324,6 +340,7 @@ def _build_planar(bm, params, unit, ob=None):
                   width=params["projection_width"] * unit, height=params["projection_height"] * unit,
                   image=(params["image_center_x"], params["image_center_y"], params["image_scale_u"],
                          params["image_scale_v"], params["rotation_angle"]))
+    _mark_projected(bm, faces)
     return list({v for f in faces for v in f.verts})
 
 
@@ -429,6 +446,7 @@ class _RoundProjection:
                     continue
                 uv = bm.loops.layers.uv.verify()
                 done += bool(round_project(faces, uv, ob.matrix_world, self.spherical))
+                _mark_projected(bm, faces)
                 bmesh.update_edit_mesh(ob.data)
         if not done:
             self.report({'WARNING'}, "Select faces (or a mesh) to project.")

@@ -48,6 +48,8 @@ def apply_order(ob, names):
         if cur != slot:
             with bpy.context.temp_override(object=ob):
                 bpy.ops.object.modifier_move_to_index(modifier=name, index=slot)
+    from . import maya_deform_nodes
+    maya_deform_nodes.keep_parts_together(ob)      # a kit lattice's hidden parts stay around it
 
 
 def reorder_deformers(ob, a, b):

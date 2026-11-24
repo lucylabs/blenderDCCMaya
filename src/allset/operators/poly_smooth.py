@@ -104,6 +104,10 @@ def _smooth_once(bm, faces, continuity=1.0, linear=False):
         if linear and whole:        # Maya's linear numbering runs the inner edges edge point -> centre for the
             for i, e in enumerate(f_edges):     # first edge, centre -> edge point for the others
                 bm.edges.new((mid[e], c) if i == 0 else (c, mid[e]))
+        else:                       # exponential: centre -> edge point (a second level splits them from the centre)
+            for e in f_edges:
+                if bm.edges.get((c, mid[e])) is None:
+                    bm.edges.new((c, mid[e]))
         cuv = [sum((u[k] for u in uvs), uvs[0][k] * 0) / n for k in range(len(uv_layers))]
         for j in range(n):
             i = (j + 1) % n
@@ -233,7 +237,18 @@ def _build_smooth(bm, params, unit):
     targets = smooth_targets(bm)
     for el in (*bm.verts, *bm.edges, *bm.faces):
         el.select = False
+    # Smooth Mesh Preview to Polygons (``osd``): OpenSubdiv's numbering (smooth_osd)
+    osd = (params.get("osd") and len(targets) == len(bm.faces) and int(params.get("method", 0)) == 0
+           and float(params.get("continuity", 1.0)) == 1.0)
+    level0 = None
+    if osd:
+        from . import smooth_osd
+        level0 = smooth_osd.capture(bm)
     faces = smooth(bm, targets, int(params["divisions"]), params.get("continuity", 1.0), int(params.get("method", 0)))
+    if level0 is not None:
+        target = smooth_osd.order(level0, int(params["divisions"]))
+        if target is not None and smooth_osd.renumber(bm, target):
+            faces = list(bm.faces)
     bm.select_flush_mode()
     return list({v for f in faces if f.is_valid for v in f.verts})
 

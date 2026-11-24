@@ -149,8 +149,23 @@ def remove_targets(context, owner, targets, types=REMOVE_TYPES):
             name = con.pole_target.name
             con.pole_target = None
             removed.append(("pole_vector", name))
+    if doomed and isinstance(owner, bpy.types.Object):
+        _drop_empty_nodes(owner)
     context.view_layer.update()
     return removed
+
+
+def _drop_empty_nodes(owner):
+    """Maya deletes a constraint node when its last target is removed: drop the cmds shim's node entries
+    (command_line/cmds_rig_common.NODES) that have no Blender constraint left."""
+    from ..command_line import cmds_shim  # noqa: F401  (loads the shim first: cmds_rig_common imports from it)
+    from ..command_line import cmds_rig_common as rc
+    reg = rc._registry(owner)
+    if not reg:
+        return
+    keep = {n: e for n, e in reg.items() if rc._cons(owner, e)}
+    if len(keep) != len(reg):
+        rc._store(owner, keep)
 
 
 class ALLSET_OT_remove_constraint_target(bpy.types.Operator):

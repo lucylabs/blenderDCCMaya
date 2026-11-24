@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 deformers = import_module(kit.MODULE + ".operators.deformers")
 wire = import_module(kit.MODULE + ".operators.wire_deformer")
 deform_edit = import_module(kit.MODULE + ".operators.deform_edit")
+mdn = import_module(kit.MODULE + ".operators.maya_deform_nodes")
 option_windows = import_module(kit.MODULE + ".operators.option_windows")
 menu_map = import_module(kit.MODULE + ".ui.menu_map")
 menu_sets = import_module(kit.MODULE + ".ui.menu_sets")
@@ -170,17 +171,17 @@ def test_shrink_wrap_edits():
     md = a.modifiers["shrinkWrap1"]
     _select(a, t2, active=t2)
     assert bpy.ops.allset.shrink_wrap_edit(action='SET_TARGET') == {'FINISHED'}
-    assert md.target == t2
+    assert mdn.target_of(md) == t2
     c = _cube("pCube3")
     _select(c, t2, active=t2)
     assert bpy.ops.allset.shrink_wrap_edit(action='ADD_SURFACES') == {'FINISHED'}
-    assert c.modifiers["shrinkWrap1"].target == t2 and "shrinkWrap1" in c.vertex_groups
+    assert mdn.target_of(c.modifiers["shrinkWrap1"]) == t2 and "shrinkWrap1" in c.vertex_groups
     _select(c, t2, active=t2)
     assert bpy.ops.allset.shrink_wrap_edit(action='REMOVE_SURFACES') == {'FINISHED'}
     assert "shrinkWrap1" not in c.modifiers
     _select(a, t2, active=t2)
     assert bpy.ops.allset.shrink_wrap_edit(action='REMOVE_TARGET') == {'FINISHED'}
-    assert md.target is None
+    assert mdn.target_of(md) is None
 
 
 def test_lattice_reset_and_remove_tweaks():

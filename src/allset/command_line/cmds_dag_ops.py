@@ -46,8 +46,16 @@ def ungroup(*args, **kwargs):
     f.get("absolute", "a", True)
     f.get("parent", "p")
     f.done()
-    _pick(list(_flatten(args)))
+    from . import cmds_select_ops
+    before = set(_shim._selection())
+    groups = _pick(list(_flatten(args)))
+    order = cmds_select_ops.dag_order()
+    # Maya selects the children of a group that was selected (or of every group with -w); nothing else stays
+    kids = [c for g in groups if world or g in before
+            for c in sorted(g.children, key=lambda o: order.get(o, 0))]
     _run("ungroup", bpy.ops.allset.ungroup, under='WORLD' if world else 'PARENT', preserve_position=not relative)
+    _shim._select_only(kids)
+    cmds_select_ops._remember(kids)
     return None
 
 

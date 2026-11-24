@@ -1,5 +1,5 @@
 """Lighting menus call Blender: Create > Lights > Ambient / Volume Light are greyed with a notice (Blender has neither),
-Lighting/Shading light / shadow links run Blender's light linking operators (active object = the light), the Light
+Lighting/Shading light / shadow links use Blender's light linking with Maya's make / break rules, the Light
 Linking Editor opens Blender's Light Linking panel (Properties > Object), Light Editor = an Outliner window of the
 lights, Render Settings = Blender's Render tab. The Channel Box / Attribute Editor show Blender's Power where Maya has Intensity."""
 
@@ -58,15 +58,20 @@ def test_light_links_run_blender_light_linking():
     _select([light, b], light)
     assert bpy.ops.allset.menu_item(item="Lighting/Shading/Break Light Links") == {'FINISHED'}
     assert _entries(light.light_linking.receiver_collection) == {"pCube2": 'EXCLUDE'}
+    # Maya: Make on an object the light already lights changes nothing; Make on a broken link puts it back (Blender's
+    # Include would leave the light lighting that object only)
     _select([light, a], light)
     bpy.ops.allset.menu_item(item="Lighting/Shading/Make Light Links")
-    assert _entries(light.light_linking.receiver_collection) == {"pCube2": 'EXCLUDE', "pCube1": 'INCLUDE'}
+    assert _entries(light.light_linking.receiver_collection) == {"pCube2": 'EXCLUDE'}
+    _select([light, b], light)
+    bpy.ops.allset.menu_item(item="Lighting/Shading/Make Light Links")
+    assert _entries(light.light_linking.receiver_collection) == {}
     _select([light, b], light)
     bpy.ops.allset.menu_item(item="Lighting/Shading/Break Shadow Links")
     assert _entries(light.light_linking.blocker_collection) == {"pCube2": 'EXCLUDE'}
     _select([light], light)
     bpy.ops.allset.menu_item(item="Lighting/Shading/Select Objects Illuminated by Light")
-    assert {o.name for o in bpy.context.selected_objects} >= {"pCube1", "pCube2"}
+    assert {o.name for o in bpy.context.selected_objects} == {"pCube1", "pCube2"}     # both lit again
     for kind in ("Illuminating", "Shadowing"):
         path = f"Lighting/Shading/Select Lights {kind} Object"
         assert path not in menu_map.MAP and notices.greyed_notice(path) is not None
