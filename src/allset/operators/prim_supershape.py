@@ -36,6 +36,7 @@ import math
 import struct
 
 from .prim_shapes import Mesh, _a
+from .prim_nodes import face_order_edges
 
 # menu command -shape value -> shape enum index; MENU_LABELS: Create > Polygon Primitives label -> -shape value
 SHAPES = {"SuperEllipse": 0, "SphericalHarmonics": 1, "UltraShape": 2}
@@ -191,7 +192,7 @@ def poly_super_shape(a):
             faces.append(face)
             if uvs is not None:
                 uvs.append(fuv)
-    return Mesh(verts, faces, uvs, _hard_edges(verts, faces))
+    return Mesh(verts, faces, uvs, _hard_edges(verts, faces), face_order_edges(faces))
 
 
 POLY = {"polySuperShape": poly_super_shape}

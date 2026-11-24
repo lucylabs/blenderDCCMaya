@@ -49,7 +49,7 @@ def _maya_shells(faces, k_unit, optimize=True, planes=6):
         # Maya (x, y, z) of a Blender point = (x, z, -y): the frame vectors in Blender axes
         u = Vector((mu[0], -mu[2], mu[1])) * k_unit
         v = Vector((mv[0], -mv[2], mv[1])) * k_unit
-        out.append(((lambda co, u=u, v=v: (co.dot(u), co.dot(v))), [faces[i] for i in group]))
+        out.append(((lambda co, u=u, v=v: (co.dot(u), co.dot(v))), [faces[i] for i in group], plane))
     return out
 
 
@@ -79,7 +79,7 @@ def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
     shells = _maya_shells(faces, k_unit, optimize, planes)
     # Maya's shell order for the layout = ascending lowest face index
     shells.sort(key=lambda s: min(f.index for f in s[1]))
-    flat = [{lp: proj(lp.vert.co) for g in group for lp in g.loops} for proj, group in shells]
+    flat = [{lp: proj(lp.vert.co) for g in group for lp in g.loops} for proj, group, _plane in shells]
     if not flat:
         return 0
     lay = autoproj_layout.layout([autoproj_layout.bbox_of(pts.values()) for pts in flat], max(0.0, spacing))
@@ -87,6 +87,11 @@ def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
         for lp, (x, y) in pts.items():
             lp[uv].uv = lay.transform(i, x, y)
     _mark_projected(bm, faces)
+    if planes == 6:
+        # Maya numbers the new UVs plane by plane: X+, X-, Y+, Y-, Z+, Z- (PLANES6 has each pair the other way)
+        from .uv_modify import mark_projected
+        for _proj, group, plane in shells:
+            mark_projected(bm, group, 1 + (plane ^ 1))
     return len(flat)
 
 
@@ -469,6 +474,81 @@ class ALLSET_OT_uv_spherical(_RoundProjection, bpy.types.Operator):
     spherical = True
 
 
+def _grid_coords(faces):
+    """{vertex: (i, j)} of quads ``faces`` that form one rectangle of quads, else None. The first face's first corner
+    is (0, 0); its edge to the next corner runs along j, its edge to the last corner along i."""
+    fs = set(faces)
+    if not faces or any(len(f.verts) != 4 for f in faces):
+        return None
+    start = faces[0]
+    vs = [l.vert for l in start.loops]
+    at = {vs[0]: (0, 0), vs[1]: (0, 1), vs[2]: (1, 1), vs[3]: (1, 0)}
+    todo, seen = [start], {start}
+    while todo:
+        f = todo.pop()
+        ring = [l.vert for l in f.loops]
+        for k in range(4):
+            a, b = ring[k], ring[(k + 1) % 4]
+            d, c = ring[k - 1], ring[(k + 2) % 4]          # a's and b's other neighbours in f
+            e = f.loops[k].edge
+            for g in e.link_faces:
+                if g is f or g not in fs or g in seen:
+                    continue
+                gr = [l.vert for l in g.loops]
+                ia, ib = gr.index(a), gr.index(b)
+                a2 = gr[ia - 1] if gr[ia - 1] is not b else gr[(ia + 1) % 4]
+                b2 = gr[ib - 1] if gr[ib - 1] is not a else gr[(ib + 1) % 4]
+                for v, base, opp in ((a2, a, d), (b2, b, c)):
+                    p = (2 * at[base][0] - at[opp][0], 2 * at[base][1] - at[opp][1])
+                    if at.setdefault(v, p) != p:
+                        return None
+                seen.add(g)
+                todo.append(g)
+    if len(seen) != len(fs) or len(set(at.values())) != len(at):
+        return None
+    i0 = min(p[0] for p in at.values())
+    j0 = min(p[1] for p in at.values())
+    at = {v: (p[0] - i0, p[1] - j0) for v, p in at.items()}
+    ni = max(p[0] for p in at.values())
+    nj = max(p[1] for p in at.values())
+    if len(at) != (ni + 1) * (nj + 1) or len(fs) != ni * nj:
+        return None
+    return at
+
+
+def contour_grid(faces, uv, matrix):
+    """Maya Contour Stretch on quads that form one rectangle of quads: U runs along the first face's edge from its
+    first to its last corner, V down its first edge; each grid line spreads its UVs by 3D length over 0-1 (the
+    first corner at (0, 1)). Returns False (nothing changed) when the faces are not such a rectangle."""
+    at = _grid_coords(faces)
+    if at is None:
+        return False
+    grid = {p: v for v, p in at.items()}
+    ni = max(p[0] for p in grid)
+    nj = max(p[1] for p in grid)
+
+    def spread(line):
+        pts = [matrix @ v.co for v in line]
+        acc = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            acc.append(acc[-1] + (b - a).length)
+        return [t / acc[-1] if acc[-1] > 1e-12 else k / max(len(line) - 1, 1) for k, t in enumerate(acc)]
+
+    u, v = {}, {}
+    for j in range(nj + 1):
+        line = [grid[(i, j)] for i in range(ni + 1)]
+        for vert, t in zip(line, spread(line)):
+            u[vert] = t
+    for i in range(ni + 1):
+        line = [grid[(i, j)] for j in range(nj + 1)]
+        for vert, t in zip(line, spread(line)):
+            v[vert] = 1.0 - t
+    for f in faces:
+        for lp in f.loops:
+            lp[uv].uv = (u[lp.vert], v[lp.vert])
+    return True
+
+
 class ALLSET_OT_uv_contour(bpy.types.Operator):
     """Lay the selected faces out along their quad grid and stretch them to fill 0-1 (Maya UV > Contour Stretch;
     Blender Follow Active Quads): every face of the selected meshes in object mode"""
@@ -487,6 +567,11 @@ class ALLSET_OT_uv_contour(bpy.types.Operator):
                 faces = [f for f in bm.faces if f.select and not f.hide]
                 quads = [f for f in faces if len(f.verts) == 4]
                 if not quads:
+                    continue
+                if contour_grid(faces, uv, ob.matrix_world):      # a rectangle of quads: Maya's grid
+                    _mark_projected(bm, faces)
+                    bmesh.update_edit_mesh(ob.data)
+                    done += 1
                     continue
                 if bm.faces.active not in quads:
                     bm.faces.active = quads[0]

@@ -20,7 +20,7 @@ def active(context):
 
 
 def draw_controls(layout, node):
-    if not node.params.get('evaluation_version',0):
+    if node.params.get('evaluation_version',0) < 2:
         layout.operator('allset.bridge_upgrade', text='Update Bridge Evaluation')
     column = layout.column(align=True)
     column.enabled = bool(node.params.get('curve_type'))
@@ -41,7 +41,7 @@ class ALLSET_OT_bridge_upgrade(bpy.types.Operator):
         node = node_attributes.target(context)
         if node is None or node.spec.kind != 'BRIDGE':
             return {'CANCELLED'}
-        return node_attributes.apply(context, node, dict(node.params, evaluation_version=1))
+        return node_attributes.apply(context, node, dict(node.params, evaluation_version=2))
 
 
 class ALLSET_OT_bridge_path(bpy.types.Operator):

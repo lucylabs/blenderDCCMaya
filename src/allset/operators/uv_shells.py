@@ -255,7 +255,7 @@ DIRECTIONS = {'RIGHT': (0, 1), 'LEFT': (0, -1), 'UP': (1, 1), 'DOWN': (1, -1)}
 
 
 def distribute(groups, uv, padding=0.0, direction='RIGHT'):
-    """Right: widest shell first at the selection centre, the others to its right, ``padding`` apart, centred on its
+    """Right: widest shell first (of equal ones the later) at the selection centre, the others to its right, ``padding`` apart, centred on its
     v. Left the same to the left; Up / Down: tallest first, the others above / below, centred on its u."""
     if not groups:
         return 0
@@ -267,8 +267,9 @@ def distribute(groups, uv, padding=0.0, direction='RIGHT'):
 
     def size(g):
         a, b = uv_bounds(g, uv)
-        return b[k] - a[k]
-    order = sorted(groups, key=size, reverse=True)
+        return round(b[k] - a[k], 6)
+    # equal sizes: the later shell first (Maya keeps the last of two like shells in place)
+    order = sorted(reversed(groups), key=size, reverse=True)
     _move(order[0], uv, centre - bbox_centre(order[0], uv))
     mid = centre[o]
     a, b = uv_bounds(order[0], uv)
@@ -674,7 +675,16 @@ class ALLSET_OT_uv_delete(_ShellOp, bpy.types.Operator):
     reads_3d = True
 
     def run(self, context, bm, uv, synced):
-        return delete_uvs(delete_faces(bm, uv, synced, context.scene.tool_settings.uv_select_mode), uv)
+        from .uv_modify import mark_unmapped
+        faces = delete_faces(bm, uv, synced, context.scene.tool_settings.uv_select_mode)
+        if not faces:
+            return 0
+        bm.faces.index_update()
+        ids = [f.index for f in faces]
+        mark_unmapped(bm, uv, faces)            # (a new layer invalidates the face references)
+        bm.faces.ensure_lookup_table()
+        uv = bm.loops.layers.uv.verify()
+        return delete_uvs([bm.faces[i] for i in ids], uv)
 
 
 def merge_points(pts, uv, distance):

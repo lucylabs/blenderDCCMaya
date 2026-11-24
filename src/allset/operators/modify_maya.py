@@ -604,20 +604,15 @@ def _constraint_owners(scene):
 
 
 def _set_ik(scene, on):
-    if not on:
-        muted = []
+    """Maya 2027 keeps solving IK handles with IK Solvers off (the item freezes the ikSolver nodes, which hold no
+    solve of their own): a handle moved by script still pulls its chain (GUI and mayapy, parity 1504). Only the
+    check state is kept; IK constraints a kit version before this one muted come back."""
+    keys = set(scene.get(_IK_MUTED, ()))
+    if keys:
         for ob, bone, cons in _constraint_owners(scene):
             for con in cons:
-                if con.type in _IK_TYPES and not con.mute:
-                    con.mute = True
-                    muted.append("\x1f".join((ob.name, bone or "", con.name)))
-        scene[_IK_MUTED] = muted
-        return
-    keys = set(scene.get(_IK_MUTED, ()))
-    for ob, bone, cons in _constraint_owners(scene):
-        for con in cons:
-            if con.type in _IK_TYPES and "\x1f".join((ob.name, bone or "", con.name)) in keys:
-                con.mute = False
+                if con.type in _IK_TYPES and "\x1f".join((ob.name, bone or "", con.name)) in keys:
+                    con.mute = False
     if _IK_MUTED in scene:
         del scene[_IK_MUTED]
 

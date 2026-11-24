@@ -129,12 +129,17 @@ FAVORITES = ("openPBRSurface", "standardSurface", "lambert", "blinn", "phong")
 DIFFUSE_TYPES = {"lambert", "blinn", "phong", "phongE", "anisotropic", "rampShader"}
 # Kinds whose look comes from extra nodes around the Principled BSDF (``_build``)
 BUILT = {"rampShader", "layeredShader", "useBackground"}
+# Maya materials built from other Blender nodes, no Principled BSDF (operators/render_more.py EXTRA_KINDS): Maya type
+# -> render_more kind
+EXTRA_TYPES = {"lightFog": 'LIGHT_FOG', "volumeFog": 'VOLUME_FOG', "volumeShader": 'VOLUME_SHADER',
+               "shadingMap": 'SHADING_MAP', "hairTubeShader": 'HAIR_TUBE', "envFog": 'ENV_FOG'}
 
 # Maya's new scene: these materials exist before anything is made (fake user, kept by Delete Unused like Maya's
 # default nodes); DEFAULT_SURFACE is initialShadingGroup's surface shader, the one new shapes get (Maya 2026+).
 DEFAULT_PROP = "allset_maya_default"        # value: the default material's role (its Maya name)
 DEFAULTS = ("lambert1", "standardSurface1", "openPBR_shader1")
 DEFAULT_SURFACE = "openPBR_shader1"
+DEFAULT_SURFACE_COLOR = (0.4, 0.4, 0.4, 1.0)
 DEFAULT_TYPES = {"lambert1": "lambert", "standardSurface1": "standardSurface", "openPBR_shader1": "openPBRSurface"}
 # a default's role as files of older kit versions recorded it -> the role now
 OLD_ROLES = {"openPBRSurface1": "openPBR_shader1"}
@@ -212,7 +217,7 @@ def maya_type(mat):
     if mat is None:
         return "material"
     recorded = mat.get(TYPE_PROP)
-    if isinstance(recorded, str) and recorded and _principled(mat) is not None:
+    if isinstance(recorded, str) and recorded and (_principled(mat) is not None or recorded in EXTRA_TYPES):
         return recorded
     return "standardSurface" if _principled(mat) is not None else "material"
 
@@ -228,6 +233,13 @@ def default_material(name=DEFAULT_SURFACE, create=True):
     maya_type = DEFAULT_TYPES.get(name) or name.rstrip("0123456789")
     mat = _make(name, maya_type)       # another material owns the name: Blender's suffix, names untouched
     mat[DEFAULT_PROP] = name
+    if name == DEFAULT_SURFACE:
+        # Maya 2027's openPBR_shader1 is darker than a new openPBRSurface: baseColor 0.4 (parity 1165)
+        bsdf = _principled(mat)
+        if bsdf is not None:
+            bsdf.inputs["Base Color"].default_value = DEFAULT_SURFACE_COLOR
+            mat["allset_maya_attrs"] = {"baseColor": list(DEFAULT_SURFACE_COLOR[:3])}
+            sync_display(mat)
     mat.use_fake_user = True
     return mat
 
@@ -1039,7 +1051,7 @@ class ALLSET_OT_create_render_node(bpy.types.Operator):
     def execute(self, context):
         from ..command_line import cmds_shim  # noqa: F401  (loads the shim and its node modules)
         from ..command_line import cmds_nodes, cmds_shading_nodes
-        if self.node_type not in cmds_shading_nodes.TYPES:
+        if self.node_type not in cmds_shading_nodes.TYPES and self.node_type != cmds_shading_nodes.PLACE3D:
             self.report({'WARNING'}, f"Can't create a '{self.node_type}' node.")
             return {'CANCELLED'}
         group = cmds_shading_nodes.create_render_node(self.node_type)

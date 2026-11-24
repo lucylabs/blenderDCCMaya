@@ -139,5 +139,5 @@ def test_legacy_bridge_evaluation_is_preserved_until_explicit_upgrade():
     before = fingerprint(bmesh.from_edit_mesh(ob.data))
     assert history.read(ob)['nodes'][-1]['params']['evaluation_version'] == 0
     assert bpy.ops.allset.bridge_upgrade() == {'FINISHED'}
-    assert record.params['evaluation_version'] == 1
+    assert record.params['evaluation_version'] == 2
     assert fingerprint(bmesh.from_edit_mesh(ob.data)) != before

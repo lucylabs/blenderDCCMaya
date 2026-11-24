@@ -60,6 +60,8 @@ def apply_default(fc, kp):
     else:
         _default_side(kp, tin, "IN", fc)
         _default_side(kp, tout, "OUT", fc)
+        from . import maya_tangents
+        maya_tangents.settle(fc, kp)        # an automatic side next to a Flat / Linear one: kept on a Free handle
     fc.update()
     return True
 
@@ -111,6 +113,7 @@ def after_insert(owner, path, index, frame):
         if kp is not None and apply_default(fc, kp):
             n += 1
         # Maya tangent shapes on the curve (the new key and its neighbours; #151, #210)
+        maya_tangents.follow_insert(fc, frame)
         maya_tangents.apply(fc)
     return n
 

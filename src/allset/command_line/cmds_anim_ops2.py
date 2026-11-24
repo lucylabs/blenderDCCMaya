@@ -402,7 +402,8 @@ def _simplify(ob, key, fc, value_tol, time_tol):
 
 def filterCurve(*args, **kwargs):
     """Graph Editor > Curves > Euler Filter (default ``-filter euler``) / Simplify Curve (``-filter simplify``) on
-    the named objects' / plugs' animated channels. Returns the number of curves filtered."""
+    the named objects' / plugs' animated channels; resample, keyReducer, keySync, gaussian, butterworth and
+    peakRemover are cmds_graph_ops'. Returns the number of curves filtered."""
     f = _Flags("filterCurve", kwargs)
     kind = str(f.get("filter", "f", "euler"))
     time_tol = float(f.get("timeTolerance", "tto", 0.05))
@@ -413,15 +414,24 @@ def filterCurve(*args, **kwargs):
     f.get("keepKeysOnFrame", "kof", False)
     f.get("maxTimeStep", "mxs")
     f.get("minTimeStep", "mns")
-    f.get("period", "pre")
-    f.get("precision", "pre")
-    f.get("cutoffFrequency", "cof")
-    f.get("samplingRate", "sr")
+    flags = {"period": f.get("period", "per"), "precision": f.get("precision", "pre"),
+             "precisionMode": f.get("precisionMode", "pm"), "cutoffFrequency": f.get("cutoffFrequency", "cof"),
+             "samplingRate": f.get("samplingRate", "sr"), "width": f.get("width", "w"),
+             "sampleCount": f.get("sampleCount", "sc")}
+    f.get("kernel", "ker")
+    flags_ks = f.get("keySync", "ks", False)
+    f.get("preserveKeyTangent", "pkt")
+    f.get("useQuaternion", "uq", False)
     f.done()
+    from . import cmds_graph_ops
     names = list(_flatten(args)) or None
     cb = _cb()
     n, touched = 0, []
+    groups = {}                     # one entry per object: plugs of one node (box.tx box.ty) filter together (keySync)
     for ob, keys in _targets(names or [], None, "animated"):
+        have = groups.setdefault(ob, [])
+        have += [k for k in keys if k not in have]
+    for ob, keys in groups.items():
         curves = {k: cb.fcurve(ob, k) for k in keys}
         curves = {k: fc for k, fc in curves.items() if fc is not None and len(fc.keyframe_points)}
         if kind == "euler":
@@ -434,6 +444,11 @@ def filterCurve(*args, **kwargs):
             for k, fc in curves.items():
                 _simplify(ob, k, fc, value_tol, time_tol)
             done = curves
+        elif kind in cmds_graph_ops.FILTERS or kind == "keySync":
+            names_done = cmds_graph_ops.run_filter(kind, ob, curves, flags)
+            if kind == "keyReducer" and flags_ks:
+                names_done += cmds_graph_ops.key_sync(ob, curves)
+            done = {k: cb.fcurve(ob, k) for k in dict.fromkeys(names_done)}
         else:
             raise RuntimeError(f"filterCurve: filter '{kind}' is not supported in Maya Workflow Kit")
         for k, fc in done.items():

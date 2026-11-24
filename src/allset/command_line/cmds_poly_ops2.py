@@ -866,12 +866,13 @@ def polyChipOff(*args, **kwargs):
 def polyMirrorFace(*args, **kwargs):
     """``polyMirrorFace pCube1 -ws 1 -cutMesh 1 -axis 0 -axisDirection 1 -mergeMode 1 -mirrorAxis 2`` = Mesh >
     Mirror (``allset.mirror``): -axis 0 / 1 / 2 X / Y / Z, -axisDirection 1 the copy on the - side (0: the + side),
-    -mirrorAxis 0 bounding box / 1 object / 2 world, -mirrorPosition the plane's place along the axis, -mergeMode 0
-    no merge / 1 merge the border vertices, -mergeThresholdType 0 automatic / 1 -mergeThreshold. Returns
+    -mirrorAxis 0 bounding box / 1 object / 2 world, -mirrorPosition the plane's place along the axis, -cutMesh
+    (off from cmds, like Maya: the whole mesh is copied; the menu turns it on), -mergeMode 0 no merge / 1 merge the
+    border vertices / 2 bridge the border edges, -mergeThresholdType 0 automatic / 1 -mergeThreshold. Returns
     [polyMirrorN]."""
     f = _Flags("polyMirrorFace", kwargs)
     f.get("worldSpace", "ws", True)
-    cut = _bool(f.get("cutMesh", "cm", True))
+    cut = _bool(f.get("cutMesh", "cm", False))
     axis = int(f.get("axis", "a", 0))
     direction = int(f.get("axisDirection", "ad", 1))
     where = int(f.get("mirrorAxis", "ma", 2))
@@ -884,8 +885,8 @@ def polyMirrorFace(*args, **kwargs):
                                    ("pivotX", "px", None), ("pivotY", "py", None), ("pivotZ", "pz", None),
                                    ("kinFlip", None, None), ("direction", "d", None), *_CACHE))
     f.done()
-    if merge not in (0, 1):
-        raise RuntimeError(f"polyMirrorFace: -mergeMode {merge} is not supported (0, 1)")
+    if merge not in (0, 1, 2):
+        raise RuntimeError(f"polyMirrorFace: -mergeMode {merge} is not supported (0, 1, 2)")
     if axis not in (0, 1, 2) or where not in (0, 1, 2):
         raise RuntimeError("polyMirrorFace: -axis / -mirrorAxis take 0, 1 or 2")
     obs = [_shim._object(str(n).split(".")[0]) for n in _flatten(args)] or [
@@ -904,8 +905,8 @@ def polyMirrorFace(*args, **kwargs):
             # bounding box), i.e. in world space like -mirrorAxis 2
             call("allset.mirror", "polyMirrorFace", cut=cut, axis="XYZ"[axis],
                  position=('WORLD', 'OBJECT', 'WORLD')[where], offset=position,
-                 direction='NEGATIVE' if direction else 'POSITIVE', combine=True, merge=bool(merge),
-                 auto_threshold=auto, threshold=threshold)
+                 direction='NEGATIVE' if direction else 'POSITIVE', combine=True, merge=merge == 1,
+                 bridge=merge == 2, auto_threshold=auto, threshold=threshold)
             node = finish(context, ob, before, "polyMirror", ch)
             if node is not None:
                 out.append(node)

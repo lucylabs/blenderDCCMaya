@@ -2,9 +2,9 @@
 """Maya Mesh > Clipboard Actions and Edit > Transfer Attribute Values, like Maya 2026:
 
 - Copy Attributes takes the first selected face only: its shader and UVs (the menu item's options: UV on, Shader on,
-  Color off). An object selection is refused.
+  Color off); an object selection copies its first face (Maya 2027 takes it without an error).
 - Paste Attributes gives every target face (the selected faces; an object = all its faces) that shader and those
-  UVs. Nothing selected or an empty clipboard is refused.
+  UVs. Nothing selected is refused; an empty clipboard pastes nothing (a warning, no error, like Maya 2027).
 - Clear Clipboard empties it.
 - Transfer Attribute Values copies, from the first selected object to the second, translate / rotate / scale /
   visibility / rotate order and the custom attributes both have (values only, no animation). Exactly two objects.
@@ -24,12 +24,24 @@ NO_PASTE = "Nothing to paste: copy a face first, then select faces or objects."
 
 
 def copy(context):
-    """Clipboard = the first selected face of the edit mesh; False when there is no face selection."""
+    """Clipboard = the first selected face of the edit mesh (object mode: the first face of the first selected mesh);
+    False when there is nothing to copy."""
     ob = context.edit_object
-    if ob is None or ob.type != 'MESH':
+    own = None
+    if ob is None:
+        meshes = [o for o in context.selected_objects if o.type == 'MESH' and o.data.polygons]
+        if not meshes:
+            return False
+        ob = _first_selected(meshes, context.view_layer.objects.active)
+        own = bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bm.faces.ensure_lookup_table()
+        faces = [bm.faces[0]]
+    elif ob.type != 'MESH':
         return False
-    bm = bmesh.from_edit_mesh(ob.data)
-    faces = [f for f in bm.faces if f.select]
+    else:
+        bm = bmesh.from_edit_mesh(ob.data)
+        faces = [f for f in bm.faces if f.select]
     if not faces:
         return False
     act = bm.faces.active
@@ -39,6 +51,8 @@ def copy(context):
     CLIPBOARD.clear()
     CLIPBOARD.update(material=mat.name if mat else None,
                      uvs=[tuple(loop[uv].uv) for loop in face.loops] if uv is not None else None)
+    if own is not None:
+        own.free()
     return True
 
 
@@ -106,6 +120,9 @@ class ALLSET_OT_mesh_clipboard(bpy.types.Operator):
             if not copy(context):
                 self.report({'WARNING'}, NO_FACES)
                 return {'CANCELLED'}
+            return {'FINISHED'}
+        if not CLIPBOARD and (context.selected_objects or context.mode == 'EDIT_MESH'):
+            self.report({'WARNING'}, NO_PASTE)       # Maya 2027: nothing pasted, no error
             return {'FINISHED'}
         n = paste(context)
         if not n:

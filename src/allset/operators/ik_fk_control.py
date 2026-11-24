@@ -108,10 +108,24 @@ def handle_keyed(handle):
     return any(fc.data_path in _XFORM_PATHS for fc in compat.id_fcurves(handle))
 
 
+PRESNAP = "allset_ik_presnap"   # a disabled handle's world position before a snap made during a script command
+
+
+def _in_script():
+    from ..command_line import cmds_shim
+    return cmds_shim._DEPTH[0] > 0
+
+
 def _move_handle(handle, where):
     if (handle.matrix_world.translation - where).length <= POS_EPS:
         return False
     update_summary.wrote()
+    if _in_script():
+        # Maya snaps a disabled handle when the view refreshes: a script's ikHandle -eh before any refresh still
+        # solves to where the script moved it (parity 974; cmds_deform_ops._ik_handle_edit puts it back)
+        handle[PRESNAP] = tuple(handle.matrix_world.translation)
+    elif PRESNAP in handle:
+        del handle[PRESNAP]
     mw = handle.matrix_world.copy()
     mw.translation = where
     handle.matrix_world = mw

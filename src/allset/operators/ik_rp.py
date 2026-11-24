@@ -754,3 +754,54 @@ def drop_orphan_rotations():
                 for c in [c for c in pb.constraints if c.type == 'COPY_ROTATION' and c.target == ob]:
                     pb.constraints.remove(c)
         bpy.data.objects.remove(ob)
+
+
+def straight_out_of_reach(arm):
+    """{bone name: pose matrix} straightening each IK chain of ``arm`` whose goal is out of reach (Maya ikRP /
+    ikSC: the chain points straight at the goal; Blender's IK keeps a sliver of bend there, 0.04° just past reach).
+    Each chain bone turns by the smallest rotation from its evaluated direction to root -> goal (the slight bend
+    already lies in the solve plane, so the plane's turn is kept). Matrices of the evaluated pose."""
+    out = {}
+    inv = arm.matrix_world.inverted()
+    for pb in arm.pose.bones:
+        for con in pb.constraints:
+            if con.type != 'IK' or con.mute or con.target is None or con.influence < 1.0 - 1e-6 \
+                    or not con.use_tail or con.use_rotation:
+                continue
+            if con.use_stretch and any(b.ik_stretch > 0.0 for b in _chain(pb, con)):
+                continue
+            if con.subtarget and con.target.type == 'ARMATURE':
+                tb = con.target.pose.bones.get(con.subtarget)
+                if tb is None:
+                    continue
+                goal = inv @ (con.target.matrix_world @ tb.head)
+            else:
+                goal = inv @ con.target.matrix_world.translation
+            chain = list(reversed(_chain(pb, con)))           # root first
+            if any(b.name in out for b in chain):
+                continue
+            root = out.get(chain[0].name, chain[0].matrix).translation.copy()
+            lens = [(b.tail - b.head).length for b in chain]
+            d = goal - root
+            if d.length < sum(lens) - 1e-9 or d.length < 1e-12:
+                continue
+            u = d.normalized()
+            head = root
+            for b, ln in zip(chain, lens):
+                m = b.matrix
+                y = m.col[1].to_3d().normalized()
+                q = y.rotation_difference(u)
+                rot = (q.to_matrix() @ m.to_3x3()).to_4x4()
+                rot.translation = head
+                out[b.name] = rot
+                head = head + u * ln
+    return out
+
+
+def _chain(pb, con):
+    out, b = [], pb
+    n = con.chain_count or 255
+    while b is not None and len(out) < n:
+        out.append(b)
+        b = b.parent
+    return out

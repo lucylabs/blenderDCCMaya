@@ -398,13 +398,21 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
     # is never written (#40).
     default_in_tangent: bpy.props.EnumProperty(
         name="Default In Tangent", default='AUTO',
-        items=(('AUTO', "Auto", "Maya Auto: Blender Auto Clamped"), ('SPLINE', "Spline", "Blender Auto"),
+        items=(('AUTO', "Auto", "Maya Auto: Blender Auto Clamped"),
+               ('AUTOEASE', "Auto Ease", "Maya Auto Ease: the Auto slope, its own type kept"),
+               ('AUTOMIX', "Auto Mix", "Maya Auto Mix: the Auto slope, its own type kept"),
+               ('AUTOCUSTOM', "Auto Custom", "Maya Auto Custom: the Auto slope, its own type kept"),
+               ('SPLINE', "Spline", "Blender Auto"),
                ('LINEAR', "Linear", ""), ('CLAMPED', "Clamped", "Blender Auto Clamped"),
                ('FLAT', "Flat", "Level handles"), ('PLATEAU', "Plateau", "Blender Auto Clamped")),
         description="In tangent of new keys (Maya Tangents > Default In Tangent)")
     default_out_tangent: bpy.props.EnumProperty(
         name="Default Out Tangent", default='AUTO',
-        items=(('AUTO', "Auto", "Maya Auto: Blender Auto Clamped"), ('SPLINE', "Spline", "Blender Auto"),
+        items=(('AUTO', "Auto", "Maya Auto: Blender Auto Clamped"),
+               ('AUTOEASE', "Auto Ease", "Maya Auto Ease: the Auto slope, its own type kept"),
+               ('AUTOMIX', "Auto Mix", "Maya Auto Mix: the Auto slope, its own type kept"),
+               ('AUTOCUSTOM', "Auto Custom", "Maya Auto Custom: the Auto slope, its own type kept"),
+               ('SPLINE', "Spline", "Blender Auto"),
                ('LINEAR', "Linear", ""), ('CLAMPED', "Clamped", "Blender Auto Clamped"),
                ('FLAT', "Flat", "Level handles"), ('PLATEAU', "Plateau", "Blender Auto Clamped"),
                ('STEPPED', "Stepped", "Blender Constant")),

@@ -16,6 +16,20 @@ class Mesh:
         self.edges = edges
 
 
+def face_order_edges(faces):
+    """Maya's edge ids for a mesh built from a face list: each edge numbered where it first appears, faces in order,
+    corners in order (a, b) = (corner i, corner i + 1). Blender's bmesh makes a face's closing edge first."""
+    edges, seen = [], set()
+    for f in faces:
+        for i, a in enumerate(f):
+            b = f[(i + 1) % len(f)]
+            key = (a, b) if a < b else (b, a)
+            if key not in seen:
+                seen.add(key)
+                edges.append((a, b))
+    return edges
+
+
 class Patch:
     """A NURBS curve (``rows`` = 1) or surface: ``points[row][col]`` in Maya space. Blender u = along a row
     (Maya U: spans / profile), Blender v = rows (Maya V: sections / around)."""

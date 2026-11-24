@@ -2,7 +2,7 @@
 """Maya Skin > Substitute Geometry (``allset.substitute_geometry``): the skinned object keeps its name, transform,
 skin and vertex group names and takes the new mesh's points and faces; each new vertex gets the old weights
 interpolated at the closest old surface point within the reweighting distance (``substitute_weights``,
-``face_weights``), else the nearest old vertex's weights.
+``face_weights``), else the nearest old vertex's weights. The new mesh stays, selected (Maya 2027).
 """
 
 import bpy
@@ -95,7 +95,8 @@ def _all_group_weights(mesh):
 
 def substitute_geometry(context, old, new, tolerance, retain_old=False, disable_non_skin=False):
     """Maya substituteGeometry: ``old`` keeps name, transform, skin and vertex group names, takes ``new``'s points
-    (object space) and faces with reweighted weights; ``new`` is removed. Returns the retained copy (or None)."""
+    (object space) and faces with reweighted weights; ``new`` stays as it is (Maya 2027 keeps it, parity 1518).
+    Returns the retained copy (or None)."""
     arm_md = skin.armature_modifier(old)
     if arm_md is None:
         raise ValueError(NO_DEFORMERS)
@@ -120,6 +121,10 @@ def substitute_geometry(context, old, new, tolerance, retain_old=False, disable_
             if md.type == 'ARMATURE' and md.object == arm:
                 md.object = arm2
     shape_name = old_me.name
+    for k in list(new_me.keys()):              # Maya: the skinned shape keeps its own history (polyCylinder1)
+        del new_me[k]
+    for k in old_me.keys():
+        new_me[k] = old_me[k]
     old.data = new_me
     if old_me.users == 0:
         bpy.data.meshes.remove(old_me)
@@ -136,10 +141,6 @@ def substitute_geometry(context, old, new, tolerance, retain_old=False, disable_
         for md in old.modifiers:
             if md.type != 'ARMATURE' and not is_part(md):
                 md.show_viewport = md.show_render = False
-    new_data = new.data
-    bpy.data.objects.remove(new)
-    if new_data is not None and new_data.users == 0:
-        bpy.data.meshes.remove(new_data)
     return kept
 
 
@@ -176,7 +177,8 @@ class ALLSET_OT_substitute_geometry(bpy.types.Operator):
         except ValueError as ex:
             self.report({'WARNING'}, str(ex))
             return {'CANCELLED'}
-        old.select_set(True)
-        context.view_layer.objects.active = old
+        old.select_set(False)                   # Maya: the new geometry stays selected
+        new.select_set(True)
+        context.view_layer.objects.active = new
         results.result(self, old.name)
         return {'FINISHED'}

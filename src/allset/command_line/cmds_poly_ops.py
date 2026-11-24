@@ -225,7 +225,7 @@ def polyBevel(*args, **kwargs):
 # --- polySmooth -----------------------------------------------------------------------------------------------
 
 _SMOOTH_IGNORED = (("keepBorder", "kb", None),
-                   ("keepSelectionBorder", "ksb", None), ("keepHardEdge", "khe", None),
+                   ("keepSelectionBorder", "ksb", None),
                    ("keepMapBorders", "kmb", None), ("keepTessellation", "kt", None), ("smoothUVs", "suv", None),
                    ("propagateEdgeHardness", "peh", None), ("subdivisionType", "sdt", None),
                    ("osdVertBoundary", "ovb", None), ("osdFvarBoundary", "ofb", None),
@@ -238,7 +238,8 @@ _SMOOTH_IGNORED = (("keepBorder", "kb", None),
 
 def polySmooth(*args, **kwargs):
     """``polySmooth pCube1 -dv 1`` = Mesh > Smooth (the kit's Catmull-Clark) on whole meshes or the named faces:
-    -divisions levels (-method 1 linear: -subdivisionLevels levels), -continuity 0-1; returns [polySmoothFaceN]."""
+    -divisions levels (-method 1 linear: -subdivisionLevels levels), -continuity 0-1, -keepHardEdge; returns
+    [polySmoothFaceN]."""
     from ..operators import extrude
     f = _Flags("polySmooth", kwargs)
     dv = int(f.get("divisions", "dv", 1))
@@ -247,6 +248,7 @@ def polySmooth(*args, **kwargs):
     if mth == 1:
         dv = int(sl) if sl is not None else 1      # Maya: the linear method subdivides -sl levels
     c = float(f.get("continuity", "c", 1.0))
+    khe = bool(f.get("keepHardEdge", "khe", False))
     ch = f.get("constructionHistory", "ch", True)
     _ignored(f, "polySmooth", _SMOOTH_IGNORED)
     f.done()
@@ -260,10 +262,10 @@ def polySmooth(*args, **kwargs):
             before = extrude.RECORDS.get(ob.name)
             if _all(ob, "f", ids):
                 _activate(context, [ob])
-                _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0), "polySmooth")
+                _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0, keep_hard=khe), "polySmooth")
             else:
                 with _edit(context, ob, "f", ids):
-                    _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0), "polySmooth")
+                    _run(lambda: bpy.ops.allset.smooth(divisions=dv, continuity=c, method=1 if mth == 1 else 0, keep_hard=khe), "polySmooth")
             node = _node_after(ob, before)
             if node is not None:
                 out.append(node)
@@ -334,9 +336,68 @@ def polyReduce(*args, **kwargs):
 
 # --- polyUnite ------------------------------------------------------------------------------------------------
 
+_UNITE_SRC = "~unite_src"
+
+
+def _separate_uv_sets(obs):
+    """polyUnite -mergeUVSets 0: each input after the first gets its UV sets renamed (``map1`` -> ``map11``,
+    ``map12`` ...) and its faces tagged, so the joined mesh keeps one set per input. Returns {set name: input
+    index} for every set."""
+    sets = {}
+    for i, ob in enumerate(obs):
+        if ob.data.users > 1:
+            ob.data = ob.data.copy()
+        me = ob.data
+        if i:
+            for uv in me.uv_layers:
+                uv.name = f"{uv.name}{i}"
+        att = me.attributes.get(_UNITE_SRC) or me.attributes.new(_UNITE_SRC, 'INT', 'FACE')
+        att.data.foreach_set("value", [i] * len(me.polygons))
+        for uv in me.uv_layers:
+            sets[uv.name] = i
+    return sets
+
+
+def _split_uv_sets(ob, sets):
+    """After the join: a face has UVs only in its own input's sets (Maya: no UVs in the others)."""
+    from ..operators import mesh_maya, uv_modify
+    me = ob.data
+    for o in [ob] + mesh_maya.history_inputs(ob):          # the kept inputs get their own names back
+        att = o.data.attributes.get(_UNITE_SRC)
+        if att is None:
+            continue
+        if o is not ob:
+            idx = att.data[0].value if len(att.data) else 0
+            if idx:
+                for uv in o.data.uv_layers:
+                    if uv.name.endswith(str(idx)):
+                        uv.name = uv.name[:-len(str(idx))]
+            o.data.attributes.remove(att)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    src = bm.faces.layers.int.get(_UNITE_SRC)
+    if src is not None:
+        for name, i in sets.items():
+            uv = bm.loops.layers.uv.get(name)
+            if uv is None:
+                continue
+            other = [f for f in bm.faces if f[src] != i]
+            for f in other:
+                for lp in f.loops:
+                    lp[uv].uv = (0.0, 0.0)
+            if other:
+                uv_modify.mark_unmapped(bm, uv, other)
+                src = bm.faces.layers.int.get(_UNITE_SRC)      # a new layer invalidates the old reference
+        bm.faces.layers.int.remove(bm.faces.layers.int.get(_UNITE_SRC))
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+
+
 def polyUnite(*args, **kwargs):
     """``polyUnite pCube1 pCube2`` = Mesh > Combine: one new mesh ``polySurfaceN`` with the first object's vertices
-    first, its pivot at the world origin (``-cp`` the bounding-box centre, ``-op`` the first object's pivot);
+    first, its pivot at the world origin (``-cp`` the bounding-box centre, ``-op`` the last object's pivot, Maya's
+    Pivot Location Last Object; ``-muv 0`` keeps each input's UVs in a set of its own: map1, map11 ...);
     selected. Returns [polySurfaceN, polyUniteN] (``-ch 0``: [polySurfaceN]). The kit joins the meshes (the old
     transforms go, as after Maya's Delete History); polyUniteN is listed by ``listHistory`` / ``nodeType`` until
     ``delete -ch``."""
@@ -347,7 +408,7 @@ def polyUnite(*args, **kwargs):
     name = f.get("name", "n")
     cp = f.get("centerPivot", "cp", False)
     op = f.get("objectPivot", "op", False)
-    f.get("mergeUVSets", "muv")
+    merge_uvs = int(f.get("mergeUVSets", "muv", 1))
     f.done()
     obs = [_shim._object(n) for n in _flatten(args)] or _shim._selection()
     seen = []
@@ -360,16 +421,19 @@ def polyUnite(*args, **kwargs):
         raise RuntimeError("polyUnite: needs at least two polygon meshes")
     context = bpy.context
     _shim._view_layer()
-    first_pivot = seen[0].matrix_world.translation.copy()
+    last_pivot = seen[-1].matrix_world.translation.copy()
     _activate(context, seen)         # the first one active: Blender's join keeps its vertices first
     node = None
     if ch and prim_history.history_on(context):
         taken = _all_names() | {n for o in bpy.data.objects if o.type == 'MESH' for n, _t, _v in _extrusion_nodes(o)}
         node = unique_node_name("polyUnite1", taken)
+    sets = _separate_uv_sets(seen) if merge_uvs == 0 else None
     ob = mesh_maya.combine(context, seen, node)
+    if sets:
+        _split_uv_sets(ob, sets)
     context.view_layer.update()
     if op:
-        pivot.match_pivot(ob, first_pivot)
+        pivot.match_pivot(ob, last_pivot)
     elif not cp:
         pivot.reset_pivot(ob, orientation=False)
     mesh_maya._maya_rename(ob, "polySurface")
@@ -450,7 +514,7 @@ def polyPlanarProjection(*args, **kwargs):
     """``polyPlanarProjection pCube1.f[0:5] -md y`` = UV > Planar along the Channel Box's X / Y / Z (``-md p`` / ``c``:
     the faces' own plane), fit to the bounding box; returns [polyPlanarProjN]."""
     f = _Flags("polyPlanarProjection", kwargs)
-    md = str(f.get("mapDirection", "md", "x")).lower()
+    md = str(f.get("mapDirection", "md", "z")).lower()      # no -md: Maya 2027 projects along Z (u = x, v = y)
     ch = f.get("constructionHistory", "ch", True)
     _ignored(f, "polyPlanarProjection", _PLANAR_IGNORED)
     f.done()

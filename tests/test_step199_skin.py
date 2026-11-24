@@ -966,7 +966,8 @@ def test_substitute_geometry_matches_maya():
     bpy.context.view_layer.objects.active = new
     r = bpy.ops.allset.substitute_geometry(reweight_distance=1.0)
     assert r == {'FINISHED'}, r
-    assert "newPlane" not in bpy.data.objects and bpy.data.objects["oldPlane"] is old
+    assert bpy.data.objects["newPlane"] is new and bpy.data.objects["oldPlane"] is old    # Maya keeps the new mesh
+    assert bpy.context.view_layer.objects.active is new and not old.select_get()
     assert len(old.data.vertices) == len(SUB_NEW_P) and skin.armature_modifier(old).object == arm
     for v, p in zip(old.data.vertices, SUB_NEW_P):
         assert (v.co - Vector(p)).length < 1e-6

@@ -102,6 +102,7 @@ _BIND_METHOD = {0: 'CLOSEST_DISTANCE', 1: 'CLOSEST_HIERARCHY', 2: 'HEAT_MAP'}
 _SKIN_METHOD = {0: 'CLASSIC_LINEAR', 1: 'DUAL_QUATERNION', 2: 'WEIGHT_BLENDED'}
 _NORMALIZE = {0: "NONE", 1: "INTERACTIVE", 2: "POST"}
 INFLUENCES_PROP = "allset_sc_influences"     # mesh: the skinCluster's influences in Maya's order
+BIND_METHOD_PROP = "allset_sc_bind_method"   # mesh: the bind's method (skin_bind.BIND_METHODS key)
 
 
 def _skin(name):
@@ -131,7 +132,7 @@ def influences(mesh):
 def skinCluster(*args, **kwargs):
     """``skinCluster joint1 joint2 pCylinder1 -tsb`` = Skin > Bind Skin; returns [skinClusterN]. ``-q`` with
     ``-mi`` / ``-omi`` / ``-dr`` / ``-inf`` / ``-wi`` / ``-nw`` / ``-sm`` / ``-bm``; ``-e -mi`` / ``-omi``."""
-    from ..operators import rig_maya, skin_basics, skin_bind
+    from ..operators import rig_maya, skin_basics, skin_bind, skin_influences
     from .cmds_rig_common import find_joint
     f = _Flags("skinCluster", kwargs)
     query = f.get("query", "q", False)
@@ -149,6 +150,10 @@ def skinCluster(*args, **kwargs):
     name = f.get("name", "n")
     rui = f.get("removeUnusedInfluence", "rui", False)
     fnw = f.get("forceNormalizeWeights", "fnw", False)
+    ai = f.get("addInfluence", "ai")
+    ri = f.get("removeInfluence", "ri")
+    wt = f.get("weight", "wt")
+    lw = f.get("lockWeights", "lw", False)
     for long, short in (("constructionHistory", "ch"), ("toSkeletonAndTransforms", "tst"), ("frontOfChain", "foc"),
                         ("heatmapFalloff", "hmf"), ("weightDistribution", "wd"), ("polySmoothness", "ps"),
                         ("smoothWeights", "sw"), ("smoothWeightsMaxIterations", "swi"), ("bindPose", "bp"),
@@ -171,6 +176,17 @@ def skinCluster(*args, **kwargs):
                 mesh[NORMALIZE_PROP] = _NORMALIZE.get(int(nw), "INTERACTIVE")
             if fnw:
                 normalize_all(mesh)
+            if ai is not None:
+                add_influences(mesh, ai, wt, bool(lw), float(dr) if dr is not None else skin_bind.DROPOFF)
+                _shim.select([h[1].name for h in _joint_names("skinCluster", ai)], replace=True)   # Maya 978
+            if ri is not None:
+                remove_influences(mesh, ri)
+            if rui and ai is None and ri is None:
+                for n in skin_influences.unused_influences(mesh):
+                    mesh.vertex_groups.remove(mesh.vertex_groups[n])
+                    mesh[INFLUENCES_PROP] = [x for x in mesh.get(INFLUENCES_PROP, ()) if x != n]
+            mesh.data.update()
+            _shim._view_layer()
             return None
         if mi:
             return int(mesh.get(rig_maya.MAX_INFLUENCES_PROP, 5))
@@ -227,6 +243,7 @@ def skinCluster(*args, **kwargs):
     skinning = _SKIN_METHOD.get(int(sm), 'CLASSIC_LINEAR') if sm is not None else 'CLASSIC_LINEAR'
     order = joints if tsb and joints else [b.name for b in arm.data.bones if only is None or b.name in only]
     _object_mode(context)
+    context.view_layer.update()          # a mesh moved just before the bind: weigh its current world points
     # the command's default maxInfluences is 2 (Maya goldens 115 / 255 / 417: two weights per vertex without -mi);
     # the Bind Skin option box passes its own value (5)
     skin_bind.bind_skin(context, arm, meshes, int(mi) if mi is not None else 2, only,
@@ -239,6 +256,7 @@ def skinCluster(*args, **kwargs):
             if m.vertex_groups.get(j) is None:
                 m.vertex_groups.new(name=j)
         m[INFLUENCES_PROP] = list(order)
+        m[BIND_METHOD_PROP] = bind            # skinPercent -resetToDefault weighs again this way
         md = armature_modifier(m)
         if name:
             md.name = _unique_modifier_name(str(name))
@@ -247,6 +265,85 @@ def skinCluster(*args, **kwargs):
     if joints:
         _shim.select(joints[0])
     return out
+
+
+def _joint_names(cmd, value):
+    from .cmds_rig_common import find_joint
+    out = []
+    for n in ([value] if isinstance(value, str) else list(_flatten([value]))):
+        hit = find_joint(str(n))
+        if hit is None:
+            raise RuntimeError(f"skinCluster: {n} is not a joint")
+        out.append(hit)
+    return out
+
+
+def add_influences(mesh, value, weight=None, lock=False, dropoff=4.0):
+    """``skinCluster -e -addInfluence joint [-weight w] [-lockWeights]`` (Skin > Edit Influences > Add Influence):
+    with -weight the new influence weighs ``w`` on every vertex (the others scaled by 1 - w), else the weights are
+    worked out again by distance with it (the kit's Add Influence). Joints of the skin's skeleton only."""
+    from ..operators import skin_influences
+    from ..operators.skin_cluster import armature_modifier
+    arm = armature_modifier(mesh).object
+    names = []
+    for ob, bone in _joint_names("skinCluster", value):
+        if ob is not arm:
+            raise RuntimeError(f"skinCluster: {bone.name} is not in the skin's skeleton in Maya Workflow Kit")
+        if bone.name in influences(mesh):
+            raise RuntimeError(f"skinCluster: {bone.name} is already an influence of {mesh.name}")
+        names.append(bone.name)
+    if weight is None and not lock:
+        skin_influences.add_influence(mesh, names, False, 0.0, dropoff)
+    else:
+        skin_influences.add_influence(mesh, names, True, float(weight or 0.0), dropoff)
+        if not lock:
+            for n in names:
+                mesh.vertex_groups[n].lock_weight = False
+    for n in names:
+        if mesh.vertex_groups.get(n) is None:
+            mesh.vertex_groups.new(name=n)
+    mesh[INFLUENCES_PROP] = list(mesh.get(INFLUENCES_PROP, ())) + [n for n in names
+                                                                   if n not in mesh.get(INFLUENCES_PROP, ())]
+
+
+def remove_influences(mesh, value):
+    """``skinCluster -e -removeInfluence joint`` (Skin > Edit Influences > Remove Influence): the joint's weights
+    go to the other influences (each vertex normalised again)."""
+    from ..operators import skin_influences
+    names = []
+    for _ob, bone in _joint_names("skinCluster", value):
+        if bone.name not in influences(mesh):
+            raise RuntimeError(f"skinCluster: {bone.name} is not an influence of {mesh.name}")
+        names.append(bone.name)
+    skin_influences.remove_influence(mesh, names)
+    mesh[INFLUENCES_PROP] = [n for n in mesh.get(INFLUENCES_PROP, ()) if n not in names]
+
+
+def reset_default(mesh, ids):
+    """``skinPercent -resetToDefault`` (Skin > Reset Default Weights) on vertices ``ids``: their bind weights again
+    (the bind's method, max influences and dropoff, the skin's influences, the points where the skin binds them)."""
+    import numpy as np
+    from ..operators import rig_maya, skin_bind
+    from ..operators.skin_cluster import armature_modifier
+    arm = armature_modifier(mesh).object
+    infl = [n for n in influences(mesh) if arm.data.bones.get(n) is not None]
+    me = mesh.data
+    co = np.array([tuple(me.vertices[i].co) for i in ids], dtype=np.float64).reshape(-1, 3)
+    mw = np.array(mesh.matrix_world)
+    pts = co @ mw[:3, :3].T + mw[:3, 3]
+    segs = skin_bind.joint_segments(arm, set(infl), bound_children=True)
+    method = mesh.get(BIND_METHOD_PROP, "CLOSEST_HIERARCHY")
+    drop = mesh.get(rig_maya.DROPOFF_PROP)
+    dropoff = float(next(iter(drop.values()))) if drop else skin_bind.DROPOFF
+    names, w = skin_bind.closest_distance_weights(
+        pts, segs, dropoff, int(mesh.get(rig_maya.MAX_INFLUENCES_PROP, 5)),
+        skin_bind.joint_hierarchy(arm, list(segs)) if method == "CLOSEST_HIERARCHY" else None)
+    for row, vi in enumerate(ids):
+        new = {n: 0.0 for n in infl}
+        new.update({n: float(w[row, j]) for j, n in enumerate(names)})
+        _set_weights(mesh, vi, new)
+    mesh.data.update()
+    _shim._view_layer()
 
 
 def normalize_all(mesh, ids=None):
@@ -315,7 +412,8 @@ def _set_weights(mesh, vi, values):
 def skinPercent(*args, **kwargs):
     """``skinPercent skinCluster1 pPlane1.vtx[0] -tv joint2 1`` sets weights (the other influences scaled to fill the
     rest, like Maya with normalization); ``-q -v`` = the weights in influence order (``-t joint`` = that one's),
-    ``-q -t`` = the influences; ``-pruneWeights v`` = Prune Small Weights; ``-resetToDefault`` is refused."""
+    ``-q -t`` = the influences; ``-pruneWeights v`` = Prune Small Weights; ``-resetToDefault`` = Reset Default
+    Weights."""
     f = _Flags("skinPercent", kwargs)
     query = f.get("query", "q", False)
     value = f.get("value", "v", False)
@@ -326,13 +424,14 @@ def skinPercent(*args, **kwargs):
     rel = f.get("relative", "r", False)
     f.get("zeroRemainingInfluences", "zri")
     prw = f.get("pruneWeights", "prw")
-    if f.get("resetToDefault", "rtd") is not None:
-        raise RuntimeError("skinPercent: -resetToDefault is not supported in Maya Workflow Kit")
+    rtd = f.get("resetToDefault", "rtd", False)
     f.done()
     names = list(_flatten(args))
     if len(names) < 1:
         raise RuntimeError("skinPercent: name the skinCluster and the vertices")
     mesh, _md = _skin(names[0])
+    if mesh.mode == 'EDIT':          # a weight tool run in edit mode (Copy / Paste Vertex Weights, Hammer): its weights
+        mesh.update_from_editmode()
     infl = influences(mesh)
     pts = _points("skinPercent", names[1:]) if len(names) > 1 else {mesh: None}
     ids = []
@@ -366,6 +465,10 @@ def skinPercent(*args, **kwargs):
                     sums[i] += w
             return [s / len(ids) for s in sums]
         return None
+    if rtd:
+        reset_default(mesh, sorted(set(ids)))
+        if tv is None and prw is None:
+            return None
     if prw is not None:
         from ..operators.skin_cluster import NORMALIZE_PROP
         prune(mesh, ids, float(prw), mesh.get(NORMALIZE_PROP, "INTERACTIVE") != "NONE")
@@ -395,6 +498,11 @@ def skinPercent(*args, **kwargs):
             if others <= 1e-12 and fixed > 1e-12 and fixed != 1.0:
                 for j in want:
                     new[j] = new[j] / fixed
+        top = max(new.values(), default=0.0)
+        if top > 1.0:
+            # -normalize off with a weight over 1 (post normalization): a vertex group holds 0..1, so the vertex's
+            # weights are scaled down together; their ratios (what post normalization deforms by) are kept
+            new = {n: w / top for n, w in new.items()}
         _set_weights(mesh, vi, new)
     mesh.data.update()
     _shim._view_layer()
@@ -598,7 +706,8 @@ _NL_KINDS = {"bend": 'BEND', "twist": 'TWIST', "squash": 'SQUASH', "flare": 'FLA
 _NL_FLAGS = (("curvature", "cur", "curvature"), ("lowBound", "lb", "low"), ("highBound", "hb", "high"),
              ("endAngle", "ea", "end_angle"), ("factor", "f", "factor"), ("endFlareX", "efx", "end_flare"),
              ("amplitude", "amp", "amplitude"), ("wavelength", "wav", "wavelength"),
-             ("maxRadius", "mxr", "max_radius"))
+             ("maxRadius", "mxr", "max_radius"), ("startFlareX", "sfx", "start_flare_x"),
+             ("startFlareZ", "sfz", "start_flare_z"), ("endFlareZ", "efz", "end_flare_z"), ("curve", "c", "curve"))
 
 
 def _deformer(context, kind, values, targets):
@@ -844,21 +953,37 @@ def ikHandle(*args, **kwargs):
     name = f.get("name", "n")
     weight = f.get("weight", "w", 1.0)
     enable = f.get("solverEnable", "se", True)
+    query = f.get("query", "q", False)
+    edit = f.get("edit", "e", False)
+    dh = f.get("disableHandles", "dh", False)
+    eh = f.get("enableHandles", "eh", False)
+    jl = f.get("jointList", "jl", False)
+    crv = f.get("curve", "c")
+    ccv = f.get("createCurve", "ccv", True)
+    roc = f.get("rootOnCurve", "roc", True)
+    pcv = f.get("parentCurve", "pcv", True)
+    scv = f.get("snapCurve", "snc", False)
+    ns = f.get("numSpans", "ns", 1)
+    f.get("simplifyCurve", "scv")
+    f.get("rootTwistMode", "rtm")
+    f.get("twistType", "tws")
+    f.get("createRootAxis", "cra")
     for long, short in (("priority", "p"), ("sticky", "s"), ("autoPriority", "ap"), ("snapHandleFlagToggle", "shf"),
-                        ("snapHandleToEffector", "snc"), ("positionWeight", "pw"), ("poWeight", "pow"),
-                        ("forceSolver", "fs"), ("connectEffector", "ce"), ("disableHandles", "dh"),
-                        ("enableHandles", "eh"), ("exists", "ex"), ("jointList", "jl"), ("setupForRPsolver", "srp")):
-        v = f.get(long, short)
-        if long in ("query", "edit") and v:
-            raise RuntimeError("ikHandle: -query / -edit are not supported in Maya Workflow Kit")
+                        ("snapHandleToEffector", "see"), ("positionWeight", "pw"), ("poWeight", "pow"),
+                        ("forceSolver", "fs"), ("connectEffector", "ce"), ("exists", "ex"),
+                        ("setupForRPsolver", "srp")):
+        f.get(long, short)
     f.done()
+    if dh or eh or query or edit:
+        given = ("solverEnable" in kwargs or "se" in kwargs)
+        return _ik_handle_edit(args, query, dh, eh, sj, ee, jl, crv, enable if given else None)
     names = [str(n) for n in _flatten(args)]
     if sj is None and ee is None and len(names) == 2:
         sj, ee = names
     if sj is None or ee is None:
         raise RuntimeError("ikHandle: -startJoint and -endEffector are needed in Maya Workflow Kit")
-    if solver not in _SOLVERS:
-        raise RuntimeError(f"ikHandle: solver {solver} is not supported (ikRPsolver, ikSCsolver)")
+    if solver not in _SOLVERS and solver != "ikSplineSolver":
+        raise RuntimeError(f"ikHandle: solver {solver} is not supported (ikRPsolver, ikSCsolver, ikSplineSolver)")
     from ..operators import ik_handle
     from .cmds_rig_common import find_joint
     a, b = find_joint(sj), find_joint(ee)
@@ -866,6 +991,8 @@ def ikHandle(*args, **kwargs):
         raise RuntimeError("ikHandle: the start and end joints must be joints of one skeleton")
     context = _ctx()
     _object_mode(context)
+    if solver == "ikSplineSolver":
+        return _spline_ik(context, a, b, name, crv, bool(ccv), bool(roc), bool(pcv), bool(scv), int(ns))
     handle = ik_handle.create_ik(context, a[0], (a[1].name, 'HEAD'), (b[1].name, 'HEAD'), _SOLVERS[solver],
                                  bool(enable), float(weight))
     if handle is None:
@@ -880,6 +1007,133 @@ def ikHandle(*args, **kwargs):
     _shim._select_only([handle])
     eff = handle.get(ik_handle.EFFECTOR)
     return [handle.name, eff.name if isinstance(eff, bpy.types.Object) else _effector_name()]
+
+
+def _spline_ik(context, a, b, name, crv, create_curve, root_on_curve, parent_curve, snap_curve, spans):
+    """``ikHandle -sol ikSplineSolver`` = Skeleton > Create IK Spline Handle (ik_spline_handle.create_spline_ik):
+    auto curve ``curveN`` (degree 3, -numSpans spans) through the chain, or -curve; returns [handle, effectorN,
+    curveN] (-curve given: [handle, effectorN]) and selects the handle."""
+    from ..operators import ik_handle, ik_spline_handle
+    arm = a[0]
+    curve = None
+    if crv is not None:
+        curve = _shim._object(crv)
+        if curve.type != 'CURVE':
+            raise RuntimeError(f"ikHandle: {curve.name} is not a NURBS curve")
+    elif not create_curve:
+        raise RuntimeError("ikHandle: -createCurve false needs -curve")
+    made = ik_spline_handle.create_spline_ik(context, arm, (a[1].name, 'HEAD'), (b[1].name, 'HEAD'), curve,
+                                            root_on_curve, snap_curve, parent_curve, max(1, spans))
+    if made is None:
+        raise RuntimeError("ikHandle: the end joint must be below the start joint")
+    con, curve_ob = made
+    handle = bpy.data.objects.get(con.name)
+    if handle is not None:
+        # Maya's spline handle sits on the end joint, turned like it (the curve moves it): a Child Of the end
+        # joint's bone from where it is now
+        _shim.new_rotation_mode(handle)
+        context.view_layer.update()
+        follow = handle.constraints.new('CHILD_OF')
+        follow.name = SPLINE_HANDLE_FOLLOW
+        follow.target = arm
+        follow.subtarget = b[1].name
+        follow.inverse_matrix = (arm.matrix_world @ arm.pose.bones[b[1].name].matrix).inverted_safe()
+    if handle is not None and name:
+        _shim.set_name(handle, str(name), shape=False)
+        con.name = handle.name
+        from ..operators import spline_twist
+        rec = handle.get(spline_twist.HANDLE)
+        if rec is not None:
+            handle[spline_twist.HANDLE] = [rec[0], rec[1], con.name]
+    if crv is None:
+        _shim.new_rotation_mode(curve_ob)
+        from ..operators import naming
+        naming.apply_maya_name(curve_ob, "curve")
+    if context.active_object is not None and context.active_object.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    eff = None
+    if handle is not None:
+        ik_bone = next(pb for pb in arm.pose.bones if any(c == con for c in pb.constraints))
+        eff = ik_handle.make_effector(context, arm, ik_bone, (b[1].name, 'HEAD'), handle)
+        _shim._select_only([handle])
+    _shim._view_layer()
+    out = [handle.name if handle is not None else con.name, eff.name if eff is not None else _effector_name()]
+    return out + ([curve_ob.name] if crv is None else [])
+
+
+SPLINE_HANDLE_FOLLOW = "Maya IK Spline handle"     # the spline handle's Child Of (part of the kit's handle)
+
+
+def _handles(args):
+    """IK handle objects named in ``args``, else the selected ones."""
+    from ..operators import ik_handle
+    obs = [_shim._object(n) for n in _flatten(args)] if list(_flatten(args)) else _shim._selection()
+    return [o for o in obs if o.get(ik_handle.NODE_TYPE) == "ikHandle" or ik_handle.ik_constraints_on(o)
+            or _spline_of(o) is not None]
+
+
+def _spline_of(ob):
+    from ..operators import spline_twist
+    return spline_twist.handle_of(ob)
+
+
+def _handle_constraints(h):
+    from ..operators import ik_handle
+    out = list(ik_handle.ik_constraints_on(h))
+    sp = _spline_of(h)
+    if sp is not None:
+        arm, bone, con = sp
+        out.append((arm, arm.pose.bones[bone], con))
+    return out
+
+
+def _ik_handle_edit(args, query, dh, eh, sj, ee, jl, crv, enable):
+    """``ikHandle -e -disableHandles`` / ``-enableHandles`` (Skeleton > Disable / Enable Selected IK Handles: Ik
+    Blend 0 / 1, the joints keep their pose while disabled) and ``ikHandle -q -sj / -ee / -sol / -jl / -c``."""
+    from ..operators import ik_fk
+    hs = _handles(args)
+    if not hs:
+        raise RuntimeError("ikHandle: No handle selected.")
+    if query:
+        h = hs[0]
+        found = _handle_constraints(h)
+        if not found:
+            return None
+        arm, pb, con = found[0]
+        chain = [pb]
+        while len(chain) < (con.chain_count or 255) and chain[-1].parent is not None:
+            chain.append(chain[-1].parent)
+        if sj:
+            return chain[-1].name
+        if ee:
+            eff = h.get("allset_ik_effector")
+            return eff.name if isinstance(eff, bpy.types.Object) else None
+        if jl:
+            return [b.name for b in reversed(chain)]
+        if crv:
+            return con.target.name if con.type == 'SPLINE_IK' and con.target is not None else None
+        if con.type == 'SPLINE_IK':
+            return "ikSplineSolver"
+        return "ikSCsolver" if con.use_rotation or "allset_ik_sc" in h.keys() else "ikRPsolver"
+    for h in hs:
+        from ..operators.ik_fk_control import PRESNAP
+        if eh and PRESNAP in h:          # moved by this script while disabled: Maya hasn't snapped it yet
+            mw = h.matrix_world.copy()
+            mw.translation = Vector(h[PRESNAP])
+            h.matrix_world = mw
+        if PRESNAP in h:
+            del h[PRESNAP]
+        for arm, pb, con in _handle_constraints(h):
+            if dh or eh:
+                if con.type == 'IK':
+                    ik_fk.set_blend(arm, pb, con, 1.0 if eh else 0.0)
+                else:
+                    con.influence = 1.0 if eh else 0.0
+            if enable is not None and not (dh or eh) and con.type == 'IK':
+                con.mute = not bool(enable)
+            arm.update_tag()
+    _shim._view_layer()
+    return None
 
 
 def poleVectorConstraint(*args, **kwargs):
@@ -1051,8 +1305,9 @@ def _get(fn, args, kwargs):
             return PASS
         t = kwargs.get("time", kwargs.get("t"))
         if t is not None:
-            fc = key.animation_data.action.fcurves.find(f'key_blocks["{kb.name}"].value') \
-                if key.animation_data and key.animation_data.action else None
+            from .. import compat
+            path = f'key_blocks["{kb.name}"].value'
+            fc = next((c for c in compat.id_fcurves(key) if c.data_path == path), None)
             if fc is not None:
                 return float(fc.evaluate(float(t)))
         return float(kb.value)

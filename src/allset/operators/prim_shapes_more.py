@@ -36,6 +36,7 @@ the icosahedron (see ``_soccer``).
 import math
 
 from . import prim_shapes as ps
+from .prim_nodes import face_order_edges
 
 Mesh, _a, AXIS = ps.Mesh, ps._a, ps.AXIS
 
@@ -414,7 +415,7 @@ def poly_gear(a):
             if solid and not top:   # Maya swaps the two outline corners' UVs of the bottom triangles (gear_s6_ir0)
                 fu = [fu[0], fu[2], fu[1]]
             uvs.append(fu)
-    return Mesh(verts, faces, uvs, hard_by_angle(verts, faces, GEAR_FACET))
+    return Mesh(verts, faces, uvs, hard_by_angle(verts, faces, GEAR_FACET), face_order_edges(faces))
 
 
 # polyGear hard edges: faces meeting at >= 30 degrees over the whole mesh (30.0 = 6 sides' inner ring hard, 29.04
@@ -593,7 +594,7 @@ def poly_soccer_ball(a):
     verts, faces, uvs = _soccer()
     r = a["radius"]
     verts = [(x * r, y * r, z * r) for x, y, z in verts]
-    return Mesh(orient_z(verts, a), faces, uvs, ())
+    return Mesh(orient_z(verts, a), faces, uvs, (), face_order_edges(faces))
 
 
 POLY = {"polyPipe": poly_pipe, "polyHelix": poly_helix, "polyGear": poly_gear, "polyPrimitiveMisc": poly_soccer_ball}

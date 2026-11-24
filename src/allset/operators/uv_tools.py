@@ -77,7 +77,7 @@ def cut(bm, uv, edges):
         e.seam = True
     groups = islands(bm, uv, [f for f in bm.faces if not f.hide], seams=True)
     owner = {f: i for i, isl in enumerate(groups) for f in isl}
-    moved = set()
+    moved = {}        # (island, vertex) -> UVs already moved there (and where they went)
     split = 0
     centres = {}      # island -> UV centre, taken before its first nudge (each nudge is NUDGE)
     for e in edges:
@@ -91,11 +91,11 @@ def cut(bm, uv, edges):
             centres[side] = uv_centre(groups[side], uv)
         centre = centres[side]
         for v in e.verts:
-            key = (side, v.index)
-            if key in moved:
-                continue
-            moved.add(key)
             c = _uv_at(small, v, uv).copy()
+            # per UV, not per vertex: a seam vertex has two UVs in one shell (a sphere's u = 0 and u = 1)
+            done = moved.setdefault((side, v.index), [])
+            if any(_same(p, c) for p in done):
+                continue
             d = centre - c
             d = d.normalized() * NUDGE if d.length > 1e-9 else Vector((NUDGE, 0.0))
             # the island's loops at v are v's own loops in that island: no scan of the whole island per vertex
@@ -103,6 +103,7 @@ def cut(bm, uv, edges):
             for loop in v.link_loops:
                 if owner.get(loop.face) == side and _same(loop[uv].uv, c):
                     loop[uv].uv = c + d
+            done += [c, c + d]
     return split
 
 

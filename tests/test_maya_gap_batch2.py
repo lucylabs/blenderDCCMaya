@@ -129,7 +129,8 @@ def test_clipboard_copy_paste_clear():
     want = [tuple(src.data.uv_layers.active.data[li].uv) for li in src.data.polygons[0].loop_indices]
     dst = _mesh("dst", faces=2, x=5)
     _select(src)
-    assert _run("Mesh/Clipboard Actions/Copy Attributes") == {'CANCELLED'}   # object selection: refused
+    assert _run("Mesh/Clipboard Actions/Copy Attributes") == {'FINISHED'}    # object selection: its first face
+    assert clip.CLIPBOARD["material"] == "red"
     bpy.ops.object.mode_set(mode='EDIT')
     bm = bmesh.from_edit_mesh(src.data)
     bm.faces.ensure_lookup_table()
@@ -149,7 +150,8 @@ def test_clipboard_copy_paste_clear():
     assert _run("Mesh/Clipboard Actions/Paste Attributes") == {'CANCELLED'}   # nothing selected
     _run("Mesh/Clipboard Actions/Clear Clipboard")
     _select(dst)
-    assert _run("Mesh/Clipboard Actions/Paste Attributes") == {'CANCELLED'}   # empty clipboard
+    assert _run("Mesh/Clipboard Actions/Paste Attributes") == {'FINISHED'}    # empty clipboard: nothing, no error
+    assert dst.material_slots[dst.data.polygons[0].material_index].material == red
 
 
 def test_transfer_attribute_values():

@@ -270,6 +270,8 @@ from . import light_links  # noqa: E402  Lighting/Shading > Make / Break Light /
 classes += light_links.classes
 from . import rig_pins  # noqa: E402  Constrain > Rivet (2027 uvPin locator) / Closest Point (closestPointOnMesh)
 classes += rig_pins.classes
+from . import hypershade_more  # noqa: E402  Delete All by Type > Shading Groups and Materials, Replace Objects
+classes += hypershade_more.classes
 
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(classes)
 

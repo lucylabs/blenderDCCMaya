@@ -289,6 +289,10 @@ def _key_rp_channels(handle, frame):
         return
     if ik_rp.TWIST in handle.keys():
         _key(handle, f'["{ik_rp.TWIST}"]', frame, handle.name)
+    for name in ("offset", "roll"):           # Maya's ikHandle has them on RP handles too (spline-only use), keyed
+        if name not in handle.keys():
+            handle[name] = 0.0
+        _key(handle, f'["{name}"]', frame, handle.name)
     pole = handle.get(ik_rp.POLE_OBJECT)
     if isinstance(pole, bpy.types.Object):
         _key(pole, "location", frame, pole.name)
@@ -320,8 +324,9 @@ def set_ik_fk_key(context, found, frame=None):
             done.append(handle)
         for b in bones:
             _key(b, rotation_path(b), frame, b.name)
-            if rig_maya.PREFERRED_PROP in b.keys():
-                _key(b, f'["{rig_maya.PREFERRED_PROP}"]', frame, b.name, interp='CONSTANT')
+            if rig_maya.PREFERRED_PROP not in b.keys():     # Maya's default preferredAngle 0 0 0, keyed too
+                b[rig_maya.PREFERRED_PROP] = [0.0, 0.0, 0.0]
+            _key(b, f'["{rig_maya.PREFERRED_PROP}"]', frame, b.name, interp='CONSTANT')
         _key(bones[0], "location", frame, bones[0].name)
         arm.update_tag()
     return done

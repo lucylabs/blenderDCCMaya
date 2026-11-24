@@ -465,6 +465,10 @@ def new_curve_data(context, name, patch, k):
         layer = context.view_layer
         prev = layer.objects.active
         layer.objects.active = tmp
+        # edit mode takes every selected surface along (its selected points would be extruded too)
+        others = [o for o in layer.objects if o.select_get()]
+        for o in others:
+            o.select_set(False)
         try:
             bpy.ops.object.mode_set(mode='EDIT')
             for _ in range(rows - 1):
@@ -473,6 +477,8 @@ def new_curve_data(context, name, patch, k):
         finally:
             layer.objects.active = prev
             bpy.data.objects.remove(tmp)
+            for o in others:
+                o.select_set(True)
     _curve_points(cu, patch, k)
     return cu
 

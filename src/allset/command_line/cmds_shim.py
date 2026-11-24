@@ -1269,6 +1269,78 @@ from . import cmds_skinlayer_ops as _skinlayer_ops  # noqa: E402
 globals().update({_n: getattr(_skinlayer_ops, _n) for _n in _skinlayer_ops.__all__})
 __all__ += [_n for _n in _skinlayer_ops.__all__ if _n not in __all__]
 _skinlayer_ops._extend_shim()
+# parity round 4 rig: insertJoint, disconnectJoint, connectJoint, reroot, dagPose, jointDisplayScale,
+# pointOnPolyConstraint, pointCurveConstraint (cmds_rig_ops3.py)
+from . import cmds_rig_ops3 as _rig_ops3  # noqa: E402
+globals().update({_n: getattr(_rig_ops3, _n) for _n in _rig_ops3.__all__})
+__all__ += [_n for _n in _rig_ops3.__all__ if _n not in __all__]
+_rig_ops3._extend_shim()
+# misc commands and flags: deleteAttr, distanceDimension, annotate, color, undoInfo / undo / redo, xform -ztp / -roo,
+# playbackOptions -loop, camera -n (cmds_misc_ops2.py); AFTER_COMMAND: hooks run after each top-level command
+AFTER_COMMAND = []
+_DEPTH = [0]
+from . import cmds_misc_ops2 as _misc_ops2  # noqa: E402
+globals().update({_n: getattr(_misc_ops2, _n) for _n in _misc_ops2.__all__})
+__all__ += [_n for _n in _misc_ops2.__all__ if _n not in __all__]
+_misc_ops2._extend_shim()
+# round 4: polygon primitives / colour sets / Create Polygon / Make Hole / Camera-based / Polygon Edges to Curve
+# (cmds_poly_ops5.py); curve / surface commands: duplicateCurve, hardenPointCurve, curveIntersect,
+# nurbsCurveToBezier, duplicateSurface, attachSurface, detachSurface, closeSurface, bevelPlus (cmds_curve_ops2.py)
+from . import cmds_poly_ops5 as _poly_ops5  # noqa: E402
+from . import cmds_curve_ops2 as _curve_ops2  # noqa: E402
+for _mod in (_poly_ops5, _curve_ops2):
+    globals().update({_n: getattr(_mod, _n) for _n in _mod.__all__})
+    __all__ += [_n for _n in _mod.__all__ if _n not in __all__]
+    _mod._extend_shim()
+del _mod
+# Hypershade Edit: duplicate of materials / shading nodes, Delete Unused, Delete All Materials (cmds_hypershade_ops.py)
+from . import cmds_hypershade_ops as _hypershade_ops  # noqa: E402
+_hypershade_ops._extend_shim()
+# batch-9 rig: joint labelling / Set Rest Position runtime commands, controller, character subcharacter sets
+# (wraps cmds_anim_ops2.character), constraint rest attributes (cmds_rig_ops4.py)
+from . import cmds_rig_ops4 as _rig_ops4  # noqa: E402
+_rig_ops4._extend_shim()
+globals().update({_n: getattr(_rig_ops4, _n) for _n in _rig_ops4.__all__})
+__all__ += [_n for _n in _rig_ops4.__all__ if _n not in __all__]
+# batch-9 Graph Editor: rotationInterpolation, HoldCurrentKeys; filterCurve's resample / keyReducer / keySync /
+# gaussian / butterworth / peakRemover (cmds_graph_ops.py)
+from . import cmds_graph_ops as _graph_ops  # noqa: E402
+_graph_ops._extend_shim()
+globals().update({_n: getattr(_graph_ops, _n) for _n in _graph_ops.__all__})
+__all__ += [_n for _n in _graph_ops.__all__ if _n not in __all__]
+# batch-8/9 UV: polyMapDel, polyMergeUV, polyMapSew, polyContourProjection, polyForceUV, SplitUV,
+# CreateUVShellAlongBorder (cmds_uv_ops2.py)
+from . import cmds_uv_ops2 as _uv_ops2  # noqa: E402
+globals().update({_n: getattr(_uv_ops2, _n) for _n in _uv_ops2.__all__})
+__all__ += [_n for _n in _uv_ops2.__all__ if _n not in __all__]
+# Bezier anchors: bezierAnchorPreset, bezierAnchorState (cmds_curve_ops3.py)
+from . import cmds_curve_ops3 as _curve_ops3  # noqa: E402
+globals().update({_n: getattr(_curve_ops3, _n) for _n in _curve_ops3.__all__})
+__all__ += [_n for _n in _curve_ops3.__all__ if _n not in __all__]
+# Graph Editor key selection (selectKey), buffer curves (bufferCurve), Trax clips (clip) (cmds_key_ops2.py)
+from . import cmds_key_ops2 as _key_ops2  # noqa: E402
+_key_ops2._extend_shim()
+globals().update({_n: getattr(_key_ops2, _n) for _n in _key_ops2.__all__})
+__all__ += [_n for _n in _key_ops2.__all__ if _n not in __all__]
+
+# rig follow-ups of parity batch 10: aliasAttr, blendShape -flipTarget / -mirrorTarget, sculptTarget (cmds_rig_ops5.py)
+from . import cmds_rig_ops5 as _rig_ops5  # noqa: E402
+_rig_ops5._extend_shim()
+globals().update({_n: getattr(_rig_ops5, _n) for _n in _rig_ops5.__all__})
+__all__ += [_n for _n in _rig_ops5.__all__ if _n not in __all__]
+
+# Edit Mesh runtime commands on the selection: SmartExtrude (cmds_poly_ops6.py)
+from . import cmds_poly_ops6 as _poly_ops6  # noqa: E402
+globals().update({_n: getattr(_poly_ops6, _n) for _n in _poly_ops6.__all__})
+__all__ += [_n for _n in _poly_ops6.__all__ if _n not in __all__]
+
+# batch-10 UV Editor runtime commands (Gather / Distribute / Linear Align / Map Border / Straighten Shell / Cycle /
+# Stitch Together / Create Shell (Grid) / Copy / Paste ...) and polyCopyUV (cmds_uv_ops3.py)
+from . import cmds_uv_ops3 as _uv_ops3  # noqa: E402
+globals().update({_n: getattr(_uv_ops3, _n) for _n in _uv_ops3.__all__})
+__all__ += [_n for _n in _uv_ops3.__all__ if _n not in __all__]
+# MEL procedures (not runtime commands) the shim has as commands: maya.mel.eval may run them bare
+MEL_PROCS = tuple(globals().get("MEL_PROCS", ())) + _uv_ops3.MEL_PROCS
 
 
 def _guarded(fn):
@@ -1282,10 +1354,19 @@ def _guarded(fn):
             r = cmds_rig.intercept(fn.__name__, fn, args, kwargs)
             return fn(*args, **kwargs) if r is cmds_rig.PASS else r
         win = script_window()
-        if win is None:
-            return run()
-        with bpy.context.temp_override(window=win, screen=win.screen):
-            return run()
+        _DEPTH[0] += 1
+        try:
+            if win is None:
+                result = run()
+            else:
+                with bpy.context.temp_override(window=win, screen=win.screen):
+                    result = run()
+        finally:
+            _DEPTH[0] -= 1
+        if not _DEPTH[0]:
+            for hook in AFTER_COMMAND:
+                hook(fn.__name__, kwargs)
+        return result
     return command
 
 

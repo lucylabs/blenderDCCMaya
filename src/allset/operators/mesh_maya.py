@@ -94,6 +94,9 @@ def combine(context, objects, node=None):
     context.view_layer.update()
     freeze.center_pivot(context, [ob])
     _maya_rename(ob, base, sources)
+    if not node:                 # no history: nothing (polyCube1 & co.) carried over from the first input
+        from . import history
+        history.delete_history(context, [ob])
     if kept:
         from . import prim_history
         inputs = keep_as_inputs(context, *zip(*kept))
@@ -236,9 +239,10 @@ def mirror_plane(ob, axis, position, offset, direction):
     return p, d
 
 
-def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
+def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5, bridge=False):
     """Mirror ``bm`` (world space) across the plane (p, normal d), Maya Mirror semantics:
-    Cut removes the receiving side first; the copy is merged at the border when ``merge``.
+    Cut removes the receiving side first; the copy is merged at the border when ``merge``, or (``bridge``, Maya's
+    Bridge border edges) each open border edge is joined to its copy by a new face.
     Returns the copy's geometry as a new bmesh when not ``combine`` (``bm`` is left as the original)."""
     if cut:
         geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
@@ -252,6 +256,11 @@ def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
     bm.edges.index_update()
     old_edges = list(bm.edges)
     old_faces = set(bm.faces)
+    bridge = bridge and not merge
+    border_edges = [e for e in bm.edges if e.is_boundary] if bridge else []
+    bm.faces.index_update()
+    old_order = sorted(old_faces, key=lambda f: f.index)
+    old_verts = list(bm.verts)
     dup = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])
     verts = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMVert)]
     faces = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
@@ -260,6 +269,8 @@ def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
     if merge:
         border = [v for v in bm.verts if abs((v.co - p).dot(d)) <= threshold * 2]
         bmesh.ops.remove_doubles(bm, verts=border, dist=threshold)
+    elif border_edges:
+        _bridge_border(bm, border_edges, dup["vert_map"], threshold)
     # Maya polyMirror ids: the original's edges first; the copy's new edges as its faces (in order) meet them, each
     # face walked against its (mirrored) winding from its first corner
     ekey = {e: i for i, e in enumerate(e for e in old_edges if e.is_valid)}
@@ -271,8 +282,46 @@ def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
             if e not in ekey:
                 ekey[e] = len(ekey)
     from . import maya_ids
-    maya_ids.reorder(bm, None, ekey, None)
+    vkey = fkey = None
+    if bridge:       # Maya's Bridge border edges numbers the copy's vertices along the original faces' winding and
+        vmap, fmap = dup["vert_map"], dup["face_map"]      # lists the copy's faces before the original's
+        vkey = {v: i for i, v in enumerate(v for v in old_verts if v.is_valid)}
+        fkey = {}
+        for f in old_order:
+            if not f.is_valid:
+                continue
+            for v in f.verts:
+                c = vmap.get(v)
+                if c is not None and c.is_valid and c not in vkey:
+                    vkey[c] = len(vkey)
+            c = fmap.get(f)
+            if c is not None and c.is_valid:
+                fkey[c] = len(fkey)
+        for f in old_order:
+            if f.is_valid:
+                fkey[f] = len(fkey)
+    maya_ids.reorder(bm, vkey, ekey, fkey)
     return None
+
+
+def _bridge_border(bm, edges, vmap, threshold):
+    """Maya Mirror's Bridge border edges: a face from each original border edge (a, b) to its mirrored copy, wound
+    with the original face (b, a, a', b'); an end on the plane is shared (a triangle), both ends: no face."""
+    weld = {}
+    for e in edges:
+        for v in e.verts:
+            c = vmap.get(v)
+            if c is not None and (c.co - v.co).length <= threshold:
+                weld[c] = v
+    for e in edges:
+        lp = e.link_loops[0]
+        a, b = lp.vert, lp.link_loop_next.vert
+        ring = [b, a, weld.get(vmap[a], vmap[a]), weld.get(vmap[b], vmap[b])]
+        ring = [v for i, v in enumerate(ring) if v not in ring[:i]]
+        if len(ring) >= 3 and bm.faces.get(ring) is None:
+            bm.faces.new(ring)
+    if weld:
+        bmesh.ops.weld_verts(bm, targetmap=weld)
 
 
 def _outer(d):
@@ -303,6 +352,8 @@ class ALLSET_OT_mirror(bpy.types.Operator):
                                    ('NEGATIVE', "-", "The copy goes to the - side")))
     combine: BoolProperty(name="Combine with Original", default=True)
     merge: BoolProperty(name="Merge border vertices", default=True)
+    bridge: BoolProperty(name="Bridge border edges", description="With Merge border vertices off: join each open "
+                         "border edge to its copy with a new face (Maya's Border Type Bridge)", default=False)
     auto_threshold: BoolProperty(name="Automatic", default=True)
     threshold: FloatProperty(name="Merge Threshold", description="Custom threshold (Maya units)",
                              default=0.001, min=0.0, precision=4)
@@ -332,6 +383,9 @@ class ALLSET_OT_mirror(bpy.types.Operator):
         sub = col.column()
         sub.active = self.combine
         sub.prop(self, "merge")
+        row = sub.row()
+        row.active = not self.merge
+        row.prop(self, "bridge")
         sub.prop(self, "auto_threshold")
         row = sub.row()
         row.active = not self.auto_threshold
@@ -347,7 +401,7 @@ class ALLSET_OT_mirror(bpy.types.Operator):
             bm = bmesh.new()
             bm.from_mesh(ob.data)
             bmesh.ops.transform(bm, matrix=mw, verts=bm.verts[:])
-            copy = mirror_bmesh(bm, p, d, self.cut, self.combine, self.merge, threshold)
+            copy = mirror_bmesh(bm, p, d, self.cut, self.combine, self.merge, threshold, self.bridge)
             inv = mw.inverted_safe()
             if ob.data.users > 1:
                 ob.data = ob.data.copy()

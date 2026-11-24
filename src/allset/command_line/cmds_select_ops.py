@@ -18,6 +18,8 @@
 
 Maya's rules come from its documentation and the parity goldens (parity/scenarios 130-148)."""
 
+import re
+
 import bmesh
 import bpy
 
@@ -197,11 +199,48 @@ def current_mode():
         bpy.context.scene.tool_settings.mesh_select_mode[2] else 'VERT')
 
 
+def _uv_mode():
+    """The kit's Maya UV component (UV Sync Selection off, every face shown): the selection is UVs."""
+    from ..operators import uv_components
+    return uv_components.in_uv_mode(bpy.context.scene)
+
+
+def _leave_uv_mode():
+    """A vertex / edge / face pick ends the kit's UV component mode (UV Sync Selection back on)."""
+    from ..operators import uv_components
+    if _uv_mode():
+        uv_components.forget_mesh_selection()
+        uv_components._UV_MODE.discard(bpy.context.scene.as_pointer())
+        bpy.context.scene.tool_settings.use_uv_select_sync = True
+
+
+def _uv_points(bm):
+    from ..operators import uv_modify
+    uv = bm.loops.layers.uv.active
+    if uv is None:
+        return None, [], {}
+    pts, where = uv_modify.all_points(bm, uv)
+    return uv, pts, where
+
+
 def selected_components():
-    """[(object, kind, ids)] of the component selection (meshes in Edit Mode, the select mode's type)."""
+    """[(object, kind, ids)] of the component selection (meshes in Edit Mode, the select mode's type; Maya UV ids
+    in the kit's UV component mode)."""
     obs = _edit_objects()
     if not obs:
         return []
+    if _uv_mode():
+        from ..operators import uv_modify
+        order = selection_in_order(_ORIG["_selection"])
+        obs.sort(key=lambda o: order.index(o) if o in order else len(order))
+        out = []
+        for ob in obs:
+            with _Bm(ob) as bm:
+                uv, pts, _where = _uv_points(bm)
+                ids = uv_modify.selected_ids(bm, uv, False, pts) if uv is not None else []
+            if ids:
+                out.append((ob, "map", ids))
+        return out
     mode = current_mode()
     kind = _KIND_OF[mode]
     order = selection_in_order(_ORIG["_selection"])
@@ -219,6 +258,10 @@ def select_components(items, how="replace"):
     """Make ``items`` [(object, kind, ids or None)] the component selection (``how``: replace / add / deselect /
     toggle). Vertices / edges / faces only (Maya's UVs are a UV Editor selection)."""
     kinds = {k for _o, k, _i in items}
+    if "map" in kinds:
+        if kinds != {"map"}:
+            raise RuntimeError("select: UVs can't be selected together with vertices / edges / faces")
+        return _select_uvs(items, how)
     if kinds - set(_MODE_OF):
         raise RuntimeError(f"select: components of type {sorted(kinds - set(_MODE_OF))} are not supported")
     for ob, k, ids in items:           # check before the mode changes
@@ -234,9 +277,10 @@ def select_components(items, how="replace"):
     for ob, _k, _i in items:
         if ob not in obs:
             obs.append(ob)
-    keep = how != "replace" and bpy.context.mode == 'EDIT_MESH'
+    keep = how != "replace" and bpy.context.mode == 'EDIT_MESH' and not _uv_mode()
     if keep:
         obs = [o for o in _edit_objects() if o not in obs] + obs
+    _leave_uv_mode()
     _enter_edit(obs, mode)
     for ob in obs:
         with _Bm(ob, write=True) as bm:
@@ -255,6 +299,206 @@ def select_components(items, how="replace"):
                     el.select_set(state)
             bm.select_flush_mode()
     _remember(obs)
+
+
+def _select_uvs(items, how):
+    """Maya UV components (``pPlane1.map[6]``): the kit's UV component mode (``uv_components.set_component('UV')``:
+    UV Sync Selection off, every face shown) with those UVs (all their face corners) picked."""
+    from .. import compat
+    from ..operators import uv_components
+    for ob, _k, ids in items:
+        if ob.type != 'MESH':
+            raise RuntimeError(f"select: {ob.name} is not a mesh: its UVs are not supported")
+        if ob.data.uv_layers.active is None:
+            raise RuntimeError(f"select: {ob.name} has no UVs")
+        n = _count(ob, "map")
+        bad = [i for i in (ids or ()) if not 0 <= i < n]
+        if bad:
+            raise RuntimeError(f"select: {ob.name}.map[{bad[0]}] does not exist")
+    obs = []
+    for ob, _k, _i in items:
+        if ob not in obs:
+            obs.append(ob)
+    keep = how != "replace" and bpy.context.mode == 'EDIT_MESH' and _uv_mode()
+    if keep:
+        obs = [o for o in _edit_objects() if o not in obs] + obs
+    _enter_edit(obs, 'VERT')
+    if not keep:
+        if not _uv_mode():
+            uv_components.remember_mesh_selection(bpy.context)
+        uv_components.set_component(bpy.context, 'UV')       # (selects every face: the UV picks are set after)
+    for ob in obs:
+        with _Bm(ob, write=True) as bm:
+            uv, pts, _where = _uv_points(bm)
+            if uv is None:
+                continue
+            if not keep:
+                for f in bm.faces:
+                    for lp in f.loops:
+                        compat.set_uv_vert_selected(lp, uv, False)
+            for o, _k, ids in items:
+                if o is not ob:
+                    continue
+                for i in (range(len(pts)) if ids is None else sorted(set(ids))):
+                    state = (not compat.uv_vert_selected(pts[i][0], uv)) if how == "toggle" else how != "deselect"
+                    for lp in pts[i]:
+                        compat.set_uv_vert_selected(lp, uv, state)
+            for f in bm.faces:
+                for lp in f.loops:
+                    compat.set_uv_edge_selected(lp, uv, compat.uv_vert_selected(lp, uv) and
+                                                compat.uv_vert_selected(lp.link_loop_next, uv))
+                f.uv_select = all(compat.uv_vert_selected(lp, uv) for lp in f.loops)
+    _remember(obs)
+
+
+# --- NURBS CVs ------------------------------------------------------------------------------------------------------
+# ``crv.cv[3]``, ``crv.cv[0:4]``, ``srf.cv[1:5][1:5]``, ``srf.cv[*][0]``: the CVs picked in edit mode of the curves /
+# surfaces (operators/nurbs_select.py: a surface spline's point j * nu + i = Maya cv[i][j]). NURBS splines; a curve the
+# kit wrote as Bezier points has no CV numbering here.
+
+_CV = re.compile(r"^(.+)\.(?:cv|controlPoints)\[(\*|\d+)(?::(\d+))?\](?:\[(\*|\d+)(?::(\d+))?\])?$")
+_CURVE_MODES = ('EDIT_CURVE', 'EDIT_SURFACE')
+
+
+def _cv_match(name):
+    """(object, (i range or None), (j range or None)) of a NURBS curve / surface CV name, else None."""
+    if not isinstance(name, str):
+        return None
+    m = _CV.match(name.rsplit("|", 1)[-1])
+    if m is None:
+        return None
+    try:
+        ob = _shim._object(m.group(1))
+    except (ValueError, RuntimeError):
+        return None
+    if ob.type not in ('CURVE', 'SURFACE'):
+        return None
+
+    def rng(a, b):
+        if a is None or a == "*":
+            return None
+        return range(int(a), int(b if b is not None else a) + 1)
+    return ob, rng(m.group(2), m.group(3)), rng(m.group(4), m.group(5))
+
+
+_BEZIER_PROP = "allset_bezier_curve"      # cmds_curve_ops.BEZIER_PROP: a Maya bezierCurve (curve -bezier)
+
+
+def _is_bezier(ob):
+    """A Maya bezierCurve the kit keeps as one Blender Bezier spline: cv[3k] = anchor k, cv[3k + 1] its out
+    tangent (right handle), cv[3k - 1] its in tangent (left handle)."""
+    sp = ob.data.splines[0] if ob.type == 'CURVE' and ob.data.splines else None
+    return sp is not None and sp.type == 'BEZIER' and bool(ob.data.get(_BEZIER_PROP))
+
+
+def _nurbs_spline(ob):
+    sp = ob.data.splines[0] if ob.data.splines else None
+    if sp is None or (sp.type == 'BEZIER' and not _is_bezier(ob)):
+        raise RuntimeError(f"select: {ob.name}'s CVs are not supported (no NURBS spline)")
+    return sp
+
+
+def _bezier_flags(bps, cv):
+    """(bezier point, flag attribute) of Maya bezierCurve CV ``cv``."""
+    k, r = divmod(cv, 3)
+    if r == 0:
+        return bps[k], "select_control_point"
+    if r == 1:
+        return bps[k], "select_right_handle"
+    return bps[k + 1], "select_left_handle"
+
+
+def _cv_indices(ob, ir, jr):
+    """Point indices of the CVs ``ir`` x ``jr`` (None = all) of ``ob``'s spline (a bezierCurve: Maya CV ids)."""
+    sp = _nurbs_spline(ob)
+    if ob.type == 'CURVE':
+        n = len(sp.points) if sp.type != 'BEZIER' else 3 * len(sp.bezier_points) - 2
+        ids = list(range(n)) if ir is None else list(ir)
+        if any(not 0 <= i < n for i in ids):
+            raise RuntimeError(f"select: {ob.name}.cv[{ids[-1]}] does not exist")
+        return ids
+    nu, nv = sp.point_count_u, max(sp.point_count_v, 1)
+    us = list(range(nu)) if ir is None else list(ir)
+    vs = list(range(nv)) if jr is None else list(jr)
+    if any(not 0 <= i < nu for i in us) or any(not 0 <= j < nv for j in vs):
+        raise RuntimeError(f"select: {ob.name}.cv[{us[-1]}][{vs[-1]}] does not exist")
+    return [j * nu + i for i in us for j in vs]
+
+
+def _select_cvs(names, how):
+    picks = {}
+    for n in names:
+        ob, ir, jr = _cv_match(n)
+        picks.setdefault(ob, []).extend(_cv_indices(ob, ir, jr))
+    obs = list(picks)
+    if len({o.type for o in obs}) > 1:
+        raise RuntimeError("select: Blender edits curves and surfaces one type at a time: pick CVs of one type")
+    context = bpy.context
+    keep = how != "replace" and context.mode in _CURVE_MODES and all(o.mode == 'EDIT' for o in obs) and \
+        context.view_layer.objects.active is not None and context.view_layer.objects.active.type == obs[0].type
+    if not keep:
+        _object_mode()
+        _set_objects(obs)
+        for ob in obs:
+            for sp in ob.data.splines:
+                for p in _nurbs_points(sp):
+                    p.select = False
+                if sp.type == 'BEZIER':
+                    for bp in sp.bezier_points:
+                        bp.select_control_point = bp.select_left_handle = bp.select_right_handle = False
+    for ob, ids in picks.items():
+        sp = _nurbs_spline(ob)
+        for i in ids:
+            if sp.type == 'BEZIER':
+                bp, attr = _bezier_flags(sp.bezier_points, i)
+                setattr(bp, attr, (not getattr(bp, attr)) if how == "toggle" else how != "deselect")
+                continue
+            pts = sp.points
+            pts[i].select = (not pts[i].select) if how == "toggle" else how != "deselect"
+    if not keep:
+        bpy.ops.object.mode_set(mode='EDIT')
+    _remember(obs)
+
+
+def _nurbs_points(sp):
+    return sp.points if sp.type != 'BEZIER' else ()
+
+
+def selected_cvs(flat):
+    """Maya names of the CVs picked on the curves / surfaces in edit mode (``ls -sl``)."""
+    from .cmds_poly import compact_components
+    out = []
+    obs = [o for o in bpy.context.view_layer.objects if o is not None and o.mode == 'EDIT'
+           and o.type in ('CURVE', 'SURFACE') and o.select_get()]
+    order = selection_in_order(_ORIG["_selection"])
+    obs.sort(key=lambda o: order.index(o) if o in order else len(order))
+    for ob in obs:
+        sp = ob.data.splines[0] if ob.data.splines else None
+        if sp is None or (sp.type == 'BEZIER' and not _is_bezier(ob)):
+            continue
+        if sp.type == 'BEZIER':
+            bps = sp.bezier_points
+            n = 3 * len(bps) - 2
+            ids = [i for i in range(n) if getattr(*_bezier_flags(bps, i))]
+        else:
+            ids = [k for k, p in enumerate(sp.points) if p.select]
+        if not ids:
+            continue
+        if ob.type == 'CURVE':
+            out += names_of(ob.name, "cv", ids, flat)
+            continue
+        nu = sp.point_count_u
+        by_u = {}
+        for k in ids:
+            by_u.setdefault(k % nu, []).append(k // nu)
+        for i in sorted(by_u):
+            js = sorted(by_u[i])
+            if flat:
+                out += [f"{ob.name}.cv[{i}][{j}]" for j in js]
+            else:
+                out += [n.replace(f"{ob.name}.cv[", f"{ob.name}.cv[{i}][", 1)
+                        for n in compact_components(ob.name, "cv", js)]
+    return out
 
 
 # --- select ---------------------------------------------------------------------------------------------------------
@@ -292,6 +536,38 @@ def _all_nodes():
     return nodes, obs
 
 
+def _select_character_nodes(names, how):
+    """``select charA charB``: character set nodes (Key > Select Character Set Node, operators/character_sets.py
+    picks); the objects are deselected like Maya's one selection. False when a name isn't a character set."""
+    from ..operators import character_sets as cs
+    scene = bpy.context.scene
+    if bpy.data.objects.get(str(names[0])) is not None or \
+            not all(cs.find(scene, str(n)) is not None for n in names):
+        return False
+    wm = bpy.context.window_manager
+    old = [n for n in getattr(wm, cs.PICKED, "").split(",") if n]
+    new = [str(n) for n in names]
+    if how == "replace":
+        _object_mode()
+        _ORIG["select"](clear=True)
+        picked = new
+    elif how == "deselect":
+        picked = [n for n in old if n not in new]
+    elif how == "toggle":
+        picked = [n for n in old if n not in new] + [n for n in new if n not in old]
+    else:
+        picked = old + [n for n in new if n not in old]
+    setattr(wm, cs.PICKED, ",".join(picked))
+    return True
+
+
+def _drop_character_nodes():
+    from ..operators import character_sets as cs
+    wm = bpy.context.window_manager
+    if getattr(wm, cs.PICKED, ""):
+        setattr(wm, cs.PICKED, "")
+
+
 def select(*args, **kwargs):
     """Maya ``select``: objects, components, -all, -hi, -add / -af / -tgl / -d / -r / -cl / -ne."""
     kw = dict(kwargs)
@@ -315,6 +591,19 @@ def select(*args, **kwargs):
     if add_first:
         kw["add"] = True
     how = "deselect" if deselect else "toggle" if toggle else "add" if add else "replace"
+    if names and not clear and _select_character_nodes(names, how):
+        return None
+    if clear or how == "replace":
+        _drop_character_nodes()
+    cvs = [n for n in names if _cv_match(n) is not None]
+    if cvs and not clear:
+        rest = [n for n in names if n not in cvs]
+        if rest:
+            _object_mode()
+            _ORIG["select"](*rest, **_plain_flags(how))
+            how = "add" if how == "replace" else how
+        _select_cvs(cvs, how)
+        return None
     parts = [n for n in names if is_component(str(n))]
     if parts and not clear:
         rest = [n for n in names if n not in parts]
@@ -333,7 +622,7 @@ def select(*args, **kwargs):
         _remember(obs, front=nodes)
         return None
     before = selection_in_order(_ORIG["_selection"]) if bpy.context.mode == 'OBJECT' else []
-    if bpy.context.mode == 'EDIT_MESH':
+    if bpy.context.mode in ('EDIT_MESH',) + _CURVE_MODES:      # picking objects leaves component selection
         _object_mode()
         before = []
     if hi and names:
@@ -349,14 +638,16 @@ def select(*args, **kwargs):
         order += [o for o in obs if o in after and o not in order]
         _remember(order, shapes=[s for s in shapes if s in after])
         return None
+    kept_before = kept_hidden()
     result = _ORIG["select"](*args, **kw)
-    after = set(_ORIG["_selection"]())
     picked = []
     for n in names:
         try:
             picked += [o for _k, o in _shim._match(n)]
         except (ValueError, RuntimeError):
             continue
+    _keep_hidden(kept_before, picked, "replace" if clear or not names else how)
+    after = set(_ORIG["_selection"]()) | set(kept_hidden())
     if how == "replace" or clear or not names:
         order = [o for o in picked if o in after]
     else:
@@ -372,6 +663,38 @@ def select(*args, **kwargs):
         bpy.context.view_layer.objects.active = seen[-1]
     _remember(seen)
     return result
+
+
+def kept_hidden():
+    """Hidden objects still in Maya's selection list (Blender can't select a hidden object: the kit keeps them like
+    Toggle Visibility's, ``visibility.KEPT`` signed with the visible selection)."""
+    from ..operators import visibility
+    vl = bpy.context.view_layer
+    sig = visibility._signature(vl)
+    return [o for o in vl.objects if o is not None and o.hide_viewport and visibility._kept(o, sig)]
+
+
+def _keep_hidden(before, picked, how):
+    """After ``select``: the hidden objects it picked join (``-d`` leave, ``-tgl`` flip) the kept selection; a
+    replacing select drops the others. Every kept one is signed with the new visible selection."""
+    from ..operators import visibility
+    keep = [] if how == "replace" else list(before)
+    for o in picked:
+        if not o.hide_viewport:
+            continue
+        if how == "deselect" or (how == "toggle" and o in keep):
+            keep = [k for k in keep if k is not o]
+        elif o not in keep:
+            keep.append(o)
+    vl = bpy.context.view_layer
+    sig = visibility._signature(vl)
+    for o in vl.objects:
+        if o is None:
+            continue
+        if o in keep:
+            o[visibility.KEPT] = sig
+        elif visibility.KEPT in o and o.hide_viewport:
+            del o[visibility.KEPT]
 
 
 def _plain_flags(how):
@@ -425,6 +748,12 @@ def ls(*args, **kwargs):
             else:
                 out += [x for x in (_ORIG["ls"](n, **kw) or []) if x not in out]
         return out
+    if sl and not names and bpy.context.mode in _CURVE_MODES and not kw.get("type", kw.get("typ")):
+        cvs = selected_cvs(flat)
+        if cvs and objects_only:
+            return list(dict.fromkeys(_shim.shape_of(_shim._object(n.split(".")[0])) for n in cvs))
+        if cvs:
+            return cvs
     if sl and not names and bpy.context.mode == 'EDIT_MESH':
         comps = selected_components()
         out = []
@@ -435,7 +764,8 @@ def ls(*args, **kwargs):
                     out.append(sh)
             else:
                 out += names_of(ob.name, kind, ids, flat)
-        return out
+        from .cmds_nodes import extra_selection        # nodes selected beside the components (polySmartExtrude1)
+        return out + [n for n in extra_selection() if n not in out]
     out = _ORIG["ls"](*args, **kw) or []
     typ = kw.get("type", kw.get("typ"))
     types = list(typ) if isinstance(typ, (list, tuple)) else [typ] if typ else []
@@ -792,7 +1122,13 @@ def _extend_shim():
     base = _ORIG["_selection"]
 
     def _selection():
-        return selection_in_order(base)
+        sel = selection_in_order(base)
+        kept = [o for o in kept_hidden() if o not in sel]
+        if not kept:
+            return sel
+        pos = {uid: i for i, uid in enumerate(_STATE["order"])}
+        both = sel + kept
+        return sorted(both, key=lambda o: (pos.get(o.session_uid, len(pos) + both.index(o))))
 
     for fn, old in ((select, _ORIG["select"]), (ls, _ORIG["ls"])):
         fn.__wrapped__ = old

@@ -316,7 +316,7 @@ def polyUVSet(*args, **kwargs):
                 if old in _empty_sets(me):
                     _set_empty(me, old, False)
                     _set_empty(me, layer.name, True)
-                out = [layer.name]
+                out = None             # Maya's -rename returns nothing
             elif delete:
                 layer = _uv_layer(ob, uvset)
                 if len(me.uv_layers) < 2:

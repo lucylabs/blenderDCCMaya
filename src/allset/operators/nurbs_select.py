@@ -187,4 +187,52 @@ class ALLSET_OT_select_cv_boundary(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = (ALLSET_OT_nurbs_component, ALLSET_OT_select_surface_border, ALLSET_OT_select_cv_boundary)
+def select_curve_cvs(context, targets, which):
+    """Maya Select > All CVs / First CV / Last CV (SelectCurveCVsAll / First / Last): those CVs of every curve
+    (``which`` 'ALL' / 'FIRST' / 'LAST'; All CVs also picks a surface's), in edit mode of the curves."""
+    kind = 'SURFACE' if which == 'ALL' and targets and all(o.type == 'SURFACE' for o in targets) else 'CURVE'
+    chosen = [o for o in targets if o.type == kind]
+    _object_mode(context)
+
+    def pick(sp):
+        n = len(_points(sp))
+        if not n:
+            return set()
+        return set(range(n)) if which == 'ALL' else {0} if which == 'FIRST' else {n - 1}
+    for ob in chosen:
+        _set_selection(ob, pick)
+        for sp in ob.data.splines:
+            if sp.type == 'BEZIER' and sp.bezier_points:
+                pts = list(sp.bezier_points)
+                for bp in (pts if which == 'ALL' else pts[:1] if which == 'FIRST' else pts[-1:]):
+                    bp.select_control_point = True
+    _edit(context, chosen)
+    return chosen
+
+
+CV_PICKS = (('ALL', "All CVs", "Every CV of the selected curves"),
+            ('FIRST', "First CV", "The first CV of each selected curve"),
+            ('LAST', "Last CV", "The last CV of each selected curve"))
+
+
+class ALLSET_OT_select_curve_cvs(bpy.types.Operator):
+    """Select CVs of the selected curves (Maya Select > All CVs / First CV / Last CV)"""
+    bl_idname = "allset.select_curve_cvs"
+    bl_label = "Select CVs"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    which: bpy.props.EnumProperty(items=CV_PICKS, name="CVs", options={'SKIP_SAVE'})
+
+    @classmethod
+    def poll(cls, context):
+        return bool(_targets(context))
+
+    def execute(self, context):
+        if not select_curve_cvs(context, _targets(context), self.which):
+            self.report({'WARNING'}, "Select a NURBS curve.")
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+classes = (ALLSET_OT_nurbs_component, ALLSET_OT_select_surface_border, ALLSET_OT_select_cv_boundary,
+           ALLSET_OT_select_curve_cvs)

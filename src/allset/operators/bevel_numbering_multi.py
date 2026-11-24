@@ -23,8 +23,11 @@ three edges at a corner (Mitering Patch / Uniform) and every edge of a cube.
   chain ends: old edges whose first vertex is a chain end come after the other old edges, per end ordered by their new
   vertex; a bevelled edge with a chain end at both ends then gives its long edge in the old face going s -> t; every
   other edge as the faces meet it.
-- Not renumbered (Blender's order kept): Chamfer off at a vertex with two or more bevelled edges (Maya's strips there
-  follow no order found yet), corners whose new vertices don't form one ring or path, border vertices.
+- Chamfer off at a vertex with two or more bevelled edges: vertices as above (Maya 2027: 455 / 695 match); Maya's
+  face order there is not found yet (the four top edges of a cube: the strip of the edge whose miter chains it owns
+  at both ends comes before the old faces, the others after them, and a strip owning only its far end's chain runs
+  each half from its outer end to the corner), so faces and edges there follow the rules above.
+- Not renumbered (Blender's order kept): corners whose new vertices don't form one ring or path, border vertices.
 """
 
 from .bevel_numbering import _face_between, restart_face, vertex_edges
@@ -48,8 +51,6 @@ def plan_multi(bm, edges, ids, chamfer=True):
             return None
         n = len(E)
         marks = [2 * k for k in range(n) if E[k] in sel]
-        if len(marks) > 1 and not chamfer:
-            return None
         anchors = {}            # old face set of an anchor vertex -> its place in the walk (edge 2k, face 2k + 1)
         for k, e in enumerate(E):
             if e not in sel:

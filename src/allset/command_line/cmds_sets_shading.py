@@ -151,7 +151,9 @@ def shadingNode(*args, **kwargs):
     """``shadingNode lambert -asShader`` (a Maya material type of ``material.TYPES``) = a kit material of that type
     (``material.new_material``: Maya's name and default values; with Maya Materials off Blender's new material for
     ``material.SURFACE_TYPES``), returned by its name;
-    ``file -asTexture`` = ``new_file_texture``. No shading group is made; the new node becomes the selection."""
+    ``file -asTexture`` = ``new_file_texture``; ``material.EXTRA_TYPES`` (lightFog, volumeFog, volumeShader, shadingMap,
+    hairTubeShader) = render_more's node set-up typed as that Maya material. No shading group is made; the new node
+    becomes the selection."""
     from ..operators import material
     f = _Flags("shadingNode", kwargs)
     f.get("asShader", "asShader", False)
@@ -170,6 +172,16 @@ def shadingNode(*args, **kwargs):
     maya_type = str(types[0])
     if maya_type == "file":
         node_name = new_file_texture(name).name
+    elif maya_type in material.EXTRA_TYPES:
+        # volumetric materials, Shading Map, Hair Tube Shader: Blender's node set-up (operators/render_more.py)
+        from ..operators import render_more
+        if material.maya_materials():
+            material.ensure_defaults()
+        mat = render_more.env_fog_material() if maya_type == "envFog" else \
+            render_more.extra_material(material.EXTRA_TYPES[maya_type])
+        if name:
+            mat.name = unique_node_name(str(name), _all_names() - {mat.name})
+        node_name = mat.name
     else:
         maya = material.maya_materials()
         if maya_type not in (material.TYPES if maya else material.SURFACE_TYPES):

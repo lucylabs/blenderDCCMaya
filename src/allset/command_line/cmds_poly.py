@@ -240,8 +240,11 @@ def polyEvaluate(*args, **kwargs):
         counts["triangle"] += sum(len(p.vertices) - 2 for p in me.polygons)
         uv = me.uv_layers.active
         if uv is not None and uv.name not in (ob.data.get(EMPTY_UV_SETS) or ()):      # polyUVSet -create: no UVs
+            from ..operators.uv_modify import unmapped_faces
+            gone = unmapped_faces(me, uv)        # polyMapDel: faces without UVs
+            skip = {li for fi in gone for li in me.polygons[fi].loop_indices}
             counts["uvcoord"] += len({(p.vertex_index, round(d.uv[0], 6), round(d.uv[1], 6))
-                                      for p, d in zip(me.loops, uv.data)})
+                                      for li, (p, d) in enumerate(zip(me.loops, uv.data)) if li not in skip})
         counts["shell"] += _shells(me)
         counts["uvShell"] += _uv_shells(me)
         if ev is not None:
@@ -300,8 +303,12 @@ def _uv_shells(me):
             i = parent[i]
         return i
 
+    from ..operators.uv_modify import unmapped_faces
+    gone = unmapped_faces(me, uv)            # polyMapDel: a face without UVs is in no shell
     seen = {}
     for p in me.polygons:
+        if p.index in gone:
+            continue
         n = p.loop_total
         for k in range(n):
             a, b = p.loop_start + k, p.loop_start + (k + 1) % n
@@ -316,7 +323,7 @@ def _uv_shells(me):
                     if x != y:
                         parent[x] = y
             seen.setdefault(key, []).append((p.index, ends))
-    return len({find(i) for i in range(len(me.polygons))})
+    return len({find(i) for i in range(len(me.polygons)) if i not in gone})
 
 
 def listHistory(*args, **kwargs):

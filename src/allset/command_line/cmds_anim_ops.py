@@ -75,7 +75,8 @@ def _weight(kp, side, unit):
 
 
 def _set_arm(fc, kp, side, unit, angle=None, weight=None, weighted=True):
-    """Give one side the Maya ``angle`` (degrees) / ``weight``: a fixed (Free) handle."""
+    """Give one side the Maya ``angle`` (degrees) / ``weight``: a fixed (Free) handle (an automatic other side
+    stays automatic: ``maya_tangents.settle``)."""
     old_a = _angle(kp, side, unit)
     a = math.radians(old_a if angle is None else float(angle))
     if weighted:
@@ -93,11 +94,19 @@ def _set_arm(fc, kp, side, unit, angle=None, weight=None, weighted=True):
     set_side(fc, kp, side, "FIXED")
 
 
-def _is_locked(kp):
-    return kp.handle_left_type != 'FREE' or kp.handle_right_type != 'FREE'
+def _is_locked(fc, kp):
+    from ..operators import maya_tangents
+    return maya_tangents.is_locked(fc, kp)
 
 
-def _default_tangent_prefs(itt, ott, query):
+def _weight_locked(fc, kp):
+    from ..operators import graph_weights
+    return any(abs(v[0] - kp.co.x) <= 1e-3 for v in graph_weights.locks(fc).values())
+
+
+def _default_tangent_prefs(itt, ott, query, wt=None):
+    """keyTangent -g: the Default In / Out Tangent and Default Tangent Weight (-wt) add-on prefs new keys and
+    curves take (operators/graph_key_menu.after_insert, graph_weights.apply_default)."""
     from ..operators import graph_key_menu
     p = graph_key_menu._prefs()
     if query:
@@ -108,9 +117,13 @@ def _default_tangent_prefs(itt, ott, query):
             out.append(names.get(tin, tin.lower()))
         if ott:
             out.append(names.get(tout, tout.lower()))
+        if wt:
+            out.append(p is not None and p.default_tangent_weight == 'WEIGHTED')
         return out
     if p is None:
         return None
+    if wt is not None:
+        p.default_tangent_weight = 'WEIGHTED' if wt else 'NON_WEIGHTED'
     for prop, name in (("default_in_tangent", itt), ("default_out_tangent", ott)):
         if name is not None:
             try:
@@ -122,8 +135,10 @@ def _default_tangent_prefs(itt, ott, query):
 
 def keyTangent(*args, **kwargs):
     """Query or set key tangents: -itt / -ott (auto, spline, clamped, linear, flat, step, stepnext, plateau, fixed),
-    -ia / -oa angles and -iw / -ow weights (Maya's (frame, value) space), -l lock, -wt weighted curve, -g the
-    default tangents. Query returns one value per key (-wt: per curve); edit returns the number of curves changed."""
+    -ia / -oa angles and -iw / -ow weights (Maya's (frame, value) space), -l lock, -wl weight lock, -wt weighted
+    curve, -g the default tangents. Query returns one value per key (-wt: per curve); edit returns the number of
+    curves changed. Like Maya, a locked key turns (or lengthens) its other side by the same amount when one side's
+    angle (weight) is given; an unlocked (broken) key leaves the other side as it is, automatic types included."""
     f = _Flags("keyTangent", kwargs)
     query = f.get("query", "q", False)
     f.get("edit", "e", False)
@@ -137,7 +152,7 @@ def keyTangent(*args, **kwargs):
     iw = f.get("inWeight", "iw")
     ow = f.get("outWeight", "ow")
     lock = f.get("lock", "l")
-    f.get("weightLock", "wl")
+    wl = f.get("weightLock", "wl")
     wt = f.get("weightedTangents", "wt")
     glob = f.get("global", "g", False)
     f.get("absolute", "a", True)
@@ -153,7 +168,7 @@ def keyTangent(*args, **kwargs):
     ox, oy = f.get("ox", "ox"), f.get("oy", "oy")
     f.done()
     if glob:
-        return _default_tangent_prefs(itt, ott, query)
+        return _default_tangent_prefs(itt, ott, query, wt)
     from ..operators import graph_weights, maya_tangents
     groups = _curves(args, at, t, index)
     if query:
@@ -178,7 +193,9 @@ def keyTangent(*args, **kwargs):
                 if ow:
                     out.append(_weight(kp, 1, unit))
                 if lock:
-                    out.append(_is_locked(kp))
+                    out.append(_is_locked(fc, kp))
+                if wl:
+                    out.append(_weight_locked(fc, kp))
                 for flag, side, comp in ((ix, 0, 0), (iy, 0, 1), (ox, 1, 0), (oy, 1, 1)):
                     if flag:
                         arm = _arm(kp, side, unit)
@@ -191,25 +208,31 @@ def keyTangent(*args, **kwargs):
             graph_weights.set_weighted(fc, bool(wt))
         weighted = graph_weights.is_weighted(fc)
         unit = _unit(key, ob)
+        if wl is not None and pts:
+            (graph_weights.lock_keys if wl else graph_weights.free_keys)(fc, pts)
         for kp in pts if (itt or ott or ia is not None or oa is not None or iw is not None or ow is not None
                           or lock is not None) else ():
             if itt is not None:
                 set_side(fc, kp, 0, tangent_kind(itt))
             if ott is not None:
                 set_side(fc, kp, 1, tangent_kind(ott))
-            ang = [ia, oa]
+            if lock is not None:
+                maya_tangents.set_lock(fc, kp, bool(lock))
+            old_a = [_angle(kp, 0, unit), _angle(kp, 1, unit)]
+            old_w = [_weight(kp, 0, unit), _weight(kp, 1, unit)]
+            ang = [None if v is None else float(v) for v in (ia, oa)]
             if relative:
-                ang = [None if v is None else _angle(kp, s, unit) + float(v) for s, v in enumerate(ang)]
-            locked = _is_locked(kp) if lock is None else bool(lock)
-            if locked and (ang[0] is None) != (ang[1] is None):
-                ang = [ang[0] if ang[0] is not None else ang[1]] * 2     # a locked tangent turns both sides
-            for side, (a, w) in enumerate(zip(ang, (iw, ow))):
+                ang = [None if v is None else old_a[s] + v for s, v in enumerate(ang)]
+            wts = [None if v is None else float(v) for v in (iw, ow)] if weighted else [None, None]
+            if _is_locked(fc, kp):
+                # a locked tangent turns both sides by the same angle (and, weighted, lengthens both alike)
+                for vals, old in ((ang, old_a), (wts, old_w)):
+                    if (vals[0] is None) != (vals[1] is None):
+                        s = 0 if vals[0] is not None else 1
+                        vals[1 - s] = old[1 - s] + vals[s] - old[s]
+            for side, (a, w) in enumerate(zip(ang, wts)):
                 if a is not None or w is not None:
-                    _set_arm(fc, kp, side, unit, a, w if weighted else None, weighted)
-            if lock is not None and kp.handle_left_type in {'FREE', 'ALIGNED'} \
-                    and kp.handle_right_type in {'FREE', 'ALIGNED'}:
-                kp.handle_left_type = kp.handle_right_type = 'ALIGNED' if lock and ia is None and oa is None \
-                    else 'FREE'
+                    _set_arm(fc, kp, side, unit, a, w, weighted)
         reapply(fc)
         changed += 1
         touched.append((ob, key))
@@ -618,6 +641,17 @@ def bakeResults(*args, **kwargs):
 _JOINT_GROUPS = {"t": "location", "r": "rotation", "s": "scale"}
 
 
+def _local(arm, pb, pose):
+    """The bone's local (basis) matrix of its evaluated pose, or of ``pose`` ({bone name: pose matrix}) where the
+    bone or its parent has one there."""
+    m = pose.get(pb.name, pb.matrix)
+    par = pb.parent
+    if par is None or par.name not in pose:
+        return arm.convert_space(pose_bone=pb, matrix=m, from_space='POSE', to_space='LOCAL')
+    rest = par.bone.matrix_local.inverted() @ pb.bone.matrix_local
+    return (pose[par.name] @ rest).inverted() @ m
+
+
 def _bake_joints(joints, at, frames, keep_outside):
     """bakeResults on joints (pose bones): Blender's visual keying. Each frame's evaluated local pose (IK and
     constraints included) is keyed on the bone's own channels, a whole translate / rotate / scale group when any of
@@ -630,16 +664,19 @@ def _bake_joints(joints, at, frames, keep_outside):
     groups = sorted({short.get(a, a)[0] for a in attrs if short.get(a, a)[:1] in _JOINT_GROUPS})
     if not groups:
         return 0
+    from ..operators import ik_rp
     scene = bpy.context.scene
     keep = (scene.frame_current, scene.frame_subframe)
     samples = {}
     for x in frames:
         scene.frame_set(int(math.floor(x)), subframe=x - math.floor(x))
         bpy.context.view_layer.update()
+        straight = {}
         for arm, bone in joints:
+            if arm.name not in straight:
+                straight[arm.name] = ik_rp.straight_out_of_reach(arm)      # Maya: out of reach = straight
             pb = arm.pose.bones[bone.name]
-            samples.setdefault((arm.name, bone.name), []).append(
-                (x, arm.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')))
+            samples.setdefault((arm.name, bone.name), []).append((x, _local(arm, pb, straight[arm.name])))
     a, b = frames[0], frames[-1]
     n = 0
     for arm, bone in joints:
@@ -986,8 +1023,8 @@ def pathAnimation(*args, **kwargs):
     """Attach to Motion Path (``operators/motion_path_228.attach``): the objects (else the selection minus the
     curve) follow -curve (else the selected curve) from -startTimeU to -endTimeU (only start: one key; neither: the
     playback range); -fractionMode = by arc length, else by the curve parameter; -follow with -followAxis /
-    -upAxis (Maya local axes, default x / y), -inverseFront / -inverseUp. Returns the motionPath node name
-    (one object) or the names (several)."""
+    -upAxis (Maya local axes, default y / z like Maya's command), -inverseFront / -inverseUp. Returns the motionPath
+    node name (one object) or the names (several)."""
     f = _Flags("pathAnimation", kwargs)
     query = f.get("query", "q", False)
     f.get("edit", "e", False)
@@ -996,8 +1033,12 @@ def pathAnimation(*args, **kwargs):
     etu = f.get("endTimeU", "etu")
     frac = f.get("fractionMode", "fm", False)
     follow = f.get("follow", "f", False)
-    fa = str(f.get("followAxis", "fa", "x")).upper()
-    ua = str(f.get("upAxis", "ua", "y")).upper()
+    # the command leaves the motionPath node's own defaults: front axis Y, up axis Z (the Attach to Motion Path
+    # menu item passes its option box's X / Y)
+    fa = str(f.get("followAxis", "fa", "y")).upper()
+    ua = str(f.get("upAxis", "ua", "z")).upper()
+    if not follow and "followAxis" not in kwargs and "fa" not in kwargs:
+        fa, ua = "X", "Y"            # no follow: the axes turn nothing (the kit's attach reads them anyway)
     inv_f = f.get("inverseFront", "if", False)
     inv_u = f.get("inverseUp", "iu", False)
     wut = f.get("worldUpType", "wut", "vector")

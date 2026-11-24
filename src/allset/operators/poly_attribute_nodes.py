@@ -360,7 +360,7 @@ BRIDGE = extrude.add_spec(extrude.Spec(
      'source_direction': 'Source', 'target_direction': 'Target', 'smoothing_angle': 'Smoothing Angle'},
     {'curve_type': 0, 'divisions': 5, 'twist_angle': 0.0, 'taper': 1.0, 'bridge_offset': 0, 'use_faces': False,
      'direction': 0, 'source_direction': 0, 'target_direction': 0, 'smoothing_angle': 30.0,
-     'input_curve': '', 'taper_curve': bridge_curve.RAMP_DEFAULT, 'evaluation_version': 1},
+     'input_curve': '', 'taper_curve': bridge_curve.RAMP_DEFAULT, 'evaluation_version': 2},
     {'curve_type': 'ENUM', 'divisions': 'INT', 'twist_angle': 'ROTATION', 'taper': 'NONE',
      'bridge_offset': 'INT', 'use_faces': 'BOOL', 'direction': 'ENUM', 'source_direction': 'ENUM',
      'target_direction': 'ENUM', 'smoothing_angle': 'ROTATION', 'input_curve': 'STRING', 'taper_curve': 'STRING',
@@ -397,7 +397,7 @@ class _BridgeProperties:
     smoothing_angle: FloatProperty(name='Smoothing Angle', default=30, min=0, max=180)
     input_curve: StringProperty(name='Path Curve', options={'SKIP_SAVE'})
     taper_curve: StringProperty(name='Taper Curve', default=bridge_curve.RAMP_DEFAULT, options={'SKIP_SAVE'})
-    evaluation_version: IntProperty(default=1, min=0, max=1, options={'HIDDEN'})
+    evaluation_version: IntProperty(default=2, min=0, max=2, options={'HIDDEN'})
 
 
 class _SubdivideProperties:

@@ -33,6 +33,10 @@ def _joint_attr(arm, bone, attr, time=None):
         return _from_rad(float(jo["XYZ".index(attr[-1].upper())]))
     if attr in ("visibility", "v"):
         return not bone.hide
+    from .cmds_rig_ops3 import NOT_HANDLED, get_joint_attr     # side / type / otherType / drawLabel / preferredAngle
+    res = get_joint_attr(arm, bone, attr)
+    if res is not NOT_HANDLED:
+        return res
     raise ValueError(f"No attribute '{attr}' on {bone.name}")
 
 
@@ -88,6 +92,8 @@ def joint(*args, **kwargs):
     sao = f.get("secondaryAxisOrient", "sao")
     aos = f.get("autoOrientSecondaryAxis", "aos", False)
     children = f.get("children", "ch", False)
+    spa = f.get("setPreferredAngles", "spa", False)
+    apa = f.get("assumePreferredAngles", "apa", False)
     f.done()
     context = bpy.context
     if query or edit:
@@ -109,6 +115,9 @@ def joint(*args, **kwargs):
             bone[JOINT_RADIUS] = float(rad)
         if oj is not None:
             _orient(context, arm, bone.name, str(oj), sao, bool(aos), bool(children))
+        if spa or apa:                    # Skeleton > Set / Assume Preferred Angle
+            from .cmds_rig_ops3 import joint_preferred
+            joint_preferred([(arm, bone)], set_=bool(spa), assume=bool(apa), children=bool(children))
         return None
     if args:
         raise TypeError("joint takes no objects (it works on the selection)")

@@ -341,9 +341,9 @@ def test_evaluate_nodes_switches():
     assert scene.rigidbody_world is not None
 
     ev.iksolver = False
-    assert ik.mute and ik2.mute
+    assert not ik.mute and ik2.mute                      # Maya 2027 keeps solving (parity 1504)
     ev.iksolver = True
-    assert not ik.mute and ik2.mute                      # only the ones the kit muted come back
+    assert not ik.mute and ik2.mute
     ev.constraint = False
     assert con.mute and not ik.mute
     ev.constraint = True
@@ -368,7 +368,7 @@ def test_evaluate_nodes_switches():
     assert scene.rigidbody_world.enabled
     assert bpy.ops.allset.evaluate_all(on=False) == {'FINISHED'}
     assert not any(getattr(ev, k) for k in modify.KINDS)
-    assert ik.mute and con.mute and fc.mute and not cloth.show_viewport
+    assert not ik.mute and con.mute and fc.mute and not cloth.show_viewport     # IK keeps solving (parity 1504)
     bpy.ops.allset.evaluate_all(on=True)
     assert not ik.mute and ik2.mute and not con.mute
 

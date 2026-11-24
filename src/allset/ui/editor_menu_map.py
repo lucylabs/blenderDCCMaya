@@ -46,19 +46,20 @@ def _uv_tool(idname):
 TANGENT_KINDS = {"Spline": "SPLINE", "Linear": "LINEAR", "Clamped": "CLAMPED", "Stepped": "STEPPED",
                  "Stepped Next": "STEPPED_NEXT", "Flat": "FLAT", "Fixed": "FIXED", "Plateau": "PLATEAU"}
 AUTO_KINDS = ("Auto Span", "Auto Ease", "Auto Mix", "Auto Custom")
+AUTO_KIND_OF = {"Auto Span": "AUTO", "Auto Ease": "AUTOEASE", "Auto Mix": "AUTOMIX", "Auto Custom": "AUTOCUSTOM"}
 
 # Default In / Out Tangent: kit add-on prefs the kit's own keys use (operators/graph_key_menu.after_insert);
-# Blender's preference is never written (store review, #40 / #43). Maya's Auto variants are one Auto.
+# Blender's preference is never written (store review, #40 / #43). Auto Ease / Mix / Custom keep their own type.
 _PREFS_ANIMATION = ("screen.userpref_show", {"section": 'ANIMATION'})
-DEFAULT_TANGENT_LABELS = {**{label: 'AUTO' for label in AUTO_KINDS}, "Spline": 'SPLINE', "Clamped": 'CLAMPED',
+DEFAULT_TANGENT_LABELS = {**AUTO_KIND_OF, "Spline": 'SPLINE', "Clamped": 'CLAMPED',
                           "Plateau": 'PLATEAU', "Linear": 'LINEAR', "Flat": 'FLAT', "Stepped": 'STEPPED'}
 
 
 def _tangents_menu(ed):
-    m = {f"{ed}/Tangents/Auto/{label}": _tangent("AUTO") for label in AUTO_KINDS}
+    m = {f"{ed}/Tangents/Auto/{label}": _tangent(AUTO_KIND_OF[label]) for label in AUTO_KINDS}
     m.update({f"{ed}/Tangents/{label}": _tangent(kind) for label, kind in TANGENT_KINDS.items()})
     for side, sub in (("IN", "In Tangent"), ("OUT", "Out Tangent")):
-        m.update({f"{ed}/Tangents/{sub}/Auto/{label}": _tangent("AUTO", side) for label in AUTO_KINDS})
+        m.update({f"{ed}/Tangents/{sub}/Auto/{label}": _tangent(AUTO_KIND_OF[label], side) for label in AUTO_KINDS})
         m.update({f"{ed}/Tangents/{sub}/{label}": _tangent(kind, side) for label, kind in TANGENT_KINDS.items()})
     for sub, pref in (("Default In Tangent", "default_in_tangent"), ("Default Out Tangent", "default_out_tangent")):
         m.update({f"{ed}/Tangents/{sub}/{label}": _prop(f"addon_prefs.{pref}", kind)
@@ -327,8 +328,8 @@ MAP = {
     **_help_menu(DS, "editors/dope_sheet/index.html"),
 
     # --- UV Editor (textureWindow menus); kit UV commands ---
-    f"{UV}/Edit/Copy": "uv.copy",
-    f"{UV}/Edit/Paste": "uv.paste",
+    f"{UV}/Edit/Copy": "allset.uv_copy_uvs",
+    f"{UV}/Edit/Paste": "allset.uv_paste_uvs",
     f"{UV}/Edit/Pin Selection": "uv.pin",
     f"{UV}/Edit/Invert Pinning": ("uv.pin", {"invert": True}),
     f"{UV}/Edit/Unpin Selection": ("uv.pin", {"clear": True}),
@@ -374,11 +375,11 @@ MAP = {
     f"{UV}/Cut/Sew/Stitch Together": "allset.uv_stitch_together",
     f"{UV}/Modify/Align": ("allset.uv_align_to", {"axis": 'U', "where": 'MIN'}),     # Align Options default
     f"{UV}/Modify/Flip": "allset.uv_flip",      # Flip UVs Options defaults: Horizontal, Pivot, Cut UV Perimeter
-    f"{UV}/Modify/Linear Align": ("uv.align", {"axis": 'ALIGN_S'}),
+    f"{UV}/Modify/Linear Align": "allset.uv_linear_align",
     f"{UV}/Modify/Match UVs": ("uv.remove_doubles", {"threshold": 0.01}),     # Match UVs Options default
     f"{UV}/Modify/Rotate": ("transform.rotate", {"value": -math.pi / 2}),
     f"{UV}/Modify/Unitize": "allset.uv_unitize",
-    f"{UV}/Modify/Gather Shells": "uv.pack_islands",
+    f"{UV}/Modify/Gather Shells": "allset.uv_gather_shells",
     f"{UV}/Modify/Layout": "allset.uv_layout",
     f"{UV}/Modify/Orient Shells": "allset.uv_orient_shells",
     f"{UV}/Modify/Orient Shells to Edges": "allset.uv_orient_edges",
@@ -588,7 +589,7 @@ MAP.update({
     f"{HS}/Edit/Select Objects with Materials": _hs_edit("SELECT_OBJECTS"),
     f"{HS}/Edit/Select Materials from Objects": _hs_edit("FROM_OBJECT"),
     f"{HS}/Edit/Duplicate/Shading Network": _hs_edit("DUPLICATE"),
-    f"{HS}/Edit/Duplicate/Without Network": _hs_edit("DUPLICATE"),
+    f"{HS}/Edit/Duplicate/Without Network": _hs_edit("DUPLICATE_PLAIN"),
     f"{HS}/View/Frame All": ("allset.hs_graph", {"action": "FRAME_ALL"}),
     f"{HS}/View/Frame Selected": ("allset.hs_graph", {"action": "FRAME_SELECTED"}),
     **{f"{HS}/View/{label}": _prop("window_manager.allset_hs_swatch", key)

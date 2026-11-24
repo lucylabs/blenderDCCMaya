@@ -525,7 +525,10 @@ def rebuild_target(context, key, index):
         mesh = ob.data.copy()
         coords = _coords(kb.data)
     new = bpy.data.objects.new(free_object_name(kb.name), mesh)
-    mesh.name = f"{new.name}Shape"
+    from ..operators import naming
+    taken = {m.name for m in bpy.data.meshes}             # Maya names the new shape polySurfaceShapeN
+    mesh.name = f"polySurfaceShape{naming.next_number('polySurfaceShape', taken)}"
+    new.rotation_mode = ob.rotation_mode                  # Maya's rotate order of a new transform (xyz)
     if mesh.shape_keys is not None:
         new.shape_key_clear()
     _write(mesh.vertices, coords)

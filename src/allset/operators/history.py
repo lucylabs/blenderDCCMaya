@@ -308,6 +308,53 @@ _DELETE_OBJECTS = {'JOINTS': lambda o: o.type == 'ARMATURE', 'LATTICES': lambda 
 _REMOVE_MODIFIERS = {'NONLINEARS': NONLINEARS, 'PARTICLES': {'PARTICLE_SYSTEM'}}
 
 
+def _drop_lattice_nodes(scene, lattices):
+    """Maya deletes a lattice's ffd node and its base lattice with the lattice: the Lattice modifiers using
+    ``lattices``, their weights and ``<ffd>Base`` objects."""
+    lattices = set(lattices)
+    pairs = [(ob, md) for ob in scene.objects for md in getattr(ob, "modifiers", ())
+             if md.type == 'LATTICE' and md.object in lattices]
+    bases = []
+    for ob, md in pairs:
+        base = base_lattice(md)
+        if base is not None and base not in lattices and base not in bases:
+            bases.append(base)
+        if md.name in getattr(ob, "vertex_groups", {}) and md.vertex_group == md.name:
+            ob.vertex_groups.remove(ob.vertex_groups[md.name])
+        ob.modifiers.remove(md)
+    for base in bases:
+        bpy.data.objects.remove(base)
+
+
+def _drop_constraint_nodes(ob):
+    """Forget the Maya constraint nodes the maya.cmds look-alike recorded on ``ob`` (ls -type constraint)."""
+    key = "allset_cmds_nodes"           # command_line/cmds_rig_common.NODES (not imported: an import cycle)
+    raw = ob.get(key)
+    reg = raw.to_dict() if raw is not None and hasattr(raw, "to_dict") else {}
+    kept = {k: v for k, v in reg.items() if not str(v.get("type", "")).endswith("Constraint")}
+    if len(kept) == len(reg):
+        return
+    if kept:
+        ob[key] = kept
+    else:
+        del ob[key]
+
+
+def delete_motion_paths(objects):
+    """Maya Delete by Type > Motion Paths: the kit motion paths (Follow Path constraint, its keys and record) of
+    ``objects`` and the position markers of a path curve nothing follows any more. Returns how many."""
+    from . import motion_path_228 as mp
+    objects = list(objects)
+    found = [ob for ob in objects if mp.find(ob) is not None or mp.PROP in ob.keys()]
+    curves = {c.target.name for c in (mp.find(ob) for ob in found) if c is not None and c.target is not None}
+    for ob in found:
+        mp.remove(ob)
+    used = {c.target.name for c in (mp.find(o) for o in bpy.data.objects) if c is not None and c.target is not None}
+    for m in [o for o in bpy.data.objects if o.get(mp.MARKER_PROP) in curves - used]:
+        bpy.data.objects.remove(m)
+    return len(found)
+
+
 def delete_by_type(context, kind, objects):
     """Delete ``kind`` from ``objects``. Returns (count, notes)."""
     objects = list(objects)
@@ -324,17 +371,28 @@ def delete_by_type(context, kind, objects):
         from . import by_type
         return by_type.DELETERS[kind](objects), []
     if kind in _DELETE_OBJECTS:
-        for ob in [o for o in objects if _DELETE_OBJECTS[kind](o)]:
+        doomed = [o for o in objects if _DELETE_OBJECTS[kind](o)]
+        if kind == 'LATTICES':
+            _drop_lattice_nodes(context.scene, doomed)
+        for ob in doomed:
             bpy.data.objects.remove(ob)
             n += 1
     elif kind in _REMOVE_MODIFIERS:
         from . import bend_deformer, nonlinear_nodes
+        helpers = []
         for ob in objects:
             for md in [m for m in ob.modifiers if m.type in _REMOVE_MODIFIERS[kind]
                        or (kind == 'NONLINEARS' and (bend_deformer.is_bend(m)          # a mesh's nonlinear: nodes
                                                      or nonlinear_nodes.is_nonlinear(m)))]:
+                h = _helper(md)
+                if h is not None and h not in helpers:
+                    helpers.append(h)
                 ob.modifiers.remove(md)
                 n += 1
+        # Maya deletes a nonlinear's handle (bend1Handle) with its node
+        for h in helpers:
+            if h.name in bpy.data.objects and not _used(h, context.scene):
+                bpy.data.objects.remove(h)
     elif kind == 'CHANNELS':
         for ob in objects:
             if ob.animation_data is not None:
@@ -350,13 +408,16 @@ def delete_by_type(context, kind, objects):
             helpers += [h for h in (constrain_199.helper_of(c) for c in ob.constraints) if h is not None]
             n += len(ob.constraints)
             ob.constraints.clear()
+            _drop_constraint_nodes(ob)
         constrain_199.remove_helpers(helpers)
     elif kind == 'MOTION_PATHS':
-        targets = [ob for ob in objects if ob.motion_path is not None]
+        names = [ob.name for ob in objects]
+        n = delete_motion_paths(objects)
+        live = [bpy.data.objects.get(name) for name in names]
+        targets = [ob for ob in live if ob is not None and ob.motion_path is not None]   # Blender's drawn paths too
         if targets:
             with context.temp_override(selected_objects=targets, selected_editable_objects=targets):
                 bpy.ops.object.paths_clear(only_selected=True)
-        n = len(targets)
     elif kind == 'RIGID_BODIES':
         targets = [ob for ob in objects if ob.rigid_body is not None]
         if targets:

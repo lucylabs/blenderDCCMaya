@@ -45,8 +45,16 @@ import bpy
 AUTO = 'AUTO_CLAMPED'
 PROP = "allset_tangents"
 INF_PROP = "allset_infinity"
-CHARS = {"AUTO": "A", "SPLINE": "S", "CLAMPED": "C", "PLATEAU": "P", "FLAT": "F", "LINEAR": "L"}
+CHARS = {"AUTO": "A", "SPLINE": "S", "CLAMPED": "C", "PLATEAU": "P", "FLAT": "F", "LINEAR": "L",
+         "AUTOEASE": "E", "AUTOMIX": "M", "AUTOCUSTOM": "U", "STEPPED_NEXT": "N"}
 KINDS = {c: k for k, c in CHARS.items()}
+# Maya 2027's Auto Ease / Mix / Custom: the auto slope rule (their goldens match Auto Span on every tested curve)
+AUTO_KINDS = {"AUTO", "AUTOEASE", "AUTOMIX", "AUTOCUSTOM"}
+# kinds Blender places with an automatic handle (and their handle type)
+AUTO_FAMILY = {"AUTO": AUTO, "AUTOEASE": AUTO, "AUTOMIX": AUTO, "AUTOCUSTOM": AUTO, "CLAMPED": AUTO,
+               "PLATEAU": AUTO, "SPLINE": 'AUTO'}
+FIXED_TYPES = {'FREE', 'ALIGNED'}
+LOCK_PROP = "allset_tangent_lock"
 # kinds that keep the key's stored type (they only change the handle type)
 KEEP = {"BREAK", "UNIFY"}
 CLAMP_TOL = 0.05            # Maya value units
@@ -146,7 +154,7 @@ def solve(times, values, kinds, current=None, tol=CLAMP_TOL, eps=EQUAL_EPS):
     for k in range(n):
         pair = []
         for side, kind in enumerate(kinds[k]):
-            if kind == "AUTO":
+            if kind in AUTO_KINDS:
                 if auto is None:
                     auto = slopes(times, values)
                 m = auto[k]
@@ -221,36 +229,37 @@ def _action(fc):
     return ob if isinstance(ob, bpy.types.Action) else None
 
 
-def _stored(fc, frames):
-    """Stored chars per key side, realigned to the curve's keys ("-" where nothing is stored)."""
+def _stored(fc, frames, prop=PROP, per=2):
+    """Stored chars per key side (``per`` chars a key), realigned to the curve's keys ("-" where nothing is
+    stored)."""
     act = _action(fc)
-    data = act.get(PROP) if act is not None else None
+    data = act.get(prop) if act is not None else None
     entry = data.get(curve_key(fc)) if data is not None else None
     n = len(frames)
     if entry is None:
-        return ["-"] * (2 * n)
+        return ["-"] * (per * n)
     chars = str(entry.get("t", ""))
     old = list(entry.get("f", ()))
-    if len(old) == n and len(chars) == 2 * n:
+    if len(old) == n and len(chars) == per * n:
         return list(chars)
-    out = ["-"] * (2 * n)
+    out = ["-"] * (per * n)
     for j, f in enumerate(old):
-        if 2 * j + 1 >= len(chars):
+        if per * j + per - 1 >= len(chars):
             break
         for i, g in enumerate(frames):
             if abs(f - g) <= FRAME_TOL:
-                out[2 * i], out[2 * i + 1] = chars[2 * j], chars[2 * j + 1]
+                out[per * i:per * i + per] = chars[per * j:per * j + per]
                 break
     return out
 
 
-def _store(fc, frames, chars):
+def _store(fc, frames, chars, prop=PROP):
     act = _action(fc)
     if act is None:
         return
-    if PROP not in act:
-        act[PROP] = {}
-    data = act[PROP]
+    if prop not in act:
+        act[prop] = {}
+    data = act[prop]
     key = curve_key(fc)
     text = "".join(chars)
     if text.strip("-") == "":
@@ -280,10 +289,19 @@ def _side_type(kp, side):
     return kp.handle_left_type if side == 0 else kp.handle_right_type
 
 
-def side_kind(kp, side, char):
-    """Maya kind of one key side for the stored char, or None (the user's own tangent / not a handle Maya places)."""
+def side_kind(kp, side, char, third=None):
+    """Maya kind of one key side for the stored char, or None (the user's own tangent / not a handle Maya places).
+    A lower-case char is an automatic kind kept on a Free handle (``settle``): it holds while the handle stays where
+    the kit put it (``third`` = the handle's frame when known)."""
     t = _side_type(kp, side)
-    if char in ("C", "P", "A"):
+    if side == 1 and char == "N" and kp.interpolation == 'CONSTANT':
+        return "STEPPED_NEXT"
+    if char.islower() and char.upper() in KINDS:
+        if t in FIXED_TYPES and (third is None or abs((kp.handle_left if side == 0 else kp.handle_right)[0] - third)
+                                 <= 1e-4 + 2e-6 * max(1.0, abs(kp.co[0]))):
+            return KINDS[char.upper()]
+        return None
+    if char in ("C", "P", "A", "E", "M", "U"):
         if t == AUTO:
             return KINDS[char]
     elif char == "S":
@@ -312,11 +330,123 @@ def mark(fc, kp, kind, side="BOTH"):
         return
     chars = _stored(fc, frames)
     c = CHARS.get(kind, "-")
+    if kind == "STEPPED_NEXT":
+        if side == "IN":
+            return
+        side = "OUT"            # an out tangent only (Maya has no stepped in tangent)
     if side in ("IN", "BOTH"):
         chars[2 * index] = c
     if side in ("OUT", "BOTH"):
         chars[2 * index + 1] = c
     _store(fc, frames, chars)
+
+
+def settle(fc, kp):
+    """Blender recomputes both handles of a key when either is automatic, so an automatic Maya side next to a fixed
+    (Free / Aligned) one becomes a Free handle the kit places itself (its char in lower case); once both sides are
+    automatic again they get Blender's automatic handle types back. Call after changing a key's handle types,
+    before ``fc.update()``."""
+    frames = [p.co.x for p in fc.keyframe_points]
+    i = next((j for j, f in enumerate(frames) if abs(f - kp.co.x) <= FRAME_TOL), None)
+    if i is None:
+        return
+    chars = _stored(fc, frames)
+    types = [kp.handle_left_type, kp.handle_right_type]
+    kinds = []
+    for side in (0, 1):
+        c = chars[2 * i + side]
+        k = KINDS.get(c.upper()) if c != "-" else None
+        if c.islower() and types[side] in FIXED_TYPES and k in AUTO_FAMILY:
+            kinds.append(k)                         # a kept automatic side
+        elif types[side] in ('AUTO', AUTO):
+            kinds.append(k if k in AUTO_FAMILY else ("SPLINE" if types[side] == 'AUTO' else "AUTO"))
+        else:
+            kinds.append(None)
+    fixed = [types[s] in FIXED_TYPES and kinds[s] is None for s in (0, 1)]
+    changed = False
+    for side in (0, 1):
+        other = 1 - side
+        if kinds[side] is None:
+            continue
+        if fixed[other]:
+            if types[side] != 'FREE':
+                setattr(kp, "handle_left_type" if side == 0 else "handle_right_type", 'FREE')
+            if types[other] == 'ALIGNED':
+                setattr(kp, "handle_left_type" if other == 0 else "handle_right_type", 'FREE')
+            c = CHARS[kinds[side]].lower()
+        elif types[side] in FIXED_TYPES:
+            setattr(kp, "handle_left_type" if side == 0 else "handle_right_type", AUTO_FAMILY[kinds[side]])
+            c = CHARS[kinds[side]]
+        else:
+            continue
+        if chars[2 * i + side] != c:
+            chars[2 * i + side] = c
+            changed = True
+    if changed:
+        _store(fc, frames, chars)
+
+
+def is_locked(fc, kp):
+    """Maya tangent lock of a key (keyTangent -lock): stored by ``set_lock``, else a key with two Free handles that
+    the kit doesn't place (Break Tangents) is unlocked."""
+    frames = [p.co.x for p in fc.keyframe_points]
+    i = next((j for j, f in enumerate(frames) if abs(f - kp.co.x) <= FRAME_TOL), None)
+    if i is not None:
+        c = _stored(fc, frames, LOCK_PROP, 1)[i]
+        if c != "-":
+            return c == "L"
+        chars = _stored(fc, frames)
+        if any(ch.islower() for ch in chars[2 * i:2 * i + 2]):
+            return True
+    return not (kp.handle_left_type == 'FREE' and kp.handle_right_type == 'FREE')
+
+
+def set_lock(fc, kp, locked):
+    frames = [p.co.x for p in fc.keyframe_points]
+    i = next((j for j, f in enumerate(frames) if abs(f - kp.co.x) <= FRAME_TOL), None)
+    if i is None:
+        return
+    chars = _stored(fc, frames, LOCK_PROP, 1)
+    chars[i] = "L" if locked else "B"
+    _store(fc, frames, chars, LOCK_PROP)
+
+
+# --- Stepped Next ------------------------------------------------------------------------------------------------
+# Maya's stepnext out tangent holds the NEXT key's value over the segment. Blender has no such interpolation: the
+# key gets Constant interpolation and the segment a Stepped F-modifier limited to it with step = the segment length
+# and offset = the next key's frame. Blender truncates (evaltime - offset) / step towards zero, so every time inside
+# the segment snaps to the next key and the key's own frame stays on the key.
+
+def _is_step_next_mod(m):
+    return (m.type == 'STEPPED' and m.use_frame_start and m.use_frame_end
+            and abs(m.frame_offset - m.frame_end) <= FRAME_TOL
+            and abs(m.frame_step - (m.frame_end - m.frame_start)) <= FRAME_TOL)
+
+
+def sync_step_next(fc, times=None, chars=None):
+    """The Stepped modifiers of the curve's Stepped Next segments (added / moved / removed to match its keys)."""
+    pts = fc.keyframe_points
+    if times is None:
+        times = [p.co.x for p in pts]
+    if chars is None:
+        chars = _stored(fc, times)
+    want = []
+    for i in range(len(times) - 1):
+        if chars[2 * i + 1] == "N" and pts[i].interpolation == 'CONSTANT' and times[i + 1] - times[i] > FRAME_TOL:
+            want.append((times[i], times[i + 1]))
+    have = [m for m in fc.modifiers if _is_step_next_mod(m)]
+    if [(m.frame_start, m.frame_end) for m in have] == want:
+        return
+    for m in have:
+        fc.modifiers.remove(m)
+    for a, b in want:
+        m = fc.modifiers.new('STEPPED')
+        m.frame_step = b - a
+        m.frame_offset = b
+        m.use_frame_start = m.use_frame_end = True
+        m.frame_end = b                 # end first: Blender keeps the start at or before the end
+        m.frame_start = a
+        m.show_expanded = False
 
 
 def linear_sides(fc):
@@ -393,6 +523,33 @@ def _close(a, b, kp):
     return abs(a - b) <= 1e-6 + 2e-6 * max(1.0, abs(kp.co[0]), abs(kp.co[1]))
 
 
+def follow_insert(fc, frame):
+    """The keys around a key just inserted at ``frame``: their kept automatic sides (lower-case chars, a Free handle
+    the kit places, ``settle``) move to a third of the new interval, slope kept, so ``apply`` still places them."""
+    pts = fc.keyframe_points
+    times = [kp.co.x for kp in pts]
+    i = next((j for j, f in enumerate(times) if abs(f - frame) <= FRAME_TOL), None)
+    if i is None:
+        return
+    chars = _stored(fc, times)
+    for j in (i - 1, i + 1):
+        if not 0 <= j < len(pts):
+            continue
+        kp = pts[j]
+        h0, h1 = _intervals(times, j)
+        for side in (0, 1):
+            c = chars[2 * j + side]
+            if not (c.islower() and c.upper() in KINDS) or _side_type(kp, side) not in FIXED_TYPES:
+                continue
+            h = kp.handle_left if side == 0 else kp.handle_right
+            dx = h[0] - kp.co[0]
+            if abs(dx) < 1e-9:
+                continue
+            slope = (h[1] - kp.co[1]) / dx
+            nx = kp.co[0] + (-h0 / 3.0 if side == 0 else h1 / 3.0)
+            h[0], h[1] = nx, kp.co[1] + slope * (nx - kp.co[0])
+
+
 def apply(fc):
     """Write Maya's handles on every key side whose Maya type the kit places. Returns how many keys changed."""
     pts = fc.keyframe_points
@@ -407,11 +564,16 @@ def apply(fc):
     kinds, current, kept = [], [], []
     for i, kp in enumerate(pts):
         pair = []
+        h0, h1 = _intervals(times, i)
         for side in (0, 1):
             stored = chars[2 * i + side]
-            kind = side_kind(kp, side, stored)
+            kind = side_kind(kp, side, stored, times[i] - h0 / 3.0 if side == 0 else times[i] + h1 / 3.0)
+            if kind == "STEPPED_NEXT":
+                pair.append(None)               # the handle stays: the modifier shapes the segment
+                kept.append(stored)
+                continue
             pair.append(kind)
-            kept.append(stored if stored != "-" and kind == KINDS.get(stored) else "-")
+            kept.append(stored if stored != "-" and kind == KINDS.get(stored.upper()) else "-")
         kinds.append(tuple(pair))
         current.append((_slope(kp, 0), _slope(kp, 1)))
     tol, eps = tolerances(fc)
@@ -443,6 +605,8 @@ def apply(fc):
                 h.y = kp.co.y           # the user's own free outer handle: level too
                 n += 1
     _store(fc, times, kept)
+    if "N" in kept or any(_is_step_next_mod(m) for m in fc.modifiers):
+        sync_step_next(fc, times, kept)
     watch_action(fc)
     return n
 

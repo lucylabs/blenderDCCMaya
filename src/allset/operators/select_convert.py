@@ -44,13 +44,14 @@ KINDS = (
     ('FACE_PERIMETER', "To Face Perimeter", "The faces on the perimeter of the selection"),
     ('FACE_PATH', "To Face Path", "The faces along the edge rings of the selected edges"),
     ('SHELL_BORDER', "To Shell Border", "The border components of the shells whose border is selected"),
+    ('UV_SHELL', "To UV Shell", "The UVs of the UV shells the selection touches"),
     ('UV_SHELL_BORDER', "To UV Shell Border", "The border components of the UV shells of the selection"),
     ('UVS', "To UVs", "The UVs of the selection (UV Editor, UV Sync Selection off)"),
     ('UV_PERIMETER', "To UV Perimeter", "The UVs on the perimeter of the selection (UV Editor)"),
     ('UV_EDGE_LOOP', "To UV Edge Loop", "The edge loops of the selected edges, up to a UV seam"),
 )
 # kinds whose result is a UV selection
-UV_TARGET = {'UVS', 'UV_PERIMETER'}
+UV_TARGET = {'UVS', 'UV_PERIMETER', 'UV_SHELL'}
 
 
 # --- reading the selection ---------------------------------------------------------------------------
@@ -385,6 +386,16 @@ def convert(bm, kind_in, elems, what, uv=None):
     raise ValueError(what)
 
 
+def uv_shell_loops(bm, uv, seeds):
+    """Maya To UV Shell (polySelectBorderShell 0): every UV of the UV shells holding the faces ``seeds``."""
+    shown = [f for f in bm.faces if not f.hide]
+    out = set()
+    for island in uv_tools.islands(bm, uv, shown):
+        if seeds & set(island):
+            out.update(lp for f in island for lp in f.loops)
+    return out
+
+
 def uv_border_loops(bm, uv, loops):
     """With sync off, Maya's To UV Shell Border on UVs: every UV on the border of the UV shells of ``loops``."""
     shown = [f for f in bm.faces if f.select and not f.hide]
@@ -465,6 +476,14 @@ class ALLSET_OT_select_convert(bpy.types.Operator):
             uv_mode = uv_source(context, bm, uv)
             from_uvs = from_uvs or uv_mode
             kind_in, elems = selection(bm, mode, uv if uv_mode else None)
+            if self.kind == 'UV_SHELL':
+                if uv_mode:
+                    seeds = {lp.face for f in bm.faces if f.select and not f.hide for lp in f.loops
+                             if compat.uv_vert_selected(lp, uv)}
+                else:
+                    seeds = faces_touching(kind_in, elems)
+                results.append((ob, bm, uv, ('LOOP', uv_shell_loops(bm, uv, seeds))))
+                continue
             if uv_mode and self.kind == 'UV_SHELL_BORDER':
                 loops = {lp for f in bm.faces if f.select and not f.hide for lp in f.loops
                          if compat.uv_vert_selected(lp, uv)}

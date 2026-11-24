@@ -18,7 +18,7 @@ from .. import undo_steps
 # smoothed faces get the Catmull-Clark edge point, other edges their midpoint. Unsmoothed neighbours keep the new
 # midpoints as extra vertices (Maya's n-gons).
 
-def _smooth_once(bm, faces, continuity=1.0, linear=False):
+def _smooth_once(bm, faces, continuity=1.0, linear=False, keep_hard=False):
     from mathutils import Vector
     bm.faces.index_update()
     bm.edges.index_update()
@@ -33,6 +33,11 @@ def _smooth_once(bm, faces, continuity=1.0, linear=False):
     # Maya creases (OpenSubdiv semi-sharp rules): sharpness = 10 c^2 of Blender's crease c (polyCrease -v 2 stays
     # sharp for 2 levels); each level the halves of a creased edge keep sharpness - 1
     sharp = {e: 10.0 * e[crease] ** 2 for e in edges} if crease is not None else {}
+    # Keep Hard Edges (Maya: "vertices on hard edges are not modified"): a hard edge stays a sharp line (its
+    # midpoint), its vertices stay put
+    hard = {e for e in edges if not e.smooth} if keep_hard else set()
+    for e in hard:
+        sharp[e] = float("inf")
     ep = {}
     for e in edges:
         a, b = e.verts[0].co, e.verts[1].co
@@ -61,6 +66,8 @@ def _smooth_once(bm, faces, continuity=1.0, linear=False):
         vp[v] = (q + 2.0 * r + (n - 3) * v.co) / n
         creased = [e for e in v.link_edges if sharp.get(e, 0.0) > 0.0]
         corner = 10.0 * v[vcrease] ** 2 if vcrease is not None else 0.0
+        if hard and any(e in hard for e in v.link_edges):
+            corner = float("inf")
         if corner > 0.0 or len(creased) > 2:          # a corner: stays (blended below sharpness 1)
             w = min(1.0, corner if corner > 0.0 else sum(sharp[e] for e in creased) / len(creased))
             vp[v] = vp[v].lerp(v.co.copy(), w)
@@ -86,7 +93,7 @@ def _smooth_once(bm, faces, continuity=1.0, linear=False):
         mid[e] = nv
     for e, (k, a, b) in ends.items():
         m = mid[e]
-        left = max(0.0, sharp.get(e, 0.0) - 1.0)
+        left = 0.0 if e in hard else max(0.0, sharp.get(e, 0.0) - 1.0)
         for half, v in ((0, a), (1, b)):
             got = bm.edges.get((v, m))
             if got is not None:
@@ -201,14 +208,14 @@ def _linear_order(bm, counts, ends, mid, built):
     return [f for f in bm.faces if f.select]
 
 
-def smooth(bm, faces, divisions=1, continuity=1.0, method=0):
+def smooth(bm, faces, divisions=1, continuity=1.0, method=0, keep_hard=False):
     """Maya Smooth on ``faces`` (``divisions`` levels, ``continuity`` 0-1; ``method`` 1 = linear: Maya's other
-    numbering). Returns the new faces (selected)."""
+    numbering; ``keep_hard``: Keep Hard Edges). Returns the new faces (selected)."""
     faces = list(faces)
     for _ in range(max(0, divisions)):
         if not faces:
             break
-        faces = _smooth_once(bm, faces, continuity, method == 1)
+        faces = _smooth_once(bm, faces, continuity, method == 1, keep_hard)
     bm.normal_update()
     return faces
 
@@ -244,7 +251,8 @@ def _build_smooth(bm, params, unit):
     if osd:
         from . import smooth_osd
         level0 = smooth_osd.capture(bm)
-    faces = smooth(bm, targets, int(params["divisions"]), params.get("continuity", 1.0), int(params.get("method", 0)))
+    faces = smooth(bm, targets, int(params["divisions"]), params.get("continuity", 1.0), int(params.get("method", 0)),
+                   bool(params.get("keep_hard", False)))
     if level0 is not None:
         target = smooth_osd.order(level0, int(params["divisions"]))
         if target is not None and smooth_osd.renumber(bm, target):
@@ -258,8 +266,9 @@ def _smooth_spec():
     return extrude.add_spec(extrude.Spec(
         'SMOOTH', "polySmoothFace", ("method", "divisions", "continuity"),
         {"method": "Method", "divisions": "Divisions", "continuity": "Continuity"},
-        {"method": 0, "divisions": 1, "continuity": 1.0}, {"method": "INT", "divisions": "INT", "continuity": "NONE"},
-        None, "smooth_edit", _build_smooth, in_view=False))
+        {"method": 0, "divisions": 1, "continuity": 1.0, "keep_hard": False},
+        {"method": "INT", "divisions": "INT", "continuity": "NONE", "keep_hard": "BOOL"},
+        None, "smooth_edit", _build_smooth, in_view=False, manip=("keep_hard",), hidden=("keep_hard",)))
 
 
 SMOOTH = _smooth_spec()
@@ -277,6 +286,8 @@ class ALLSET_OT_smooth(bpy.types.Operator):
                                         description="0 only subdivides, 1 smooths fully (Maya Continuity)")
     method: bpy.props.IntProperty(name="Method", default=0, min=0, max=1,
                                   description="0 exponential, 1 linear (Maya Method: the same faces, other numbering)")
+    keep_hard: bpy.props.BoolProperty(name="Keep Hard Edges", default=False,
+                                      description="Hard edges stay sharp lines (Maya Keep Hard Edges)")
 
     @classmethod
     def poll(cls, context):
@@ -287,7 +298,8 @@ class ALLSET_OT_smooth(bpy.types.Operator):
     def execute(self, context):
         from . import extrude, units
         unit = units.maya_unit(context.scene)
-        params = {"method": self.method, "divisions": self.divisions, "continuity": self.continuity}
+        params = {"method": self.method, "divisions": self.divisions, "continuity": self.continuity,
+                  "keep_hard": self.keep_hard}
         if context.mode == 'EDIT_MESH':
             for ob in context.objects_in_mode_unique_data:
                 if ob.type != 'MESH':

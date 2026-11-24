@@ -266,13 +266,9 @@ NOTICES.update({
                            "Maya's extra Take 001 and repeated clips in later clip files are left out."),
     "File/View Sequence...": (
         "Play Rendered Animation", "Blender plays the render output frames (Render > View Animation)."),
-    "Edit/Delete All by Type/Shading Groups and Materials": (
-        "Purge Unused Data", "Blender removes unused materials (and other unused data) with File > Clean Up > Purge."),
-    "Modify/Replace Objects": (
-        "Link Object Data", "Blender gives the selected objects the active object's mesh (Object > Link/Transfer Data)."),
     # Evaluate Nodes items stand for Blender data
     "Modify/Evaluate Nodes/IK Solvers": (
-        "IK constraints", "Blender mutes the IK constraints (Maya switches the IK solve off); on again unmutes them."),
+        "IK constraints", "Blender keeps solving IK handles, like Maya 2027: only the check state changes."),
     "Modify/Evaluate Nodes/Expressions": (
         "Drivers", "Blender mutes its drivers (Maya expressions); Set Driven Key curves keep working."),
     "Modify/Evaluate Nodes/nRigids": ("Collision", "Blender switches the colliders' Collision off."),

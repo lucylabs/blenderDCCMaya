@@ -5813,16 +5813,23 @@
   "Labels/operators/curves_maya": {
    "1 Linear": "1 Linear",
    "3 Cubic": "3 Cubic",
+   "Anchor Preset": "Anchor Preset",
+   "Anchor Tangents": "Anchor Tangents",
    "At selection": "At selection",
    "Attach Curves": "Attach Curves",
    "Attach method": "Attach method",
    "Between selections": "Between selections",
+   "Bezier": "Bezier",
+   "Bezier Corner": "Bezier Corner",
    "Blend": "Blend",
    "Blend bias": "Blend bias",
+   "Break": "Break",
    "Connect": "Connect",
+   "Corner": "Corner",
    "Cut Curve": "Cut Curve",
    "Degree": "Degree",
    "Detach Curve": "Detach Curve",
+   "Even": "Even",
    "Fillet Curves": "Fillet Curves",
    "Increase by": "Increase by",
    "Insert Knot": "Insert Knot",
@@ -5841,10 +5848,12 @@
    "Radius": "Radius",
    "Rebuild Curve": "Rebuild Curve",
    "Set to": "Set to",
+   "Smooth": "Smooth",
    "Smooth Curves": "Smooth Curves",
    "Smooth factor": "Smooth factor",
    "Straighten Curve": "Straighten Curve",
    "Straightness": "Straightness",
+   "Uneven": "Uneven",
    "Using last curve": "Using last curve"
   },
   "Labels/operators/cut_sew": {
@@ -6380,6 +6389,10 @@
    "Maya Hold Key": "Maya Hold Key",
    "Toggle Pivot Edit": "Toggle Pivot Edit"
   },
+  "Labels/operators/hypershade_more": {
+   "Replace Objects": "Replace Objects",
+   "Shading Groups and Materials": "Shading Groups and Materials"
+  },
   "Labels/operators/ik_fk": {
    "Connect to IK/FK": "Connect to IK/FK",
    "Enable IK Solver": "Enable IK Solver",
@@ -6666,6 +6679,7 @@
    "Automatic": "Automatic",
    "Boolean": "Boolean",
    "Bounding Box": "Bounding Box",
+   "Bridge border edges": "Bridge border edges",
    "Combine": "Combine",
    "Combine with Original": "Combine with Original",
    "Custom threshold (Maya units)": "Custom threshold (Maya units)",
@@ -6689,6 +6703,7 @@
    "Slice": "Slice",
    "Split Edges": "Split Edges",
    "Union": "Union",
+   "With Merge border vertices off: join each open border edge to its copy with a new face (Maya's Border Type Bridge)": "With Merge border vertices off: join each open border edge to its copy with a new face (Maya's Border Type Bridge)",
    "World": "World"
   },
   "Labels/operators/mesh_tools": {
@@ -6847,7 +6862,9 @@
   },
   "Labels/operators/nurbs_select": {
    "CV Selection Boundary": "CV Selection Boundary",
+   "CVs": "CVs",
    "Control Vertex": "Control Vertex",
+   "Select CVs": "Select CVs",
    "Surface Border": "Surface Border"
   },
   "Labels/operators/option_windows": {
@@ -7298,6 +7315,8 @@
    "Continuity": "Continuity",
    "Division levels": "Division levels",
    "Divisions": "Divisions",
+   "Hard edges stay sharp lines (Maya Keep Hard Edges)": "Hard edges stay sharp lines (Maya Keep Hard Edges)",
+   "Keep Hard Edges": "Keep Hard Edges",
    "Method": "Method",
    "Smooth": "Smooth",
    "polySmoothFace": "polySmoothFace"
@@ -7515,7 +7534,8 @@
    "Max influences": "Max influences",
    "Prune Weights Options": "Prune Weights Options",
    "Prune below": "Prune below",
-   "Set Max Influences": "Set Max Influences"
+   "Set Max Influences": "Set Max Influences",
+   "Smooth Skin Weights": "Smooth Skin Weights"
   },
   "Labels/operators/skin_bind": {
    "Bind Skin": "Bind Skin",
@@ -7972,11 +7992,15 @@
    "Select the UV edge ring instead of the loop": "Select the UV edge ring instead of the loop"
   },
   "Labels/operators/uv_modify": {
+   "Copy UVs": "Copy UVs",
    "Distribute UVs": "Distribute UVs",
    "Distribution Distance": "Distribution Distance",
+   "Gather Shells": "Gather Shells",
    "Layout Along": "Layout Along",
+   "Linear Align": "Linear Align",
    "Map Border": "Map Border",
    "Match Grid": "Match Grid",
+   "Paste UVs": "Paste UVs",
    "Stack Similar Shells": "Stack Similar Shells",
    "Straighten Border": "Straighten Border",
    "Tolerance": "Tolerance",
@@ -8299,8 +8323,11 @@
    "An error writes the whole Python traceback into the Script Editor history": "An error writes the whole Python traceback into the Script Editor history",
    "Armature Mode Picker": "Armature Mode Picker",
    "Auto": "Auto",
+   "Auto Custom": "Auto Custom",
+   "Auto Ease": "Auto Ease",
    "Auto Frame": "Auto Frame",
    "Auto Frame Time": "Auto Frame Time",
+   "Auto Mix": "Auto Mix",
    "Autosave": "Autosave",
    "Autosave Destination": "Autosave Destination",
    "Autosave Folder": "Autosave Folder",
@@ -9210,7 +9237,6 @@
    "Delete": "Delete",
    "Delete All Materials": "Delete All Materials",
    "Delete Unused Nodes": "Delete Unused Nodes",
-   "Duplicate": "Duplicate",
    "Hypershade": "Hypershade",
    "Hypershade Edit": "Hypershade Edit",
    "Material": "Material",
@@ -9220,8 +9246,10 @@
    "Pick Material": "Pick Material",
    "Select Materials from Objects": "Select Materials from Objects",
    "Select Objects with Materials": "Select Objects with Materials",
+   "Shading Network": "Shading Network",
    "Tab": "Tab",
-   "Type": "Type"
+   "Type": "Type",
+   "Without Network": "Without Network"
   },
   "Labels/ui/hypershade_panes": {
    "Assign Material To Selection": "Assign Material To Selection",
@@ -12107,7 +12135,9 @@
    "Lay every CV leg of the selected curves on one line, keeping their lengths (Maya Curves > Straighten)": "Lay every CV leg of the selected curves on one line, keeping their lengths (Maya Curves > Straighten)",
    "Move the start of a closed curve to the selected point (Maya Curves > Move Seam)": "Move the start of a closed curve to the selected point (Maya Curves > Move Seam)",
    "Rebuild the selected curves with uniform spans (Maya Curves > Rebuild; default 4 spans, degree 3)": "Rebuild the selected curves with uniform spans (Maya Curves > Rebuild; default 4 spans, degree 3)",
+   "Set the picked Bezier anchors to a preset (Maya Curves > Bezier Curves > Anchor Presets)": "Set the picked Bezier anchors to a preset (Maya Curves > Bezier Curves > Anchor Presets)",
    "Smooth the CVs of the selected curves, ends kept (Maya Curves > Smooth in the Modify section, nHair > Modify\nCurves > Smooth; default Smooth factor 4)": "Smooth the CVs of the selected curves, ends kept (Maya Curves > Smooth in the Modify section, nHair > Modify\nCurves > Smooth; default Smooth factor 4)",
+   "Smooth, break, even or uneven the tangents of the picked Bezier anchors (Maya Curves > Bezier Curves > Tangent\nOptions)": "Smooth, break, even or uneven the tangents of the picked Bezier anchors (Maya Curves > Bezier Curves > Tangent\nOptions)",
    "Split the curve at the edit point nearest each selected CV (Maya Curves > Detach)": "Split the curve at the edit point nearest each selected CV (Maya Curves > Detach)"
   },
   "Tooltips/operators/cut_sew": {
@@ -12346,6 +12376,10 @@
    "Enable a Maya hold mode; tap D to toggle custom pivot editing": "Enable a Maya hold mode; tap D to toggle custom pivot editing",
    "Toggle pivot edit mode (Maya Insert): objects = transform affects only origins; mesh edit mode =\nplace the component pivot with the 3D cursor": "Toggle pivot edit mode (Maya Insert): objects = transform affects only origins; mesh edit mode =\nplace the component pivot with the 3D cursor"
   },
+  "Tooltips/operators/hypershade_more": {
+   "Delete every material and shading group but Maya's defaults; their objects go back to the default material\n(Maya Edit > Delete All by Type > Shading Groups and Materials)": "Delete every material and shading group but Maya's defaults; their objects go back to the default material\n(Maya Edit > Delete All by Type > Shading Groups and Materials)",
+   "Replace the selected objects with duplicates of the last selected one, placed with their transforms (Maya\nModify > Replace Objects)": "Replace the selected objects with duplicates of the last selected one, placed with their transforms (Maya\nModify > Replace Objects)"
+  },
   "Tooltips/operators/ik_fk": {
    "Maya Connect to IK/FK: the selected objects get an Ik Blend that follows the IK handle (select it last)": "Maya Connect to IK/FK: the selected objects get an Ik Blend that follows the IK handle (select it last)",
    "Maya Enable IK Solver: switch the selected IK handles between IK (Ik Blend 1) and FK (Ik Blend 0) keeping\nthe pose": "Maya Enable IK Solver: switch the selected IK handles between IK (Ik Blend 1) and FK (Ik Blend 0) keeping\nthe pose",
@@ -12543,6 +12577,7 @@
   },
   "Tooltips/operators/nurbs_select": {
    "Keep only the outline of the selected CV region on each surface (Maya Select > CV Selection Boundary)": "Keep only the outline of the selected CV region on each surface (Maya Select > CV Selection Boundary)",
+   "Select CVs of the selected curves (Maya Select > All CVs / First CV / Last CV)": "Select CVs of the selected curves (Maya Select > All CVs / First CV / Last CV)",
    "Select the CVs along the borders of the selected surfaces (Maya Select > Surface Border)": "Select the CVs along the borders of the selected surfaces (Maya Select > Surface Border)",
    "Show the CVs of the selected curves and surfaces to pick them (Maya Select > Components > Control Vertex)": "Show the CVs of the selected curves and surfaces to pick them (Maya Select > Components > Control Vertex)"
   },
@@ -12760,7 +12795,8 @@
   "Tooltips/operators/skin_basics": {
    "Maya Go to Bind Pose: every joint of the skeleton back to where it was when the skin was bound": "Maya Go to Bind Pose: every joint of the skeleton back to where it was when the skin was bound",
    "Maya Prune Small Weights: weights below the threshold leave the selected vertices (or the whole skin); the\nrest are normalised. Locked joints keep theirs": "Maya Prune Small Weights: weights below the threshold leave the selected vertices (or the whole skin); the\nrest are normalised. Locked joints keep theirs",
-   "Maya Set Max Influences: limit each vertex to this many joints (weights recomputed by distance; locked joints\nkeep theirs)": "Maya Set Max Influences: limit each vertex to this many joints (weights recomputed by distance; locked joints\nkeep theirs)"
+   "Maya Set Max Influences: limit each vertex to this many joints (weights recomputed by distance; locked joints\nkeep theirs)": "Maya Set Max Influences: limit each vertex to this many joints (weights recomputed by distance; locked joints\nkeep theirs)",
+   "Maya Smooth Skin Weights: even out the skin weights of the selected vertices (the whole skin when none are\nselected) with their neighbours'": "Maya Smooth Skin Weights: even out the skin weights of the selected vertices (the whole skin when none are\nselected) with their neighbours'"
   },
   "Tooltips/operators/skin_bind": {
    "Maya Bind Skin Options question for a mesh that already has a skin": "Maya Bind Skin Options question for a mesh that already has a skin",
@@ -12906,10 +12942,14 @@
    "UV Editor double-click: a UV edge selects its UV edge loop (Ctrl: its edge ring), a UV or a UV face its\nUV shell; Shift adds to the selection": "UV Editor double-click: a UV edge selects its UV edge loop (Ctrl: its edge ring), a UV or a UV face its\nUV shell; Shift adds to the selection"
   },
   "Tooltips/operators/uv_modify": {
+   "Copy the UVs of the selected faces (else the selected UVs) to the UV clipboard (Maya UV Editor Edit > Copy)": "Copy the UVs of the selected faces (else the selected UVs) to the UV clipboard (Maya UV Editor Edit > Copy)",
    "Lay the selected shells out in one row along U, tallest first, scaled to fit the 0-1 square (Maya Layout\nAlong)": "Lay the selected shells out in one row along U, tallest first, scaled to fit the 0-1 square (Maya Layout\nAlong)",
+   "Line the selected UVs up on the line through their bounding-box centre along the two outermost ones (Maya\nLinear Align)": "Line the selected UVs up on the line through their bounding-box centre along the two outermost ones (Maya\nLinear Align)",
    "Line up the selected border UVs between the two end ones (Maya Straighten Border; gaps of up to 5 UVs are\nfilled)": "Line up the selected border UVs between the two end ones (Maya Straighten Border; gaps of up to 5 UVs are\nfilled)",
    "Map each selected face onto the 0-1 square, every face its own UV shell (Maya Unitize)": "Map each selected face onto the 0-1 square, every face its own UV shell (Maya Unitize)",
    "Move each selected UV to the centre of its 1/256 grid cell (default 256 x 256, pixel\ncentres; Maya Match Grid)": "Move each selected UV to the centre of its 1/256 grid cell (default 256 x 256, pixel\ncentres; Maya Match Grid)",
+   "Move the selected shells that lie outside the 0-1 tile back into it by whole tiles (Maya Gather Shells)": "Move the selected shells that lie outside the 0-1 tile back into it by whole tiles (Maya Gather Shells)",
+   "Paste the copied UVs onto the selected faces (each its own UVs) or UVs (Maya UV Editor Edit > Paste)": "Paste the copied UVs onto the selected faces (each its own UVs) or UVs (Maya UV Editor Edit > Paste)",
    "Put the border UVs of the selected shells on the 0-1 square, spaced by the 3D edge lengths (Maya Map Border,\ndefault Square)": "Put the border UVs of the selected shells on the 0-1 square, spaced by the 3D edge lengths (Maya Map Border,\ndefault Square)",
    "Space the selected UVs evenly between the outermost ones (Maya Distribute UVs)": "Space the selected UVs evenly between the outermost ones (Maya Distribute UVs)",
    "Stack every selected shell that has the same shape as an earlier one onto it (Maya Stack Similar Shells)": "Stack every selected shell that has the same shape as an earlier one onto it (Maya Stack Similar Shells)"

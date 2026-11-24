@@ -38,15 +38,20 @@ TANGENTS = {
     "FLAT": ("BEZIER", 'ALIGNED'),
     "PLATEAU": ("BEZIER", 'AUTO_CLAMPED'),
     "AUTO": ("BEZIER", 'AUTO_CLAMPED'),
+    # Maya 2027 Auto Ease / Mix / Custom: the Auto slope rule, their own type kept (operators/maya_tangents.py)
+    "AUTOEASE": ("BEZIER", 'AUTO_CLAMPED'),
+    "AUTOMIX": ("BEZIER", 'AUTO_CLAMPED'),
+    "AUTOCUSTOM": ("BEZIER", 'AUTO_CLAMPED'),
     # Fixed keeps the handles where they are; Blender has no
-    # Stepped Next: Stepped. BREAK / UNIFY only change the handle type (free / aligned).
+    # Stepped Next: Constant + a Stepped modifier on the segment (maya_tangents.sync_step_next). BREAK / UNIFY only change the handle type (free / aligned).
     "FIXED": ("BEZIER", 'ALIGNED'),
     "STEPPED_NEXT": ("CONSTANT", None),
     "BREAK": (None, 'FREE'),
     "UNIFY": (None, 'ALIGNED'),
 }
 # Maya names for the menus / buttons
-TANGENT_LABELS = {"AUTO": "Auto", "SPLINE": "Spline", "CLAMPED": "Clamped", "LINEAR": "Linear", "FLAT": "Flat",
+TANGENT_LABELS = {"AUTO": "Auto", "AUTOEASE": "Auto Ease", "AUTOMIX": "Auto Mix", "AUTOCUSTOM": "Auto Custom",
+                  "SPLINE": "Spline", "CLAMPED": "Clamped", "LINEAR": "Linear", "FLAT": "Flat",
                   "STEPPED": "Stepped", "STEPPED_NEXT": "Stepped Next", "PLATEAU": "Plateau", "FIXED": "Fixed",
                   "BREAK": "Break Tangents", "UNIFY": "Unify Tangents"}
 

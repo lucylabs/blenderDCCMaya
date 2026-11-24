@@ -749,6 +749,132 @@ class ALLSET_OT_curve_insert_knot(bpy.types.Operator):
         return {'FINISHED'}
 
 
+# --- Bezier anchors (Curves > Bezier Curves > Anchor Presets / Tangent Options) ---------------------------------------
+# A Maya bezierCurve anchor = a Blender Bezier point; its in / out tangent CVs = the left / right handles. An end anchor
+# has one tangent only (Maya has no CV before the first anchor or after the last).
+
+def _tangents(sp, k):
+    """Which handles of Bezier point ``k`` are Maya tangent CVs: (left, right)."""
+    n = len(sp.bezier_points)
+    closed = sp.use_cyclic_u
+    return (closed or k > 0), (closed or k < n - 1)
+
+
+def _free(bp):
+    bp.handle_left_type = bp.handle_right_type = 'FREE'
+
+
+def anchor_smooth(bp, left=True, right=True):
+    """Smooth Anchor Tangents: both tangents along the line from the in tangent to the out tangent, each keeping its
+    length. Returns whether it could (both tangents there and apart)."""
+    if not (left and right):
+        return False
+    d = bp.handle_right - bp.handle_left
+    if d.length < 1e-12:
+        return False
+    d.normalize()
+    ll, lr = (bp.handle_left - bp.co).length, (bp.handle_right - bp.co).length
+    _free(bp)
+    bp.handle_left, bp.handle_right = bp.co - d * ll, bp.co + d * lr
+    bp.handle_left_type = bp.handle_right_type = 'ALIGNED'
+    return True
+
+
+def anchor_even(bp, left=True, right=True):
+    """Even Anchor Tangents: both tangents the mean of their lengths, directions kept."""
+    if not (left and right):
+        return False
+    a, b = bp.handle_left - bp.co, bp.handle_right - bp.co
+    if a.length < 1e-12 or b.length < 1e-12:
+        return False
+    m = (a.length + b.length) / 2
+    lt, rt = bp.handle_left_type, bp.handle_right_type
+    _free(bp)
+    bp.handle_left, bp.handle_right = bp.co + a.normalized() * m, bp.co + b.normalized() * m
+    bp.handle_left_type, bp.handle_right_type = ('FREE', 'FREE') if 'FREE' in (lt, rt) else (lt, rt)
+    return True
+
+
+def anchor_preset(bp, preset, left=True, right=True):
+    """Anchor Presets: 0 Bezier (smooth tangents; a corner whose tangents sit on the anchor stays, like Maya),
+    1 Bezier Corner (the tangents break, nothing moves), 2 Corner (the tangents onto the anchor)."""
+    if preset == 0:
+        return anchor_smooth(bp, left, right)
+    _free(bp)
+    if preset == 2:
+        bp.handle_left, bp.handle_right = bp.co.copy(), bp.co.copy()
+    return True
+
+
+def _picked_anchors(context):
+    """(spline, point index) of the picked anchors of the selected Bezier curves (read in Object mode)."""
+    out = []
+    for ob in context.selected_objects:
+        if ob.type == 'CURVE':
+            for sp in ob.data.splines:
+                if sp.type == 'BEZIER':
+                    out += [(sp, k) for k, bp in enumerate(sp.bezier_points) if bp.select_control_point]
+    return out
+
+
+class _AnchorOp:
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode == 'EDIT_CURVE'
+
+    def apply(self, bp, left, right):
+        raise NotImplementedError
+
+    def execute(self, context):
+        # Bezier points are written in Object mode (Edit Mode keeps its own copy of the curve); the picks stay
+        bpy.ops.object.mode_set(mode='OBJECT')
+        try:
+            done = 0
+            for sp, k in _picked_anchors(context):
+                done += bool(self.apply(sp.bezier_points[k], *_tangents(sp, k)))
+            for ob in context.selected_objects:
+                if ob.type == 'CURVE':
+                    ob.data.update_tag()
+        finally:
+            bpy.ops.object.mode_set(mode='EDIT')
+        if not done:
+            self.report({'WARNING'}, "Select Bezier anchors")
+        return {'FINISHED'}
+
+
+class ALLSET_OT_bezier_anchor_preset(_AnchorOp, bpy.types.Operator):
+    """Set the picked Bezier anchors to a preset (Maya Curves > Bezier Curves > Anchor Presets)"""
+    bl_idname = "allset.bezier_anchor_preset"
+    bl_label = "Anchor Preset"
+
+    preset: EnumProperty(items=[('0', "Bezier", ""), ('1', "Bezier Corner", ""), ('2', "Corner", "")], default='0',
+                         options={'SKIP_SAVE'})
+
+    def apply(self, bp, left, right):
+        return anchor_preset(bp, int(self.preset), left, right)
+
+
+class ALLSET_OT_bezier_anchor_state(_AnchorOp, bpy.types.Operator):
+    """Smooth, break, even or uneven the tangents of the picked Bezier anchors (Maya Curves > Bezier Curves > Tangent
+    Options)"""
+    bl_idname = "allset.bezier_anchor_state"
+    bl_label = "Anchor Tangents"
+
+    state: EnumProperty(items=[('SMOOTH', "Smooth", ""), ('BREAK', "Break", ""), ('EVEN', "Even", ""),
+                               ('UNEVEN', "Uneven", "")], default='SMOOTH', options={'SKIP_SAVE'})
+
+    def apply(self, bp, left, right):
+        if self.state == 'SMOOTH':
+            return anchor_smooth(bp, left, right)
+        if self.state == 'EVEN':
+            return anchor_even(bp, left, right)
+        if self.state == 'BREAK':
+            _free(bp)
+        return True        # Uneven: the lengths may differ again (nothing moves)
+
+
 classes = (ALLSET_OT_curve_insert_knot, ALLSET_OT_curve_rebuild, ALLSET_OT_curve_attach, ALLSET_OT_curve_detach, ALLSET_OT_curve_cut,
            ALLSET_OT_curve_fillet, ALLSET_OT_curve_straighten, ALLSET_OT_curve_move_seam,
-           ALLSET_OT_curve_smooth_curves)
+           ALLSET_OT_curve_smooth_curves, ALLSET_OT_bezier_anchor_preset, ALLSET_OT_bezier_anchor_state)

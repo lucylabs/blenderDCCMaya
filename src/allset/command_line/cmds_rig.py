@@ -62,17 +62,24 @@ def makeIdentity(*args, **kwargs):
     r = f.get("rotate", "r", False)
     s = f.get("scale", "s", False)
     f.get("normal", "n", 0)
-    f.get("preserveNormals", "pn", True)
+    pn = f.get("preserveNormals", "pn", False)        # Maya's command default: a mirrored mesh keeps its winding
     f.get("jointOrient", "jo", False)
     f.done()
-    obs = _objects(args)
     if not (t or r or s):
         t = r = s = True
+    if apply:
+        from .cmds_rig_ops5 import freeze_joints         # joints: the rotation into the jointOrient
+        names = [n for n in _flatten(args) if isinstance(n, str)]
+        rest = freeze_joints(names, bool(r)) if names else names
+        if names and not rest:
+            return None
+        args = tuple(rest)
+    obs = _objects(args)
     _view_layer()
     if apply:
         # like Maya, an instance and what is below it is not frozen
         freeze.freeze(obs, translate=bool(t), rotate=bool(r), scale=bool(s),
-                      refuse={o for o in freeze.hierarchy(obs) if freeze.instanced(o)})
+                      refuse={o for o in freeze.hierarchy(obs) if freeze.instanced(o)}, preserve_normals=bool(pn))
     else:
         freeze.reset(freeze.hierarchy(obs), translate=bool(t), rotate=bool(r), scale=bool(s))
     _view_layer()
@@ -139,6 +146,10 @@ def _get_attr(fn, args, kwargs):
             return _interp_type(owner, entry)
         if name in ("offset", "o") and "offset" in entry:
             return [tuple(_from_rad(float(x)) for x in entry["offset"])]
+        from .cmds_rig_ops4 import rest_get          # restTranslate / restRotate
+        got = rest_get(fn, owner, entry, name)
+        if got is not NotImplemented:
+            return got
         raise ValueError(f"No attribute '{name}' on {n}")
     if _is_joint(node):
         arm, bone = find_joint(node)
@@ -193,6 +204,10 @@ def _set_attr(fn, args, kwargs):
             reg[n] = entry
             _store(owner, reg)
             return None
+        if name not in aliases and values:
+            from .cmds_rig_ops4 import rest_set      # restTranslate / restRotate
+            if rest_set(fn, owner, entry, name, values) is not NotImplemented:
+                return None
         if name not in aliases or not values:
             raise RuntimeError(f"setAttr: '{n}.{name}' can't be set in Maya Workflow Kit")
         if entry.get("group"):
@@ -212,6 +227,12 @@ def _set_attr(fn, args, kwargs):
         arm, bone = find_joint(node)
         if name in ("radius", "rad") and values:
             bone[JOINT_RADIUS] = float(values[0])
+            return None
+        from .cmds_rig_ops3 import set_joint_attr        # side / type / otherType / drawLabel / preferredAngle
+        if set_joint_attr(arm, bone, name, values):
+            return None
+        from .cmds_rig_ops5 import set_joint_channel       # translate / rotate / scale / jointOrient
+        if set_joint_channel(arm, bone, name, values):
             return None
         raise RuntimeError(f"setAttr: '{node}.{name}' of a joint can't be set by script in Maya Workflow Kit")
     if not values:
@@ -334,6 +355,11 @@ def _ls(fn, args, kwargs):
     types_ = [typ] if isinstance(typ, str) else list(typ or [])
     sl = _flag(kwargs, "selection", "sl", False)
     names = [str(n) for n in _flatten(args)]
+    if types_ == ["character"] or (sl and not names and not types_):
+        from .cmds_rig_ops5 import ls_characters             # character set nodes (Key > Character Set)
+        res = ls_characters(fn, kwargs, sl, names)
+        if res is not PASS:
+            return res
     special = [t for t in types_ if t in ("joint", "constraint", "poleVectorConstraint") + CONSTRAINT_TYPES]
     if special and len(special) == len(types_):
         from .cmds_rig_common import pole_nodes
@@ -434,7 +460,9 @@ def _obj_exists(fn, args, kwargs):
     node = name.split(".", 1)[0]
     hit = find_node(node)
     if hit is not None:
-        return "." not in name or name.split(".", 1)[1] in _aliases(hit[0], hit[2])
+        from .cmds_rig_ops4 import rest_plug
+        attr = name.split(".", 1)[1] if "." in name else ""
+        return not attr or attr in _aliases(hit[0], hit[2]) or rest_plug(hit[0], hit[2], attr) is not None
     if _is_joint(node):
         return True
     from .cmds_rig_common import pole_node
@@ -484,6 +512,15 @@ def _selected_joints():
 _INTERCEPT = {"move": _transform("move"), "rotate": _transform("rotate"), "scale": _transform("scale"),
               "getAttr": _get_attr, "setAttr": _set_attr, "xform": _xform, "listRelatives": _list_relatives,
               "ls": _ls, "select": _select, "delete": _delete, "objExists": _obj_exists}
+
+
+def _keyframe(fn, args, kwargs):
+    from .cmds_rig_ops5 import joint_keyframe, blend_shape_keyframe   # keyframe -q on joints / blendShapes
+    r = joint_keyframe(fn, args, kwargs)
+    return blend_shape_keyframe(fn, args, kwargs) if r is PASS else r
+
+
+_INTERCEPT["keyframe"] = _keyframe
 
 
 def intercept(command, fn, args, kwargs):

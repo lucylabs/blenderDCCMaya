@@ -13,7 +13,7 @@ import re
 import bpy
 from mathutils import Matrix
 
-from .cmds_shim import (_Flags, _flatten, _object, _objects, _selection, _select_only, _is_shape_name,
+from .cmds_shim import (DEFAULT_CAMERAS, _Flags, _flatten, _object, _objects, _selection, _select_only, _is_shape_name,
                         _long_name, _view_layer, channel_keys, set_name, shape_of, type_matches,
                         unique_name, _to_bu, from_maya, new_rotation_mode, note_pivot)
 
@@ -38,15 +38,25 @@ def delete(*args, **kwargs):
     channels = f.get("channels", "c", False)
     static = f.get("staticChannels", "sc", False)
     constraints = f.get("constraints", "cn", False)
+    motion_paths = f.get("motionPaths", "mp", False)
     f.get("hierarchy", "hi", None)          # Maya deletes what is below a node anyway (the DAG rule)
     f.get("inputConnectionsAndNodes", "icn", False)
-    f.get("all", None, False)
+    every = f.get("all", None, False)
     f.get("shape", "s", False)
     f.done()
-    if channels or static or constraints:
-        return _delete_by_type(list(_flatten(args)), channels, static, constraints)
-    context = bpy.context
     names = list(_flatten(args))
+    if every and not names and (ch or channels or static or constraints or motion_paths):
+        # Edit > Delete All by Type: the whole scene
+        names = [o for o in bpy.context.scene.objects if o.name not in DEFAULT_CAMERAS]
+        if not names:
+            return None
+        if ch:
+            names = [o for o in names if o.type == 'MESH' or o.type in ('CURVE', 'SURFACE')]
+            if not names:
+                return None
+    if channels or static or constraints or motion_paths:
+        return _delete_by_type(names, channels, static, constraints, motion_paths)
+    context = bpy.context
     nodes = [n for n in names if not isinstance(n, bpy.types.Object) and _history_owner(str(n)) is not None
              and bpy.data.objects.get(str(n)) is None]
     if nodes:
@@ -71,13 +81,17 @@ def delete(*args, **kwargs):
     return None
 
 
-def _delete_by_type(names, channels, static, constraints):
-    """Edit > Delete by Type > Channels / Static Channels / Constraints (``history.delete_by_type``) on the named or
-    selected objects. Maya leaves the channels at the values they show: a channel loses its curve at the current
-    frame's value; a constrained object keeps the place its constraint gave it."""
+def _delete_by_type(names, channels, static, constraints, motion_paths=False):
+    """Edit > Delete by Type > Channels / Static Channels / Constraints / Motion Paths (``history.delete_by_type``)
+    on the named or selected objects. Maya leaves the channels at the values they show: a channel loses its curve at
+    the current frame's value; a constrained object keeps the place its constraint gave it; an object loses its
+    motion path (and the path's position markers) and goes back to its own channel values."""
     from ..operators import history
     context = bpy.context
     obs = _objects(names)
+    if motion_paths:
+        history.delete_by_type(context, 'MOTION_PATHS', obs)
+        _view_layer()
     if constraints:
         context.view_layer.update()
         held = {ob: ob.matrix_world.copy() for ob in obs if ob.constraints}
@@ -250,6 +264,7 @@ def parent(*args, **kwargs):
     if world:
         if not obs:
             raise RuntimeError("parent: Nothing selected")
+        _view_layer()                    # world matrices after earlier moves of the parents
         parenting.unparent(obs, preserve=not relative)
         children = obs
     else:
@@ -432,7 +447,10 @@ def duplicate(*args, **kwargs):
         if not roots_only:
             out += [c.name for c in _preorder(new)]
     dup.PAIRS.clear()
-    dup.PAIRS.update(pairs)
+    if smart or roots_only:
+        # the copies Duplicate with Transform repeats from: Maya's Ctrl+D (duplicate -rr) and -smartTransform record
+        # them; a scripted duplicate without -rr doesn't (parity 898: duplicate, move, duplicate -st copies in place)
+        dup.PAIRS.update(pairs)
     _view_layer()
     if not args or any(o in picked for o in obs):
         _select_only(made)          # Maya: the copies replace a selected original; else the selection stays

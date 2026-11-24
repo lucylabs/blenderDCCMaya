@@ -86,17 +86,25 @@ def test_twist_is_continuous_and_linear_ignores_smooth_only_parameters():
     first = caps()
     second = caps()
     poly.bridge(first, params(divisions=3), 1)
-    poly.bridge(second, params(divisions=3, taper=.5, twist_angle=45), 1)
+    poly.bridge(second, params(divisions=3, taper=.5), 1)
     assert fingerprint(first) == fingerprint(second)
     first.free()
     second.free()
+    # version 1 ignored Twist on a Linear path; Maya's (version 2) turns the correspondence by whole steps
+    for version, same in ((1, True), (2, False)):
+        first, second = caps(), caps()
+        poly.bridge(first, params(divisions=3, evaluation_version=version), 1)
+        poly.bridge(second, params(divisions=3, twist_angle=30, evaluation_version=version), 1)
+        assert (fingerprint(first) == fingerprint(second)) == same
+        first.free()
+        second.free()
 
 
 def test_legacy_integer_twist_keeps_its_bridge_offset_meaning():
     first = caps()
     second = caps()
     poly.bridge(first, {'divisions': 3, 'twist': 1, 'use_faces': True}, 1)
-    poly.bridge(second, params(divisions=3, bridge_offset=1), 1)
+    poly.bridge(second, params(divisions=3, bridge_offset=1, evaluation_version=0), 1)
     assert fingerprint(first) == fingerprint(second)
     first.free()
     second.free()

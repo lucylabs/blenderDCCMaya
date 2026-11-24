@@ -419,6 +419,28 @@ class ALLSET_OT_sdk_key(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def selected_driven(context):
+    """(driver node, driver channel, SDK curves) of the selected driven objects when the Set Driven Key window has
+    nothing loaded (Maya's Go to Previous / Next work from the selected driven object's driven keys): the first
+    driver their curves read, and every curve reading it. (None, "", []) when none is driven."""
+    from .driven_key_channels import _target
+    drv, drv_attr, fcs = None, "", []
+    for node in context.selected_objects:
+        for key in channels(node):
+            for fc in input_curves(node, key):
+                t = _target(fc)
+                if drv is None and isinstance(t.id, bpy.types.Object):
+                    drv = t.id
+                    drv_attr = next((k for k in channels(drv) if (c := chan(drv, k)) is not None
+                                     and c.var_path == t.data_path), "")
+                    if not drv_attr:
+                        drv = None
+                        continue
+                if drv is not None and t.id == drv and chan(drv, drv_attr).var_path == t.data_path:
+                    fcs.append(fc)
+    return drv, drv_attr, fcs
+
+
 class ALLSET_OT_sdk_go(bpy.types.Operator):
     """Set the driver to the previous / next driven key (Key > Set Driven Key > Go to Previous / Next)"""
     bl_idname = "allset.sdk_go"
@@ -429,19 +451,21 @@ class ALLSET_OT_sdk_go(bpy.types.Operator):
 
     def execute(self, context):
         st = state(context)
-        drv = driver_node(st)
+        drv, drv_attr = driver_node(st), st.driver_attr
         fcs = [fc for node in driven_nodes(st) for key in driven_keys(st)
-               if (fc := driver_curve(node, key, drv, st.driver_attr)) is not None] if drv is not None else []
+               if (fc := driver_curve(node, key, drv, drv_attr)) is not None] if drv is not None else []
+        if not fcs:
+            drv, drv_attr, fcs = selected_driven(context)
         if not fcs:
             self.report({'WARNING'}, "Load a driver and driven attributes with keys (Set Driven Key window)")
             return {'CANCELLED'}
         scale = fcurve_scale(fcs[0])
-        x = step_to(key_xs(fcs), raw_value(drv, st.driver_attr) * scale, self.direction)
+        x = step_to(key_xs(fcs), raw_value(drv, drv_attr) * scale, self.direction)
         if x is None:
             results.result(self, "No more driven keys")
             return {'CANCELLED'}
         release_all()
-        set_raw_value(drv, st.driver_attr, x / scale)
+        set_raw_value(drv, drv_attr, x / scale)
         context.view_layer.update()
         return {'FINISHED'}
 

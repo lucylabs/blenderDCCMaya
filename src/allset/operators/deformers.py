@@ -845,6 +845,11 @@ def _nl_values(kind, v):
         out["Factor"] = float(v.get("factor", 0.0))
     elif kind == 'FLARE':
         out["End Flare X"] = float(v.get("end_flare", 1.0))
+        # nonLinear -type flare -sfx / -sfz / -efz / -curve (the option window sets End Flare X only)
+        for key, name in (("start_flare_x", "Start Flare X"), ("start_flare_z", "Start Flare Z"),
+                          ("end_flare_z", "End Flare Z"), ("curve", "Curve")):
+            if key in v:
+                out[name] = float(v[key])
     else:
         out["Amplitude"] = float(v.get("amplitude", 0.0))
         out["Wavelength"] = float(v.get("wavelength", 2.0 if kind == 'SINE' else 1.0))

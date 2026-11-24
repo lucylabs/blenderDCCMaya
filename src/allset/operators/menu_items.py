@@ -210,7 +210,17 @@ class ALLSET_OT_object_display(bpy.types.Operator):
         if not obs:
             self.report({'WARNING'}, "Nothing selected.")
             return {'CANCELLED'}
+        from ..command_line import cmds_shim  # noqa: F401  (loads the look-alike and its modules first)
+        from ..command_line import cmds_display_ops as shim_display
         for ob in obs:
+            if self.kind in ('TEMPLATE', 'UNTEMPLATE') and shim_display is not None:
+                # Maya keeps a templated node in the selection list: the maya.cmds look-alike's kept selection
+                was = ob.select_get()
+                shim_display.set_template(ob, self.kind == 'TEMPLATE')
+                if self.kind == 'TEMPLATE' and was:
+                    ob.select_set(False)
+                    shim_display._keep_selection(ob, True)
+                continue
             if self.kind == 'TEMPLATE':
                 ob[TEMPLATE_PROP] = ob.display_type
                 ob.display_type = 'WIRE'

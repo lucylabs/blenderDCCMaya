@@ -276,7 +276,33 @@ def extra_material(kind):
         ramp.location = (100, 0)
         links.new(light, ramp.inputs["Fac"])
         links.new(ramp.outputs["Color"], emit.inputs["Color"])
+    _tag_maya(mat, _EXTRA_BASE[kind])
     return mat
+
+
+def env_fog_material():
+    """Maya's envFog made by the command line's shadingNode: a material holding the fog (Principled Volume; the
+    Hypershade's Env Fog item puts it on the World instead)."""
+    mat = _new_material(_EXTRA_BASE['ENV_FOG'])
+    nodes, links, out = _fresh_tree(mat)
+    vol = nodes.new('ShaderNodeVolumePrincipled')
+    vol.location = (300, -200)
+    links.new(vol.outputs[0], out.inputs["Volume"])
+    _tag_maya(mat, _EXTRA_BASE['ENV_FOG'])
+    return mat
+
+
+def _tag_maya(mat, maya_type):
+    """A Maya material the command line knows (material.EXTRA_TYPES): its type and Maya's default values on the
+    Blender nodes (command_line/cmds_material_ops.py)."""
+    from . import material
+    if maya_type not in material.EXTRA_TYPES:
+        return
+    mat[material.TYPE_PROP] = maya_type
+    mat[material.MAYA_PROP] = 1
+    from ..command_line import cmds_shim  # noqa: F401  (loads the shim and its node modules)
+    from ..command_line import cmds_material_ops
+    cmds_material_ops.apply_defaults(mat)
 
 
 class ALLSET_OT_hs_create_extra(bpy.types.Operator):

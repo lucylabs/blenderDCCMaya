@@ -89,6 +89,10 @@ def _write_grid(context, data, grid):
         layer = context.view_layer
         prev = layer.objects.active
         layer.objects.active = tmp
+        # edit mode takes every selected surface along (its selected points would be extruded too)
+        others = [o for o in layer.objects if o.select_get()]
+        for o in others:
+            o.select_set(False)
         try:
             bpy.ops.object.mode_set(mode='EDIT')
             for _ in range(nv - 1):
@@ -97,6 +101,8 @@ def _write_grid(context, data, grid):
         finally:
             layer.objects.active = prev
             bpy.data.objects.remove(tmp)
+            for o in others:
+                o.select_set(True)
         sp = data.splines[0]
     for j, row in enumerate(rows):
         for i, c in enumerate(row):

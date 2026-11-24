@@ -112,6 +112,24 @@ ATTRS = {
     "standardSurface": (_STANDARD_SURFACE, _STANDARD_SURFACE_HIDDEN),
     "aiStandardSurface": (_AI_STANDARD_SURFACE, _STANDARD_SURFACE_HIDDEN),
     "openPBRSurface": (_OPENPBR, _OPENPBR_HIDDEN),
+    # keyable order of these not checked against Maya (the goldens read a few values only)
+    "useBackground": ([("specularColor", _C, _g(0.5)), ("reflectivity", _F, 0.5), ("reflectionLimit", _I, 1),
+                       ("shadowMask", _F, 1.0), ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
+    "lightFog": ([("color", _C, _g(1.0)), ("density", _F, 1.0), ("colorBasedTransparency", _B, True),
+                  ("fastDropOff", _B, False), ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
+    "volumeFog": ([("color", _C, _g(0.9)), ("transparency", _C, _g(0.5)), ("incandescence", _C, _g(0.0)),
+                   ("glowIntensity", _F, 0.0), ("density", _F, 1.0), ("dropoffShape", _I, 0),
+                   ("edgeDropoff", _F, 0.0), ("axialDropoff", _F, 0.0), ("dropoffMethod", _I, 0),
+                   ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
+    "volumeShader": ([("outColor", _C, _g(0.0)), ("outTransparency", _C, _g(0.0)), ("outGlowColor", _C, _g(0.0)),
+                      ("outMatteOpacity", _C, _g(1.0))], []),
+    "shadingMap": ([("color", _C, _g(0.5)), ("shadingMapColor", _C, _g(0.0)), ("mapFunctionU", _I, 0),
+                    ("mapFunctionV", _I, 1), ("glowIntensity", _F, 0.0), ("matteOpacity", _F, 1.0)],
+                   [("matteOpacityMode", _I, 2)]),
+    # envFog: colour / density only (Maya's defaults not checked by a golden)
+    "envFog": ([("color", _C, _g(0.5)), ("density", _F, 0.1)], []),
+    "hairTubeShader": ([("specularColor", _C, _g(0.3)), ("specularPower", _F, 20.0), ("translucence", _F, 0.5),
+                        ("glowIntensity", _F, 0.0), ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
 }
 
 # --- where the kit keeps a value ------------------------------------------------------------------------------------
@@ -169,6 +187,15 @@ _LINKS = {
     "standardSurface": _SS_LINKS,
     "aiStandardSurface": _SS_LINKS,
     "openPBRSurface": _OPENPBR_LINKS,
+    # materials built from other nodes (operators/render_more.py): ("node", Blender node idname, input, scale)
+    "lightFog": {"color": ("node", "ShaderNodeVolumeScatter", "Color", 1.0),
+                 "density": ("node", "ShaderNodeVolumeScatter", "Density", 1.0)},
+    "volumeFog": {"color": ("node", "ShaderNodeVolumeScatter", "Color", 1.0),
+                  "density": ("node", "ShaderNodeVolumeScatter", "Density", 1.0)},
+    "volumeShader": {"outColor": ("node", "ShaderNodeVolumePrincipled", "Color", 1.0)},
+    "envFog": {"color": ("node", "ShaderNodeVolumePrincipled", "Color", 1.0),
+               "density": ("node", "ShaderNodeVolumePrincipled", "Density", 1.0)},
+    "shadingMap": {"color": ("node", "ShaderNodeBsdfDiffuse", "Color", 1.0)},
 }
 
 
@@ -232,6 +259,25 @@ def _socket(mat, name):
     return sock if sock is not None and hasattr(sock, "default_value") else None
 
 
+def _node_socket(mat, idname, name):
+    """Input ``name`` of the material's first ``idname`` node (the Blender node a built material's attribute lives
+    on), or None."""
+    tree = mat.node_tree
+    node = next((n for n in tree.nodes if n.bl_idname == idname), None) if tree is not None else None
+    sock = node.inputs.get(name) if node is not None else None
+    return sock if sock is not None and hasattr(sock, "default_value") else None
+
+
+def apply_defaults(mat):
+    """Maya's default values on the Blender nodes of a built material's linked attributes (``_LINKS`` "node")."""
+    table = _table(mat) or {}
+    for name, link in _LINKS.get(_type(mat), {}).items():
+        if link[0] == "node" and name in table:
+            sock = _node_socket(mat, link[1], link[2])
+            if sock is not None:
+                _sock_set(sock, table[name][1], link[3])
+
+
 def _sock_get(sock, scale):
     v = sock.default_value
     if hasattr(v, "__len__"):
@@ -270,6 +316,10 @@ def _get(mat, name, kind, default):
             sock = _socket(mat, "Anisotropic Rotation")
             if sock is not None:
                 return float(sock.default_value) * 360.0
+        elif how == "node":
+            sock = _node_socket(mat, link[1], link[2])
+            if sock is not None:
+                return _sock_get(sock, link[3])
     value = _stored(mat, name, default)
     if kind == _I:
         return int(value)
@@ -296,6 +346,11 @@ def _set(mat, name, kind, value):
     if how == "prop":
         setattr(mat, link[1], float(value))
         return
+    if how == "node":
+        sock = _node_socket(mat, link[1], link[2])
+        if sock is not None:
+            _sock_set(sock, value, link[3])
+            return
     if how == "base":
         weight_attr, colour_attr = link[1], link[2]
         colour = _get(mat, colour_attr, _C, _default_of(mat, colour_attr))

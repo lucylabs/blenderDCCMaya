@@ -56,6 +56,7 @@ def apply_side(fc, index, kind, side):
         setattr(kp, "handle_left_type" if side == "IN" else "handle_right_type", handle)
     if kind == "FLAT":
         (kp.handle_left if side == "IN" else kp.handle_right).y = kp.co.y
+    maya_tangents.settle(fc, kp)
     if interp is not None and not (side == "IN" and kind == "LINEAR"):
         # a linear in tangent leaves the previous key's out tangent (and so its segment's interpolation) alone
         seg = index - 1 if side == "IN" else index
@@ -102,7 +103,7 @@ class ALLSET_OT_set_tangent(bpy.types.Operator):
     def description(cls, context, props):
         interp, handle = time_keys.TANGENTS[props.kind]
         blender = " + ".join(x.replace("_", " ").title() for x in (interp, handle) if x)
-        note = " (Blender has no Stepped Next)" if props.kind == "STEPPED_NEXT" else ""
+        note = " + a Stepped modifier on the segment" if props.kind == "STEPPED_NEXT" else ""
         return f"{time_keys.TANGENT_LABELS[props.kind]} tangents = Blender {blender}{note}"
 
     def execute(self, context):
@@ -111,9 +112,7 @@ class ALLSET_OT_set_tangent(bpy.types.Operator):
         else:
             a, b = time_keys.time_range(context)
             n = time_keys.set_tangent(context, a, b, self.kind)
-        if self.kind == "STEPPED_NEXT":
-            results.result(self, "Stepped Next isn't available in Blender: Stepped used")
-        elif not n:
+        if not n:
             self.report({'WARNING'}, "No keys selected" if in_graph_editor(context) or in_dope_sheet(context)
                         else "No keys at this time")
         _redraw(context)

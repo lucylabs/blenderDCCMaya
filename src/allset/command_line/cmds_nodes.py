@@ -156,6 +156,12 @@ def _node(name):
     for arm in bpy.data.armatures:
         if arm.users and name in arm.bones:
             return Node('BONE', name, "joint", arm.bones[name], arm)
+    for ob in bpy.context.scene.objects:      # a kit node only noted after a creation node (polySmartExtrude1)
+        owner = prim_history.owner_of(ob)
+        node = prim_history.node_dict(owner)
+        for e in (node.get(prim_history.CHAIN, ()) if node is not None else ()):
+            if e.get("name") == name:
+                return Node('CHAIN', name, e.get("type", ""), owner, ob)
     return None
 
 

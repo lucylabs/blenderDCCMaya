@@ -312,4 +312,81 @@ class ALLSET_OT_go_to_bind_pose(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = (ALLSET_OT_prune_small_weights, ALLSET_OT_set_max_influences, ALLSET_OT_go_to_bind_pose)
+# --- Smooth Skin Weights ------------------------------------------------------------------------------
+
+# Maya Smooth Skin Weights (default options), fitted to Maya 2027 (parity 977, a bound cylinder): each vertex moves
+# SMOOTH_AMOUNT of the way to the average of its edge neighbours' weights, each neighbour weighted by 1 / edge length
+# (world space), all vertices from the weights before the pass; locked influences keep theirs; normalised after.
+SMOOTH_AMOUNT = 0.3
+
+
+def smooth_weights(mesh, ids=None, amount=SMOOTH_AMOUNT):
+    """Smooth the skin weights of vertices ``ids`` (None = all) of skinned ``mesh``; returns how many changed."""
+    groups = _influence_groups(mesh)
+    if not groups:
+        return 0
+    w = weights(mesh, groups)
+    me = mesh.data
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    mw = np.array(mesh.matrix_world)
+    pts = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
+    ev = np.empty(len(me.edges) * 2, dtype=np.int64)
+    me.edges.foreach_get("vertices", ev)
+    ev = ev.reshape(-1, 2)
+    length = np.linalg.norm(pts[ev[:, 0]] - pts[ev[:, 1]], axis=1)
+    inv = np.where(length > 1e-12, 1.0 / np.maximum(length, 1e-12), 0.0)
+    acc = np.zeros_like(w)
+    tot = np.zeros(len(w))
+    np.add.at(acc, ev[:, 0], w[ev[:, 1]] * inv[:, None])
+    np.add.at(acc, ev[:, 1], w[ev[:, 0]] * inv[:, None])
+    np.add.at(tot, ev[:, 0], inv)
+    np.add.at(tot, ev[:, 1], inv)
+    rows = np.arange(len(w)) if ids is None else np.asarray(sorted(set(ids)), dtype=np.int64)
+    rows = rows[tot[rows] > 0]
+    if not len(rows):
+        return 0
+    locked = np.array([g.lock_weight for g in groups], dtype=bool)
+    new = w.copy()
+    avg = acc[rows] / tot[rows][:, None]
+    new[rows] = w[rows] + amount * (avg - w[rows])
+    new[np.ix_(rows, locked)] = w[np.ix_(rows, locked)]
+    free = ~locked
+    keep = new[np.ix_(rows, locked)].sum(axis=1)
+    have = new[np.ix_(rows, free)].sum(axis=1)
+    scale = np.divide(np.maximum(1.0 - keep, 0.0), have, out=np.ones_like(have), where=have > 1e-12)
+    new[np.ix_(rows, free)] *= scale[:, None]
+    write(mesh, groups, new, rows)
+    me.update()
+    return int(len(rows))
+
+
+class ALLSET_OT_smooth_skin_weights(bpy.types.Operator):
+    """Maya Smooth Skin Weights: even out the skin weights of the selected vertices (the whole skin when none are
+    selected) with their neighbours'"""
+    bl_idname = "allset.smooth_skin_weights"
+    bl_label = "Smooth Skin Weights"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def poll(cls, context):
+        return bool(_skinned_meshes(context))
+
+    def execute(self, context):
+        meshes = _skinned_meshes(context)
+        rows = {m.name: target_rows(m) for m in meshes}          # the selected vertices, else all
+        edit = context.mode == 'EDIT_MESH'
+        if edit:
+            bpy.ops.object.mode_set(mode='OBJECT')               # vertex groups can't be written in edit mode
+        n = sum(smooth_weights(m, rows[m.name].tolist()) for m in meshes)
+        if edit:
+            bpy.ops.object.mode_set(mode='EDIT')
+        if not n:
+            self.report({'WARNING'}, "Select skinned vertices or a skinned mesh")
+            return {'CANCELLED'}
+        results.result(self, f"Smoothed the weights of {n} vertices")
+        return {'FINISHED'}
+
+
+classes = (ALLSET_OT_prune_small_weights, ALLSET_OT_set_max_influences, ALLSET_OT_go_to_bind_pose,
+           ALLSET_OT_smooth_skin_weights)

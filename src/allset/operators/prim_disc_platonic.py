@@ -5,7 +5,7 @@ subdivision) and ``poly_platonic`` (tetrahedron ... icosahedron, subdivided and 
 
 import math
 
-from .prim_nodes import ALL, Mesh
+from .prim_nodes import ALL, Mesh, face_order_edges
 from .prim_poly import _lerp
 
 
@@ -42,52 +42,7 @@ def _disc_2d(n, mode, sub, r):
         if sub == 0:
             b.faces.append([b.v(c) for c in corners])
             return b
-        g = 2 ** (sub - 1)
-        for i in range(n):
-            c, nxt, prv = corners[i], corners[(i + 1) % n], corners[i - 1]
-            m1, m0 = _lerp(c, nxt, 0.5), _lerp(prv, c, 0.5)
-            # kite c -> m1 -> centre -> m0, bilinear g x g
-            for y in range(g):
-                for x in range(g):
-                    def pt(s, t):
-                        a0 = _lerp(m0, c, s)
-                        a1 = _lerp(centre, m1, s)
-                        return _lerp(a0, a1, t)
-                    quad = [pt((x) / g, y / g), pt((x + 1) / g, y / g), pt((x + 1) / g, (y + 1) / g),
-                            pt(x / g, (y + 1) / g)]
-                    b.faces.append([b.v(p) for p in quad])
-        if mode == 4:   # Circle: kites rebuilt as Coons patches between circle arcs and straight spokes
-            b = _Builder()
-            step = 2 * math.pi / n
-            for i in range(n):
-                ca = math.atan2(corners[i][1], corners[i][0])
-                m0a, m1a = ca + step / 2, ca - step / 2   # corner order runs clockwise: next corner at ca - step
-
-                def arc(t0, t1, u):
-                    t = t0 + (t1 - t0) * u
-                    return (r * math.cos(t), r * math.sin(t))
-
-                def spoke(t, u):
-                    return (r * u * math.cos(t), r * u * math.sin(t))
-
-                c, m1, m0 = corners[i], (r * math.cos(m1a), r * math.sin(m1a)), (r * math.cos(m0a), r * math.sin(m0a))
-
-                def pt(s_, t_):
-                    # s_: m0 -> c (bottom) and centre -> m1 (top); t_: bottom -> top
-                    bottom = arc(m0a, ca, s_)
-                    top = spoke(m1a, s_)
-                    left = spoke(m0a, 1 - t_)
-                    right = arc(ca, m1a, t_)
-                    bl = tuple(m0[k] * (1 - s_) * (1 - t_) + c[k] * s_ * (1 - t_) + 0.0 * (1 - s_) * t_ + m1[k] * s_ * t_
-                               for k in range(2))
-                    return tuple((1 - t_) * bottom[k] + t_ * top[k] + (1 - s_) * left[k] + s_ * right[k] - bl[k]
-                                 for k in range(2))
-                for y in range(g):
-                    for x in range(g):
-                        quad = [pt(x / g, y / g), pt((x + 1) / g, y / g), pt((x + 1) / g, (y + 1) / g),
-                                pt(x / g, (y + 1) / g)]
-                        b.faces.append([b.v(p) for p in quad])
-        return b
+        return _disc_kites(n, sub, r, corners, mode == 4)
     if mode == 3:   # Caps: sub + 1 concentric rings, centre fan
         rings = sub + 1
         for k in range(rings):
@@ -117,6 +72,47 @@ def _disc_2d(n, mode, sub, r):
     return b
 
 
+def _disc_kites(n, sub, r, corners, circle):
+    """Quads / Circle: Maya's order. Level 1 = the corners, the side midpoints (side i = corner i -> i + 1; on the
+    circle in Circle mode), the centre and one kite per corner (previous midpoint, corner, next midpoint, centre).
+    Each further level splits every quad in four: per face in order its new edge points (edges in corner order;
+    a rim edge point on the circle in Circle mode), then its face point (corner average); child k = (point of the edge
+    before corner k, corner k, point of the edge after it, face point), faces in parent order."""
+    b = _Builder()
+
+    def on_circle(p):
+        d = math.hypot(p[0], p[1])
+        return (p[0] * r / d, p[1] * r / d) if d else p
+    verts = list(corners)
+    for i in range(n):
+        m = _lerp(corners[i], corners[(i + 1) % n], 0.5)
+        verts.append(on_circle(m) if circle else m)
+    verts.append((0.0, 0.0))
+    rim = {frozenset((i, n + i)) for i in range(n)} | {frozenset(((i + 1) % n, n + i)) for i in range(n)}
+    faces = [[n + (i - 1) % n, i, n + i, 2 * n] for i in range(n)]
+    for _level in range(sub - 1):
+        mids, out, new_rim = {}, [], set()
+        for f in faces:
+            k = len(f)
+            pts = []
+            for j in range(k):
+                key = frozenset((f[j], f[(j + 1) % k]))
+                if key not in mids:
+                    m = _lerp(verts[f[j]], verts[f[(j + 1) % k]], 0.5)
+                    if key in rim:
+                        m = on_circle(m) if circle else m
+                        new_rim |= {frozenset((f[j], len(verts))), frozenset((f[(j + 1) % k], len(verts)))}
+                    mids[key] = len(verts)
+                    verts.append(m)
+                pts.append(mids[key])
+            fc = len(verts)
+            verts.append(tuple(sum(verts[v][c] for v in f) / k for c in range(2)))
+            out += [[pts[j - 1], f[j], pts[j], fc] for j in range(k)]
+        faces, rim = out, new_rim
+    b.verts, b.faces = verts, faces
+    return b
+
+
 def _tri_grid(b, p0, p1, p2, g):
     def pt(i, j):   # i along p0->p1, j along p0->p2
         return tuple(p0[k] + (p1[k] - p0[k]) * i / g + (p2[k] - p0[k]) * j / g for k in range(len(p0)))
@@ -137,8 +133,10 @@ def poly_disc(a):
     b = _disc_2d(n, mode, sub, r)
     verts = [(x, 0.0, z) for x, z in b.verts]
     faces = [list(reversed(f)) if _facing_down(verts, f) else f for f in b.faces]
-    uvs = [[(0.5 + verts[v][0] / (2 * r or 1), 0.5 - verts[v][2] / (2 * r or 1)) for v in f] for f in faces]
-    return Mesh(verts, faces, uvs, ())
+    # UVs: the disc's bounding box left / top edge at (0, 0), 2 x radius = 1 (a hexagon's v runs 0 .. 0.866)
+    x0, z1 = min(v[0] for v in verts), max(v[2] for v in verts)
+    uvs = [[((verts[v][0] - x0) / (2 * r or 1), (z1 - verts[v][2]) / (2 * r or 1)) for v in f] for f in faces]
+    return Mesh(verts, faces, uvs, (), face_order_edges(faces))
 
 
 def _facing_down(verts, f):

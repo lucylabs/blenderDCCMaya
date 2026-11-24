@@ -33,6 +33,8 @@ from .. import undo_steps
 
 GEOMETRY = {'MESH', 'CURVE', 'SURFACE', 'FONT', 'META'}
 RECORD = "allset_snapshot"             # group Empty ID prop: {"start", "end", "increment", "update"}
+NODE = "allset_snapshot_node"          # group Empty ID prop: Maya's snapshot (motionTrail) node name, snapshot<N>
+GROUP_TYPE = "geometryVarGroup"        # Maya's node type of the snapshot group
 SOURCE = "allset_snapshot_source"      # group Empty ID prop: the source object (ID pointer)
 NO_GEOMETRY = "No geometry found to create snapshot."           #
 NOTHING_TO_UPDATE = "Select motion trails or snapshots to update."  #
@@ -163,14 +165,39 @@ def create(context, objects, start, end, increment, update="animCurve"):
         collection.objects.link(grp)
         grp[RECORD] = {"start": float(start), "end": float(end), "increment": float(increment), "update": update}
         grp[SOURCE] = ob
+        grp[NODE] = f"snapshot{n}"
+        grp["allset_node_type"] = GROUP_TYPE
+        _maya_rotation(grp)
         for k, me in enumerate(meshes[ob.session_uid], 1):
             me.name = f"transform{n}_Shape{k}"
+            _note_history(me, ob, grp)
             copy = bpy.data.objects.new(f"transform{n}_{k}", me)
             collection.objects.link(copy)
             copy.parent = grp
+            _maya_rotation(copy)
         groups.append(grp)
     _dirty()
     return groups
+
+
+def _maya_rotation(ob):
+    """Maya's default rotate order xyz (Y-up display: Blender 'XZY') on a node the snapshot makes."""
+    from .. import axis_display
+    ob.rotation_mode = axis_display.default_rotation_mode()
+
+
+def _note_history(me, src, grp):
+    """Maya's copies list the snapshot node and the source's creation node in their history (snapshot1,
+    polyCube1): the copy's mesh gets a read-only creation-node record with the snapshot node in its chain."""
+    from . import prim_history
+    node = prim_history.node_dict(prim_history.owner_of(src))
+    entry = {"name": str(grp.get(NODE, "snapshot1")), "type": "motionTrail"}
+    if node is None:
+        me[prim_history.KEY] = {"name": entry["name"], "type": entry["type"], "attrs": {}, "sig": "",
+                                prim_history.INPUT_ONLY: 1}
+        return
+    me[prim_history.KEY] = {"name": str(node.get("name", "")), "type": str(node.get("type", "")), "attrs": {},
+                            "sig": "", prim_history.CHAIN: [entry]}
 
 
 def copies_of(grp):
@@ -197,6 +224,7 @@ def rebuild(context, grp):
         if k <= len(copies):
             ob = copies[k - 1]
             old = ob.data
+            _note_history(me, src, grp)
             ob.data = me
             name = old.name
             if old.users == 0:
@@ -204,9 +232,11 @@ def rebuild(context, grp):
             me.name = name
         else:
             me.name = f"transform{n}_Shape{k}"
+            _note_history(me, src, grp)
             ob = bpy.data.objects.new(f"transform{n}_{k}", me)
             collection.objects.link(ob)
             ob.parent = grp
+            _maya_rotation(ob)
     for ob in copies[len(meshes):]:
         old = ob.data
         bpy.data.objects.remove(ob)

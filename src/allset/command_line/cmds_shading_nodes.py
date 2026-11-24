@@ -157,9 +157,264 @@ TYPES = {
                  "out": [_xyz("outValue")], "short": {"v": "value", "n": "min", "m": "max", "on": "oldMin",
                                                        "om": "oldMax", "o": "outValue"}},
 }
+
+# --- the other Hypershade Create nodes (Maya 2027 node reference; defaults from the parity goldens 1259-1304) ------
+M = "matrix"                       # placementMatrix: connected from a place3dTexture, getAttr = identity
+_TEX3 = [
+    _row("filter", F, 1.0), _row("filterOffset", F, 0.0), _row("invert", B, False), _row("alphaIsLuminance", B, False),
+    _row("colorGain", V3, _G1, _c("colorGain", "RGB")), _row("colorOffset", V3, _G0, _c("colorOffset", "RGB")),
+    _row("alphaGain", F, 1.0), _row("alphaOffset", F, 0.0), _row("defaultColor", V3, _G5, _c("defaultColor", "RGB")),
+    _row("blend", F, 0.0), _row("local", B, False), _row("wrap", B, True), _row("placementMatrix", M, None)]
+_TEX3_SHORT = {k: v for k, v in _TEX_SHORT.items() if k not in ("uv", "fs")}
+_FILE_LIKE = [_row("fileTextureName", S, ""), _row("colorSpace", S, "sRGB Encoded Rec.709 (sRGB)"),
+              _row("filterType", I, 3), _row("useFrameExtension", B, False), _row("frameExtension", I, 1),
+              _row("frameOffset", I, 0), *_TEX, *_PLACE]
+
+
+def _tex(dim, rows, short=None, out=None):
+    """A texture node spec: ``dim`` 2 (uv), 3 (placementMatrix) or "env"."""
+    base = _TEX if dim == 2 else _TEX3
+    return {"cat": TEXTURE, "dim": dim, "in": [*rows, *base], "out": out or _TEX_OUT,
+            "short": {**(_TEX_SHORT if dim == 2 else _TEX3_SHORT), **(short or {})}}
+
+
+def _ramp_multi(name):
+    """A remapValue-style float ramp multi (``red[i].red_Position`` ...) with Maya's two default points."""
+    pos, val, interp = f"{name}_Position", f"{name}_FloatValue", f"{name}_Interp"
+    return {"fields": [_row(pos, F, 0.0), _row(val, F, 0.0), _row(interp, I, 0)],
+            "defaults": {0: {pos: 0.0, val: 0.0, interp: 1}, 1: {pos: 1.0, val: 1.0, interp: 1}}}
+
+
+_REMAP_IN = [_rgb("color"), _row("inputMin", F, 0.0), _row("inputMax", F, 1.0), _row("outputMin", F, 0.0),
+             _row("outputMax", F, 1.0)]
+_REMAP_SHORT = {"c": "color", "imn": "inputMin", "imx": "inputMax", "omn": "outputMin", "omx": "outputMax",
+                "oc": "outColor"}
+_NOISE3 = [_row("threshold", F, 0.0), _row("amplitude", F, 1.0), _row("ratio", F, 0.707),
+           _row("frequencyRatio", F, 2.0)]
+_FLOAT_OUT = [_row("output", F)]
+
+TYPES.update({
+    # 2D textures
+    "fractal": _tex(2, [*_NOISE3[:3], _row("frequencyRatio", F, 2.0), _row("levelMin", F, 0.0),
+                        _row("levelMax", F, 9.0), _row("bias", F, 0.0), _row("inflection", B, False),
+                        _row("animated", B, False), _row("time", F, 0.0), _row("timeRatio", F, 2.0)]),
+    "grid": _tex(2, [_rgb("lineColor", _G1), _rgb("fillerColor"), _row("uWidth", F, 0.1), _row("vWidth", F, 0.1),
+                     _row("contrast", F, 1.0)]),
+    "mountain": _tex(2, [_rgb("snowColor", _G1), _rgb("rockColor", (0.262, 0.102, 0.0)), _row("amplitude", F, 1.0),
+                         _row("snowRoughness", F, 0.4), _row("rockRoughness", F, 0.707), _row("boundary", F, 1.0),
+                         _row("snowAltitude", F, 0.5), _row("snowDropoff", F, 2.0), _row("snowSlope", F, 0.8),
+                         _row("depthMax", F, 20.0)]),
+    "water": _tex(2, [_row("numberOfWaves", I, 8), _row("waveTime", F, 0.0), _row("waveVelocity", F, 1.0),
+                      _row("waveAmplitude", F, 0.05), _row("waveFrequency", F, 4.0),
+                      _row("subWaveFrequency", F, 0.125), _row("smoothness", F, 2.0),
+                      _row("windUV", V2, (1.0, 0.0), ("windU", "windV")), _row("rippleTime", F, 0.0),
+                      _row("rippleFrequency", F, 25.0), _row("rippleAmplitude", F, 0.05), _row("dropSize", F, 0.3),
+                      _row("rippleOrigin", V2, (0.5, 0.5), ("rippleOriginU", "rippleOriginV")),
+                      _row("groupVelocity", F, 1.0), _row("phaseVelocity", F, 2.5), _row("spreadStart", F, 0.005),
+                      _row("spreadRate", F, 0.3), _row("fast", B, False)]),
+    "movie": {**_tex(2, []), "in": list(_FILE_LIKE), "short": {**_TEX_SHORT, "ftn": "fileTextureName",
+                                                                "ft": "filterType", "ufe": "useFrameExtension",
+                                                                "fe": "frameExtension"}},
+    "psdFileTex": {**_tex(2, []), "in": [*_FILE_LIKE, _row("layerSetName", S, "Composite")],
+                   "short": {**_TEX_SHORT, "ftn": "fileTextureName", "ft": "filterType"}},
+    # 3D textures (placed by a place3dTexture: Hypershade Create makes and connects one)
+    "brownian": _tex(3, [_row("lacunarity", F, 4.0), _row("increment", F, 0.1), _row("octaves", F, 3.0),
+                         _xyz("weight3d", _G1)]),
+    "cloud": _tex(3, [_rgb("color1"), _rgb("color2", _G1), _row("contrast", F, 0.5), _row("amplitude", F, 1.0),
+                      _row("depth", V2, (0.0, 8.0), ("depthMin", "depthMax")), _xyz("ripples", _G1),
+                      _row("softEdges", B, True), _row("edgeThresh", F, 0.9), _row("centerThresh", F, 0.0),
+                      _row("transpRange", F, 0.5), _row("ratio", F, 0.707)]),
+    "granite": _tex(3, [_rgb("color1"), _rgb("color2", (0.549, 0.784, 0.627)), _rgb("color3", (0.627, 0.824, 0.784)),
+                        _rgb("fillerColor", (0.588, 0.471, 0.392)), _row("cellSize", F, 0.15),
+                        _row("density", F, 1.0), _row("mixRatio", F, 0.95), _row("spottyness", F, 0.3),
+                        _row("randomness", F, 1.0), _row("threshold", F, 0.5), _row("creases", B, True)]),
+    "leather": _tex(3, [_rgb("cellColor", (0.373, 0.157, 0.059)), _rgb("creaseColor", (0.235, 0.118, 0.0)),
+                        _row("cellSize", F, 0.5), _row("density", F, 1.0), _row("spottyness", F, 0.1),
+                        _row("randomness", F, 0.5), _row("threshold", F, 0.83), _row("creases", B, True)]),
+    "marble": _tex(3, [_rgb("fillerColor", _G1), _rgb("veinColor", (0.298, 0.0, 0.0)), _row("veinWidth", F, 0.1),
+                       _row("diffusion", F, 0.5), _row("contrast", F, 0.5), _row("amplitude", F, 1.5),
+                       _row("ratio", F, 0.707), _xyz("ripples", _G1),
+                       _row("depth", V2, (0.0, 20.0), ("depthMin", "depthMax"))]),
+    "rock": _tex(3, [_rgb("color1", (0.235, 0.0, 0.0)), _rgb("color2", _G1), _row("grainSize", F, 0.01),
+                     _row("diffusion", F, 1.0), _row("mixRatio", F, 0.5)]),
+    "solidFractal": _tex(3, [*_NOISE3, _xyz("ripples", _G1), _row("depth", V2, (0.0, 8.0), ("depthMin", "depthMax")),
+                             _row("bias", F, 0.0), _row("inflection", B, False), _row("animated", B, False),
+                             _row("time", F, 0.0), _row("timeRatio", F, 2.0)]),
+    "stucco": _tex(3, [_row("shaker", F, 20.0), _rgb("channel1", (1.0, 0.0, 0.0)), _rgb("channel2", (0.0, 0.0, 1.0)),
+                       _row("normalDepth", F, 1.0), _row("normalMelt", F, 0.0)],
+                   out=[*_TEX_OUT, _xyz("outNormal")]),
+    "volumeNoise": _tex(3, [*_NOISE3, _row("depthMax", I, 3), _row("inflection", B, False), _row("time", F, 0.0),
+                            _row("frequency", F, 1.0), _xyz("scale", _G1), _xyz("origin"), _row("implode", F, 0.0),
+                            _row("noiseType", I, 1), _row("density", F, 1.0), _row("spottyness", F, 0.1),
+                            _row("sizeRand", F, 0.0), _row("randomness", F, 1.0), _row("falloff", I, 2),
+                            _row("numWaves", I, 5)]),
+    "wood": _tex(3, [_rgb("fillerColor", (0.824, 0.627, 0.471)), _rgb("veinColor", (0.157, 0.078, 0.039)),
+                     _row("veinSpread", F, 0.25), _row("layerSize", F, 0.05), _row("randomness", F, 0.5),
+                     _row("age", F, 20.0), _rgb("grainColor", (0.196, 0.098, 0.035)), _row("grainContrast", F, 1.0),
+                     _row("grainSpacing", F, 0.01), _row("centerU", F, 0.5), _row("centerV", F, -0.5),
+                     _row("amplitudeX", F, 0.1), _row("amplitudeY", F, 0.1), _row("ratio", F, 0.35),
+                     _xyz("ripples", _G1), _row("depth", V2, (0.0, 8.0), ("depthMin", "depthMax"))]),
+    # environment textures
+    "envSky": _tex("env", [_row("totalBrightness", F, 1.0), _rgb("sunBrightness", _G5), _rgb("haloBrightness", _G5),
+                           _row("elevation", F, 45.0), _row("azimuth", F, 0.0), _row("size", F, 0.531),
+                           _row("blur", F, 1.0), _rgb("skyBrightness", _G1), _row("airDensity", F, 1.0),
+                           _row("dustDensity", F, 0.0), _row("skyThickness", F, 1000.0), _row("hasFloor", B, True),
+                           _rgb("floorColor", _G1), _row("floorAltitude", F, -100.0)]),
+    "envBall": _tex("env", [_rgb("image"), _row("inclination", F, 0.0), _row("elevation", F, 0.0),
+                            _row("eyeSpace", B, False), _row("reflect", B, True), _row("skyRadius", F, 0.0),
+                            _row("bottom", F, 0.0), _row("top", F, 0.0), _row("left", F, 0.0),
+                            _row("right", F, 0.0), _row("front", F, 0.0), _row("back", F, 0.0)]),
+    # inputs[0] is the top layer; blendMode 1 = Over
+    "layeredTexture": {"cat": TEXTURE, "dim": "layered", "in": [_row("alphaIsLuminance", B, False)],
+                       "multi": {"inputs": {"fields": [_rgb("color"), _row("alpha", F, 1.0), _row("blendMode", I, 1),
+                                                       _row("isVisible", B, True)]}},
+                       "out": [_rgb("outColor"), _row("outAlpha", F), _rgb("outTransparency")],
+                       "short": {"cs": "inputs", "c": "color", "a": "alpha", "bm": "blendMode", "iv": "isVisible",
+                                 "oc": "outColor", "oa": "outAlpha", "ot": "outTransparency"}},
+    # general utilities
+    "bump3d": {"cat": UTILITY, "in": [
+        _row("bumpValue", F, 0.0), _row("bumpDepth", F, 1.0), _row("bumpFilter", F, 1.0),
+        _row("bumpFilterOffset", F, 0.0), _xyz("normalCamera")], "out": [_xyz("outNormal")],
+        "short": {"bv": "bumpValue", "bd": "bumpDepth", "n": "normalCamera", "o": "outNormal"}},
+    "samplerInfo": {"cat": UTILITY, "in": [], "out": [
+        _xyz("pointCamera"), _xyz("pointObj"), _xyz("pointWorld"), _xyz("normalCamera"),
+        _row("uvCoord", V2, None, ("uCoord", "vCoord")), _xyz("rayDirection"), _xyz("tangentUCamera"),
+        _xyz("tangentVCamera"), _row("pixelCenter", V2, None, ("pixelCenterX", "pixelCenterY")),
+        _row("flippedNormal", F), _row("facingRatio", F)],
+        "short": {"fr": "facingRatio", "fn": "flippedNormal", "uv": "uvCoord", "pw": "pointWorld",
+                  "po": "pointObj", "pc": "pointCamera", "n": "normalCamera"}},
+    # colour utilities
+    "contrast": {"cat": UTILITY, "in": [_xyz("value"), _xyz("contrast", (2.0, 2.0, 2.0)), _xyz("bias", _G5)],
+                 "out": [_xyz("outValue")], "short": {"v": "value", "c": "contrast", "b": "bias", "ov": "outValue"}},
+    "gammaCorrect": {"cat": UTILITY, "in": [_xyz("value"), _xyz("gamma", _G1)], "out": [_xyz("outValue")],
+                     "short": {"v": "value", "g": "gamma", "o": "outValue"}},
+    "hsvToRgb": {"cat": UTILITY, "in": [_rgb("inHsv")], "out": [_rgb("outRgb")],
+                 "short": {"i": "inHsv", "o": "outRgb"}},
+    "rgbToHsv": {"cat": UTILITY, "in": [_rgb("inRgb")], "out": [_row("outHsv", V3, None, _c("outHsv", "HSV"))],
+                 "short": {"i": "inRgb", "o": "outHsv"}},
+    "luminance": {"cat": UTILITY, "in": [_rgb("value")], "out": [_row("outValue", F)],
+                  "short": {"v": "value", "ov": "outValue"}},
+    "remapColor": {"cat": UTILITY, "in": list(_REMAP_IN), "out": [_rgb("outColor")], "short": dict(_REMAP_SHORT),
+                   "multi": {c: _ramp_multi(c) for c in ("red", "green", "blue")}},
+    "remapHsv": {"cat": UTILITY, "in": list(_REMAP_IN), "out": [_rgb("outColor")], "short": dict(_REMAP_SHORT),
+                 "multi": {c: _ramp_multi(c) for c in ("hue", "saturation", "value")}},
+    # scalar / math utilities (Maya 2026+ math nodes: one "output")
+    "blendTwoAttr": {"cat": UTILITY, "in": [_row("attributesBlender", F, 0.0), _row("current", I, 0)],
+                     "multi": {"input": {"kind": F}}, "out": _FLOAT_OUT,
+                     "short": {"ab": "attributesBlender", "i": "input", "o": "output", "c": "current"}},
+    "absolute": {"cat": UTILITY, "in": [_row("input", F, 0.0)], "out": _FLOAT_OUT, "short": {"i": "input"}},
+    "sum": {"cat": UTILITY, "in": [], "multi": {"input": {"kind": F}}, "out": _FLOAT_OUT, "short": {"i": "input"}},
+    "multiply": {"cat": UTILITY, "in": [], "multi": {"input": {"kind": F}}, "out": _FLOAT_OUT,
+                 "short": {"i": "input"}},
+    "divide": {"cat": UTILITY, "in": [_row("input1", F, 0.0), _row("input2", F, 1.0)], "out": _FLOAT_OUT,
+               "short": {"i1": "input1", "i2": "input2"}},
+    "lerp": {"cat": UTILITY, "in": [_row("input1", F, 0.0), _row("input2", F, 0.0), _row("weight", F, 0.0)],
+             "out": _FLOAT_OUT, "short": {"i1": "input1", "i2": "input2", "w": "weight"}},
+})
+
+# --- batch 10: Maya 2026 Math / Math Linear utilities, lookdevKit Float / Color utilities, envCube / envSphere,
+# simplexNoise, uvChooser, particleSamplerInfo (names and types from the parity goldens 1475-1491; attributes from the
+# node reference) ------------------------------------------------------------------------------------------------------
+def _util(rows, out=None, multi=None, short=None):
+    spec = {"cat": UTILITY, "in": rows, "out": out or _FLOAT_OUT, "short": {"i": "input", "o": "output",
+                                                                              **(short or {})}}
+    if multi:
+        spec["multi"] = multi
+    return spec
+
+
+_IN = [_row("input", F, 0.0)]
+_IN2 = [_row("input1", F, 0.0), _row("input2", F, 0.0)]
+_V_OUT = [_xyz("output")]
+MATH_UNARY = {"ceil": "ceil", "floor": "floor", "round": "round", "truncate": "trunc", "acos": "acos",
+              "asin": "asin", "atan": "atan", "cos": "cos", "sin": "sin", "tan": "tan"}
+MATH_BINARY = ("equal", "greaterThan", "lessThan", "max", "min", "subtract", "power", "modulo", "atan2", "add",
+               "mult")
+_MATH = {
+    **{t: _util(list(_IN)) for t in MATH_UNARY},
+    **{t: _util([_row("input1", F, 0.0), _row("input2", F, 2.0 if t == "power" else 1.0 if t == "modulo"
+                                                  else 0.0)]) for t in MATH_BINARY},
+    "log": _util([_row("input", F, 1.0), _row("base", F, 2.0)]),
+    "average": _util([], multi={"input": {"kind": F}}),
+    "inverseLerp": _util([*_IN2[:1], _row("input2", F, 1.0), _row("interpolation", F, 0.0)]),
+    "clampRange": _util([*_IN, _row("minimum", F, 0.0), _row("maximum", F, 1.0)]),
+    "smoothStep": _util([*_IN, _row("leftEdge", F, 0.0), _row("rightEdge", F, 1.0)]),
+    "pi": _util([_row("multiplier", F, 1.0)]),
+    "crossProduct": _util([_xyz("input1"), _xyz("input2")], _V_OUT),
+    "dotProduct": _util([_xyz("input1"), _xyz("input2")]),
+    "length": _util([_xyz("input")]),
+    "normalize": _util([_xyz("input")], _V_OUT),
+    "rotateVector": _util([_xyz("input"), _xyz("rotation")], _V_OUT),
+    "distanceBetween": _util([_xyz("point1"), _xyz("point2")], [_row("distance", F)],
+                             short={"p1": "point1", "p2": "point2", "d": "distance"}),
+    "vectorProduct": _util([_row("operation", I, 1), _xyz("input1"), _xyz("input2"),
+                            _row("normalizeOutput", B, False)], _V_OUT, short={"op": "operation", "i1": "input1",
+                                                                                  "i2": "input2", "no": "normalizeOutput"}),
+}
+# Math Linear Utilities: the same nodes on linear (distance) values, named <node>DL
+MATH_DL = {t + "DL": base for base in (
+    "equal", "greaterThan", "lessThan", "max", "min", "absolute", "add", "average", "divide", "inverseLerp", "lerp",
+    "log", "modulo", "mult", "multiply", "power", "subtract", "sum", "ceil", "clampRange", "floor", "round",
+    "smoothStep", "truncate", "crossProduct", "dotProduct", "length", "normalize", "rotateVector", "acos", "asin",
+    "atan2", "atan", "cos", "sin", "tan") for t in (base,)}
+TYPES.update(_MATH)
+TYPES.update({dl: dict(TYPES[base]) for dl, base in MATH_DL.items()})
+for _t in ("add", "mult"):           # Math Linear only (addDL / multDL)
+    del TYPES[_t]
+_COLOR_AB = [_rgb("colorA"), _row("alphaA", F, 1.0), _rgb("colorB", _G1), _row("alphaB", F, 1.0)]
+_COLOR_OUT = [_rgb("outColor"), _row("outAlpha", F)]
+TYPES.update({
+    # lookdevKit scalar / colour utilities
+    "floatConstant": _util([_row("inFloat", F, 0.0)], [_row("outFloat", F)]),
+    "floatMath": _util([_row("floatA", F, 0.0), _row("floatB", F, 1.0), _row("operation", I, 2)],
+                       [_row("outFloat", F)]),
+    "floatComposite": _util([_row("floatA", F, 0.0), _row("floatB", F, 1.0), _row("factor", F, 1.0),
+                             _row("operation", I, 0)], [_row("outFloat", F)]),
+    "floatCorrect": _util([_row("inFloat", F, 0.0), _row("gain", F, 1.0), _row("offset", F, 0.0),
+                           _row("gammaScale", F, 1.0), _row("clampOutput", B, False), _row("clampMin", F, 0.0),
+                           _row("clampMax", F, 1.0)], [_row("outFloat", F)]),
+    "unitConversion": _util([_row("input", F, 0.0), _row("conversionFactor", F, 1.0)],
+                            short={"cf": "conversionFactor"}),
+    "colorConstant": _util([_rgb("inColor", _G5), _row("inAlpha", F, 1.0)], _COLOR_OUT),
+    "colorMath": _util([*_COLOR_AB, _row("operation", I, 0)], _COLOR_OUT),
+    "colorComposite": _util([*_COLOR_AB, _row("factor", F, 1.0), _row("operation", I, 0)], _COLOR_OUT),
+    "colorCorrect": _util([_rgb("inColor"), _row("inAlpha", F, 1.0), _row("hueShift", F, 0.0),
+                           _row("satGain", F, 1.0), _row("valGain", F, 1.0), _rgb("colGain", _G1), _rgb("colOffset"),
+                           _row("alphaGain", F, 1.0), _row("alphaOffset", F, 0.0)], _COLOR_OUT),
+    "channels": _util([_rgb("inColor"), _row("inAlpha", F, 1.0), _row("channelR", I, 0), _row("channelG", I, 1),
+                       _row("channelB", I, 2), _row("channelA", I, 3)], _COLOR_OUT),
+    "uvChooser": _util([], [_row("outUv", V2, None, ("outU", "outV")),
+                            _row("outVertexUvOne", V2, None, ("outVertexUvOneU", "outVertexUvOneV"))]),
+    "particleSamplerInfo": _util([], [_rgb("outColor"), _rgb("outTransparency"), _rgb("outIncandescence"),
+                                      _row("age", F), _row("lifespan", F), _row("normalizedAge", F),
+                                      _row("particleId", F)]),
+    # textures
+    "envCube": _tex("env", [_rgb(f) for f in ("right", "left", "top", "bottom", "front", "back")] +
+                    [_row("infiniteSize", B, True), _row("lookupType", I, 0)]),
+    "envSphere": _tex("env", [_rgb("image"), _row("shearUV", V2, (0.0, 0.0), ("shearU", "shearV")),
+                              _row("flip", B, False)]),
+    "simplexNoise": _tex(2, [_row("amplitude", F, 1.0), _row("frequency", F, 1.0), _row("octaves", I, 3),
+                             _row("gain", F, 0.5), _row("frequencyRatio", F, 2.0), _row("noiseType", I, 0),
+                             _row("threshold", F, 0.0)]),
+})
 TEXTURE_TYPES = tuple(t for t, s in TYPES.items() if s["cat"] == TEXTURE)
-# nodeType -inherited (Maya's node hierarchy)
-_CHAINS = {t: (["shadingDependNode", "texture2d", t] if s["cat"] == TEXTURE else [t]) for t, s in TYPES.items()}
+TEXTURE_3D = tuple(t for t, s in TYPES.items() if s.get("dim") == 3)
+_FILE_TYPES = ("file", "movie", "psdFileTex")
+PLACE3D = "place3dTexture"         # a transform (an Empty tagged with this node type), not a node group
+
+
+def _chain_of(t, spec):
+    """nodeType -inherited (Maya's node hierarchy)."""
+    if spec["cat"] != TEXTURE:
+        return [t]
+    dim = spec.get("dim", 2)
+    if dim == "layered":
+        return ["shadingDependNode", t]
+    base = {2: "texture2d", 3: "texture3d", "env": "textureEnv"}[dim]
+    return ["shadingDependNode", base, *(["file"] if t in ("movie", "psdFileTex") else []), t]
+
+
+_CHAINS = {t: _chain_of(t, s) for t, s in TYPES.items()}
 
 
 # --- plugs ----------------------------------------------------------------------------------------------------------
@@ -395,6 +650,10 @@ class _Py:
     ramp = staticmethod(_ramp_py)
 
     @staticmethod
+    def fn(name, *args):
+        return _fn_py(name, *[float(a) for a in args])
+
+    @staticmethod
     def is_const(v):
         return True
 
@@ -403,8 +662,27 @@ def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
+_FN_PY = {"floor": math.floor, "ceil": math.ceil, "round": round, "trunc": math.trunc, "sin": math.sin,
+          "cos": math.cos, "tan": math.tan, "asin": math.asin, "acos": math.acos, "atan": math.atan,
+          "atan2": math.atan2, "fmod": math.fmod, "log": math.log, "sqrt": math.sqrt}
+
+
+def _fn_py(name, *args):
+    """A math function in Python; 0 outside its domain (Maya's nodes give 0 rather than an error)."""
+    try:
+        return float(_FN_PY[name](*args))
+    except (ValueError, ZeroDivisionError, OverflowError):
+        return 0.0
+
+
 class _Expr:
     """Driver expression strings (Blender's simple expressions: no Python needed); numbers stay numbers."""
+
+    @classmethod
+    def fn(cls, name, *args):
+        if all(_num(a) for a in args):
+            return _fn_py(name, *args)
+        return f"{name}({', '.join(str(cls._s(a)) for a in args)})"
 
     @staticmethod
     def const(v):
@@ -525,6 +803,19 @@ class _Nodes:
         n.operation = op
         self.feed(n.inputs[0], a)
         self.feed(n.inputs[1], b)
+        return n.outputs[0]
+
+    _FN_OPS = {"floor": 'FLOOR', "ceil": 'CEIL', "round": 'ROUND', "trunc": 'TRUNC', "sin": 'SINE',
+               "cos": 'COSINE', "tan": 'TANGENT', "asin": 'ARCSINE', "acos": 'ARCCOSINE', "atan": 'ARCTANGENT',
+               "atan2": 'ARCTAN2', "fmod": 'MODULO', "log": 'LOGARITHM', "sqrt": 'SQRT'}
+
+    def fn(self, name, *args):
+        if all(_num(a) for a in args):
+            return _fn_py(name, *args)
+        n = self._new("ShaderNodeMath")
+        n.operation = self._FN_OPS[name]
+        for sock, a in zip(n.inputs, args):
+            self.feed(sock, a)
         return n.outputs[0]
 
     def add(self, a, b):
@@ -656,7 +947,233 @@ def _compute(maya_type, A, g, k, leaf):
             y = A.ramp(t, _points(k, "value", "value_Position", "value_FloatValue", "value_Interp"))
             return A.add(g("outputMin"), A.mul(y, A.sub(g("outputMax"), g("outputMin"))))
         return A.ramp(t, _points(k, "color", "color_Position", "color_Color", "color_Interp", "RGB".index(last)))
+    more = _compute_more(maya_type, A, g, k, leaf)
+    if more is not None:
+        return more
     return _texture_value(maya_type, g, k, leaf)
+
+
+def _abs(A, a):
+    return A.max(a, A.sub(0.0, a))
+
+
+def _contrast(A, v, c, b):
+    """Maya's contrast: a power curve on each side of the bias (the mid point stays)."""
+    lo = A.mul(b, A.pow(A.div(v, b), c))
+    hi = A.sub(1.0, A.mul(A.sub(1.0, b), A.pow(A.div(A.sub(1.0, v), A.sub(1.0, b)), c)))
+    return A.select(A.lt(v, b), lo, hi)
+
+
+def _hsv_to_rgb(h, s, v):
+    import colorsys
+    return colorsys.hsv_to_rgb((h / 360.0) % 1.0, s, v)
+
+
+def _rgb_to_hsv(r, g, b):
+    import colorsys
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    return h * 360.0, s, v
+
+
+def _py_only(A, values, fn):
+    """Python-only maths (HSV): numbers in = a number out; a live network (driver / shader nodes, which have their
+    own builders) gets the value at the current inputs' defaults (0.0)."""
+    if all(_num(v) for v in values):
+        return fn(*[float(v) for v in values])
+    return 0.0
+
+
+def _compute_more(maya_type, A, g, k, leaf):
+    """Outputs of the utility nodes added after the first set (None: not one of them)."""
+    maya_type = MATH_DL.get(maya_type, maya_type)
+    last = leaf[-1]
+    math_out = _compute_math(maya_type, A, g, k, leaf)
+    if math_out is not None:
+        return math_out
+    if maya_type == "contrast":
+        return _contrast(A, g("value" + last), g("contrast" + last), g("bias" + last))
+    if maya_type == "gammaCorrect":
+        return A.pow(g("value" + last), A.div(1.0, g("gamma" + last)))
+    if maya_type == "luminance":
+        return A.add(A.add(A.mul(g("valueR"), 0.3), A.mul(g("valueG"), 0.59)), A.mul(g("valueB"), 0.11))
+    if maya_type == "hsvToRgb":
+        vals = [g("inHsv" + c) for c in "RGB"]
+        return _py_only(A, vals, lambda h, s, v: _hsv_to_rgb(h, s, v)["RGB".index(last)])
+    if maya_type == "rgbToHsv":
+        vals = [g("inRgb" + c) for c in "RGB"]
+        return _py_only(A, vals, lambda r, g2, b: _rgb_to_hsv(r, g2, b)["HSV".index(last)])
+    if maya_type == "remapColor":
+        base = {"R": "red", "G": "green", "B": "blue"}[last]
+        t = A.div(A.sub(g("color" + last), g("inputMin")), A.sub(g("inputMax"), g("inputMin")))
+        y = A.ramp(t, _points(k, base, f"{base}_Position", f"{base}_FloatValue", f"{base}_Interp"))
+        return A.add(g("outputMin"), A.mul(y, A.sub(g("outputMax"), g("outputMin"))))
+    if maya_type == "remapHsv":
+        vals = [g("color" + c) for c in "RGB"] + [g(n) for n in ("inputMin", "inputMax", "outputMin", "outputMax")]
+        ramps = [_points(k, b, f"{b}_Position", f"{b}_FloatValue", f"{b}_Interp")
+                 for b in ("hue", "saturation", "value")]
+
+        def remap(r, g2, b, imn, imx, omn, omx):
+            h, s, v = _rgb_to_hsv(r, g2, b)
+            out = []
+            for x, pts, scale in ((h / 360.0, ramps[0], 360.0), (s, ramps[1], 1.0), (v, ramps[2], 1.0)):
+                t = (x - imn) / (imx - imn) if imx != imn else 0.0
+                out.append((omn + _ramp_py(t, pts) * (omx - omn)) * scale)
+            return _hsv_to_rgb(*out)["RGB".index(last)]
+        return _py_only(A, vals, remap)
+    if maya_type == "blendTwoAttr":
+        ins = [g(f"input[{i}]") for i in k("input[]")]
+        if not ins:
+            return 0.0
+        b = g("attributesBlender")
+        return A.add(A.mul(ins[0], A.sub(1.0, b)), A.mul(ins[1], b)) if len(ins) > 1 else ins[0]
+    if maya_type in ("sum", "multiply"):
+        ins = [g(f"input[{i}]") for i in k("input[]")]
+        if not ins:
+            return 0.0
+        out = ins[0]
+        for v in ins[1:]:
+            out = A.add(out, v) if maya_type == "sum" else A.mul(out, v)
+        return out
+    if maya_type == "absolute":
+        return _abs(A, g("input"))
+    if maya_type == "divide":
+        return A.div(g("input1"), g("input2"))
+    if maya_type == "lerp":
+        a = g("input1")
+        return A.add(a, A.mul(A.sub(g("input2"), a), g("weight")))
+    if maya_type == "samplerInfo":
+        return 0.0                          # no surface point outside a render
+    if maya_type == "layeredTexture":
+        return _layered_value(A, g, k, leaf)
+    if TYPES.get(maya_type, {}).get("cat") == UTILITY:
+        return 0.0                          # outputs only a render gives (uvChooser, particleSamplerInfo)
+    return None
+
+
+def _vec(g, base):
+    return [g(base + c) for c in "XYZ"]
+
+
+def _dot(A, a, b):
+    return A.add(A.add(A.mul(a[0], b[0]), A.mul(a[1], b[1])), A.mul(a[2], b[2]))
+
+
+def _cross(A, a, b):
+    return [A.sub(A.mul(a[1], b[2]), A.mul(a[2], b[1])), A.sub(A.mul(a[2], b[0]), A.mul(a[0], b[2])),
+            A.sub(A.mul(a[0], b[1]), A.mul(a[1], b[0]))]
+
+
+def _rotate_py(v, r):
+    from mathutils import Euler, Vector
+    return tuple(Vector(v) @ Euler([math.radians(x) for x in r], 'XYZ').to_matrix().transposed())
+
+
+def _compute_math(t, A, g, k, leaf):
+    """Maya 2026 Math (and Math Linear) utilities, lookdevKit Float / Color utilities; None: not one of them."""
+    last = leaf[-1]
+    if t in MATH_UNARY:
+        return A.fn(MATH_UNARY[t], g("input"))
+    if t in MATH_BINARY:
+        a, b = g("input1"), g("input2")
+        return {"equal": lambda: A.eq(a, b), "greaterThan": lambda: A.gt(a, b), "lessThan": lambda: A.lt(a, b),
+                "max": lambda: A.max(a, b), "min": lambda: A.min(a, b), "subtract": lambda: A.sub(a, b),
+                "power": lambda: A.pow(a, b), "modulo": lambda: A.fn("fmod", a, b),
+                "atan2": lambda: A.fn("atan2", a, b), "add": lambda: A.add(a, b),
+                "mult": lambda: A.mul(a, b)}[t]()
+    if t == "log":
+        return A.fn("log", g("input"), g("base"))
+    if t == "average":
+        ins = [g(f"input[{i}]") for i in k("input[]")]
+        if not ins:
+            return 0.0
+        out = ins[0]
+        for v in ins[1:]:
+            out = A.add(out, v)
+        return A.div(out, float(len(ins)))
+    if t == "inverseLerp":
+        a = g("input1")
+        return A.div(A.sub(g("interpolation"), a), A.sub(g("input2"), a))
+    if t == "clampRange":
+        return A.min(A.max(g("input"), g("minimum")), g("maximum"))
+    if t == "smoothStep":
+        lo = g("leftEdge")
+        x = A.min(A.max(A.div(A.sub(g("input"), lo), A.sub(g("rightEdge"), lo)), 0.0), 1.0)
+        return A.mul(A.mul(x, x), A.sub(3.0, A.mul(2.0, x)))
+    if t == "pi":
+        return A.mul(g("multiplier"), math.pi)
+    if t == "crossProduct":
+        return _cross(A, _vec(g, "input1"), _vec(g, "input2"))["XYZ".index(last)]
+    if t == "dotProduct":
+        return _dot(A, _vec(g, "input1"), _vec(g, "input2"))
+    if t == "length":
+        v = _vec(g, "input")
+        return A.pow(_dot(A, v, v), 0.5)
+    if t == "normalize":
+        v = _vec(g, "input")
+        return A.div(v["XYZ".index(last)], A.pow(_dot(A, v, v), 0.5))
+    if t == "distanceBetween":
+        d = [A.sub(a, b) for a, b in zip(_vec(g, "point1"), _vec(g, "point2"))]
+        return A.pow(_dot(A, d, d), 0.5)
+    if t == "rotateVector":
+        vals = _vec(g, "input") + _vec(g, "rotation")
+        return _py_only(A, vals, lambda *x: _rotate_py(x[:3], x[3:])["XYZ".index(last)])
+    if t == "vectorProduct":
+        a, b, op = _vec(g, "input1"), _vec(g, "input2"), k("operation")
+        out = _dot(A, a, b) if op == 1 else _cross(A, a, b)["XYZ".index(last)] if op == 2 else a["XYZ".index(last)]
+        if k("normalizeOutput") and op == 2:
+            c = _cross(A, a, b)
+            out = A.div(out, A.pow(_dot(A, c, c), 0.5))
+        return out
+    if t == "floatConstant":
+        return g("inFloat")
+    if t in ("floatMath", "floatComposite"):
+        a, b = g("floatA"), g("floatB")
+        out = _float_op(A, k("operation"), a, b)
+        return A.add(a, A.mul(A.sub(out, a), g("factor"))) if t == "floatComposite" else out
+    if t == "floatCorrect":
+        v = A.pow(A.add(A.mul(g("inFloat"), g("gain")), g("offset")), A.div(1.0, g("gammaScale")))
+        return A.min(A.max(v, g("clampMin")), g("clampMax")) if k("clampOutput") else v
+    if t == "unitConversion":
+        return A.mul(g("input"), g("conversionFactor"))
+    if t == "colorConstant":
+        return g("inAlpha") if leaf == "outAlpha" else g("inColor" + last)
+    if t in ("colorMath", "colorComposite"):
+        ch = "alpha" if leaf == "outAlpha" else "color"
+        a = g("alphaA") if ch == "alpha" else g("colorA" + last)
+        b = g("alphaB") if ch == "alpha" else g("colorB" + last)
+        out = _float_op(A, k("operation"), a, b)
+        return A.add(a, A.mul(A.sub(out, a), g("factor"))) if t == "colorComposite" else out
+    if t == "colorCorrect":
+        if leaf == "outAlpha":
+            return A.add(A.mul(g("inAlpha"), g("alphaGain")), g("alphaOffset"))
+        return A.add(A.mul(g("inColor" + last), g("colGain" + last)), g("colOffset" + last))
+    if t == "channels":
+        src = [g("inColorR"), g("inColorG"), g("inColorB"), g("inAlpha")]
+        pick = k("channelA" if leaf == "outAlpha" else "channel" + last)
+        return src[pick] if 0 <= int(pick) < 4 else 0.0
+    return None
+
+
+def _float_op(A, op, a, b):
+    """floatMath / colorMath operation: 0 add, 1 subtract, 2 multiply, 3 divide, 4 min, 5 max, 6 power."""
+    return {0: A.add, 1: A.sub, 2: A.mul, 3: A.div, 4: A.min, 5: A.max, 6: A.pow}.get(int(op), A.add)(a, b)
+
+
+def _layered_value(A, g, k, leaf):
+    """layeredTexture output: the visible layers composited bottom (last index) to top (Over)."""
+    rgb, alpha = [0.0, 0.0, 0.0], 0.0
+    for i in reversed(k("inputs[]")):
+        if not k(f"inputs[{i}].isVisible"):
+            continue
+        a = g(f"inputs[{i}].alpha")
+        col = [g(f"inputs[{i}].color{c}") for c in "RGB"]
+        rgb = [A.add(A.mul(c, a), A.mul(r, A.sub(1.0, a))) for c, r in zip(col, rgb)]
+        alpha = A.add(a, A.mul(alpha, A.sub(1.0, a)))
+    if leaf == "outAlpha":
+        return alpha
+    if leaf.startswith("outTransparency"):
+        return A.sub(1.0, alpha)
+    return rgb["RGB".index(leaf[-1])]
 
 
 def _texture_value(maya_type, g, k, leaf):
@@ -665,11 +1182,15 @@ def _texture_value(maya_type, g, k, leaf):
         if leaf.startswith("outUvFilterSize"):
             return 0.0
         return g("offsetU") if leaf == "outU" else g("offsetV")
-    if maya_type == "bump2d":
+    if maya_type in ("bump2d", "bump3d"):
         return g("normalCamera" + leaf[-1])
+    if leaf.startswith("outNormal"):
+        return 0.0
     rgb = [g("defaultColor" + c) for c in "RGB"]
     if maya_type == "checker":
         rgb = [g("color1" + c) for c in "RGB"]
+    elif maya_type == "grid":                     # uv (0, 0) is on a grid line
+        rgb = [g("lineColor" + c) for c in "RGB"]
     elif maya_type == "ramp":
         pts = [_points(k, "colorEntryList", "position", "color", "position", i) for i in range(3)]
         rgb = [_ramp_py(0.0, [(p, v, 1) for p, v, _x in pts[i]]) if pts[i] else 0.0 for i in range(3)]
@@ -732,6 +1253,8 @@ def evaluate(group, attr, depth=0):
         raise ValueError(f"No attribute '{attr}' on {group.name}")
     if plug.compound:
         return tuple(evaluate(group, leaf, depth) for leaf in _leaf_names(plug))
+    if plug.kind == M:
+        return None
     if plug.output:
         def g(leaf):
             return float(evaluate(group, leaf, depth))
@@ -751,6 +1274,8 @@ def maya_value(group, attr):
     v = evaluate(group, plug)
     if plug.compound:
         return [tuple(float(x) for x in v)]
+    if plug.kind == M:
+        return [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
     if plug.kind == B:
         return bool(v)
     if plug.kind == I:
@@ -833,6 +1358,16 @@ def involved(plugs):
 
 def connect(src_text, dst_text, force=False):
     """connectAttr between shading nodes, a shading node and a material, or a shading node and an object."""
+    placed = _placement(src_text, dst_text)
+    if placed is not None:
+        group, conns = placed
+        if "placementMatrix" in conns and not force:
+            raise RuntimeError(f"connectAttr: The destination attribute '{group.name}.placementMatrix' is already "
+                               f"connected.")
+        conns["placementMatrix"] = str(src_text)
+        _put(group, IN_PROP, conns)
+        refresh()
+        return f"Connected {src_text} to {group.name}.placementMatrix."
     skind, sown, sattr = _canonical(src_text)
     dkind, down, dattr = _canonical(dst_text)
     if dkind == 'SN' and dattr.output:
@@ -899,7 +1434,30 @@ def _matches(stored, text):
     return stored == text or stored.startswith(text + ".") or stored.rsplit(".", 1)[0] == text
 
 
+def _placement(src_text, dst_text):
+    """(texture group, its connections) when ``dst_text`` is a 3D texture's placementMatrix fed by an object's
+    matrix (a place3dTexture's worldInverseMatrix), else None."""
+    node, attr = _nodes.split_plug(dst_text)
+    group = group_of(node)
+    plug = resolve(type_of(group), attr) if group is not None else None
+    if plug is None or plug.kind != M:
+        return None
+    if bpy.data.objects.get(_nodes.split_plug(src_text)[0]) is None:
+        raise RuntimeError(f"connectAttr: No object matches name: {src_text}")
+    return group, _dict(group, IN_PROP)
+
+
 def disconnect(src_text, dst_text):
+    placed = _placement(src_text, dst_text)
+    if placed is not None:
+        group, conns = placed
+        if conns.get("placementMatrix") != str(src_text):
+            raise RuntimeError(f"disconnectAttr: There is no connection from '{src_text}' to "
+                               f"'{group.name}.placementMatrix' to disconnect.")
+        del conns["placementMatrix"]
+        _put(group, IN_PROP, conns)
+        refresh()
+        return f"Disconnect {src_text} from {group.name}.placementMatrix."
     skind, sown, sattr = _canonical(src_text)
     dkind, down, dattr = _canonical(dst_text)
     s_name = f"{sown.name}.{sattr.name if isinstance(sattr, Plug) else sattr}"
@@ -1060,6 +1618,7 @@ def _build_group(group):
     gout = tree.nodes.new("NodeGroupOutput")
     gout.location = (600, 0)
     A = _Nodes(tree)
+    A.group = group
     seps = {}
 
     def g(leaf):
@@ -1247,8 +1806,241 @@ def _build_bump(tree, A, g, gc, k, gin):
     return {"outNormal": bump.outputs["Normal"]}
 
 
+def _sock(sockets, ident):
+    return next(s for s in sockets if s.identifier == ident)
+
+
+def _feed_colour(A, tree, sock, v):
+    if isinstance(v, tuple):
+        sock.default_value = (*v, 1.0)[:len(sock.default_value)]
+    else:
+        tree.links.new(v, sock)
+
+
+def _mix(A, tree, fac, c1, c2):
+    """Colour ``c1`` at ``fac`` 0, ``c2`` at 1 (a Mix node)."""
+    m = A._new("ShaderNodeMix")
+    m.data_type = 'RGBA'
+    A.feed(m.inputs[0], fac)
+    _feed_colour(A, tree, _sock(m.inputs, "A_Color"), c1)
+    _feed_colour(A, tree, _sock(m.inputs, "B_Color"), c2)
+    return _sock(m.outputs, "Result_Color")
+
+
+def _grey(A, tree, fac):
+    comb = A._new("ShaderNodeCombineXYZ")
+    for sock in comb.inputs:
+        A.feed(sock, fac)
+    return comb.outputs[0]
+
+
+def _coord3(tree, A):
+    """A 3D texture's lookup point: its place3dTexture's space (Texture Coordinate > Object of that Empty) when one
+    is connected to placementMatrix, else the shaded object's own space."""
+    tc = A._new("ShaderNodeTexCoord")
+    src = _dict(A.group, IN_PROP).get("placementMatrix")
+    ob = bpy.data.objects.get(_nodes.split_plug(src)[0]) if src else None
+    if ob is not None:
+        tc.object = ob
+    return tc.outputs["Object"]
+
+
+def _texture(tree, A, gc, k, kind, vector):
+    tex = A._new(kind)
+    if "Vector" in tex.inputs:
+        tree.links.new(vector, tex.inputs["Vector"])
+    return tex
+
+
+def _out(A, tree, colour, fac, gc):
+    return {"outColor": _gain(A, tree, colour, gc), "outAlpha": fac, "outTransparency": (0.0, 0.0, 0.0)}
+
+
+def _build_fractal_like(tree, A, g, gc, k, gin, three=False):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexNoise", _coord3(tree, A) if three else _uv_vector(tree, A, gc))
+    tex.noise_dimensions = '3D' if three else '2D'
+    tex.inputs["Scale"].default_value = 1.0 if three else 4.0
+    maya_type = A.group[_nodes.TEXTURE_PROP]
+    depth = k("depthMax") if maya_type == "volumeNoise" else 8.0 if three else k("levelMax")
+    tex.inputs["Detail"].default_value = max(0.0, min(15.0, float(depth or 0.0)))
+    A.feed(tex.inputs["Roughness"], g("ratio"))
+    A.feed(tex.inputs["Lacunarity"], g("frequencyRatio"))
+    fac = A.add(A.mul(A.sub(tex.outputs["Fac"], 0.5), g("amplitude")), 0.5)
+    fac = A.max(A.add(fac, g("threshold")), 0.0)
+    return _out(A, tree, _grey(A, tree, fac), fac, gc)
+
+
+def _build_fractal(tree, A, g, gc, k, gin):
+    return _build_fractal_like(tree, A, g, gc, k, gin)
+
+
+def _build_solid(tree, A, g, gc, k, gin):
+    return _build_fractal_like(tree, A, g, gc, k, gin, three=True)
+
+
+def _build_grid(tree, A, g, gc, k, gin):
+    sep = A._new("ShaderNodeSeparateXYZ")
+    tree.links.new(_uv_vector(tree, A, gc), sep.inputs[0])
+    on = []
+    for i, width in ((0, "uWidth"), (1, "vWidth")):
+        fr = A._new("ShaderNodeMath")
+        fr.operation = 'FRACT'
+        tree.links.new(sep.outputs[i], fr.inputs[0])
+        on.append(A.lt(fr.outputs[0], g(width)))
+    fac = A.max(on[0], on[1])
+    return _out(A, tree, _mix(A, tree, fac, gc("fillerColor"), gc("lineColor")), 1.0, gc)
+
+
+def _build_mountain(tree, A, g, gc, k, gin):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexNoise", _uv_vector(tree, A, gc))
+    tex.noise_dimensions = '2D'
+    tex.inputs["Scale"].default_value = 4.0
+    tex.inputs["Detail"].default_value = 15.0
+    A.feed(tex.inputs["Roughness"], g("rockRoughness"))
+    snow = A.gt(A.mul(tex.outputs["Fac"], g("amplitude")), g("snowAltitude"))
+    return _out(A, tree, _mix(A, tree, snow, gc("rockColor"), gc("snowColor")), 1.0, gc)
+
+
+def _build_water(tree, A, g, gc, k, gin):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexWave", _uv_vector(tree, A, gc))
+    tex.wave_type = 'BANDS'
+    A.feed(tex.inputs["Scale"], g("waveFrequency"))
+    tex.inputs["Distortion"].default_value = float(k("numberOfWaves"))
+    A.feed(tex.inputs["Phase Offset"], A.mul(g("waveTime"), g("waveVelocity")))
+    return _out(A, tree, _grey(A, tree, tex.outputs["Fac"]), tex.outputs["Fac"], gc)
+
+
+def _build_cloud(tree, A, g, gc, k, gin):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexNoise", _coord3(tree, A))
+    tex.inputs["Scale"].default_value = 1.0
+    tex.inputs["Detail"].default_value = 8.0
+    A.feed(tex.inputs["Roughness"], g("ratio"))
+    fac = A.add(A.mul(A.sub(tex.outputs["Fac"], 0.5), A.mul(g("amplitude"), A.add(g("contrast"), 0.5))), 0.5)
+    fac = A.min(A.max(fac, 0.0), 1.0)
+    return _out(A, tree, _mix(A, tree, fac, gc("color1"), gc("color2")), fac, gc)
+
+
+def _build_cells(tree, A, g, gc, k, gin, c1, c2):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexVoronoi", _coord3(tree, A))
+    A.feed(tex.inputs["Scale"], A.div(1.0, g("cellSize")))
+    A.feed(tex.inputs["Randomness"], g("randomness"))
+    fac = A.gt(tex.outputs["Distance"], A.mul(g("threshold"), 0.5))
+    return _out(A, tree, _mix(A, tree, fac, gc(c1), gc(c2)), 1.0, gc)
+
+
+def _build_granite(tree, A, g, gc, k, gin):
+    return _build_cells(tree, A, g, gc, k, gin, "color1", "fillerColor")
+
+
+def _build_leather(tree, A, g, gc, k, gin):
+    return _build_cells(tree, A, g, gc, k, gin, "cellColor", "creaseColor")
+
+
+def _build_bands(tree, A, g, gc, k, gin, rings, filler, vein, scale):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexWave", _coord3(tree, A))
+    tex.wave_type = 'RINGS' if rings else 'BANDS'
+    A.feed(tex.inputs["Scale"], scale)
+    tex.inputs["Distortion"].default_value = 4.0
+    tex.inputs["Detail"].default_value = 4.0
+    fac = A.lt(tex.outputs["Fac"], A.mul(g("veinWidth" if not rings else "veinSpread"), 2.0))
+    return _out(A, tree, _mix(A, tree, fac, gc(filler), gc(vein)), 1.0, gc)
+
+
+def _build_marble(tree, A, g, gc, k, gin):
+    return _build_bands(tree, A, g, gc, k, gin, False, "fillerColor", "veinColor", g("amplitude"))
+
+
+def _build_wood(tree, A, g, gc, k, gin):
+    return _build_bands(tree, A, g, gc, k, gin, True, "fillerColor", "veinColor", A.div(0.1, g("layerSize")))
+
+
+def _build_speckle(tree, A, g, gc, k, gin, scale, mix, c1, c2):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexNoise", _coord3(tree, A))
+    A.feed(tex.inputs["Scale"], scale)
+    tex.inputs["Detail"].default_value = 2.0
+    fac = A.gt(tex.outputs["Fac"], mix)
+    return _out(A, tree, _mix(A, tree, fac, gc(c1), gc(c2)), 1.0, gc)
+
+
+def _build_rock(tree, A, g, gc, k, gin):
+    return _build_speckle(tree, A, g, gc, k, gin, A.div(1.0, g("grainSize")), g("mixRatio"), "color1", "color2")
+
+
+def _build_stucco(tree, A, g, gc, k, gin):
+    return _build_speckle(tree, A, g, gc, k, gin, A.div(g("shaker"), 4.0), 0.5, "channel1", "channel2")
+
+
+def _build_brownian(tree, A, g, gc, k, gin):
+    tex = _texture(tree, A, gc, k, "ShaderNodeTexNoise", _coord3(tree, A))
+    tex.inputs["Detail"].default_value = max(0.0, min(15.0, float(k("octaves"))))
+    A.feed(tex.inputs["Lacunarity"], g("lacunarity"))
+    A.feed(tex.inputs["Roughness"], A.mul(g("increment"), 5.0))
+    return _out(A, tree, _grey(A, tree, tex.outputs["Fac"]), tex.outputs["Fac"], gc)
+
+
+def _build_env_sky(tree, A, g, gc, k, gin):
+    sky = A._new("ShaderNodeTexSky")
+    return _out(A, tree, sky.outputs["Color"], 1.0, gc)
+
+
+def _build_hsv(tree, A, g, gc, k, gin):
+    """hsvToRgb / rgbToHsv: Separate / Combine Color in HSV mode (Maya's hue in degrees)."""
+    maya_type = A.group[_nodes.TEXTURE_PROP]
+    if maya_type == "hsvToRgb":
+        v = gc("inHsv")
+        sep = A._new("ShaderNodeSeparateXYZ")
+        if isinstance(v, tuple):
+            sep.inputs[0].default_value = v
+        else:
+            tree.links.new(v, sep.inputs[0])
+        comb = A._new("ShaderNodeCombineColor")
+        comb.mode = 'HSV'
+        A.feed(comb.inputs[0], A.div(sep.outputs[0], 360.0))
+        tree.links.new(sep.outputs[1], comb.inputs[1])
+        tree.links.new(sep.outputs[2], comb.inputs[2])
+        return {"outRgb": comb.outputs[0]}
+    sep = A._new("ShaderNodeSeparateColor")
+    sep.mode = 'HSV'
+    _feed_colour(A, tree, sep.inputs[0], gc("inRgb"))
+    comb = A._new("ShaderNodeCombineXYZ")
+    A.feed(comb.inputs[0], A.mul(sep.outputs[0], 360.0))
+    tree.links.new(sep.outputs[1], comb.inputs[1])
+    tree.links.new(sep.outputs[2], comb.inputs[2])
+    return {"outHsv": comb.outputs[0]}
+
+
+def _build_remap_hsv(tree, A, g, gc, k, gin):
+    sep = A._new("ShaderNodeSeparateColor")
+    sep.mode = 'HSV'
+    _feed_colour(A, tree, sep.inputs[0], gc("color"))
+    comb = A._new("ShaderNodeCombineColor")
+    comb.mode = 'HSV'
+    for i, base in enumerate(("hue", "saturation", "value")):
+        t = A.div(A.sub(sep.outputs[i], g("inputMin")), A.sub(g("inputMax"), g("inputMin")))
+        y = A.ramp(t, _points(k, base, f"{base}_Position", f"{base}_FloatValue", f"{base}_Interp"))
+        A.feed(comb.inputs[i], A.add(g("outputMin"), A.mul(y, A.sub(g("outputMax"), g("outputMin")))))
+    return {"outColor": comb.outputs[0]}
+
+
+def _build_sampler(tree, A, g, gc, k, gin):
+    """samplerInfo: the shading point's data (facingRatio = 1 - Layer Weight Facing, as Maya's 1 = facing)."""
+    geo = A._new("ShaderNodeNewGeometry")
+    lw = A._new("ShaderNodeLayerWeight")
+    tc = A._new("ShaderNodeTexCoord")
+    return {"facingRatio": A.sub(1.0, lw.outputs["Facing"]), "flippedNormal": geo.outputs["Backfacing"],
+            "pointWorld": geo.outputs["Position"], "pointObj": tc.outputs["Object"],
+            "normalCamera": geo.outputs["Normal"], "uvCoord": tc.outputs["UV"],
+            "rayDirection": geo.outputs["Incoming"], "tangentUCamera": geo.outputs["Tangent"]}
+
+
 _BUILDERS = {"file": _build_file, "checker": _build_checker, "ramp": _build_ramp, "noise": _build_noise,
-             "place2dTexture": _build_place2d, "bump2d": _build_bump}
+             "place2dTexture": _build_place2d, "bump2d": _build_bump, "bump3d": _build_bump,
+             "movie": _build_file, "psdFileTex": _build_file, "fractal": _build_fractal, "grid": _build_grid,
+             "mountain": _build_mountain, "water": _build_water, "solidFractal": _build_solid,
+             "volumeNoise": _build_solid, "brownian": _build_brownian, "cloud": _build_cloud,
+             "granite": _build_granite, "leather": _build_leather, "marble": _build_marble, "wood": _build_wood,
+             "rock": _build_rock, "stucco": _build_stucco, "envSky": _build_env_sky, "hsvToRgb": _build_hsv,
+             "rgbToHsv": _build_hsv, "remapHsv": _build_remap_hsv, "samplerInfo": _build_sampler}
 
 
 def _material_socket(mat, attr):
@@ -1510,18 +2302,44 @@ _PLACE_LINKS = ("coverage", "translateFrame", "rotateFrame", "mirrorU", "mirrorV
                 "vertexCameraOne")
 
 
+def new_place3d(name=None):
+    """Maya's place3dTexture: a transform node (an Empty drawn as Maya's 2-unit cube, tagged with the node type) whose
+    space places the 3D textures connected to it."""
+    from ..operators import naming
+    taken = _nodes._all_names()
+    node_name = _shim.unique_name(str(name)) if name else f"{PLACE3D}{naming.next_number(PLACE3D, taken)}"
+    ob = bpy.data.objects.new(node_name, None)
+    ob.empty_display_type = 'CUBE'
+    ob.empty_display_size = _shim.linear_factor()
+    ob["allset_node_type"] = PLACE3D
+    coll = bpy.context.collection or bpy.context.scene.collection
+    coll.objects.link(ob)
+    _shim.new_rotation_mode(ob)
+    return ob
+
+
 def create_render_node(maya_type, name=None):
-    """Hypershade Create > 2D Textures (Maya's createRenderNode): the texture and, for a 2D texture, a
-    place2dTexture wired like Maya's (a file gets the 16 placement attributes too). Returns the texture group."""
+    """Hypershade Create (Maya's createRenderNode): the node and, for a 2D texture, a place2dTexture wired like
+    Maya's (a file / movie / PSD file gets the 16 placement attributes too); a 3D texture gets a place3dTexture
+    (worldInverseMatrix[0] -> placementMatrix). Returns the texture group (place3dTexture alone: its object)."""
+    if maya_type == PLACE3D:
+        return new_place3d(name)
     tex = new_node(maya_type, name, TYPES[maya_type]["cat"])
-    if TYPES[maya_type]["cat"] == TEXTURE:
+    dim = TYPES[maya_type].get("dim", 2) if TYPES[maya_type]["cat"] == TEXTURE else None
+    if dim == 2:
         place = new_node("place2dTexture", None, UTILITY)
         conns = _dict(tex, IN_PROP)
-        if maya_type == "file":
+        if maya_type in _FILE_TYPES:
             for a in _PLACE_LINKS:
                 conns[a] = f"{place.name}.{a}"
         conns["uvCoord"] = f"{place.name}.outUV"
         conns["uvFilterSize"] = f"{place.name}.outUvFilterSize"
+        _put(tex, IN_PROP, conns)
+        refresh()
+    elif dim == 3:
+        place = new_place3d()
+        conns = _dict(tex, IN_PROP)
+        conns["placementMatrix"] = f"{place.name}.worldInverseMatrix[0]"
         _put(tex, IN_PROP, conns)
         refresh()
     return tex
@@ -1532,6 +2350,20 @@ def create_render_node(maya_type, name=None):
 def _wrap_shading_node(old):
     def shadingNode(*args, **kwargs):
         types = [str(t) for t in _flatten(args)]
+        if len(types) == 1 and types[0] == PLACE3D:
+            f = _shim._Flags("shadingNode", kwargs)
+            for flag, short in (("asShader", None), ("asTexture", "at"), ("asUtility", "au"), ("asLight", "al"),
+                                ("asRendering", "ar"), ("asPostProcess", "app"), ("isColorManaged", "icm"),
+                                ("shared", "s")):
+                f.get(flag, short, False)
+            name = f.get("name", "n")
+            skip = f.get("skipSelect", "ss", False)
+            f.done()
+            ob = new_place3d(name)
+            if not skip:
+                _shim._select_only([ob])
+                _nodes.select_nodes([ob.name])
+            return ob.name
         if len(types) != 1 or types[0] not in TYPES:
             kw = {k: v for k, v in kwargs.items() if k not in ("isColorManaged", "icm")}
             return old(*args, **kw)
@@ -1760,7 +2592,7 @@ def _wrap_list_attr(old):
         for g in groups:
             spec = TYPES[type_of(g)]
             for (name, kind, _d, children), output in _rows(spec):
-                if keyable and (output or kind == S):
+                if keyable and (output or kind in (S, M)):
                     continue
                 if keyable and children:
                     out += list(children)

@@ -232,20 +232,20 @@ MAP = {
     # --- Select ---
     "Select/All": ("object.select_all", {"action": 'SELECT'}),
     "Select/Quick Select Sets": ("menu", "ALLSET_MT_quick_select_sets"),
-    "Select/All by Type/Joints": ("object.select_by_type", {"type": 'ARMATURE'}),
+    "Select/All by Type/Joints": ("allset.select_all_by_type", {"type": 'JOINTS'}),
     # the kit's own IK handles / clusters (operators/by_type.py), particle systems, rigid bodies
     **{f"Select/All by Type/{label}": ("allset.select_all_by_type", {"type": kind})
        for label, kind in (("IK Handles", 'IK_HANDLES'), ("Clusters", 'CLUSTERS'), ("Particles", 'PARTICLES'),
                            ("Rigid Bodies", 'RIGID_BODIES'), ("Wires", 'WIRES'), ("nCloths", 'NCLOTHS'),
                            ("nParticles", 'NPARTICLES'), ("nRigids", 'NRIGIDS'))},      # the last four
-    "Select/All by Type/Lattices": ("object.select_by_type", {"type": 'LATTICE'}),
-    "Select/All by Type/Transforms": ("object.select_by_type", {"type": 'EMPTY'}),
-    "Select/All by Type/Geometry": ("object.select_by_type", {"type": 'MESH'}),
-    "Select/All by Type/NURBS Curves": ("object.select_by_type", {"type": 'CURVE'}),
-    "Select/All by Type/NURBS Surfaces": ("object.select_by_type", {"type": 'SURFACE'}),
-    "Select/All by Type/Polygon Geometry": ("object.select_by_type", {"type": 'MESH'}),
-    "Select/All by Type/Cameras": ("object.select_by_type", {"type": 'CAMERA'}),
-    "Select/All by Type/Lights": ("object.select_by_type", {"type": 'LIGHT'}),
+    "Select/All by Type/Lattices": ("allset.select_all_by_type", {"type": 'LATTICES'}),
+    "Select/All by Type/Transforms": ("allset.select_all_by_type", {"type": 'TRANSFORMS'}),
+    "Select/All by Type/Geometry": ("allset.select_all_by_type", {"type": 'GEOMETRY'}),
+    "Select/All by Type/NURBS Curves": ("allset.select_all_by_type", {"type": 'NURBS_CURVES'}),
+    "Select/All by Type/NURBS Surfaces": ("allset.select_all_by_type", {"type": 'NURBS_SURFACES'}),
+    "Select/All by Type/Polygon Geometry": ("allset.select_all_by_type", {"type": 'POLYGON_GEOMETRY'}),
+    "Select/All by Type/Cameras": ("allset.select_all_by_type", {"type": 'CAMERAS'}),
+    "Select/All by Type/Lights": ("allset.select_all_by_type", {"type": 'LIGHTS'}),
     "Select/Deselect All": ("object.select_all", {"action": 'DESELECT'}),
     "Select/Hierarchy": ("object.select_grouped", {"type": 'CHILDREN_RECURSIVE', "extend": True}),
     "Select/Inverse": ("object.select_all", {"action": 'INVERT'}),
@@ -506,7 +506,7 @@ MAP = {
     "Skin/Copy Vertex Weights": "allset.copy_vertex_weights",
     "Skin/Paste Vertex Weights": "allset.paste_vertex_weights",
     "Skin/Edit Influences/Set Max Influences...": "allset.set_max_influences",   # #164
-    "Skin/Smooth Skin Weights": "object.vertex_group_smooth",
+    "Skin/Smooth Skin Weights": "allset.smooth_skin_weights",        # Maya's smoothing (parity 977)
     "Skin/Prune Small Weights": "allset.prune_small_weights",         # 0.01, all joints, renormalised
     "Skin/Normalize Weights/Normalize Weights": "object.vertex_group_normalize_all",
     # --- Constrain (Rigging, Animation): Maya selects targets first, the
@@ -726,7 +726,7 @@ MAP.update({
     "File/Send To Unreal": "export_scene.fbx",
     # Edit
     "Edit/Keys/Snap Keys": ("allset.time_keys", {"action": "SNAP", "time_range": 'ALL'}),
-    "Edit/Delete All by Type/Shading Groups and Materials": "outliner.orphans_purge",
+    "Edit/Delete All by Type/Shading Groups and Materials": "allset.delete_all_materials",
     # Create
     "Create/SVG": "import_curve.svg",
     "Create/Universal Scene Description (USD)": "wm.usd_import",
@@ -734,10 +734,10 @@ MAP.update({
     "Select/Shortest Edge Path Tool": "mesh.shortest_path_select",
     "Select/Convert Selection/To Contained Edges": ("mesh.select_mode", {"type": 'EDGE'}),
     "Select/Convert Selection/To Contained Faces": ("mesh.select_mode", {"type": 'FACE'}),
-    "Select/Convert Selection/To UV Shell": ("mesh.select_linked", {"delimit": {'UV'}}),
-    "Select/All CVs": ("curve.select_all", {"action": 'SELECT'}),
-    "Select/First CV": "curve.de_select_first",
-    "Select/Last CV": "curve.de_select_last",
+    "Select/Convert Selection/To UV Shell": _sel('UV_SHELL'),     # the shells' UVs (operators/select_convert.py)
+    "Select/All CVs": ("allset.select_curve_cvs", {"which": 'ALL'}),       # operators/nurbs_select.py
+    "Select/First CV": ("allset.select_curve_cvs", {"which": 'FIRST'}),
+    "Select/Last CV": ("allset.select_curve_cvs", {"which": 'LAST'}),
     # NURBS CV mask, Surface Border, CV Selection Boundary (operators/nurbs_select.py, #108)
     "Select/Components#2/Control Vertex": "allset.nurbs_component",
     "Select/Components#3/Control Vertex": "allset.nurbs_component",
@@ -752,7 +752,7 @@ MAP.update({
     "Modify/Transformation Tools/Move Normal Tool": ("v3d", "transform.shrink_fatten", {}),
     "Modify/Prefix Hierarchy Names...": "allset.prefix_hierarchy",
     "Modify/Search and Replace Names...": "allset.search_replace_names",
-    "Modify/Replace Objects": ("object.make_links_data", {"type": 'OBDATA'}),
+    "Modify/Replace Objects": "allset.replace_objects",
     "Modify/Convert/NURBS Curve to Bezier": ("curve.spline_type_set", {"type": 'BEZIER'}),
     "Modify/Convert/Bezier Curve to NURBS": ("curve.spline_type_set", {"type": 'NURBS'}),
     # Modify leaves
@@ -895,15 +895,15 @@ MAP.update({
     "Curves/Align": "allset.curve_align",
     "Curves/Duplicate Surface Curves": "allset.duplicate_surface_curves",
     "Curves/Intersect": "allset.curve_intersect",
-    "Curves/Bezier Curves/Tangent Options/Uneven Anchor Tangents": ("curve.handle_type_set", {"type": 'ALIGNED'}),
+    "Curves/Bezier Curves/Tangent Options/Uneven Anchor Tangents": ("allset.bezier_anchor_state", {"state": 'UNEVEN'}),
     "Curves/Extend/Extend Curve": ("v3d", "curve.extrude_move", {}),
     "Curves/Smooth#2": "curve.smooth",
-    "Curves/Bezier Curves/Anchor Presets/Bezier": ("curve.handle_type_set", {"type": 'ALIGNED'}),
-    "Curves/Bezier Curves/Anchor Presets/Bezier Corner": ("curve.handle_type_set", {"type": 'FREE_ALIGN'}),
-    "Curves/Bezier Curves/Anchor Presets/Corner": ("curve.handle_type_set", {"type": 'VECTOR'}),
-    "Curves/Bezier Curves/Tangent Options/Smooth Anchor Tangents": ("curve.handle_type_set", {"type": 'ALIGNED'}),
-    "Curves/Bezier Curves/Tangent Options/Break Anchor Tangents": ("curve.handle_type_set", {"type": 'FREE_ALIGN'}),
-    "Curves/Bezier Curves/Tangent Options/Even Anchor Tangents": ("curve.handle_type_set", {"type": 'AUTOMATIC'}),
+    "Curves/Bezier Curves/Anchor Presets/Bezier": ("allset.bezier_anchor_preset", {"preset": '0'}),
+    "Curves/Bezier Curves/Anchor Presets/Bezier Corner": ("allset.bezier_anchor_preset", {"preset": '1'}),
+    "Curves/Bezier Curves/Anchor Presets/Corner": ("allset.bezier_anchor_preset", {"preset": '2'}),
+    "Curves/Bezier Curves/Tangent Options/Smooth Anchor Tangents": ("allset.bezier_anchor_state", {"state": 'SMOOTH'}),
+    "Curves/Bezier Curves/Tangent Options/Break Anchor Tangents": ("allset.bezier_anchor_state", {"state": 'BREAK'}),
+    "Curves/Bezier Curves/Tangent Options/Even Anchor Tangents": ("allset.bezier_anchor_state", {"state": 'EVEN'}),
     # Surfaces: Maya NURBS surfaces as Blender NURBS surfaces (operators/surfaces_maya.py;
     # option windows operators/option_windows_surfaces.py)
     "Surfaces/Revolve": "allset.revolve",

@@ -133,7 +133,32 @@ DELETERS = {'WIRES': delete_wires, 'NCLOTHS': delete_nclothes, 'NPARTICLES': del
             'NRIGIDS': delete_nrigids}
 
 
+def _plain(scene):
+    """Scene objects a Maya user can pick (not the kit's helpers: effectors, base lattices ...), by name."""
+    return sorted((o for o in scene.objects if not o.hide_select), key=lambda o: o.name)
+
+
+def _is_locator(ob):
+    from . import create
+    return ob.type == 'EMPTY' and bool(ob.get(create.LOCATOR_PROP))
+
+
+def _is_geometry(ob):
+    """Maya Select All by Type > Geometry: meshes, NURBS curves / surfaces, locators, lattices."""
+    return ob.type in ('MESH', 'CURVE', 'SURFACE', 'LATTICE') or _is_locator(ob)
+
+
 SELECTORS = {
+    # Maya's select -r `ls -type ...`: by name; a kit skeleton object stands for its joints (selected in Pose mode)
+    'JOINTS': lambda scene: [o for o in _plain(scene) if o.type == 'ARMATURE'],
+    'TRANSFORMS': _plain,
+    'GEOMETRY': lambda scene: [o for o in _plain(scene) if _is_geometry(o)],
+    'POLYGON_GEOMETRY': lambda scene: [o for o in _plain(scene) if o.type == 'MESH'],
+    'NURBS_CURVES': lambda scene: [o for o in _plain(scene) if o.type == 'CURVE'],
+    'NURBS_SURFACES': lambda scene: [o for o in _plain(scene) if o.type == 'SURFACE'],
+    'CAMERAS': lambda scene: [o for o in _plain(scene) if o.type == 'CAMERA'],
+    'LIGHTS': lambda scene: [o for o in _plain(scene) if o.type == 'LIGHT'],
+    'LATTICES': lambda scene: [o for o in _plain(scene) if o.type == 'LATTICE'],
     'IK_HANDLES': ik_handles,
     'CLUSTERS': cluster_handles,
     'PARTICLES': lambda scene: [o for o in scene.objects
@@ -144,7 +169,16 @@ SELECTORS = {
     'NPARTICLES': lambda scene: _carriers(scene, is_nparticle),
     'NRIGIDS': lambda scene: _carriers(scene, is_nrigid),
 }
-KINDS = (('IK_HANDLES', "IK Handles", "Every IK handle (the empties IK constraints follow)"),
+KINDS = (('JOINTS', "Joints", "Every joint (the skeletons' bones, in Pose mode)"),
+         ('TRANSFORMS', "Transforms", "Every transform: every object, a skeleton's joints"),
+         ('GEOMETRY', "Geometry", "Every mesh, NURBS curve, NURBS surface, locator and lattice"),
+         ('POLYGON_GEOMETRY', "Polygon Geometry", "Every mesh"),
+         ('NURBS_CURVES', "NURBS Curves", "Every NURBS curve"),
+         ('NURBS_SURFACES', "NURBS Surfaces", "Every NURBS surface"),
+         ('CAMERAS', "Cameras", "Every camera"),
+         ('LIGHTS', "Lights", "Every light"),
+         ('LATTICES', "Lattices", "Every lattice"),
+         ('IK_HANDLES', "IK Handles", "Every IK handle (the empties IK constraints follow)"),
          ('CLUSTERS', "Clusters", "Every cluster handle"),
          ('PARTICLES', "Particles", "Every object with a particle system"),
          ('RIGID_BODIES', "Rigid Bodies", "Every rigid body"),
@@ -169,9 +203,29 @@ def select_all(context, kind):
         ob.select_set(False)
     for ob in found:
         ob.select_set(True)
+    skeletons = [o for o in found if o.type == 'ARMATURE'] if kind in ('JOINTS', 'TRANSFORMS') else []
     if found:
-        context.view_layer.objects.active = found[0]
+        # Maya's lead is the last one picked; a skeleton's joints are picked in Pose mode
+        context.view_layer.objects.active = skeletons[-1] if skeletons else found[-1]
+    if skeletons:
+        others = [o for o in found if o.type != 'ARMATURE']
+        for o in others:
+            o.select_set(False)
+        bpy.ops.object.mode_set(mode='POSE')
+        for arm in skeletons:
+            for pb in arm.pose.bones:
+                pb.select = True
+        for o in others:
+            o.select_set(True)
+    _remember_order(found)
     return found
+
+
+def _remember_order(found):
+    """The maya.cmds look-alike's selection list follows this pick order (ls -sl lists them by name)."""
+    from ..command_line import cmds_shim  # noqa: F401  (loads the look-alike and its modules first)
+    from ..command_line import cmds_select_ops
+    cmds_select_ops._remember(found)
 
 
 def _unused_empty(ob, scene, ignore=()):
@@ -197,10 +251,16 @@ def delete_ik_handles(scene):
     handles = [con.target for _ob, _pb, con in found if con.type == 'IK' and con.target is not None]
     ignore = [con for _ob, _pb, con in found]
     removable = [h for h in dict.fromkeys(handles) if _unused_empty(h, scene, ignore)]
+    from . import ik_handle
+    # Maya deletes a handle's ikEffector (effectorN) with it
+    effectors = [h.get(ik_handle.EFFECTOR) for h in removable]
+    effectors = [e for e in effectors if isinstance(e, bpy.types.Object) and not e.children]
     for _ob, pb, con in found:
         pb.constraints.remove(con)
     for h in removable:
         bpy.data.objects.remove(h)
+    for e in effectors:
+        bpy.data.objects.remove(e)
     return len(found)
 
 

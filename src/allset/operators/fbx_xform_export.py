@@ -334,6 +334,7 @@ def rewrite(context, path, obs):
                 _set_prop(attr, b"DecayType", b"enum", b"", b"", 0, b"I")
             elif ob.type == 'CAMERA':
                 _camera_attribute(attr, ob, ch, f)
+                _focus_curves(index, attr, objects, ob.data)
         # curves: the kit's own keys, or none for an object without keys
         if not _fcurves(ob):
             _remove_curves(index, tree, uid)
@@ -360,6 +361,36 @@ def _camera_attribute(attr, ob, ch, f):
     fbx_rig.set_vec(attr, b"InterestPosition", interest, b"Vector", b"", b"A")
     _set_prop(attr, b"FocusDistance", b"Number", b"", b"A", float(ob.data.dof.focus_distance) * f, b"D")
     _drop_prop(attr, b"BackPlaneDistance")
+
+
+def _focus_curves(index, attr, objects, cam):
+    """Blender's writer keys FocusDistance on every camera, x 1000 (millimetres), but writes the property itself in
+    scene units, so Maya re-imports focusDistance 4999.9995 for 5. Maya writes no curve for an unkeyed focus distance:
+    drop it then; a keyed one is scaled to the property's unit (Maya's)."""
+    uid = attr.props[0]
+    nodes = {c.props[1] for c in index.conns.elems
+             if c.props[0] == b"OP" and c.props[2] == uid and c.props[3] == b"FocusDistance"}
+    if not nodes:
+        return
+    curves = {c.props[1] for c in index.conns.elems if c.props[0] == b"OP" and c.props[2] in nodes}
+    from .. import compat
+    keyed = any(fc.data_path == "dof.focus_distance" for fc in compat.id_fcurves(cam))
+    if not keyed:
+        gone = nodes | curves
+        index.objects.elems = [e for e in index.objects.elems if not (e.props and e.props[0] in gone)]
+        index.conns.elems = [c for c in index.conns.elems if c.props[1] not in gone and c.props[2] not in gone]
+        return
+    for cid in curves:
+        curve = objects.get(cid)
+        if curve is None or curve.id != b"AnimationCurve":
+            continue
+        v = curve.first(b"KeyValueFloat")
+        if v is not None:
+            vals = v.props[0]
+            v.props[0] = array.array(getattr(vals, "typecode", "f"), [x / 1000.0 for x in vals])
+        d = curve.first(b"Default")
+        if d is not None and v is not None and len(v.props[0]):
+            d.props[0] = float(v.props[0][0])
 
 
 _BONE_PATHS = ("location", "rotation_euler", "scale")

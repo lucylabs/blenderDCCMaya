@@ -36,21 +36,56 @@ def ensure_projected(me):
         me.attributes.new(PROJECTED, 'INT', 'FACE')
 
 
-def mark_projected(bm, faces):
-    """Note that ``faces`` got new UVs from a projection (Maya numbers those UVs anew, face corner by face corner);
-    needs the layer made by ``ensure_projected``."""
+def mark_projected(bm, faces, rank=1):
+    """Note that ``faces`` got new UVs from a projection (Maya numbers those UVs anew, face corner by face corner;
+    ``rank`` > 1: after the faces of lower rank, UV > Automatic's planes); needs the layer made by
+    ``ensure_projected``."""
     layer = bm.faces.layers.int.get(PROJECTED)
     if layer is None:
         return
     for f in faces:
-        f[layer] = 1
+        f[layer] = rank
+
+
+# Delete UVs (polyMapDel): Blender keeps a UV on every face corner, so a face without UVs is noted in a face int
+# attribute per UV set (its corners collapse to 0,0). A face counts as unmapped while it is noted and its corners
+# still sit on one spot: a later projection maps it again.
+UNMAPPED = "allset_uv_unmapped_"
+
+
+def mark_unmapped(bm, uv, faces):
+    """Note ``faces`` as having no UVs in UV set ``uv`` (a BMesh UV layer). Adding a layer invalidates BMesh
+    references, so the faces are taken by index."""
+    name = UNMAPPED + uv.name
+    bm.faces.index_update()
+    ids = [f.index for f in faces]
+    layer = bm.faces.layers.int.get(name) or bm.faces.layers.int.new(name)
+    bm.faces.ensure_lookup_table()
+    for i in ids:
+        bm.faces[i][layer] = 1
+
+
+def unmapped_faces(me, layer=None):
+    """Polygon indices of mesh ``me`` without UVs in ``layer`` (the active UV set)."""
+    layer = layer or me.uv_layers.active
+    attr = me.attributes.get(UNMAPPED + layer.name) if layer is not None else None
+    if attr is None or attr.domain != 'FACE':
+        return set()
+    data = layer.uv
+    out = set()
+    for p, d in zip(me.polygons, attr.data):
+        if d.value:
+            first = data[p.loop_start].vector
+            if all((data[li].vector - first).length < 1e-9 for li in p.loop_indices):
+                out.add(p.index)
+    return out
 
 
 def maya_order(pts, vert_of, projected=None):
     """Maya's UV-index order of UV groups ``pts`` (already in first-corner order): each vertex's first UV takes the
     vertex's place (a fresh plane / cube: map id = vertex id), the extra seam UVs follow in first-corner order; UVs
-    of projected faces (``projected(loop)``: polyPlanarProjection & co. make new UVs) come last, in first-corner
-    order."""
+    of projected faces (``projected(loop)``: polyPlanarProjection & co. make new UVs) come last, by rank (the
+    value ``projected`` gives, ``mark_projected``), then in first-corner order."""
     first = {}
     extra = []
     late = []
@@ -63,6 +98,8 @@ def maya_order(pts, vert_of, projected=None):
             extra.append(ls)
         else:
             first[v] = ls
+    if projected is not None:
+        late.sort(key=lambda ls: projected(ls[0]))
     return [first[v] for v in sorted(first)] + extra + late
 
 
@@ -503,6 +540,83 @@ def stack_similar(groups, uv, pts, where, tolerance=STACK_TOLERANCE):
     return moved
 
 
+# --- Gather Shells / Linear Align / Copy and Paste UVs -----------------------------------------------------------
+
+def gather_shells(groups, uv):
+    """Maya Gather Shells: every shell outside the 0-1 tile moves back into it by whole tiles (the tile of its
+    lower-left corner goes to 0-1; size and place inside the tile kept). Returns the number of shells moved."""
+    moved = 0
+    for g in groups:
+        lo, _hi = uv_bounds(g, uv)
+        d = Vector((-math.floor(lo.x + 1e-6), -math.floor(lo.y + 1e-6)))
+        if d.x or d.y:
+            uv_shells._move(g, uv, d)
+            moved += 1
+    return moved
+
+
+def _far_pair(ps):
+    """Two of ``ps`` (nearly) farthest apart: the farthest from the first, then the farthest from that one."""
+    a = max(ps, key=lambda p: (p - ps[0]).length)
+    b = max(ps, key=lambda p: (p - a).length)
+    return a, b
+
+
+def linear_align(points, uv):
+    """Maya Linear Align: the UVs ``points`` onto the line through the centre of their bounding box, along the
+    two outermost UVs (each UV to its nearest point on the line). Returns the number of UVs moved."""
+    if len(points) < 3:
+        return 0
+    ps = [_get(pt, uv) for pt in points]
+    a, b = _far_pair(ps)
+    d = b - a
+    if d.length <= 1e-12:
+        return 0
+    d.normalize()
+    c = Vector(((min(p.x for p in ps) + max(p.x for p in ps)) / 2, (min(p.y for p in ps) + max(p.y for p in ps)) / 2))
+    for pt, p in zip(points, ps):
+        _set(pt, uv, c + d * (p - c).dot(d))
+    return len(points)
+
+
+_CLIPBOARD = {"faces": None, "uvs": None}       # UV Editor > Edit > Copy: per face its corner UVs / UV positions
+
+
+def copy_uvs(faces, points, uv):
+    """Maya UV Editor Copy (polyClipboard -copy -uv): the UVs of ``faces`` corner by corner, else the positions of
+    the UVs ``points``. Returns how many were copied."""
+    if faces:
+        _CLIPBOARD.update(faces=[[l[uv].uv.copy() for l in f.loops] for f in faces], uvs=None)
+        return len(faces)
+    if points:
+        _CLIPBOARD.update(faces=None, uvs=[_get(pt, uv) for pt in points])
+        return len(points)
+    return 0
+
+
+def paste_uvs(faces, points, uv):
+    """Maya UV Editor Paste (polyClipboard -paste -uv): each target face gets the copied face's UVs corner by corner
+    (the copied faces in turn) as UVs of its own; copied UV positions go to the picked UVs in UV order. A face with
+    another number of corners is left as is. Returns how many faces / UVs changed."""
+    done = 0
+    src = _CLIPBOARD["faces"]
+    if faces and src:
+        for i, f in enumerate(faces):
+            uvs = src[i % len(src)]
+            if len(uvs) != len(f.loops):
+                continue
+            for l, p in zip(f.loops, uvs):
+                l[uv].uv = p
+            done += 1
+        return done
+    src = _CLIPBOARD["uvs"]
+    if points and src:
+        for i, pt in enumerate(points):
+            _set(pt, uv, src[i % len(src)])
+        return len(points)
+    return 0
+
+
 # --- operators -----------------------------------------------------------------------------------------------------
 
 class _ModOp(uv_shells._ShellOp):
@@ -658,5 +772,69 @@ class ALLSET_OT_uv_unitize(_ModOp, bpy.types.Operator):
     def run(self, context, bm, uv, synced):
         return unitize(bm, uv, unitize_faces(bm, uv, synced))
 
+
+
+@undo_steps.no_redo_panel
+class ALLSET_OT_uv_gather_shells(_ModOp, bpy.types.Operator):
+    """Move the selected shells that lie outside the 0-1 tile back into it by whole tiles (Maya Gather Shells)"""
+    bl_idname = "allset.uv_gather_shells"
+    bl_label = "Gather Shells"
+    empty = "No UV shells outside the 0-1 tile"
+
+    def run_points(self, context, ob, bm, uv, synced, pts, where):
+        return gather_shells(target_shells(bm, uv, synced, self._fallback), uv)
+
+
+@undo_steps.no_redo_panel
+class ALLSET_OT_uv_linear_align(_ModOp, bpy.types.Operator):
+    """Line the selected UVs up on the line through their bounding-box centre along the two outermost ones (Maya
+    Linear Align)"""
+    bl_idname = "allset.uv_linear_align"
+    bl_label = "Linear Align"
+    empty = "Select three or more UVs"
+
+    def run_points(self, context, ob, bm, uv, synced, pts, where):
+        return linear_align([pts[i] for i in selected_ids(bm, uv, synced, pts)], uv)
+
+
+def _clip_faces(bm, uv, synced):
+    from .uv_islands import selected_faces
+    return sorted(selected_faces(bm, uv, synced), key=lambda f: f.index)
+
+
+@undo_steps.no_redo_panel
+class ALLSET_OT_uv_copy_uvs(_ModOp, bpy.types.Operator):
+    """Copy the UVs of the selected faces (else the selected UVs) to the UV clipboard (Maya UV Editor Edit > Copy)"""
+    bl_idname = "allset.uv_copy_uvs"
+    bl_label = "Copy UVs"
+    empty = "Select faces or UVs to copy"
+
+    def execute(self, context):
+        for ob in _meshes(context):
+            bm = bmesh.from_edit_mesh(ob.data)
+            uv = bm.loops.layers.uv.verify()
+            _index_loops(bm)
+            synced = sync(context)
+            faces = _clip_faces(bm, uv, synced)
+            pts, _where = all_points(bm, uv)
+            if copy_uvs(faces, [pts[i] for i in selected_ids(bm, uv, synced, pts)], uv):
+                return {'FINISHED'}
+        self.report({'WARNING'}, self.empty)
+        return {'CANCELLED'}
+
+
+@undo_steps.no_redo_panel
+class ALLSET_OT_uv_paste_uvs(_ModOp, bpy.types.Operator):
+    """Paste the copied UVs onto the selected faces (each its own UVs) or UVs (Maya UV Editor Edit > Paste)"""
+    bl_idname = "allset.uv_paste_uvs"
+    bl_label = "Paste UVs"
+    empty = "Copy UVs first, then select faces (or UVs) to paste onto"
+
+    def run_points(self, context, ob, bm, uv, synced, pts, where):
+        faces = _clip_faces(bm, uv, synced) if _CLIPBOARD["faces"] else []
+        return paste_uvs(faces, [pts[i] for i in selected_ids(bm, uv, synced, pts)], uv)
+
+
 classes = (ALLSET_OT_uv_distribute_uvs, ALLSET_OT_uv_match_grid, ALLSET_OT_uv_layout_along, ALLSET_OT_uv_stack_similar,
-           ALLSET_OT_uv_map_border, ALLSET_OT_uv_straighten_border, ALLSET_OT_uv_unitize)
+           ALLSET_OT_uv_map_border, ALLSET_OT_uv_straighten_border, ALLSET_OT_uv_unitize, ALLSET_OT_uv_gather_shells,
+           ALLSET_OT_uv_linear_align, ALLSET_OT_uv_copy_uvs, ALLSET_OT_uv_paste_uvs)

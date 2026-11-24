@@ -134,8 +134,10 @@ def set_rotation(ob, quat):
         ob.rotation_euler = quat.to_euler(ob.rotation_mode, ob.rotation_euler)
 
 
-def bake_into_data(ob, matrix):
-    """``ob.data.transform(matrix)`` (single user first); keeps normals pointing out."""
+def bake_into_data(ob, matrix, preserve_normals=True):
+    """``ob.data.transform(matrix)`` (single user first); keeps normals pointing out (``preserve_normals``: Maya's
+    makeIdentity -pn 1, the Freeze Transformations default; the command's default -pn 0 leaves a mirrored mesh's
+    faces wound as they were, normals pointing in)."""
     copied = False
     if ob.data.users > 1:
         ob.data = ob.data.copy()
@@ -144,12 +146,12 @@ def bake_into_data(ob, matrix):
         ob.data.transform(matrix)
     else:
         ob.data.transform(matrix, shape_keys=True)
-    if ob.type == 'MESH' and matrix.to_3x3().determinant() < 0:
+    if preserve_normals and ob.type == 'MESH' and matrix.to_3x3().determinant() < 0:
         ob.data.flip_normals()  # Maya preserve normals (-pn 1)
     return copied
 
 
-def freeze(objects, translate=True, rotate=True, scale=True, refuse=()):
+def freeze(objects, translate=True, rotate=True, scale=True, refuse=(), preserve_normals=True):
     """Freeze ``objects`` and their descendants. Returns (frozen count, data copies, objects not frozen).
 
     ``refuse``: objects left as they are with everything below them, like Maya's instances; one under a frozen parent
@@ -212,7 +214,7 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=()):
         b_new = ob.matrix_basis.copy()
         d = b_new.inverted_safe() @ b_eff
         if bake and not _is_identity(d):
-            copies += bake_into_data(ob, d)
+            copies += bake_into_data(ob, d, preserve_normals)
         w_new[ob] = frame @ b_new
         if bake and (translate or rotate or scale) and not untouched:
             # Maya: a transformGeometry node between the creation node and the shape (transformGeometry1, polyCube1);

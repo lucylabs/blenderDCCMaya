@@ -334,8 +334,12 @@ def uv_points(me, uv_layer=None):
     layer = uv_layer or me.uv_layers.active
     if layer is None:
         return []
+    from ..operators.uv_modify import unmapped_faces
+    gone = unmapped_faces(me, layer)        # polyMapDel: faces without UVs have no UV ids
     groups = {}
     for poly in me.polygons:
+        if poly.index in gone:
+            continue
         for li in poly.loop_indices:
             v = me.loops[li].vertex_index
             uv = layer.data[li].uv
@@ -446,6 +450,22 @@ def polyEditUV(*args, **kwargs):
     return None
 
 
+@contextmanager
+def _edit_flushed():
+    """Object mode while counts are read, Edit Mode (same objects, same components) again after: a mesh in Edit Mode
+    has no UV data through the API (its UV layers read as empty), so UV counts / shells need the flushed mesh."""
+    context = bpy.context
+    if context.mode != 'EDIT_MESH' or context.view_layer.objects.active is None:
+        yield
+        return
+    bpy.ops.object.mode_set(mode='OBJECT')
+    try:
+        yield
+    finally:
+        if context.view_layer.objects.active is not None and context.mode == 'OBJECT':
+            bpy.ops.object.mode_set(mode='EDIT')
+
+
 def polyEvaluate(*args, **kwargs):
     """``polyEvaluate`` with Maya's UV bounding boxes on top of the counts (cmds_poly.polyEvaluate):
     ``-boundingBoxComponent2d`` of the named UVs / faces, ``-boundingBox2d`` of every UV, as ((umin, umax),
@@ -455,7 +475,8 @@ def polyEvaluate(*args, **kwargs):
     bc2 = any(kw.pop(k, False) for k in ("boundingBoxComponent2d", "bc2"))
     b2 = any(kw.pop(k, False) for k in ("boundingBox2d", "b2"))
     if not (bc2 or b2):
-        return cmds_poly.polyEvaluate(*args, **kwargs)
+        with _edit_flushed():
+            return cmds_poly.polyEvaluate(*args, **kwargs)
     f = _Flags("polyEvaluate", kw)
     f.get("accurateEvaluation", "ae", False)
     f.done()
@@ -541,6 +562,8 @@ def polyFlipUV(*args, **kwargs):
     f.done()
     if ft not in (0, 1):
         raise RuntimeError(f"polyFlipUV: -flipType {ft} is not 0 (U) or 1 (V)")
+    if any(".map[" in str(n) for n in _flatten(args)):
+        return _flip_uvs(args, ft, local, up, (pu, pv), ch)
     found = targets("polyFlipUV", args, "f")
     if not found:
         raise RuntimeError("polyFlipUV: no mesh or faces given or selected")
@@ -571,6 +594,39 @@ def polyFlipUV(*args, **kwargs):
             if node is not None:
                 out.append(node)
     _shim._select_only(list(found))
+    return out
+
+
+def _flip_uvs(args, ft, local, use_pivot, pivot, ch):
+    """polyFlipUV on UV components (``pCube1.map[*]``): the named UVs flip about the middle of their UV bounding box
+    (Maya's UV Editor Flip: the UVs stay where they were), about (-pivotU, -pivotV) with -usePivot."""
+    found = _uv_targets("polyFlipUV", args)
+    context = bpy.context
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    out = []
+    with _history(context, ch):
+        for ob, ids in found.items():
+            me = ob.data
+            layer = me.uv_layers.active
+            if layer is None:
+                raise RuntimeError(f"polyFlipUV: {ob.name} has no UVs")
+            before = inputs(ob)
+            pts = uv_points(me)
+            loops = [li for i in (range(len(pts)) if ids is None else sorted(set(ids))) for li in pts[i]]
+            if use_pivot or not loops:
+                c = pivot[ft]
+            else:
+                vals = [layer.data[li].uv[ft] for li in loops]
+                c = (min(vals) + max(vals)) / 2
+            for li in loops:
+                p = Vector(layer.data[li].uv)
+                p[ft] = 2 * c - p[ft]
+                layer.data[li].uv = p
+            me.update()
+            node = finish(context, ob, before, "polyFlipUV", ch)
+            if node is not None:
+                out.append(node)
     return out
 
 
@@ -640,23 +696,36 @@ def pinned(me):
 
 def polyPinUV(*args, **kwargs):
     """``polyPinUV pPlane1.map[0] pPlane1.map[4] -value 1 1`` = UV Toolkit Pin: -operation 0 sets the named UVs'
-    pins (-value per UV, the last one repeats; -unpinned = 0), 1 unpins every UV of the meshes, 2 inverts the
-    named UVs' pins. Blender keeps a pin per face corner: every corner of the UV. Returns [polyPinUVN]."""
+    pins (-value per UV, the last one repeats), 1 unpins the named UVs (Unpin Selection), 2 unpins every UV of the
+    meshes (what Maya 2027 does for Invert Pinning's -operation 2); -unpinned alone changes nothing (Maya leaves no
+    node either). ``-q -value`` = the named UVs' pins (1.0 / 0.0). Blender keeps a pin per face corner: every
+    corner of the UV. Returns [polyPinUVN]."""
     f = _Flags("polyPinUV", kwargs)
+    query = f.get("query", "q", False)
     values = f.get("value", "v", None)
     op = int(f.get("operation", "op", 0))
     unpinned = f.get("unpinned", "unp", False)
     ch = f.get("createHistory", "ch", True)
     _ignored(f, "polyPinUV", (("uvSetName", "uvs", None), *_CACHE))
     f.done()
+    found = _uv_targets("polyPinUV", args)
+    if query:
+        out = []
+        for ob, ids in found.items():
+            pts = uv_points(ob.data)
+            pins = set(pinned(ob.data))
+            out += [1.0 if any(li in pins for li in pts[i]) else 0.0
+                    for i in (range(len(pts)) if ids is None else ids)]
+        return out
     if op not in (0, 1, 2):
-        raise RuntimeError(f"polyPinUV: -operation {op} is not 0 (set), 1 (unpin all) or 2 (invert)")
+        raise RuntimeError(f"polyPinUV: -operation {op} is not 0 (set), 1 (unpin) or 2 (unpin all)")
+    if unpinned and op == 0:
+        return []
     if values is None:
         values = [1.0]
     elif not isinstance(values, (list, tuple)):
         values = [values]
-    values = [0.0 if unpinned else float(x) for x in values] or [1.0]
-    found = _uv_targets("polyPinUV", args)
+    values = [float(x) for x in values] or [1.0]
     context = bpy.context
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
@@ -670,10 +739,10 @@ def polyPinUV(*args, **kwargs):
             before = inputs(ob)
             pts = uv_points(me)
             want = {}
-            if op != 1:
+            if op != 2:
                 for n, i in enumerate(range(len(pts)) if ids is None else ids):
                     for li in pts[i]:
-                        want[li] = values[min(n, len(values) - 1)] > 0.5
+                        want[li] = values[min(n, len(values) - 1)] > 0.5 if op == 0 else False
             bm = bmesh.new()       # pins through BMesh: Blender makes the pin attribute on demand
             try:
                 bm.from_mesh(me)
@@ -681,10 +750,10 @@ def polyPinUV(*args, **kwargs):
                 li = 0
                 for face in bm.faces:
                     for loop in face.loops:
-                        if op == 1:
+                        if op == 2:
                             loop[uv].pin_uv = False
                         elif li in want:
-                            loop[uv].pin_uv = (not loop[uv].pin_uv) if op == 2 else want[li]
+                            loop[uv].pin_uv = want[li]
                         li += 1
                 bm.to_mesh(me)
             finally:

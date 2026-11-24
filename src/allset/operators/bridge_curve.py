@@ -111,8 +111,25 @@ def path_evaluator(ob, source, params):
     return lambda t: path_point(a, b, start, end, t)
 
 
-def taper_value(taper, t):
-    """A symmetric middle section with smooth tangent transitions at the peak."""
+def _taper_four(taper, t):
+    """Maya's ring scales with 4 divisions (rings at t = 0.2, 0.4, 0.6, 0.8), fitted to Maya 2027's taper sweep
+    0.25 ... 2 (parity 1043-1052, curve types 1 and 2 alike): exact there, and they differ from the 3-division
+    profile (no ring at the middle; the inner rings pass the taper value), so they are kept apart. None elsewhere."""
+    k = min(t, 1-t)
+    if abs(k-0.2) < 1e-6:
+        return 0.4+0.4*taper+0.2*taper*taper
+    if abs(k-0.4) < 1e-6:
+        return taper*(1.4*taper+0.6)/(taper+1)
+    return None
+
+
+def taper_value(taper, t, rings=0):
+    """A symmetric middle section with smooth tangent transitions at the peak (``rings``: the bridge's division
+    count; 4 uses Maya's measured ring scales, ``_taper_four``)."""
+    if rings == 4:
+        four = _taper_four(taper, t)
+        if four is not None:
+            return four
     u = 2*min(t, 1-t)
     delta = taper-1
     slope = max(-3*abs(delta), min(3*abs(delta), taper*taper-1))
@@ -139,7 +156,7 @@ def deform(vertices, source, params, ob=None):
         reference = start.lerp(end, t).normalized()
         rotation = reference.rotation_difference(axis) if reference.length_squared else axis.to_track_quat('Z','Y')
         blend = math.sin(math.pi*t)**1.5 if smooth else 0
-        scale = taper_value(float(params.get('taper', 1)), t)*ramp_value(ramp, t) if smooth else 1
+        scale = taper_value(float(params.get('taper', 1)), t, divisions-1)*ramp_value(ramp, t) if smooth else 1
         twist = Quaternion(axis, math.radians(float(params.get('twist_angle', 0)))*math.sin(math.pi*t))
         for index, a, b in row:
             offset = (a-source['a']).lerp(b-source['b'], t)
@@ -197,7 +214,7 @@ def deform_transport(vertices, source, params, ob):
     for t, row in source['rows']:
         centre, axis, start, end = frames[t]
         blend = math.sin(math.pi*t)**1.5 if smooth else 0
-        scale = taper_value(float(params.get('taper',1)),t)*ramp_value(ramp,t) if smooth else 1
+        scale = taper_value(float(params.get('taper',1)),t,len(source['rows']))*ramp_value(ramp,t) if smooth else 1
         source_twist, target_twist = Quaternion(axis,angle*t), Quaternion(axis,-angle*(1-t))
         # Compose per-section transforms once instead of rotating every endpoint separately.
         source_frame = identity*(1-blend)+start.to_matrix()*blend
@@ -213,11 +230,15 @@ def match_offset(data, params):
         return int(params.get('bridge_offset', 0))
     source, targets, step, path = data
     raw_offset = int(params.get('bridge_offset',0))
-    manual_offset = raw_offset+1 if raw_offset else 0
-    if not params.get('curve_type'):
+    maya = params.get('evaluation_version', 0) >= 2
+    # version 2 (Maya's polyBridgeEdge): Bridge Offset n joins each source vertex to the target n steps back, and
+    # Twist (degrees per division) turns the correspondence of a Linear path too (its sections stay straight lerps);
+    # version 1 kept Blender's Bridge Edge Loops offsets (1 skips a step) and ignored Twist on a Linear path
+    manual_offset = -raw_offset if maya else (raw_offset+1 if raw_offset else 0)
+    if not params.get('curve_type') and not (maya and float(params.get('twist_angle', 0))):
         return manual_offset%len(targets)
-    key = tuple(params.get(field) for field in ('twist_angle','divisions','direction',
-                                               'source_direction','target_direction','bridge_offset'))
+    key = tuple(params.get(field) for field in ('twist_angle','divisions','direction','source_direction',
+                                               'target_direction','bridge_offset','curve_type','evaluation_version'))
     cached = path.get('match_cache')
     if cached is not None and cached[0] == key:
         return cached[1]

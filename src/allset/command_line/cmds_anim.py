@@ -165,27 +165,32 @@ def insert_key(ob, key, frame, value=None, breakdown=False):
 # Maya name -> the kit's kind (operators/time_keys.TANGENTS, operators/maya_tangents.py); "fixed" = the handle stays
 # where it is (a Free handle side, nothing stored)
 TANGENT_KINDS = {"auto": "AUTO", "spline": "SPLINE", "clamped": "CLAMPED", "linear": "LINEAR", "flat": "FLAT",
-                 "step": "STEPPED", "stepnext": "STEPPED_NEXT", "plateau": "PLATEAU", "fixed": "FIXED"}
+                 "step": "STEPPED", "stepnext": "STEPPED_NEXT", "plateau": "PLATEAU", "fixed": "FIXED",
+                 "autoease": "AUTOEASE", "automix": "AUTOMIX", "autocustom": "AUTOCUSTOM"}
 TANGENT_NAMES = {k: n for n, k in TANGENT_KINDS.items()}
 _SIDE_HANDLE = {"AUTO": 'AUTO_CLAMPED', "CLAMPED": 'AUTO_CLAMPED', "PLATEAU": 'AUTO_CLAMPED', "SPLINE": 'AUTO',
-                "LINEAR": 'VECTOR', "FLAT": 'FREE', "FIXED": 'FREE'}
+                "LINEAR": 'VECTOR', "FLAT": 'FREE', "FIXED": 'FREE', "AUTOEASE": 'AUTO_CLAMPED',
+                "AUTOMIX": 'AUTO_CLAMPED', "AUTOCUSTOM": 'AUTO_CLAMPED'}
 
 
 def tangent_kind(name):
     kind = TANGENT_KINDS.get(str(name))
     if kind is None:
-        raise ValueError(f"Invalid tangent type '{name}' (auto, spline, clamped, linear, flat, step, stepnext, "
-                         "plateau, fixed)")
+        raise ValueError(f"Invalid tangent type '{name}' (auto, autoease, automix, autocustom, spline, clamped, "
+                         "linear, flat, step, stepnext, plateau, fixed)")
     return kind
 
 
 def set_side(fc, kp, side, kind):
     """Maya tangent ``kind`` (TANGENT_KINDS value) on one side of ``kp`` (0 = in, 1 = out). Stepped is an out
-    tangent (Blender: the key's Constant interpolation); every other out type makes the segment after it Bezier."""
+    tangent (Blender: the key's Constant interpolation; Stepped Next adds maya_tangents' Stepped modifier on the
+    segment); every other out type makes the segment after it Bezier. An automatic side next to a fixed one is kept
+    on a Free handle (``maya_tangents.settle``)."""
     from ..operators import maya_tangents
     if kind in ("STEPPED", "STEPPED_NEXT"):
         if side == 1:
             kp.interpolation = 'CONSTANT'
+            maya_tangents.mark(fc, kp, kind, "OUT")
         return
     if side == 1:
         kp.interpolation = 'BEZIER'
@@ -197,16 +202,17 @@ def set_side(fc, kp, side, kind):
     if kind == "FLAT":
         (kp.handle_left if side == 0 else kp.handle_right).y = kp.co.y
     maya_tangents.mark(fc, kp, kind, "IN" if side == 0 else "OUT")
+    maya_tangents.settle(fc, kp)
 
 
 def side_name(fc, kp, side, chars=None):
     """Maya tangent type name of one key side (``chars``: maya_tangents' stored chars of the curve, else read)."""
     from ..operators import maya_tangents
-    if side == 1 and kp.interpolation == 'CONSTANT':
-        return "step"
     if chars is None:
         chars = maya_tangents._stored(fc, [p.co.x for p in fc.keyframe_points])
     i = next((j for j, p in enumerate(fc.keyframe_points) if abs(p.co.x - kp.co.x) <= EPS), 0)
+    if side == 1 and kp.interpolation == 'CONSTANT':
+        return "stepnext" if chars[2 * i + 1] == "N" else "step"
     kind = maya_tangents.side_kind(kp, side, chars[2 * i + side])
     if kind is None and side == 1 and kp.interpolation == 'LINEAR':
         kind = "LINEAR"
@@ -485,8 +491,9 @@ def _breakdown_spans(fc, moving):
 
 
 def keyframe(*args, **kwargs):
-    """Query (-q -tc / -vc / -kc / -name / -eval / -breakdown, optional -time range and -index) or change (-e: -tc /
-    -vc, -r relative or absolute, -breakdown on / off) keys."""
+    """Query (-q -tc / -vc / -kc / -name / -eval / -breakdown, optional -time range and -index; -selected: only the
+    selected keys, every curve's when no node is named) or change (-e: -tc / -vc, -r relative or absolute,
+    -breakdown on / off) keys."""
     f = _Flags("keyframe", kwargs)
     query = f.get("query", "q", False)
     edit = f.get("edit", "e", False)
@@ -509,16 +516,27 @@ def keyframe(*args, **kwargs):
     f.get("includeUpperBound", "iub", True)
     adjust_bd = f.get("adjustBreakdown", "abd", True)
     f.get("animation", "an", "keysOrObjects.")
+    sl = f.get("selected", "sl", False)
     f.done()
     a, b = _range(t)
     cb = _cb()
     groups = []
+    if sl and not list(_flatten(args)):
+        # Maya's key selection (selectKey): the selected keys of every curve in the scene
+        args = [ob.name for ob in bpy.context.scene.objects if ob.animation_data is not None]
+        if not args:
+            return 0 if (query and kc) else None
     for ob, keys in _targets(args, at, "animated"):
         for key in keys:
             fc = cb.fcurve(ob, key)
             if fc is None:
                 continue
-            groups.append((ob, key, fc, curve_points(fc, a, b, index)))
+            pts = curve_points(fc, a, b, index)
+            if sl:
+                pts = [kp for kp in pts if kp.select_control_point]
+                if not pts:
+                    continue
+            groups.append((ob, key, fc, pts))
     if query:
         if kc:
             return sum(len(p) for *_x, p in groups)

@@ -322,4 +322,10 @@ def _set_node_attr(found, attr, values):
         if tex is not None:
             tex.image = bpy.data.images.load(path, check_existing=True) if path and os.path.isfile(path) else None
         return True
+    if found.kind == 'HISTORY' and len(v) == 1:      # polyCube1.width: the creation node rebuilds its shape
+        from ..operators import prim_history
+        if attr not in prim_history.attrs(found.data):
+            return False
+        ob = found.owner
+        return ob is not None and prim_history.rebuild(bpy.context, ob, {attr: v[0]}) is not None
     return False

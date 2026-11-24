@@ -121,6 +121,31 @@ def _hide(objects, all_objects):
     return len(objects)
 
 
+def _hide_joints(skeletons, roots_only, all_objects):
+    """Maya hides joints themselves (each joint is a transform): a hidden kit skeleton's joints read hidden too
+    (``roots_only``: its top joints, Hide Unselected's top-level transforms; else every joint, Hide All). They are
+    the "last hidden" ones with the objects."""
+    for ob in all_objects:
+        if ob.type == 'ARMATURE':
+            _clear(ob.data.bones, LAST)
+    for arm in skeletons:
+        for bone in arm.data.bones:
+            if roots_only and bone.parent is not None:
+                continue
+            if not bone.hide:
+                bone.hide = True
+                bone[LAST] = True
+
+
+def _show_joints(skeletons, last_only=False):
+    for arm in skeletons:
+        for bone in arm.data.bones:
+            if bone.hide and (not last_only or LAST in bone):
+                bone.hide = False
+            if LAST in bone:
+                del bone[LAST]
+
+
 def _signature(view_layer):
     """The visible selection as text: a kept (hidden but selected) object belongs to the selection only
     while the visible selection is still the one left when it was hidden."""
@@ -252,17 +277,24 @@ def apply(context, action, dependent=None, kind='NONE'):
             while p is not None:
                 keep.add(p.session_uid)
                 p = p.parent
-        return _hide([ob for ob in objs if ob.visible_get() and not ob.select_get() and ob.session_uid not in keep],
-                     objs)
+        doomed = [ob for ob in objs if ob.visible_get() and not ob.select_get() and ob.session_uid not in keep]
+        n = _hide(doomed, objs)
+        _hide_joints([ob for ob in doomed if ob.type == 'ARMATURE'], True, objs)
+        return n
     if action == 'SHOW_SELECTED':
         act = vl.objects.active
         return _show([ob for ob in hidden if KEPT in ob or ob == act], vl)
     if action == 'SHOW_LAST':
+        _show_joints([ob for ob in objs if ob.type == 'ARMATURE'], last_only=True)
         return _show([ob for ob in hidden if LAST in ob], vl)
     if action == 'SHOW_ALL':
+        _show_joints([ob for ob in objs if ob.type == 'ARMATURE'])
         return _show(hidden, vl, select=False)
     if action == 'HIDE_ALL':
-        return _hide([ob for ob in objs if not ob.hide_viewport], objs)
+        doomed = [ob for ob in objs if not ob.hide_viewport]
+        n = _hide(doomed, objs)
+        _hide_joints([ob for ob in objs if ob.type == 'ARMATURE'], False, objs)
+        return n
     if action == 'HIDE_TYPE':
         return _hide([ob for ob in of_kind(context, kind) if not ob.hide_viewport], objs)
     if action == 'SHOW_TYPE':

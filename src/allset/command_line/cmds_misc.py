@@ -110,8 +110,21 @@ def _node_list():
     out = [(m.name, _material_type(m)) for m in _materials()]
     out += [(g.name, g[TEXTURE_PROP]) for g in _textures()]
     out += [(c.name, "objectSet") for c in kit_sets.all_sets()]
-    out += list(DEFAULT_SETS.items()) + [(n, "shadingEngine") for n in _shading_groups()]
+    out += list(DEFAULT_SETS.items()) + [(n, "shadingEngine") for n in _shading_groups() if n not in DEFAULT_SETS]
     out += list(DEFAULT_NODES.items())
+    return out
+
+
+def _creation_nodes():
+    """The creation nodes (polyCube1, makeNurbCircle1 ...) of the scene's shapes: (name, type)."""
+    from ..operators import prim_history
+    out, seen = [], set()
+    for ob in bpy.context.scene.objects:
+        owner = prim_history.owner_of(ob)
+        node = prim_history.node_dict(owner)
+        if node is not None and owner not in seen and node.get("name") and not node.get(prim_history.INPUT_ONLY):
+            seen.add(owner)
+            out.append((node["name"], node["type"]))
     return out
 
 
@@ -121,7 +134,8 @@ _OLD_TYPES = {"surfaceShader", "rampShader", "layeredShader", "useBackground"}
 
 def _material_types():
     from ..operators import material
-    return set(material.SURFACE_TYPES) | set(material.TYPES) | _OLD_TYPES | {"material", "particleCloud"}
+    return set(material.SURFACE_TYPES) | set(material.TYPES) | set(material.EXTRA_TYPES) | _OLD_TYPES | \
+        {"material", "particleCloud"}
 
 
 def _extend_shim():
@@ -151,7 +165,7 @@ def _extend_shim():
         if kw.get("selection") or kw.get("sl"):
             extra = extra_selection() if not names else []
         elif types:
-            extra = sorted(n for n, t in _node_list() if any(x in _chain(t) for x in types))
+            extra = sorted(n for n, t in _node_list() + _creation_nodes() if any(x in _chain(t) for x in types))
         for n in node_names:
             found = _node(n)
             if found is not None and (not types or any(x in _chain(found.type) for x in types)):
