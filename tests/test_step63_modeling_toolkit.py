@@ -16,6 +16,7 @@ status_line = import_module(kit.MODULE + ".ui.status_line")
 menu_map = import_module(kit.MODULE + ".ui.menu_map")
 shelf_map = import_module(kit.MODULE + ".ui.shelf_map")
 mm = import_module(kit.MODULE + ".marking.menus")
+rmb_nodes = import_module(kit.MODULE + ".marking.rmb_nodes")
 
 
 def _clear():
@@ -70,15 +71,19 @@ def test_mtk_buttons_are_menu_actions():
 
 
 def test_combine_maya_name_and_centre_pivot():
-    """Maya: pCube1 + pSphere1 -> pCube2, pivot at the bounding-box centre, translate 0."""
+    """Maya: pCube1 + pSphere1 -> pCube2, pivot at the bounding-box centre, translate 0; with history pCube1 /
+    pSphere1 stay as shapeless transforms holding the hidden inputs (polyUnite1, polyCube1, polySphere1) until
+    Delete History removes them."""
     _clear()
     cube = _create('CUBE', 0.0)
     sphere = _create('SPHERE', 3.0)
     before = sorted(_world_verts(cube) + _world_verts(sphere))
     _select(cube, sphere)
     assert bpy.ops.allset.combine() == {'FINISHED'}
-    obs = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    obs = _visible_meshes()
     assert len(obs) == 1 and obs[0].name == "pCube2", [o.name for o in obs]
+    assert sorted(o.name for o in bpy.context.scene.objects if o.type == 'EMPTY') == ["pCube1", "pSphere1"]
+    assert [n[0] for n in rmb_nodes.input_nodes(obs[0])] == ["polyUnite1", "polyCube1", "polySphere1"]
     ob = obs[0]
     assert ob.data.name == "pCubeShape2"
     assert tuple(ob.location) == (0, 0, 0), "translate channels 0 (Maya)"
@@ -88,6 +93,9 @@ def test_combine_maya_name_and_centre_pivot():
     pivot = ob.matrix_world.translation
     assert abs(pivot.x - (lo + hi) / 2) < 1e-4 and abs(pivot.x - 1.75) < 1e-4, (pivot, lo, hi)  # expected 1.75
     assert _world_verts(ob) == before, "vertices stay where they were"
+    _select(ob)
+    assert bpy.ops.allset.delete_history() == {'FINISHED'}
+    assert [o.name for o in bpy.context.scene.objects] == ["pCube2"], [o.name for o in bpy.context.scene.objects]
 
 
 def test_separate_maya_group():
@@ -100,8 +108,13 @@ def test_separate_maya_group():
     before = sorted(_world_verts(ob))
     assert bpy.ops.allset.separate() == {'FINISHED'}
     grp = bpy.data.objects["pCube2"]
-    kids = sorted(c.name for c in grp.children)
+    kids = sorted(c.name for c in grp.children if c.visible_get())
     assert grp.type == 'EMPTY' and kids == ["polySurface1", "polySurface2"], (grp.type, kids)
+    # Maya: the shape before is the pieces' history input, hidden under the group (transform3)
+    hidden = [c for c in grp.children if not c.visible_get()]
+    assert [c.name for c in hidden] == ["transform3"] and mesh_maya.bool_inputs(bpy.data.objects[kids[0]]) == hidden
+    assert [n[0] for n in rmb_nodes.input_nodes(bpy.data.objects[kids[0]])] == [
+        "polySeparate1", "polyUnite1", "polyCube1", "polySphere1"]
     after = sorted(sum((_world_verts(bpy.data.objects[k]) for k in kids), []))
     assert after == before
     for k in kids:   # translate 0, pivot at the world origin
@@ -165,20 +178,35 @@ def _history(on):
 
 
 def test_boolean_maya_order():
+    """Maya polyCBoolOp: a new polySurface1 holds the result; pCube1 / pCube2 stay as shapeless transforms (empties)
+    whose shapes are the node's hidden inputs (transform2 / transform1 under them); history off: baked, no inputs."""
     for history in (True, False):
         _clear()
         _history(history)
         a = _create('CUBE', 0.0)
         b = _create('CUBE', 0.5)
         _select(a, b, active=b)           # Maya: a first, then b
-        b_name = b.name
+        a_name, b_name = a.name, b.name
         assert bpy.ops.allset.boolean(operation='DIFFERENCE') == {'FINISHED'}
-        assert _visible_meshes() == [a], [o.name for o in _visible_meshes()]
-        me = _evaluated_mesh(a)
-        xs = [(a.matrix_world @ v.co).x for v in me.vertices]
+        res = bpy.context.view_layer.objects.active
+        assert res.name == "polySurface1" and res.data.name == "polySurfaceShape1", (res.name, res.data.name)
+        assert _visible_meshes() == [res], [o.name for o in _visible_meshes()]
+        if history:
+            for name in (a_name, b_name):
+                emp = bpy.data.objects[name]
+                assert emp.type == 'EMPTY', (name, emp.type)
+            assert bpy.data.objects[a_name].location.x == 0.0 and bpy.data.objects[b_name].location.x == 0.5
+        me = _evaluated_mesh(res)
+        xs = [(res.matrix_world @ v.co).x for v in me.vertices]
         assert max(xs) <= 0.0 + 1e-4 and min(xs) >= -0.5 - 1e-4, (history, min(xs), max(xs))
-        if not history:               # Construction History off: applied, the operand is gone
-            assert not a.modifiers and b_name not in bpy.data.objects
+        if history:
+            assert a.name == "transform2" and b.name == "transform1", (a.name, b.name)
+            assert a.parent.name == a_name and b.parent.name == b_name
+            assert not a.visible_get() and a.hide_viewport and a.get(mesh_maya.BOOL_INPUT)
+            assert mesh_maya.bool_inputs(res) == [a, b]
+        else:                             # Construction History off: applied, the inputs and their transforms go
+            assert not res.modifiers
+            assert [o.name for o in bpy.data.objects] == [res.name]
     _history(True)
 
 
@@ -207,27 +235,27 @@ def _area_bbox(ob):
 def test_boolean_three_objects():
     """Maya: the first selected object against the union of the others, one result (issue #284), with
     Construction History on (live modifiers, hidden inputs) and off (applied)."""
-    cases = {   # operation: (result object index, area, bbox)
-        'UNION': (0, 10.0, (-0.5, -0.5, -0.5, 1.0, 1.0, 0.5)),            # A u B u C
-        'DIFFERENCE': (0, 2.5, (-0.5, -0.5, -0.5, 0.0, 0.0, 0.5)),        # A - (B u C)
-        'DIFFERENCE_BA': (None, 8.0, (-0.5, -0.5, -0.5, 1.0, 1.0, 0.5)),  # (B u C) - A
-        'INTERSECT': (0, 5.5, (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5)),         # A n (B u C)
+    cases = {   # operation: (area, bbox)
+        'UNION': (10.0, (-0.5, -0.5, -0.5, 1.0, 1.0, 0.5)),            # A u B u C
+        'DIFFERENCE': (2.5, (-0.5, -0.5, -0.5, 0.0, 0.0, 0.5)),        # A - (B u C)
+        'DIFFERENCE_BA': (8.0, (-0.5, -0.5, -0.5, 1.0, 1.0, 0.5)),     # (B u C) - A
+        'INTERSECT': (5.5, (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5)),         # A n (B u C)
     }
     for history in (True, False):
         _history(history)
-        for operation, (index, area, box) in cases.items():
-            obs = _three_cubes()
+        for operation, (area, box) in cases.items():
+            _three_cubes()
             assert bpy.ops.allset.boolean.poll(), operation
             assert bpy.ops.allset.boolean(operation=operation) == {'FINISHED'}, operation
             meshes = _visible_meshes()
-            assert len(meshes) == 1, (history, operation, [o.name for o in meshes])
-            if index is not None:
-                assert meshes[0] is obs[index], operation
+            assert len(meshes) == 1 and meshes[0].name == "polySurface1", (history, operation,
+                                                                          [o.name for o in meshes])
             got = _area_bbox(meshes[0])
             assert abs(got[0] - area) < 1e-3 and got[1] == box, (history, operation, got)
             assert bpy.context.view_layer.objects.active is meshes[0] and meshes[0].select_get()
             alive = [o for o in bpy.context.scene.objects if o.type == 'MESH']
-            assert len(alive) == (3 if history else 1), (history, operation, len(alive))
+            assert len(alive) == (4 if history else 1), (history, operation, len(alive))
+            assert len([o for o in bpy.context.scene.objects if o.type == 'EMPTY']) == (3 if history else 0)
     _history(True)
 
 
@@ -237,25 +265,34 @@ def test_boolean_history_live_and_deleted():
     _history(True)
     a, b, c = _three_cubes()
     assert bpy.ops.allset.boolean(operation='DIFFERENCE') == {'FINISHED'}
-    mods = [m for m in a.modifiers if m.type == 'BOOLEAN']
-    assert len(mods) == 1 and mods[0].object is b, [m.name for m in a.modifiers]
-    assert ae.modifier_node(a, mods[0]) == ("polyCBoolOp1", "polyCBoolOp")
-    assert not b.visible_get() and not c.visible_get() and b.display_type == 'WIRE'
+    res = bpy.context.view_layer.objects.active
+    mods = [m for m in res.modifiers if m.type == 'BOOLEAN']
+    assert len(mods) == 1 and mods[0].object is b, [m.name for m in res.modifiers]
+    assert ae.modifier_node(res, mods[0]) == ("polyCBoolOp1", "polyCBoolOp")
+    assert [n[0] for n in rmb_nodes.input_nodes(res)] == ["polyCBoolOp1", "polyCube1", "polyCube2", "polyCube3"]
+    assert [t[1] for t in ae.tabs(res)][:3] == ["polySurface1", "polySurfaceShape1", "polyCBoolOp1"]
+    assert not a.visible_get() and not b.visible_get() and not c.visible_get() and b.display_type == 'WIRE'
     assert [m.object for m in b.modifiers if m.type == 'BOOLEAN'] == [c]
-    before = _area_bbox(a)
+    cb_inputs = import_module(kit.MODULE + ".ui.cb_inputs")
+    row = cb_inputs._virtual(mods[0], "maya:operation")
+    assert row is not None and row.get(mods[0]) == 2
+    row.set(mods[0], 1)
+    assert mods[0].operation == 'UNION'
+    row.set(mods[0], 2)
+    before = _area_bbox(res)
     b.location.x = 2.0               # move the cutter away: A loses only C's corner
     c.location.y = 2.0               # and C too: A is whole again
-    after = _area_bbox(a)
+    after = _area_bbox(res)
     assert after != before and abs(after[0] - 6.0) < 1e-3, (before, after)
-    c.location.y = 0.5
-    b.location.x = 0.5
-    _select(a)
+    c.location.y = 0.0
+    b.location.x = 0.0
+    _select(res)
     assert bpy.ops.allset.delete_history() == {'FINISHED'}
-    assert not a.modifiers
-    assert [o.name for o in bpy.context.scene.objects if o.type == 'MESH'] == [a.name]
-    got = _area_bbox(a)
+    assert not res.modifiers
+    assert [o.name for o in bpy.context.scene.objects if o.type == 'MESH'] == [res.name]
+    got = _area_bbox(res)
     assert abs(got[0] - 2.5) < 1e-3, got
-    # Attribute Editor: Delete on the node gives the cutter back as an ordinary object, Delete History removes it
+    # Attribute Editor: Delete on the node gives the inputs back as ordinary objects, Delete History removes them
     for action in ('REMOVE', 'APPLY'):
         _clear()
         a = _create('CUBE', 0.0)
@@ -263,14 +300,16 @@ def test_boolean_history_live_and_deleted():
         b_name = b.name
         _select(a, b, active=b)
         assert bpy.ops.allset.boolean(operation='DIFFERENCE') == {'FINISHED'}
-        _select(a)
-        md = [m for m in a.modifiers if m.type == 'BOOLEAN'][0]
+        res = bpy.context.view_layer.objects.active
+        b_name = b.name
+        md = [m for m in res.modifiers if m.type == 'BOOLEAN'][0]
         assert bpy.ops.allset.ae_modifier(modifier=md.name, action=action) == {'FINISHED'}
-        assert not a.modifiers
+        assert not res.modifiers
         if action == 'REMOVE':
             assert b.visible_get() and b.display_type == 'TEXTURED' and not b.hide_render
+            assert a.visible_get()
         else:
-            assert b_name not in bpy.data.objects and abs(_area_bbox(a)[0] - 4.0) < 1e-3
+            assert b_name not in bpy.data.objects and abs(_area_bbox(res)[0] - 4.0) < 1e-3
 
 
 def test_soft_select_maya_units():

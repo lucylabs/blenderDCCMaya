@@ -148,8 +148,13 @@ def test_nurbs_primitives_match_maya_cvs():
         for part, ((rows, cols), cu, cv) in zip(parts, shapes):
             sp = part.data.splines[0]
             assert len(part.data.splines) == 1 and sp.type == 'NURBS', kind
-            assert (sp.point_count_v, sp.point_count_u) == (rows, cols), (kind, sp.point_count_v, sp.point_count_u)
-            assert sp.use_cyclic_u == cu and (rows == 1 or sp.use_cyclic_v == cv), (kind, sp.use_cyclic_u)
+            # rows = Maya U (profile), cols = Maya V (around); a surface's Blender u is Maya's U (parity 190-195:
+            # Maya's CV order, surfaces_maya.py), a curve's u its only direction
+            if rows == 1:
+                assert sp.point_count_u == cols and sp.use_cyclic_u == cu, (kind, sp.point_count_u)
+            else:
+                assert (sp.point_count_u, sp.point_count_v) == (rows, cols), (kind, sp.point_count_u, sp.point_count_v)
+                assert sp.use_cyclic_v == cu and sp.use_cyclic_u == cv, (kind, sp.use_cyclic_u, sp.use_cyclic_v)
             assert sp.order_u == 4, kind
         owner, node = prim_history.node_of(ob)
         assert node is not None and node["type"] == node_type and node["name"] == f"{node_type}1", (kind, node)
@@ -164,6 +169,7 @@ def test_inputs_rows_and_editing_subdivisions_caps_rebuilds():
     ob = _make('CYLINDER')
     ob.location = (3.0, 0.0, 0.0)
     mat = import_module(kit.MODULE + ".operators.material").new_material()
+    ob.data.materials.clear()                 # (the default material a new shape gets)
     ob.data.materials.append(mat)             # a rebuild keeps the shape's material
     props = bpy.context.scene.allset_creation
     assert props.subdivisionsCaps_text == "1" and props.subdivisionsAxis_text == "20"
@@ -209,8 +215,9 @@ def test_nurbs_surface_and_group_rebuild():
     assert props.spans_text == "4" and props.sections_text == "8"
     props.spans_text = "6"
     sp = sphere.data.splines[0]
-    assert (sp.point_count_v, sp.point_count_u) == (9, 8), (sp.point_count_v, sp.point_count_u)
-    assert not any(sphere.data.materials) and sphere.name == "nurbsSphere1"
+    assert (sp.point_count_u, sp.point_count_v) == (9, 8), (sp.point_count_u, sp.point_count_v)   # Maya U x V
+    bpy.context.view_layer.update()                             # the new shape joins initialShadingGroup
+    assert [m.name for m in sphere.data.materials] == ["openPBR_shader1"] and sphere.name == "nurbsSphere1"
     square = _make('NURBS_SQUARE')
     part = square.children[0]
     bpy.context.view_layer.objects.active = part

@@ -119,6 +119,7 @@ def keep(context, ob, rec):
         RECORDS[ob.name] = rec
         from . import model_history
         model_history.append(ob, rec, units.maya_unit(context.scene))
+        prim_history.note_node(ob, rec.name, rec.spec.node_type)   # polyCube1 stays listed below it (#204)
         return
     rec.free()
     RECORDS.pop(ob.name, None)
@@ -289,6 +290,17 @@ def object_record(ob):
         return rec
     check = rec.spec.object_check or mesh_state_ok
     return rec if check(ob, rec) else None
+
+
+def stale_record(ob):
+    """The record of ``ob``'s mesh that a later edit left behind (object mode), or None. Maya keeps listing the node
+    (polyBevel1 after a tweak or a later command); the kit lists it read-only, as a rebuild would lose the edit."""
+    if not isinstance(ob, bpy.types.Object) or ob.type != 'MESH' or ob.mode == 'EDIT':
+        return None
+    rec = RECORDS.get(ob.name)
+    if rec is None or rec.pre is None or rec.mesh_uid != ob.data.session_uid:
+        return None
+    return rec if object_record(ob) is None else None
 
 
 def _cap_faces(bm, cap_verts):

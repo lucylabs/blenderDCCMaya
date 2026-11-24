@@ -66,6 +66,8 @@ def extrude_edges(bm, edges, thickness=0.0, local_translate_z=0.0, offset=0.0, d
             d += _offset_dir(ys) * offset      # each border edge moves out by Offset
         return d * unit
 
+    # Maya ids: the edges in id order; each one's ends (its vertex order) get their new column first (the new points
+    # level by level, then the column's edges), then the edge's rungs level by level; then the faces, edge by edge
     if keep_faces_together:
         zs, ys = {}, {}
         for _e, a, b, y, z in plan:
@@ -74,26 +76,43 @@ def extrude_edges(bm, edges, thickness=0.0, local_translate_z=0.0, offset=0.0, d
                 if y is not None:
                     ys.setdefault(v, []).append(y)
         disp = {v: move(zs[v], ys.get(v, [])) for v in zs}
-        cols = {v: [v] + [bm.verts.new(v.co + disp[v] * (j / k)) for j in range(1, k + 1)] for v in zs}
-        new = [c for col in cols.values() for c in col[1:]]
+    cols, new, ends = {}, [], []
+
+    def column(v, d):
+        col = [v] + [bm.verts.new(v.co + d * (j / k)) for j in range(1, k + 1)]
+        for j in range(k):
+            bm.edges.new((col[j], col[j + 1]))
+        new.extend(col[1:])
         if levels is not None:
-            levels.update({c: (j, col[0]) for col in cols.values() for j, c in enumerate(col[1:], 1)})
-        ends = [(cols[a], cols[b], e) for e, a, b, _y, _z in plan]
-    else:
-        new, ends = [], []
-        for e, a, b, y, z in plan:
+            levels.update({c: (j, v) for j, c in enumerate(col[1:], 1)})
+        return col
+
+    for e, a, b, y, z in plan:
+        if keep_faces_together:
+            for v in e.verts:
+                if v not in cols:
+                    cols[v] = column(v, disp[v])
+            ca, cb = cols[a], cols[b]
+        else:
             d = move([z], [y] if y is not None else [])
-            ca = [a] + [bm.verts.new(a.co + d * (j / k)) for j in range(1, k + 1)]
-            cb = [b] + [bm.verts.new(b.co + d * (j / k)) for j in range(1, k + 1)]
-            new += ca[1:] + cb[1:]
-            ends.append((ca, cb, e))
-            if levels is not None:
-                levels.update({c: (j, col[0]) for col in (ca, cb) for j, c in enumerate(col[1:], 1)})
+            own = {v: column(v, d) for v in e.verts}
+            ca, cb = own[a], own[b]
+        first, second = (ca, cb) if e.verts[0] is a else (cb, ca)
+        for j in range(1, k + 1):
+            if bm.edges.get((first[j], second[j])) is None:
+                bm.edges.new((first[j], second[j]))
+        ends.append((ca, cb, e))
     outer = []
+    uv_layers = list(bm.loops.layers.uv.values())
     for ca, cb, e in ends:
         example = e.link_faces[0] if e.link_faces else None
         for j in range(k):
-            bm.faces.new((ca[j], cb[j], cb[j + 1], ca[j + 1]), example)
+            f = bm.faces.new((ca[j], cb[j], cb[j + 1], ca[j + 1]), example)
+            # Maya: every new face gets its own 0-1 square in each UV set (a 2 x 1 plane's 2 edges x 2 divisions:
+            # 6 + 16 UVs)
+            for lay in uv_layers:
+                for loop, uv in zip(f.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+                    loop[lay].uv = uv
         outer.append(bm.edges.get((ca[k], cb[k])))
     deselect_all(bm)
     for e in outer:
@@ -104,27 +123,33 @@ def extrude_edges(bm, edges, thickness=0.0, local_translate_z=0.0, offset=0.0, d
     return new
 
 
-def _split_edges_at(bm, verts, width):
+def _split_edges_at(bm, verts, width, cuts=None):
     """Split every edge of ``verts`` at ``width`` x its length from the vertex (Maya width = a fraction of each
-    edge, on a 4 x 1 x 2 box). Returns {vertex: [base vertices]}."""
+    edge, on a 4 x 1 x 2 box). Returns {vertex: [base vertices]}; ``cuts`` (a list) gets (old edge id, its first
+    vertex, its second vertex, [new points from the first to the second]) per edge, in id order."""
     vset = set(verts)
     base = {v: [] for v in verts}
     edges = sorted({e for v in verts for e in v.link_edges}, key=lambda e: e.index)
     plan = []
     for e in edges:
         a, b = e.verts
-        plan.append((e, a, b, {x: x.co + (e.other_vert(x).co - x.co) * width for x in (a, b) if x in vset}))
-    for e, a, b, targets in plan:
+        plan.append((e.index, e, a, b, {x: x.co + (e.other_vert(x).co - x.co) * width for x in (a, b) if x in vset}))
+    for k, e, a, b, targets in plan:
         cur = e
+        pts = []
         if a in targets:
             _ne, nv = bmesh.utils.edge_split(cur, a, 0.5)
             nv.co = targets[a]
             base[a].append(nv)
+            pts.append(nv)
             cur = bm.edges.get((nv, b))
         if b in targets and cur is not None:
             _ne, nv = bmesh.utils.edge_split(cur, b, 0.5)
             nv.co = targets[b]
             base[b].append(nv)
+            pts.append(nv)
+        if cuts is not None:
+            cuts.append((k, a, b, pts))
     return base
 
 
@@ -176,11 +201,16 @@ def extrude_vertices(bm, verts, width=0.5, length=1.0, divisions=1, unit=1.0, **
     verts = [v for v in verts if v.is_valid and v.link_faces]
     tips = {v: v.co + _unit_or(sum((f.normal for f in v.link_faces), Vector()), (0.0, 0.0, 1.0)) * (length * unit)
             for v in verts}
-    base = _split_edges_at(bm, verts, width)
+    from . import maya_ids
+    snap = maya_ids.Snapshot(bm)
+    cuts = []
+    base = _split_edges_at(bm, verts, width, cuts)
     k = max(1, int(divisions))
     out = []
     for v in verts:
         _cut_corner(bm, v)
+    if k == 1:
+        maya_ids.extrude_vertex_renumber(bm, snap, verts, cuts)
     for v in verts:
         v.co = tips[v]
         out.append(v)

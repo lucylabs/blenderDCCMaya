@@ -71,15 +71,21 @@ def exactWorldBoundingBox(*args, **kwargs):
 
 def camera(*args, **kwargs):
     """``camera`` = Create > Camera (``create.KINDS['CAMERA']``: camera1 / cameraShape1, a 35 mm lens on 36 x 24 mm
-    film, level like Maya's) with Fit Resolution Gate Horizontal, like Maya's ``camera`` command (the menu's camera
-    starts with Fill); selected; returns [transform, shape]."""
+    film, level like Maya's) with the ``camera`` command's own defaults: Fit Resolution Gate Horizontal (the menu's
+    camera starts with Fill), F Stop 5.6, Focus Distance 5, Center Of Interest 5, Orthographic Width 10 (the menu's
+    30). Flags set the shape attributes (``cmds_shape_attrs``); selected; returns [transform, shape]."""
     from ..operators import create, film_fit
+    from . import cmds_shape_attrs
     f = _Flags("camera", kwargs)
-    focal = f.get("focalLength", "fl")
-    near = f.get("nearClipPlane", "ncp")
-    far = f.get("farClipPlane", "fcp")
-    ortho = f.get("orthographic", "o")
-    width = f.get("orthographicWidth", "ow")
+    values = {"fStop": 5.6, "focusDistance": 5.0, "centerOfInterest": cmds_shape_attrs.DEFAULT_COI,
+              "orthographicWidth": 10.0}
+    for long, short in (("focalLength", "fl"), ("nearClipPlane", "ncp"), ("farClipPlane", "fcp"),
+                        ("orthographic", "o"), ("orthographicWidth", "ow"), ("fStop", "fs"),
+                        ("focusDistance", "fd"), ("centerOfInterest", "coi"),
+                        ("horizontalFilmAperture", "hfa"), ("verticalFilmAperture", "vfa"), ("filmFit", "ff")):
+        v = f.get(long, short)
+        if v is not None:
+            values[long] = v
     f.get("position", "p")
     f.done()
     if args:
@@ -87,19 +93,10 @@ def camera(*args, **kwargs):
     context = bpy.context
     ob = create.create(context, 'CAMERA')
     _shim.new_rotation_mode(ob)
-    data = ob.data
-    film_fit.set_fit(data, 'HORIZONTAL')
-    k = _shim.linear_factor()
-    if focal is not None:
-        data.lens = float(focal)
-    if near is not None:
-        data.clip_start = float(near) * k
-    if far is not None:
-        data.clip_end = float(far) * k
-    if ortho is not None:
-        data.type = 'ORTHO' if ortho else 'PERSP'
-    # the camera command's own Orthographic Width is 10 (the Create menu's camera: 30)
-    data.ortho_scale = (10.0 if width is None else float(width)) * k
+    create.mark_rest(ob, 'CAMERA')       # Y-up display: the level start is Maya's rotate 0
+    film_fit.set_fit(ob.data, 'HORIZONTAL')
+    for name, v in values.items():
+        cmds_shape_attrs.set_(ob, name, [v])
     _shim._view_layer()
     _shim._select_only([ob])
     return [ob.name, _shim.shape_of(ob)]
@@ -124,7 +121,7 @@ _OLD_TYPES = {"surfaceShader", "rampShader", "layeredShader", "useBackground"}
 
 def _material_types():
     from ..operators import material
-    return set(material.SURFACE_TYPES) | _OLD_TYPES | {"material"}
+    return set(material.SURFACE_TYPES) | set(material.TYPES) | _OLD_TYPES | {"material", "particleCloud"}
 
 
 def _extend_shim():

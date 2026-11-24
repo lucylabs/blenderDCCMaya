@@ -89,14 +89,13 @@ def test_editors_open_blender_editors():
 
 
 def test_new_lights_have_blender_values():
+    """Maya's Intensity 1 (= Blender Power / Strength as is; parity 203 golden), no falloff node."""
     _clear()
     for kind, blender in (('POINT_LIGHT', 'POINT'), ('SPOT_LIGHT', 'SPOT'), ('AREA_LIGHT', 'AREA'),
                           ('DIRECTIONAL_LIGHT', 'SUN')):
         bpy.ops.allset.create(kind=kind)
         data = bpy.context.active_object.data
-        bpy.ops.object.light_add(type=blender)
-        ref = bpy.context.active_object.data
-        assert abs(data.energy - ref.energy) < 1e-6, (kind, data.energy, ref.energy)
+        assert abs(data.energy - 1.0) < 1e-6, (kind, data.energy)
         tree = data.node_tree
         assert tree is None or not [n for n in tree.nodes if n.type == 'LIGHT_FALLOFF'], kind
         assert not [k for k in data.keys() if k.startswith("allset_decay")], (kind, data.keys())

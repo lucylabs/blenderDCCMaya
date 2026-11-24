@@ -21,7 +21,7 @@ def _create(context, kind, over):
     from . import create, interactive_create
     if interactive_create.wanted(context, kind) and interactive_create.start(context, kind, over):
         return {'FINISHED'}                          # Interactive Creation: the tool draws it with these values
-    create.create(context, kind, overrides=over)
+    create.mark_rest(create.create(context, kind, overrides=over), kind)
     return {'FINISHED'}
 
 

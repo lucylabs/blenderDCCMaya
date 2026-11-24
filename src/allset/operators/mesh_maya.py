@@ -16,7 +16,7 @@ import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty
 from mathutils import Matrix, Vector
 
-from .. import results
+from .. import compat, results
 from . import freeze, naming, units
 
 # Mirror Axis (scene axes, like the Channel Box) -> (axis index, sign); with the Y-up display the Channel Box axes are
@@ -72,14 +72,19 @@ def _bake_world(ob):
         ob.data.flip_normals()
 
 
-def combine(context, objects):
-    """Maya Combine: one new mesh named after the first selected, pivot at the bounding-box centre."""
+def combine(context, objects, node=None):
+    """Maya Combine: one new mesh named after the first selected, pivot at the bounding-box centre. ``node``
+    (Construction History on: ``polyUniteN``): the objects stay as shapeless transforms, their shapes kept hidden as
+    the node's inputs (``keep_as_inputs``) until Delete History."""
     active = context.view_layer.objects.active
     if active not in objects:
         active = objects[-1]
     first = _first_selected(objects, active)
     base = naming.base_name(first.name)
     sources = [o.name for o in objects]
+    # the inputs in Maya's order: the objects as given when the first leads (polyUnite a b), else the first selected
+    order = list(objects) if active is objects[0] else [first] + [o for o in objects if o is not first]
+    kept = [(keep_copy(context, o), o.name, o.data.name) for o in order] if node else []
     for o in context.selected_objects:
         o.select_set(o in objects)
     context.view_layer.objects.active = active
@@ -89,21 +94,70 @@ def combine(context, objects):
     context.view_layer.update()
     freeze.center_pivot(context, [ob])
     _maya_rename(ob, base, sources)
+    if kept:
+        from . import prim_history
+        inputs = keep_as_inputs(context, *zip(*kept))
+        if ob.data.users > 1:
+            ob.data = ob.data.copy()
+        prim_history.set_input_node(ob.data, node, "polyUnite")
+        link_inputs(ob, inputs)
+        for o in context.selected_objects:
+            o.select_set(False)
+        ob.select_set(True)
+        context.view_layer.objects.active = ob
     return ob
 
 
-def separate(context, ob):
-    """Maya Separate on one mesh object: shells -> ``polySurfaceN`` under a group with the original name."""
+_ORDER = ("~order_v", "~order_e", "~order_f")      # the old ids, carried through Blender's Separate
+
+
+def _tag_order(me):
+    for name, domain, seq in (("~order_v", 'POINT', me.vertices), ("~order_e", 'EDGE', me.edges),
+                              ("~order_f", 'FACE', me.polygons)):
+        if name in me.attributes:
+            me.attributes.remove(me.attributes[name])
+        att = me.attributes.new(name, 'INT', domain)
+        att.data.foreach_set("value", list(range(len(seq))))
+
+
+def _piece_order(me):
+    """Maya polySeparate ids in each piece: what it takes keeps its relative order (Blender's Separate shuffles)."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lays = (bm.verts.layers.int.get("~order_v"), bm.edges.layers.int.get("~order_e"),
+            bm.faces.layers.int.get("~order_f"))
+    if None not in lays:
+        from . import maya_ids
+        maya_ids.reorder(bm, *({x: x[lay] for x in seq} for seq, lay in zip((bm.verts, bm.edges, bm.faces), lays)))
+    bm.to_mesh(me)
+    bm.free()
+    for name in _ORDER:
+        if name in me.attributes:
+            me.attributes.remove(me.attributes[name])
+
+
+def separate(context, ob, node=None):
+    """Maya Separate on one mesh object: shells -> ``polySurfaceN`` under a group with the original name. ``node``
+    (Construction History on: ``polySeparateN``): the shape before is kept hidden as ``transformN`` under the group,
+    the pieces' history input."""
     for o in context.selected_objects:
         o.select_set(False)
+    kept = keep_copy(context, ob) if node else None
+    if kept is not None:
+        kept.hide_set(True)
     ob.select_set(True)
     context.view_layer.objects.active = ob
+    _tag_order(ob.data)
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.mesh.separate(type='LOOSE')
     bpy.ops.object.mode_set(mode='OBJECT')
-    pieces = [ob] + [o for o in context.selected_objects if o is not ob]
+    pieces = [ob] + [o for o in context.selected_objects if o is not ob and o is not kept]
+    for piece in pieces:
+        _piece_order(piece.data)
     if len(pieces) < 2:
+        if kept is not None:
+            delete_bool_input(kept)
         return None, pieces
     name = ob.name
     for piece in pieces:
@@ -136,6 +190,24 @@ def separate(context, ob):
         piece.matrix_basis = Matrix.Identity(4)
         freeze.bake_into_data(piece, to_frame @ world)
         _maya_rename(piece, "polySurface")
+    if kept is not None:
+        from . import prim_history
+        world = kept.matrix_world.copy()
+        kept.parent = grp
+        kept.matrix_parent_inverse = frame
+        kept.delta_location, kept.delta_rotation_euler, kept.delta_scale = (0, 0, 0), (0, 0, 0), (1, 1, 1)
+        kept.delta_rotation_quaternion = (1, 0, 0, 0)
+        kept.matrix_basis = Matrix.Identity(4)
+        freeze.bake_into_data(kept, to_frame @ world)
+        _input_names([kept])
+        _hide_input(kept)
+        from ..ui import outliner_order
+        outliner_order.to_end([kept], context.scene)       # Maya: made after the pieces (last child)
+        for piece in pieces:
+            if piece.data.users > 1:
+                piece.data = piece.data.copy()
+            prim_history.set_input_node(piece.data, node, "polySeparate")
+            link_inputs(piece, [kept])
     context.view_layer.update()
     for o in context.selected_objects:
         o.select_set(False)
@@ -177,6 +249,9 @@ def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
         bmesh.ops.transform(copy, matrix=reflect, verts=copy.verts[:])
         bmesh.ops.reverse_faces(copy, faces=copy.faces[:])
         return copy
+    bm.edges.index_update()
+    old_edges = list(bm.edges)
+    old_faces = set(bm.faces)
     dup = bmesh.ops.duplicate(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:])
     verts = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMVert)]
     faces = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
@@ -185,6 +260,18 @@ def mirror_bmesh(bm, p, d, cut=True, combine=True, merge=True, threshold=1e-5):
     if merge:
         border = [v for v in bm.verts if abs((v.co - p).dot(d)) <= threshold * 2]
         bmesh.ops.remove_doubles(bm, verts=border, dist=threshold)
+    # Maya polyMirror ids: the original's edges first; the copy's new edges as its faces (in order) meet them, each
+    # face walked against its (mirrored) winding from its first corner
+    ekey = {e: i for i, e in enumerate(e for e in old_edges if e.is_valid)}
+    bm.faces.index_update()
+    for f in sorted((f for f in bm.faces if f not in old_faces), key=lambda f: f.index):
+        loops = list(f.loops)
+        for lp in [loops[0]] + loops[:0:-1]:          # c0 - c(n-1), c(n-1) - c(n-2) ... c1 - c0
+            e = lp.link_loop_prev.edge
+            if e not in ekey:
+                ekey[e] = len(ekey)
+    from . import maya_ids
+    maya_ids.reorder(bm, None, ekey, None)
     return None
 
 
@@ -295,7 +382,9 @@ class ALLSET_OT_combine(bpy.types.Operator):
         return context.mode == 'OBJECT' and len(_mesh_selection(context)) >= 2
 
     def execute(self, context):
-        ob = combine(context, _mesh_selection(context))
+        from . import prim_history
+        node = prim_history.any_node_name("polyUnite") if prim_history.history_on(context) else None
+        ob = combine(context, _mesh_selection(context), node)
         results.result(self, f"Combine: {ob.name}")
         return {'FINISHED'}
 
@@ -315,9 +404,11 @@ class ALLSET_OT_separate(bpy.types.Operator):
     def execute(self, context):
         if context.mode == 'EDIT_MESH':      # components selected: Blender's separate by loose parts
             return bpy.ops.mesh.separate(type='LOOSE')
+        from . import prim_history
         made, single = [], []
+        node = prim_history.any_node_name("polySeparate") if prim_history.history_on(context) else None
         for ob in _mesh_selection(context):
-            grp, pieces = separate(context, ob)
+            grp, pieces = separate(context, ob, node)
             (made if grp else single).append(ob.name if grp is None else grp.name)
         if not made:
             self.report({'WARNING'}, "Separate: the mesh has only one piece")
@@ -326,48 +417,261 @@ class ALLSET_OT_separate(bpy.types.Operator):
         return {'FINISHED'}
 
 
-# A Boolean input kept as history: the operand object of a kit Boolean modifier (Maya keeps the inputs of a
-# polyCBoolOp node until its history is deleted).
+# A Boolean input kept as history. Maya's polyCBoolOp makes a new ``polySurface1`` (transform + shape) from the
+# inputs' shapes: pCube1 / pCube2 become shapeless transforms and their shapes live on, hidden, as the node's inputs
+# (under ``transform2`` / ``transform1``) until Delete History. The kit: pCube1 / pCube2 become empties, the meshes
+# (renamed transformN, parented under them) are the hidden inputs, and polySurface1's empty mesh gets the result
+# from a Geometry Nodes part reading the first input (``BOOL_BASE``) and a live Boolean modifier (polyCBoolOpN) with
+# the other one.
 BOOL_INPUT = "allset_bool_input"
+BOOL_BASE = "allset_bool_base"        # the Geometry Nodes part (not an INPUTS node of its own)
+BOOL_PART = "allset_bool_"            # name prefix of the parts: the base, the union of the other inputs
+BOOL_GROUP = "allset_bool_base"       # its node group: Object Info (relative) of the input
+OPS = {'UNION': 1, 'DIFFERENCE': 2, 'INTERSECT': 3}      # Maya polyCBoolOp -operation
 
 
-def _apply_boolean(context, base, operand, op, history=True):
+def is_bool_part(md):
+    """A part of a kit polyCBoolOp node (its input reader / the union of its other inputs)."""
+    return md.name.startswith(BOOL_PART)
+
+
+def _base_group():
+    ng = bpy.data.node_groups.get(BOOL_GROUP)
+    if ng is not None and ng.bl_idname == 'GeometryNodeTree':
+        return ng
+    ng = bpy.data.node_groups.new(BOOL_GROUP, 'GeometryNodeTree')
+    ng.interface.new_socket("Object", in_out='INPUT', socket_type='NodeSocketObject')
+    ng.interface.new_socket("Geometry", in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    gin = ng.nodes.new('NodeGroupInput')
+    gout = ng.nodes.new('NodeGroupOutput')
+    info = ng.nodes.new('GeometryNodeObjectInfo')
+    info.transform_space = 'RELATIVE'
+    gin.location, info.location, gout.location = (-300, 0), (0, 0), (300, 0)
+    ng.links.new(gin.outputs["Object"], info.inputs["Object"])
+    ng.links.new(info.outputs["Geometry"], gout.inputs["Geometry"])
+    return ng
+
+
+def _socket(ng):
+    return next(i.identifier for i in ng.interface.items_tree
+                if getattr(i, "in_out", "") == 'INPUT' and i.name == "Object")
+
+
+def base_input(md):
+    """The input object a ``BOOL_BASE`` part reads, or None."""
+    if md.type != 'NODES' or md.name != BOOL_BASE or md.node_group is None:
+        return None
+    try:
+        return compat.gn_input_get(md, _socket(md.node_group))
+    except (KeyError, StopIteration, AttributeError):
+        return None
+
+
+def _hide_input(operand):
+    operand[BOOL_INPUT] = True
+    operand.display_type = 'WIRE'                # drawn as a wireframe when shown again (Show / Outliner)
+    operand.hide_render = True
+    operand.select_set(False)
+    operand.hide_set(True)
+    operand.hide_viewport = True                 # Maya: visibility off (Show / Outliner give it back)
+
+
+def _apply_boolean(context, base, operand, op, history=True, name="Boolean"):
     """``base`` ``op`` ``operand`` (exact solver) on ``base``. ``history`` (Maya's Construction History on): a live
     Boolean modifier with ``operand`` kept as a hidden, editable input; off: the modifier is applied and ``operand``
     deleted."""
     if base.data.users > 1:
         base.data = base.data.copy()
-    mod = base.modifiers.new("Boolean", 'BOOLEAN')   # Channel Box INPUTS / Attribute Editor: polyCBoolOpN
+    mod = base.modifiers.new(name, 'BOOLEAN')     # Channel Box INPUTS / Attribute Editor: polyCBoolOpN
     mod.operation, mod.object, mod.solver = op, operand, 'EXACT'
     if history:
-        operand[BOOL_INPUT] = True
-        operand.display_type = 'WIRE'                # drawn as a wireframe when shown again (Show / Outliner)
-        operand.hide_render = True
-        operand.select_set(False)
-        operand.hide_set(True)
+        _hide_input(operand)
         return
     with context.temp_override(object=base, active_object=base):
         bpy.ops.object.modifier_apply(modifier=mod.name)
     delete_bool_input(operand)
 
 
+SHELL = "allset_input_shell"          # an empty left by a command that took the object's shape as its input
+INPUT_LINK = "allset_input_"          # result object ID properties: the hidden inputs it keeps (polyUnite ...)
+
+
+def history_inputs(ob):
+    """The kept inputs of a baked command's result (polyUnite / polySeparate: no modifier reads them)."""
+    keys = sorted((k for k in ob.keys() if k.startswith(INPUT_LINK) and k[len(INPUT_LINK):].isdigit()),
+                  key=lambda k: int(k[len(INPUT_LINK):]))
+    return [o for o in (ob[k] for k in keys) if isinstance(o, bpy.types.Object)]
+
+
+def link_inputs(ob, inputs):
+    for k in [k for k in ob.keys() if k.startswith(INPUT_LINK) and k[len(INPUT_LINK):].isdigit()]:
+        del ob[k]
+    for i, o in enumerate(inputs):
+        ob[f"{INPUT_LINK}{i}"] = o
+
+
+def keep_copy(context, ob):
+    """A hidden copy of ``ob`` (its shape and history) to keep as a command's input; returns it."""
+    dup = ob.copy()
+    dup.data = ob.data.copy()
+    dup.animation_data_clear()
+    for coll in ob.users_collection or [context.scene.collection]:
+        coll.objects.link(dup)
+    return dup                         # with ``ob``'s own kept inputs: the copy carries its history on
+
+
+def keep_as_inputs(context, dups, names, shape_names):
+    """Maya: each input object stays as a shapeless transform (an empty named ``names``) with its shape hidden under
+    it as ``transformN``. ``dups``: the copies kept (``keep_copy``). Returns the input objects."""
+    for d, name, shape in zip(dups, names, shape_names):
+        d.name = name
+        if d.data is not None and shape not in bpy.data.meshes:
+            d.data.name = shape
+    inputs = [_shapeless(context, d) for d in dups]
+    _input_names(inputs)
+    for o in inputs:
+        _hide_input(o)
+    return inputs
+
+
+def drop_history_inputs(ob):
+    """Delete History on a result: its kept inputs go, and so do the shapeless transforms they leave (Maya)."""
+    inputs = history_inputs(ob)
+    link_inputs(ob, [])
+    for o in inputs:
+        try:
+            if o.name in bpy.data.objects and not bool_users(o):
+                delete_bool_input(o, shells=True)
+        except ReferenceError:
+            pass
+
+
+def _shapeless(context, ob):
+    """Maya: the input's transform stays without a shape; its shape becomes the hidden input under ``transformN``.
+    The kit: a new empty takes ``ob``'s name, place and children; ``ob`` (renamed) goes under it. Returns ``ob``."""
+    name = ob.name
+    emp = bpy.data.objects.new("~bool", None)
+    emp[SHELL] = True
+    emp.empty_display_type = 'PLAIN_AXES'
+    emp.empty_display_size = units.maya_unit(context.scene)
+    for coll in ob.users_collection:
+        coll.objects.link(emp)
+    emp.parent, emp.parent_type = ob.parent, ob.parent_type
+    if ob.parent_type == 'BONE':
+        emp.parent_bone = ob.parent_bone
+    emp.matrix_parent_inverse = ob.matrix_parent_inverse.copy()
+    emp.rotation_mode = ob.rotation_mode
+    for attr in ("location", "rotation_euler", "rotation_quaternion", "rotation_axis_angle", "scale",
+                 "delta_location", "delta_rotation_euler", "delta_rotation_quaternion", "delta_scale"):
+        setattr(emp, attr, getattr(ob, attr))
+    for key in list(ob.keys()):
+        if key != BOOL_INPUT and not key.startswith(INPUT_LINK):
+            try:
+                emp[key] = ob[key]
+            except (TypeError, ValueError):
+                pass
+    emp.hide_viewport = ob.hide_viewport
+    for ch in list(ob.children):
+        mw = ch.matrix_world.copy()
+        ch.parent = emp
+        ch.matrix_world = mw
+    if ob.animation_data is not None and ob.animation_data.action is not None:
+        emp.animation_data_create().action = ob.animation_data.action
+        ob.animation_data.action = None
+    ob.name = "~bool_input"
+    emp.name = name
+    ob.parent = emp                    # Maya: transformN at identity under the old transform
+    ob.parent_type = 'OBJECT'
+    ob.matrix_parent_inverse = Matrix.Identity(4)
+    ob.location = ob.delta_location = (0, 0, 0)
+    ob.rotation_euler = ob.delta_rotation_euler = (0, 0, 0)
+    ob.rotation_quaternion = ob.delta_rotation_quaternion = (1, 0, 0, 0)
+    ob.scale = ob.delta_scale = (1, 1, 1)
+    return ob
+
+
+def _input_names(inputs):
+    """Maya names the inputs' transforms transform1, transform2 ... from the last input back."""
+    taken = {o.name for o in bpy.data.objects}
+    for ob in reversed(inputs):
+        n = naming.next_number("transform", taken)
+        ob.name = f"transform{n}"
+        taken.add(ob.name)
+
+
+def boolean_node(context, first, rest, operation, history=True):
+    """Maya polyCBoolOp: a new ``polySurfaceN`` holding ``first`` ``operation`` (the union of) ``rest``; returns it.
+    History on: live (see ``BOOL_INPUT``); off: baked, the inputs deleted and their transforms left empty."""
+    inputs = [_shapeless(context, ob) for ob in [first] + list(rest)]
+    _input_names(inputs)
+    a, others = inputs[0], inputs[1:]
+    for ob in inputs:
+        _hide_input(ob)
+    operand = others[0]
+    for ob in others[1:]:                 # Maya: the first object against the union of the others
+        _apply_boolean(context, operand, ob, 'UNION', True, name=BOOL_PART + "union")
+    if operation == 'DIFFERENCE_BA':
+        a, operand, op = operand, a, 'DIFFERENCE'
+    else:
+        op = operation
+    me = bpy.data.meshes.new("polySurfaceShape")
+    res = bpy.data.objects.new("polySurface", me)
+    for coll in first.users_collection or [context.scene.collection]:
+        coll.objects.link(res)
+    from .. import axis_display
+    res.rotation_mode = axis_display.default_rotation_mode()      # Maya's rotate order xyz
+    base = res.modifiers.new(BOOL_BASE, 'NODES')
+    base.node_group = _base_group()
+    compat.gn_input_set(base, _socket(base.node_group), a)
+    from . import prim_history
+    taken = {m.name for o in bpy.data.objects for m in o.modifiers}
+    taken.update(e[0] for o in bpy.data.objects for e in prim_history.chain(o))
+    name = f"polyCBoolOp{naming.next_number('polyCBoolOp', taken)}"
+    mod = res.modifiers.new(name, 'BOOLEAN')
+    mod.operation, mod.object, mod.solver = op, operand, 'EXACT'
+    _maya_rename(res, "polySurface")
+    context.view_layer.update()
+    freeze.center_pivot(context, [res])
+    if not history:
+        from . import history as history_ops
+        history_ops.bake_bool(context, res)
+    for o in context.selected_objects:
+        o.select_set(False)
+    res.select_set(True)
+    context.view_layer.objects.active = res
+    return res
+
+
+def modifier_input(md):
+    """The object a Boolean modifier / a polyCBoolOp reader takes, or None."""
+    return base_input(md) if md.type == 'NODES' else md.object if md.type == 'BOOLEAN' else None
+
+
 def bool_inputs(ob):
-    """Objects ``ob``'s Boolean modifiers keep as kit Boolean inputs (history)."""
-    return [md.object for md in getattr(ob, "modifiers", ()) if md.type == 'BOOLEAN'
-            and md.object is not None and md.object.get(BOOL_INPUT)]
+    """Objects ``ob``'s Boolean modifiers (and its polyCBoolOp reader) keep as kit Boolean inputs (history)."""
+    out = []
+    for md in getattr(ob, "modifiers", ()):
+        o = modifier_input(md)
+        if o is not None and o.get(BOOL_INPUT) and o not in out:
+            out.append(o)
+    out += [o for o in history_inputs(ob) if o.get(BOOL_INPUT) and o not in out]
+    return out
 
 
-def delete_bool_input(ob):
+def delete_bool_input(ob, shells=False):
     """Delete a Boolean input and, like Maya's history, the inputs it keeps itself; an input another object's
-    modifier still uses stays."""
+    modifier still uses stays. ``shells`` (Delete History): the shapeless transform it leaves empty goes too."""
     inner = bool_inputs(ob)
     data = ob.data
+    shell = ob.parent if ob.parent is not None and ob.parent.get(SHELL) else None
     bpy.data.objects.remove(ob)
     if data is not None and data.users == 0 and isinstance(data, bpy.types.Mesh):
         bpy.data.meshes.remove(data)
+    if shells and shell is not None and not shell.children:
+        bpy.data.objects.remove(shell)
     for o in inner:
         if not bool_users(o):
-            delete_bool_input(o)
+            delete_bool_input(o, shells)
 
 
 def release_bool_input(ob):
@@ -377,12 +681,13 @@ def release_bool_input(ob):
     del ob[BOOL_INPUT]
     ob.display_type = 'TEXTURED'
     ob.hide_render = False
+    ob.hide_viewport = False
     ob.hide_set(False)
 
 
 def bool_users(ob):
-    return [o for o in bpy.data.objects if any(md.type == 'BOOLEAN' and md.object is ob
-                                               for md in getattr(o, "modifiers", ()))]
+    return [o for o in bpy.data.objects if o is not ob and (ob in bool_inputs(o) or any(
+        md.type == 'BOOLEAN' and md.object is ob for md in getattr(o, "modifiers", ())))]
 
 
 def _boolean_order(context, objs):
@@ -522,19 +827,8 @@ class ALLSET_OT_boolean(bpy.types.Operator):
             context.view_layer.objects.active = first
             results.result(self, f"Boolean {self.operation.replace('_', ' ').title()}: {first.name}")
             return {'FINISHED'}
-        others = rest[0]
-        for ob in rest[1:]:                  # Maya: the first object against the union of the others
-            _apply_boolean(context, others, ob, 'UNION', history)
-        if self.operation == 'UNION':
-            base, operand, op = first, others, 'UNION'
-        elif self.operation == 'DIFFERENCE_BA':
-            base, operand, op = others, first, 'DIFFERENCE'
-        else:
-            base, operand, op = first, others, self.operation
-        _apply_boolean(context, base, operand, op, history)
-        base.select_set(True)
-        context.view_layer.objects.active = base
-        results.result(self, f"Boolean {self.operation.title()}: {base.name}")
+        res = boolean_node(context, first, rest, self.operation, history)
+        results.result(self, f"Boolean {self.operation.title()}: {res.name}")
         return {'FINISHED'}
 
 

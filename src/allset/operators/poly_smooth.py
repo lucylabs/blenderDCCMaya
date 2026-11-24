@@ -20,15 +20,25 @@ from .. import undo_steps
 
 def _smooth_once(bm, faces):
     from mathutils import Vector
+    bm.faces.index_update()
+    bm.edges.index_update()
     S = set(faces)
     fp = {f: f.calc_center_median() for f in S}
     edges = {e for f in S for e in f.edges}
+    crease = bm.edges.layers.float.get("crease_edge")
+    vcrease = bm.verts.layers.float.get("crease_vert")
+    # Maya creases (OpenSubdiv semi-sharp rules): sharpness = 10 c^2 of Blender's crease c (polyCrease -v 2 stays
+    # sharp for 2 levels); each level the halves of a creased edge keep sharpness - 1
+    sharp = {e: 10.0 * e[crease] ** 2 for e in edges} if crease is not None else {}
     ep = {}
     for e in edges:
         a, b = e.verts[0].co, e.verts[1].co
         lf = e.link_faces
         if len(lf) == 2 and lf[0] in S and lf[1] in S:
             ep[e] = (a + b + fp[lf[0]] + fp[lf[1]]) / 4.0
+            w = min(1.0, sharp.get(e, 0.0))
+            if w > 0.0:
+                ep[e] = ep[e].lerp((a + b) / 2.0, w)
         else:
             ep[e] = (a + b) / 2.0
     vp = {}
@@ -46,34 +56,67 @@ def _smooth_once(bm, faces):
         q = sum((fp[f] for f in lf), Vector()) / len(lf)
         r = sum(((e.verts[0].co + e.verts[1].co) / 2.0 for e in v.link_edges), Vector()) / n
         vp[v] = (q + 2.0 * r + (n - 3) * v.co) / n
+        creased = [e for e in v.link_edges if sharp.get(e, 0.0) > 0.0]
+        corner = 10.0 * v[vcrease] ** 2 if vcrease is not None else 0.0
+        if corner > 0.0 or len(creased) > 2:          # a corner: stays (blended below sharpness 1)
+            w = min(1.0, corner if corner > 0.0 else sum(sharp[e] for e in creased) / len(creased))
+            vp[v] = vp[v].lerp(v.co.copy(), w)
+        elif len(creased) == 2:                        # a crease: along its two edges
+            o = [e.other_vert(v).co for e in creased]
+            w = min(1.0, (sharp[creased[0]] + sharp[creased[1]]) / 2.0)
+            vp[v] = vp[v].lerp(v.co * 0.75 + (o[0] + o[1]) * 0.125, w)
     uv_layers = list(bm.loops.layers.uv)
     plan = []
-    for f in S:
+    for f in sorted(S, key=lambda f: f.index):       # Maya: face points in the old face order
         loops = list(f.loops)
         uvs = [[lp[layer].uv.copy() for layer in uv_layers] for lp in loops]
         plan.append((f, [lp.vert for lp in loops], [lp.edge for lp in loops], uvs))
+    # Maya's polySmooth numbering: old edge k becomes edges 2k (first vertex - edge point) and 2k + 1 (edge point -
+    # second vertex); the edges inside each old face follow, face by face, centre to edge point in the face's
+    # loop order. The faces of one old face start at its second corner: (edge point i, corner i + 1, edge point
+    # i + 1, centre).
+    edge_key = {e: 2 * e.index for e in bm.edges if e not in edges}
+    ends = {e: (e.index, e.verts[0], e.verts[1]) for e in edges}
     mid = {}
     for e in sorted(edges, key=lambda e: e.index):
         _ne, nv = bmesh.utils.edge_split(e, e.verts[0], 0.5)
         mid[e] = nv
+    for e, (k, a, b) in ends.items():
+        m = mid[e]
+        left = max(0.0, sharp.get(e, 0.0) - 1.0)
+        for half, v in ((0, a), (1, b)):
+            got = bm.edges.get((v, m))
+            if got is not None:
+                edge_key[got] = 2 * k + half
+                if crease is not None:
+                    got[crease] = (left / 10.0) ** 0.5
+    inner = 2 * len(bm.edges) + 2           # bmesh sorts by a number: face p, edge i -> inner + p * span + i
+    span = max((len(f.verts) for f in S), default=0) + 1
     new_faces = []
-    for f, corners, f_edges, uvs in plan:
+    for p, (f, corners, f_edges, uvs) in enumerate(plan):
         n = len(corners)
         c = bm.verts.new(fp[f])
         cuv = [sum((u[k] for u in uvs), uvs[0][k] * 0) / n for k in range(len(uv_layers))]
-        for i in range(n):
+        for j in range(n):
+            i = (j + 1) % n
             prev = (i - 1) % n
-            quad = (corners[i], mid[f_edges[i]], c, mid[f_edges[prev]])
+            quad = (mid[f_edges[prev]], corners[i], mid[f_edges[i]], c)
             nf = bm.faces.new(quad, f)
             nf.select = True
             new_faces.append(nf)
             for k, layer in enumerate(uv_layers):
                 ls = list(nf.loops)
-                ls[0][layer].uv = uvs[i][k]
-                ls[1][layer].uv = (uvs[i][k] + uvs[(i + 1) % n][k]) / 2.0
-                ls[2][layer].uv = cuv[k]
-                ls[3][layer].uv = (uvs[i][k] + uvs[prev][k]) / 2.0
+                ls[0][layer].uv = (uvs[i][k] + uvs[prev][k]) / 2.0
+                ls[1][layer].uv = uvs[i][k]
+                ls[2][layer].uv = (uvs[i][k] + uvs[(i + 1) % n][k]) / 2.0
+                ls[3][layer].uv = cuv[k]
+        for i, e in enumerate(f_edges):
+            got = bm.edges.get((c, mid[e]))
+            if got is not None:
+                edge_key[got] = inner + p * span + i
     bmesh.ops.delete(bm, geom=[p[0] for p in plan], context='FACES_ONLY')
+    last = float(inner + (len(plan) + 1) * span)
+    bm.edges.sort(key=lambda e: edge_key.get(e, last))
     for v, co in vp.items():
         v.co = co
     for e, v in mid.items():

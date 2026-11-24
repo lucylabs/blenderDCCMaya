@@ -285,7 +285,31 @@ def mirror(ob, names, plane="XZ", behavior=True, search="", replace=""):
             new_names.append(dst.name)
     if ob.mode != 'EDIT':
         copy_rotate(ob, made)
+    sync_joint_orients(ob, new_names)
     return new_names
+
+
+def sync_joint_orients(ob, names):
+    """Maya jointOrient values (the cmds look-alike's ``allset_joint_orient``, Maya xyz Euler) of the joints
+    ``names`` (parents first) from their kit Maya frames, on a skeleton whose joints carry them (made by the
+    ``joint`` command). Same rule as ``joint -e -oj`` (command_line/cmds_joints.py)."""
+    try:
+        from ..command_line.cmds_rig_common import JOINT_ORIENT, maya_euler, rest_turn
+        from ..command_line.cmds_shim import matrix_to_maya
+    except ImportError:
+        return
+    bones = ob.data.bones
+    if not any(JOINT_ORIENT in b for b in bones):
+        return
+    maya_world = armature_world(ob).inverted()
+    for name in names:
+        b = bones.get(name)
+        if b is None:
+            continue
+        axes = maya_bone_frame(b) @ maya_world               # armature space, world-aligned = identity
+        parent = rest_turn(b.parent) if b.parent is not None else Matrix.Identity(3)
+        local = matrix_to_maya((parent.inverted() @ axes).to_4x4()).to_3x3()
+        b[JOINT_ORIENT] = tuple(maya_euler(local))
 
 
 def copy_rotate(ob, pairs):
@@ -349,6 +373,13 @@ class ALLSET_OT_mirror_joints(bpy.types.Operator):
             return {'CANCELLED'}
         _save_options(self, "mirror_joints", ("plane", "function", "search", "replace"))
         new = mirror(ob, names, self.plane, self.function == "BEHAVIOR", self.search, self.replace)
+        # Maya selects the copies of the picked joints (their tops)
+        tops = {n for n in new if ob.data.bones[n].parent is None or ob.data.bones[n].parent.name not in new}
+        if tops and ob.mode == 'POSE':
+            cb = _cb()
+            for pb in ob.pose.bones:
+                cb.set_bone_selected(pb, pb.name in tops)
+            ob.data.bones.active = ob.data.bones[next(n for n in new if n in tops)]
         results.result(self, f"Mirrored {len(new)} joint(s)")
         return {'FINISHED'}
 

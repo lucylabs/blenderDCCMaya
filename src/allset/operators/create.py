@@ -89,6 +89,8 @@ LOCATOR_PROP = "allset_locator"
 MAYA_CAMERA_LENS, MAYA_FILM_MM, MAYA_FILM_H_MM = 35.0, 36.0, 24.0
 MAYA_CAMERA_ORTHO_WIDTH = 30.0
 MAYA_GATE_MASK_OPACITY = 0.7
+MAYA_LIGHT_INTENSITY, MAYA_SPOT_CONE = 1.0, 40.0
+MAYA_CAMERA_FSTOP, MAYA_CAMERA_FOCUS = 5.6, 5.0
 
 # Operator properties that are lengths (scaled by units.maya_unit).
 LENGTHS = {"size", "radius", "depth", "radius1", "radius2", "major_radius", "minor_radius"}
@@ -105,13 +107,22 @@ def _scale_data(ob, k):
         film_fit.set_fit(data, 'FILL', bpy.context.scene)
         data.display_size *= k
         data.clip_start, data.clip_end = units.CLIP["clip_start"] * k, units.CLIP["clip_end"] * k
-        # Orthographic Width of a camera from Maya's Create > Cameras (depth of field keeps Blender's values)
+        # Orthographic Width of a camera from Maya's Create > Cameras; Maya's F Stop 5.6 and Focus Distance 5 (depth of
+        # field stays off, like Maya's)
         data.ortho_scale = MAYA_CAMERA_ORTHO_WIDTH * k
+        data.dof.aperture_fstop = MAYA_CAMERA_FSTOP
+        data.dof.focus_distance = MAYA_CAMERA_FOCUS * k
         # a new Maya camera is not renderable (only the startup persp is) and draws its gate mask partly see-through
         data.allset_renderable = False
         data.passepartout_alpha = MAYA_GATE_MASK_OPACITY
     elif ob.type == 'LIGHT':
-        data.shadow_soft_size *= k       # power, cone, penumbra, area size and angle stay Blender's
+        data.shadow_soft_size *= k       # area size and angle stay Blender's
+        # Maya's new light: Intensity 1 (the kit's Intensity is Blender's Power / a sun's Strength as is, so a new
+        # light is far dimmer than Blender's default), a spot's Cone Angle 40 and Penumbra Angle 0
+        data.energy = MAYA_LIGHT_INTENSITY
+        if data.type == 'SPOT':
+            from . import lights
+            lights.set_cone_penumbra(data, MAYA_SPOT_CONE, 0.0)
 
 
 def _maya_naming(context):
@@ -155,6 +166,15 @@ def create(context, kind, maya_naming=True, overrides=None):
     return ob
 
 
+def mark_rest(ob, kind):
+    """Menu creation (Create menu, its option windows): record the LEVEL start of a camera / light / image plane as
+    Maya's rotate 0, so the Channel Box (Y-up display) reads Maya's numbers (axis_display.rest_offset). Not done for
+    the cmds look-alike's objects: its rotate / xform / matrices don't know the turn yet."""
+    if ob is not None and KINDS.get(kind, (None,) * 5)[4] == LEVEL:
+        from .. import axis_display
+        ob[axis_display.REST_PROP] = HALF_PI
+
+
 def _first_joint(ob, maya_naming):
     """The armature's one bone = Maya's joint1, rotate order XYZ (W1)."""
     bone = ob.data.bones[0]
@@ -185,6 +205,12 @@ def _aim_rig(cam, up, k):
         roll.target, roll.track_axis, roll.lock_axis = nodes[2], 'TRACK_Y', 'LOCK_Z'
     for ob in nodes:
         ob.parent = group
+    # Maya: the aim / up nodes are locators (camera1_aimShape), selected with the camera, the aim as the lead
+    for ob in nodes[1:]:
+        ob[LOCATOR_PROP] = True
+        ob.select_set(True)
+    cam.select_set(True)
+    bpy.context.view_layer.objects.active = nodes[1]
     from ..ui import camera_aim_lines
     camera_aim_lines.mark(group)                        # Display Connector: the camera-to-aim line in the views
 
@@ -209,6 +235,7 @@ class ALLSET_OT_create(bpy.types.Operator):
         if interactive_create.wanted(context, self.kind) and interactive_create.start(context, self.kind):
             return {'FINISHED'}
         ob = create(context, self.kind, _maya_naming(context))
+        mark_rest(ob, self.kind)
         results.result(self, f"Created {ob.name}")
         return {'FINISHED'}
 

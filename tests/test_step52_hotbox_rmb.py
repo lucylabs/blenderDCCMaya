@@ -23,7 +23,7 @@ MAYA_BELOW = [["Mesh", "Edit Mesh", "Mesh Tools", "Mesh Display", "Curves", "Sur
               ["Key", "Playback", "Audio", "Visualize", "Deform", "Constrain", "MASH"],
               ["nParticles", "Fluids", "nCloth", "nHair", "nConstraint", "nCache", "Fields/Solvers", "Effects", "MASH"],
               ["Lighting/Shading", "Texturing", "Render", "Toon", "Stereo"]]
-PLUGIN = {"MASH"}
+PLUGIN = set()          # MASH: the kit has the Maya 2027 MASH menu (greyed items), so the hotbox shows it like Maya
 
 # Maya 2026 RMB list over pCube1, "-" = divider.
 MAYA_RMB = ["pCube1...", "-", "Select", "Select All", "Deselect All", "Select Hierarchy", "Invert Selection", "-",

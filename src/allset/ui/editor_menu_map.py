@@ -525,6 +525,13 @@ HS_NODES = {
     "Scalar Utilities/Float Composite": 'ShaderNodeMath', "Scalar Utilities/Float Correct": 'ShaderNodeMapRange',
     "2D Textures/Mountain": 'ShaderNodeTexNoise', "3D Textures/Stucco": 'ShaderNodeTexNoise',
 }
+# Hypershade Create > Materials surface shaders -> their Maya type (operators/material.py TYPES; aiStandardSurface
+# is Arnold's, not in the menu)
+HS_MATERIALS = {
+    "Anisotropic": "anisotropic", "Blinn": "blinn", "Lambert": "lambert", "Layered Shader": "layeredShader",
+    "OpenPBR Surface": "openPBRSurface", "Phong": "phong", "Phong E": "phongE", "Ramp Shader": "rampShader",
+    "Standard Surface": "standardSurface", "Surface Shader": "surfaceShader", "Use Background": "useBackground",
+}
 # #123: Maya materials Blender builds from other nodes (operators/render_more.py EXTRA_KINDS)
 HS_EXTRA = {"Volumetric Materials/Volume Shader": 'VOLUME_SHADER', "Volumetric Materials/Volume Fog": 'VOLUME_FOG',
             "Volumetric Materials/Light Fog": 'LIGHT_FOG', "Volumetric Materials/Env Fog": 'ENV_FOG',
@@ -591,7 +598,8 @@ MAP.update({
     **{f"{HS}/View/{label}": _prop("window_manager.allset_hs_sort", key)
        for label, key in (("By Name", 'NAME'), ("By Type", 'TYPE'), ("By Time", 'TIME'))},
     f"{HS}/View/Reverse Order": _prop("window_manager.allset_hs_reverse"),
-    f"{HS}/Create/Materials/New Material": "allset.hs_create",      # Blender's one material (menu_map.HIDE)
+    # Maya's surface shaders: a material of that Maya type (operators/material.py; Maya Materials off = Blender's)
+    **{f"{HS}/Create/Materials/{label}": ("allset.hs_create", {"kind": kind}) for label, kind in HS_MATERIALS.items()},
     **{f"{HS}/Create/Lights/{label}": ("allset.create", {"kind": kind}) for label, kind in _HS_LIGHTS.items()},
     **{f"{HS}/Create/{label}": ("allset.hs_create_extra", {"kind": kind}) for label, kind in HS_EXTRA.items()},
     f"{HS}/Create/Camera": ("allset.create", {"kind": 'CAMERA'}),

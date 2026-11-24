@@ -56,8 +56,8 @@ def boolean():
             o.select_set(True)
         bpy.context.view_layer.objects.active = made[-1]
         bpy.ops.allset.boolean('EXEC_DEFAULT', True, operation='DIFFERENCE')
-        C["result"] = made[0].name
-        C["all"] = sorted(o.name for o in made)
+        C["result"] = bpy.context.view_layer.objects.active.name     # polySurface1 (pCube1-3 left as empties)
+        C["all"] = meshes()
     step(s)
     wait(4)
 
@@ -67,8 +67,8 @@ boolean()
 
 @step
 def s_made():
-    check(f"Boolean with history: one result, two hidden inputs ({meshes()}, {inputs()})",
-          meshes() == C["all"] and len(inputs()) == 2)
+    check(f"Boolean with history: one result, three hidden inputs ({meshes()}, {inputs()})",
+          C["result"] == "polySurface1" and len(meshes()) == 4 and len(inputs()) == 3)
     for o in bpy.context.view_layer.objects:
         o.select_set(False)
     C["probe"] = [region().y + region().height - int(round(20 * bpy.context.preferences.system.ui_scale) * (i + 0.5))
@@ -137,8 +137,8 @@ key_over(over_view, 'Z', ctrl=True)
 
 @step
 def s_undone():
-    check(f"Ctrl+Z brings the result and both hidden inputs back ({meshes()}, {inputs()})",
-          meshes() == C["all"] and len(inputs()) == 2)
+    check(f"Ctrl+Z brings the result and its hidden inputs back ({meshes()}, {inputs()})",
+          meshes() == C["all"] and len(inputs()) == 3)
     for o in bpy.context.view_layer.objects:
         o.select_set(o.name == C["result"])
     bpy.context.view_layer.objects.active = bpy.data.objects[C["result"]]
@@ -157,7 +157,7 @@ key_over(over_view, 'Z', ctrl=True)
 
 @step
 def s_undone2():
-    check(f"Ctrl+Z after the viewport Delete brings all three back ({meshes()})", meshes() == C["all"])
+    check(f"Ctrl+Z after the viewport Delete brings them all back ({meshes()})", meshes() == C["all"])
 
 
 run()

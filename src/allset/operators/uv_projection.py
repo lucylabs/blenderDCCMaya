@@ -33,10 +33,19 @@ def _maya_shells(faces, k_unit, optimize=True, planes=6):
     points = [(v.co.x * k_unit, v.co.z * k_unit, -v.co.y * k_unit) for v in ids]
     shells = autoproj_layout.assign_planes(points, [[ids[v] for v in f.verts] for f in faces], optimize=optimize,
                                            planes=planes)
-    frames = autoproj_layout.PLANE_SETS[planes].frames
+    pset = autoproj_layout.PLANE_SETS[planes]
+    normals = autoproj_layout.face_normals(points, [[ids[v] for v in f.verts] for f in faces]) \
+        if pset.both_sides else None
     out = []
     for plane, group in shells:
-        _n, mu, mv = frames[plane]
+        n, mu, mv = pset.frames[plane]
+        if normals is not None:
+            # a plane that takes faces on both sides (3 planes) projects the faces behind it from behind: the frame
+            # of the opposite plane, so their U is not mirrored (Maya)
+            side = sum(float(normals[i][0]) * n[0] + float(normals[i][1]) * n[1] + float(normals[i][2]) * n[2]
+                       for i in group)
+            if side < 0:
+                _n, mu, mv = autoproj_layout.plane_frame((-n[0], -n[1], -n[2]))
         # Maya (x, y, z) of a Blender point = (x, z, -y): the frame vectors in Blender axes
         u = Vector((mu[0], -mu[2], mu[1])) * k_unit
         v = Vector((mv[0], -mv[2], mv[1])) * k_unit
@@ -190,16 +199,24 @@ def _uv_state(me):
 
 
 def note_object_state(ob):
-    """Remember the UVs a UV > Automatic left on ``ob`` (object mode): its node stays while they are unchanged."""
+    """Remember the UVs a UV > Automatic (or Planar) left on ``ob`` (object mode): its node stays while they are unchanged."""
     from . import extrude
     rec = extrude.RECORDS.get(ob.name)
-    if rec is not None and rec.spec is AUTOPROJ:
+    if rec is not None and rec.spec in (AUTOPROJ, PLANARPROJ):
         rec.object_state = _uv_state(ob.data)
 
 
 def object_state_ok(ob, rec):
     st = getattr(rec, "object_state", None)
-    return st is not None and st == _uv_state(ob.data)
+    if st is not None and st == _uv_state(ob.data):
+        return True
+    # made (or last changed) in edit mode: after Tab out the mesh equals a state the node stored (its whole-mesh hash
+    # includes the UVs), so the node stays like Maya's; remember these UVs for the cheap check
+    from .extrude_record import mesh_state_ok
+    if mesh_state_ok(ob, rec):
+        rec.object_state = _uv_state(ob.data)
+        return True
+    return False
 
 
 def _autoproj_spec():
@@ -214,6 +231,37 @@ def _autoproj_spec():
 
 
 AUTOPROJ = _autoproj_spec()
+
+
+def _edit_node(context, spec, params):
+    """Rebuild the active object's last ``spec`` node with ``params`` (edit mode: every object in it whose last node
+    it is; object mode: the active object while its mesh is still the node's result)."""
+    from . import extrude
+    unit = units.maya_unit(context.scene)
+    if context.mode == 'EDIT_MESH':
+        done = 0
+        for ob in context.objects_in_mode_unique_data:
+            rec = extrude.RECORDS.get(ob.name)
+            if rec is not None and rec.spec is spec and rec.pre is not None and (
+                    rec.live or extrude.current(ob) is not None):
+                done += bool(extrude.run(ob, rec, params, unit))
+        return {'FINISHED'} if done else {'CANCELLED'}
+    ob = context.active_object
+    rec = extrude.object_record(ob)
+    if rec is None or rec.spec is not spec:
+        return {'CANCELLED'}
+    sel = list(context.selected_objects)
+    for o in sel:
+        o.select_set(o == ob)
+    bpy.ops.object.mode_set(mode='EDIT')
+    try:
+        ok = extrude.run(ob, rec, params, unit)
+    finally:
+        bpy.ops.object.mode_set(mode='OBJECT')
+        for o in sel:
+            o.select_set(True)
+    note_object_state(ob)
+    return {'FINISHED'} if ok else {'CANCELLED'}
 
 
 @undo_steps.no_redo_panel      # no Adjust Last Operation (Maya has none)
@@ -234,33 +282,92 @@ class ALLSET_OT_uv_automatic_edit(bpy.types.Operator):
         return context.mode in {'EDIT_MESH', 'OBJECT'}
 
     def execute(self, context):
-        from . import extrude
-        unit = units.maya_unit(context.scene)
         params = {"planes": self.planes, "optimize": self.optimize, "percentage_space": self.percentage_space}
-        if context.mode == 'EDIT_MESH':
-            done = 0
-            for ob in context.objects_in_mode_unique_data:
-                rec = extrude.RECORDS.get(ob.name)
-                if rec is not None and rec.spec is AUTOPROJ and rec.pre is not None and (
-                        rec.live or extrude.current(ob) is not None):
-                    done += bool(extrude.run(ob, rec, params, unit))
-            return {'FINISHED'} if done else {'CANCELLED'}
-        ob = context.active_object
-        rec = extrude.object_record(ob)
-        if rec is None or rec.spec is not AUTOPROJ:
-            return {'CANCELLED'}
-        sel = list(context.selected_objects)
-        for o in sel:
-            o.select_set(o == ob)
-        bpy.ops.object.mode_set(mode='EDIT')
-        try:
-            ok = extrude.run(ob, rec, params, unit)
-        finally:
-            bpy.ops.object.mode_set(mode='OBJECT')
-            for o in sel:
-                o.select_set(True)
-        note_object_state(ob)
-        return {'FINISHED'} if ok else {'CANCELLED'}
+        return _edit_node(context, AUTOPROJ, params)
+
+
+# --- polyPlanarProj history node (Issues #439 / #440) -------------------------------------------------------
+# Maya's UV > Planar (polyPlanarProjection, "Fit to bounding box", "Keep image width/height ratio" off) leaves a
+# polyPlanarProj node: the projection's Width / Height (the selection's bounding box seen along the axis, Maya units)
+# span 0-1, so the box fills the tile; its Image Center / Image Scale / Rotation Angle move the UVs in the tile. The
+# kit's node has those rows (the projection centre stays on the selection's bounding box, no projection rotate);
+# ``axis`` (no row) is the direction it was made with: 0 the faces' own plane, 1 / 2 / 3 the scene's X / Y / Z.
+
+PLANAR_AXES = ('NORMAL', 'X', 'Y', 'Z')
+PLANAR_FIELDS = ("projection_width", "projection_height", "image_center_x", "image_center_y", "rotation_angle",
+                 "image_scale_u", "image_scale_v")
+
+
+def _planar_normal(axis_code):
+    from .menu_extras import AXIS_NORMALS
+    axis = PLANAR_AXES[max(0, min(3, int(round(axis_code))))]
+    return AXIS_NORMALS.get(axis)
+
+
+def planar_params(ob, faces, axis, unit):
+    """The new polyPlanarProj node's values for ``faces`` of ``ob`` projected along ``axis`` (PLANAR_AXES)."""
+    from .menu_extras import faces_extent
+    code = PLANAR_AXES.index(axis) if axis in PLANAR_AXES else 0
+    w, h = faces_extent(ob, faces, _planar_normal(code))
+    k = 1.0 / (unit or 1.0)
+    return dict(PLANARPROJ.defaults, projection_width=w * k, projection_height=h * k, axis=code)
+
+
+def _build_planar(bm, params, unit, ob=None):
+    from .menu_extras import project_faces
+    faces = [f for f in bm.faces if f.select and not f.hide]
+    if not faces or ob is None:
+        return []
+    layer = bm.loops.layers.uv.active or bm.loops.layers.uv.new("UVMap")
+    unit = unit or 1.0
+    project_faces(ob, faces, layer, _planar_normal(params["axis"]),
+                  width=params["projection_width"] * unit, height=params["projection_height"] * unit,
+                  image=(params["image_center_x"], params["image_center_y"], params["image_scale_u"],
+                         params["image_scale_v"], params["rotation_angle"]))
+    return list({v for f in faces for v in f.verts})
+
+
+def _planarproj_spec():
+    from . import extrude
+    labels = {"projection_width": "Projection Width", "projection_height": "Projection Height",
+              "image_center_x": "Image Center X", "image_center_y": "Image Center Y",
+              "rotation_angle": "Rotation Angle", "image_scale_u": "Image Scale U", "image_scale_v": "Image Scale V"}
+    return extrude.add_spec(extrude.Spec(
+        'PLANARPROJ', "polyPlanarProj", PLANAR_FIELDS, labels,
+        {"projection_width": 1.0, "projection_height": 1.0, "image_center_x": 0.5, "image_center_y": 0.5,
+         "rotation_angle": 0.0, "image_scale_u": 1.0, "image_scale_v": 1.0, "axis": 0},
+        {f: "NONE" for f in PLANAR_FIELDS}, None, "uv_planar_edit", _build_planar, in_view=False,
+        object_check=object_state_ok, object_note=note_object_state, pre_uv=True, hidden=("axis",),
+        with_object=True))
+
+
+PLANARPROJ = _planarproj_spec()
+
+
+@undo_steps.no_redo_panel      # no Adjust Last Operation (Maya has none)
+class ALLSET_OT_uv_planar_edit(bpy.types.Operator):
+    """Change the last UV > Planar (Maya: edit the polyPlanarProj node). Blender keeps no history, so only the
+    last one can be changed"""
+    bl_idname = "allset.uv_planar_edit"
+    bl_label = "polyPlanarProj"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    projection_width: FloatProperty(name="Projection Width", default=1.0, options={'SKIP_SAVE'})
+    projection_height: FloatProperty(name="Projection Height", default=1.0, options={'SKIP_SAVE'})
+    image_center_x: FloatProperty(name="Image Center X", default=0.5, options={'SKIP_SAVE'})
+    image_center_y: FloatProperty(name="Image Center Y", default=0.5, options={'SKIP_SAVE'})
+    rotation_angle: FloatProperty(name="Rotation Angle", default=0.0, options={'SKIP_SAVE'})
+    image_scale_u: FloatProperty(name="Image Scale U", default=1.0, options={'SKIP_SAVE'})
+    image_scale_v: FloatProperty(name="Image Scale V", default=1.0, options={'SKIP_SAVE'})
+    axis: IntProperty(name="Axis", default=0, min=0, max=3, options={'SKIP_SAVE', 'HIDDEN'})
+
+    @classmethod
+    def poll(cls, context):
+        return context.mode in {'EDIT_MESH', 'OBJECT'}
+
+    def execute(self, context):
+        params = {f: getattr(self, f) for f in PLANAR_FIELDS + ("axis",)}
+        return _edit_node(context, PLANARPROJ, params)
 
 
 # --- Cylindrical / Spherical (Issue #442) ------------------------------------------------------------

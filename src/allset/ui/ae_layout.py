@@ -210,6 +210,109 @@ PRINCIPLED = [
     S("Thin Film", False, ("socket", "Thin Film Thickness", "Thickness"), ("socket", "Thin Film IOR", "IOR")),
 ]
 
+# --- Maya material types (operators/material.TYPES): Maya Attribute Editor sections and labels on the Principled
+# BSDF inputs (and the extra nodes of operators/material._build) ---------------------------------------------------
+STANDARD_SURFACE = [
+    S("Base", True, ("socket", "Weight", "Weight"), ("socket", "Base Color", "Color"),
+      ("socket", "Diffuse Roughness", "Diffuse Roughness"), ("socket", "Metallic", "Metalness")),
+    S("Specular", True, ("socket", "Specular IOR Level", "Weight"),
+      ("socket", "Specular Tint", "Color"), ("socket", "Roughness", "Roughness"),
+      ("socket", "IOR", "IOR"), ("socket", "Anisotropic", "Anisotropy"),
+      ("socket", "Anisotropic Rotation", "Rotation")),
+    S("Transmission", False, ("socket", "Transmission Weight", "Weight")),
+    S("Subsurface", False, ("socket", "Subsurface Weight", "Weight"),
+      ("socket", "Subsurface Radius", "Radius"), ("socket", "Subsurface Scale", "Scale"),
+      ("socket", "Subsurface Anisotropy", "Anisotropy")),
+    S("Coat", False, ("socket", "Coat Weight", "Weight"), ("socket", "Coat Tint", "Color"),
+      ("socket", "Coat Roughness", "Roughness"), ("socket", "Coat IOR", "IOR"), ("socket", "Coat Normal", "Normal")),
+    S("Sheen", False, ("socket", "Sheen Weight", "Weight"), ("socket", "Sheen Tint", "Color"),
+      ("socket", "Sheen Roughness", "Roughness")),
+    S("Thin Film", False, ("socket", "Thin Film Thickness", "Thickness"), ("socket", "Thin Film IOR", "IOR")),
+    S("Emission", False, ("socket", "Emission Strength", "Weight"), ("socket", "Emission Color", "Color")),
+    S("Geometry", False, ("socket", "Alpha", "Opacity"), ("socket", "Thin Wall", "Thin Walled"),
+      ("socket", "Normal", "Normal")),
+]
+OPENPBR_SURFACE = [
+    S("Base", True, ("socket", "Weight", "Weight"), ("socket", "Base Color", "Color"),
+      ("socket", "Metallic", "Metalness"), ("socket", "Diffuse Roughness", "Diffuse Roughness")),
+    S("Specular", True, ("socket", "Specular IOR Level", "Weight"), ("socket", "Specular Tint", "Color"),
+      ("socket", "Roughness", "Roughness"), ("socket", "Anisotropic", "Roughness Anisotropy"),
+      ("socket", "IOR", "IOR")),
+    S("Transmission", False, ("socket", "Transmission Weight", "Weight")),
+    S("Subsurface", False, ("socket", "Subsurface Weight", "Weight"), ("socket", "Subsurface Radius", "Radius Scale"),
+      ("socket", "Subsurface Scale", "Radius"), ("socket", "Subsurface Anisotropy", "Scatter Anisotropy")),
+    S("Coat", False, ("socket", "Coat Weight", "Weight"), ("socket", "Coat Tint", "Color"),
+      ("socket", "Coat Roughness", "Roughness"), ("socket", "Coat IOR", "IOR"), ("socket", "Coat Normal", "Normal")),
+    S("Fuzz", False, ("socket", "Sheen Weight", "Weight"), ("socket", "Sheen Tint", "Color"),
+      ("socket", "Sheen Roughness", "Roughness")),
+    S("Emission", False, ("socket", "Emission Strength", "Luminance"), ("socket", "Emission Color", "Color")),
+    S("Thin Film", False, ("socket", "Thin Film Thickness", "Thickness"), ("socket", "Thin Film IOR", "IOR")),
+    S("Geometry", False, ("socket", "Alpha", "Opacity"), ("socket", "Thin Wall", "Thin Walled"),
+      ("socket", "Normal", "Normal")),
+]
+# lambert: color -> the Maya Diffuse node's colour, diffuse -> its factor, transparency -> Alpha (opacity),
+# incandescence -> Emission Color, bump -> Normal, translucence -> Subsurface; refractions -> Transmission.
+_LAMBERT_COMMON = S("Common Material Attributes", True,
+                    ("socket", "Base Color", "Color"), ("socket", "Alpha", "Opacity"),
+                    ("socket", "Emission Color", "Incandescence"), ("socket", "Normal", "Bump Mapping"),
+                    ("maya", "allset_diffuse", "Diffuse", "Diffuse"),
+                    ("socket", "Subsurface Weight", "Translucence"))
+_RAYTRACE = S("Raytrace Options", False, ("socket", "Transmission Weight", "Refractions"),
+              ("socket", "IOR", "Refractive Index"))
+LAMBERT = [_LAMBERT_COMMON, _RAYTRACE]
+# Eccentricity / Cosine Power are Maya numbers converted to the Principled Roughness (operators/material.py).
+BLINN = [_LAMBERT_COMMON,
+         S("Specular Shading", True, ("maya", "allset_eccentricity", "Eccentricity", "Roughness"),
+           ("socket", "Specular IOR Level", "Specular Roll Off"), ("socket", "Specular Tint", "Specular Color")),
+         _RAYTRACE]
+PHONG = [_LAMBERT_COMMON,
+         S("Specular Shading", True, ("maya", "allset_cosine_power", "Cosine Power", "Roughness"),
+           ("socket", "Specular Tint", "Specular Color")),
+         _RAYTRACE]
+PHONG_E = [_LAMBERT_COMMON,
+           S("Specular Shading", True, ("socket", "Roughness", "Roughness"),
+             ("socket", "Specular IOR Level", "Highlight Size"), ("socket", "Specular Tint", "Whiteness")),
+           _RAYTRACE]
+ANISOTROPIC = [_LAMBERT_COMMON,
+               S("Specular Shading", True, ("socket", "Anisotropic Rotation", "Angle"),
+                 ("socket", "Anisotropic", "Spread X / Y"), ("socket", "Roughness", "Roughness"),
+                 ("socket", "Specular Tint", "Specular Color")),
+               _RAYTRACE]
+# surfaceShader: out color = emission.
+SURFACE_SHADER = [
+    S("Surface Shader Attributes", True, ("socket", "Emission Color", "Out Color"),
+      ("socket", "Alpha", "Out Opacity")),
+]
+# rampShader (#475): Specularity = highlight strength (scales the specular colour ramp into Specular Tint),
+# Eccentricity = highlight size (Roughness = sqrt(eccentricity)).
+RAMP_SHADER = [
+    S("Color", True, ("missing", "Color", "the Maya Color ramp node in the graph (input: facing ratio)"),
+      ("maya", "allset_diffuse", "Diffuse", "Diffuse")),
+    S("Specular Shading", True, ("maya", "allset_specularity", "Specularity", "Specularity"),
+      ("maya", "allset_ramp_eccentricity", "Eccentricity", "Eccentricity"),
+      ("missing", "Specular Color", "the Maya Specular Color ramp node in the graph")),
+    S("Incandescence", False, ("socket", "Emission Color", "Incandescence")),
+]
+LAYERED_SHADER = [
+    S("Layered Shader Attributes", True,
+      ("missing", "Layers", "a Mix Shader in the graph: input 1 = top layer, Fac = the top layer's transparency")),
+    _LAMBERT_COMMON,
+]
+USE_BACKGROUND = [
+    S("Use Background Attributes", True,
+      ("missing", "Specular Color / Reflectivity / Shadow Mask",
+       "Blender Holdout: the surface shows the background (Cycles: Object > Visibility > Shadow Catcher catches "
+       "shadows)")),
+]
+# Maya type -> (sections, Maya template name or None)
+MAYA_MATERIALS = {
+    "standardSurface": (STANDARD_SURFACE, None), "aiStandardSurface": (STANDARD_SURFACE, None),
+    "openPBRSurface": (OPENPBR_SURFACE, None), "lambert": (LAMBERT, None), "blinn": (BLINN, None),
+    "phong": (PHONG, None), "phongE": (PHONG_E, None), "anisotropic": (ANISOTROPIC, None),
+    "surfaceShader": (SURFACE_SHADER, None), "rampShader": (RAMP_SHADER, None),
+    "layeredShader": (LAYERED_SHADER, None), "useBackground": (USE_BACKGROUND, None),
+}
+
 # standardSurface / aiStandardSurface attribute -> Principled BSDF input: the names the command line's getAttr /
 # setAttr take for a material (names from the public Standard Surface spec; aiStandardSurface uses the same names).
 # None = no Principled input.
@@ -226,7 +329,7 @@ STANDARD_SURFACE_ATTRS = (
     ("sheen", "Sheen Weight"), ("sheenColor", "Sheen Tint"), ("sheenRoughness", "Sheen Roughness"),
     ("emission", "Emission Strength"), ("emissionColor", "Emission Color"),
     ("thinFilmThickness", "Thin Film Thickness"), ("thinFilmIOR", "Thin Film IOR"),
-    ("opacity", "Alpha"), ("normalCamera", "Normal"), ("thinWalled", None),
+    ("opacity", "Alpha"), ("normalCamera", "Normal"), ("thinWalled", "Thin Wall"),
 )
 MAYA_ATTR = {socket: attr for attr, socket in STANDARD_SURFACE_ATTRS if socket}
 # Material without nodes: Blender viewport values (no Maya template).
@@ -317,6 +420,7 @@ BY_KIND = {
     "SPOT": (SPOT_LIGHT, None),
     "AREA": (AREA_LIGHT, None),
     PRINCIPLED_TYPE: (PRINCIPLED, None),
+    **MAYA_MATERIALS,
     "material": (PLAIN_MATERIAL, None),
 }
 

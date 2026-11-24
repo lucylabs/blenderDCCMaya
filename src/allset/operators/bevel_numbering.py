@@ -113,9 +113,18 @@ def _plan(bm, edges, ids):
     # old faces at a vertex that ends two or more bevelled edges (along a bevelled edge, or only touching one: a
     # plane's faces round a loop)
     along = sorted({f.index for v in order if sum(1 for e in v.link_edges if e in sel) >= 2 for f in v.link_faces})
+    ends = [v for v in order if sum(1 for e in v.link_edges if e in sel) == 1]
+    end_set = set(ends)
     return {"kept": [v.index for v in bm.verts if v not in seen], "slots": slots, "edge_faces": edge_faces,
             "corners": corners, "along": along, "moved": moved, "faces": len(bm.faces),
-            "co": {v.index: v.co.copy() for v in order}}
+            "co": {v.index: v.co.copy() for v in order}, "order": [v.index for v in order],
+            "ends": bool(ends), "end_verts": [v.index for v in ends],
+            # the old edges left (Maya id order) as (id, first vertex, second vertex); an old face whose first
+            # corner is a chain end that its bevelled edge comes into: {face: that corner}
+            "old_edges": [(ids[e], e.verts[0].index, e.verts[1].index)
+                          for e in sorted((e for e in bm.edges if e not in sel), key=lambda e: ids[e])],
+            "shift": {f.index: f.loops[0].vert.index for f in bm.faces
+                      if f.loops[0].vert in end_set and f.loops[0].link_loop_prev.edge in sel}}
 
 
 def _renumber(bm, plan, old_verts, flay, made, new_verts, merged=False):
@@ -149,6 +158,14 @@ def _renumber(bm, plan, old_verts, flay, made, new_verts, merged=False):
     if sorted(rank.values()) != list(range(len(bm.verts))):
         return
     made_owners = {f: frozenset(owner[v] for v in f.verts if owner[v] in plan["co"]) for f in made}
+    starts = _strip_starts(plan, made_owners, owner)
+    shift = plan.get("shift", {})
+    for f in bm.faces:              # Maya starts such a face one corner earlier: at the bevelled edge's far end
+        first = shift.get(f[flay] - 1) if f not in made else None
+        loops = list(f.loops)
+        if first is not None and owner[loops[0].vert] == first and owner[loops[-1].vert] != first:
+            starts[f] = len(loops) - 1
+    owner_at = {rank[v]: o for v, o in owner.items()}      # by the vertex index after the sort below
     bm.verts.sort(key=lambda v: rank[v])
     bm.verts.index_update()
     # old faces: those at no vertex that ends two or more bevelled edges, then (after the bevel faces) those at one;
@@ -174,5 +191,110 @@ def _renumber(bm, plan, old_verts, flay, made, new_verts, merged=False):
             frank[f] = (2, along[i]) if i in along else (0, plain[i])
     if len(set(frank.values())) != len(frank):
         return
+    for f, k in starts.items():
+        frank[restart_face(bm, f, k)] = frank.pop(f)
     bm.faces.sort(key=lambda f: frank[f][0] * 1000000 + frank[f][1])
     bm.faces.index_update()
+    if not plan["ends"]:
+        _sort_edges(bm, len(plan["kept"]))
+    else:
+        _sort_edges_ends(bm, plan, owner_at)
+
+
+def _strip_starts(plan, made_owners, owner):
+    """{bevel face: loop position its vertex list must start at} (#16). Maya's strip of bevelled edge (s, t) runs
+    s_A, s_B, t_B, t_A: it starts at the new vertex of the end met first (``plan["order"]``) that lies in the old face
+    running s -> t (the corner whose next corner comes from s too)."""
+    rank = {v: n for n, v in enumerate(plan["order"])}
+    edge_keys = set(plan["edge_faces"])
+    out = {}
+    for f, srcs in made_owners.items():
+        if srcs not in edge_keys or len(srcs) != 2 or len(f.verts) != 4:
+            continue
+        s = min(srcs, key=lambda v: rank.get(v, len(rank)))
+        loops = list(f.loops)
+        hit = [k for k, lp in enumerate(loops) if owner.get(lp.vert) == s and owner.get(lp.link_loop_next.vert) == s]
+        if len(hit) == 1 and hit[0]:
+            out[f] = hit[0]
+    return out
+
+
+def restart_face(bm, f, k):
+    """Make ``f``'s vertex list start at its ``k``-th corner (BMesh has no way to move a face's first loop): the face
+    is made again on the same vertices and edges, with the old face's and corners' data (UVs, colours, flags).
+    Returns the new face."""
+    import bmesh
+    n = len(f.loops)
+    if not 0 < k < n:
+        return f
+    ret = bmesh.ops.duplicate(bm, geom=[f])
+    dup = next(g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace))
+    vmap = ret["vert_map"]
+    verts = [f.loops[(k + j) % n].vert for j in range(n)]
+    flags = (f.smooth, f.material_index, f.select, f.hide)
+    bm.faces.remove(f)
+    g = bm.faces.new(verts, dup)          # the face data (a face's copy_from leaves the new face unusable)
+    g.smooth, g.material_index, g.select, g.hide = flags
+    src = {lp.vert: lp for lp in dup.loops}
+    for lp in g.loops:
+        lp.copy_from(src[vmap[lp.vert]])
+    bmesh.ops.delete(bm, geom=[v for v in dup.verts], context='VERTS')
+    g.normal_update()
+    return g
+
+
+def _sort_edges(bm, kept):
+    """Maya's edge ids after a bevel without chain ends (#16): the old edges between kept vertices in their old
+    order, then every other edge as the faces (already in Maya's order) meet it walking their corners."""
+    bm.verts.index_update()
+    rank = {}
+    for e in bm.edges:
+        if e.verts[0].index < kept and e.verts[1].index < kept:
+            rank[e] = len(rank)
+    for f in bm.faces:
+        for lp in f.loops:
+            if lp.edge not in rank:
+                rank[lp.edge] = len(rank)
+    if len(rank) != len(bm.edges):
+        return                      # a wire edge: leave Blender's order
+    bm.edges.sort(key=lambda e: rank[e])
+    bm.edges.index_update()
+
+
+def _sort_edges_ends(bm, plan, owner_at):
+    """Maya's edge ids after a bevel with chain ends (#213): the old edges left, in their old order, except those
+    whose first vertex is a chain end; then per chain end (in the bevel's vertex order) those old edges and the
+    edge that cuts the corner off the old faces there; then every other edge as the faces (already in Maya's order)
+    meet it walking their corners."""
+    bm.verts.index_update()
+    by_owner = {}
+    for e in bm.edges:
+        key = (owner_at.get(e.verts[0].index), owner_at.get(e.verts[1].index))
+        by_owner.setdefault(frozenset(key) if key[0] != key[1] else (key[0],), []).append(e)
+    ends = set(plan["end_verts"])
+    rank = {}
+
+    def put(e):
+        if e not in rank:
+            rank[e] = len(rank)
+    late = {}
+    for _i, a, b in plan["old_edges"]:
+        got = by_owner.get(frozenset((a, b)), [])
+        if len(got) != 1:
+            return
+        if a in ends:
+            late.setdefault(a, []).append(got[0])
+        else:
+            put(got[0])
+    for v in plan["end_verts"]:
+        for e in late.get(v, ()):
+            put(e)
+        for e in sorted(by_owner.get((v,), ()), key=lambda e: e.index):
+            put(e)
+    for f in bm.faces:
+        for lp in f.loops:
+            put(lp.edge)
+    if len(rank) != len(bm.edges):
+        return                      # a wire edge: leave Blender's order
+    bm.edges.sort(key=lambda e: rank[e])
+    bm.edges.index_update()

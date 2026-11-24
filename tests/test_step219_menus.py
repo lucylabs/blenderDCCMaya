@@ -24,8 +24,14 @@ def _paths(items, prefix):
             yield from _paths(it[1], path)
 
 
-def test_header_says_maya_2026():
-    assert "Maya 2026" in menu_data.__doc__
+def test_header_says_maya_2027():
+    # Maya 2027 menus since tools/gen_menu_data.py (a dump of the Maya 2027 GUI merged into the 2026 data)
+    assert "Maya 2027" in menu_data.__doc__
+    allp = {p for m in menu_data.MENUS.values() for p in _paths(m[3], m[0])}
+    for p in ("Edit Mesh/Smart Bevel", "Skin/Skin Tools...", "Windows/Animation Editors/Sequencer",
+              "Deform/Dynamic Geometry Attributes...", "MASH/Create MASH Network"):
+        assert p in allp, p
+    assert "Windows/Animation Editors/Camera Sequencer" not in allp      # renamed in Maya 2027
 
 
 def test_maya_2026_items_present_and_2022_items_gone():
@@ -84,13 +90,15 @@ def test_boolean_difference_b_minus_a():
             b.select_set(True)
             bpy.context.view_layer.objects.active = b   # Maya: A first, B last (operand)
             assert bpy.ops.allset.boolean(operation='DIFFERENCE_BA') == {'FINISHED'}
-            # History on keeps A as a hidden cutter; the visible result is B either way.
-            left = [o for o in bpy.data.objects if o.visible_get()]
-            assert [o.name for o in left] == ["B"], (history, [o.name for o in left])
+            # Maya: a new polySurface1 holds the result; A / B stay as empties (history on: their meshes are
+            # the node's hidden inputs)
+            left = [o for o in bpy.data.objects if o.visible_get() and o.type == 'MESH']
+            assert [o.name for o in left] == ["polySurface1"], (history, [o.name for o in left])
             if not history:
-                assert len(bpy.data.objects) == 1, [o.name for o in bpy.data.objects]
+                assert sorted(o.name for o in bpy.data.objects) == ["polySurface1"], \
+                    [o.name for o in bpy.data.objects]
             ev = left[0].evaluated_get(bpy.context.evaluated_depsgraph_get())
-            xs = [v.co.x + left[0].location.x for v in ev.data.vertices]
+            xs = [(left[0].matrix_world @ v.co).x for v in ev.data.vertices]
             assert min(xs) > 0.99 and max(xs) < 2.01, (history, min(xs), max(xs))  # B (0..2) minus A (-1..1)
     finally:
         wm.allset_construction_history = old

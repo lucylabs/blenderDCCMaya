@@ -8,12 +8,14 @@ values, names, selection after each command, world positions kept. They go throu
 gives what the menus give.
 """
 
+import re
+
 import bpy
 from mathutils import Matrix
 
 from .cmds_shim import (_Flags, _flatten, _object, _objects, _selection, _select_only, _is_shape_name,
                         _long_name, _view_layer, channel_keys, set_name, shape_of, type_matches,
-                        unique_name, _to_bu, from_maya, new_rotation_mode)
+                        unique_name, _to_bu, from_maya, new_rotation_mode, note_pivot)
 
 
 # --- delete / rename / objExists -----------------------------------------------------------------------------------
@@ -33,7 +35,16 @@ def delete(*args, **kwargs):
     History (the object stays); a creation node's name (polyCube1) deletes only that history. Returns None."""
     f = _Flags("delete", kwargs)
     ch = f.get("constructionHistory", "ch", False)
+    channels = f.get("channels", "c", False)
+    static = f.get("staticChannels", "sc", False)
+    constraints = f.get("constraints", "cn", False)
+    f.get("hierarchy", "hi", None)          # Maya deletes what is below a node anyway (the DAG rule)
+    f.get("inputConnectionsAndNodes", "icn", False)
+    f.get("all", None, False)
+    f.get("shape", "s", False)
     f.done()
+    if channels or static or constraints:
+        return _delete_by_type(list(_flatten(args)), channels, static, constraints)
     context = bpy.context
     names = list(_flatten(args))
     nodes = [n for n in names if not isinstance(n, bpy.types.Object) and _history_owner(str(n)) is not None
@@ -49,11 +60,60 @@ def delete(*args, **kwargs):
     if ch:
         from ..operators import history
         history.delete_history(context, obs, share=True)      # an instance's shared mesh, for all of them
+        from .cmds_nodes import HISTORY_PROP
+        for ob in obs:                       # the node names commands recorded (polyExtrudeFace1, polyUnite1 ...)
+            if ob.type == 'MESH' and HISTORY_PROP in ob.data:
+                del ob.data[HISTORY_PROP]
         return None
     from ..operators import dag
     dag.delete_hierarchy(context, obs)
     _view_layer()
     return None
+
+
+def _delete_by_type(names, channels, static, constraints):
+    """Edit > Delete by Type > Channels / Static Channels / Constraints (``history.delete_by_type``) on the named or
+    selected objects. Maya leaves the channels at the values they show: a channel loses its curve at the current
+    frame's value; a constrained object keeps the place its constraint gave it."""
+    from ..operators import history
+    context = bpy.context
+    obs = _objects(names)
+    if constraints:
+        context.view_layer.update()
+        held = {ob: ob.matrix_world.copy() for ob in obs if ob.constraints}
+        history.delete_by_type(context, 'CONSTRAINTS', obs)
+        for ob, mw in held.items():
+            ob.matrix_world = mw
+        _view_layer()
+    if channels:
+        history.delete_by_type(context, 'CHANNELS', obs)
+    if static:
+        history.delete_by_type(context, 'STATIC_CHANNELS', obs)
+    return None
+
+
+_INVALID = re.compile(r"[^A-Za-z0-9_:|#]")
+
+
+def clean_name(name):
+    """Maya's node name rules: characters other than letters, digits and _ become _, a leading digit gets a _
+    (Maya: "my box" -> my_box, "1box" -> _1box)."""
+    name = _INVALID.sub("_", str(name))
+    head, _sep, short = name.rpartition(":")
+    if short[:1].isdigit():
+        short = "_" + short
+    return f"{head}:{short}" if head else short
+
+
+def _hash_name(name, ob):
+    """Maya's ``#`` in a new name: the lowest number past the taken ones (``box#`` -> box1, box2 ...)."""
+    from ..operators import naming
+    base, _h, tail = name.partition("#")
+    taken = {o.name for o in bpy.data.objects if o is not ob}
+    n = naming.next_number(base, taken)
+    while f"{base}{n}{tail}" in taken:
+        n += 1
+    return f"{base}{n}{tail.replace('#', '')}"
 
 
 def rename(*args, **kwargs):
@@ -72,6 +132,9 @@ def rename(*args, **kwargs):
         ob, new = _object(names[0]), names[1]
     else:
         raise ValueError("rename: expected [object] newName")
+    new = clean_name(new)
+    if "#" in new:
+        new = _hash_name(new, ob)
     return set_name(ob, new, shape=not ignore_shape)
 
 
@@ -98,7 +161,12 @@ def objExists(name, **kwargs):
 def _children(ob):
     """Maya children of a transform: its shape first, then the child transforms."""
     out = [('S', ob)] if shape_of(ob) else []
-    return out + [('T', c) for c in ob.children]
+    kids = list(ob.children)
+    if len(kids) > 1:                     # Maya's child order: creation order (the kit Outliner's numbers)
+        from ..ui import outliner_order
+        order = dict(outliner_order.numbers(list(bpy.context.scene.objects)))
+        kids.sort(key=lambda o: order.get(o, 0))
+    return out + [('T', c) for c in kids]
 
 
 def _branch(item):
@@ -139,7 +207,9 @@ def listRelatives(*args, **kwargs):
     out = []
     for kind, ob in items:
         if parent_ or all_parents:
-            if kind == 'S':                      # a shape's parent is its transform
+            if kind == 'S' and all_parents and ob.data is not None:   # an instanced shape: every transform
+                rel = [('T', o) for o in bpy.context.scene.objects if o.data is ob.data]
+            elif kind == 'S':                    # a shape's parent is its transform
                 rel = [('T', ob)]
             else:
                 rel = [('T', ob.parent)] if ob.parent is not None else []
@@ -248,8 +318,8 @@ def _empty(context, kind, name):
 
 def group(*args, **kwargs):
     """``group`` = Ctrl+G: a new transform at the origin of the common parent (``-w`` world, ``-p`` under a given
-    node), the objects under it keeping their world positions; ``-em`` = an empty group ``nullN``. The group is
-    selected; returns its name."""
+    node), the objects under it keeping their world positions, its pivot at their bounding-box centre like Maya's
+    command; ``-em`` = an empty group ``nullN`` (pivot at its origin). The group is selected; returns its name."""
     from ..operators import parenting
     from ..operators.group import common_parent
     f = _Flags("group", kwargs)
@@ -282,6 +352,14 @@ def group(*args, **kwargs):
     for ob in obs:
         parenting.set_parent_maya(ob, grp)
     _view_layer()
+    if obs:
+        # Maya's group command puts the new group's rotate / scale pivot at the centre of its children's bounding
+        # box, translate staying 0 (parity scenario 08): the kit's pivot = the group's origin + delta_location
+        # (Modify > Center Pivot)
+        from ..operators import freeze
+        freeze.center_pivot(context, [grp])
+        note_pivot(grp)
+        _view_layer()
     _select_only([grp])
     return grp.name
 
@@ -310,14 +388,36 @@ def duplicate(*args, **kwargs):
     f.get("renameChildren", "rc", False)
     connections = f.get("inputConnections", "ic", False)
     upstream = f.get("upstreamNodes", "un", False)
+    leaf = f.get("instanceLeaf", "ilf", False)
+    smart = f.get("smartTransform", "st", False)
+    parent_only = f.get("parentOnly", "po", False)
     f.done()
     inputs = dup.INPUT_GRAPH if upstream else dup.INPUT_CONNECTIONS if connections else dup.PLAIN
     obs = _objects(args)
-    out, made = [], []
+    out, made, pairs = [], [], {}
+    bpy.context.view_layer.update()
     for root in dup.selected_roots(obs):
         sources = [root] + _preorder(root)
         new = dup.copy_subtree(root, inputs=inputs)
         copies = [new] + _preorder(new)
+        if parent_only:                    # Maya -po: the node without what is below it
+            for cp in reversed(copies[1:]):
+                bpy.data.objects.remove(cp)
+            sources, copies = sources[:1], copies[:1]
+        if leaf:                           # Maya -ilf: new transforms, the shapes shared (instanced)
+            for src, cp in zip(sources, copies):
+                if src.data is not None and cp.data is not src.data:
+                    own = cp.data
+                    cp.data = src.data
+                    cp[dup.INSTANCE_TAG] = src.name
+                    if own.users == 0:
+                        _remove_data(own)
+        if smart:                          # Edit > Duplicate with Transform: repeat the last copy's offset
+            src = bpy.data.objects.get(dup.PAIRS.get(root.name, ""))
+            if src is not None and src is not root:
+                delta = root.matrix_world @ src.matrix_world.inverted_safe()
+                new.matrix_world = delta @ root.matrix_world
+        pairs[new.name] = root.name
         for src, cp in zip(sources, copies):
             sh = shape_of(src)
             base = re.sub(r"\d+$", "", src.name)
@@ -330,9 +430,15 @@ def duplicate(*args, **kwargs):
         out.append(new.name)
         if not roots_only:
             out += [c.name for c in _preorder(new)]
+    dup.PAIRS.clear()
+    dup.PAIRS.update(pairs)
     _view_layer()
     _select_only(made)
     return out
+
+
+def _remove_data(data):
+    bpy.data.batch_remove([data])
 
 
 def spaceLocator(*args, **kwargs):

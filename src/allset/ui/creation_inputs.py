@@ -112,19 +112,32 @@ class ALLSET_PG_creation(bpy.types.PropertyGroup):
 
 
 def has_node(ob):
-    return prim_history.node_of(ob)[1] is not None
+    """``ob``'s history lists a creation node: the live one, or one later kit nodes were made on (#204)."""
+    return prim_history.listed_node(ob)[1] is not None
+
+
+READ_ONLY_TIP = ("Made before the later nodes listed above it: its attributes can't be changed without replaying "
+                 "them (Preferences > Persistent Modeling History keeps every node editable)")
 
 
 def draw_cb(layout, context, ob):
     """The node in Channel Box INPUTS: its name (click = expand / collapse, collapsed at first like Maya)
-    and, expanded, one text row per attribute."""
-    _owner, node = prim_history.node_of(ob)
+    and, expanded, one text row per attribute. The kit nodes noted after it (polyBevel1, transformGeometry1) come
+    first, as names; a creation node with later nodes and a changed shape is a name only too (read-only)."""
+    _owner, node, live = prim_history.listed_node(ob)
     if node is None:
         return False
-    from . import channel_box
+    from . import channel_box, in_view
     lines = channel_box.as_lines(layout)
-    _row, opened = channel_box.node_row(lines, ob, channel_box.history_node(node["name"]), node["name"])
-    if not opened:
+    rec = in_view.cb_record(context, ob)
+    for name, _ntype in prim_history.chain(ob):
+        if rec is not None and name == rec.name:
+            in_view.draw_cb_node(lines, context, rec)        # the kit's live record at its place in the order
+            continue
+        channel_box.node_row(lines, ob, channel_box.history_node(name), name, tip=READ_ONLY_TIP, active=False)
+    _row, opened = channel_box.node_row(lines, ob, channel_box.history_node(node["name"]), node["name"],
+                                        **({} if live else {"tip": READ_ONLY_TIP, "active": False}))
+    if not opened or not live:
         return True
     props = context.scene.allset_creation
     for name in node_rows(node["type"]):

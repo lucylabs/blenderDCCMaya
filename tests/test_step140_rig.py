@@ -260,7 +260,9 @@ def test_ik_handle_tool_solver():
     arm = _ik_scene()
     _run("ik_handle_tool", solver="Single-Chain Solver", solver_enable=False, weight=0.5)
     con = arm.pose.bones["joint2"].constraints[-1]
-    assert con.use_rotation and con.mute and abs(con.weight - 0.5) < 1e-6                       # SC
+    # SC on 2 bones: the end joint reaches the handle (parity 236_ik_sc), the handle's rotation turns the plane
+    assert not con.use_rotation and con.mute and abs(con.weight - 0.5) < 1e-6                   # SC
+    assert "allset_sc_frame" in con.target.keys() and con.pole_target is not None
 
 
 def test_pole_vector_weight():
@@ -322,7 +324,7 @@ def test_joint_tool_options_reach_the_bones():
     h = bpy.data.objects.get("ikHandle1")
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
     con = arm.pose.bones["joint2"].constraints["ikHandle1"]
-    assert h is not None and con.target == h and con.chain_count == 2 and con.use_rotation
+    assert h is not None and con.target == h and con.chain_count == 2 and "allset_sc_frame" in h.keys()
     res = ow.run(_w("joint_tool"), bpy.context, {"secondary_axis": "X"})
     assert isinstance(res, str) and "primary" in res, res
 

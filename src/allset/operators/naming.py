@@ -61,8 +61,16 @@ def _collection_for(data):
     return None
 
 
-def apply_maya_name(ob, base, rename_data=True):
-    """Rename ``ob`` to ``base<N>`` and its (single-user) data to ``base Shape<N>``."""
+def number_width(name):
+    """Digits Maya keeps when it counts ``name`` up: the width of a zero-padded trailing number (box_01 -> 2: box_02),
+    else 0 (leg5 -> leg6, pCube9 -> pCube10)."""
+    m = _TRAIL.match(re.sub(r"\.\d{3,}$", "", name))
+    return len(m.group(2)) if m and m.group(1) and m.group(2).startswith("0") else 0
+
+
+def apply_maya_name(ob, base, rename_data=True, width=0):
+    """Rename ``ob`` to ``base<N>`` and its (single-user) data to ``base Shape<N>``; ``width``: N zero-padded to
+    that many digits (Maya: duplicating box_01 gives box_02)."""
     data = ob.data if rename_data and ob.data is not None and ob.data.users == 1 else None
     coll = _collection_for(data) if data is not None else None
     drop_orphans(bpy.data.objects, base)
@@ -71,7 +79,10 @@ def apply_maya_name(ob, base, rename_data=True):
     taken = {o.name for o in bpy.data.objects if o is not ob}
     shape_taken = {d.name for d in coll if d is not data} if coll is not None else ()
     n = next_number(base, taken, shape_taken)
-    ob.name = f"{base}{n}"
+    while width and f"{base}{n:0{width}d}" in taken:
+        n += 1
+    num = f"{n:0{width}d}" if width else str(n)
+    ob.name = f"{base}{num}"
     if coll is not None:
-        data.name = f"{base}Shape{n}"
+        data.name = f"{base}Shape{num}"
     return n

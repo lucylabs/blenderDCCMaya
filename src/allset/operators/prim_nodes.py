@@ -18,7 +18,7 @@ class Mesh:
 
 class Patch:
     """A NURBS curve (``rows`` = 1) or surface: ``points[row][col]`` in Maya space. Blender u = along a row
-    (Maya V: sections / around), Blender v = rows (Maya U: spans / profile)."""
+    (Maya U: spans / profile), Blender v = rows (Maya V: sections / around)."""
     __slots__ = ("name", "points", "order_u", "order_v", "cyclic_u", "cyclic_v")
 
     def __init__(self, name, points, order_u, order_v=1, cyclic_u=False, cyclic_v=False):

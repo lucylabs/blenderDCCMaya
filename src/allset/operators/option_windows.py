@@ -60,7 +60,8 @@ def new_scene_values():
 
 def apply_new_scene(scene, values, full, before=None):
     """Give a new Maya scene its New Scene Options: the working units (or ``before``, the previous scene's, when Do
-    not reset working units is on) and, when ``full`` (options applied or saved), the time ranges."""
+    not reset working units is on; the linear / angular units when ``full``: options applied or saved) and the time
+    ranges (Maya's new scene: playback 1 - 120, animation 1 - 200, also when the options were never saved)."""
     us = scene.unit_settings
     if values["keep_units"]:
         if before:
@@ -75,11 +76,10 @@ def apply_new_scene(scene, values, full, before=None):
                 us.system = 'IMPERIAL'
             us.system_rotation = 'DEGREES' if values["angular"] == "degrees" else 'RADIANS'
         set_time(scene, values["fps"])
-    if full:
-        scene.frame_start, scene.frame_end = int(values["anim_start"]), int(values["anim_end"])
-        scene.use_preview_range = True
-        scene.frame_preview_start, scene.frame_preview_end = int(values["play_start"]), int(values["play_end"])
-        scene.frame_current = int(values["play_start"])
+    scene.frame_start, scene.frame_end = int(values["anim_start"]), int(values["anim_end"])
+    scene.use_preview_range = True
+    scene.frame_preview_start, scene.frame_preview_end = int(values["play_start"]), int(values["play_end"])
+    scene.frame_current = int(values["play_start"])
 
 
 # --- the windows: option_windows_basic first, then the other option_windows_* modules ------------

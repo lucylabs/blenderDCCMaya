@@ -111,6 +111,7 @@ def test_display_ops():
         mat.use_nodes = True
         node = mat.node_tree.nodes.new('ShaderNodeTexImage')
         node.image = img
+        ob.data.materials.clear()       # (the default material a new shape gets, Maya Materials)
         ob.data.materials.append(mat)
         bpy.ops.allset.uv_display(mode='IMAGE')
         assert sp.image == img, "6 shows the material's texture"

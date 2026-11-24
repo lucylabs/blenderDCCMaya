@@ -62,9 +62,10 @@ def driven_modifiers(ob):
 def _inputs(ob):
     # + the kit deformers a lattice / handle drives: Maya shows ffd1 / bend1 in the INPUTS of ffd1Lattice /
     # bend1Handle
-    from ..operators import deformers, skin_method, skin_tools_199, type_manip
+    from ..operators import deformers, mesh_maya, skin_method, skin_tools_199, type_manip
     return [m for m in getattr(ob, "modifiers", ()) if not display.is_preview(m) and not deformers.is_base(m)
-            and not skin_tools_199.is_part(m) and not skin_method.is_part(m) and not type_manip.is_part(m)] \
+            and not skin_tools_199.is_part(m) and not skin_method.is_part(m) and not type_manip.is_part(m)
+            and not mesh_maya.is_bool_part(m)] \
         + driven_modifiers(ob)
 
 
@@ -82,8 +83,32 @@ def _virtual(owner, name):
         return film_fit.channel_attr(name)
     if not isinstance(owner, bpy.types.Modifier):
         return None
+    if owner.type == 'BOOLEAN' and name == BOOL_ROW:
+        return _bool_operation()
     from ..operators import deformers
     return deformers.attr(owner, name)
+
+
+def _bool_op_get(md):
+    from ..operators import mesh_maya
+    return mesh_maya.OPS.get(md.operation, 1)
+
+
+def _bool_op_set(md, v):
+    from ..operators import mesh_maya
+    md.operation = next((k for k, n in mesh_maya.OPS.items() if n == int(round(v))), md.operation)
+
+
+_BOOL_OPERATION = []
+BOOL_ROW = "maya:operation"        # polyCBoolOp1.operation, a virtual row of a Boolean modifier
+
+
+def _bool_operation():
+    if not _BOOL_OPERATION:
+        from ..operators import deformers
+        _BOOL_OPERATION.append(deformers.Attr("operation", "Operation", "INT", _bool_op_get, _bool_op_set,
+                                              (("operation", -1),)))
+    return _BOOL_OPERATION[0]
 
 
 def input_label(mod, name):
@@ -318,6 +343,11 @@ def constrained_keys(node):
             out.update("s" + a for a in _axes(con, "use_{}", node))
         elif t in _AIM:
             out.update(("rx", "ry", "rz"))
+        elif t == 'FOLLOW_PATH':
+            # a motion path (operators/motion_path_228.py) drives Translate, with Follow on Rotate too
+            out.update(("tx", "ty", "tz"))
+            if con.use_curve_follow:
+                out.update(("rx", "ry", "rz"))
     return out
 
 
@@ -392,6 +422,8 @@ def _modifier_props(mod, limit=10):
     maya = deformers.attrs(mod)
     if maya is not None:
         return [deformers.PREFIX + a.key for a in maya]
+    if mod.type == 'BOOLEAN':        # polyCBoolOp: Maya's Operation (1 union, 2 difference, 3 intersection)
+        return [BOOL_ROW]
     skip ={"name", "show_expanded", "show_on_cage", "show_in_editmode", "show_render",
             "use_apply_on_spline", "use_pin_to_last", "is_override_data_editable",
             "persistent_uid", "execution_time", "show_viewport"}

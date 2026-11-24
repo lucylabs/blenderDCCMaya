@@ -47,7 +47,36 @@ NOTICES = {
     **{f"Skin/{item}": ("Bind Skin / Paint Skin Weights", "Blender has no volume capsules to drag: Bind Skin gives Maya's "
                         "closest-distance weights, then paint them (Skin > Paint Skin Weights).")
        for item in ("Interactive Bind Skin", "Interactive Bind Skin Tool")},
+    # Maya 2027 items
+    "Create/Open Flow Studio": (
+        "Motion Tracking / mocap import", "Blender has no AI video-to-animation service: track footage in the Movie "
+        "Clip Editor or import motion capture (File > Import > BVH / FBX)."),
+    "Windows/Autodesk Assistant": (
+        "F3 search / Help > Manual", "Blender has no built-in AI assistant: F3 finds any command by name, Help > "
+        "Manual explains it."),
+    "Deform/Dynamic Geometry Attributes...": (
+        "Object Data > Attributes", "Blender keeps custom point / face / corner attributes on the mesh (Object Data "
+        "properties > Attributes); Geometry Nodes and modifiers read and write them."),
+    # Windows > UI Elements (the kit's menu, ui/menu_sets.ALLSET_MT_ui_elements)
+    "Windows/UI Elements/Time Slider": (
+        "Timeline area", "Blender's Time Slider is the Timeline area: drag its edge to hide it, or maximize the view "
+        "(Ctrl+Space) for more room."),
+    "Windows/UI Elements/Range Slider": (
+        "Timeline header", "The Range Slider is part of the Timeline header in Blender: it hides with the Timeline."),
+    "Windows/UI Elements/Cut Slider": (
+        "Video Sequencer", "Blender has no camera sequencer shots: cut camera strips in the Video Sequencer or bind "
+        "cameras to timeline markers."),
+    "Windows/UI Elements/Hide All UI Elements": (
+        "Full-screen area (Ctrl+Alt+Space)", "Blender shows the view alone, without its panels and headers; "
+        "Ctrl+Alt+Space brings the layout back."),
+    **{f"Windows/UI Elements/{item}": (
+        "Ctrl+Alt+Space", "Blender keeps no list of hidden UI elements: Ctrl+Alt+Space in the full-screen view "
+        "brings the layout back, the items above show or hide one part.")
+       for item in ("Show All UI Elements", "Restore UI Elements")},
     # Windows > Settings/Preferences
+    "Windows/Settings/Preferences/ML Toolkit": (
+        "Shape keys", "Blender has no machine-learning deformer training (Maya's ML Deformer): bake corrective "
+        "shapes as shape keys instead."),
     "Windows/Settings/Preferences/Panel Editor": (
         "Workspaces", "Blender saves panel layouts as workspaces: drag area edges and save the file or "
         "use Windows > Workspaces."),
@@ -206,7 +235,8 @@ NOTICES = {
     "Fields/Solvers/Gravity": (
         "Wind field", "Blender has no gravity field: a Wind field blowing down (Blender's strength); the scene's "
         "gravity is global (Scene properties)."),
-    # Maya surface shaders that are a node set-up in Blender (greyed; the command line's shadingNode says the same)
+    # Maya surface shaders that are a node set-up in Blender (Hypershade Create / the shelf build it, the notice
+    # says how; the command line's shadingNode gives the same sentence)
     "Hypershade/Create/Materials/Ramp Shader": (
         "Shader Editor: Layer Weight + Color Ramp", "Blender builds a ramp shader in the Shader Editor: Layer Weight "
         "(Facing) into a Color Ramp into Base Color."),
@@ -566,6 +596,8 @@ CATEGORIES = {
                        "solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."),
     "Effects": ("Quick Effects", "Blender's Object > Quick Effects has Smoke, Fire, Liquid and Explode; Fireworks, "
                 "Lightning, Shatter and Flow aren't built in (Cell Fracture extension for Shatter)."),
+    "MASH": ("Geometry Nodes", "Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > "
+             "Geometry Nodes; Instance on Points, Distribute Points on Faces)."),
     "Toon": ("Line Art / Freestyle", "Blender toon lines are Line Art (Grease Pencil) or Freestyle; line attributes "
              "are Line Art modifiers, not painted maps."),
     "Stereo": ("Stereoscopy (Views)", "Blender stereo = Render > Stereoscopy with the camera's Stereoscopy "

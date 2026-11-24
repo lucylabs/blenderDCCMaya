@@ -8,7 +8,8 @@ import bpy
 from mathutils import Matrix, Vector
 
 from .. import axis_display
-from .cmds_shim import _Flags, _flatten, _object, _selection, _view_layer, from_maya, matrix_to_maya
+from .cmds_shim import (_Flags, _flatten, _object, _selection, _view_layer, from_maya, matrix_to_maya,
+                        matrix_from_maya)
 from .cmds_rig_common import (UP_PREFIX, CHANNELS, _registry, _store, find_node, _node_of_type, _cons, _target,
                               _aliases, _new_node_name, _keys_of, _foreign_keys, _own_world, _no_scale,
                               evaluated_local)
@@ -79,19 +80,27 @@ def _axis(v, what):
     return a
 
 
+def _local(owner, v):
+    """Blender local direction of ``owner``'s Maya-axis vector ``v``: Y-up mapped, and a level camera's / light's rest
+    turn (``axis_display.rest_offset``) taken into account (Maya's camera aim 0 0 -1 is Blender's camera -Z)."""
+    d = Vector(from_maya(v))
+    off = axis_display.rest_offset(owner)
+    return Matrix.Rotation(-off, 3, 'X') @ d if off else d
+
+
 def _add_blender(owner, node, entry, target, mtype, mo, skip):
     """The Blender constraint for one more target of ``node``; returns it."""
     cons = owner.constraints
     _view_layer()
     tw = target.matrix_world.copy()
     if mtype == "aimConstraint":
-        a = _axis(from_maya(entry["aim"]), "aim")          # the node keeps Maya's numbers (Y-up display)
+        a = _axis(_local(owner, entry["aim"]), "aim")      # the node keeps Maya's numbers (Y-up display)
         track = ("TRACK_" if a[1] > 0 else "TRACK_NEGATIVE_") + a[0]
         if entry["wut"] == "none":
             con = cons.new('DAMPED_TRACK')
             con.track_axis = track
         else:
-            u = _axis(from_maya(entry["up"]), "up")
+            u = _axis(_local(owner, entry["up"]), "up")
             if u[1] < 0 or u[0] == a[0]:
                 raise RuntimeError("aimConstraint: Blender's Track To needs an up vector along a positive axis other "
                                    "than the aim vector's")
@@ -113,6 +122,8 @@ def _add_blender(owner, node, entry, target, mtype, mo, skip):
     if con.type in ('COPY_LOCATION', 'COPY_ROTATION', 'COPY_SCALE'):
         for i, a in enumerate("xyz"):
             setattr(con, "use_" + a, _maya_letter(i) not in skip.get(CHANNELS[mtype], ()))
+        if entry.get("offset") is not None and not entry["targets"]:
+            _apply_offset(owner, con, entry["offset"], skip.get(CHANNELS[mtype], ()))
         return con
     # Child Of: parent (t r), or the one channel group of a point / orient / scale node with Maintain Offset
     groups = CHANNELS[mtype]
@@ -129,6 +140,33 @@ def _add_blender(owner, node, entry, target, mtype, mo, skip):
         con.inverse_matrix = Matrix.Diagonal(Vector([*tw.to_scale(), 1.0])).inverted_safe()
     con.set_inverse_pending = False
     return con
+
+
+def _apply_offset(owner, con, offset, skip=()):
+    """Maya's ``-offset`` of a point / orient node (no Maintain Offset): the owner's own channels hold it and the first
+    Copy Location adds them (``use_offset``: translate = target + offset) / Copy Rotation puts the target's rotation
+    before them (``mix_mode`` BEFORE: the offset turns in the owner's local space, like Maya's)."""
+    if con.type == 'COPY_LOCATION':
+        v = from_maya(offset)
+        for i in range(3):
+            if _maya_letter(i) not in skip:
+                owner.location[i] = v[i]
+        con.use_offset = True
+    elif con.type == 'COPY_ROTATION':
+        import math
+        from mathutils import Euler
+        r = matrix_from_maya(Euler([math.radians(float(x)) for x in offset], 'XYZ').to_matrix().to_4x4()).to_3x3()
+        off = axis_display.rest_offset(owner)
+        if off:
+            r = r @ Matrix.Rotation(off, 3, 'X')
+        if owner.rotation_mode == 'QUATERNION':
+            owner.rotation_quaternion = r.to_quaternion()
+        elif owner.rotation_mode == 'AXIS_ANGLE':
+            ax, ang = r.to_quaternion().to_axis_angle()
+            owner.rotation_axis_angle = (ang, *ax)
+        else:
+            owner.rotation_euler = r.to_euler(owner.rotation_mode, owner.rotation_euler)
+        con.mix_mode = 'BEFORE'
 
 
 def _reweigh(owner, entry):
@@ -280,6 +318,11 @@ def _constrain(mtype, args, kwargs):
                 cname = _con_of_target(owner, entry, t)
                 if cname is not None:
                     entry["targets"][cname]["w"] = float(weight)
+        if offset is not None and mtype in ("pointConstraint", "orientConstraint") and not entry.get("mo"):
+            entry["offset"] = [float(x) for x in offset]
+            first = next(iter(_cons(owner, entry)), None)
+            if first is not None and first.type in ('COPY_LOCATION', 'COPY_ROTATION'):
+                _apply_offset(owner, first, entry["offset"])
         _reweigh(owner, entry)
         reg[node] = entry
         _store(owner, reg)
@@ -307,6 +350,8 @@ def _constrain(mtype, args, kwargs):
                 entry["wu"] = [0.0, 1.0, 0.0]
             elif entry["wut"] not in ("vector", "none"):
                 raise RuntimeError(f"aimConstraint: world up type '{wut}' is not supported in Maya Workflow Kit")
+        if offset is not None and not mo and mtype in ("pointConstraint", "orientConstraint"):
+            entry["offset"] = [float(x) for x in offset]
     else:
         entry = reg[node]
     skip_by = {"t": tuple(set(skip) | set(skip_t)), "r": tuple(set(skip) | set(skip_r)), "s": tuple(skip)}

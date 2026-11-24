@@ -44,6 +44,8 @@ def new_skeleton(context):
     context.view_layer.active_layer_collection.collection.objects.link(ob)
     naming.apply_maya_name(ob, SKELETON_BASE, rename_data=False)
     arm.name = ob.name
+    from .. import axis_display
+    ob.rotation_mode = axis_display.default_rotation_mode()   # Maya xyz (the joints' rotate order reads it)
     if context.active_object is not None and context.active_object.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
     for other in context.selected_objects:

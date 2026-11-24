@@ -9,8 +9,10 @@ Channel Box: with the Y-up display (``axis_display``) every number read or typed
 Blender Z, translateZ = -Blender Y, matrices conjugated by ``YUP``); with Z-up they are Blender's as they are.
 
 Supported: ls, select, move, rotate, scale, setAttr, getAttr, addAttr, xform, polyCube, polySphere, polyCylinder,
-polyPlane, delete, rename, objExists, listRelatives, parent, group, duplicate, spaceLocator (``cmds_dag.py``),
-currentTime, setKeyframe, cutKey, keyframe, playbackOptions (``cmds_anim.py``), file (``cmds_file.py``).
+polyPlane, polyCone, polyTorus, delete, rename, objExists, listRelatives, parent, group, duplicate, spaceLocator (``cmds_dag.py``),
+currentTime, setKeyframe, cutKey, keyframe, playbackOptions (``cmds_anim.py``), file (``cmds_file.py``), polyBevel3,
+polyBevel, polySmooth, polyUnite, polyAutoProjection, polyPlanarProjection (``cmds_poly_ops.py``); camera / locator
+shape attributes in getAttr / setAttr (``cmds_shape_attrs.py``).
 Anything else raises AttributeError.
 """
 
@@ -20,7 +22,7 @@ import math
 import re
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 from .. import axis_display as _axes
 from ..operators import units as _units
@@ -34,7 +36,13 @@ __all__ = ["ls", "select", "move", "rotate", "scale", "setAttr", "getAttr", "add
            "makeIdentity", "parentConstraint", "pointConstraint", "orientConstraint", "scaleConstraint",
            "aimConstraint", "joint", "connectAttr", "disconnectAttr", "isConnected", "listConnections",
            "connectionInfo", "nodeType", "objectType", "attributeQuery", "currentUnit", "sets", "shadingNode",
-           "polyExtrudeFacet", "polyEvaluate", "exactWorldBoundingBox", "listHistory", "camera"]
+           "polyExtrudeFacet", "polyEvaluate", "exactWorldBoundingBox", "listHistory", "camera",
+           # creation (below), cmds_poly_ops.py, cmds_dag_ops.py
+           "polyCone", "polyTorus", "polyPrism", "polyPyramid", "polyPipe", "polyHelix", "polyPlatonic", "polyBevel3",
+           "polyBevel", "polySmooth", "polyUnite", "polyAutoProjection",
+           "polyPlanarProjection", "polyTriangulate", "polyReduce",
+           # cmds_dag_ops.py
+           "ungroup", "instance", "matchTransform", "polyCBoolOp"]
 
 
 def __getattr__(name):
@@ -175,7 +183,7 @@ def shape_type(ob):
     if is_locator(ob):
         return "locator"
     if ob.type == 'LIGHT' and ob.data is not None:
-        return _LIGHT_TYPES.get(ob.data.type, "light")
+        return ob.get("allset_maya_light") or _LIGHT_TYPES.get(ob.data.type, "light")   # ambientLight (cmds_edit_ops)
     return _OBJECT_SHAPE.get(ob.type) if ob.data is not None else None
 
 
@@ -183,7 +191,8 @@ def type_matches(maya_type, kind, ob):
     """Does a DAG item ('T' transform / 'S' shape of ``ob``) count as ``maya_type`` (``ls -type`` / ``listRelatives
     -type``)?"""
     if kind == 'T':
-        return maya_type in ("transform", "dagNode") or (maya_type == "joint" and ob.type == 'ARMATURE')
+        return maya_type in ("transform", "dagNode") or (maya_type == "joint" and ob.type == 'ARMATURE') or \
+            maya_type == ob.get("allset_node_type")       # ikHandle / ikEffector empties (operators/ik_handle.py)
     st = shape_type(ob)
     return st is not None and (maya_type in (st, "shape", "dagNode") or
                                (maya_type == "light" and st.endswith("Light")))
@@ -297,6 +306,19 @@ def _match(pattern):
     return [('S' if _is_shape_name(pattern) else 'T', _object(pattern))]
 
 
+# kit helper objects that are no Maya node: an RP handle's pole target, a 3+ bone RP chain's bone helpers
+# (operators/ik_rp.py)
+INTERNAL_KEYS = ("allset_pole_of", "allset_rp_rot_of")
+
+
+def internal(ob):
+    """Is ``ob`` a kit helper object that Maya has no node for (``ls`` leaves it out)?"""
+    try:
+        return any(k in ob for k in INTERNAL_KEYS)
+    except (TypeError, ReferenceError):
+        return False
+
+
 def ls(*args, **kwargs):
     f = _Flags("ls", kwargs)
     sl = f.get("selection", "sl", False)
@@ -311,7 +333,8 @@ def ls(*args, **kwargs):
     elif sl:
         items = [('T', o) for o in _selection()]
     else:
-        items = [it for o in bpy.context.scene.objects for it in ([('T', o)] + ([('S', o)] if shape_of(o) else []))]
+        items = [it for o in bpy.context.scene.objects if not internal(o)
+                 for it in ([('T', o)] + ([('S', o)] if shape_of(o) else []))]
     if transforms:
         typ = "transform"
     if shapes:
@@ -324,6 +347,14 @@ def ls(*args, **kwargs):
         name = _item_name(k, o, long)
         if name not in out:
             out.append(name)
+    if typ is not None and not args and not sl:
+        # Maya's startup cameras (persp / top / front / side, no Blender object) are transforms and cameras too;
+        # Maya lists them in name order with the scene's
+        types = typ if isinstance(typ, (list, tuple)) else [typ]
+        cams = [("|" if long else "") + c for c in DEFAULT_CAMERAS if bpy.data.objects.get(c) is None]
+        extra = [c for c in cams if "transform" in types] + [c + "Shape" for c in cams if "camera" in types]
+        if extra:
+            out = sorted(out + [c for c in extra if c not in out])
     return out
 
 
@@ -388,6 +419,7 @@ def move(*args, **kwargs):
     f.get("absolute", "a", True)
     f.get("worldSpace", "ws", True)
     os_ = f.get("objectSpace", "os", False)
+    f.get("worldSpaceDistance", "wsd", False)     # along the object's axes in world units (the kit ignores scale)
     f.done()
     values, names = _split_values(args)
     v = from_maya([_to_bu(x) for x in values])
@@ -395,37 +427,88 @@ def move(*args, **kwargs):
         if os_ and relative:      # along the object's own axes (its rotate), in its parent's units
             ob.location = ob.location + ob.rotation_euler.to_matrix() @ v
             continue
-        # Maya ``move -a`` puts the rotate pivot at the point: the kit's pivot is the origin
-        mw = ob.matrix_world.copy()
+        # Maya ``move -a`` sets the world translate (the pivot keeps its offset from it: parity scenario 08, a group
+        # with a centred pivot moved to 0 0 2 reads translate 0 0 2); the kit's world translate leaves out the
+        # pivot offset (``maya_world``)
+        bpy.context.view_layer.update()
+        mw = maya_world(ob)
         mw.translation = mw.translation + v if relative else v
-        ob.matrix_world = mw
+        set_maya_world(ob, mw)
     return None
 
 
+def _about_pivot(ob, pivot, change):
+    """Run ``change()`` (a rotate / scale of ``ob``'s channels) about the world point ``pivot`` (Maya ``-p``, Maya
+    units / axes) instead of the object's own pivot: the turn's offset goes into the pivot offset (Maya: the
+    pivot translate), translate stays. ``pivot`` None: about the object's pivot."""
+    if pivot is None:
+        change()
+        return
+    p = from_maya([_to_bu(float(x)) for x in pivot])
+    bpy.context.view_layer.update()
+    rp = pivot_vector(ob)
+    old = ob.matrix_world.copy()
+    change()
+    bpy.context.view_layer.update()
+    turn = ob.matrix_world.to_3x3() @ old.to_3x3().inverted_safe()
+    o = old.translation
+    shift = (p + turn @ (o - p)) - o
+    ob.delta_location = Vector(ob.delta_location) + _frame(ob).to_3x3().inverted_safe() @ shift
+    ob[PIVOT_PROP] = [*rp, *ob.delta_location]
+    bpy.context.view_layer.update()
+
+
 def rotate(*args, **kwargs):
+    """``rotate x y z [objects]``: absolute (the rotate values) or ``-r`` relative: added to the rotate values, or
+    about the object's own axes (``-os``) / the world's (``-ws``); ``-p`` turns about a world point."""
     f = _Flags("rotate", kwargs)
     relative = f.get("relative", "r", False)
     f.get("absolute", "a", True)
-    f.get("objectSpace", "os", True)
+    os_ = f.get("objectSpace", "os", None)
+    ws = f.get("worldSpace", "ws", False)
+    pivot = f.get("pivot", "p")
     f.done()
+    # -r without a space flag adds to the rotate values (parity 07: zxy, ry 20 + 15 = 35); -os turns about the
+    # object's own axes, -ws about the world's
+    space = "os" if os_ else "ws" if ws else None
     values, names = _split_values(args)
     rad = from_maya([_to_rad(x) for x in values], "ROT")
     for ob in _objects(names):
-        for i in range(3):
-            ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
+        def change(ob=ob):
+            if not relative or space is None:
+                for i in range(3):
+                    ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
+                return
+            mode = ob.rotation_mode if ob.rotation_mode in ROTATE_ORDERS else 'XYZ'
+            turn = Euler(rad, mode).to_matrix()
+            cur = ob.rotation_euler.to_matrix()
+            if space == "ws":
+                bpy.context.view_layer.update()
+                par = _frame(ob).to_3x3().normalized()
+                new = par.inverted_safe() @ turn @ par @ cur
+            else:
+                new = cur @ turn
+            ob.rotation_euler = new.to_euler(mode, ob.rotation_euler)
+        _about_pivot(ob, pivot, lambda ob=ob, change=change: _with_shown_euler(ob, change))
     return None
 
 
 def scale(*args, **kwargs):
+    """``scale x y z [objects]``: absolute or ``-r`` relative (multiplies); ``-p`` scales about a world point."""
     f = _Flags("scale", kwargs)
     relative = f.get("relative", "r", False)
     f.get("absolute", "a", True)
+    f.get("objectSpace", "os", False)
+    f.get("worldSpace", "ws", False)
+    pivot = f.get("pivot", "p")
     f.done()
     values, names = _split_values(args)
     values = from_maya(values, "SCALE")
     for ob in _objects(names):
-        for i in range(3):
-            ob.scale[i] = ob.scale[i] * values[i] if relative else values[i]
+        def change(ob=ob):
+            for i in range(3):
+                ob.scale[i] = ob.scale[i] * values[i] if relative else values[i]
+        _about_pivot(ob, pivot, change)
     return None
 
 
@@ -436,9 +519,60 @@ def _frame(ob):
     return ob.matrix_world @ ob.matrix_basis.inverted_safe()
 
 
+# Maya's rotate pivot in object space, as a command set it: [x, y, z (BU, Blender axes), then the delta_location it
+# went with]. The kit keeps only the pivot's offset in the parent's frame (delta_location = Maya's rotatePivot +
+# rotatePivotTranslate); without this record the pivot is taken as set at the current rotate / scale (the
+# rotatePivotTranslate absorbs any turn), with it a later rotate turns about the pivot like Maya's.
+PIVOT_PROP = "allset_cmds_pivot"
+
+
+def note_pivot(ob):
+    """Record ``ob``'s current pivot as Maya's object-space rotatePivot (a command just set it)."""
+    dl = Vector(ob.delta_location)
+    if dl.length < 1e-9:
+        if PIVOT_PROP in ob:
+            del ob[PIVOT_PROP]
+        return
+    c = ob.matrix_basis.to_3x3().inverted_safe() @ dl
+    ob[PIVOT_PROP] = [*c, *dl]
+
+
+def pivot_vector(ob):
+    """Maya's rotatePivot of ``ob`` in object space (BU, Blender axes)."""
+    rec = ob.get(PIVOT_PROP)
+    dl = Vector(ob.delta_location)
+    if rec is not None and len(rec) == 6 and (Vector(rec[3:]) - dl).length < 1e-7:
+        return Vector(rec[:3])
+    return ob.matrix_basis.to_3x3().inverted_safe() @ dl
+
+
 def maya_local(ob):
-    """Maya's local matrix of ``ob`` (translate / rotate / scale, without the pivot offset)."""
-    return Matrix.Translation(-Vector(ob.delta_location)) @ ob.matrix_basis
+    """Maya's local matrix of ``ob`` (translate / rotate / scale and the pivot's turn; the object's own origin is
+    the pivot, ``pivot_vector``)."""
+    m = ob.matrix_basis @ Matrix.Translation(-pivot_vector(ob))
+    off = _axes.rest_offset(ob)          # a level camera / light: Blender's rest turn is Maya's rotate 0
+    return m @ Matrix.Rotation(-off, 4, 'X') if off else m
+
+
+def _shown_euler(ob):
+    """``ob``'s rotate values in Blender axes without a camera's / light's rest turn (``axis_display.rest_offset``)."""
+    off = _axes.rest_offset(ob)
+    if not off or ob.rotation_mode not in ROTATE_ORDERS:
+        return list(ob.rotation_euler)
+    return _axes.shown_rotation(ob.rotation_euler, ob.rotation_mode, off)
+
+
+def _with_shown_euler(ob, change):
+    """Run ``change()`` on the rotate values without the rest turn, then put the turn back."""
+    off = _axes.rest_offset(ob)
+    if not off or ob.rotation_mode not in ROTATE_ORDERS:
+        change()
+        return
+    ob.rotation_euler = _shown_euler(ob)
+    try:
+        change()
+    finally:
+        ob.rotation_euler = _axes.stored_rotation(ob.rotation_euler, ob.rotation_mode, off, ob.rotation_euler)
 
 
 def maya_world(ob):
@@ -448,7 +582,16 @@ def maya_world(ob):
 def set_maya_world(ob, m):
     """Give ``ob`` the Maya world matrix ``m`` (BU). A local matrix with shear (rotated child of a non-uniformly
     scaled parent) keeps the residual in the parent inverse like ``parenting.set_parent_maya``."""
+    off = _axes.rest_offset(ob)
+    if off:
+        m = m @ Matrix.Rotation(off, 4, 'X')
     dl = Vector(ob.delta_location)
+    rec = ob.get(PIVOT_PROP)
+    pv = pivot_vector(ob) if rec is not None and (Vector(rec[3:]) - dl).length < 1e-7 else None
+
+    def with_pivot(local):
+        # the recorded pivot turns with the object (Maya: rotatePivot fixed, the world pivot follows)
+        return local @ Matrix.Translation(pv) if pv is not None else Matrix.Translation(dl) @ local
     if ob.parent is not None and ob.parent_type == 'OBJECT':
         local = ob.parent.matrix_world.inverted_safe() @ m
         t, q, s = local.decompose()
@@ -456,9 +599,9 @@ def set_maya_world(ob, m):
         residual = local @ trs.inverted_safe()
         exact = all(abs(residual[i][j] - (1.0 if i == j else 0.0)) < 1e-6 for i in range(4) for j in range(4))
         ob.matrix_parent_inverse = Matrix.Identity(4) if exact else residual
-        ob.matrix_basis = Matrix.Translation(dl) @ trs
+        ob.matrix_basis = with_pivot(trs)
     else:
-        ob.matrix_basis = Matrix.Translation(dl) @ (_frame(ob).inverted_safe() @ m)
+        ob.matrix_basis = with_pivot(_frame(ob).inverted_safe() @ m)
 
 
 def _flat_matrix(m):
@@ -503,9 +646,8 @@ def bounding_box(ob):
 
 
 def pivot_object_space(ob):
-    """Maya rotate pivot in object space: the pivot offset through the inverse rotate / scale."""
-    lin = ob.matrix_basis.to_3x3()
-    return [_from_bu(x) for x in to_maya(lin.inverted_safe() @ Vector(ob.delta_location))]
+    """Maya rotate pivot in object space (``pivot_vector``), Maya units and axes."""
+    return [_from_bu(x) for x in to_maya(pivot_vector(ob))]
 
 
 def xform(*args, **kwargs):
@@ -545,19 +687,22 @@ def xform(*args, **kwargs):
             loc = maya_world(ob).translation if ws else ob.location
             return [_from_bu(x) for x in to_maya(loc)]
         if ro:
-            return _euler_deg(ob, maya_world(ob)) if ws else [_from_rad(x) for x in to_maya(ob.rotation_euler, "ROT")]
+            return _euler_deg(ob, maya_world(ob)) if ws else [_from_rad(x) for x in to_maya(_shown_euler(ob), "ROT")]
         if s:
             return to_maya(maya_world(ob).to_scale() if ws else ob.scale, "SCALE")
         if sh:
             return [0.0, 0.0, 0.0]
         raise TypeError("xform -query needs -translation, -rotation, -scale, -matrix, -boundingBox or a pivot flag")
     from ..operators import freeze, pivot
+    bpy.context.view_layer.update()          # matrix_world after earlier channel edits (scale, then -piv)
     for ob in obs:
         if piv is not None:
             p = from_maya([_to_bu(x) for x in piv])
             pivot.match_pivot(ob, p if ws else maya_world(ob) @ p)
+            note_pivot(ob)
         if cp:
             freeze.center_pivot(bpy.context, [ob])
+            note_pivot(ob)
         if m is not None:
             mat = _matrix_from_maya(m)
             if ws:
@@ -575,8 +720,11 @@ def xform(*args, **kwargs):
                 ob.location = ob.location + v if relative else v
         if ro is not None:
             rad = from_maya([_to_rad(x) for x in ro], "ROT")
-            for i in range(3):
-                ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
+
+            def change(ob=ob, rad=rad):
+                for i in range(3):
+                    ob.rotation_euler[i] = ob.rotation_euler[i] + rad[i] if relative else rad[i]
+            _with_shown_euler(ob, change)
         if s is not None:
             sc = from_maya(s, "SCALE")
             for i in range(3):
@@ -754,6 +902,10 @@ def getAttr(attr, **kwargs):
     if name in ("inheritsTransform", "it"):
         return "bool" if typ else True
     if keys is None:
+        from . import cmds_shape_attrs
+        value = cmds_shape_attrs.get(ob, name, typ)       # camera / locator shape attributes
+        if value is not None:
+            return value
         raise ValueError(f"No attribute '{name}' on {ob.name}")
     if typ:
         if len(keys) == 3:
@@ -798,6 +950,9 @@ def setAttr(attr, *values, **kwargs):
         return None
     values = list(_flatten(values))
     if keys is None:
+        from . import cmds_shape_attrs
+        if cmds_shape_attrs.set_(ob, name, values):       # camera / locator shape attributes
+            return None
         raise ValueError(f"No attribute '{name}' on {ob.name}")
     if len(values) != len(keys):
         raise ValueError(f"setAttr {attr}: expected {len(keys)} value(s), got {len(values)}")
@@ -857,19 +1012,48 @@ def addAttr(*args, **kwargs):
 
 # --- creation (Maya naming: pCube1 / pCubeShape1 / polyCube1) ----------------------
 
-# Maya flags (long, short) -> creation node attribute; the bare command's defaults (polyCylinder caps 0, unlike
-# the Create menu's 1)
+# Maya flags (long, short) -> creation node attribute; the bare command's defaults where they differ from the Create
+# menu's (polyCylinder caps 0, unlike the menu's 1; Create UVs: polyCube 3 Normalize Collectively, polyCylinder /
+# polyCone 2 Normalize, polyPlane 1 0..1 both ways; the menu's 4 / 3 / 2 keep the aspect ratio)
+_UV_FLAG = ("createUVs", "cuv")
 _PRIM_FLAGS = {
-    "polyCube": ('CUBE', {}, (("width", "w"), ("height", "h"), ("depth", "d"), ("subdivisionsX", "sx", "subdivisionsWidth"),
-                             ("subdivisionsY", "sy", "subdivisionsHeight"), ("subdivisionsZ", "sz", "subdivisionsDepth"))),
+    "polyCube": ('CUBE', {"createUVs": 3},
+                 (("width", "w"), ("height", "h"), ("depth", "d"), ("subdivisionsX", "sx", "subdivisionsWidth"),
+                  ("subdivisionsY", "sy", "subdivisionsHeight"), ("subdivisionsZ", "sz", "subdivisionsDepth"),
+                  ("subdivisionsWidth", "sw"), ("subdivisionsHeight", "sh"), ("subdivisionsDepth", "sd"),
+                  ("heightBaseline", "hb"), _UV_FLAG)),
     "polySphere": ('SPHERE', {}, (("radius", "r"), ("subdivisionsAxis", "sa"), ("subdivisionsX", "sx", "subdivisionsAxis"),
-                                 ("subdivisionsHeight", "sh"), ("subdivisionsY", "sy", "subdivisionsHeight"))),
-    "polyCylinder": ('CYLINDER', {"subdivisionsCaps": 0},
+                                 ("subdivisionsHeight", "sh"), ("subdivisionsY", "sy", "subdivisionsHeight"),
+                                 ("heightBaseline", "hb"), _UV_FLAG)),
+    "polyCylinder": ('CYLINDER', {"subdivisionsCaps": 0, "createUVs": 2},
                      (("radius", "r"), ("height", "h"), ("subdivisionsAxis", "sa"), ("subdivisionsX", "sx", "subdivisionsAxis"),
                       ("subdivisionsHeight", "sh"), ("subdivisionsY", "sy", "subdivisionsHeight"),
-                      ("subdivisionsCaps", "sc"), ("subdivisionsZ", "sz", "subdivisionsCaps"), ("roundCap", "rcp"))),
-    "polyPlane": ('PLANE', {}, (("width", "w"), ("height", "h"), ("subdivisionsX", "sx", "subdivisionsWidth"),
-                               ("subdivisionsY", "sy", "subdivisionsHeight"))),
+                      ("subdivisionsCaps", "sc"), ("subdivisionsZ", "sz", "subdivisionsCaps"), ("roundCap", "rcp"),
+                      ("heightBaseline", "hb"), _UV_FLAG)),
+    "polyCone": ('CONE', {"createUVs": 2},
+                 (("radius", "r"), ("height", "h"), ("subdivisionsAxis", "sa"), ("subdivisionsX", "sx", "subdivisionsAxis"),
+                  ("subdivisionsHeight", "sh"), ("subdivisionsY", "sy", "subdivisionsHeight"),
+                  ("subdivisionsCap", "sc"), ("subdivisionsZ", "sz", "subdivisionsCap"), ("roundCap", "rcp"),
+                  ("heightBaseline", "hb"), _UV_FLAG)),
+    "polyTorus": ('TORUS', {}, (("radius", "r"), ("sectionRadius", "sr"), ("twist", "tw"), ("subdivisionsAxis", "sa"),
+                                ("subdivisionsX", "sx", "subdivisionsAxis"), ("subdivisionsHeight", "sh"),
+                                ("subdivisionsY", "sy", "subdivisionsHeight"), ("heightBaseline", "hb"), _UV_FLAG)),
+    "polyPlane": ('PLANE', {"createUVs": 1}, (("width", "w"), ("height", "h"), ("subdivisionsX", "sx", "subdivisionsWidth"),
+                               ("subdivisionsY", "sy", "subdivisionsHeight"), ("subdivisionsWidth", "sw"),
+                               ("subdivisionsHeight", "sh"), _UV_FLAG)),
+    "polyPrism": ('PRISM', {}, (("length", "l"), ("sideLength", "w"), ("numberOfSides", "ns"),
+                                ("subdivisionsHeight", "sh"), ("subdivisionsCaps", "sc"), _UV_FLAG)),
+    "polyPyramid": ('PYRAMID', {}, (("sideLength", "w"), ("numberOfSides", "ns"), ("subdivisionsHeight", "sh"),
+                                    ("subdivisionsCaps", "sc"), _UV_FLAG)),
+    "polyPipe": ('PIPE', {}, (("radius", "r"), ("height", "h"), ("thickness", "t"), ("subdivisionsAxis", "sa"),
+                              ("subdivisionsHeight", "sh"), ("subdivisionsCaps", "sc"), ("roundCap", "rcp"),
+                              _UV_FLAG)),
+    "polyHelix": ('HELIX', {}, (("coils", "c"), ("height", "h"), ("width", "w"), ("radius", "r"),
+                                ("subdivisionsAxis", "sa"), ("subdivisionsCoil", "sco"), ("subdivisionsCaps", "sc"),
+                                ("roundCap", "rcp"), ("direction", "d"), _UV_FLAG)),
+    "polyPlatonic": ('PLATONIC', {}, (("primitive", "primitive"), ("subdivisionMode", "subdivisionMode"),
+                                      ("subdivisions", "subdivisions"), ("radius", "r"),
+                                      ("sphericalInflation", "sphericalInflation"), _UV_FLAG)),
 }
 
 
@@ -920,6 +1104,34 @@ def polyPlane(**kwargs):
     return _primitive("polyPlane", kwargs)
 
 
+def polyCone(**kwargs):
+    return _primitive("polyCone", kwargs)
+
+
+def polyPrism(**kwargs):
+    return _primitive("polyPrism", kwargs)
+
+
+def polyPyramid(**kwargs):
+    return _primitive("polyPyramid", kwargs)
+
+
+def polyPipe(**kwargs):
+    return _primitive("polyPipe", kwargs)
+
+
+def polyHelix(**kwargs):
+    return _primitive("polyHelix", kwargs)
+
+
+def polyPlatonic(**kwargs):
+    return _primitive("polyPlatonic", kwargs)
+
+
+def polyTorus(**kwargs):
+    return _primitive("polyTorus", kwargs)
+
+
 # Scene, DAG, animation and file commands live in their own modules (they use the helpers above).
 from .cmds_dag import (delete, rename, objExists, listRelatives, parent, group, duplicate,  # noqa: E402
                        spaceLocator)
@@ -930,6 +1142,52 @@ from .cmds_rig import (makeIdentity, parentConstraint, pointConstraint, orientCo
                        listConnections, connectionInfo)
 from .cmds_misc import (nodeType, objectType, attributeQuery, currentUnit, sets, shadingNode,  # noqa: E402
                         polyExtrudeFacet, polyEvaluate, exactWorldBoundingBox, listHistory, camera)
+from .cmds_poly_ops import (polyBevel3, polyBevel, polySmooth, polyUnite, polyAutoProjection,  # noqa: E402
+                           polyPlanarProjection, polyTriangulate, polyReduce)
+from .cmds_dag_ops import ungroup, instance, matchTransform, polyCBoolOp  # noqa: E402
+# deformers / skin / IK (cmds_deform_ops.py); its aimConstraint adds -worldUpType object
+from .cmds_deform_ops import (skinCluster, skinPercent, copySkinWeights, cluster, percent,  # noqa: E402
+                              nonLinear, lattice, blendShape, ikHandle, poleVectorConstraint, aimConstraint)
+from .cmds_deform_ops import _set_keyframe_wrapper  # noqa: E402
+setKeyframe = _set_keyframe_wrapper(setKeyframe)
+__all__ += ["skinCluster", "skinPercent", "copySkinWeights", "cluster", "percent", "nonLinear", "lattice",
+            "blendShape", "ikHandle", "poleVectorConstraint"]
+# component editing (cmds_poly_ops2.py)
+from . import cmds_poly_ops2 as _poly_ops2  # noqa: E402
+globals().update({_n: getattr(_poly_ops2, _n) for _n in _poly_ops2.__all__})
+__all__ += _poly_ops2.__all__
+# selection: select / ls extensions, polySelect, polyListComponentConversion (cmds_select_ops.py)
+from . import cmds_select_ops as _select_ops  # noqa: E402
+globals().update({_n: getattr(_select_ops, _n) for _n in _select_ops.__all__})
+__all__ += _select_ops.__all__
+# attributes: enum / compound / typed addAttr, listAttr (cmds_attr_ops.py)
+from . import cmds_attr_ops as _attr_ops  # noqa: E402
+globals().update({_n: getattr(_attr_ops, _n) for _n in _attr_ops.__all__})
+__all__ += _attr_ops.__all__
+# namespace / namespaceInfo, align, curve (cmds_edit_ops.py); new nodes go into the current namespace
+from . import cmds_edit_ops as _edit_ops  # noqa: E402
+globals().update({_n: getattr(_edit_ops, _n) for _n in _edit_ops.__all__})
+__all__ += _edit_ops.__all__
+_edit_ops._extend_shim()
+# key / animation commands: keyTangent, copyKey, pasteKey, scaleKey, setInfinity, bakeResults, expression,
+# setDrivenKeyframe (cmds_anim_ops.py)
+from . import cmds_anim_ops as _anim_ops  # noqa: E402
+globals().update({_n: getattr(_anim_ops, _n) for _n in _anim_ops.__all__})
+__all__ += _anim_ops.__all__
+# UV commands, material assignment (sets -forceElement / -renderable, hyperShade -assign) (cmds_uv_ops.py)
+from . import cmds_uv_ops as _uv_ops  # noqa: E402
+globals().update({_n: getattr(_uv_ops, _n) for _n in _uv_ops.__all__})
+__all__ += [_n for _n in _uv_ops.__all__ if _n not in __all__]
+# camera -q / -e, keys on camera shape attributes (cmds_camera_ops.py)
+from . import cmds_camera_ops as _camera_ops  # noqa: E402
+_camera_ops._extend_shim()
+# Maya material attributes, ls -materials, shading group connections (cmds_material_ops.py)
+from . import cmds_material_ops as _material_ops  # noqa: E402
+_material_ops._extend_shim()
+# NURBS primitives, nurbsToPoly, textCurves, bakePartialHistory (cmds_nurbs_ops.py)
+from . import cmds_nurbs_ops as _nurbs_ops  # noqa: E402
+globals().update({_n: getattr(_nurbs_ops, _n) for _n in _nurbs_ops.__all__})
+__all__ += [_n for _n in _nurbs_ops.__all__ if _n not in __all__]
 
 
 def _guarded(fn):

@@ -111,7 +111,7 @@ def test_menu_and_dropdown():
     notices = _m("ui.notices")
     assert menu_map.MAP["Windows/Workspaces"] == ("menu", "ALLSET_MT_maya_workspaces")
     labels = [e[1] for e in ws_mod.FACTORY if e]
-    assert labels[0] == "Maya Classic" and len(labels) == 14
+    assert labels[0] == "Maya Classic" and len(labels) == 15      # Maya 2027 adds Sequencer
     for name, _label in (e for e in ws_mod.FACTORY if e):
         if name not in ws_mod.IN_TEMPLATE:
             assert notices.tooltip(ws_mod.PATH + name, mapped=False), name

@@ -144,13 +144,13 @@ def _bake(context, ob, keep, share=False):
             ob.modifiers[name].show_viewport = show
     old = ob.data
     from . import mesh_maya
-    inputs = [md.object for md in ob.modifiers if md.name not in keep and md.type == 'BOOLEAN'
-              and md.object is not None and md.object.get(mesh_maya.BOOL_INPUT)]
+    inputs = [o for md in ob.modifiers if md.name not in keep for o in [mesh_maya.modifier_input(md)]
+              if o is not None and o.get(mesh_maya.BOOL_INPUT)]
     for md in [m for m in ob.modifiers if m.name not in keep]:
         ob.modifiers.remove(md)
     for operand in inputs:             # Maya: the Boolean's input objects go with its history
         if not mesh_maya.bool_users(operand):
-            mesh_maya.delete_bool_input(operand)
+            mesh_maya.delete_bool_input(operand, shells=True)
     ob.data = mesh  # the evaluated copy has no shape keys: the mix is baked in
     for other in sharers:
         for md in [m for m in other.modifiers if m.name in removed_names]:
@@ -170,6 +170,12 @@ def _bake(context, ob, keep, share=False):
             bpy.data.objects.remove(helper)
 
 
+def bake_bool(context, ob, keep=()):
+    """A polyCBoolOp result baked (made with Construction History off, or its node's Delete History): its inputs go;
+    the modifiers named in ``keep`` stay."""
+    _bake(context, ob, keep=set(keep))
+
+
 def delete_history(context, objects, non_deformer=False, before_only=False, share=False):
     """Bake history on mesh ``objects``. Returns (baked, notes). ``share``: see ``_bake``.
 
@@ -181,7 +187,9 @@ def delete_history(context, objects, non_deformer=False, before_only=False, shar
     deformer (the kit's older rule)."""
     from . import extrude, prim_history
     baked, notes = 0, []
+    from . import mesh_maya
     for ob in objects:
+        mesh_maya.drop_history_inputs(ob)        # polyUnite / polySeparate inputs kept as history
         # #124: the kit's polyExtrudeFace / polyBevel record is a non-deformer
         # history node too — Maya's Delete History (both kinds) removes it from the Channel Box INPUTS
         rec = extrude.park(ob.name)              # kept for Ctrl+Z

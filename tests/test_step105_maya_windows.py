@@ -37,8 +37,8 @@ def test_menu_bars_match_maya_and_are_honest():
         if path.split("/", 1)[0] in MAYA_BARS and (not menu_sets.sub_items(path, it) or path in menu_map.MAP):
             leaves[path] = path in menu_map.MAP
     print("leaves", len(leaves), "mapped", sum(leaves.values()))
-    # Hypershade / Script Editor; Hypershade Create > Materials: one New Material for the 7 Maya surface kinds
-    assert len(leaves) == 357 + 59 - 7 + 1, len(leaves)
+    # Hypershade / Script Editor; Hypershade Create > Materials: Maya's surface shaders, one per Maya type
+    assert len(leaves) == 357 + 59, len(leaves)
     assert not [p for p, m in leaves.items() if not m and notices.greyed_notice(p) is None]
     assert sum(leaves.values()) >= 150
     for name in ("Hypershade", "Script Editor"):
@@ -53,12 +53,17 @@ def test_render_settings_is_blenders_render_tab():
     assert not hasattr(bpy.types.Scene, "allset_rs_size")
 
 
-def test_create_list_one_new_material():
+def test_create_list_maya_materials():
     _clear()
     labels = [label for label, _p in hs.create_items('SURFACE')]
-    assert labels[0] == "New Material", labels
-    for gone in ("Anisotropic", "Blinn", "Lambert", "Phong", "Phong E", "Standard Surface", "OpenPBR Surface"):
-        assert gone not in labels, gone
+    assert "New Material" not in labels, labels
+    kinds = {"Anisotropic": "anisotropic", "Blinn": "blinn", "Lambert": "lambert", "Phong": "phong",
+             "Phong E": "phongE", "Standard Surface": "standardSurface", "OpenPBR Surface": "openPBRSurface"}
+    for label, kind in kinds.items():
+        assert label in labels, label
+        assert menu_map.MAP[f"Hypershade/Create/Materials/{label}"] == ("allset.hs_create", {"kind": kind}), label
+    blinn = material.entry_material("blinn")           # what allset.hs_create makes for Blinn
+    assert material.maya_type(blinn) == "blinn" and blinn.name.startswith("blinn"), blinn.name
     mat = material.new_material()
     name = attribute_editor.material_type(mat)
     assert name == ae_layout.PRINCIPLED_TYPE and name in ae_layout.BY_KIND, name

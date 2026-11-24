@@ -26,6 +26,9 @@ _LAMBERT = ["shadingDependNode", "lambert"]
 CHAINS = {
     "transform": _DAG + ["transform"],
     "joint": _DAG + ["transform", "joint"],
+    "ikHandle": _DAG + ["transform", "ikHandle"],
+    "ikEffector": _DAG + ["transform", "ikEffector"],
+    "clusterHandle": _SHAPE + ["clusterHandle"],
     "mesh": _GEO + ["surfaceShape", "mesh"],
     "nurbsCurve": _GEO + ["curveShape", "nurbsCurve"],
     "nurbsSurface": _GEO + ["surfaceShape", "nurbsSurface"],
@@ -205,7 +208,10 @@ def _type_of(name):
         kind, ob = dag
         if kind == 'S' or component:
             return _shim.shape_type(ob) or "shape"
-        return "joint" if ob.type == 'ARMATURE' else "transform"
+        if ob.type == 'ARMATURE':
+            return "joint"
+        kind = ob.get("allset_node_type")        # ik_handle.NODE_TYPE: ikHandle / ikEffector empties
+        return kind if isinstance(kind, str) and kind else "transform"
     found = _node(node)
     if found is not None:
         return found.type

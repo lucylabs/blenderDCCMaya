@@ -78,7 +78,9 @@ def test_pane_content():
         assert hs.create_items(key), key
     tex = [label for label, _p in hs.create_items('TEX2D')]
     assert tex[:3] == ["Bulge", "Checker", "Cloth"] and "File" in tex
-    assert [label for label, _p in hs.create_items('FAVORITES')] == ["New Material"]
+    assert [label for label, _p in hs.create_items('FAVORITES')] == [
+        "OpenPBR Surface", "Standard Surface", "Lambert", "Blinn", "Phong"]
+    assert menu_map.MAP["Hypershade/Create/Materials/Lambert"] == ("allset.hs_create", {"kind": "lambert"})
     assert menu_map.MAP["Hypershade/Create/2D Textures/Checker"][0] == "allset.hs_node"
     wm.allset_hs_create_cat = 'LIGHTS'
     rec = Rec()

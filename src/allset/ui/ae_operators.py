@@ -97,6 +97,18 @@ class ALLSET_OT_ae_modifier(bpy.types.Operator):
         from ..operators import mesh_maya
         inputs = mesh_maya.bool_inputs(ob) if md.type == 'BOOLEAN' else []
         inputs = [o for o in inputs if o is md.object]
+        base = ob.modifiers.get(mesh_maya.BOOL_BASE) if md.type == 'BOOLEAN' else None
+        if base is not None:
+            # a polyCBoolOp result (polySurface1): the node is its reader of the first input + this Boolean
+            reader = mesh_maya.base_input(base)
+            if reader is not None and reader.get(mesh_maya.BOOL_INPUT):
+                inputs.insert(0, reader)
+            if self.action == 'APPLY':
+                from ..operators import history
+                keep = {m.name for m in ob.modifiers if m.name not in (md.name, base.name)}
+                history.bake_bool(context, ob, keep)
+                return {'FINISHED'}
+            ob.modifiers.remove(base)
         if self.action == 'REMOVE':
             ob.modifiers.remove(md)
             for o in inputs:              # a kit Boolean's hidden input comes back as an ordinary object

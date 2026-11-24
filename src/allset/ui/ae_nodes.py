@@ -23,9 +23,13 @@ def principled(material):
 
 
 def material_type(material):
-    """Tab type of a material: Principled BSDF for a material with one (new materials and those of older kit
-    versions alike), else "material"."""
+    """Tab type of a material: the Maya type it was made as (lambert, standardSurface, rampShader ...;
+    operators/material.TYPES), else Principled BSDF for a material with one, else "material"."""
     if material is not None and principled(material):
+        from ..operators.material import TYPE_PROP
+        recorded = material.get(TYPE_PROP)
+        if isinstance(recorded, str) and recorded in ae_layout.MAYA_MATERIALS:
+            return recorded
         return ae_layout.PRINCIPLED_TYPE
     return "material"
 
@@ -139,6 +143,9 @@ def tabs(ob):
             continue
         from ..operators import type_manip
         if type_manip.is_part(md):       # the type node's own per-character transforms
+            continue
+        from ..operators import mesh_maya
+        if mesh_maya.is_bool_part(md):   # polyCBoolOp's input reader belongs to the polyCBoolOp node
             continue
         name, mtype = modifier_node(ob, md)
         out.append((f"M:{md.name}", name, mtype))

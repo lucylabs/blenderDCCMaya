@@ -191,7 +191,10 @@ def _finish(rows, a, cyclic_u, cyclic_v, name=""):
     w = len(rows[0])
     rows = [flat[i * w:(i + 1) * w] for i in range(len(rows))]
     order = 2 if a.get("degree", 3) == 1 else 4
-    return Patch(name, rows, order, order, cyclic_u, cyclic_v)
+    # built as rows = Maya U (profile / spans), each row along Maya V (around / sections); the Blender surface's u
+    # (along a row) is Maya's U (surfaces_maya.py): transposed
+    rows = [list(col) for col in zip(*rows)]
+    return Patch(name, rows, order, order, cyclic_v, cyclic_u)
 
 
 def nurbs_sphere(a):

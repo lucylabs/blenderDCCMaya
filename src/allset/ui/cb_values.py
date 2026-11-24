@@ -265,6 +265,8 @@ def get_value(ob, key):
     if kind == "CUSTOM":
         return ob[key[len(CUSTOM_PREFIX):]]
     if kind == "VIS":
+        if _eye_hidden(ob):
+            return not ob.hide_get()
         return not (compat.bone_hidden(ob) if is_bone(ob) else ob.hide_viewport)
     sign = channel_sign(key, ob)
     if _non_euler_rot(ob, kind):
@@ -272,6 +274,11 @@ def get_value(ob, key):
         return rotation_display.shown_euler(ob)[idx] * sign
     if kind == "LOC" and is_root_joint(ob):
         return _root_translate_shown(ob)[MAIN_BY_KEY[key][3]]
+    if kind == "ROT" and path == "rotation_euler":
+        from .. import axis_display
+        off = axis_display.rest_offset(ob)
+        if off:     # a camera / light / image plane: Maya's rotate counts from its rest orientation
+            return axis_display.shown_rotation(ob.rotation_euler, ob.rotation_mode, off)[idx] * sign
     return getattr(ob, path)[idx] * sign
 
 
@@ -335,6 +342,8 @@ def set_value(ob, key, value):
             from ..operators import dag
             layer_joints.bump()          # Maya: the joints and objects below a hidden joint are hidden too
             dag.sync()
+        elif _eye_hidden(ob):
+            ob.hide_set(not value)
         else:
             ob.hide_viewport = not value
     elif _non_euler_rot(ob, kind):
@@ -345,8 +354,28 @@ def set_value(ob, key, value):
         t = list(_root_translate_shown(ob))
         t[MAIN_BY_KEY[key][3]] = value
         set_root_translate(ob, axis_display.from_maya(t))
+    elif kind == "ROT" and path == "rotation_euler" and _rest_offset(ob):
+        from .. import axis_display
+        off, mode = _rest_offset(ob), ob.rotation_mode
+        shown = axis_display.shown_rotation(ob.rotation_euler, mode, off)
+        shown[idx] = value * sign
+        ob.rotation_euler = axis_display.stored_rotation(shown, mode, off, ob.rotation_euler)
     else:
         getattr(ob, path)[idx] = value * sign
+
+
+def _eye_hidden(ob):
+    """An IK effector (operators/ik_handle.make_effector) is hidden with the eye, not Disable in Viewports: Blender
+    doesn't evaluate a disabled object, and the effector must follow its joint."""
+    try:
+        return ob.get("allset_node_type") == "ikEffector"
+    except (AttributeError, TypeError):
+        return False
+
+
+def _rest_offset(ob):
+    from .. import axis_display
+    return axis_display.rest_offset(ob)
 
 
 def keyframe(ob, key, keytype='KEYFRAME'):

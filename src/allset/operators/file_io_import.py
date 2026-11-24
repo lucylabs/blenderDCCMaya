@@ -176,7 +176,8 @@ def _key_matrices(ob, frames, mats):
 
 def maya_names(obs, materials, path):
     """Maya's names for what an import made: clashes count up (pCube1.001 -> pCube2), shapes are <transform>Shape
-    (Maya FBX / OBJ / USD files name meshes "Mesh", after the file or after the transform). Materials keep
+    (Maya FBX / OBJ / USD files name meshes "Mesh", after the file or after the transform; cameras and lights too:
+    cameraShape1, pointLightShape1). Materials keep
     Blender's names (Material.001)."""
     stem = os.path.splitext(os.path.basename(path))[0]
     used = {o.name for o in bpy.data.objects}
@@ -185,17 +186,51 @@ def maya_names(obs, materials, path):
             used.discard(ob.name)
             ob.name = maya_free_name(ob.name, used)
             used.add(ob.name)
-    used_data = {d.name for coll in (bpy.data.meshes, bpy.data.curves) for d in coll}
+    used_data = {d.name for coll in (bpy.data.meshes, bpy.data.curves, bpy.data.cameras, bpy.data.lights)
+                 for d in coll}
     for ob in obs:
         data = ob.data
-        if ob.type not in ('MESH', 'CURVE', 'SURFACE') or data is None or data.users != 1:
+        if ob.type not in ('MESH', 'CURVE', 'SURFACE', 'CAMERA', 'LIGHT') or data is None or data.users != 1:
             continue
         base = _SUFFIX.match(data.name).group(1) if _SUFFIX.match(data.name) else data.name
-        if base in (ob.name, "Mesh", stem, "") or _SUFFIX.match(data.name):
-            want = shape_name(ob.name) if base in (ob.name, "Mesh", stem, "") else base
+        # cameras / lights: cameraShape1, pointLightShape1 (readers name them after the object or "Light")
+        generic = (ob.name, "Mesh", stem, "", "Light", "Camera")
+        if base in generic or _SUFFIX.match(data.name):
+            want = shape_name(ob.name) if base in generic else base
             used_data.discard(data.name)
             data.name = want if want not in used_data else maya_free_name(want, used_data)
             used_data.add(data.name)
+
+
+def default_uv_set(obs, names):
+    """Maya's default UV set name map1 for a file's unnamed / default set (OBJ: Blender's "UVMap", Alembic: the
+    "uv" geometry parameter); other set names stay (FBX keeps Maya's names itself)."""
+    for ob in obs:
+        if ob.type != 'MESH' or ob.data is None or ob.data.users != 1:
+            continue
+        layers = ob.data.uv_layers
+        if "map1" in layers:
+            continue
+        first = layers[0] if len(layers) else None
+        if first is not None and first.name in names:
+            first.name = "map1"
+
+
+def obj_names(obs):
+    """Maya's OBJ import names: the object after its ``g`` line with the spaces taken out (``g pCube2 flipGrp`` ->
+    pCube2flipGrp); its shape then follows ``maya_names`` (<transform>Shape)."""
+    used = {o.name for o in bpy.data.objects}
+    for ob in obs:
+        m = _SUFFIX.match(ob.name)
+        base = (m.group(1) if m else ob.name).replace(" ", "")
+        if not base or base == ob.name:
+            continue
+        old = ob.name
+        used.discard(old)
+        ob.name = base if base not in used else maya_free_name(base, used)
+        used.add(ob.name)
+        if ob.data is not None and ob.data.users == 1 and ob.data.name in (old, m.group(1) if m else old):
+            ob.data.name = ob.name        # read as the transform's name: maya_names makes it <name>Shape
 
 
 def _usd_stage_info(path):
@@ -218,9 +253,23 @@ def after_import(context, fmt, path, obs, materials, args):
         for ob in obs:
             if ob.parent is None and _bakeable(ob):
                 bake_conversion(context, [ob], ob.matrix_world.copy())
+        obj_names(obs)
+        default_uv_set(obs, ("UVMap",))
+        # Maya's OBJ writer names each usemtl after the shading group (blueMatSG): the material is blueMat
+        for mat in materials:
+            if mat.name.endswith("SG") and len(mat.name) > 2 and mat.name[:-2] not in bpy.data.materials:
+                mat.name = mat.name[:-2]
     elif fmt == 'ABC':
         # Blender's Alembic reader turns Y up into Z up itself; only the scale stays on the channels
         bake_conversion(context, obs, Matrix.Scale(args.get("scale", 1.0), 4))
+        # Y-up display: Maya's rotate orders, pivots and locators from the file's xform ops (file_io_xform)
+        from . import file_io_xform
+        _done, removed = file_io_xform.abc_apply(context, path, obs, args.get("scale", 1.0))
+        for ob in removed:
+            obs.remove(ob)
+        default_uv_set(obs, ("uv", "UVMap"))
+        # the reader leaves the objects at the cache's last sample until the time changes
+        context.scene.frame_set(context.scene.frame_current)
     elif fmt == 'USD':
         info = _usd_stage_info(path)
         if info is not None:
@@ -234,7 +283,9 @@ def after_import(context, fmt, path, obs, materials, args):
     elif fmt == 'FBX':
         # rigs: Maya's curves / Euler rotations / skeleton without the conversion node (L12)
         # (a rig file is read without bake_space_transform, see execute: the reader would shrink skinned meshes)
-        from . import fbx_rig_import, joints, naming
+        from . import fbx_rig_import, file_io_xform, joints, naming
+        if args.get("bake_space_transform", False):
+            file_io_xform.fbx_shape_deltas(context, path, obs)
         done, conv = set(), None
         for arm in [o for o in obs if o.type == 'ARMATURE']:
             res = fbx_rig_import.fix_armature(context, arm, path)
@@ -245,15 +296,29 @@ def after_import(context, fmt, path, obs, materials, args):
             conv = res["conversion"]
             if arm.name.startswith("Armature"):
                 naming.apply_maya_name(arm, joints.SKELETON_BASE, rename_data=False)
-        if conv is not None and not args.get("bake_space_transform", False):
-            rest = [o for o in obs if o not in done and o.parent not in done]
-            if rest:
-                bake_conversion(context, rest, conv)
+            for ob in res["meshes"]:             # skinned meshes: rotate 0, Maya's rotate order
+                _default_order(ob)
+        rest = [o for o in obs if o not in done and o.parent not in done]
+        # Y-up display: the file's own channels, rotate orders, pivots and curves (file_io_xform)
+        channels = file_io_xform.fbx_apply(context, path, rest)
+        rest = [o for o in rest if o not in channels]
+        if conv is not None and not args.get("bake_space_transform", False) and rest:
+            bake_conversion(context, rest, conv)
         if not done:
             _file_time_slider(context, path, obs)
         for ob in obs:
             normalise_skin_weights(ob)
     maya_names(obs, materials, path)
+
+
+def _default_order(ob):
+    """Maya's default rotate order on ``ob`` (Y-up display: 'XZY'), the same orientation."""
+    from .. import axis_display
+    mode = axis_display.default_rotation_mode()
+    if ob.rotation_mode in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX') and ob.rotation_mode != mode:
+        basis = ob.matrix_basis.copy()
+        ob.rotation_mode = mode
+        ob.matrix_basis = basis
 
 
 def normalise_skin_weights(ob, eps=1e-6):

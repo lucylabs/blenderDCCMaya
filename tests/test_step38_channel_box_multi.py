@@ -171,18 +171,23 @@ def test_rows_follow_the_lead_and_draw():
 def test_ae_material_type_labels_and_sections():
     ob, = _scene(1)
     node = ae_layout.PRINCIPLED_TYPE
-    # a new material and materials of older kit versions (their recorded Maya type) share the Principled tab
-    for old_type in (None, "lambert", "blinn", "standardSurface", "surfaceShader"):
+    # Blender's new material: the Principled tab; a recorded Maya type (Maya Materials, or an older kit version):
+    # that type's Maya tab (Common Material Attributes, Base ...)
+    first = {None: ["Base", "Diffuse"], "lambert": ["Common Material Attributes", "Raytrace Options"],
+             "blinn": ["Common Material Attributes", "Specular Shading"], "standardSurface": ["Base", "Specular"],
+             "surfaceShader": ["Surface Shader Attributes"]}
+    for old_type, want in first.items():
         mat = material.new_material()
         if old_type:
             mat[material.TYPE_PROP] = old_type
-        assert ae.material_type(mat) == node, (old_type, ae.material_type(mat))
+        tab_type = old_type or node
+        assert ae.material_type(mat) == tab_type, (old_type, ae.material_type(mat))
         ob.data.materials.clear()
         ob.data.materials.append(mat)
         tab = next(t for t in ae.tabs(ob) if t[0] == "MAT:0")
-        assert tab[2] == node, tab
+        assert tab[2] == tab_type, tab
         sections, name = ae.sections_for(ob, "MAT:0")
-        assert name == node and [s.name for s in sections][:2] == ["Base", "Diffuse"], [s.name for s in sections]
+        assert name == tab_type and [s.name for s in sections][:2] == want, [s.name for s in sections]
     assert ae_layout.PRINCIPLED[0].open and not ae_layout.PRINCIPLED[1].open
     plain = bpy.data.materials.new("noNodes")
     # Blender 5.x: every new material has a Principled node tree

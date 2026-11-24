@@ -13,9 +13,13 @@ import bmesh
 import bpy
 
 from .. import results
+from . import history_note
+from .history_note import ALLSET_OT_noted, ALLSET_OT_delete_edge_vertex  # noqa: F401
 # the split-out commands, also read through this module by other operators and the tests
 from .poly_connect import CONNECT_WARNING, ALLSET_OT_connect, connect, connect_items  # noqa: F401
 from .poly_smooth import SMOOTH, ALLSET_OT_smooth, ALLSET_OT_smooth_edit, smooth, smooth_targets  # noqa: F401
+from .poly_triangulate import TRIANGULATE, ALLSET_OT_triangulate, triangulate  # noqa: F401
+from .poly_reduce import ALLSET_OT_reduce  # noqa: F401
 from .poly_average import AVERAGE, ALLSET_OT_average_vertices, ALLSET_OT_average_vertices_edit, average  # noqa: F401
 from .poly_symmetrize import (SYMMETRIZE_NO_COMPONENTS, SYMMETRIZE_PROMPT, ALLSET_OT_symmetrize,  # noqa: F401
                               mirror_plane, pick_edge, symmetrize, topo_mirror)
@@ -238,6 +242,7 @@ def circularize_loops(bm, mode, normal_offset=0.0, radial_offset=0.0, twist=0.0,
     return done + len(loops)
 
 
+@history_note.node("polyCircularize")
 class ALLSET_OT_circularize(bpy.types.Operator):
     """Arrange the selected loop of components evenly on a circle (Maya Edit Mesh > Circularize)"""
     bl_idname = "allset.circularize"
@@ -376,8 +381,11 @@ def merge(bm, verts, threshold, always_two=True):
         for v in vs:
             if v is not t:
                 targetmap[v] = t
+    from . import maya_ids
+    snap = maya_ids.Snapshot(bm)
     before = len(bm.verts)
     bmesh.ops.weld_verts(bm, targetmap=targetmap)
+    maya_ids.merge_renumber(bm, snap, alias=targetmap, keep_faces=True)   # Maya: what is left keeps its order
     return before - len(bm.verts)
 
 
@@ -397,6 +405,7 @@ def _merge_values():
     return v.get("threshold", MERGE_THRESHOLD), v.get("always_two", True)
 
 
+@history_note.node("polyMergeVert")
 class ALLSET_OT_merge(bpy.types.Operator):
     """Merge the selected vertices closer than the threshold to their centre; two vertices always merge
     (Maya Edit Mesh > Merge)"""
@@ -430,4 +439,5 @@ class ALLSET_OT_merge(bpy.types.Operator):
 
 
 classes = (ALLSET_OT_circularize, ALLSET_OT_connect, ALLSET_OT_make_hole, ALLSET_OT_merge, ALLSET_OT_smooth,
-           ALLSET_OT_smooth_edit, ALLSET_OT_symmetrize, ALLSET_OT_average_vertices, ALLSET_OT_average_vertices_edit)
+           ALLSET_OT_smooth_edit, ALLSET_OT_symmetrize, ALLSET_OT_average_vertices, ALLSET_OT_average_vertices_edit,
+           ALLSET_OT_triangulate, ALLSET_OT_reduce, ALLSET_OT_noted, ALLSET_OT_delete_edge_vertex)

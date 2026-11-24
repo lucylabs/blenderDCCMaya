@@ -108,7 +108,8 @@ def copy_subtree(root, instance=False, inputs=PLAIN):
             coll.objects.link(new)
         if ob is not root:
             new.parent = new_of[ob.parent]   # matrix_parent_inverse copied with the object
-        naming.apply_maya_name(new, naming.base_name(ob.name), rename_data=not instance)
+        naming.apply_maya_name(new, naming.base_name(ob.name), rename_data=not instance,
+                               width=naming.number_width(ob.name))
         new_of[ob] = new
     if not instance:
         copies = list(new_of.values())          # parents first

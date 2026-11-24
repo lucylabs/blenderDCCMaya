@@ -302,11 +302,65 @@ def world_scale(ob):
     return s if s > ZERO else 1.0
 
 
+def world_stretch(ob):
+    """The stretch S of ``ob``'s world matrix M = R S (S symmetric positive definite): world lengths and angles
+    without the rotation / mirror. None when it is (near) the identity or flat."""
+    if ob is None or not hasattr(ob, "matrix_world"):
+        return None
+    import numpy as np
+    from mathutils import Matrix
+    m = np.array(ob.matrix_world.to_3x3(), dtype=np.float64)
+    vals, vecs = np.linalg.eigh(m.T @ m)
+    if vals.min() <= ZERO * ZERO:
+        return None
+    s = (vecs * np.sqrt(vals)) @ vecs.T
+    if np.allclose(s, np.eye(3), rtol=0.0, atol=1e-9):
+        return None
+    return Matrix(s.tolist())
+
+
+def _in_world(bm, stretch, run):
+    """``run()`` on ``bm`` stretched to world lengths (#532: with World Space Maya measures Fraction and Offset on
+    the scaled object: a (4, 1, 1) cube's top edges bevel 0.25 wide in the world, not 0.25 x 4 along X), then back;
+    a vertex the bevel didn't move gets its exact old position back. Returns ``run()``'s vertices."""
+    lay = bm.verts.layers.int.new(".allset_bevel_world")
+    old = []
+    for i, v in enumerate(bm.verts):
+        v[lay] = i + 1
+        old.append(v.co.copy())
+    bmesh.ops.transform(bm, matrix=stretch.to_4x4(), verts=list(bm.verts))
+    placed = [v.co.copy() for v in bm.verts]
+    made = []
+    try:
+        made = run()
+    finally:
+        lay = bm.verts.layers.int.get(".allset_bevel_world")
+        kept = []
+        if lay is not None:
+            for v in bm.verts:
+                i = v[lay] - 1
+                if 0 <= i < len(old) and v.co == placed[i]:
+                    kept.append((v, old[i]))
+        bmesh.ops.transform(bm, matrix=stretch.inverted().to_4x4(), verts=list(bm.verts))
+        for v, co in kept:
+            v.co = co
+        bm.verts.index_update()
+        made_ids = [v.index for v in made if v.is_valid]
+        if lay is not None:
+            bm.verts.layers.int.remove(lay)
+        bm.verts.ensure_lookup_table()
+        made = [bm.verts[i] for i in made_ids]
+    return made
+
+
 def _build(bm, params, unit, ob=None):
     params = dict(params)
-    if params.pop("world_space", False) and not params.get("offset_as_fraction", True):
-        unit = unit / world_scale(ob)
-    made = bevel_edges(bm, [e for e in bm.edges if e.select], unit=unit, **params)
+    stretch = world_stretch(ob) if params.pop("world_space", False) else None
+    edges = [e for e in bm.edges if e.select]
+    if stretch is None:
+        made = bevel_edges(bm, edges, unit=unit, **params)
+    else:
+        made = _in_world(bm, stretch, lambda: bevel_edges(bm, [e for e in bm.edges if e.select], unit=unit, **params))
     if made and getattr(ob, "type", None) == 'MESH' and _soft(bm):
         from . import display
         display.ensure_maya_normals(ob)      # Maya's smooth normals on the soft edges the bevel made

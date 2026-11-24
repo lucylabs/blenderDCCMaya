@@ -131,6 +131,8 @@ def test_object_mode_bevel_lists_poly_bevel_newest_first_and_stays_editable():
 
 
 def test_record_hides_when_the_mesh_changes_in_object_mode():
+    """Maya keeps polyBevel1 in the history after a later edit (a tweak); the kit lists it read-only (a rebuild
+    would lose the edit): no longer editable, still named, above polyCube1."""
     _fresh()
     ob = _cube()
     assert bpy.ops.allset.menu_item(item="Edit Mesh/Bevel") == {'FINISHED'}
@@ -138,7 +140,10 @@ def test_record_hides_when_the_mesh_changes_in_object_mode():
     ob.data.vertices[0].co.x += 0.5               # another edit: no longer the node's result (kit history rule)
     ob.data.update()
     assert in_view.cb_record(bpy.context, ob) is None
-    assert "polyBevel1" not in _draw().nodes()
+    nodes = _draw().nodes()
+    assert "polyBevel1" in nodes, nodes
+    rmb_nodes = import_module(kit.MODULE + ".marking.rmb_nodes")
+    assert [n[0] for n in rmb_nodes.input_nodes(ob)][:1] == ["polyBevel1"]
     assert _hist().segments_text == ""
 
 

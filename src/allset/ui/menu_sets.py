@@ -141,20 +141,29 @@ class ALLSET_MT_ui_elements(bpy.types.Menu):
 
     def draw(self, context):
         from .. import preferences
+        from .shelf import shelf_row_area, strip_area
+        from .toolbox_layouts import toolbox_shown
         prefs = preferences.get(context)
         layout = self.layout
-        layout.prop(prefs, "maya_top_bar")
-        layout.prop(prefs, "maya_panel_menus")
+        path = "Windows/UI Elements/"
+        # Maya 2027's items in its order (ui/menu_data.py); the ones Blender has no part for are greyed with a notice
         layout.prop(prefs, "show_status_line")
-        from .shelf import shelf_row_area, strip_area
         draw_safe.op(layout, "allset.shelf_strip_toggle", text="Shelf",
                      icon='CHECKBOX_HLT' if strip_area(context.screen) or shelf_row_area(context.screen)
                      else 'CHECKBOX_DEHLT')
+        for label in ("Time Slider", "Cut Slider", "Range Slider"):
+            draw_item(layout, path + label, label)
         layout.prop(prefs, "show_command_line")
         layout.prop(prefs, "show_help_line")
-        from .toolbox_layouts import toolbox_shown
         draw_safe.op(layout, "allset.toolbox_toggle", text="Tool Box",
                      icon='CHECKBOX_HLT' if toolbox_shown(context.screen) else 'CHECKBOX_DEHLT')
+        layout.separator()
+        for label in ("Hide All UI Elements", "Show All UI Elements", "Restore UI Elements"):
+            draw_item(layout, path + label, label)
+        # the kit's own: Maya menu bar in the top bar, Maya panel menus in the 3D View headers
+        layout.separator()
+        layout.prop(prefs, "maya_top_bar")
+        layout.prop(prefs, "maya_panel_menus")
 
 
 class ALLSET_MT_menu_bar(bpy.types.Menu):

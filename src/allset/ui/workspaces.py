@@ -21,7 +21,7 @@ from .. import i18n
 FACTORY = (("General", "Maya Classic"), None, ("Modeling - Standard", "Modeling - Standard"),
            ("Modeling - Expert", "Modeling - Expert"), ("Sculpting", "Sculpting"), ("Pose Sculpting", "Pose Sculpting"),
            ("UV Editing", "UV Editing"), ("XGen", "XGen"), ("XGen - Interactive Groom", "XGen - Interactive Groom"),
-           None, ("Rigging", "Rigging"), ("Animation", "Animation"), None,
+           None, ("Rigging", "Rigging"), ("Animation", "Animation"), ("Sequencer", "Sequencer"), None,
            ("Rendering - Standard", "Rendering - Standard"), ("Rendering - Expert", "Rendering - Expert"), None,
            ("MASH", "MASH"), ("Motion Graphics", "Motion Graphics"))
 # the ones the template carries (= tools/make_startup.MAYA_WORKSPACES, checked by tests/test_step160_workspaces.py)
@@ -37,6 +37,8 @@ NOTICES = {
                                         "mode, not XGen."),
     PATH + "Rendering - Expert": ("Rendering - Standard", "The kit carries Rendering - Standard; Blender's Render "
                                   "properties and Shader Editor are its editors."),
+    PATH + "Sequencer": ("Video Editing", "Maya 2027's Sequencer layout: Blender edits shots in the Video "
+                              "Sequencer (File > New > Video Editing, or any area's editor type)."),
     PATH + "MASH": ("Geometry Nodes", "Blender has no MASH: instancing networks are Geometry Nodes."),
     PATH + "Motion Graphics": ("Geometry Nodes", "Blender has no MASH: instancing networks are Geometry Nodes."),
     PATH + "Import Workspace Files...": ("File > Append", "Blender brings workspaces from other files with File > "

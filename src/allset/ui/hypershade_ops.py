@@ -124,15 +124,20 @@ class ALLSET_OT_hs_item(bpy.types.Operator):
 
 
 class ALLSET_OT_hs_create(bpy.types.Operator):
-    """Create a new material (Blender's Principled BSDF) without assigning it (Maya Hypershade Create)"""
+    """Create a material of this Maya type (Standard Surface when none is given) without assigning it (Maya
+    Hypershade Create)"""
     bl_idname = "allset.hs_create"
-    bl_label = "New Material"
+    bl_label = "Create Material"
     bl_options = {'REGISTER', 'UNDO'}
 
-    kind: StringProperty(name="Type", options={'HIDDEN', 'SKIP_SAVE'})   # of an older call: ignored
+    # Maya type ("lambert", "rampShader" ...; older kit keys like 'LAMBERT' too), empty = Standard Surface
+    kind: StringProperty(name="Type", options={'HIDDEN', 'SKIP_SAVE'})
 
     def execute(self, context):
-        mat = material_ops.new_material()
+        mat = material_ops.entry_material(self.kind)
+        if mat is None:
+            self.report({'WARNING'}, f"Unknown material type: {self.kind}")
+            return {'CANCELLED'}
         mat.use_fake_user = True    # no user yet: Blender would drop it on save, Maya keeps it
         show(context, mat, context.space_data)
         context.window_manager.allset_hs_tab = 'MATERIALS'
@@ -153,7 +158,7 @@ class ALLSET_OT_hs_node(bpy.types.Operator):
     def execute(self, context):
         mat = current(context)
         if mat is None:
-            mat = material_ops.new_material()
+            mat = material_ops.entry_material("lambert")      # Maya's lambert-based default network
             mat.use_fake_user = True
         compat.ensure_material_nodes(mat)
         tree = mat.node_tree
@@ -197,13 +202,18 @@ class ALLSET_OT_hs_edit(bpy.types.Operator):
         if act in {"DELETE", "SELECT_OBJECTS", "DUPLICATE"} and cur is None:
             self.report({'WARNING'}, "No material selected in the Hypershade")
             return {'CANCELLED'}
+        if act == "DELETE" and cur.get(material_ops.DEFAULT_PROP):
+            # Maya: the default materials (lambert1, standardSurface1, openPBRSurface1) can't be deleted
+            self.report({'WARNING'}, f"{cur.name} is a default material and can't be deleted")
+            return {'CANCELLED'}
         if act == "DELETE":
             release_editors([cur])
             bpy.data.materials.remove(cur)
             context.window_manager.allset_hs_material = ""
         elif act in {"DELETE_UNUSED", "DELETE_MATERIALS"}:
             assigned = assigned_materials() if act == "DELETE_UNUSED" else set()
-            doomed = [m for m in materials() if m not in assigned]
+            # Maya keeps its default materials (lambert1, standardSurface1, openPBRSurface1)
+            doomed = [m for m in materials() if m not in assigned and not m.get(material_ops.DEFAULT_PROP)]
             release_editors(doomed)
             if context.window_manager.allset_hs_material in {m.name for m in doomed}:
                 context.window_manager.allset_hs_material = ""

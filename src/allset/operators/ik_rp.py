@@ -221,6 +221,115 @@ def _maya_unit(context=None):
     return units.maya_unit(scene) if scene is not None else 1.0
 
 
+def _new_helper(context, arm, bones, handle, offset):
+    """The handle's hidden pole helper empty at the start joint + ``offset`` (world), the IK pole target."""
+    k = _maya_unit(context)
+    helper = bpy.data.objects.new(f"{handle.name}Pole", None)
+    for col in handle.users_collection or (context.scene.collection,):
+        col.objects.link(helper)
+        break
+    helper.empty_display_type = 'SPHERE'
+    helper.empty_display_size = 0.2 * k
+    helper.hide_viewport = True
+    helper.hide_select = True
+    helper.hide_render = True
+    helper[OWNER] = handle.name
+    # parented to the start joint's parent (bone, or the skeleton object): the helper follows the skeleton without a
+    # dependency on the IK chain itself (a Copy Location of the start joint made a cycle — the IK reads the helper —
+    # and the GUI evaluated the pole stale)
+    helper.parent = arm
+    if bones[0].parent is not None:
+        helper.parent_type = 'BONE'
+        helper.parent_bone = bones[0].parent.name
+    helper.matrix_world = Matrix.Translation(arm.matrix_world @ bones[0].head + offset)
+    handle[HELPER] = helper
+    return helper
+
+
+def _aim_pole(context, arm, bones, con, helper, pv):
+    """Pole target + Blender's pole angle for Maya's plane (the rest bend; a straight rest chain: ``pv``), and a
+    starting bend for a straight chain. Returns True when the rest chain is straight."""
+    inv = (arm.matrix_world @ bones[0].matrix @ bones[0].bone.matrix_local.inverted()).to_3x3().inverted()
+    bend, straight = _rest_bend(bones, inv @ pv)
+    con.pole_target = helper
+    con.pole_angle = pole_angle(arm, bones, bend)
+    return bend, straight
+
+
+# --- ikSCsolver ------------------------------------------------------------------------------------------------
+# Maya's single-chain solver puts the end joint on the handle and turns the chain about the start -> handle line so
+# that the chain end's frame (the effector, on the end joint's parent) comes closest to the handle's rotation (the
+# handle starts turned like that joint). On a 2-bone chain the kit does that in closed form and places the pole
+# helper on the elbow side it gives; Blender's IK (position only) then solves the chain in that plane. Longer SC
+# chains keep Blender's IK with the handle's rotation (``use_rotation``).
+
+SC_FRAME = "allset_sc_frame"     # handle: the chain end's frame in the handle's axes (9 floats, rows)
+
+
+def _sc_frame(start, mid, end, normal=None):
+    """Frame (3x3, columns X Y Z) of a 2-bone chain's end bone: X = mid -> end, Z = the chain plane's normal."""
+    x = end - mid
+    z = (mid - start).cross(x)
+    if z.length < 1e-9 * max(x.length_squared, 1e-12):
+        z = normal if normal is not None else Vector((0.0, 0.0, 1.0))
+        z = z - x * (z.dot(x) / max(x.length_squared, 1e-24))
+    x, z = x.normalized(), z.normalized()
+    return Matrix((x, z.cross(x), z)).transposed()
+
+
+def _sc_lengths(arm, bones):
+    mw = arm.matrix_world
+    return ((mw @ bones[0].tail - mw @ bones[0].head).length, (mw @ bones[1].tail - mw @ bones[1].head).length)
+
+
+def sc_pole_offset(handle, arm, bones):
+    """World offset (start joint -> pole) of an SC handle's chain: the elbow side whose end frame best matches the
+    handle's rotation (maximum trace of R_end · H^T over the turn about the start -> handle line)."""
+    q = handle.get(SC_FRAME)
+    j1 = arm.matrix_world @ bones[0].head
+    l1, l2 = _sc_lengths(arm, bones)
+    u = handle.matrix_world.translation - j1
+    if q is None or len(q) != 9 or u.length < 1e-9 or l1 < 1e-9 or l2 < 1e-9:
+        return None
+    t = u.normalized()
+    lo, hi = abs(l1 - l2), l1 + l2
+    eps = 1e-6 * hi
+    dist = min(max(u.length, lo + eps), hi - eps)
+    ca = (dist * dist + l1 * l1 - l2 * l2) / (2.0 * dist * l1)
+    ca = min(max(ca, -1.0), 1.0)
+    sa = math.sqrt(max(0.0, 1.0 - ca * ca))
+    e0 = t.orthogonal().normalized()
+    mid = j1 + (t * ca + e0 * sa) * l1
+    fb = _sc_frame(j1, mid, j1 + t * dist, t.cross(e0))
+    h = handle.matrix_world.to_3x3().normalized() @ Matrix((q[0:3], q[3:6], q[6:9]))
+    m = fb @ h.transposed()
+    tr = m[0][0] + m[1][1] + m[2][2]
+    a = tr - t.dot(m @ t)
+    b = (-t.z * m[1][0] + t.y * m[2][0] + t.z * m[0][1] - t.x * m[2][1] - t.y * m[0][2] + t.x * m[1][2])
+    phi = math.atan2(b, a)
+    return (Quaternion(t, phi) @ e0) * l1
+
+
+def setup_sc(context, arm, ik_bone, con, handle):
+    """Maya SC handle on a 2-bone chain: the end frame in the handle's axes and the hidden pole helper."""
+    from .ik_fk import chain
+    bones = chain(ik_bone, con)
+    if len(bones) != 2:
+        return None
+    context.view_layer.update()
+    pts = chain_points(arm, bones, preferred=False)
+    pv = default_pole_vector(pts, 1.0, _start_frame(arm, bones[0]))
+    f0 = _sc_frame(pts[0], pts[1], pts[2], (pts[2] - pts[0]).cross(pv))
+    q = handle.matrix_world.to_3x3().normalized().inverted() @ f0
+    handle[SC_FRAME] = [v for row in q for v in row]
+    helper = _new_helper(context, arm, bones, handle, pv)
+    _bend, straight = _aim_pole(context, arm, bones, con, helper, pv)
+    if straight:
+        _prebend(arm, bones, _bend)
+    update_handle(handle)
+    return helper
+
+
 def setup(context, arm, ik_bone, con, handle, display_scale=1.0):
     """Maya RP handle: default pole vector + Twist channels on ``handle``, the hidden pole helper, pole_angle, and a
     starting bend for a straight chain. Returns the helper."""
@@ -239,30 +348,8 @@ def setup(context, arm, ik_bone, con, handle, display_scale=1.0):
         handle.id_properties_ui(name).update(default=0.0)
     handle[TWIST] = 0.0
     handle.id_properties_ui(TWIST).update(default=0.0, subtype='NONE')
-    helper = bpy.data.objects.new(f"{handle.name}Pole", None)
-    for col in handle.users_collection or (context.scene.collection,):
-        col.objects.link(helper)
-        break
-    helper.empty_display_type = 'SPHERE'
-    helper.empty_display_size = 0.2 * k
-    helper.hide_viewport = True
-    helper.hide_select = True
-    helper.hide_render = True
-    helper[OWNER] = handle.name
-    # parented to the start joint's parent (bone, or the skeleton object): the helper follows the skeleton without a
-    # dependency on the IK chain itself (a Copy Location of the start joint made a cycle — the IK reads the helper —
-    # and the GUI evaluated the pole stale)
-    helper.parent = arm
-    if bones[0].parent is not None:
-        helper.parent_type = 'BONE'
-        helper.parent_bone = bones[0].parent.name
-    helper.matrix_world = Matrix.Translation(arm.matrix_world @ bones[0].head + pv)
-    handle[HELPER] = helper
-    # Blender's pole angle for Maya's plane (the rest bend; a straight rest chain: the pole direction)
-    inv = (arm.matrix_world @ bones[0].matrix @ bones[0].bone.matrix_local.inverted()).to_3x3().inverted()
-    bend, straight = _rest_bend(bones, inv @ pv)
-    con.pole_target = helper
-    con.pole_angle = pole_angle(arm, bones, bend)
+    helper = _new_helper(context, arm, bones, handle, pv)
+    bend, straight = _aim_pole(context, arm, bones, con, helper, pv)
     if straight and (len(bones) == 2 or (_has_preferred(bones) and multi_chain(handle) is None)):
         # Maya: a straight 3+ joint chain without preferred angles stays straight
         _prebend(arm, bones, bend)
@@ -294,6 +381,18 @@ def update_handle(handle, depsgraph=None):
     arm, root = found
     k = _maya_unit()
     root_w = arm.matrix_world @ root.head
+    if SC_FRAME in handle.keys():
+        from .skin import ik_constraints_on
+        from .ik_fk import chain
+        bones = [chain(pb, con) for _a, pb, con in ik_constraints_on(handle)][0]
+        off = sc_pole_offset(handle, arm, bones) if len(bones) == 2 else None
+        if off is None:
+            return False
+        want = root_w + off
+        if (helper.matrix_world.translation - want).length > 1e-7 * max(k, 1e-6):
+            helper.matrix_world = Matrix.Translation(want)
+            return True
+        return False
     target = handle.get(POLE_OBJECT)
     if isinstance(target, bpy.types.Object):
         pv_m = to_maya(target.matrix_world.translation - root_w) / k
@@ -330,6 +429,8 @@ def follow_turn(handle, root_w, normal_local, start_rot, goal):
     world rotation (3x3), ``goal`` = where the handle goes. Returns True when the pole vector changed."""
     if HELPER not in handle.keys() or isinstance(handle.get(POLE_OBJECT), bpy.types.Object):
         return False                # a Pole Vector constraint drives the pole vector
+    if SC_FRAME in handle.keys():
+        return False                # SC handle: its rotation sets the plane
     u = goal - root_w
     if u.length < 1e-9:
         return False
@@ -427,15 +528,17 @@ def set_pole_object(handle, target):
 
 
 def helpers_of(objs):
-    """Pole helpers of the handles in ``objs`` (they go with their handle on Delete)."""
+    """Pole helpers and effectors (ik_handle.make_effector) of the handles in ``objs`` (they go with their handle on
+    Delete, like Maya's effector)."""
     out = []
     for ob in objs:
-        try:
-            h = ob.get(HELPER)
-        except ReferenceError:
-            continue
-        if isinstance(h, bpy.types.Object) and h not in objs:
-            out.append(h)
+        for key in (HELPER, "allset_ik_effector"):
+            try:
+                h = ob.get(key)
+            except ReferenceError:
+                break
+            if isinstance(h, bpy.types.Object) and h not in objs and h not in out:
+                out.append(h)
     return out
 
 

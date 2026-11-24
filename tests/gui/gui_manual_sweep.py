@@ -155,7 +155,8 @@ def m63_5_combine():
 
 @step
 def m63_5_combined():
-    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    # with history the inputs stay hidden under pCube1 / pSphere1 (Maya's transform1 / transform2)
+    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.visible_get()]
     ob = meshes[0] if len(meshes) == 1 else None
     check(f"[M63-5] Combine: one mesh pCube2 ({[o.name for o in meshes]})", ob is not None and ob.name == "pCube2")
     if ob is None:
@@ -170,7 +171,7 @@ def m63_5_combined():
 @step
 def m63_5_separated():
     group = bpy.data.objects.get("pCube2")
-    kids = sorted(o.name for o in group.children) if group else []
+    kids = sorted(o.name for o in group.children if o.visible_get()) if group else []   # transform3: hidden input
     check(f"[M63-5] Separate: pCube2 group with polySurface1 / polySurface2 ({group and group.type}, {kids})",
           group is not None and group.type == 'EMPTY' and kids == ["polySurface1", "polySurface2"])
     check("[M63-5] Separate: pieces at Translate 0",

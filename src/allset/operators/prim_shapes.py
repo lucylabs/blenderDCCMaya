@@ -43,7 +43,8 @@ def build(node_type, attrs):
     a = {**defaults(node_type), **attrs}
     a = {k: clamp(node_type, k, v) for k, v in a.items() if any(s[0] == k for s in NODES[node_type])}
     if node_type in POLY:
-        return POLY[node_type](a)
+        from . import prim_uv_modes      # the bare commands' Create UVs choices (polyCube 3, polyCylinder 2 ...)
+        return prim_uv_modes.apply(node_type, a, POLY[node_type](a))
     return NURBS_BUILD[node_type](a)
 
 

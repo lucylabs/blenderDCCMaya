@@ -166,7 +166,10 @@ def poly_sphere(a):
         j = (i + 1) % sx
         faces.append([last + i, last + j, top])
         uvs.append([(i / sx, (sy - 1) / sy), ((i + 1) / sx, (sy - 1) / sy), ((i + 0.5) / sx, 1.0)])
-    return Mesh(_orient(_shifted(verts, _baseline(a, r)), a), faces, uvs, _soft_by_angle(verts, faces))
+    # polySphere's edge ids follow polyCylinder's rule: the rings, then ring to ring, then the bottom pole's spokes
+    # (pole first) and the top pole's (pole last)
+    return Mesh(_orient(_shifted(verts, _baseline(a, r)), a), faces, uvs, _soft_by_angle(verts, faces),
+                _cylinder_edges(sy - 1, sx, (bottom, top)))
 
 
 def _cap(verts, faces, uvs, rim, centre_y, sc, r, top, uv_c, uv_r, dome=0.0, centre_dv=0.0):
@@ -382,7 +385,12 @@ def poly_cone(a):
         uvs.append([side_uv(i, sy - 1), side_uv(i + 1, sy - 1), (0.5, 1.0)])
     hard = set() if dome else {frozenset((i, (i + 1) % sx)) for i in range(sx)}
     hard |= {frozenset((last + i, apex)) for i in range(sx)}   # Maya keeps the apex edges hard
-    return Mesh(_orient(_shifted(verts, _baseline(a, h / 2)), a), faces, uvs, hard)
+    # polyCone's edge ids (n-gon base): the rings, ring to ring, then the apex spokes (polyCylinder's rule); with cap
+    # rings the face-order numbering stays
+    edges = None
+    if not sc:
+        edges = _cylinder_edges(sy, sx, None) + [(last + i, apex) for i in range(sx)]
+    return Mesh(_orient(_shifted(verts, _baseline(a, h / 2)), a), faces, uvs, hard, edges)
 
 
 def poly_torus(a):
@@ -400,7 +408,10 @@ def poly_torus(a):
             faces.append([j * sx + k, j * sx + i, jn * sx + i, jn * sx + k])
             uvs.append([((i + 1) / sx, 1 - j / sy), (i / sx, 1 - j / sy), (i / sx, 1 - (j + 1) / sy),
                         ((i + 1) / sx, 1 - (j + 1) / sy)])
-    return Mesh(_orient(_shifted(verts, _baseline(a, sr)), a), faces, uvs, _soft_by_angle(verts, faces))
+    # polyTorus's edge ids: every ring's edges, then the edges from each ring to the next (the last to the first)
+    edges = [(j * sx + i, j * sx + (i + 1) % sx) for j in range(sy) for i in range(sx)]
+    edges += [(j * sx + i, (j + 1) % sy * sx + i) for j in range(sy) for i in range(sx)]
+    return Mesh(_orient(_shifted(verts, _baseline(a, sr)), a), faces, uvs, _soft_by_angle(verts, faces), edges)
 
 
 def poly_plane(a):
@@ -418,7 +429,17 @@ def poly_plane(a):
     dz = -_baseline(a, h / 2)   # the plane's Height runs along Z: -1 puts its -Z edge on the origin
     if dz:
         verts = [(x, y, z + dz) for x, y, z in verts]
-    return Mesh(_orient(verts, a), faces, uvs, ())
+    # polyPlane's edge ids: vertex by vertex (row by row), the edge to the next vertex in the row, then the one to
+    # the vertex in the next row
+    edges = []
+    for j in range(sy + 1):
+        for i in range(sx + 1):
+            v = j * (sx + 1) + i
+            if i < sx:
+                edges.append((v, v + 1))
+            if j < sy:
+                edges.append((v, v + sx + 1))
+    return Mesh(_orient(verts, a), faces, uvs, (), edges)
 
 
 def _apex_uv(i, j, n, rows):

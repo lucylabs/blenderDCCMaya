@@ -30,6 +30,7 @@ from .. import compat
 from . import mesh_tools
 from .menu_items import edge_flow
 from .select_convert import loop_next
+from . import history_note
 
 INSERT_TOOL = "allset.insert_edge_loop_tool"
 OFFSET_TOOL = "allset.offset_edge_loop_tool"
@@ -243,7 +244,14 @@ def insert_fractions(lengths, root_length, t, from_far, position='RELATIVE', cou
 def insert_loops(bm, edge, t, position='RELATIVE', count=2, smoothing=math.radians(30.0), flow=None):
     """Insert Maya's edge loop(s) through ``edge``; ``t`` = the click on it from ``edge.verts[0]`` (Maya polySplitRing
     weight). Returns the new edges (selected), or [] when nothing could be cut."""
+    from . import maya_ids
+    snap = maya_ids.Snapshot(bm)
     items, faces, closed = ring(edge, edge.verts[0])
+    # Maya's ids (polySplitRing): the new points and faces follow the ring from the clicked edge into the face where
+    # that edge runs from its first vertex
+    walk_e, walk_f = [e.index for e, _s in items], [f.index for f in faces]
+    if closed and faces and next((lp.vert for lp in edge.link_loops if lp.face is faces[0]), None) is not edge.verts[0]:
+        walk_e, walk_f = walk_e[:1] + walk_e[1:][::-1], walk_f[::-1]
     lengths = [e.calc_length() for e, _s in items]
     fractions = [sorted(f) for f in insert_fractions(lengths, edge.calc_length(), t, t > 0.5, position, count)]
     points = _cut_points(bm, items, fractions)
@@ -252,6 +260,9 @@ def insert_loops(bm, edge, t, position='RELATIVE', count=2, smoothing=math.radia
     if flow is not None and new and position != 'MULTIPLE':     # Maya: several loops are cut straight
         edge_flow(bm, new, flow)
     _select_only(bm, new)
+    if new and all(len(f) == 1 for f in fractions):             # one loop: Maya's ids
+        maya_ids.split_renumber(bm, snap, walk_e, walk_f, first_ends=closed)
+        new = [e for e in bm.edges if e.select]
     return new
 
 
@@ -519,6 +530,7 @@ def _status(context, text):
         context.workspace.status_text_set(text)
 
 
+@history_note.node("polySplitRing")
 class ALLSET_OT_insert_edge_loop(bpy.types.Operator):
     """Click an edge to insert an edge loop at that point, drag to slide it along the ring (Maya Insert Edge Loop)"""
     bl_idname = "allset.insert_edge_loop"

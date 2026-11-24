@@ -1,5 +1,6 @@
-"""#439 / #440: Planar projection X / Y / Z follow the scene's axes, and the shorter side of the projection is
-centred in 0-1 (the longer side spans 0-1)."""
+"""#439 / #440: Planar projection X / Y / Z follow the scene's axes and fit the selection's bounding box to 0-1 on
+both sides (Maya's default "Keep image width/height ratio" off: parity/golden/18_planar_projection_y.json), and leave
+an editable polyPlanarProj history node."""
 import bmesh
 import bpy
 from mathutils import Vector
@@ -49,18 +50,18 @@ def _check(axis, u_of, v_of, u_span, v_span):
 
 
 def test_x_projects_along_x():
-    # sees Y (2) x Z (1): U along +Y spans 0-1, V along +Z centred
-    _check('X', lambda c: (c[1] - 6) / 2, lambda c: (c[2] - 10.5) / 2 + 0.25, (0.0, 1.0), (0.25, 0.75))
+    # sees Y (2) x Z (1): U along +Y, V along +Z, each spans 0-1
+    _check('X', lambda c: (c[1] - 6) / 2, lambda c: c[2] - 10.5, (0.0, 1.0), (0.0, 1.0))
 
 
 def test_y_projects_along_y():
-    # sees X (3) x Z (1): U along +X spans 0-1, V along +Z centred
-    _check('Y', lambda c: (c[0] - 3.5) / 3, lambda c: (c[2] - 10.5) / 3 + 1 / 3, (0.0, 1.0), (0.333, 0.667))
+    # sees X (3) x Z (1): U along +X, V along +Z, each spans 0-1
+    _check('Y', lambda c: (c[0] - 3.5) / 3, lambda c: c[2] - 10.5, (0.0, 1.0), (0.0, 1.0))
 
 
 def test_z_projects_along_z():
-    # sees X (3) x Y (2): U along +X spans 0-1, V along +Y centred
-    _check('Z', lambda c: (c[0] - 3.5) / 3, lambda c: (c[1] - 6) / 3 + 1 / 6, (0.0, 1.0), (0.167, 0.833))
+    # sees X (3) x Y (2): U along +X, V along +Y, each spans 0-1
+    _check('Z', lambda c: (c[0] - 3.5) / 3, lambda c: (c[1] - 6) / 2, (0.0, 1.0), (0.0, 1.0))
 
 
 def test_option_window_axes_match():
@@ -78,3 +79,45 @@ def test_square_fits_whole_tile():
     pts = [Vector(p) for p in ((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0))]
     out = menu_extras.planar_uvs(pts, (0, 0, 1))
     assert sorted((round(u, 4), round(v, 4)) for u, v in out) == [(0, 0), (0, 1), (1, 0), (1, 1)], out
+
+
+def test_keep_ratio_centres_the_shorter_side():
+    pts = [Vector(p) for p in ((0, 0, 0), (2, 0, 0), (2, 1, 0), (0, 1, 0))]
+    out = menu_extras.planar_uvs(pts, (0, 0, 1), keep_ratio=True)
+    assert sorted((round(u, 4), round(v, 4)) for u, v in out) == [(0, 0.25), (0, 0.75), (1, 0.25), (1, 0.75)], out
+    out = menu_extras.planar_uvs(pts, (0, 0, 1), keep_ratio=False)
+    assert sorted((round(u, 4), round(v, 4)) for u, v in out) == [(0, 0), (0, 1), (1, 0), (1, 1)], out
+
+
+def _record(ob):
+    from bl_ext.user_default.allset.ui import in_view
+    return in_view.cb_record(bpy.context, ob)
+
+
+def test_planar_leaves_an_editable_poly_planar_proj_node():
+    """Maya: UV > Planar -> Channel Box INPUTS polyPlanarProj1 (Projection Width / Height = the box seen along the
+    axis); its values change the UVs, in object mode and after an edit-mode run left with Tab."""
+    bpy.context.scene["allset_polyPlanarProj"] = 0
+    ob = _box()
+    assert bpy.ops.allset.uv_planar(axis='Z') == {'FINISHED'}
+    rec = _record(ob)
+    assert rec is not None and rec.name == "polyPlanarProj1", rec
+    from bl_ext.user_default.allset.operators import units
+    k = 1.0 / units.maya_unit(bpy.context.scene)
+    assert abs(rec.params["projection_width"] - 3 * k) < 1e-5, rec.params
+    hist = bpy.context.window_manager.allset_history
+    hist.image_scale_u_text = "0.5"                      # typed in the Channel Box
+    us = [u for s in _uv_of(ob).values() for u, _v in s]
+    assert (round(min(us), 3), round(max(us), 3)) == (0.25, 0.75), (min(us), max(us))
+    assert _record(ob) is not None
+    # edit mode, then Tab out: the node stays
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    assert bpy.ops.allset.uv_planar(axis='X') == {'FINISHED'}
+    assert _record(ob).name == "polyPlanarProj2"
+    bpy.ops.object.mode_set(mode='OBJECT')
+    rec = _record(ob)
+    assert rec is not None and rec.name == "polyPlanarProj2", rec
+    # another UV edit: no longer this node's result
+    ob.data.uv_layers.active.data[0].uv = (0.9, 0.1)
+    assert _record(ob) is None

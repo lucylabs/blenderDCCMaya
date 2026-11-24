@@ -12,6 +12,7 @@
   move / turn / scale count), fitted to the selection's bounding box.
 """
 
+import math
 import os
 import re
 
@@ -284,42 +285,100 @@ class ALLSET_MT_export_selection(bpy.types.Menu):
 
 # --- UV planar --------------------------------------------------------------------------------------
 
-def planar_uvs(points, normal):
-    """UVs of ``points`` projected on the plane of ``normal``, fitted in 0-1 keeping the
-    aspect ratio, like Maya's planar projection with "keep image width/height ratio": the
-    longer side spans 0-1 and the shorter side is centred on 0.5."""
+def _planar_axes(normal):
+    """(U, V) directions on the plane of ``normal``: U = the world axis most perpendicular to the normal, flattened
+    onto the plane, so a face looking along Z gets U = X and V = Y (not a diagonal)."""
     n = Vector(normal).normalized() if Vector(normal).length > 1e-9 else Vector((0, 0, 1))
-    # u = the world axis most perpendicular to the normal, flattened onto the plane, so a
-    # face looking along Z gets U = X and V = Y (not a diagonal).
     axis = min((Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))), key=lambda a: abs(a.dot(n)))
     u = (axis - n * axis.dot(n)).normalized()
-    v = n.cross(u).normalized()
-    flat = [(p.dot(u), p.dot(v)) for p in points]
+    return u, n.cross(u).normalized()
+
+
+def _flat(points, normal):
+    u, v = _planar_axes(normal)
+    return [(p.dot(u), p.dot(v)) for p in points]
+
+
+def _box(flat):
+    x0, y0 = min(f[0] for f in flat), min(f[1] for f in flat)
+    x1, y1 = max(f[0] for f in flat), max(f[1] for f in flat)
+    return (x0 + x1) / 2.0, (y0 + y1) / 2.0, x1 - x0, y1 - y0
+
+
+def planar_extent(points, normal, keep_ratio=False):
+    """(width, height) of Maya's "fit to bounding box" projection of ``points`` on the plane of ``normal``: the
+    bounding box (each side at least a hair), with ``keep_ratio`` the longer side on both."""
+    flat = _flat(points, normal)
+    if not flat:
+        return 1.0, 1.0
+    _cx, _cy, w, h = _box(flat)
+    size = max(w, h) or 1.0
+    if keep_ratio:
+        return size, size
+    return (w or size), (h or size)
+
+
+def planar_uvs(points, normal, keep_ratio=True, width=None, height=None, image=(0.5, 0.5, 1.0, 1.0, 0.0)):
+    """UVs of ``points`` projected on the plane of ``normal``, the projection centred on their bounding box.
+    ``width`` x ``height`` (same units as the points; default: ``planar_extent``) spans the image: Maya's planar
+    projection fits the bounding box to 0-1 ("Keep image width/height ratio" off, polyPlanarProjection's default);
+    with ``keep_ratio`` the longer side spans 0-1 and the shorter side is centred on 0.5. ``image`` = the node's Image
+    Center X / Y, Image Scale U / V and Rotation Angle (degrees, about the image centre)."""
+    flat = _flat(points, normal)
     if not flat:
         return []
-    x0, y0 = min(f[0] for f in flat), min(f[1] for f in flat)
-    w, h = max(f[0] for f in flat) - x0, max(f[1] for f in flat) - y0
-    size = max(w, h) or 1.0
-    du, dv = (1.0 - w / size) / 2.0, (1.0 - h / size) / 2.0
-    return [((x - x0) / size + du, (y - y0) / size + dv) for x, y in flat]
+    cx, cy, w, h = _box(flat)
+    if width is None or height is None:
+        size = max(w, h) or 1.0
+        width, height = (size, size) if keep_ratio else ((w or size), (h or size))
+    width, height = width or 1.0, height or 1.0
+    icx, icy, su, sv, angle = image
+    c, sn = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    out = []
+    for x, y in flat:
+        du, dv = (x - cx) / width * su, (y - cy) / height * sv
+        out.append((icx + du * c - dv * sn, icy + du * sn + dv * c))
+    return out
 
 
-def project_faces(ob, faces, layer, normal=None):
-    """Planar UVs of ``faces`` of ``ob`` in scene space: along ``normal`` (a scene direction), or the plane of the
-    faces' average scene normal when it is None."""
+def _scene_normal(ob, faces):
+    """The faces' average normal in scene space (area weighted)."""
     mw = ob.matrix_world
+    nm = mw.to_3x3().inverted_safe().transposed()
+    normal = Vector()
+    for f in faces:
+        pts = [mw @ v.co for v in f.verts]
+        for i in range(1, len(pts) - 1):
+            normal += (pts[i] - pts[0]).cross(pts[i + 1] - pts[0])
+    if normal.length < 1e-12:
+        normal = sum((nm @ f.normal for f in faces), Vector())
+    return normal
+
+
+def project_faces(ob, faces, layer, normal=None, keep_ratio=None, width=None, height=None,
+                  image=(0.5, 0.5, 1.0, 1.0, 0.0)):
+    """Planar UVs of ``faces`` of ``ob`` in scene space: along ``normal`` (a scene direction), or the plane of the
+    faces' average scene normal when it is None. ``keep_ratio`` (default: only for the faces' own plane) and the
+    projection size / image values: ``planar_uvs``."""
+    mw = ob.matrix_world
+    if keep_ratio is None:
+        keep_ratio = normal is None
     if normal is None:
-        nm = mw.to_3x3().inverted_safe().transposed()
-        normal = Vector()
-        for f in faces:
-            pts = [mw @ v.co for v in f.verts]
-            for i in range(1, len(pts) - 1):
-                normal += (pts[i] - pts[0]).cross(pts[i + 1] - pts[0])
-        if normal.length < 1e-12:
-            normal = sum((nm @ f.normal for f in faces), Vector())
+        normal = _scene_normal(ob, faces)
     loops = [lp for f in faces for lp in f.loops]
-    for lp, uv in zip(loops, planar_uvs([mw @ lp.vert.co for lp in loops], normal)):
+    for lp, uv in zip(loops, planar_uvs([mw @ lp.vert.co for lp in loops], normal, keep_ratio, width, height,
+                                        image)):
         lp[layer].uv = uv
+
+
+def faces_extent(ob, faces, normal=None, keep_ratio=None):
+    """``planar_extent`` of ``faces`` of ``ob`` in scene space (``project_faces``'s normal and ratio rules)."""
+    if keep_ratio is None:
+        keep_ratio = normal is None
+    if normal is None:
+        normal = _scene_normal(ob, faces)
+    mw = ob.matrix_world
+    return planar_extent([mw @ v.co for v in {v for f in faces for v in f.verts}], normal, keep_ratio)
 
 
 # Planar X / Y / Z project along the scene's X / Y / Z axis (the axes the Channel Box and the
@@ -385,26 +444,27 @@ class ALLSET_OT_uv_planar(bpy.types.Operator):
         return ob is not None and ob.type == 'MESH' and context.mode in {'EDIT_MESH', 'OBJECT'}
 
     def execute(self, context):
-        fixed = AXIS_NORMALS.get(self.axis)
-        obs = [o for o in (context.objects_in_mode if context.mode == 'EDIT_MESH' else context.selected_objects)
-               if o.type == 'MESH']
-        for ob in obs:
-            edit = ob.mode == 'EDIT'
-            bm = bmesh.from_edit_mesh(ob.data) if edit else bmesh.new()
-            if not edit:
-                bm.from_mesh(ob.data)
-            faces = [f for f in bm.faces if f.select] if edit else list(bm.faces)
-            if not faces:
-                if not edit:
-                    bm.free()
-                continue
-            layer = bm.loops.layers.uv.active or bm.loops.layers.uv.new("UVMap")
-            project_faces(ob, faces, layer, fixed)
-            if edit:
-                bmesh.update_edit_mesh(ob.data)
-            else:
-                bm.to_mesh(ob.data)
-                bm.free()
+        # the polyPlanarProj history node (operators/uv_projection.py PLANARPROJ): Channel Box INPUTS, editable
+        from . import extrude, units
+        from .uv_projection import PLANARPROJ, _ObjectFaces, note_object_state, planar_params
+        unit = units.maya_unit(context.scene)
+        object_mode = context.mode == 'OBJECT'
+        made = []
+        with _ObjectFaces(context) as obs:
+            for ob in obs:
+                bm = bmesh.from_edit_mesh(ob.data)
+                faces = [f for f in bm.faces if f.select and not f.hide]
+                if not faces:
+                    continue
+                params = planar_params(ob, faces, self.axis, unit)
+                if extrude.record_new(context, ob, bm, PLANARPROJ, params, unit) is not None:
+                    made.append(ob)
+        if object_mode:
+            for ob in made:
+                note_object_state(ob)
+        if not made:
+            self.report({'WARNING'}, "Select faces (or a mesh) to project.")
+            return {'CANCELLED'}
         return {'FINISHED'}
 
 

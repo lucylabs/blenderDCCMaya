@@ -37,8 +37,8 @@ CREATE_CATEGORIES = (
 )
 # Maya's Displacement category has no Hypershade Create menu items: greyed (category notice)
 DISPLACEMENT = ("C Muscle Shader", "Displacement", "Usd Preview Surface")
-# Favorites: Blender's one material (Maya lists its surface shaders here)
-FAVORITES = ("New Material",)
+# Favorites: Maya's favourite surface shaders (operators/material.FAVORITES, as Hypershade Create > Materials labels)
+FAVORITES = ("OpenPBR Surface", "Standard Surface", "Lambert", "Blinn", "Phong")
 
 # Notices of pane controls that are not Maya menu items (notices.PANEL_NOTICES, filled on register)
 PANE_NOTICES = {

@@ -37,9 +37,15 @@ def input_nodes(ob):
     INPUTS order (newest first): extrusion, modifiers, creation node, constraints."""
     ae, cb = _ae(), _cb()
     out = []
+    from ..operators import extrude_record, prim_history
     rec = ae.history_record(ob)
-    if rec is not None:
+    stale = extrude_record.stale_record(ob) if rec is None else None
+    chained = {n for n, _t in prim_history.chain(ob)}
+    if rec is not None and rec.name not in chained:
         out.append((rec.name, rec.spec.node_type, ob, "H", cb.history_node(rec.name), None))
+    elif stale is not None and stale.name not in chained:
+        # a record a later edit left behind: still listed, read-only (Maya keeps polyBevel1)
+        out.append((stale.name, stale.spec.node_type, ob, "HC:" + stale.name, cb.history_node(stale.name), None))
     for md in cb._inputs(ob):
         owner = md.id_data
         try:
@@ -47,13 +53,23 @@ def input_nodes(ob):
         except ValueError:
             name, mtype = md.name, md.type.lower()
         out.append((name, mtype, owner, "M:" + md.name, cb.mod_node(md), md))
-    from ..operators import prim_history
-    _owner, node = prim_history.node_of(ob)
+    _owner, node, _live = prim_history.listed_node(ob)
     if node is not None:
+        # the kit nodes made after the creation node, then the creation node (polyBevel1, polyCube1: #204); the
+        # kit's live record at its place among them
+        for name, ntype in prim_history.chain(ob):
+            if rec is not None and name == rec.name:
+                out.append((rec.name, rec.spec.node_type, ob, "H", cb.history_node(rec.name), None))
+            else:
+                out.append((name, ntype, ob, "HC:" + name, cb.history_node(name), None))
         out.append((node["name"], node["type"], ob, "CH", cb.history_node(node["name"]), None))
     for con in cb.constraints(ob):
         out.append((cb.constraint_node_name(ob, con), cb.maya_constraint_type(con, con.type.lower()), ob,
                     "C:" + con.name, cb.con_node(ob, con), con))
+    from ..operators import mesh_maya
+    for src in mesh_maya.bool_inputs(ob):
+        # a polyCBoolOp's inputs: their own history follows the node (polyCBoolOp1, polyCube1, polyCube2)
+        out.extend(e for e in input_nodes(src) if not e[3].startswith("C:"))
     return out
 
 

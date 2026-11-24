@@ -1,7 +1,8 @@
 """Maya material assignment (Lighting/Shading menu, RMB menu, Shift+T).
 
-Object assignment = whole shape, face selection = only those faces. Every entry that makes a material makes
-Blender's new material (Principled BSDF), named by Blender: Material, Material.001 ...
+Object assignment = whole shape, face selection = only those faces. Maya Materials (the default): a new shape is
+in initialShadingGroup (openPBR_shader1), an entry without a type makes a Standard Surface named like Maya
+(standardSurface2: standardSurface1 is one of the new scene's materials).
 """
 
 from importlib import import_module
@@ -24,7 +25,7 @@ def _scene():
     for mat in list(bpy.data.materials):
         bpy.data.materials.remove(mat)
     bpy.ops.mesh.primitive_cube_add()
-    bpy.context.view_layer.update()   # the new cube has no material
+    bpy.context.view_layer.update()   # the new cube joins initialShadingGroup (openPBR_shader1)
     return bpy.context.active_object
 
 
@@ -73,15 +74,17 @@ def test_new_material_object_replaces_all_slots():
     ob.data.materials.append(old)
     ob.data.polygons[2].material_index = 1
     assert bpy.ops.allset.assign_new_material() == {'FINISHED'}
-    assert [s.material.name for s in ob.material_slots] == ["Material"], [s.material for s in ob.material_slots]
+    assert [s.material.name for s in ob.material_slots] == ["standardSurface2"], [s.material for s in ob.material_slots]
     assert set(_indices(ob)) == {0}
-    # Blender's names count up; a Maya shader type of an older call (saved shelf button) makes the same material
+    # Maya's names count up; the kind picks the Maya type (an older kit key of a saved shelf button too)
     bpy.ops.allset.shelf_material()
-    assert ob.active_material.name == "Material.001"
+    assert ob.active_material.name == "standardSurface3"
     bpy.ops.allset.shelf_material(kind='STANDARD_SURFACE')
-    assert ob.active_material.name == "Material.002"
+    assert ob.active_material.name == "standardSurface4"
     assert any(n.type == 'BSDF_PRINCIPLED' for n in ob.active_material.node_tree.nodes)
-    assert "allset_type" not in ob.active_material
+    assert ob.active_material["allset_type"] == "standardSurface"
+    bpy.ops.allset.shelf_material(kind="lambert")
+    assert ob.active_material.name == "lambert2" and ob.active_material["allset_type"] == "lambert"
     wm = bpy.context.window_manager
     assert wm.allset_ae_tab == "MAT:0", wm.allset_ae_tab
 
@@ -91,13 +94,13 @@ def test_faces_only_in_face_mode():
     _edit_faces(ob, [1, 3])
     assert bpy.ops.allset.shelf_material() == {'FINISHED'}
     idx = _indices(ob)
-    assert [s.material.name if s.material else None for s in ob.material_slots] == [None, "Material"]
+    assert [s.material.name for s in ob.material_slots] == ["openPBR_shader1", "standardSurface2"]
     assert [i for i, v in enumerate(idx) if v == 1] == [1, 3], idx
     # Another material on another face adds a slot; the same material reuses its slot.
     _edit_faces(ob, [0])
     bpy.ops.allset.shelf_material()
     _edit_faces(ob, [5])
-    bpy.ops.allset.assign_material(material="Material")
+    bpy.ops.allset.assign_material(material="standardSurface2")
     idx = _indices(ob)
     assert len(ob.material_slots) == 3, len(ob.material_slots)
     assert idx == [2, 1, 0, 1, 0, 1], idx
@@ -108,12 +111,12 @@ def test_vertex_mode_assigns_whole_object():
     ob = _scene()
     _edit_faces(ob, [1], mode='VERT')
     bpy.ops.allset.shelf_material()
-    assert [s.material.name for s in ob.material_slots] == ["Material"]
+    assert [s.material.name for s in ob.material_slots] == ["standardSurface2"]
     assert set(_indices(ob)) == {0}
     # Object assignment in face mode with nothing selected: the whole object too.
     _edit_faces(ob, [])
     bpy.ops.allset.shelf_material()
-    assert [s.material.name for s in ob.material_slots] == ["Material.001"]
+    assert [s.material.name for s in ob.material_slots] == ["standardSurface3"]
 
 
 def test_existing_material_and_rmb_target():
@@ -135,7 +138,7 @@ def test_existing_material_and_rmb_target():
     # A selection overrides the object under the menu (Maya RMB marking menu).
     ob.select_set(True)
     bpy.ops.allset.shelf_material(rmb=True)
-    assert ob.active_material.name == "Material" and other.active_material == mat
+    assert ob.active_material.name == "standardSurface2" and other.active_material == mat
     wm.allset_mm_target = ""
 
 
@@ -150,7 +153,9 @@ def test_material_attributes_opens_ae_tab():
     assert wm.allset_dock == 'ATTRIBUTE_EDITOR' and wm.allset_ae_tab == "MAT:1"
     wm.allset_dock = 'CHANNEL_BOX'
     bare = _scene()
-    assert not bare.material_slots
+    assert [s.material.name for s in bare.material_slots] == ["openPBR_shader1"]
+    assert bpy.ops.allset.material_attributes.poll()
+    bare.data.materials.clear()
     assert not bpy.ops.allset.material_attributes.poll()
 
 
@@ -180,8 +185,14 @@ def _draw(menu_cls):
 def test_favorite_and_existing_menus():
     _scene()
     fav = _draw(material.ALLSET_MT_assign_favorite_material)
-    assert [(i, t) for i, t, _p in fav.ops] == [("allset.shelf_material", "New Material")], fav.ops
-    # no default material: an empty scene lists none
+    assert [(i, t, p.kind) for i, t, p in fav.ops] == [
+        ("allset.shelf_material", material.TYPES[k][0], k) for k in material.FAVORITES], fav.ops
+    assert material.FAVORITES[:2] == ("openPBRSurface", "standardSurface")
+    # Maya's new-scene materials are listed
+    lay = _draw(material.ALLSET_MT_assign_existing_material)
+    assert [t for _i, t, _p in lay.ops] == ["lambert1", "openPBR_shader1", "standardSurface1"], lay.ops
+    for mat in list(bpy.data.materials):
+        bpy.data.materials.remove(mat)
     lay = _draw(material.ALLSET_MT_assign_existing_material)
     assert not lay.ops and lay.labels == ["No materials in the scene"], (lay.ops, lay.labels)
     bpy.data.materials.new("phong1")

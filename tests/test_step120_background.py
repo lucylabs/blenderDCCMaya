@@ -108,9 +108,11 @@ def test_keys_alt_b_cycles_ctrl_b_bevels():
 
 
 def test_settings_preferences_menu():
-    kids = [it[0] for it in menu_map.CHILDREN["Windows/Settings/Preferences"] if it[0] != "-"]
+    # Maya 2027's static submenu, now in the menu data (was a run-time CHILDREN list; 2027 adds ML Toolkit)
+    win = import_module(kit.MODULE + ".ui.menu_data").MENUS["mainWindowMenu"][3]
+    kids = [it[0] for it in next(it for it in win if it[0] == "Settings/Preferences")[1] if it[0] != "-"]
     assert kids == ["Preferences", "Hotkey Editor", "Color Settings", "Marking Menu Editor", "Shelf Editor",
-                    "Panel Editor", "Plug-in Manager"]
+                    "Panel Editor", "ML Toolkit", "Plug-in Manager"]
     assert menu_map.MAP["Windows/Settings/Preferences/Color Settings"] == "allset.color_settings"
     assert "Windows/Settings/Preferences" not in menu_map.MAP       # a submenu now, not a leaf
     assert "Windows/Settings/Preferences/Shelf Editor" not in notices.NOTICES

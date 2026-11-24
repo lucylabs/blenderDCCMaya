@@ -101,6 +101,26 @@ def test_node_hides_when_the_uvs_change_and_works_in_edit_mode():
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
+
+def test_edit_mode_node_stays_after_tab_out():
+    """Maya keeps the polyAutoProj node of an edit-mode UV > Automatic when the artist leaves edit mode."""
+    ob = _cube()
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_mode(type='FACE')
+    bpy.ops.mesh.select_all(action='SELECT')
+    assert bpy.ops.allset.menu_item(item="UV/Automatic") == {'FINISHED'}
+    assert extrude.set_params(bpy.context, planes=3) == {'FINISHED'}
+    bpy.ops.object.mode_set(mode='OBJECT')
+    rec = in_view.cb_record(bpy.context, ob)
+    assert rec is not None and rec.name == "polyAutoProj1" and rec.params["planes"] == 3, rec and rec.params
+    hist = bpy.context.window_manager.allset_history
+    hist.percentage_space_text = "0"                     # still editable from object mode
+    rec = in_view.cb_record(bpy.context, ob)
+    assert rec is not None and rec.params["percentage_space"] == 0.0, rec and rec.params
+    layer = ob.data.uv_layers.active
+    layer.data[0].uv = (0.5, 0.5)                         # another UV edit: the node goes
+    assert in_view.cb_record(bpy.context, ob) is None
+
 def test_optimize_zero_is_less_distortion():
     """Optimize 0 (Less distortion): one best plane per face (autoproj_layout.assign_planes, checked both ways)."""
     ob = _cube()

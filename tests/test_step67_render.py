@@ -114,7 +114,7 @@ def test_standard_surface_name_table():
     missing = [(a, s) for a, s in table.items() if s and s not in sockets]
     assert not missing, missing
     assert table["baseColor"] == "Base Color" and table["specularRoughness"] == "Roughness"
-    assert table["thinWalled"] is None
+    assert table["thinWalled"] == "Thin Wall"
     # the AE rows are Principled inputs by Blender's names
     used = {row[1] for _d, sec in ae_layout.walk(ae_layout.PRINCIPLED) for row in sec.rows if row[0] == "socket"}
     assert used <= sockets, used - sockets
@@ -129,8 +129,9 @@ def test_principled_tab_for_every_material():
     assert ae.material_type(mat) == ae_layout.PRINCIPLED_TYPE
     assert ae_layout.BY_KIND[ae_layout.PRINCIPLED_TYPE][0] is ae_layout.PRINCIPLED
     old = material.new_material()
-    old[material.TYPE_PROP] = "aiStandardSurface"            # made by an older kit version
-    assert ae.material_type(old) == ae_layout.PRINCIPLED_TYPE
+    old[material.TYPE_PROP] = "aiStandardSurface"            # made as a Maya type (or by an older kit version)
+    assert ae.material_type(old) == "aiStandardSurface"     # Maya's tab for its type
+    assert ae_layout.BY_KIND["aiStandardSurface"][0] is ae_layout.STANDARD_SURFACE
     assert material.maya_type(old) == "aiStandardSurface" and material.maya_type(mat) == "standardSurface"
 
 
@@ -199,7 +200,7 @@ def test_hypershade_browser_create_assign():
         # Create = a material, unassigned, kept on save (fake user), current in the Hypershade
         with bpy.context.temp_override(area=area, space_data=space):
             assert bpy.ops.allset.hs_create() == {'FINISHED'}
-        mat = bpy.data.materials["Material"]
+        mat = bpy.data.materials["standardSurface2"]       # Maya's Standard Surface (standardSurface1 = default)
         assert mat.use_fake_user and mat.users == 1 and ob.active_material is not mat
         assert hs.current(bpy.context) == mat and wm.allset_hs_material == mat.name
         assert space.pin and space.node_tree == mat.node_tree, "not on the object: the graph is pinned to it"
@@ -217,14 +218,16 @@ def test_hypershade_browser_create_assign():
         # panels draw: browser buttons for every material, Create kinds, Property Editor = AE material sections
         rec = Rec()
         hs.draw_browser(rec, bpy.context)
-        assert swatches(rec) == {mat.name, other.name}
+        defaults = {m.name for m in bpy.data.materials if m.get(material.DEFAULT_PROP)}   # lambert1 ... (Maya)
+        assert swatches(rec) == {mat.name, other.name} | defaults, swatches(rec)
         rec = Rec()
         wm.allset_hs_create_cat = 'SURFACE'          # Create pane = Maya's category tree + node list
         hs.draw_create(rec, bpy.context)
         made = [p.item.rsplit("/", 1)[-1] for i, p in rec.ops() if i == "allset.menu_item"]
-        # + the Maya materials Blender builds from other nodes (hair, USD Preview, Shading Map)
+        # Maya's surface shaders (one per Maya type) + the Maya materials Blender builds from other nodes (hair,
+        # USD Preview, Shading Map), in Maya's alphabetical order
         extra = [label.rsplit("/", 1)[-1] for label in editor_menu_map.HS_EXTRA if label.startswith("Materials/")]
-        assert made == ["New Material"] + sorted(extra), made
+        assert made == sorted(list(editor_menu_map.HS_MATERIALS) + extra), made
         wm.allset_hs_create_cat = 'MAYA'
         rec = Rec()
         hs.draw_property_editor(rec, bpy.context)

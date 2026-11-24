@@ -11,6 +11,7 @@ import bpy
 
 from .. import results
 from .. import undo_steps
+from . import history_note
 
 _MODES = {'VERT': (True, False, False), 'EDGE': (False, True, False), 'FACE': (False, False, True)}
 
@@ -259,6 +260,7 @@ def select_mode_kind(ts):
     return 'FACE' if face else 'EDGE' if edge else 'VERT'
 
 
+@history_note.node("deleteComponent")
 class ALLSET_OT_delete_components(bpy.types.Operator):
     """Delete the selected faces, edges (non-border, cleaning up their vertices) or vertices
     right away, by the select mode (Maya Delete on components)"""

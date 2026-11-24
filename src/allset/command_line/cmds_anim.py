@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""``maya.cmds`` time and key commands of the kit's look-alike (Issue #115): currentTime, setKeyframe,
-cutKey, keyframe, playbackOptions.
+"""``maya.cmds`` time and key commands of the kit's look-alike (Issue #115): currentTime, setKeyframe (-itt / -ott,
+-insert, -breakdown), cutKey, keyframe (-index / -name / -eval / -breakdown), playbackOptions; the Maya tangent type of
+a key side (``set_side`` / ``side_name``). More key commands: cmds_anim_ops.py.
 
 Maya's behaviour: return values (setKeyframe = keys set, cutKey /
 keyframe -e = curves changed, cutKey -clear = 0), values in Maya units / degrees, a keyed attribute takes its curve's
@@ -154,9 +155,129 @@ def insert_key(ob, key, frame, value=None, breakdown=False):
     kp = _point_at(fc, frame) if fc is not None else None
     if kp is not None and abs(kp.co.y - internal) > 1e-9:
         _move_value(kp, internal)
-    graph_key_menu.after_insert(ob, path, idx, frame)
     if fc is not None:
-        fc.update()
+        fc.update()             # Blender's own handles first: after_insert then writes Maya's (fc.update redoes them)
+    graph_key_menu.after_insert(ob, path, idx, frame)
+    return True
+
+
+# --- Maya tangent types on key sides ---------------------------------------------------------------------------------
+# Maya name -> the kit's kind (operators/time_keys.TANGENTS, operators/maya_tangents.py); "fixed" = the handle stays
+# where it is (a Free handle side, nothing stored)
+TANGENT_KINDS = {"auto": "AUTO", "spline": "SPLINE", "clamped": "CLAMPED", "linear": "LINEAR", "flat": "FLAT",
+                 "step": "STEPPED", "stepnext": "STEPPED_NEXT", "plateau": "PLATEAU", "fixed": "FIXED"}
+TANGENT_NAMES = {k: n for n, k in TANGENT_KINDS.items()}
+_SIDE_HANDLE = {"AUTO": 'AUTO_CLAMPED', "CLAMPED": 'AUTO_CLAMPED', "PLATEAU": 'AUTO_CLAMPED', "SPLINE": 'AUTO',
+                "LINEAR": 'VECTOR', "FLAT": 'FREE', "FIXED": 'FREE'}
+
+
+def tangent_kind(name):
+    kind = TANGENT_KINDS.get(str(name))
+    if kind is None:
+        raise ValueError(f"Invalid tangent type '{name}' (auto, spline, clamped, linear, flat, step, stepnext, "
+                         "plateau, fixed)")
+    return kind
+
+
+def set_side(fc, kp, side, kind):
+    """Maya tangent ``kind`` (TANGENT_KINDS value) on one side of ``kp`` (0 = in, 1 = out). Stepped is an out
+    tangent (Blender: the key's Constant interpolation); every other out type makes the segment after it Bezier."""
+    from ..operators import maya_tangents
+    if kind in ("STEPPED", "STEPPED_NEXT"):
+        if side == 1:
+            kp.interpolation = 'CONSTANT'
+        return
+    if side == 1:
+        kp.interpolation = 'BEZIER'
+    attr = "handle_left_type" if side == 0 else "handle_right_type"
+    if kind == "FIXED" and getattr(kp, attr) in {'FREE', 'ALIGNED'}:
+        pass
+    else:
+        setattr(kp, attr, _SIDE_HANDLE[kind])
+    if kind == "FLAT":
+        (kp.handle_left if side == 0 else kp.handle_right).y = kp.co.y
+    maya_tangents.mark(fc, kp, kind, "IN" if side == 0 else "OUT")
+
+
+def side_name(fc, kp, side, chars=None):
+    """Maya tangent type name of one key side (``chars``: maya_tangents' stored chars of the curve, else read)."""
+    from ..operators import maya_tangents
+    if side == 1 and kp.interpolation == 'CONSTANT':
+        return "step"
+    if chars is None:
+        chars = maya_tangents._stored(fc, [p.co.x for p in fc.keyframe_points])
+    i = next((j for j, p in enumerate(fc.keyframe_points) if abs(p.co.x - kp.co.x) <= EPS), 0)
+    kind = maya_tangents.side_kind(kp, side, chars[2 * i + side])
+    if kind is None and side == 1 and kp.interpolation == 'LINEAR':
+        kind = "LINEAR"
+    return TANGENT_NAMES.get(kind, "fixed")
+
+
+def reapply(fc):
+    """Sort the keys and write Maya's handles again (Blender's update recomputes its automatic handles)."""
+    from ..operators import maya_tangents
+    fc.update()
+    maya_tangents.apply(fc)
+
+
+def _bezier_split(p0, p1, p2, p3, t):
+    """de Casteljau split of a Bezier segment at frame ``t``: (left arm end, left inner, point, right inner, right
+    arm start) = (p0's new out handle, the new key's in handle, the new key, its out handle, p3's new in handle)."""
+    lo, hi = 0.0, 1.0
+    u = 0.5
+    for _ in range(60):
+        u = 0.5 * (lo + hi)
+        x = (1 - u) ** 3 * p0[0] + 3 * u * (1 - u) ** 2 * p1[0] + 3 * u * u * (1 - u) * p2[0] + u ** 3 * p3[0]
+        if x < t:
+            lo = u
+        else:
+            hi = u
+
+    def lerp(a, b):
+        return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+    a, b, c = lerp(p0, p1), lerp(p1, p2), lerp(p2, p3)
+    d, e = lerp(a, b), lerp(b, c)
+    return a, d, lerp(d, e), e, c
+
+
+def insert_shape_key(ob, key, frame, breakdown=False):
+    """``setKeyframe -insert``: a key on the curve that keeps its shape (Maya: the new key and its neighbours get
+    fixed tangents). Outside the keys (or without a curve) a plain key at the curve's / channel's value."""
+    from ..operators import maya_tangents
+    cb = _cb()
+    fc = cb.fcurve(ob, key)
+    pts = sorted(fc.keyframe_points, key=lambda p: p.co.x) if fc is not None else []
+    if len(pts) < 2 or not pts[0].co.x + EPS < frame < pts[-1].co.x - EPS or _point_at(fc, frame) is not None:
+        v = None if fc is None or not len(pts) else from_internal(key, fc.evaluate(frame), ob)
+        return insert_key(ob, key, frame, v, breakdown)
+    k0 = max(p for p in pts if p.co.x < frame).co.x
+    k1 = min(p for p in pts if p.co.x > frame).co.x
+    a = _point_at(fc, k0)
+    if a.interpolation != 'BEZIER':
+        v = from_internal(key, fc.evaluate(frame), ob)
+        ok = insert_key(ob, key, frame, v, breakdown)
+        kp = _point_at(fc, frame)
+        if kp is not None:
+            kp.interpolation = a.interpolation
+        return ok
+    for p in (a, _point_at(fc, k1)):
+        p.handle_left_type = p.handle_right_type = 'FREE'
+    b = _point_at(fc, k1)
+    p0, p1, p2, p3 = tuple(a.co), tuple(a.handle_right), tuple(b.handle_left), tuple(b.co)
+    h0, hin, co, hout, h1 = _bezier_split(p0, p1, p2, p3, frame)
+    fc.keyframe_points.insert(frame, co[1], options={'FAST'},
+                              keyframe_type='BREAKDOWN' if breakdown else 'KEYFRAME')
+    fc.update()
+    a, kp, b = _point_at(fc, k0), _point_at(fc, frame), _point_at(fc, k1)
+    kp.interpolation = 'BEZIER'
+    for p in (a, kp, b):
+        p.handle_left_type = p.handle_right_type = 'FREE'
+    a.handle_right = h0
+    kp.handle_left, kp.handle_right = hin, hout
+    b.handle_left = h1
+    for p in (a, kp, b):
+        maya_tangents.mark(fc, p, "FIXED")
+    maya_tangents.apply(fc)
     return True
 
 
@@ -169,12 +290,22 @@ def setKeyframe(*args, **kwargs):
     t = f.get("time", "t")
     v = f.get("value", "v")
     bd = f.get("breakdown", "bd", False)
-    f.get("inTangentType", "itt")
-    f.get("outTangentType", "ott")
+    itt = f.get("inTangentType", "itt")
+    ott = f.get("outTangentType", "ott")
+    insert = f.get("insert", "i", False)
     f.get("shape", "s", True)
     f.get("hierarchy", "hi", "none")
     f.get("controlPoints", "cp", False)
+    f.get("dirtyDG", "dd", False)
+    f.get("float", "f")
+    f.get("noResolve", "nr", False)
+    f.get("respectKeyable", "rk", False)
+    f.get("minimizeRotation", "mr", False)
+    f.get("identity", "id", False)
+    f.get("animated", "an", False)
+    f.get("useCurrentLock", "ucl", False)
     f.done()
+    kinds = (tangent_kind(itt) if itt is not None else None, tangent_kind(ott) if ott is not None else None)
     scene = bpy.context.scene
     times = _times(t) or [scene.frame_current + scene.frame_subframe]
     cb = _cb()
@@ -184,7 +315,18 @@ def setKeyframe(*args, **kwargs):
             if cb.is_locked(ob, key):
                 continue                 # Maya skips locked attributes
             for frame in times:
-                count += bool(insert_key(ob, key, frame, None if v is None else float(v), bd))
+                if insert:
+                    count += bool(insert_shape_key(ob, key, frame, bd))
+                    continue
+                ok = insert_key(ob, key, frame, None if v is None else float(v), bd)
+                count += bool(ok)
+                fc = cb.fcurve(ob, key) if ok and (kinds[0] or kinds[1]) else None
+                kp = _point_at(fc, frame) if fc is not None else None
+                if kp is not None:
+                    for side, kind in enumerate(kinds):
+                        if kind is not None:
+                            set_side(fc, kp, side, kind)
+                    reapply(fc)
             # Maya leaves the attribute alone when a key at another time goes onto an existing curve (until the time
             # changes); Blender's next depsgraph update writes every animated
             # property from its curve anyway, so the script sees that value right away (a kit difference)
@@ -211,8 +353,8 @@ def _remove_points(ob, key, a, b):
 
 
 def cutKey(*args, **kwargs):
-    """Remove keys (all, or in -time); returns the number of curves cut, 0 with -clear. The keys are
-    not put on the animation clipboard (the kit's clipboard holds Channel Box / Graph Editor copies)."""
+    """Remove keys (all, or in -time); returns the number of curves cut, 0 with -clear. Without -clear the keys go
+    onto the command clipboard first (copyKey / pasteKey: cmds_anim_ops.py)."""
     f = _Flags("cutKey", kwargs)
     at = f.get("attribute", "at")
     t = f.get("time", "t")
@@ -223,17 +365,68 @@ def cutKey(*args, **kwargs):
     f.get("shape", "s", True)
     f.done()
     a, b = _range(t)
+    targets = _targets(args, at, "animated")
+    if not clear:
+        from . import cmds_anim_ops
+        cmds_anim_ops.copy_to_clipboard(targets, t)     # Maya cutKey puts the keys on the clipboard
     curves = 0
-    for ob, keys in _targets(args, at, "animated"):
+    for ob, keys in targets:
         for key in keys:
             if _remove_points(ob, key, a, b):
                 curves += 1
+                fc = _cb().fcurve(ob, key)
+                if fc is not None:
+                    reapply(fc)
     # Maya: the attributes keep the values they had (a cut curve doesn't re-evaluate them)
     return 0 if clear else curves
 
 
+def _indices(index):
+    """Maya -index: an index, (first, last) or a list of those -> set of key indices (None = every key)."""
+    if index is None:
+        return None
+    items = index if isinstance(index, list) else [index]
+    out = set()
+    for it in items:
+        if isinstance(it, (tuple, list)):
+            lo, hi = int(it[0]), int(it[-1])
+            out.update(range(min(lo, hi), max(lo, hi) + 1))
+        else:
+            out.add(int(it))
+    return out
+
+
+def curve_points(fc, a, b, index=None):
+    """Sorted keys of ``fc`` within [a, b] and (``index``: a set) at those key indices."""
+    pts = sorted(fc.keyframe_points, key=lambda p: p.co.x)
+    return [kp for i, kp in enumerate(pts) if a - EPS <= kp.co.x <= b + EPS and (index is None or i in index)]
+
+
+_LONG = {"tx": "translateX", "ty": "translateY", "tz": "translateZ", "rx": "rotateX", "ry": "rotateY",
+         "rz": "rotateZ", "sx": "scaleX", "sy": "scaleY", "sz": "scaleZ", "v": "visibility"}
+
+
+def long_attr(key):
+    """Maya long attribute name of a Channel Box key (custom attributes: their own name)."""
+    cb = _cb()
+    if key.startswith(cb.CUSTOM_PREFIX):
+        return key[len(cb.CUSTOM_PREFIX):]
+    return _LONG.get(key, key)
+
+
+def curve_name(ob, key):
+    """Maya animCurve name of a channel's curve (Maya names it <node>_<attribute>: pCube1_translateX)."""
+    return f"{ob.name}_{long_attr(key)}"
+
+
+def _value(key, y, ob):
+    v = from_internal(key, y, ob)
+    return float(v)
+
+
 def keyframe(*args, **kwargs):
-    """Query (-q -tc / -vc / -kc, optional -time range) or change (-e: -tc / -vc, -r relative or absolute) keys."""
+    """Query (-q -tc / -vc / -kc / -name / -eval / -breakdown, optional -time range and -index) or change (-e: -tc /
+    -vc, -r relative or absolute, -breakdown on / off) keys."""
     f = _Flags("keyframe", kwargs)
     query = f.get("query", "q", False)
     edit = f.get("edit", "e", False)
@@ -244,8 +437,18 @@ def keyframe(*args, **kwargs):
     kc = f.get("keyframeCount", "kc", False)
     relative = f.get("relative", "r", False)
     f.get("absolute", "a", False)
-    f.get("index", None)
+    index = _indices(f.get("index", "index"))
     f.get("option", "o", "move")
+    name = f.get("name", "n", False)
+    ev = f.get("eval", "ev", False)
+    bd = f.get("breakdown", "bd")
+    ic = f.get("indexValue", "iv", False)
+    f.get("hierarchy", "hi", "none")
+    f.get("shape", "s", True)
+    f.get("controlPoints", "cp", False)
+    f.get("includeUpperBound", "iub", True)
+    f.get("adjustBreakdown", "abd", True)
+    f.get("animation", "an", "keysOrObjects.")
     f.done()
     a, b = _range(t)
     cb = _cb()
@@ -255,23 +458,33 @@ def keyframe(*args, **kwargs):
             fc = cb.fcurve(ob, key)
             if fc is None:
                 continue
-            pts = [kp for kp in fc.keyframe_points if a - EPS <= kp.co.x <= b + EPS]
-            groups.append((ob, key, fc, pts))
+            groups.append((ob, key, fc, curve_points(fc, a, b, index)))
     if query:
         if kc:
             return sum(len(p) for *_x, p in groups)
+        if name:
+            return [curve_name(ob, key) for ob, key, *_x in groups] or None
+        if ev:
+            scene = bpy.context.scene
+            ts = _times(t) or [scene.frame_current + scene.frame_subframe]
+            ts = sorted(set(ts))
+            return [_value(key, fc.evaluate(x), ob) for ob, key, fc, _p in groups for x in ts] or None
+        if bd:
+            return [float(kp.co.x) for *_x, pts in groups for kp in pts if kp.type == 'BREAKDOWN'] or None
         out = []
-        for ob, key, _fc, pts in groups:
-            for kp in sorted(pts, key=lambda p: p.co.x):
+        for ob, key, fc, pts in groups:
+            order = sorted(fc.keyframe_points, key=lambda p: p.co.x)
+            for kp in pts:
                 row = []
+                if ic:
+                    row.append(next(i for i, p in enumerate(order) if p == kp))
                 if tc:
                     row.append(float(kp.co.x))
-                if vc or not tc:
-                    v = from_internal(key, kp.co.y, ob)
-                    row.append(float(v) if not isinstance(v, bool) else float(v))
+                if vc or not (tc or ic):
+                    row.append(_value(key, kp.co.y, ob))
                 out += row
         return out or None
-    if not (edit or tc is not None or vc is not None):
+    if not (edit or tc is not None or vc is not None or bd is not None):
         raise TypeError("keyframe: use -query or -edit with -timeChange / -valueChange")
     changed, touched = 0, []
     for ob, key, fc, pts in groups:
@@ -289,7 +502,9 @@ def keyframe(*args, **kwargs):
                 else:
                     y = to_internal(key, float(vc), ob)
                 _move_value(kp, y)
-        fc.update()
+            if bd is not None:
+                kp.type = 'BREAKDOWN' if bd else 'KEYFRAME'
+        reapply(fc)
         changed += 1
         touched.append((ob, key))
     refresh(touched)
@@ -357,4 +572,5 @@ def playbackOptions(*args, **kwargs):
     return None
 
 
-__all__ = ["currentTime", "setKeyframe", "cutKey", "keyframe", "playbackOptions", "insert_key", "refresh"]
+__all__ = ["currentTime", "setKeyframe", "cutKey", "keyframe", "playbackOptions", "insert_key", "refresh",
+           "set_side", "side_name", "reapply", "tangent_kind", "curve_points", "curve_name"]

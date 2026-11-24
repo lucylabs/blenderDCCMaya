@@ -8,10 +8,10 @@ import math
 import types
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 from .. import axis_display
-from .cmds_shim import _from_bu, _from_rad, _view_layer, matrix_to_maya
+from .cmds_shim import _from_bu, _from_rad, _view_layer, matrix_from_maya, matrix_to_maya
 
 NODES = "allset_cmds_nodes"          # object ID property: Maya constraint nodes {name: {type, targets, ...}}
 JOINT_RADIUS = "allset_radius"       # bone ID property: Maya joint radius (default 1)
@@ -67,6 +67,25 @@ def find_node(name):
         if entry is not None:
             return ob, short, entry
     return None
+
+
+PV_NODE = "allset_pv_node"          # IK handle: the name of its Maya poleVectorConstraint node (cmds_deform_ops)
+
+
+def pole_node(name):
+    """The IK handle whose poleVectorConstraint node is ``name``, else None."""
+    short = str(name).rsplit("|", 1)[-1]
+    if not short:
+        return None
+    for ob in bpy.data.objects:
+        if ob.get(PV_NODE) == short:
+            return ob
+    return None
+
+
+def pole_nodes():
+    """[(poleVectorConstraint node name, IK handle)] in the scene."""
+    return [(ob[PV_NODE], ob) for ob in bpy.context.scene.objects if isinstance(ob.get(PV_NODE), str)]
 
 
 def _node_of_type(ob, mtype):
@@ -143,7 +162,9 @@ def _no_scale(m):
 
 def evaluated_local(ob):
     """Maya's local matrix of ``ob`` after its constraints (without the pivot offset): what Maya's channels read."""
-    return Matrix.Translation(-Vector(ob.delta_location)) @ _raw_frame(ob).inverted_safe() @ ob.matrix_world
+    m = Matrix.Translation(-Vector(ob.delta_location)) @ _raw_frame(ob).inverted_safe() @ ob.matrix_world
+    off = axis_display.rest_offset(ob)       # a level camera / light: its rest turn is Maya's rotate 0
+    return m @ Matrix.Rotation(-off, 4, 'X') if off else m
 
 
 def maya_euler(m3, order='XYZ'):
@@ -207,11 +228,29 @@ def find_joint(name):
     return None
 
 
+def orient_turn(bone):
+    """The rotation (Blender axes, 3x3) of ``bone``'s Maya jointOrient (``JOINT_ORIENT``, Maya's xyz order)."""
+    jo = bone.get(JOINT_ORIENT)
+    if jo is None or not any(abs(float(x)) > 1e-12 for x in jo):
+        return Matrix.Identity(3)
+    return matrix_from_maya(Euler([float(x) for x in jo], 'XYZ').to_matrix().to_4x4()).to_3x3()
+
+
+def rest_turn(bone):
+    """A joint's axes at rest in armature space: its parents' jointOrients and its own (``cmds.joint`` makes 0 0 0:
+    world-aligned; ``joint -e -oj`` sets them, cmds_joints.py)."""
+    m = Matrix.Identity(3)
+    for b in reversed([bone, *bone.parent_recursive]):
+        m = m @ orient_turn(b)
+    return m
+
+
 def joint_world(arm, bone):
-    """Maya world matrix of a joint: its position, the pose turn (jointOrient 0: the bone's rest axis is not Maya's)."""
+    """Maya world matrix of a joint: its position, the pose turn and its rest axes (``rest_turn``; the bone's own
+    rest axis is not Maya's)."""
     pb = arm.pose.bones[bone.name]
     turn = (pb.matrix @ bone.matrix_local.inverted()).to_3x3()
-    m = turn.to_4x4()
+    m = (turn @ rest_turn(bone)).to_4x4()
     m.translation = pb.head
     return arm.matrix_world @ m
 
@@ -225,3 +264,11 @@ def _joint_parent_world(arm, bone):
 
 def joint_local(arm, bone):
     return _joint_parent_world(arm, bone).inverted_safe() @ joint_world(arm, bone)
+
+
+def joint_rotate_local(arm, bone):
+    """``joint_local`` without the jointOrient (Maya's local rotation = jointOrient x rotate): what translate /
+    rotate / scale read."""
+    t, q, s = joint_local(arm, bone).decompose()
+    r = orient_turn(bone).inverted() @ q.to_matrix()
+    return Matrix.LocRotScale(t, r.to_quaternion(), s)

@@ -5,18 +5,18 @@ in a new skeleton; -p / -r / -n / -rad, -q / -e) and the joint helpers the DAG c
 operators/joint_tool.py; re-exported by cmds_rig.py."""
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from .cmds_shim import (_Flags, _flatten, _selection, _view_layer, _to_bu, _from_bu, _from_rad, linear_factor,
-                        from_maya, to_maya)
+                        from_maya, matrix_to_maya, to_maya)
 from .cmds_rig_common import (JOINT_RADIUS, JOINT_ORIENT, _KEY, _cb, _taken_names, _channel_values, find_joint,
-                              joint_world, joint_local)
+                              maya_euler, joint_world, joint_rotate_local, rest_turn)
 
 
 def _joint_attr(arm, bone, attr, time=None):
     """getAttr on a joint (translate / rotate / scale / radius / jointOrient / visibility)."""
     _view_layer()
-    vals = _channel_values(arm, joint_local(arm, bone))
+    vals = _channel_values(arm, joint_rotate_local(arm, bone))
     comp = {"translate": "t", "t": "t", "rotate": "r", "r": "r", "scale": "s", "s": "s"}
     if attr in comp:
         return [tuple(vals[comp[attr] + a] for a in "xyz")]
@@ -84,6 +84,10 @@ def joint(*args, **kwargs):
     f.get("absolute", "a", False)
     f.get("zeroScaleOrient", "zso", False)
     f.get("scaleCompensate", "sc", True)
+    oj = f.get("orientJoint", "oj")
+    sao = f.get("secondaryAxisOrient", "sao")
+    aos = f.get("autoOrientSecondaryAxis", "aos", False)
+    children = f.get("children", "ch", False)
     f.done()
     context = bpy.context
     if query or edit:
@@ -103,6 +107,8 @@ def joint(*args, **kwargs):
             raise TypeError("joint -query needs -position, -radius or -name")
         if rad is not None:
             bone[JOINT_RADIUS] = float(rad)
+        if oj is not None:
+            _orient(context, arm, bone.name, str(oj), sao, bool(aos), bool(children))
         return None
     if args:
         raise TypeError("joint takes no objects (it works on the selection)")
@@ -148,6 +154,55 @@ def joint(*args, **kwargs):
         parenting.set_parent_maya(arm, under)
     _view_layer()
     return jname
+
+
+_SAO = {"xup": ("X", "+"), "xdown": ("X", "-"), "yup": ("Y", "+"), "ydown": ("Y", "-"), "zup": ("Z", "+"),
+        "zdown": ("Z", "-")}
+
+
+def _orient(context, arm, name, oj, sao, aos, children):
+    """``joint -e -oj xyz -sao yup [-ch] [-aos]`` = Skeleton > Orient Joint (``joints.orient``) on joint ``name``
+    (``-ch`` and its children). ``-sao`` is in Maya's axes (Y-up display: yup = the scene's up, Blender +Z);
+    without it the secondary axis follows the bend alone; ``-oj none`` = Orient Joint to World."""
+    from .. import axis_display
+    from ..operators import joints, scene_axes
+    oj = oj.lower()
+    if oj != "none" and (len(oj) != 3 or set(oj) != set("xyz")):
+        raise RuntimeError(f"joint: invalid -orientJoint '{oj}' (xyz, yzx, zxy, zyx, yxz, xzy or none)")
+    key = "none" if sao is None else str(sao).lower()
+    if key != "none" and key not in _SAO:
+        raise RuntimeError(f"joint: invalid -secondaryAxisOrient '{sao}' (xup, xdown, yup, ydown, zup, zdown, none)")
+    if key == "none":
+        scene_sao = "NONE"
+    else:
+        axis, sign = _SAO[key]
+        if axis_display.on():
+            axis, sign = scene_axes.signed_from_yup(axis, sign)
+        scene_sao = axis + sign
+    if context.view_layer.objects.active is not arm or context.mode not in ('OBJECT', 'POSE'):
+        _object_mode(context)                  # the joints' selection (pose mode on this skeleton) stays
+        context.view_layer.objects.active = arm
+    skipped = []
+    with context.temp_override(active_object=arm, object=arm):
+        joints.orient(arm, [name], scene_sao, children, oj, aos, skipped)
+    # the kit's new Maya frames (joint_frames.maya_bone_frame) -> the jointOrients the shim's joints read, parents
+    # first (a joint's axes = its parents' jointOrients x its own: cmds_rig_common.rest_turn)
+    maya_world = joints.armature_world(arm).inverted()
+    bone = arm.data.bones[name]
+    done = {n for n, _why in skipped}
+    for b in sorted([bone, *(bone.children_recursive if children else ())], key=lambda b: len(b.parent_recursive)):
+        if b.name in done:
+            continue
+        axes = joints.maya_bone_frame(b) @ maya_world               # armature space, world-aligned = identity
+        parent = rest_turn(b.parent) if b.parent is not None else Matrix.Identity(3)
+        local = matrix_to_maya((parent.inverted() @ axes).to_4x4()).to_3x3()
+        b[JOINT_ORIENT] = tuple(maya_euler(local))         # Maya's angles: the middle one within +-90
+    if skipped:                              # Maya warns and orients the others (allset.orient_joint's lines)
+        from .runner import message
+        for jname, why in skipped:
+            message("WARNING", f"Skipping {jname}: {why}")
+        message("WARNING", f"Cannot perform joint orientation. Transform {skipped[0][0]} has non-zero rotations.")
+    _view_layer()
 
 
 def _select_joints(names, add=False):

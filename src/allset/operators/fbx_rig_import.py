@@ -16,7 +16,7 @@ What Blender's FBX reader does with a Maya rig:
    cubic + auto, no slopes stored) is Blender's Auto Clamped handle with the curve's Continuous Acceleration smoothing;
    user / break tangents (Maya linear, flat, spline,
    clamped, plateau, fixed are written that way) keep their slopes (value per second) as free handles at 1/3 of the
-   span; linear / constant keys keep their interpolation. Weighted tangents are read as non-weighted.
+   span; linear / constant keys keep their interpolation. Weighted tangents keep their weights (handle length).
 2. The bone correction C (Blender bone axes in the FBX joint frame) is read at the earliest key frame, where Blender's
    linear sampling is still exact (every curve holds its first value before its first key). Then a bone's pose basis
    is B(t) = K . L(t) . C with L = T . Pre . R . S the FBX local matrix and K constant (rest and parent correction).
@@ -43,6 +43,7 @@ KTIME = 46186158000                   # FBX ticks per second
 # FBX KeyAttrFlags (FbxAnimCurveDef)
 _CONSTANT, _LINEAR, _CUBIC = 0x02, 0x04, 0x08
 _AUTO, _TCB, _USER, _BREAK = 0x100, 0x200, 0x400, 0x800
+_WEIGHTED_RIGHT, _WEIGHTED_NEXT_LEFT = 0x01000000, 0x02000000
 # FBX RotationOrder enum -> axis application order (eEulerXYZ = X first)
 _ORDERS = {0: "XYZ", 1: "XZY", 2: "YZX", 3: "YXZ", 4: "ZXY", 5: "ZYX"}
 _AXES = "XYZ"
@@ -58,9 +59,17 @@ def _expand(per_attr, refs, width):
     return out
 
 
+def _weights(word):
+    """(right weight, next left weight) packed in a KeyAttrDataFloat slot: two 16-bit fractions x 10000."""
+    import struct
+    bits = struct.unpack("<I", struct.pack("<f", float(word)))[0]
+    return (bits & 0xFFFF) / 10000.0, (bits >> 16) / 10000.0
+
+
 def curve_keys(curve, fps):
-    """[(frame, value, interp, left, right)] of an FBX AnimationCurve; left / right = None (auto) or a slope in
-    value per frame."""
+    """[(frame, value, interp, left, right, left weight, right weight)] of an FBX AnimationCurve; left / right =
+    None (auto) or a slope in value per frame; a weight (weighted tangents: the handle's length in time as a
+    fraction of the span) or None (1/3 of the span, non-weighted)."""
     times = [t / KTIME * fps for t in curve.first(b"KeyTime").props[0]]
     vals = list(curve.first(b"KeyValueFloat").props[0])
     flags_e = curve.first(b"KeyAttrFlags")
@@ -84,17 +93,23 @@ def curve_keys(curve, fps):
         # a key's left slope is the previous key's NextLeftSlope unless the key itself is auto (a Maya fixed
         # tangent after an auto key keeps its slope on the auto key, tests/maya223 hand.rotateY)
         left = data[k - 1][1] / fps if k > 0 and not auto else None
-        out.append([times[k], vals[k], interp, left, right])
+        rw = _weights(data[k][2])[0] if f & _WEIGHTED_RIGHT and right is not None else None
+        lw = (_weights(data[k - 1][2])[1] if k > 0 and flags[k - 1] & _WEIGHTED_NEXT_LEFT and left is not None
+              else None)
+        out.append([times[k], vals[k], interp, left, right, lw, rw])
     return out
 
 
 def fill_fcurve(fc, keys, a=1.0, b=0.0):
-    """Write ``keys`` (curve_keys) into F-curve ``fc`` as a * value + b (slopes x a)."""
+    """Write ``keys`` (curve_keys) into F-curve ``fc`` as a * value + b (slopes x a). A weighted tangent's handle
+    reaches its weight x the span in time (Maya weighted curves); others 1/3 of the span (Maya non-weighted)."""
     kp = fc.keyframe_points
     kp.clear()
     kp.add(len(keys))
     auto = False
-    for i, (f, v, interp, left, right) in enumerate(keys):
+    for i, key in enumerate(keys):
+        f, v, interp, left, right = key[:5]
+        lw, rw = (key[5], key[6]) if len(key) > 6 else (None, None)
         p = kp[i]
         p.co = (f, a * v + b)
         p.interpolation = interp
@@ -104,14 +119,14 @@ def fill_fcurve(fc, keys, a=1.0, b=0.0):
             p.handle_left_type = 'AUTO_CLAMPED'
             auto = True
         else:
-            d = (f - prev_f) / 3.0
+            d = (f - prev_f) * (lw if lw is not None else 1.0 / 3.0)
             p.handle_left_type = 'FREE'
             p.handle_left = (f - d, a * (v - left * d) + b)
         if right is None:
             p.handle_right_type = 'AUTO_CLAMPED'
             auto = True
         else:
-            d = (next_f - f) / 3.0
+            d = (next_f - f) * (rw if rw is not None else 1.0 / 3.0)
             p.handle_right_type = 'FREE'
             p.handle_right = (f + d, a * (v + right * d) + b)
     if auto:
@@ -361,9 +376,104 @@ def fix_armature(context, arm, path):
         for j in joints.values():
             for name, keys in j.keys.items():
                 scratch.add(f"{j.uid}:{name}", keys, f0)
+        from .. import axis_display
+        if axis_display.on():
+            orient_like_maya(context, arm, joints, parents, f0)
         return _rebuild(context, arm, joints, parents, scratch, f0, tree, fps)
     finally:
         scratch.close()
+
+
+def _rest_frames(joints, parents):
+    """{uid: rotation} of each joint's Maya frame at rotate 0 in the file's world axes: the parents' and its own
+    jointOrient (PreRotation) and rotateAxis (PostRotation^-1)."""
+    out = {}
+
+    def frame(uid):
+        if uid not in out:
+            j = joints[uid]
+            m = _rot(j.pre)
+            if any(j.post):
+                m = m @ _rot(j.post).inverted()
+            p = parents[uid]
+            out[uid] = (frame(p) @ m) if p is not None else m
+        return out[uid]
+    for uid in joints:
+        frame(uid)
+    return out
+
+
+def orient_like_maya(context, arm, joints, parents, f0):
+    """Turn the reader's bones (its own bone axes) into Maya's joint frames the kit's way (joint_frames.JOINT_AXES:
+    bone Y = joint X down the chain, bone Z = joint Y) at rotate 0, heads in place, the pose at ``f0`` kept; the
+    joints carry Maya's jointOrient for the cmds look-alike (``allset_joint_orient``). The reader's curves of these
+    bones go (_rebuild writes Maya's). Bones are disconnected first: a connected child's head would follow its
+    parent's new tail (kit #416)."""
+    from .joint_frames import JOINT_AXES
+    scene = context.scene
+    scene.frame_set(math.floor(f0), subframe=f0 - math.floor(f0))
+    context.view_layer.update()
+    names = {uid: j.name for uid, j in joints.items()}
+    posed = {uid: arm.pose.bones[n].matrix.copy() for uid, n in names.items()}
+    old_rest = {uid: arm.data.bones[n].matrix_local.to_3x3().normalized() for uid, n in names.items()}
+    for uid, n in names.items():
+        _clear_bone_curves(arm, arm.pose.bones[n])
+    rest = _rest_frames(joints, parents)
+    axes_inv = JOINT_AXES.inverted()
+    new_rest = {uid: (rest[uid] @ axes_inv).normalized() for uid in joints}
+    view_layer = context.view_layer
+    prev_active, prev_mode = view_layer.objects.active, arm.mode
+    hidden = arm.hide_get(view_layer=view_layer) if arm.name in view_layer.objects else False
+    if hidden:
+        arm.hide_set(False, view_layer=view_layer)
+    view_layer.objects.active = arm
+    with context.temp_override(active_object=arm, object=arm, selected_objects=[arm],
+                               selected_editable_objects=[arm]):
+        bpy.ops.object.mode_set(mode='EDIT')
+        ebs = arm.data.edit_bones
+        for eb in ebs:
+            eb.use_connect = False
+        heads = {uid: ebs[n].head.copy() for uid, n in names.items()}
+        for uid, n in names.items():
+            eb = ebs[n]
+            length = eb.length
+            y = new_rest[uid].col[1]
+            # down the chain: a child joint on the new Y axis sets the length (Maya draws the bone to it)
+            for cu, p in parents.items():
+                if p == uid:
+                    d = heads[cu] - heads[uid]
+                    if d.length > 1e-6 and abs(d.normalized().dot(y) - 1.0) < 1e-6:
+                        length = d.length
+                        break
+            m = new_rest[uid].to_4x4()
+            m.translation = heads[uid]
+            eb.matrix = m
+            eb.length = length
+        bpy.ops.object.mode_set(mode=prev_mode if prev_mode != 'EDIT' else 'OBJECT')
+    if hidden:
+        arm.hide_set(True, view_layer=view_layer)
+    view_layer.objects.active = prev_active
+    # the same pose in the new bone axes, parents first
+    depth = {}
+
+    def level(uid):
+        if uid not in depth:
+            depth[uid] = 0 if parents[uid] is None else level(parents[uid]) + 1
+        return depth[uid]
+    for uid in sorted(joints, key=level):
+        pb = arm.pose.bones[names[uid]]
+        rot = posed[uid].to_3x3().normalized() @ old_rest[uid].transposed() @ new_rest[uid]
+        sc = posed[uid].to_scale()
+        m = (rot @ Matrix.Diagonal(sc)).to_4x4()
+        m.translation = posed[uid].translation
+        pb.matrix = m
+        context.view_layer.update()
+    try:
+        from ..command_line.cmds_rig_common import JOINT_ORIENT
+    except ImportError:
+        return
+    for uid, j in joints.items():
+        arm.data.bones[names[uid]][JOINT_ORIENT] = tuple(math.radians(a) for a in j.pre)
 
 
 def _world(joints, parents, scratch, uid, frame, cache):

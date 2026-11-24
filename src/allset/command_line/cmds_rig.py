@@ -36,7 +36,7 @@ from .cmds_rig_common import (NODES, JOINT_RADIUS, JOINT_ORIENT, UP_PREFIX, CHAN
                               _cons, _target, _aliases, _taken_names, _new_node_name, _keys_of, _foreign_keys,
                               _raw_frame, _own_world, _no_scale, evaluated_local, maya_euler, _channel_values,
                               constrained_values, _skeletons, joint_names, find_joint, joint_world,
-                              _joint_parent_world, joint_local)  # noqa: F401
+                              _joint_parent_world, joint_local, joint_rotate_local)  # noqa: F401
 from .cmds_constraints import (_requested_keys, _axes, _bake, _up_helper, _axis, _add_blender, _reweigh,
                                _remove_node, delete_node, _resolve, _con_of_target, _vec, _constrain,
                                parentConstraint, pointConstraint, orientConstraint, scaleConstraint,
@@ -86,7 +86,10 @@ def node_type(name):
     if find_joint(name) is not None and bpy.data.objects.get(str(name).rsplit("|", 1)[-1]) is None:
         return "joint"
     hit = find_node(name)
-    return hit[2]["type"] if hit is not None else None
+    if hit is not None:
+        return hit[2]["type"]
+    from .cmds_rig_common import pole_node
+    return "poleVectorConstraint" if pole_node(name) is not None else None
 
 
 def _is_joint(name):
@@ -190,6 +193,8 @@ def _xform(fn, args, kwargs):
     ws = _flag(kwargs, "worldSpace", "ws", False)
     # a joint's frame here is world-aligned (jointOrient 0, the pose turn): Maya's axes conjugate it (Y-up display)
     m = matrix_to_maya(joint_world(arm, bone) if ws else joint_local(arm, bone))
+    if not ws and _flag(kwargs, "rotation", "ro"):
+        m = matrix_to_maya(joint_rotate_local(arm, bone))      # rotate, without the jointOrient
     if _flag(kwargs, "rotatePivot", "rp") or _flag(kwargs, "scalePivot", "sp") or \
             _flag(kwargs, "translation", "t"):
         return [_from_bu(x) for x in m.translation]
@@ -272,8 +277,9 @@ def _ls(fn, args, kwargs):
     types_ = [typ] if isinstance(typ, str) else list(typ or [])
     sl = _flag(kwargs, "selection", "sl", False)
     names = [str(n) for n in _flatten(args)]
-    special = [t for t in types_ if t in ("joint", "constraint") + CONSTRAINT_TYPES]
+    special = [t for t in types_ if t in ("joint", "constraint", "poleVectorConstraint") + CONSTRAINT_TYPES]
     if special and len(special) == len(types_):
+        from .cmds_rig_common import pole_nodes
         out = []
         if "joint" in special:
             out += sorted(joint_names())
@@ -283,6 +289,8 @@ def _ls(fn, args, kwargs):
             for node, entry in nodes_of(ob):
                 if "constraint" in special or entry["type"] in special:
                     out.append(node)
+        if "constraint" in special or "poleVectorConstraint" in special:
+            out += [n for n, _h in pole_nodes()]
         if names:
             out = [n for n in out if n in names]
         if sl:
@@ -330,8 +338,29 @@ def _delete(fn, args, kwargs):
     strs = [str(n) for n in names if isinstance(n, str)]
     nodes = [n for n in strs if find_node(n) is not None]
     jnts = [n for n in strs if _is_joint(n)]
+    from . import cmds_components as comp
+    parts = [n for n in strs if comp.is_component(n)]
+    if parts:
+        if any(k in kwargs for k in ("constructionHistory", "ch")):
+            raise RuntimeError("delete -ch: give objects, not components")
+        comp.delete_components(parts)
+        names = [n for n in names if n not in parts]
+        if not names:
+            _view_layer()
+            return None
+    from .cmds_rig_common import pole_node, PV_NODE
+    poles = [n for n in strs if n not in nodes and pole_node(n) is not None]
+    for n in poles:            # Maya: the handle keeps the pole vector it had
+        h = pole_node(n)
+        for k in (PV_NODE, "allset_pole_object"):
+            if k in h:
+                del h[k]
+    names = [n for n in names if n not in poles]
+    if poles and not names:
+        _view_layer()
+        return None
     if not nodes and not jnts:
-        return PASS
+        return fn(*names, **kwargs) if parts else PASS
     for n in nodes:
         delete_node(n)
     if jnts:
@@ -351,10 +380,52 @@ def _obj_exists(fn, args, kwargs):
         return "." not in name or name.split(".", 1)[1] in _aliases(hit[0], hit[2])
     if _is_joint(node):
         return True
+    from .cmds_rig_common import pole_node
+    if "." not in name and pole_node(node) is not None:
+        return True
     return PASS
 
 
-_INTERCEPT = {"getAttr": _get_attr, "setAttr": _set_attr, "xform": _xform, "listRelatives": _list_relatives,
+def _transform(command):
+    """move / rotate / scale on joints and (move) mesh components; objects go on to the shim's command."""
+    def handler(fn, args, kwargs):
+        from . import cmds_components as comp
+        from .cmds_shim import _split_values
+        try:
+            values, names = _split_values(args)
+        except ValueError:
+            return PASS
+        names = [n for n in names if n is not None] or _selected_joints()
+        joints = [n for n in names if _is_joint(n)]
+        parts = [n for n in names if comp.is_component(n)]
+        if not joints and not parts:
+            return PASS
+        relative = bool(_flag(kwargs, "relative", "r", False))
+        if parts:
+            if command == "move":
+                comp.move_components(parts, values, relative)
+            else:
+                comp.transform_components(parts, values, command, relative)
+        if joints:
+            run = {"move": comp.move_joints, "rotate": comp.rotate_joints, "scale": comp.scale_joints}[command]
+            run([find_joint(n) for n in joints], values, relative)
+        rest = [n for n in names if n not in joints and n not in parts]
+        if rest:
+            fn(*values, *rest, **kwargs)
+        return None
+    return handler
+
+
+def _selected_joints():
+    """Names of the selected pose bones (pose mode), Maya's selected joints."""
+    ob = bpy.context.view_layer.objects.active
+    if ob is None or ob.type != 'ARMATURE' or ob.mode != 'POSE':
+        return []
+    return [pb.name for pb in ob.pose.bones if pb.bone.select]
+
+
+_INTERCEPT = {"move": _transform("move"), "rotate": _transform("rotate"), "scale": _transform("scale"),
+              "getAttr": _get_attr, "setAttr": _set_attr, "xform": _xform, "listRelatives": _list_relatives,
               "ls": _ls, "select": _select, "delete": _delete, "objExists": _obj_exists}
 
 

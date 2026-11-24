@@ -16,8 +16,8 @@ from .cb_pane import Lines, ROW_SCALE, _last, _redraw, _reveal, _scroll, _scroll
 from .cb_keys import CUSTOM_PREFIX, MAIN, MAIN_BY_KEY, custom_keys, is_hidden, is_locked, row_key
 from .cb_inputs import (SHAPE_PROPS, _drawing_sigs, _inputs, _modifier_props, _nth_constraint, _nth_of_type, _virtual,
                         blend_shape_key, blend_shape_node, blend_shape_targets, con_node, constrained_keys,
-                        constraint_enabled, constraint_node_name, constraints, is_open, mod_node, pick_node,
-                        rebuild_rows, row_for, shape_label, weight_name)
+                        history_node, constraint_enabled, constraint_node_name, constraints, is_open, mod_node,
+                        pick_node, rebuild_rows, row_for, shape_label, weight_name)
 from .cb_values import (_held_states, _holding, _holds_states, channel_label, entry_kind, get_value, has_channel,
                         row_state)
 from .cb_selection import sel_toggle, selected_channels, selection_column, value_cell
@@ -316,7 +316,11 @@ def draw_inputs(lines, context, ob):
     from . import creation_inputs
     created = creation_inputs.has_node(ob)   # the primitive's creation node, oldest history
     key = blend_shape_key(ob)                # the mesh's blendShape node (#204)
-    if not (inputs or cons or last is not None or created or key is not None):
+    from ..operators import extrude_record, prim_history
+    chained = {n for n, _t in prim_history.chain(ob)} if created else set()
+    # a record a later edit left behind stays listed, read-only (Maya keeps polyBevel1 after a tweak)
+    stale = extrude_record.stale_record(ob) if last is None else None
+    if not (inputs or cons or last is not None or created or key is not None or stale is not None):
         return
     r = lines.row()
     if r is not None:
@@ -329,8 +333,10 @@ def draw_inputs(lines, context, ob):
     if modeled:
         for record in reversed(modeled):
             in_view.draw_cb_node(lines, context, record)
-    elif last is not None:
+    elif last is not None and last.name not in chained:     # else drawn at its place among the noted nodes
         in_view.draw_cb_node(lines, context, last)
+    elif stale is not None and stale.name not in chained:
+        node_row(lines, ob, history_node(stale.name), stale.name, tip=creation_inputs.READ_ONLY_TIP, active=False)
     from . import attribute_editor
     for mod in inputs:
         # the Maya node name the Attribute Editor shows (Blender's automatic "Armature" = skinCluster1, #97)

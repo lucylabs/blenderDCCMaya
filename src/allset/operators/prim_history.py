@@ -76,7 +76,7 @@ def node_dict(owner):
 
 def attrs(owner):
     node = node_dict(owner)
-    if node is None:
+    if node is None or node.get(INPUT_ONLY):
         return {}
     out = prim_shapes.defaults(node["type"])
     out.update({k: v for k, v in node["attrs"].items() if k in out})
@@ -188,7 +188,7 @@ def is_valid(owner):
 def node_of(ob):
     """(owner, node dict) of ``ob``'s live creation node, or (None, None)."""
     owner = owner_of(ob)
-    if owner is None:
+    if owner is None or owner[KEY].get(INPUT_ONLY):
         return None, None
     from . import model_history
     data = model_history.read(ob)
@@ -207,6 +207,101 @@ def _next_name(node_type):
                 taken.add(idb[KEY].get("name", ""))
     from . import naming
     return f"{node_type}{naming.next_number(node_type, taken)}"   # Maya: one past the highest
+
+
+# --- later nodes (#204, #327) -------------------------------------------------------------------------------------
+# Maya keeps the creation node upstream of every later edit: after a bevel, smooth, extrude or Freeze
+# Transformations ``listHistory`` / Channel Box INPUTS show the new node AND polyCube1 (polyBevel1, polyCube1;
+# transformGeometry1, polyCube1). The kit's creation node hides once the shape no longer is what it built (a rebuild
+# would lose the edit), so every kit node made after it is noted in the node's ``chain`` ([{name, type}], oldest
+# first). A node with a chain stays listed (``listed_node``) even when its shape changed; its attributes are then
+# read-only: editing them would need the later nodes replayed, which only Preferences > Persistent Modeling History
+# does (``model_history``; with it on the chain isn't kept, the recipe lists the nodes). Delete History and Duplicate
+# drop the chain with the node.
+CHAIN = "chain"
+
+
+def note_node(ob, name, node_type):
+    """Note kit node ``name`` (``polyBevel1``, ``transformGeometry1``) as made on ``ob`` after its creation node.
+    Nothing without a creation node, with Construction History off or with Persistent Modeling History on."""
+    owner = owner_of(ob)
+    if owner is None or not name or not history_on(bpy.context):
+        return
+    from . import model_history
+    if model_history.enabled():
+        return
+    node = owner[KEY]
+    entries = [dict(e) for e in node_dict(owner).get(CHAIN, ())]
+    if any(e.get("name") == name for e in entries):
+        return                                  # the same node again (Adjust Last Operation, a value change)
+    from . import extrude
+    rec = extrude.RECORDS.get(ob.name) if isinstance(ob, bpy.types.Object) else None
+    if (rec is not None and rec.pre is not None and getattr(ob.data, "session_uid", None) == rec.mesh_uid
+            and rec.name != name and not any(e.get("name") == rec.name for e in entries)):
+        # the kit's last record (polyPlanarProj1) was made before this node: keep its place in the order
+        entries.append({"name": str(rec.name), "type": str(rec.spec.node_type)})
+    entries.append({"name": str(name), "type": str(node_type)})
+    node[CHAIN] = entries
+
+
+def chain(ob, skip=()):
+    """[(name, type)] of the kit nodes noted after ``ob``'s creation node, newest first, without ``skip``."""
+    node = node_dict(owner_of(ob))
+    if node is None:
+        return []
+    return [(e["name"], e["type"]) for e in reversed(node.get(CHAIN, ())) if e.get("name") not in skip]
+
+
+def listed_node(ob):
+    """(owner, node, live) of the creation node ``ob``'s history lists: the live node (``node_of``, editable), else
+    one that later kit nodes were made on, or a node over kept inputs (polyUnite1: read-only, ``live`` False), else
+    (None, None, False)."""
+    owner = owner_of(ob)
+    node = node_dict(owner)
+    if node is not None and node.get(INPUT_ONLY):
+        return owner, node, False
+    owner, node = node_of(ob)
+    if node is not None:
+        return owner, node, True
+    owner = owner_of(ob)
+    node = node_dict(owner)
+    if node is not None and node.get(CHAIN):
+        return owner, node, False
+    return None, None, False
+
+
+# A node that combines kept inputs (polyUnite1, polySeparate1: operators/mesh_maya.py ``history_inputs``) stands in
+# for the creation node of the shape it made: listed (read-only) above its inputs' history, later nodes are noted on it
+INPUT_ONLY = "input_only"
+
+
+def set_input_node(data, name, node_type):
+    """Make ``name`` (``node_type``) the history node of mesh ``data`` (replacing a creation node it carried)."""
+    data[KEY] = {"name": str(name), "type": str(node_type), "attrs": {}, "sig": "", INPUT_ONLY: 1}
+
+
+def any_node_name(node_type):
+    """``<node_type>N`` one past every name of the type in use (creation nodes and noted chains)."""
+    taken = set()
+    for coll in (bpy.data.meshes, bpy.data.curves, bpy.data.objects):
+        for idb in coll:
+            if idb.users and KEY in idb:
+                d = idb[KEY].to_dict()
+                taken.add(d.get("name", ""))
+                taken.update(e.get("name", "") for e in d.get(CHAIN, ()))
+    from . import naming
+    return f"{node_type}{naming.next_number(node_type, taken)}"
+
+
+def next_node_name(node_type):
+    """``transformGeometryN``: one past the highest of the type noted in any chain."""
+    taken = set()
+    for coll in (bpy.data.meshes, bpy.data.curves, bpy.data.objects):
+        for idb in coll:
+            if idb.users and KEY in idb:
+                taken.update(e.get("name", "") for e in idb[KEY].to_dict().get(CHAIN, ()))
+    from . import naming
+    return f"{node_type}{naming.next_number(node_type, taken)}"
 
 
 def drop(ob):
@@ -366,7 +461,7 @@ def rebuild(context, ob, changes):
         return values
     k = node.get("unit", 1.0)
     shape = prim_shapes.build(ntype, values)
-    extra = {key: node[key] for key in ("createUVs",) if key in node}
+    extra = {key: node[key] for key in ("createUVs", CHAIN) if key in node}     # a translate-only freeze's chain
     if ntype in prim_shapes.POLY:
         _write_mesh(owner, shape, k, uvs_on(values, extra))
     elif ntype in GROUPS:
@@ -416,8 +511,10 @@ def create_object(context, kind, values=None, maya_naming=True, create_uvs=True)
         if maya_naming:
             naming.apply_maya_name(ob, base, rename_data=False)
         for i, patch in enumerate(shape):
-            cu = new_curve_data(context, f"{patch.name}{ob.name}Shape", patch, k)
-            part = bpy.data.objects.new(f"{patch.name}{ob.name}", cu)   # Maya: topnurbsSquare1 ...
+            # Maya: topnurbsSquare1 with the shape topnurbsSquareShape1 (the number after "Shape")
+            stem = ob.name.rstrip("0123456789")
+            cu = new_curve_data(context, f"{patch.name}{stem}Shape{ob.name[len(stem):]}", patch, k)
+            part = bpy.data.objects.new(f"{patch.name}{ob.name}", cu)
             coll.objects.link(part)
             part.parent = ob
             part[PART] = i

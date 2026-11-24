@@ -40,21 +40,23 @@ def _meshes():
 
 
 def _boolean_of_three():
-    """A minus (B + C) with history on: A keeps B, B keeps C (both hidden)."""
+    """A minus (B + C) with history on: polySurface1 keeps A and B, B keeps C (all hidden, A / B / C left as
+    empties)."""
     bpy.context.window_manager.allset_construction_history = True
     _clear()
     a, b, c = _create(), _create(0.5), _create(0.0, 0.5)
     _select(a, b, c, active=c)
     assert bpy.ops.allset.boolean(operation='DIFFERENCE') == {'FINISHED'}
-    assert mesh_maya.bool_inputs(a) == [b] and mesh_maya.bool_inputs(b) == [c]
-    assert not b.visible_get() and not c.visible_get()
-    return a, b, c
+    res = bpy.context.view_layer.objects.active
+    assert mesh_maya.bool_inputs(res) == [a, b] and mesh_maya.bool_inputs(b) == [c]
+    assert not a.visible_get() and not b.visible_get() and not c.visible_get()
+    return res, a, b, c
 
 
 def test_delete_result_takes_hidden_inputs():
-    a, b, c = _boolean_of_three()
+    res, a, b, c = _boolean_of_three()
     names = _meshes()
-    _select(a)
+    _select(res)
     bpy.ops.ed.undo_push(message="before")
     assert bpy.ops.allset.delete('EXEC_DEFAULT', True) == {'FINISHED'}
     assert _meshes() == [], _meshes()
@@ -64,27 +66,42 @@ def test_delete_result_takes_hidden_inputs():
     res = [o for o in bpy.data.objects if mesh_maya.bool_inputs(o) and o.visible_get()]
     assert len(res) == 1, [o.name for o in res]          # the result is back with its live Boolean
     hidden = sorted(o.name for o in bpy.data.objects if o.get(mesh_maya.BOOL_INPUT) and not o.visible_get())
-    assert len(hidden) == 2, hidden                       # and both inputs, still hidden
+    assert len(hidden) == 3, hidden                       # and the inputs, still hidden
+
+
+def test_delete_history_and_undo():
+    """Delete History bakes polySurface1 and removes the inputs with the shapeless transforms they leave (Maya);
+    Undo gives them back."""
+    res, a, b, c = _boolean_of_three()
+    _select(res)
+    bpy.ops.ed.undo_push(message="before")
+    assert bpy.ops.allset.delete_history() == {'FINISHED'}
+    assert _meshes() == ["polySurface1"] and not res.modifiers, _meshes()
+    assert not [o for o in bpy.data.objects if o.type == 'EMPTY']
+    bpy.ops.ed.undo()
+    res = bpy.data.objects["polySurface1"]
+    assert len(_meshes()) == 4 and len(mesh_maya.bool_inputs(res)) == 2, _meshes()
 
 
 def test_delete_input_alone_keeps_result():
-    a, b, c = _boolean_of_three()
+    res, a, b, c = _boolean_of_three()
+    c.hide_viewport = False
     c.hide_set(False)                    # shown again (Outliner / Show) and picked
     _select(c)
-    an, bn, cn = a.name, b.name, c.name
+    rn, an, bn = res.name, a.name, b.name
     assert bpy.ops.allset.delete() == {'FINISHED'}
-    assert _meshes() == sorted((an, bn)), _meshes()
+    assert _meshes() == sorted((rn, an, bn)), _meshes()
     assert not bpy.data.objects[bn].visible_get(), "the other input stays a hidden input"
 
 
 def test_shared_input_stays():
     """An input another object's Boolean still uses is kept when one result goes."""
-    a, b, c = _boolean_of_three()
+    res, a, b, c = _boolean_of_three()
     d = _create(3.0)
     md = d.modifiers.new("Boolean", 'BOOLEAN')
     md.object = b
-    _select(a)
-    an, bn, cn, dn = a.name, b.name, c.name, d.name
+    _select(res)
+    bn, cn, dn = b.name, c.name, d.name
     assert bpy.ops.allset.delete() == {'FINISHED'}
     assert _meshes() == sorted((bn, cn, dn)), _meshes()
 
@@ -95,8 +112,9 @@ def test_history_off_and_plain_delete_unchanged():
     a, b = _create(), _create(0.5)
     _select(a, b, active=b)
     assert bpy.ops.allset.boolean(operation='DIFFERENCE') == {'FINISHED'}
+    res = bpy.context.view_layer.objects.active
     e = _create(4.0)
-    _select(a)
+    _select(res)
     assert bpy.ops.allset.delete() == {'FINISHED'}
     assert _meshes() == [e.name], _meshes()
     bpy.context.window_manager.allset_construction_history = True
@@ -104,8 +122,8 @@ def test_history_off_and_plain_delete_unchanged():
 
 def test_command_line_delete_takes_inputs():
     """The script delete (cmds.delete) uses the same rule."""
-    a, b, c = _boolean_of_three()
-    assert dag.delete_hierarchy(bpy.context, [a]) == 1
+    res, a, b, c = _boolean_of_three()
+    assert dag.delete_hierarchy(bpy.context, [res]) == 1
     assert _meshes() == [], _meshes()
 
 

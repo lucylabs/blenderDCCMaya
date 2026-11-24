@@ -136,7 +136,7 @@ def test_menu_map_keys_are_in_the_data():
     paths = {p for p, _it in menu_sets.iter_items()}
     missing = [k for k in menu_map.MAP if k not in paths]
     assert not missing, f"mapped paths not in menu_data: {missing}"
-    assert len(menu_data.MENUS) == 42, len(menu_data.MENUS)
+    assert len(menu_data.MENUS) == 43, len(menu_data.MENUS)      # Maya 2027 data: + the MASH menu
     sets = [s[0] for s in menu_data.MENU_SETS]
     assert sets == ["commonMenuSet", "modelingMenuSet", "riggingMenuSet", "animationMenuSet",
                     "dynamicsMenuSet", "renderingMenuSet"], sets
@@ -604,7 +604,7 @@ def test_cmds_select_ls_scene():
     assert cmds.currentTime(12) == 12.0 and bpy.context.scene.frame_current == 12
     assert cmds.currentTime(q=True) == 12.0
     for bad in (lambda: cmds.select(a, bogus=True), lambda: cmds.fooBar(),
-                lambda: cmds.select("pCube1.vtx[0]"), lambda: cmds.select("nothing")):
+                lambda: cmds.select("pCube1.vtx[99]"), lambda: cmds.select("nothing")):
         try:
             bad()
             raise AssertionError("no error")

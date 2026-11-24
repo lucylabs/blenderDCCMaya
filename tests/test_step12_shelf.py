@@ -125,13 +125,10 @@ def test_poly_cube_button_creates_maya_cube():
     assert ob.name == "pCube1" and tuple(ob.dimensions) == (1.0, 1.0, 1.0)
     bpy.ops.allset.shelf_button(shelf="Polygons", index=_index("Polygons", "Freeze Transformations"))
     bpy.ops.allset.shelf_button(shelf="Rendering", index=_index("Rendering", "Standard Surface Material"))
-    assert ob.active_material.name.startswith("Material")   # Blender's new material (Material, Material.001 ...)
+    # Maya's Standard Surface (standardSurface1 is a default material of the new scene)
+    assert ob.active_material.name == "standardSurface2", ob.active_material.name
     node = next(n for n in ob.active_material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-    ref = bpy.data.materials.new("blender_ref")
-    ref.use_nodes = True
-    want = next(n for n in ref.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs["Roughness"].default_value
-    assert node.inputs["Roughness"].default_value == want, "a plain Principled BSDF"
-    bpy.data.materials.remove(ref)
+    assert abs(node.inputs["Roughness"].default_value - 0.2) < 1e-6, "Maya specularRoughness 0.2"
 
 
 # --- user shelves ------------------------------------------------------------------------------------

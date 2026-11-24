@@ -64,8 +64,8 @@ def compact_components(ob_name, kind, ids):
 
 
 def _extrude_object(context, ob, ids, params, world_t, name, history):
-    """Maya polyExtrudeFace on faces ``ids`` of ``ob`` (``operators/extrude_face.py`` geometry); the extruded faces keep
-    their Maya ids and the new side faces come after them. Returns the node name (None without history)."""
+    """Maya polyExtrudeFace on faces ``ids`` of ``ob`` (``operators/extrude_face.extrude``: geometry and Maya's
+    vertex / edge / face order). Returns the node name (None without history)."""
     from ..operators import extrude, units
     me = ob.data
     in_edit = ob.mode == 'EDIT'
@@ -82,45 +82,20 @@ def _extrude_object(context, ob, ids, params, world_t, name, history):
             raise RuntimeError("polyExtrudeFacet: no faces to extrude")
         pre = bm.copy()
         unit = units.maya_unit(context.scene)
-        keep_index = {fc: fc.index for fc in bm.faces}
-        by_shape = {frozenset(extrude._key(v.co) for v in fc.verts): fc.index for fc in faces}
-        caps, levels, vectors = extrude.extrude_topology(bm, faces, params["divisions"],
-                                                         params["keep_faces_together"], **extrude.mesh_axes(ob))
-        cap_index = {cap: by_shape.get(frozenset(extrude._key(v.co) for v in cap.verts)) for cap in caps}
-        moved = extrude.moved_vertices(levels, vectors, unit)
-        extrude.place(moved, params["thickness"], params["local_translate_z"], params["offset"],
-                      **{k: params[k] for k in extrude.MANIP_FIELDS})
+        # the kit's polyExtrudeFace (operators/extrude_face.extrude): Maya's vertex / edge / face order
+        # (maya_plan / renumber), the caps selected
+        for el in (*bm.verts, *bm.edges, *bm.faces):
+            el.select = False
+        for fc in faces:
+            fc.select = True
+        caps, moved = extrude.extrude(bm, faces, params["thickness"], params["local_translate_z"], params["offset"],
+                                      params["divisions"], params["keep_faces_together"], unit,
+                                      **extrude.mesh_axes(ob), **{k: params[k] for k in extrude.MANIP_FIELDS})
         if world_t.length:
             local = ob.matrix_world.to_3x3().inverted_safe() @ (_shim.from_maya(world_t) * unit)
             for v in {v for cap in caps for v in cap.verts}:
                 v.co += local
-        # Maya ids: the extruded faces keep theirs, new faces go after the old ones (bmesh made new caps); an
-        # extrusion of the whole mesh keeps the old faces as its bottom, first among the new ones
-        big = len(keep_index) + len(bm.faces) + 1
-        bottoms = {fc for fc in faces if fc.is_valid}
-        order = {}
-        for i, fc in enumerate(bm.faces):
-            if fc in cap_index and cap_index[fc] is not None:
-                order[fc] = cap_index[fc]
-            elif fc in bottoms:
-                order[fc] = len(keep_index) + keep_index[fc]
-            elif fc in keep_index:
-                order[fc] = keep_index[fc]
-            else:
-                order[fc] = big + i
-        extrude.deselect_all(bm)
-        for cap in caps:
-            cap.select_set(True)
-        bm.select_flush_mode()
-        rank = {fc: i for i, fc in enumerate(sorted(bm.faces, key=lambda fc: order[fc]))}
-        cap_ranks = [rank[cap] for cap in caps]
-        # sorting moves the elements in memory: Python face references afterwards point elsewhere
-        bm.faces.sort(key=lambda fc: order[fc])
-        bm.faces.index_update()
-        bm.faces.ensure_lookup_table()
-        bm.verts.index_update()
-        caps = [bm.faces[i] for i in cap_ranks]
-        bm.normal_update()
+            bm.normal_update()
         node = None
         if history:
             node = extrude.next_name(context.scene)
@@ -225,7 +200,7 @@ def polyEvaluate(*args, **kwargs):
             raise RuntimeError(f"polyEvaluate: {ob.name} is not a polygon mesh")
         if ob.mode == 'EDIT':
             ob.update_from_editmode()
-        me = ob.data
+        me, ev = _shape_mesh(ob)
         counts["vertex"] += len(me.vertices)
         counts["edge"] += len(me.edges)
         counts["face"] += len(me.polygons)
@@ -235,9 +210,30 @@ def polyEvaluate(*args, **kwargs):
             counts["uvcoord"] += len({(p.vertex_index, round(d.uv[0], 6), round(d.uv[1], 6))
                                       for p, d in zip(me.loops, uv.data)})
         counts["shell"] += _shells(me)
+        if ev is not None:
+            ev.to_mesh_clear()
     if len(wanted) == 1:
         return counts[wanted[0]]
     return {k: counts[k] for k in (wanted or counts)}
+
+
+def _shape_mesh(ob):
+    """(mesh, evaluated object or None) of Maya's shape: the mesh after the kit's history modifiers (Reduce ...),
+    without the display-only Smooth Mesh Preview."""
+    from ..operators import history
+    live = [md for md in ob.modifiers if md.show_viewport]
+    if not any(not history.is_preview(md) for md in live):
+        return ob.data, None
+    hidden = [md for md in live if history.is_preview(md)]
+    for md in hidden:
+        md.show_viewport = False
+    try:
+        bpy.context.view_layer.update()
+        ev = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        return ev.to_mesh(), ev
+    finally:
+        for md in hidden:
+            md.show_viewport = True
 
 
 def _shells(me):
@@ -265,14 +261,21 @@ def listHistory(*args, **kwargs):
     f.get("future", "f", False)
     f.get("levels", "lv")
     f.done()
+    from ..marking import rmb_nodes
     out = []
     for ob in _shim._objects(args):
         shape = _shim.shape_of(ob)
         if shape and not pdo:
             out.append(shape)
-        if ob.type == 'MESH':
-            out += [n for n, _t, _v in reversed(_extrusion_nodes(ob))]
+        # the Channel Box INPUTS nodes (kit record, modifiers, noted nodes, creation node, a polyCBoolOp's /
+        # polyUnite's inputs' history); the command-made extrusions not among them go in before the creation node
+        listed = [e[0] for e in rmb_nodes.input_nodes(ob) if not e[3].startswith("C:")]
+        extra = [n for n, _t, _v in reversed(_extrusion_nodes(ob)) if n not in listed] if ob.type == 'MESH' else []
         node = prim_history.node_dict(prim_history.owner_of(ob))
-        if node is not None and node.get("name"):
-            out.append(node["name"])
+        if extra:
+            at = listed.index(node["name"]) if node is not None and node.get("name") in listed else len(listed)
+            listed[at:at] = extra
+        if node is not None and node.get("name") and node["name"] not in listed:
+            listed.append(node["name"])
+        out += [n for n in listed if n not in out]
     return out or None

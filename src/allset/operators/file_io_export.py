@@ -33,6 +33,95 @@ def _write_obj_groups(path):
         fh.writelines(out)
 
 
+def _obj_face_order(context, path, args):
+    """Blender's OBJ writer groups each object's faces by material (sorted by material index, then face index) with
+    one ``usemtl`` per group; Maya writes the faces in their own order and switches ``usemtl`` where the material
+    changes, and its reader numbers the faces in file order. Put each object's faces back in mesh order (``usemtl`` /
+    ``s`` lines re-emitted where they change). An object whose face count or material counts don't match its
+    evaluated mesh (triangulated, curves ...) is left as written."""
+    obs = context.selected_objects if args.get("export_selected_objects") else list(context.view_layer.objects)
+    dg = context.evaluated_depsgraph_get()
+    mats = {}
+    for ob in obs:
+        if ob is None or ob.type != 'MESH':
+            continue
+        me = ob.evaluated_get(dg).data
+        idx = [0] * len(me.polygons)
+        me.polygons.foreach_get("material_index", idx)
+        if len(set(idx)) > 1:
+            mats[ob.name] = idx
+    if not mats:
+        return False
+    with open(path, encoding="utf-8", errors="surrogateescape") as fh:
+        lines = fh.readlines()
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        line = lines[i]
+        if not line.startswith("o "):
+            out.append(line)
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines) and not lines[j].startswith("o "):
+            j += 1
+        block = lines[i:j]
+        new = _reorder_obj_block(block, mats.get(line[2:].strip()))
+        changed |= new is not None
+        out.extend(new if new is not None else block)
+        i = j
+    if changed:
+        with open(path, "w", encoding="utf-8", errors="surrogateescape") as fh:
+            fh.writelines(out)
+    return changed
+
+
+def _reorder_obj_block(block, mat_idx):
+    """The ``o`` block's lines with its faces in mesh order, or None (nothing to do / can't match)."""
+    if mat_idx is None:
+        return None
+    first = next((k for k, ln in enumerate(block) if ln.startswith(("f ", "usemtl ", "s "))), None)
+    if first is None:
+        return None
+    last = max(k for k, ln in enumerate(block) if ln.startswith("f "))
+    groups, order, state = {}, [], {"usemtl": None, "s": None}
+    for ln in block[first:last + 1]:
+        if ln.startswith("usemtl "):
+            state["usemtl"] = ln
+            if ln not in groups:
+                groups[ln] = []
+                order.append(ln)
+        elif ln.startswith("s "):
+            state["s"] = ln
+        elif ln.startswith("f "):
+            groups.setdefault(state["usemtl"], [])
+            if state["usemtl"] not in order:
+                order.append(state["usemtl"])
+            groups[state["usemtl"]].append((state["s"], ln))
+        elif ln.strip() and not ln.startswith("#"):
+            return None                     # something else between the faces: leave it
+    # the writer's groups follow the material index (one group per used index, ascending)
+    used = sorted(set(mat_idx))
+    if len(used) != len(order) or sum(len(g) for g in groups.values()) != len(mat_idx):
+        return None
+    queues = {}
+    for slot, key in zip(used, order):
+        if len(groups[key]) != mat_idx.count(slot):
+            return None
+        queues[slot] = (key, iter(groups[key]))
+    faces, cur_m, cur_s = [], None, None
+    for slot in mat_idx:
+        key, it = queues[slot]
+        s, ln = next(it)
+        if key is not None and key != cur_m:
+            faces.append(key)
+            cur_m = key
+        if s is not None and s != cur_s:
+            faces.append(s)
+            cur_s = s
+        faces.append(ln)
+    return block[:first] + faces + block[last + 1:]
+
+
 def _scale_group(s):
     """Geometry Nodes group that scales the geometry by ``s`` (temporary, Alembic export)."""
     ng = bpy.data.node_groups.new(".allset_export_scale", 'GeometryNodeTree')
@@ -239,6 +328,7 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
     if maya and fmt == 'ABC':
         with _AbcMayaScale(context, args.get("global_scale", 1.0)):
             run('EXEC_DEFAULT', filepath=path, **args)
+        _abc_rotate_orders(context, path, args)
         return
     run('EXEC_DEFAULT', filepath=path, **args)
     if not maya:
@@ -249,6 +339,9 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
         if fbx_rig.modules() is not None:        # Maya's blendShape: in-betweens in their target's channel
             obs = context.selected_objects if args.get("use_selection") else list(context.view_layer.objects)
             fbx_blend.rewrite(path, [o for o in obs if o is not None and o.type == 'MESH'])
+            # Y-up display: Maya's channels, pivots, node kinds and the kit's own keys (fbx_xform_export)
+            from . import fbx_xform_export
+            fbx_xform_export.rewrite(context, path, _exported(context, args))
         if fbx_rig.modules() is not None:
             sc = context.scene
             fps = sc.render.fps / (sc.render.fps_base or 1.0)
@@ -258,12 +351,39 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
                 fbx_skeleton.rewrite_names(path)       # no FBXASC names in Maya
     elif fmt == 'OBJ':
         _write_obj_groups(path)
+        _obj_face_order(context, path, args)
     elif fmt == 'USD' and not usd_maya_axes(path, k):
         # no pxr / skeletons / usdz: Blender's own conversion (it lands on the top prims' channels)
         run('EXEC_DEFAULT', filepath=path, **dict(args, convert_orientation=True,
                                                   export_global_forward_selection='NEGATIVE_Z',
                                                   export_global_up_selection='Y', convert_scene_units='CUSTOM',
                                                   meters_per_unit=k))
+
+
+def _abc_rotate_orders(context, path, args):
+    """Maya's rotate order in the Alembic file: the writer stores matrices only (``file_io_abc.maya_xform_ops``).
+    Y-up display only (the kit's Maya rotate orders); cameras / lights (axis correction in the matrix) stay."""
+    from .. import axis_display
+    if not axis_display.on():
+        return 0
+    obs = context.selected_objects if args.get("selected") else list(context.view_layer.objects)
+    orders = {}
+    for ob in obs:
+        if ob is None or ob.type in ('CAMERA', 'LIGHT') or axis_display.rest_offset(ob):
+            continue
+        ro = axis_display.maya_order(ob.rotation_mode)
+        if ro and ro != "xyz":
+            orders[ob.name] = ro
+    if not orders:
+        return 0
+    from . import file_io_abc
+    return file_io_abc.maya_xform_ops(path, orders)
+
+
+def _exported(context, args):
+    """The objects the writer just wrote (Export Selection: the selection, already widened to its hierarchy)."""
+    obs = context.selected_objects if args.get("use_selection") else list(context.view_layer.objects)
+    return [o for o in obs if o is not None]
 
 
 def _exported_armatures(context, args):

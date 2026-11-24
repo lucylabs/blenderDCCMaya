@@ -212,6 +212,10 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=()):
         if bake and not _is_identity(d):
             copies += bake_into_data(ob, d)
         w_new[ob] = frame @ b_new
+        if bake and (translate or rotate or scale):
+            # Maya: a transformGeometry node between the creation node and the shape (transformGeometry1, polyCube1)
+            from . import prim_history
+            prim_history.note_node(ob, prim_history.next_node_name("transformGeometry"), "transformGeometry")
         if full and translate and rotate and scale:
             framed[ob] = frame_inverse(ob)
     kept = sum(1 for ob in obs if ob.type in KEEP_TYPES and ob not in skipped)

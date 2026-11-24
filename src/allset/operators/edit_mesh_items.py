@@ -13,6 +13,8 @@ import bmesh
 import bpy
 from bpy.props import FloatProperty, IntProperty
 
+from . import history_note
+
 
 # --- Edit Mesh > Detach / Edit Edge Flow / Wedge ----------------------------------------------
 
@@ -169,6 +171,100 @@ class ALLSET_OT_edge_flow(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def wedge_face(bm, f, hinge, angle, divisions):
+    """Maya polyWedgeFace of face ``f`` about its edge ``hinge``: the face turns by ``angle`` towards its normal, its
+    other corners leave arcs of ``divisions`` steps; the sides between two arcs are quad strips, those at the hinge
+    triangle fans (the hinge's corners stay single). Maya ids: the face keeps its id (and its corner order); new
+    points arc by arc (corner order), new edges: the arcs, the strips' rungs, the fans' spokes; new faces: strips and
+    fans in corner order. Returns 1 when done."""
+    from mathutils import Matrix
+    from . import maya_ids
+    corners = [lp.vert for lp in f.loops]
+    a, b = hinge.verts
+    if a not in corners or b not in corners or len(corners) < 3:
+        return 0
+    k = max(1, int(divisions))
+    axis = (b.co - a.co).normalized()
+    side = f.calc_center_median() - a.co
+    if axis.cross(side).dot(f.normal) < 0:          # the face turns towards its normal (away from the mesh)
+        axis = -axis
+    for seq in (bm.verts, bm.edges, bm.faces):
+        seq.index_update()
+    fid = f.index
+    n_v, n_e, n_f = len(bm.verts), len(bm.edges), len(bm.faces)
+    old_v = {v: v.index for v in bm.verts}
+    old_e = {e: e.index for e in bm.edges}
+    old_f = {g: g.index for g in bm.faces}
+    arcs = {}
+    for v in corners:
+        if v is a or v is b:
+            continue
+        col = [v]
+        for j in range(1, k + 1):
+            rot = Matrix.Translation(a.co) @ Matrix.Rotation(angle * j / k, 4, axis) @ Matrix.Translation(-a.co)
+            col.append(bm.verts.new(rot @ v.co))
+        arcs[v] = col
+    new_e = []
+
+    def edge(x, y):
+        e = bm.edges.get((x, y))
+        if e is None:
+            e = bm.edges.new((x, y))
+            new_e.append(e)
+        return e
+    for v in corners:
+        if v in arcs:
+            for j in range(k):
+                edge(arcs[v][j], arcs[v][j + 1])
+    n = len(corners)
+    sides = [(corners[i], corners[(i + 1) % n]) for i in range(n)]
+    hinge_ends = {a, b}
+    for u, w in sides:
+        if u in arcs and w in arcs:
+            for j in range(1, k + 1):
+                edge(arcs[u][j], arcs[w][j])
+    for u, w in sides:
+        if {u, w} == hinge_ends:
+            continue
+        if w in hinge_ends:
+            for j in range(1, k + 1):
+                edge(arcs[u][j], w)
+        elif u in hinge_ends:
+            for j in range(1, k + 1):
+                edge(arcs[w][j], u)
+    flags = (f.material_index, f.smooth)
+    made = []
+    for u, w in sides:
+        if {u, w} == hinge_ends:
+            continue
+        for j in range(k):
+            if u in arcs and w in arcs:
+                made.append(bm.faces.new((arcs[u][j], arcs[w][j], arcs[w][j + 1], arcs[u][j + 1]), f))
+            elif w in hinge_ends:
+                made.append(bm.faces.new((arcs[u][j], w, arcs[u][j + 1]), f))
+            else:
+                made.append(bm.faces.new((u, arcs[w][j], arcs[w][j + 1]), f))
+    top = bm.faces.new([arcs[v][k] if v in arcs else v for v in corners], f)
+    for new, old in zip(top.loops, f.loops):
+        new.copy_from(old)
+    top.select = f.select
+    bm.faces.remove(f)
+    for g in made + [top]:
+        g.material_index, g.smooth = flags
+    vkey = dict(old_v)
+    for i, v in enumerate(x for col in arcs.values() for x in col[1:]):
+        vkey[v] = n_v + i
+    ekey = dict(old_e)
+    ekey.update({e: n_e + i for i, e in enumerate(new_e)})
+    fkey = {g: i for g, i in old_f.items() if g.is_valid}
+    fkey[top] = fid
+    fkey.update({g: n_f + i for i, g in enumerate(made)})
+    maya_ids.reorder(bm, vkey, ekey, fkey)
+    bm.normal_update()
+    return 1
+
+
+@history_note.node("polyWedgeFace")
 class ALLSET_OT_wedge(bpy.types.Operator):
     """Sweep the selected faces around one of their edges (the active edge) (Maya Edit Mesh > Wedge)"""
     bl_idname = "allset.wedge"
@@ -193,15 +289,15 @@ class ALLSET_OT_wedge(bpy.types.Operator):
             self.report({'WARNING'}, "No faces selected to wedge. Select faces and one or more edges from the "
                                      "selected faces to wedge about.")   # Maya's warning
             return {'CANCELLED'}
-        mw = ob.matrix_world
-        p0, p1 = mw @ edge.verts[0].co, mw @ edge.verts[1].co
-        axis = (p1 - p0).normalized()
-        centre = (p0 + p1) / 2
-        # spin so the faces turn away from the rest of the mesh (towards their normal)
-        normal = (mw.to_3x3() @ faces[0].normal).normalized()
-        side = (mw @ faces[0].calc_center_median()) - centre
-        if axis.cross(side).dot(normal) < 0:
-            axis = -axis
-        bpy.ops.mesh.spin(steps=self.divisions, angle=math.radians(self.angle), center=centre, axis=axis,
-                          dupli=False, use_auto_merge=True)
+        done = 0
+        for f in faces:
+            hinge = edge if edge in f.edges else next((e for e in f.edges if e.select and e is not edge
+                                                       and sum(x.select for x in e.link_faces) == 1), None)
+            if hinge is not None and f.is_valid:
+                done += wedge_face(bm, f, hinge, math.radians(self.angle), self.divisions)
+        if not done:
+            self.report({'WARNING'}, "No faces selected to wedge. Select faces and one or more edges from the "
+                                     "selected faces to wedge about.")
+            return {'CANCELLED'}
+        bmesh.update_edit_mesh(ob.data)
         return {'FINISHED'}

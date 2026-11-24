@@ -203,6 +203,10 @@ def _textured_cube():
     ob = _mesh("pCube1")
     ob.modifiers.new("polySmooth1", 'SUBSURF')
     ob.modifiers.new("polyBevel1", 'BEVEL')
+    bpy.context.view_layer.update()      # a new shape joins initialShadingGroup (Maya Materials): taken off here
+    ob.data.materials.clear()
+    for m in list(bpy.data.materials):
+        bpy.data.materials.remove(m)
     mat = bpy.data.materials.new("standardSurface1")
     mat.use_nodes = True
     ob.data.materials.append(mat)

@@ -21,6 +21,7 @@ Items not listed are drawn greyed out. ``EXTRA`` adds items Maya builds at run
 time (not in the static menu data), e.g. Modify's Pivot section.
 """
 
+import json
 import math
 
 def _create(kind):
@@ -59,6 +60,11 @@ _DELETE_ALL_ONLY = {"Joints": 'JOINTS', "Lattices": 'LATTICES', "Cameras": 'CAME
 
 def _mod(kind):
     return ("object.modifier_add", {"type": kind})
+
+
+def _noted(op, node, **props):
+    # a Blender modeling operator + its Maya history node name (operators/history_note.py)
+    return ("allset.noted", {"op": op, "node": node, "props": json.dumps(props)})
 
 
 def _mod_selected(kind):
@@ -115,7 +121,7 @@ _WINDOW_EDITORS = {
     "Animation Editors/Graph Editor": _editor('FCURVES'),
     "Animation Editors/Time Editor": _editor('NLA_EDITOR'),
     "Animation Editors/Trax Editor": _editor('NLA_EDITOR'),
-    "Animation Editors/Camera Sequencer": _editor('SEQUENCE_EDITOR'),
+    "Animation Editors/Sequencer": _editor('SEQUENCE_EDITOR'),      # Maya 2027 (Camera Sequencer before)
     "Animation Editors/Dope Sheet": _editor('DOPESHEET'),
     "Animation Editors/Expression Editor": _editor('DRIVERS'),
     # near substitutes with a notice (ui/notices.py)
@@ -344,8 +350,16 @@ MAP = {
     "Windows/Outliner": ("allset.panel_show", {"panel": 'OUTLINER'}),
     "Windows/Node Editor": _editor('ShaderNodeTree'),
     **{f"Windows/{path}": action for path, action in _WINDOW_EDITORS.items()},
+    # the kit's menu (check boxes that follow the screen) in Maya 2027's order; its items for the menu search
     "Windows/UI Elements": ("menu", "ALLSET_MT_ui_elements"),
-    # Settings/Preferences submenu (Maya 2026 Windows menu)
+    "Windows/UI Elements/Status Line": ("prop", "addon_prefs.show_status_line", {}),
+    "Windows/UI Elements/Shelf": "allset.shelf_strip_toggle",
+    "Windows/UI Elements/Command Line": ("prop", "addon_prefs.show_command_line", {}),
+    "Windows/UI Elements/Help Line": ("prop", "addon_prefs.show_help_line", {}),
+    "Windows/UI Elements/Tool Box": "allset.toolbox_toggle",
+    # Blender's full-screen area without its panels (Ctrl+Alt+Space toggles it back)
+    "Windows/UI Elements/Hide All UI Elements": ("v3d", "screen.screen_full_area", {"use_hide_panels": True}),
+    # Settings/Preferences submenu (Maya 2027 Windows menu)
     "Windows/Settings/Preferences/Preferences": "allset.maya_preferences",   # kit window
     "Windows/Settings/Preferences/Hotkey Editor": "allset.hotkey_editor",   # Maya list + kit keys
     "Windows/Settings/Preferences/Color Settings": "allset.color_settings",   # viewport background
@@ -354,6 +368,13 @@ MAP = {
     "Windows/Settings/Preferences/Plug-in Manager": ("screen.userpref_show", {"section": 'ADDONS'}),
     "Windows/Playblast": ("v3d", "allset.playblast", {}),              # temp movie + player
     "Windows/Output Window": "wm.console_toggle",
+    # Skin Tools (Maya 2027 Skin menu): the kit's skin weight layers window (ui/skin_tools.py)
+    "Skin/Skin Tools...": "allset.skin_tools",
+    "Skin/Initialize Skin Layers": "allset.skin_layers_init",
+    "Skin/Delete Skin Layers": "allset.skin_layers_delete",
+    # Maya 2027 Deform > Dynamic Geometry Attributes: Blender's mesh attributes (Object Data properties)
+    "Deform/Dynamic Geometry Attributes...": ("allset.open_editor", {"ui_type": 'PROPERTIES', "tab": 'DATA',
+                                                                      "search": "Attributes"}),
     # --- Mesh (Modeling) ---
     "Mesh/Combine": "allset.combine",                     # Maya: new pCube2, centre pivot
     "Mesh/Separate": "allset.separate",                   # object mode: polySurfaceN under a group
@@ -367,11 +388,11 @@ MAP = {
                          ("Split Edges", 'SPLIT_EDGES'))},
     "Mesh/Unsmooth": ("v3d", "mesh.unsubdivide", {}),        # UnsmoothPolygon -> Blender Un-Subdivide
     "Mesh/Fill Hole": "allset.fill_hole",     # every selected border loop, any number of edges (#337)
-    "Mesh/Reduce": _mod('DECIMATE'),
+    "Mesh/Reduce": "allset.reduce",           # Decimate at Maya's Percentage 50
     "Mesh/Remesh": _mod('REMESH'),
     "Mesh/Smooth": "allset.smooth",            # real polySmoothFace geometry
-    "Mesh/Triangulate": _mod('TRIANGULATE'),
-    "Mesh/Quadrangulate": "mesh.tris_convert_to_quads",
+    "Mesh/Triangulate": "allset.triangulate",  # real triangles + a polyTriangulate node
+    "Mesh/Quadrangulate": _noted("mesh.tris_convert_to_quads", "polyQuad"),
     "Mesh/Mirror": "allset.mirror",                       # applied, world plane; □ = Mirror Options
     "Mesh/Transfer Attributes": _mod('DATA_TRANSFER'),
     "Mesh/Smooth Proxy/Subdiv Proxy": ("allset.smooth_proxy", {"action": 'CREATE'}),   # same as Ctrl+Shift+~
@@ -380,22 +401,22 @@ MAP = {
     "Edit Mesh/Bevel": ("v3d", "allset.bevel", {}),           # polyBevel3 at once, editable (#16)
     "Edit Mesh/Smart Bevel": ("v3d", "allset.smart_bevel", {}),   # Maya 2027 polySmartBevel (#303)
     "Edit Mesh/Bridge": "allset.bridge",      # two loops bridge, one closed border loop is filled (#337)
-    "Edit Mesh/Collapse": "mesh.edge_collapse",
+    "Edit Mesh/Collapse": _noted("mesh.edge_collapse", "VERT=polyCollapseEdge,EDGE=polyCollapseEdge,FACE=polyCollapseF"),
     "Edit Mesh/Connect": "allset.connect",      # = Mesh Tools > Connect
     "Edit Mesh/Extrude": ("v3d", "allset.extrude", {}),       # polyExtrudeFace
     "Edit Mesh/Smart Extrude": ("v3d", "allset.smart_extrude", {}),
     "Edit Mesh/Merge": "allset.merge",          # always merges two vertices
-    "Edit Mesh/Merge to Center": ("mesh.merge", {"type": 'CENTER'}),
+    "Edit Mesh/Merge to Center": _noted("mesh.merge", "polyMergeVert", type='CENTER'),
     "Edit Mesh/Symmetrize": "allset.symmetrize",   # pick the seam edge first
     "Edit Mesh/Average Vertices": "allset.average_vertices",    # polyAverageVertex, Iterations editable
     "Edit Mesh/Chamfer Vertices": ("v3d", "mesh.bevel", {"affect": 'VERTICES'}),
-    "Edit Mesh/Delete Edge/Vertex": "mesh.dissolve_mode",
-    "Edit Mesh/Flip Triangle Edge": "mesh.edge_rotate",
+    "Edit Mesh/Delete Edge/Vertex": "allset.delete_edge_vertex",   # mesh.dissolve_mode + polyDelEdge / polyDelVertex
+    "Edit Mesh/Flip Triangle Edge": _noted("mesh.edge_rotate", "polyFlipEdge"),
     "Edit Mesh/Spin Edge Backward": ("mesh.edge_rotate", {"use_ccw": True}),
     "Edit Mesh/Spin Edge Forward": ("mesh.edge_rotate", {"use_ccw": False}),
     "Edit Mesh/Duplicate": ("v3d", "mesh.duplicate_move", {}),
     "Edit Mesh/Extract": ("mesh.separate", {"type": 'SELECTED'}),
-    "Edit Mesh/Poke": "mesh.poke",
+    "Edit Mesh/Poke": _noted("mesh.poke", "polyPoke"),
     # --- Mesh Tools ---
     "Mesh Tools/Hide Modeling Toolkit": ("allset.editor_toggle", {"editor": 'MODELING_TOOLKIT'}),
     "Mesh Tools/Create Polygon": "allset.create_polygon_start",       # kit tool, a new polySurfaceN
@@ -634,32 +655,22 @@ EXTRA = {
     "Windows/Settings/Preferences": [("Switch to Blender",)],
     # Dome Light (#201): renderers add it to Maya; here = Blender's World environment (operators/dome_light.py)
     "Create/Lights/Volume Light": [("-", ""), ("Dome Light",)],
-    # Maya 2027's Smart Bevel (#303) right below Bevel (operators/smart_bevel.py)
-    "Edit Mesh/Bevel": [("Smart Bevel",)],
     # Blender's pose in-between tools in Pose Mode (#496): Shift+E and F3 are Maya keys in the kit
     "Key/Set Breakdown Key": [("Pose Breakdowner",), ("Relax Pose to Breakdown",), ("Push Pose from Breakdown",)],
     # Materials of older kit versions -> plain Principled BSDF, once (operators/material.convert_old)
     "Lighting/Shading/Assign Existing Material": [("Convert Old Kit Materials",)],
-    # Blender's one material where Maya lists its surface shaders (HIDE)
-    "Hypershade/Create/Materials/Anisotropic": [("New Material",)],
 }
 # EXTRA items that have an option box (the static menu data lists the others')
-EXTRA_OPTION_BOXES = frozenset({"Edit Mesh/Smart Bevel"})
-# Maya items the kit leaves out of its menus (label paths): Blender has one material, so the Maya surface shader
-# kinds give way to one New Material entry (EXTRA) in the same place.
-HIDE = frozenset(f"Hypershade/Create/Materials/{label}" for label in (
-    "Anisotropic", "Blinn", "Lambert", "OpenPBR Surface", "Phong", "Phong E", "Standard Surface"))
+EXTRA_OPTION_BOXES = frozenset()
+# Maya items the kit leaves out of its menus (label paths). The Hypershade Create > Materials surface shaders are
+# all listed now: each makes a material of its Maya type (ui/editor_menu_map.HS_MATERIALS).
+HIDE = frozenset()
 
 # Submenus Maya builds at run time, so Maya's static menu structure has them as leaves (or with a
 # placeholder child): {label path: [items like menu_data's]}. Their actions are in MAP.
 CHILDREN = {
-    # the other run-time submenus (Windows > ... Editors, Modify > Match Transformations / Snap Align
-    # Objects, Display > Heads Up Display) now come from the Maya 2026 menus in ui/menu_data.py.
-    # Windows > Settings/Preferences (Maya 2026 Windows menu; Performance
-    # Settings only with the legacy viewport, off by default)
-    "Windows/Settings/Preferences": [
-        ("Preferences",), ("-", ""), ("Hotkey Editor",), ("Color Settings",), ("Marking Menu Editor",),
-        ("Shelf Editor",), ("Panel Editor",), ("-", ""), ("Plug-in Manager",)],
+    # the other run-time submenus (Windows > ... Editors and Settings/Preferences, Modify > Match Transformations /
+    # Snap Align Objects, Display > Heads Up Display) now come from the Maya 2027 menus in ui/menu_data.py.
 }
 MAP.update({
     "Display/Heads Up Display/Poly Count": _hud("space_data.overlay.show_stats"),

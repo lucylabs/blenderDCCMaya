@@ -17,8 +17,50 @@ from .skin_cluster import _cb
 
 PICK_RADIUS = 25          # px at UI scale 1.0
 IK_STATUS = "IK Handle Tool: click the start joint, then the end joint (Esc: cancel)"
-# The kit's IK is an IK constraint on the bone that ends at the end joint (no effector node); Maya answers the
-# ikHandle command with its node names in the Command Line result field (#100: no Blender note in the status bar).
+# The kit's IK is an IK constraint on the bone that ends at the end joint; Maya's ikEffector is a hidden empty
+# ``effectorN`` under the end joint's parent joint (``make_effector``, informational: the IK does not read it). Maya
+# answers the ikHandle command with its node names in the Command Line result field (#100: no Blender note in the
+# status bar).
+EFFECTOR = "allset_ik_effector"          # handle -> its effector empty
+EFFECTOR_OF = "allset_effector_of"       # effector empty -> its handle's name
+NODE_TYPE = "allset_node_type"           # object: Maya node type of a kit transform ('ikHandle', 'ikEffector')
+
+
+def make_effector(context, arm, ik_bone, end, handle):
+    """Maya's ``effectorN`` (ikEffector): a hidden empty bone-parented to the end joint's parent joint, at the end
+    joint, turned like that joint (Maya: translate = the end joint's offset, rotate 0); its parent inverse makes the
+    kit's Maya local frame that joint's frame, so translate reads Maya's numbers."""
+    from ..command_line.cmds_rig_common import joint_world
+    taken = set(bpy.data.objects.keys())
+    i = 1
+    while f"effector{i}" in taken:
+        i += 1
+    eff = bpy.data.objects.new(f"effector{i}", None)
+    for col in handle.users_collection or (context.scene.collection,):
+        col.objects.link(eff)
+        break
+    eff.empty_display_type = 'PLAIN_AXES'
+    eff.empty_display_size = 0.0
+    eff.hide_render = True
+    eff.parent = arm
+    eff.parent_type = 'BONE'
+    eff.parent_bone = ik_bone.name
+    eff.hide_select = True
+    from .. import axis_display
+    eff.rotation_mode = axis_display.default_rotation_mode()     # Maya xyz
+    context.view_layer.update()
+    frame = joint_world(arm, ik_bone.bone)
+    eff.matrix_parent_inverse = eff.matrix_world.inverted_safe() @ frame
+    eff.location = frame.inverted_safe() @ joint_position(arm, end)
+    eff[EFFECTOR_OF] = handle.name
+    eff[NODE_TYPE] = "ikEffector"
+    handle[EFFECTOR] = eff
+    handle[NODE_TYPE] = "ikHandle"
+    try:
+        eff.hide_set(True)                    # Maya: visibility off (ui/cb_values reads the eye for an effector)
+    except RuntimeError:
+        pass
+    return eff
 
 
 # --- joints (Maya points) on bones -----------------------------------------------------------
@@ -100,15 +142,23 @@ def create_ik(context, arm, start, end, solver="RP", solver_enable=True, weight=
     naming.apply_maya_name(handle, "ikHandle", rename_data=False)
     handle.empty_display_type = 'PLAIN_AXES'
     handle.empty_display_size = units.maya_unit(context.scene)
+    from .. import axis_display
+    handle.rotation_mode = axis_display.default_rotation_mode()     # Maya xyz
     if solver == "SC":
-        handle.rotation_euler = (arm.matrix_world @ ik_bone.matrix).to_euler()   # the end joint's orientation
+        # Maya: the SC handle starts turned like the effector = the end joint's parent joint (its Maya axes)
+        from .ik_rp import _start_frame
+        from .joint_frames import MAYA_WORLD
+        turn = _start_frame(arm, ik_bone) @ MAYA_WORLD.inverted()      # Maya axes = MAYA_WORLD: rotate 0
+        handle.rotation_euler = turn.to_euler(handle.rotation_mode)
     handle.location = joint_position(arm, end)
     con = ik_bone.constraints.new('IK')
     con.name = handle.name
     con.target = handle
     con.chain_count = count
     con.use_tail = True
-    con.use_rotation = solver == "SC"
+    # SC on 2 bones: the kit turns the plane to the handle's rotation (ik_rp.setup_sc); longer SC chains follow the
+    # handle's rotation through Blender's IK
+    con.use_rotation = solver == "SC" and count != 2
     con.weight = max(0.01, weight)               # Blender's IK weight range starts at 0.01
     con.mute = not solver_enable
     from . import ik_fk
@@ -117,8 +167,12 @@ def create_ik(context, arm, start, end, solver="RP", solver_enable=True, weight=
         # Maya ikRPsolver: default pole vector + Twist channels, the pole helper, Blender's pole angle
         from . import ik_rp
         ik_rp.setup(context, arm, ik_bone, con, handle)
+    elif count == 2:
+        from . import ik_rp
+        ik_rp.setup_sc(context, arm, ik_bone, con, handle)
     if context.active_object is not None and context.active_object.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
+    make_effector(context, arm, ik_bone, end, handle)
     for ob in context.selected_objects:
         ob.select_set(False)
     handle.select_set(True)

@@ -126,8 +126,14 @@ BY_LABEL = {
     "UVEditing/Cylindrical Mapping": (("item", "UV/Cylindrical"), 'MESH_CYLINDER'),
     "UVEditing/Spherical Mapping": (("item", "UV/Spherical"), 'MESH_UVSPHERE'),
     "UVEditing/Automatic Mapping": (("item", "UV/Automatic"), 'UV_DATA'),
-    # Blender's one material: the first material button makes it, the other shader kinds point to it (NOTICES)
-    "Rendering/Standard Surface Material": ("allset.shelf_material", 'MATERIAL'),
+    # Maya's material buttons: a material of that Maya type, assigned (operators/material.py; Maya Materials off =
+    # Blender's new material)
+    **{f"Rendering/{label}": (("allset.shelf_material", {"kind": kind}), 'MATERIAL') for label, kind in (
+        ("Standard Surface Material", "standardSurface"), ("OpenPBR Surface Material", "openPBRSurface"),
+        ("Anisotropic Material", "anisotropic"), ("Blinn Material", "blinn"), ("Lambert Material", "lambert"),
+        ("Phong Material", "phong"), ("Phong E Material", "phongE"), ("Layered Material", "layeredShader"),
+        ("Ramp Material", "rampShader"), ("Surface Material", "surfaceShader"),
+        ("Use Background", "useBackground"))},
     "FX/Create nCloth": (("object.modifier_add", {"type": 'CLOTH', "use_selected_objects": True}), 'MOD_CLOTH'),
     "FX/Remove nCloth": ("allset.fx_remove_ncloth", 'X'),
     "FXCaching/Create New Cache": (("allset.ncache", {"action": 'CREATE', "kind": 'NOBJECT'}), 'FILE_CACHE'),
@@ -147,7 +153,8 @@ _HAIR = {"Current Position": "Display/Current Position", "Start Position": "Disp
              "Hair Systems", "Follicles", "Start Curves", "Rest Curves", "Start Curve End CVs",
              "Rest Curve End CVs")}}
 MENU = {
-    # Maya shaders that are a node set-up in Blender: greyed with the Hypershade item's notice
+    # Maya shaders that are a node set-up in Blender: the button makes it (BY_LABEL), the tooltip gives the Hypershade
+    # item's notice (how it is built)
     "Rendering/Ramp Material": "Hypershade/Create/Materials/Ramp Shader",
     "Rendering/Layered Material": "Hypershade/Create/Materials/Layered Shader",
     "Rendering/Surface Material": "Hypershade/Create/Materials/Surface Shader",
@@ -243,13 +250,7 @@ NOTICES = {
     "Rendering/Render Diagnostics": (
         "Info editor", "Blender reports render problems in the Info editor and the status bar; there is no "
         "diagnostics window."),
-    # Blender has one material (Principled BSDF): the Standard Surface Material button makes it
-    "Rendering/OpenPBR Surface Material": (
-        "Standard Surface Material", "Blender has one material, the Principled BSDF: the Standard Surface Material "
-        "button makes a new one."),
 }
-NOTICES.update({f"Rendering/{kind} Material": NOTICES["Rendering/OpenPBR Surface Material"]
-                for kind in ("Anisotropic", "Blinn", "Lambert", "Phong", "Phong E")})
 
 
 def menu_path(shelf, label):

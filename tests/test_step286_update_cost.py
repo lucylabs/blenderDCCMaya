@@ -181,12 +181,13 @@ def test_symmetry_on_entering_edit_mode():
     sym.on = False
 
 
-def test_new_object_gets_no_material():
+def test_new_object_gets_the_default_material():
+    """Maya Materials: a new shape joins initialShadingGroup (openPBR_shader1), found by the depsgraph handler."""
     _scene()
     bpy.ops.mesh.primitive_cube_add()
     bpy.context.view_layer.update()
     ob = bpy.context.active_object
-    assert not any(s.material for s in ob.material_slots), [s.material for s in ob.material_slots]
+    assert [s.material.name for s in ob.material_slots] == ["openPBR_shader1"], [s.material for s in ob.material_slots]
 
 
 def test_filter_rules():

@@ -8,6 +8,8 @@ edge's ring), which the interactive Connect Tool (connect_tool.py) also runs. Im
 import bmesh
 import bpy
 
+from . import history_note
+
 CONNECT_WARNING = "Can't perform polyConnectComponents1 on selection"   # Maya's warning
 
 
@@ -112,6 +114,8 @@ def connect(bm, mode, edge_flow=0.0, segments=1, slide=0.5, pinch=0.0):
     to connect); the new edges end up selected. Options: ``edge_flow`` = Adjust Edge Flow with Insert with
     edge flow on (0 = off); Connect tool ``segments`` / ``slide`` / ``pinch`` (selected edges: n points per edge,
     centred on Slide, pulled together by Pinch)."""
+    from . import maya_ids
+    snap = maya_ids.Snapshot(bm)
     if mode == 'FACE':
         sel = {f for f in bm.faces if f.select}
         inner = {e for f in sel for e in f.edges if len(e.link_faces) == 2 and all(x in sel for x in e.link_faces)}
@@ -132,6 +136,8 @@ def connect(bm, mode, edge_flow=0.0, segments=1, slide=0.5, pinch=0.0):
         out = connect_items(bm, items, edge_flow, segments if mode == 'EDGE' else 1, slide, pinch, select=False)
     if out["made"]:
         _select_new(bm, out["edges"])
+        if segments == 1 or mode != 'EDGE':
+            maya_ids.split_renumber(bm, snap)         # Maya's ids (polyConnectComponents)
     return out["made"]
 
 
@@ -294,6 +300,7 @@ def _connect(bm, jobs, split, edge_flow, segments, slide, pinch):
     return {"made": len(bm.edges) - before, "edges": new_edges, "mids": mids}
 
 
+@history_note.node("polyConnectComponents")
 class ALLSET_OT_connect(bpy.types.Operator):
     """Connect the selected edges through their midpoints, the selected vertices across their faces, or the
     selected faces through their middles (Maya Edit Mesh / Mesh Tools > Connect)"""

@@ -26,6 +26,8 @@ for _long, _short, _type, _dv in (("translate", "t", "doubleLinear", 0.0), ("rot
     for _a in _XYZ:
         TRANSFORM_ATTRS[_long + _a] = (_short + _a.lower(), _type, _long, _dv, None, None, True)
 _SHORT = {v[0]: k for k, v in TRANSFORM_ATTRS.items()}
+# the labels of Maya's own enum attributes (attributeQuery -listEnum)
+MAYA_ENUMS = {"rotateOrder": ("xyz", "yzx", "zxy", "xzy", "yxz", "zyx")}
 
 
 def nice_name(long):
@@ -51,6 +53,12 @@ def _attr_of(ob, name):
             key = _shim.channel_keys(ob, long)
             keyable = bool(key) and _shim._keyable(ob, key[0])
         return _Attr(long, short, typ, keyable, dv, lo, hi, children, parent)
+    from .cmds_attr_ops import info
+    note = info(ob, name)
+    if note is not None and "children" in note:         # a user compound (addAttr -at double3, cmds_attr_ops)
+        return _Attr(name, name, note["type"], False, 0.0, None, None, list(note["children"]))
+    if note is not None and note.get("type") == "typed":
+        return _Attr(name, name, "typed", False, None, None, None)
     if name in ob.keys() and not name.startswith("_"):
         value = ob[name]
         if isinstance(value, str):
@@ -62,8 +70,13 @@ def _attr_of(ob, name):
             use_min = use_max = True
             lo, hi = 0.0, 1.0
         keyable = _shim._keyable(ob, cb.CUSTOM_PREFIX + name)
-        return _Attr(name, name, typ, keyable, float(dv), float(lo) if use_min else None,
-                     float(hi) if use_max else None)
+        attr = _Attr(name, name, typ, keyable, float(dv), float(lo) if use_min else None,
+                     float(hi) if use_max else None, parent=note.get("parent") if note else None)
+        if note is not None and note.get("type") == "enum":
+            attr.type, attr.enum = "enum", note.get("enum", "")
+        elif note is not None and note.get("type"):
+            attr.type = note["type"]
+        return attr
     return None
 
 
@@ -77,7 +90,11 @@ def attributeQuery(*args, **kwargs):
                         ("niceName", "nn"), ("attributeType", "at"), ("minExists", "mne"), ("maxExists", "mxe"),
                         ("minimum", "min"), ("maximum", "max"), ("listDefault", "ld"), ("listChildren", "lc"),
                         ("listParent", "lp"), ("hidden", "h"), ("writable", "w"), ("readable", "r"),
-                        ("numberOfChildren", "nc"), ("multi", "m")):
+                        ("numberOfChildren", "nc"), ("multi", "m"), ("range", "re"), ("rangeExists", "rne"),
+                        ("softRange", "s"), ("softRangeExists", "sre"), ("softMin", "smn"), ("softMax", "smx"),
+                        ("softMinExists", "sme"), ("softMaxExists", "sxe"), ("listEnum", "le"), ("enum", "e"),
+                        ("usedAsColor", "uac"), ("channelBox", "ch"), ("storable", "st"),
+                        ("connectable", "c"), ("internal", "i"), ("typeExact", "tex")):
         v = f.get(long, short, False)
         if v:
             flags[long] = v
@@ -132,7 +149,31 @@ def attributeQuery(*args, **kwargs):
             return [attr.parent] if attr.parent else None
         if flag == "numberOfChildren":
             return len(attr.children or ())
-        if flag == "multi":
+        if flag in ("range", "softRange"):                 # Maya: [min, max] of an attribute with both
+            if attr.min is None and attr.max is None:
+                raise RuntimeError(f"attributeQuery: '{node}.{name}' has no range")
+            return [float(attr.min if attr.min is not None else -3.4e38),
+                    float(attr.max if attr.max is not None else 3.4e38)]
+        if flag in ("rangeExists", "softRangeExists"):
+            return attr.min is not None or attr.max is not None
+        if flag in ("softMin", "softMax"):
+            v = attr.min if flag == "softMin" else attr.max
+            if v is None:
+                raise RuntimeError(f"attributeQuery: '{node}.{name}' has no {flag}")
+            return [float(v)]
+        if flag in ("softMinExists", "softMaxExists"):
+            return (attr.min if flag == "softMinExists" else attr.max) is not None
+        if flag == "listEnum":
+            if attr.type != "enum":
+                raise RuntimeError(f"attributeQuery: '{node}.{name}' is not an enum attribute")
+            return [getattr(attr, "enum", None) or ":".join(MAYA_ENUMS.get(attr.long, ()))]
+        if flag == "enum":
+            return attr.type == "enum"
+        if flag == "typeExact":
+            return attr.type
+        if flag == "channelBox":
+            return not attr.keyable and attr.long in ("rotateOrder",)
+        if flag in ("multi", "usedAsColor", "internal"):
             return False
         if flag == "hidden":
             return False
@@ -146,7 +187,25 @@ _MISSING = object()
 # Maya material attribute -> material.maya_input name (colours) or Material property (numbers); Standard Surface
 # attribute names (ui/ae_layout.STANDARD_SURFACE_ATTRS) reach the Principled input of that name too
 _COLOR_ATTRS = {"color": "Base Color", "incandescence": "Emission Color", "specularColor": "Specular Tint"}
-_NUMBER_ATTRS = {"diffuse": "allset_diffuse"}
+_NUMBER_ATTRS = {"diffuse": "allset_diffuse", "eccentricity": "allset_eccentricity",
+                 "cosinePower": "allset_cosine_power", "specularity": "allset_specularity"}
+# the Maya types that have these attributes (the others: no such attribute)
+_NUMBER_TYPES = {"eccentricity": ("blinn", "rampShader"), "cosinePower": ("phong",), "specularity": ("rampShader",)}
+
+
+def _has_number(mat, attr):
+    from ..operators import material
+    types = _NUMBER_TYPES.get(attr)
+    return attr in _NUMBER_ATTRS and (types is None or material.maya_type(mat) in types)
+def _number_prop(mat, attr):
+    """The kit material property behind Maya number ``attr`` (a rampShader keeps its own eccentricity,
+    operators/material.py)."""
+    from ..operators import material
+    if attr == "eccentricity" and material.maya_type(mat) == "rampShader":
+        return "allset_ramp_eccentricity"
+    return _NUMBER_ATTRS[attr]
+
+
 _SOCKET_NUMBERS = {"specularRollOff": "Specular IOR Level"}
 
 
@@ -176,13 +235,19 @@ def _node_attr_value(found, attr):
     from ..operators import material, prim_history
     if found.kind == 'MATERIAL':
         mat = found.data
+        from . import cmds_material_ops          # Maya's attribute table of the material's type
+        value = cmds_material_ops.value(mat, attr)
+        if value is cmds_material_ops.UNREADABLE:
+            return _MISSING
+        if value is not cmds_material_ops.MISSING:
+            return value
         if attr in _COLOR_ATTRS:
             sock = material.maya_input(mat, _COLOR_ATTRS[attr])
             if sock is None:
                 return _MISSING
             return [tuple(float(c) for c in sock.default_value[:3])]
-        if attr in _NUMBER_ATTRS:
-            return float(getattr(mat, _NUMBER_ATTRS[attr]))
+        if _has_number(mat, attr):
+            return float(getattr(mat, _number_prop(mat, attr)))
         if attr in _SOCKET_NUMBERS:
             sock = material.maya_input(mat, _SOCKET_NUMBERS[attr])
             return _MISSING if sock is None else float(sock.default_value)
@@ -218,6 +283,9 @@ def _set_node_attr(found, attr, values):
     v = list(_flatten(values))
     if found.kind == 'MATERIAL':
         mat = found.data
+        from . import cmds_material_ops
+        if cmds_material_ops.set_value(mat, attr, v):
+            return True
         if attr in _COLOR_ATTRS and len(v) == 3:
             sock = material.maya_input(mat, _COLOR_ATTRS[attr])
             if sock is not None:
@@ -225,8 +293,8 @@ def _set_node_attr(found, attr, values):
                 if attr == "color":
                     material.sync_display(mat)
                 return True
-        if attr in _NUMBER_ATTRS and len(v) == 1:
-            setattr(mat, _NUMBER_ATTRS[attr], float(v[0]))
+        if _has_number(mat, attr) and len(v) == 1:
+            setattr(mat, _number_prop(mat, attr), float(v[0]))
             return True
         if attr in _SOCKET_NUMBERS and len(v) == 1:
             sock = material.maya_input(mat, _SOCKET_NUMBERS[attr])

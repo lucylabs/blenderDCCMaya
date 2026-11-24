@@ -42,9 +42,10 @@ def test_command_line_intensity_is_the_power():
     cmds.setAttr(f"{ob.name}.intensity", 75.0)
     assert abs(ob.data.energy - 75.0) < 1e-6, ob.data.energy
     assert abs(cmds.getAttr(f"{shape}.intensity") - 75.0) < 1e-6
+    assert cmds.getAttr(f"{shape}.decayRate") == 0      # Maya's No Decay, kept as a note (cmds_attr_ops)
     try:
-        cmds.getAttr(f"{shape}.decayRate")
+        cmds.getAttr(f"{shape}.noSuchAttribute")
     except (RuntimeError, ValueError) as ex:
         print("expected:", ex)
     else:
-        raise AssertionError("decayRate: no such attribute")
+        raise AssertionError("noSuchAttribute: no such attribute")

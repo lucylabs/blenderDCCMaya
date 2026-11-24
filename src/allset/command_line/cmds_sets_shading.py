@@ -28,18 +28,27 @@ def _set_members(found):
     return []
 
 
-# initialShadingGroup: the shapes without a material (Blender has no default material)
+# initialShadingGroup: the shapes without a material, and with Maya Materials on (material.maya_materials) the shapes
+# with the scene's default surface shader (material.DEFAULT_SURFACE, openPBRSurface1; new shapes get it)
 _NO_MATERIAL = "initialShadingGroup"
 
 
 def _unshaded():
     from ..operators import material
-    return [o for o in bpy.context.scene.objects if o.type in material.SHADED_TYPES
-            and not any(s.material is not None for s in o.material_slots)]
+    out, maya = [], material.maya_materials()
+    for o in bpy.context.scene.objects:
+        if o.type not in material.SHADED_TYPES:
+            continue
+        mats = [s.material for s in o.material_slots if s.material is not None]
+        if not mats or (maya and any(material.is_default(m) for m in mats)):
+            out.append(o)
+    return out
 
 
 def _drop_materials(obs):
-    """``sets -e -forceElement initialShadingGroup``: the shapes lose their materials (whole shapes)."""
+    """``sets -e -forceElement initialShadingGroup``: the shapes lose their materials (whole shapes) and, with Maya
+    Materials on, take the default surface shader."""
+    from ..operators import material
     for ob in obs:
         if ob.type in {'MESH', 'CURVE', 'SURFACE', 'FONT', 'META'} and ob.data is not None:
             if ob.type == 'MESH':
@@ -47,6 +56,8 @@ def _drop_materials(obs):
             ob.data.materials.clear()
             for slot in ob.material_slots:
                 slot.material = None
+            if ob.type in material.SHADED_TYPES and material.maya_materials():
+                material.give_default(ob)
 
 
 def _set_node(name):
@@ -137,8 +148,9 @@ def new_file_texture(name=None):
 
 
 def shadingNode(*args, **kwargs):
-    """``shadingNode lambert -asShader`` (any Maya surface shader type of ``material.SURFACE_TYPES``) = Blender's new
-    material (``material.new_material``: Material, Material.001 …, Blender's values), returned by its name;
+    """``shadingNode lambert -asShader`` (a Maya material type of ``material.TYPES``) = a kit material of that type
+    (``material.new_material``: Maya's name and default values; with Maya Materials off Blender's new material for
+    ``material.SURFACE_TYPES``), returned by its name;
     ``file -asTexture`` = ``new_file_texture``. No shading group is made; the new node becomes the selection."""
     from ..operators import material
     f = _Flags("shadingNode", kwargs)
@@ -159,14 +171,16 @@ def shadingNode(*args, **kwargs):
     if maya_type == "file":
         node_name = new_file_texture(name).name
     else:
-        if maya_type not in material.SURFACE_TYPES:
+        maya = material.maya_materials()
+        if maya_type not in (material.TYPES if maya else material.SURFACE_TYPES):
             from ..ui import notices
             path = notices.NODE_SETUPS.get(maya_type)
             if path is not None:
                 raise RuntimeError(f"shadingNode: {notices.NOTICES[path][1]}")
             raise RuntimeError(f"shadingNode: Maya Workflow Kit can't make a '{maya_type}' node"
                                + (" (texture nodes: file)" if as_texture else ""))
-        mat = material.new_material()
+        # Maya Materials on: Maya's name (lambert2, standardSurface2 ...) and values; off: Blender's new material
+        mat = material.new_material(maya_type if maya else None)
         if name:
             mat.name = unique_node_name(str(name), _all_names() - {mat.name})
         node_name = mat.name

@@ -1,0 +1,439 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""maya.cmds look-alike: polygon editing commands run through the kit's menu operators, so a script gives what the
+menu item gives (the same geometry and history node): ``polyBevel3`` / ``polyBevel`` (Edit Mesh > Bevel,
+``allset.bevel``), ``polySmooth`` (Mesh > Smooth, ``allset.smooth``), ``polyUnite`` (Mesh > Combine,
+``mesh_maya.combine``), ``polyAutoProjection`` (UV > Automatic, ``allset.uv_automatic``) and
+``polyPlanarProjection`` (UV > Planar, ``allset.uv_planar``).
+
+Components are named like Maya (``pCube1.e[1]``, ``pCube1.f[0:5]``, ``pCube1.e[*]``); a bare mesh name means all of
+its components; no names = the selection (edit-mode components, or whole selected meshes). Each command returns the
+history node names it made (Maya: one per mesh), ``-ch 0`` runs with Construction History off (no node).
+Flags the kit's operator has no setting for are accepted at Maya's defaults and refused otherwise."""
+
+import re
+from contextlib import contextmanager
+
+import bmesh
+import bpy
+
+from . import cmds_shim as _shim
+from .cmds_shim import _Flags, _flatten
+
+_COMP = re.compile(r"^(.+)\.(f|vtx|e|map)\[(\*|\d+)(?::(\d+))?\]$")
+_MODE = {"e": (False, True, False), "f": (False, False, True), "vtx": (True, False, False)}
+
+
+def _targets(cmd, args, kind):
+    """{object: [ids] or None (= every one)} of ``kind`` ("e" / "f") components named in ``args``, in order."""
+    names = list(_flatten(args))
+    out = {}
+    if not names:
+        for ob in _shim._selection():
+            if ob.type != 'MESH':
+                continue
+            if ob.mode == 'EDIT':
+                ob.update_from_editmode()
+                seq = ob.data.edges if kind == "e" else ob.data.polygons
+                ids = [el.index for el in seq if el.select]
+                if ids:
+                    out[ob] = ids
+            else:
+                out[ob] = None
+        return out
+    for n in names:
+        m = _COMP.match(str(n))
+        if m is None:
+            ob = _shim._object(n)
+            if ob.type != 'MESH':
+                raise RuntimeError(f"{cmd}: {ob.name} is not a polygon mesh")
+            out[ob] = None
+            continue
+        ob = _shim._object(m.group(1))
+        if m.group(2) != kind:
+            raise RuntimeError(f"{cmd}: {n} is not {'an edge' if kind == 'e' else 'a face'}")
+        if m.group(3) == "*":
+            out[ob] = None
+            continue
+        a = int(m.group(3))
+        b = int(m.group(4)) if m.group(4) is not None else a
+        if ob in out and out[ob] is None:
+            continue
+        out.setdefault(ob, []).extend(range(a, b + 1))
+    return out
+
+
+def _all(ob, kind, ids):
+    if ids is None:
+        return True
+    n = len(ob.data.edges if kind == "e" else ob.data.polygons)
+    return sorted(set(ids)) == list(range(n))
+
+
+def _object_mode(context):
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+
+def _activate(context, obs):
+    _object_mode(context)
+    vl = context.view_layer
+    for o in vl.objects:
+        if o.select_get() and o not in obs:
+            o.select_set(False)
+    for o in obs:
+        o.select_set(True)
+    vl.objects.active = obs[0]
+
+
+@contextmanager
+def _edit(context, ob, kind, ids):
+    """Edit mode on ``ob`` alone with exactly these components selected (``ids`` None = all); object mode after."""
+    _activate(context, [ob])
+    bpy.ops.object.mode_set(mode='EDIT')
+    context.tool_settings.mesh_select_mode = _MODE[kind]
+    try:
+        bm = bmesh.from_edit_mesh(ob.data)
+        for el in (*bm.verts, *bm.edges, *bm.faces):
+            el.select = False
+        seq = bm.edges if kind == "e" else bm.faces
+        seq.ensure_lookup_table()
+        for i in (range(len(seq)) if ids is None else sorted(set(ids))):
+            if not 0 <= i < len(seq):
+                raise RuntimeError(f"{ob.name}.{kind}[{i}] does not exist")
+            seq[i].select = True
+        bm.select_flush_mode()
+        bmesh.update_edit_mesh(ob.data)
+        yield
+    finally:
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+
+@contextmanager
+def _history(context, ch):
+    """``-ch 0``: Construction History off while the operator runs (the Status Line toggle)."""
+    wm = context.window_manager
+    old = getattr(wm, "allset_construction_history", True)
+    if not ch and hasattr(wm, "allset_construction_history"):
+        wm.allset_construction_history = False
+    try:
+        yield
+    finally:
+        if hasattr(wm, "allset_construction_history"):
+            wm.allset_construction_history = old
+
+
+def _node_after(ob, before):
+    """The kit history node the last operator left on ``ob`` (None if it made none)."""
+    from ..operators import extrude
+    rec = extrude.RECORDS.get(ob.name)
+    if rec is None or rec is before or rec.pre is None:
+        return None
+    return rec.name
+
+
+def _run(op, label):
+    r = op()
+    if r != {'FINISHED'}:
+        raise RuntimeError(f"{label}: the kit's operator did not run ({', '.join(sorted(r))})")
+
+
+def _ignored(f, cmd, specs):
+    """Flags the kit has no setting for: accepted at Maya's default (``None`` = any value), refused otherwise."""
+    for long, short, default in specs:
+        v = f.get(long, short)
+        if v is not None and default is not None and v != default and not (
+                isinstance(default, float) and isinstance(v, (int, float)) and abs(v - default) < 1e-9):
+            raise RuntimeError(f"{cmd}: -{long} {v} is not supported (the kit uses {default})")
+
+
+# --- polyBevel3 / polyBevel -----------------------------------------------------------------------------------
+
+# Maya flag -> (short, allset.bevel property, polyBevel3 command default)
+_BEVEL = (("fraction", "f", "fraction", 0.2), ("offsetAsFraction", "oaf", "offset_as_fraction", False),
+          ("offset", "o", "offset", 0.2), ("segments", "sg", "segments", 1), ("depth", "d", "depth", 1.0),
+          ("chamfer", "c", "chamfer", True), ("worldSpace", "ws", "world_space", False),
+          ("smoothingAngle", "sa", "smoothing_angle", 30.0))
+_BEVEL_IGNORED = (("autoFit", "af", None), ("mitering", "m", None), ("miterAlong", "ma", None),
+                  ("subdivideNgons", "sn", None), ("mergeVertices", "mv", None),
+                  ("mergeVertexTolerance", "mvt", None), ("miteringAngle", "mia", None),
+                  ("angleTolerance", "at", None), ("fillNgons", "fn", None), ("roundness", "r", None),
+                  ("uvAssignment", "ua", None), ("forceParallel", "fp", None), ("caching", "cch", None),
+                  ("nodeState", "nds", None))
+
+
+def _bevel(cmd, args, kwargs):
+    f = _Flags(cmd, kwargs)
+    props = {}
+    for long, short, prop, default in _BEVEL:
+        v = f.get(long, short)
+        props[prop] = default if v is None else v
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, cmd, _BEVEL_IGNORED)
+    f.done()
+    for prop in ("fraction", "offset", "depth", "smoothing_angle"):
+        props[prop] = float(props[prop])
+    props["segments"] = int(props["segments"])
+    for prop in ("offset_as_fraction", "chamfer", "world_space"):
+        props[prop] = bool(props[prop])
+    from ..operators import extrude
+    context = bpy.context
+    out = []
+    targets = _targets(cmd, args, "e")
+    if not targets:
+        raise RuntimeError(f"{cmd}: no edges given or selected")
+    with _history(context, ch):
+        for ob, ids in targets.items():
+            before = extrude.RECORDS.get(ob.name)
+            with _edit(context, ob, "e", ids):
+                _run(lambda: bpy.ops.allset.bevel(**props), cmd)
+            node = _node_after(ob, before)
+            if node is not None:
+                out.append(node)
+    _shim._select_only(list(targets))
+    return out
+
+
+def polyBevel3(*args, **kwargs):
+    """``polyBevel3 pCube1.e[1] -f 0.5 -oaf 1 -sg 1``: Edit Mesh > Bevel on the edges; returns [polyBevelN]."""
+    return _bevel("polyBevel3", args, kwargs)
+
+
+def polyBevel(*args, **kwargs):
+    """``polyBevel`` (Maya's older bevel command): the same bevel as ``polyBevel3``."""
+    return _bevel("polyBevel", args, kwargs)
+
+
+# --- polySmooth -----------------------------------------------------------------------------------------------
+
+_SMOOTH_IGNORED = (("method", "mth", 0), ("continuity", "c", 1.0), ("keepBorder", "kb", None),
+                   ("keepSelectionBorder", "ksb", None), ("keepHardEdge", "khe", None),
+                   ("keepMapBorders", "kmb", None), ("keepTessellation", "kt", None), ("smoothUVs", "suv", None),
+                   ("propagateEdgeHardness", "peh", None), ("subdivisionType", "sdt", None),
+                   ("osdVertBoundary", "ovb", None), ("osdFvarBoundary", "ofb", None),
+                   ("osdFvarPropagateCorners", "ofc", None), ("osdSmoothTriangles", "ost", None),
+                   ("osdCreaseMethod", "ocr", None), ("osdIndependentUVChannels", "oiu", None),
+                   ("pushStrength", "ps", None), ("roundness", "ro", None), ("degree", "deg", None),
+                   ("divisionsPerEdge", "dpe", None), ("subdivisionLevels", "sl", None),
+                   ("caching", "cch", None), ("nodeState", "nds", None))
+
+
+def polySmooth(*args, **kwargs):
+    """``polySmooth pCube1 -dv 1`` = Mesh > Smooth (the kit's Catmull-Clark, exponential method) on whole meshes or
+    the named faces; returns [polySmoothFaceN]."""
+    from ..operators import extrude
+    f = _Flags("polySmooth", kwargs)
+    dv = int(f.get("divisions", "dv", 1))
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polySmooth", _SMOOTH_IGNORED)
+    f.done()
+    context = bpy.context
+    targets = _targets("polySmooth", args, "f")
+    if not targets:
+        raise RuntimeError("polySmooth: no mesh or faces given or selected")
+    out = []
+    with _history(context, ch):
+        for ob, ids in targets.items():
+            before = extrude.RECORDS.get(ob.name)
+            if _all(ob, "f", ids):
+                _activate(context, [ob])
+                _run(lambda: bpy.ops.allset.smooth(divisions=dv), "polySmooth")
+            else:
+                with _edit(context, ob, "f", ids):
+                    _run(lambda: bpy.ops.allset.smooth(divisions=dv), "polySmooth")
+            node = _node_after(ob, before)
+            if node is not None:
+                out.append(node)
+    _shim._select_only(list(targets))
+    return out
+
+
+# --- polyTriangulate / polyReduce ----------------------------------------------------------------------------
+
+def _history_after(ob, before):
+    """The node a kit operator left on ``ob``: its own record, else the newest noted / modifier node (INPUTS)."""
+    node = _node_after(ob, before)
+    if node is not None:
+        return node
+    from ..marking import rmb_nodes
+    nodes = rmb_nodes.input_nodes(ob)
+    return nodes[0][0] if nodes else None
+
+
+def _whole_or_faces(cmd, args, run, ch):
+    from ..operators import extrude
+    context = bpy.context
+    targets = _targets(cmd, args, "f")
+    if not targets:
+        raise RuntimeError(f"{cmd}: no mesh or faces given or selected")
+    out = []
+    with _history(context, ch):
+        for ob, ids in targets.items():
+            before = extrude.RECORDS.get(ob.name)
+            if _all(ob, "f", ids):
+                _activate(context, [ob])
+                _run(run, cmd)
+            else:
+                with _edit(context, ob, "f", ids):
+                    _run(run, cmd)
+            node = _history_after(ob, before)
+            if node is not None:
+                out.append(node)
+    _shim._select_only(list(targets))
+    return out
+
+
+def polyTriangulate(*args, **kwargs):
+    """``polyTriangulate pCube1`` = Mesh > Triangulate (``allset.triangulate``); returns [polyTriangulateN]."""
+    f = _Flags("polyTriangulate", kwargs)
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyTriangulate", (("caching", "cch", None), ("nodeState", "nds", None)))
+    f.done()
+    return _whole_or_faces("polyTriangulate", args, lambda: bpy.ops.allset.triangulate(), ch)
+
+
+def polyReduce(*args, **kwargs):
+    """``polyReduce pSphere1 -p 50`` = Mesh > Reduce (``allset.reduce``, by percentage); returns [polyReduceN]."""
+    f = _Flags("polyReduce", kwargs)
+    pct = f.get("percentage", "p")
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyReduce", (("version", "ver", None), ("termination", "trm", 0), ("caching", "cch", None),
+                               ("nodeState", "nds", None), ("keepBorder", "kb", None),
+                               ("keepMapBorder", "kmb", None), ("keepHardEdge", "khe", None),
+                               ("keepQuadsWeight", "kqw", None), ("symmetryPlaneX", "sx", None),
+                               ("symmetryPlaneY", "sy", None), ("symmetryPlaneZ", "sz", None),
+                               ("symmetryPlaneW", "sw", None), ("preserveTopology", "top", None),
+                               ("triangulate", "t", None), ("cachingReduce", "cr", None)))
+    f.done()
+    props = {} if pct is None else {"percentage": float(pct)}
+    return _whole_or_faces("polyReduce", args, lambda: bpy.ops.allset.reduce(**props), ch)
+
+
+# --- polyUnite ------------------------------------------------------------------------------------------------
+
+def polyUnite(*args, **kwargs):
+    """``polyUnite pCube1 pCube2`` = Mesh > Combine: one new mesh ``polySurfaceN`` with the first object's vertices
+    first, its pivot at the world origin (``-cp`` the bounding-box centre, ``-op`` the first object's pivot);
+    selected. Returns [polySurfaceN, polyUniteN] (``-ch 0``: [polySurfaceN]). The kit joins the meshes (the old
+    transforms go, as after Maya's Delete History); polyUniteN is listed by ``listHistory`` / ``nodeType`` until
+    ``delete -ch``."""
+    from ..operators import mesh_maya, pivot, prim_history
+    from .cmds_nodes import HISTORY_PROP, _all_names, _extrusion_nodes, unique_node_name
+    f = _Flags("polyUnite", kwargs)
+    ch = f.get("constructionHistory", "ch", True)
+    name = f.get("name", "n")
+    cp = f.get("centerPivot", "cp", False)
+    op = f.get("objectPivot", "op", False)
+    f.get("mergeUVSets", "muv")
+    f.done()
+    obs = [_shim._object(n) for n in _flatten(args)] or _shim._selection()
+    seen = []
+    for ob in obs:
+        if ob.type != 'MESH':
+            raise RuntimeError(f"polyUnite: {ob.name} is not a polygon mesh")
+        if ob not in seen:
+            seen.append(ob)
+    if len(seen) < 2:
+        raise RuntimeError("polyUnite: needs at least two polygon meshes")
+    context = bpy.context
+    _shim._view_layer()
+    first_pivot = seen[0].matrix_world.translation.copy()
+    _activate(context, seen)         # the first one active: Blender's join keeps its vertices first
+    node = None
+    if ch and prim_history.history_on(context):
+        taken = _all_names() | {n for o in bpy.data.objects if o.type == 'MESH' for n, _t, _v in _extrusion_nodes(o)}
+        node = unique_node_name("polyUnite1", taken)
+    ob = mesh_maya.combine(context, seen, node)
+    context.view_layer.update()
+    if op:
+        pivot.match_pivot(ob, first_pivot)
+    elif not cp:
+        pivot.reset_pivot(ob, orientation=False)
+    mesh_maya._maya_rename(ob, "polySurface")
+    if name:
+        _shim.set_name(ob, str(name))
+    out = [ob.name]
+    if node is not None:
+        ob.data[HISTORY_PROP] = [{"name": node, "type": "polyUnite", "values": {}}]
+        out.append(node)
+    _shim._view_layer()
+    _shim._select_only([ob])
+    return out
+
+
+# --- UV projections -------------------------------------------------------------------------------------------
+
+def _project(cmd, args, run):
+    from ..operators import extrude
+    context = bpy.context
+    targets = _targets(cmd, args, "f")
+    if not targets:
+        raise RuntimeError(f"{cmd}: no mesh or faces given or selected")
+    out = []
+    for ob, ids in targets.items():
+        before = extrude.RECORDS.get(ob.name)
+        if _all(ob, "f", ids):
+            # every face: the menu item on the object in object mode, so its node stays after the run
+            _activate(context, [ob])
+            _run(run, cmd)
+        else:
+            with _edit(context, ob, "f", ids):
+                _run(run, cmd)
+        node = _node_after(ob, before)
+        if node is not None:
+            out.append(node)
+    _shim._select_only(list(targets))
+    return out
+
+
+_AUTO_IGNORED = (("layoutMethod", "lm", 0), ("projectBothDirections", "pb", False),
+                 ("insertBeforeDeformers", "ibd", None),
+                 ("createNewMap", "cm", False), ("layout", "l", 2), ("scaleMode", "sc", 1), ("worldSpace", "ws", None),
+                 ("uvSetName", "uvs", None), ("caching", "cch", None), ("nodeState", "nds", None))
+
+
+def polyAutoProjection(*args, **kwargs):
+    """``polyAutoProjection pCube1.f[0:5] -p 6 -ps 0.2`` = UV > Automatic; returns [polyAutoProjN]."""
+    from ..operators.uv_projection import PLANE_COUNTS
+    f = _Flags("polyAutoProjection", kwargs)
+    planes = int(f.get("planes", "p", 6))
+    ps = float(f.get("percentageSpace", "ps", 0.2))
+    optimize = f.get("optimize", "o", 1)
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyAutoProjection", _AUTO_IGNORED)
+    f.done()
+    if planes not in PLANE_COUNTS:
+        counts = ", ".join(map(str, PLANE_COUNTS))
+        raise RuntimeError(f"polyAutoProjection: -planes {planes} is not supported ({counts})")
+
+    def run():
+        r = bpy.ops.allset.uv_automatic(planes=str(planes), spacing=ps)
+        if r == {'FINISHED'} and int(optimize) != 1:
+            bpy.ops.allset.uv_automatic_edit(planes=planes, optimize=float(optimize), percentage_space=ps)
+        return r
+    with _history(bpy.context, ch):
+        return _project("polyAutoProjection", args, run)
+
+
+_PLANAR_IGNORED = (("insertBeforeDeformers", "ibd", None), ("keepImageRatio", "kir", False),
+                   ("createNewMap", "cm", False), ("uvSetName", "uvs", None), ("caching", "cch", None),
+                   ("nodeState", "nds", None))
+_MAP_DIRECTION = {"x": 'X', "y": 'Y', "z": 'Z', "p": 'NORMAL', "c": 'NORMAL'}
+
+
+def polyPlanarProjection(*args, **kwargs):
+    """``polyPlanarProjection pCube1.f[0:5] -md y`` = UV > Planar along the Channel Box's X / Y / Z (``-md p`` / ``c``:
+    the faces' own plane), fit to the bounding box; returns [polyPlanarProjN]."""
+    f = _Flags("polyPlanarProjection", kwargs)
+    md = str(f.get("mapDirection", "md", "x")).lower()
+    ch = f.get("constructionHistory", "ch", True)
+    _ignored(f, "polyPlanarProjection", _PLANAR_IGNORED)
+    f.done()
+    if md not in _MAP_DIRECTION:
+        raise RuntimeError(f"polyPlanarProjection: -mapDirection {md} is not supported (x, y, z, p, c)")
+    axis = _MAP_DIRECTION[md]
+    with _history(bpy.context, ch):
+        return _project("polyPlanarProjection", args, lambda: bpy.ops.allset.uv_planar(axis=axis))
+
+
+__all__ = ["polyBevel3", "polyBevel", "polySmooth", "polyTriangulate", "polyReduce", "polyUnite", "polyAutoProjection",
+           "polyPlanarProjection"]

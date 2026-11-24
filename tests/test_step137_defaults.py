@@ -78,8 +78,62 @@ def test_ae_rows_take_blender_input_names():
     assert ("socket", "Specular IOR Level", "IOR Level") in rows
     assert ("socket", "Emission Color", "Color") in rows
     assert not any(r[0] == "maya" and r[1] != "allset_diffuse" for r in rows), rows
-    assert not hasattr(bpy.types.Material, "allset_eccentricity")
-    assert not hasattr(bpy.types.Material, "allset_cosine_power")
+    # Maya types show Maya's rows: Blinn Eccentricity / Phong Cosine Power are Maya numbers on Roughness
+    assert ("maya", "allset_eccentricity", "Eccentricity", "Roughness") in _rows("blinn")
+    assert ("maya", "allset_cosine_power", "Cosine Power", "Roughness") in _rows("phong")
+    assert ("socket", "Roughness", "Roughness") in _rows("standardSurface")
+
+
+def test_maya_type_defaults():
+    """#470: a new Standard Surface has Maya's values (specularRoughness 0.2, coatRoughness 0.1 ...); OpenPBR,
+    Lambert, Blinn, Surface Shader and Ramp Shader (#475) likewise."""
+    _clear()
+    ss = _bsdf(material.new_material("standardSurface"))
+    want = {"Base Color": (0.8, 0.8, 0.8, 1.0), "Roughness": 0.2, "Coat Roughness": 0.1, "Coat IOR": 1.5,
+            "Sheen Roughness": 0.3, "Specular IOR Level": 0.5, "Specular Tint": (1, 1, 1, 1), "IOR": 1.5,
+            "Subsurface Radius": (1.0, 1.0, 1.0), "Thin Film IOR": 1.5, "Emission Strength": 0.0,
+            "Emission Color": (1, 1, 1, 1), "Metallic": 0.0, "Diffuse Roughness": 0.0}
+    for name, value in want.items():
+        got = ss.inputs[name].default_value
+        got = tuple(got) if hasattr(got, "__len__") else got
+        assert _close(got, value), (name, got, value)
+    pbr = _bsdf(material.new_material("openPBRSurface"))
+    for name, value in {"Roughness": 0.3, "Coat Roughness": 0.0, "Coat IOR": 1.6, "Sheen Roughness": 0.5,
+                        "Subsurface Radius": (1.0, 0.5, 0.25), "Thin Film IOR": 1.4}.items():
+        got = pbr.inputs[name].default_value
+        got = tuple(got) if hasattr(got, "__len__") else got
+        assert _close(got, value), (name, got, value)
+    lam = material.new_material("lambert")
+    assert _close(tuple(material.color_socket(lam).default_value), (0.5, 0.5, 0.5, 1.0))
+    assert _close(lam.allset_diffuse, 0.8) and _close(_bsdf(lam).inputs["Specular IOR Level"].default_value, 0.0)
+    assert _close(tuple(_bsdf(lam).inputs["Emission Color"].default_value), (0, 0, 0, 1))
+    blinn = material.new_material("blinn")
+    assert _close(blinn.allset_eccentricity, 0.3)
+    assert _close(tuple(_bsdf(blinn).inputs["Specular Tint"].default_value), (0.5, 0.5, 0.5, 1.0))
+    assert _close(material.new_material("phong").allset_cosine_power, 20.0)
+    surf = _bsdf(material.new_material("surfaceShader"))
+    assert _close(tuple(surf.inputs["Emission Color"].default_value), (0, 0, 0, 1))      # outColor black
+
+
+def test_ramp_shader_specularity_is_strength():
+    """#475: Specularity scales the highlight colour (Specular Tint), Eccentricity alone sets its size."""
+    _clear()
+    ramp = material.new_material("rampShader")
+    b = _bsdf(ramp)
+    assert _close(ramp.allset_specularity, 0.3) and _close(ramp.allset_ramp_eccentricity, 0.3)
+    rough_link = b.inputs["Roughness"].links[0]
+    tint_link = b.inputs["Specular Tint"].links[0]
+    assert rough_link.from_node.name == material.ECCENTRICITY_NODE
+    assert tint_link.from_node.name == material.SPECULARITY_NODE
+    ramp.allset_specularity = 0.9
+    assert _close(material.maya_input(ramp, "Specularity").default_value, 0.9)
+    assert _close(ramp.allset_ramp_eccentricity, 0.3), "Specularity leaves the highlight size alone"
+    ramp.allset_ramp_eccentricity = 0.64
+    node = rough_link.from_node
+    assert _close(node.inputs[0].default_value ** node.inputs[1].default_value, 0.8), "Roughness = sqrt(ecc)"
+    rows = _rows("rampShader")
+    assert ("maya", "allset_specularity", "Specularity", "Specularity") in rows
+    assert ("maya", "allset_ramp_eccentricity", "Eccentricity", "Eccentricity") in rows
 
 
 def test_ae_draws_the_material_property_row():

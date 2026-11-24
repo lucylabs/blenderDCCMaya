@@ -737,6 +737,14 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
         name="Maya Naming", description="Create menu names objects pCube1 / pCubeShape1 "
                                         "(otherwise Blender names)",
         default=True)
+    maya_materials: bpy.props.BoolProperty(
+        name="Maya Materials", description="Maya's default materials and shading: a new scene has lambert1, "
+                                           "standardSurface1 and openPBRSurface1, new shapes get the default "
+                                           "material (initialShadingGroup), and new materials are Maya types "
+                                           "(lambert2, blinn1, standardSurface2 ...) with Maya's default values "
+                                           "(otherwise new shapes have no material and new materials are "
+                                           "Blender's)",
+        default=True)
     # On by default, like Maya.
     smart_duplicate: bpy.props.BoolProperty(
         name="Smart Duplicate", description="Shift+drag a Move/Rotate/Scale manipulator "
@@ -832,6 +840,7 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
         row = box.row()
         row.prop(self, "parent_mode")
         row.prop(self, "maya_naming")
+        box.prop(self, "maya_materials")
         row = box.row()
         row.prop(self, "maya_units")
         row.prop(self, "smart_duplicate")

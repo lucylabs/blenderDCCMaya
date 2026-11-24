@@ -269,11 +269,21 @@ def append_face(bm, items, divisions=1, planar=True, texture='NORMALIZE'):
             and bm.edges.get((s, seq[(k + 1) % len(seq)])) is not None}
     ring = divide_ring(cos, divisions, skip)
     verts = [seq[k] if k is not None and k in fixed else bm.verts.new(p) for p, k in ring]
+    made = []                       # Maya ids: the new edges in the face's loop order
+    for i, a in enumerate(verts):
+        b = verts[(i + 1) % len(verts)]
+        if a is not b and bm.edges.get((a, b)) is None:
+            try:
+                made.append(bm.edges.new((a, b)))
+            except ValueError:
+                pass
     try:
         face = bm.faces.new(verts)
     except ValueError:
+        for e in made:
+            bm.edges.remove(e)
         for v in verts:
-            if v not in olds:
+            if v not in olds and v.is_valid:
                 bm.verts.remove(v)
         return None
     layer = bm.loops.layers.uv.active
@@ -288,21 +298,10 @@ def append_face(bm, items, divisions=1, planar=True, texture='NORMALIZE'):
 
 
 def _fit_uvs(face, layer, uvs):
-    """The new face's UVs: its own projection, moved next to the UVs its first old vertex already has."""
-    anchor = None
-    for loop in face.loops:
-        for other in loop.vert.link_loops:
-            if other.face is not face:
-                anchor = (loop, other[layer].uv.copy())
-                break
-        if anchor:
-            break
-    off = Vector((0.0, 0.0))
-    if anchor is not None:
-        k = list(face.loops).index(anchor[0])
-        off = anchor[1] - Vector(uvs[k])
+    """The new face's UVs: its own projection in 0-1, UVs of its own (Maya polyAppend: a 2 x 1 face gets (0, 0)
+    (1, 0) (1, 0.5) (0, 0.5), not joined to its neighbours' UVs)."""
     for loop, uv in zip(face.loops, uvs):
-        loop[layer].uv = Vector(uv) + off
+        loop[layer].uv = Vector(uv)
 
 
 # --- picking / placing on screen ------------------------------------------------------------------------

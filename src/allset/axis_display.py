@@ -103,3 +103,48 @@ def blender_order(maya):
 def default_rotation_mode():
     """``rotation_mode`` a new object gets: Maya's default rotate order xyz."""
     return blender_order(MAYA_DEFAULT_ORDER)
+
+
+# --- cameras, lights, image planes: Maya's rest orientation --------------------------------------------------------
+# A Maya camera / spot / directional / area light at rotate 0 0 0 looks down Maya -Z (= Blender +Y), a free image
+# plane faces Maya +Z; Blender's look down / face their own -Z / +Z. The kit's Create menu makes them with Blender
+# Rotate X +90 (operators/create.py LEVEL) and records that turn in ``REST_PROP``; with Y-up display their Maya
+# rotation is the Blender one with the turn taken off: R_maya = C^-1 (R_blender Rx(-90)) C. Rotate orders whose first
+# Blender axis is X (Maya xyz / xzy) give exactly euler.x - 90; the others go through the matrix (``shown_rotation`` /
+# ``stored_rotation``). Limits: only objects carrying ``REST_PROP`` (cameras / lights the cmds look-alike, an import
+# or Blender's Add menu made read Blender's orientation as before); the F-curves keep Blender's values (the Graph
+# Editor shows Rotate X 90 more); the cmds look-alike's matrices (xform -q -ro, worldMatrix) don't apply it.
+REST_PROP = "allset_rest_turn_x"       # object: Blender Rotate X (radians) that Maya counts as rotate 0
+
+
+def rest_offset(ob):
+    """Blender Rotate X (radians) of ``ob``'s rest orientation that Maya counts as rotate 0, else 0.0 (Y-up only)."""
+    if not on():
+        return 0.0
+    try:
+        v = ob.get(REST_PROP)
+    except (AttributeError, TypeError):
+        return 0.0
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0.0
+
+
+def shown_rotation(euler, mode, offset):
+    """Blender Euler components (``mode``) with the rest turn ``offset`` about X taken off."""
+    if not offset:
+        return list(euler)
+    if mode[0] == 'X':
+        return [euler[0] - offset, euler[1], euler[2]]
+    from mathutils import Euler, Matrix
+    m = Euler(euler, mode).to_matrix() @ Matrix.Rotation(-offset, 3, 'X')
+    return list(m.to_euler(mode, Euler(euler, mode)))
+
+
+def stored_rotation(shown, mode, offset, compat=None):
+    """Inverse of ``shown_rotation``: the Blender Euler for the shown components."""
+    if not offset:
+        return list(shown)
+    if mode[0] == 'X':
+        return [shown[0] + offset, shown[1], shown[2]]
+    from mathutils import Euler, Matrix
+    m = Euler(shown, mode).to_matrix() @ Matrix.Rotation(offset, 3, 'X')
+    return list(m.to_euler(mode, Euler(compat, mode)) if compat is not None else m.to_euler(mode))

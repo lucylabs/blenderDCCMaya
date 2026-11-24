@@ -285,6 +285,8 @@ def bridge(bm, params, unit, ob=None):
     if params['divisions']:
         connectors = list({edge for face in faces for edge in face.edges if edge not in old_edges})
         profiles = _shape_bridge(bm, connectors, groups, source, int(params['divisions']), params, ob)
+    if not closed:
+        _maya_bridge_ids(bm, groups, edges, old_edges, profiles)
     tracked = _select_new_faces(bm, before)
     bm.edges.index_update()
     bm.faces.index_update()
@@ -298,11 +300,36 @@ def bridge(bm, params, unit, ob=None):
     return extrude.BuildResult(tracked, cache if profiles is not None else None)
 
 
+def _maya_bridge_ids(bm, groups, edges, old_edges, profiles):
+    """Maya polyBridgeEdge ids (open borders); the profile rows follow the renumbered vertices."""
+    from . import maya_ids
+    bm.verts.index_update()
+    # the border holding the lowest edge id (the vertex wrappers of ``groups`` may be stale after a subdivision)
+    live = sorted((e for e in edges if e.is_valid), key=lambda e: e.index)
+    if not live:
+        return
+    source, todo = [live[0]], set(live[1:])
+    grow = True
+    while grow:
+        grow = [e for e in todo if any(v in x.verts for x in source for v in e.verts)]
+        source += grow
+        todo.difference_update(grow)
+    source.sort(key=lambda e: e.index)
+    before = {v: v.index for v in bm.verts}
+    if not maya_ids.bridge_renumber(bm, source, old_edges):
+        return
+    if profiles is not None and profiles.get('rows'):
+        moved = {i: v.index for v, i in before.items() if v.is_valid}
+        profiles['rows'] = [(t, [(moved.get(i, i), a, b) for i, a, b in row]) for t, row in profiles['rows']]
+
+
 def subdivide(bm, params, unit):
     edges = [edge for edge in bm.edges if edge.select]
     if not edges:
         return []
     old_vertices = set(bm.verts)
+    from . import maya_ids
+    snap = maya_ids.Snapshot(bm) if int(params['divisions']) == 1 else None
     result = bmesh.ops.subdivide_edges(bm, edges=edges, cuts=int(params['divisions']),
                                       smooth=float(params['smoothness']), use_grid_fill=True)
     # Native subdivision can leave selected edges referencing unselected new vertices.
@@ -310,9 +337,14 @@ def subdivide(bm, params, unit):
     for element in result['geom']:
         if isinstance(element, (bmesh.types.BMEdge, bmesh.types.BMFace)) and element.select:
             element.select_set(True)
+    if snap is not None:
+        # subdivide_edges invalidates the vertex wrappers: find the old vertices again (they keep their places)
+        maya_ids.subdivide_renumber(bm, maya_ids.refresh(bm, snap))
     bm.select_flush_mode()
     bm.normal_update()
-    return [vertex for vertex in bm.verts if vertex not in old_vertices]
+    n_old = len(snap.vid) if snap is not None else None
+    return [vertex for vertex in bm.verts if (vertex.index >= n_old if n_old is not None
+                                              else vertex not in old_vertices)]
 
 
 BRIDGE = extrude.add_spec(extrude.Spec(

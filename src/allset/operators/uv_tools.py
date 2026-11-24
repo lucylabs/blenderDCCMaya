@@ -35,8 +35,9 @@ from .uv_components import (COMPONENTS, UV_SELECT_MODES, _MESH_SELECTION, _UV_MO
                             ALLSET_OT_uv_component, _in_uv_editor, find_uv_editor, forget_mesh_selection,
                             forget_uv_mode, in_uv_mode, leave_uv_mode, mesh_selection_wanted, prepare,
                             remember_mesh_selection, set_component)
-from .uv_projection import (AUTOPROJ, PLANE_ITEMS, ALLSET_OT_uv_automatic,  # noqa: F401
+from .uv_projection import (AUTOPROJ, PLANARPROJ, PLANE_ITEMS, ALLSET_OT_uv_automatic,  # noqa: F401
                             ALLSET_OT_uv_automatic_edit, ALLSET_OT_uv_contour, ALLSET_OT_uv_cylindrical,
+                            ALLSET_OT_uv_planar_edit,
                             ALLSET_OT_uv_spherical, auto_project, fit_unit,
                             note_object_state, object_state_ok)
 
@@ -448,4 +449,5 @@ class ALLSET_OT_uv_texel_set(bpy.types.Operator):
 
 classes = (ALLSET_OT_uv_cut, ALLSET_OT_uv_sew, ALLSET_OT_uv_unfold, ALLSET_OT_uv_layout, ALLSET_OT_uv_texel_get,
            ALLSET_OT_uv_texel_set, ALLSET_OT_uv_component, ALLSET_OT_uv_automatic, ALLSET_OT_uv_automatic_edit,
+           ALLSET_OT_uv_planar_edit,
            ALLSET_OT_uv_contour, ALLSET_OT_uv_cylindrical, ALLSET_OT_uv_spherical)

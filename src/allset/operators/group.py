@@ -170,11 +170,13 @@ def ungroup(context, groups, world=False, preserve=True):
         target = None if world else grp.parent
         for child in kids:
             if not preserve:
-                local = child.matrix_parent_inverse @ child.matrix_basis
+                # Maya local = the child's matrix in the group's Maya frame (the group's pivot offset out,
+                # ``frame_inverse``); it stays the child's values in the new parent's frame
+                local = frame_inverse(grp).inverted_safe() @ child.matrix_parent_inverse @ child.matrix_basis
                 frame = frame_inverse(target) if target is not None else Matrix.Identity(4)
                 child.parent = target
                 child.matrix_parent_inverse = frame         # values in the new parent's frame, like Maya
-                child.matrix_basis = frame.inverted_safe() @ local
+                child.matrix_basis = local
             elif target is not None:
                 set_parent_keep_world(child, target, frame_inverse(target))
             else:
