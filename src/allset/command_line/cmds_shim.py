@@ -1650,6 +1650,14 @@ globals().update({_n: getattr(_r18a_ops, _n) for _n in _r18a_ops.__all__})
 __all__ += [_n for _n in _r18a_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _r18a_ops.MEL_PROCS
 
+# parity coverage batch 19: Shape Editor Merge Targets (blendShape -mergeSource / -mergeTarget), target picks by
+# plug, Add Combination Target, Deselect All (cmds_cov19_ops.py)
+from . import cmds_cov19_ops as _cov19_ops  # noqa: E402
+_cov19_ops._extend_shim()
+globals().update({_n: getattr(_cov19_ops, _n) for _n in _cov19_ops.__all__})
+__all__ += [_n for _n in _cov19_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov19_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""
