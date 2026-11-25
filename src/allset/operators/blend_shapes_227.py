@@ -367,6 +367,11 @@ def rebuild_combination(key, target):
         return
     inputs, method = item
     kb.slider_min, kb.slider_max = -HELPER_RANGE, HELPER_RANGE
+    if not inputs:
+        # a combinationShape with no driver targets (Add Combination Target with none picked): weight stays as set
+        _undrive(key, target)
+        key.update_tag()
+        return
     _drive(key, target, combination_expr(len(inputs), method), [(f"w{i}", n) for i, n in enumerate(inputs)])
     key.update_tag()
 

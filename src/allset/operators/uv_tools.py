@@ -72,7 +72,12 @@ def unregister_props():
 
 def cut(bm, uv, edges):
     """Maya Cut UVs: seams on ``edges``; where that splits a shell, the smaller side moves NUDGE off the cut.
-    Returns the number of edges that now separate two shells."""
+    Returns the number of edges that now separate two shells. On projected faces the UV each end of a split edge
+    gets anew is noted (``uv_modify.CUT_BORN``) for Maya's UV ids."""
+    from .uv_modify import PROJECTED, cut_born_layer
+    proj = bm.faces.layers.int.get(PROJECTED)
+    born = cut_born_layer(bm) if proj is not None else None
+    seq = max((lp[born] for f in bm.faces for lp in f.loops), default=0) if born is not None else 0
     for e in edges:
         e.seam = True
     groups = islands(bm, uv, [f for f in bm.faces if not f.hide], seams=True)
@@ -85,6 +90,18 @@ def cut(bm, uv, edges):
         if len(fs) != 2 or owner[fs[0]] == owner[fs[1]]:
             continue
         split += 1
+        if born is not None and all(f[proj] for f in fs):
+            # Maya: at each end the face whose side runs from that end along the edge keeps the UV, the other face's
+            # corner gets a new UV (numbered after all others)
+            for v in e.verts:
+                keep = next((lp.face for lp in v.link_loops if lp.edge == e and lp.face in fs), fs[0])
+                other = fs[1] if keep is fs[0] else fs[0]
+                c = _uv_at(other, v, uv).copy()
+                new = [lp for lp in v.link_loops if owner.get(lp.face) == owner[other] and _same(lp[uv].uv, c)]
+                if new and not all(lp[born] for lp in new):
+                    seq += 1
+                    for lp in new:
+                        lp[born] = seq
         small = min(fs, key=lambda f: len(groups[owner[f]]))
         side = owner[small]
         if side not in centres:

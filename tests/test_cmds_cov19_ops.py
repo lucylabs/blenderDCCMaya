@@ -57,15 +57,41 @@ def test_merge_targets_into_other_keeps_own_delta():
     assert _shapes(base, bs)[0] == [[0.5, 1.0, 0.5], [-0.5, 0.5, -0.5], [0.5, 0.5, -0.5]]
 
 
-def test_pick_by_plug_add_combination_and_deselect():
+def test_plug_selection_add_combination_and_deselect():
+    import bpy
     base, bs = _scene()
     cmds.select(bs + ".t0", bs + ".t1")
-    cmds.AddCombinationTarget()
+    assert cmds.ls(sl=True) == ["bs.t0", "bs.t1"]
+    cmds.AddCombinationTarget()                     # row 3005 (GUI Maya): no Shape Editor picks, no drivers
     alias = cmds.aliasAttr(bs, q=True)
-    assert len(alias) == 8 and alias[:6] == ['t0', 'weight[0]', 't1', 'weight[1]', 't2', 'weight[2]']
+    assert alias == ['t0', 'weight[0]', 't1', 'weight[1]', 't2', 'weight[2]', 'base1', 'weight[3]']
     cmds.setAttr(bs + ".w[0]", 1)
+    cmds.setAttr(bs + ".w[1]", 1)
+    assert round(cmds.getAttr(bs + ".w[3]"), 4) == 0.0
+    assert cmds.ls(sl=True) == ["bs.t0", "bs.t1"]
+    bpy.context.window_manager.allset_se_picked = "bs/t0\tt1"        # picked in the Shape Editor: driven
+    cmds.AddCombinationTarget()
     cmds.setAttr(bs + ".w[1]", 0.5)
-    assert round(cmds.getAttr(bs + ".w[3]"), 4) == 0.5
+    assert round(cmds.getAttr(bs + ".w[4]"), 4) == 0.5
     cmds.select(base, bs)
     cmds.ShapeEditorSelectNone()
     assert cmds.ls(sl=True) == []
+
+
+def test_orient_shells_turns_counter_clockwise_and_cut_uv_ids():
+    _new()
+    p = cmds.polyPlane(n="pl", w=2, h=1, sx=2, sy=1)[0]
+    cmds.polyProjection(p + ".f[*]", type="Planar", md="y")
+    cmds.polyMapCut(p + ".e[3]")            # Maya keeps the projection's UV ids; the cut's new UVs come last
+    uv = [[round(v, 3) for v in cmds.polyEditUV(p + ".map[%d]" % i, q=True)] for i in range(8)]
+    assert [uv[i] for i in (0, 3, 4, 5)] == [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]
+    assert all(abs(a - b) < 1e-3 for i, q in ((1, [0.5, 0.0]), (2, [0.5, 1.0]), (6, [0.5, 0.0]), (7, [0.5, 1.0]))
+               for a, b in zip(uv[i], q))
+    sh = cmds.polyListComponentConversion(p + ".f[1]", toUV=True)
+    assert sorted(cmds.ls(sh, fl=True)) == ["pl.map[2]", "pl.map[4]", "pl.map[5]", "pl.map[6]"]
+    cmds.polyEditUV(sh, scaleU=0.5, scaleV=0.8, pivotU=0.75, pivotV=0.5)
+    cmds.polyEditUV(sh, rotation=True, angle=30, pivotU=0.75, pivotV=0.5)
+    cmds.select(p + ".map[*]")
+    cmds.UVOrientShells()                   # row 3000: 30 degrees off turns 60 degrees on (the long side along U)
+    us = [cmds.polyEditUV(p + ".map[%d]" % i, q=True)[0] for i in (2, 4, 5, 6)]
+    assert abs(max(us) - min(us) - 0.8) < 1e-3

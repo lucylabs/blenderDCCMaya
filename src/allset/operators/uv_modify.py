@@ -43,8 +43,23 @@ def mark_projected(bm, faces, rank=1):
     layer = bm.faces.layers.int.get(PROJECTED)
     if layer is None:
         return
+    born = bm.loops.layers.int.get(CUT_BORN)
     for f in faces:
         f[layer] = rank
+        if born is not None:
+            for lp in f.loops:
+                lp[born] = 0
+
+
+# Cut UV Edges on projected faces (polyMapCut): Maya keeps the projection's UV ids and numbers the UVs the cut makes
+# after every other UV, in cut order. A loop int attribute holds that order (0 = not made by a cut); a projection
+# clears it again.
+CUT_BORN = "allset_uv_cut_born"
+
+
+def cut_born_layer(bm):
+    """The ``CUT_BORN`` loop layer of ``bm`` (made when missing)."""
+    return bm.loops.layers.int.get(CUT_BORN) or bm.loops.layers.int.new(CUT_BORN)
 
 
 # Delete UVs (polyMapDel): Blender keeps a UV on every face corner, so a face without UVs is noted in a face int
@@ -81,15 +96,18 @@ def unmapped_faces(me, layer=None):
     return out
 
 
-def maya_order(pts, vert_of, projected=None, corner=None):
+def maya_order(pts, vert_of, projected=None, corner=None, born=None):
     """Maya's UV-index order of UV groups ``pts`` (already in first-corner order): each vertex's first UV takes the
     vertex's place (a fresh plane / cube: map id = vertex id), the extra seam UVs follow in first-corner order; UVs
     of projected faces (``projected(loop)``: polyPlanarProjection & co. make new UVs) come last, by rank (the
     value ``projected`` gives, ``mark_projected``), then in first-corner order; with ``corner(loop)`` (the face
-    corner's place in mesh order) a UV takes the place of its lowest (rank, corner) among its corners."""
+    corner's place in mesh order) a UV takes the place of its lowest (rank, corner) among its corners. With
+    ``born(loop)`` (the ``CUT_BORN`` order), projected UVs a cut made come after all others, in cut order, and the
+    UV they split off keeps its place."""
     first = {}
     extra = []
     late = []
+    cut = []
     for ls in pts:
         if projected is not None and projected(ls[0]):
             late.append(ls)
@@ -102,10 +120,22 @@ def maya_order(pts, vert_of, projected=None, corner=None):
     if projected is not None and corner is not None:
         # numbered at its first corner in (rank, face corner) order: a projection that ranks each face
         # (UV > Automatic: Maya's shell and flood-fill order) numbers face by face
-        late.sort(key=lambda ls: min((projected(lp), corner(lp)) for lp in ls if projected(lp)))
+        if born is not None:
+            cut = [ls for ls in late if all(born(lp) > 0 for lp in ls)]
+            late = [ls for ls in late if not all(born(lp) > 0 for lp in ls)]
+        split = {}          # (vertex, rank) -> corners of the cut UVs split off there
+        for ls in cut:
+            split.setdefault((vert_of(ls[0]), projected(ls[0])), []).extend(ls)
+
+        def place(ls):
+            own = [lp for lp in ls if projected(lp)]
+            more = split.get((vert_of(ls[0]), projected(ls[0])), ())
+            return min((projected(lp), corner(lp)) for lp in own + list(more))
+        late.sort(key=place)
+        cut.sort(key=lambda ls: min(born(lp) for lp in ls))
     elif projected is not None:
         late.sort(key=lambda ls: projected(ls[0]))
-    return [first[v] for v in sorted(first)] + extra + late
+    return [first[v] for v in sorted(first)] + extra + late + cut
 
 
 def all_points(bm, uv):
@@ -113,8 +143,10 @@ def all_points(bm, uv):
     layer = bm.faces.layers.int.get(PROJECTED)
     loops = [l for f in bm.faces if not f.hide for l in f.loops]
     pos = {l: i for i, l in enumerate(loops)}
+    born = bm.loops.layers.int.get(CUT_BORN)
     pts = maya_order(uv_points(bm, uv, loops), lambda l: l.vert.index,
-                     (lambda l: l.face[layer]) if layer is not None else None, pos.get)
+                     (lambda l: l.face[layer]) if layer is not None else None, pos.get,
+                     (lambda l: l[born]) if born is not None and layer is not None else None)
     return pts, {l: i for i, ls in enumerate(pts) for l in ls}
 
 

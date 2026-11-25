@@ -23,7 +23,7 @@
   (Maya's result).
 - ``polyEditUV`` on a UV selection in edit mode (Blender lists no UV data of an edit-mode mesh: the command runs
   in object mode, the selection comes back).
-- UV Editor > Modify > Orient Shells (a polyLayoutUVN: each selected shell turned by the least angle that gives it
+- UV Editor > Modify > Orient Shells (a polyLayoutUVN: each selected shell turned counter-clockwise (0-90 degrees) to
   the smallest axis-aligned box; an aligned shell stays) and Randomize Shells (a polyTweakUVN: each shell moved by a
   random offset of up to 0.1 in U and V; the kit's random numbers are not Maya's).
 - Modify > Snap Align Objects > Point to Point / 2 Points to 2 Points / 3 Points to 3 Points as runtime commands on
@@ -596,8 +596,9 @@ def _box_area(points, angle):
 
 
 def _orient_angle(points):
-    """The least turn (radians, -45..45 degrees) giving ``points`` their smallest axis-aligned box; 0 when none
-    is smaller than the current one."""
+    """The counter-clockwise turn (radians, 0..90 degrees) giving ``points`` their smallest axis-aligned box; 0
+    when none is smaller than the current one. Maya turns counter-clockwise like the kit's Orient Shells
+    (uv_shells.orient_angle): a shell 30 degrees off goes 60 degrees on (GUI Maya 2027, parity 3000)."""
     hull = [points[i] for i in _geometry.convex_hull_2d(points)]
     best, best_area = 0.0, _box_area(points, 0.0)
     for i in range(len(hull)):
@@ -605,7 +606,7 @@ def _orient_angle(points):
         if d.length < 1e-12:
             continue
         a = -math.atan2(d.y, d.x)
-        a = (a + math.pi / 4) % (math.pi / 2) - math.pi / 4
+        a = a % (math.pi / 2)
         area = _box_area(points, a)
         if area < best_area * (1.0 - 1e-6):
             best, best_area = a, area
@@ -681,8 +682,8 @@ def _randomize(shells, uv):
 
 
 def UVOrientShells(*args, **kwargs):
-    """UV Editor > Modify > Orient Shells: each selected shell turned to the nearest U / V alignment (a
-    polyLayoutUVN)."""
+    """UV Editor > Modify > Orient Shells: each selected shell turned counter-clockwise to its smallest U / V
+    aligned box (a polyLayoutUVN)."""
     return _edit_shells("UVOrientShells", _orient, "polyLayoutUV", args, kwargs)
 
 

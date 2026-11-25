@@ -345,10 +345,10 @@ def uv_points(me, uv_layer=None):
             uv = layer.data[li].uv
             key = (v, round(uv[0], 6), round(uv[1], 6))
             groups.setdefault(key, []).append(li)
-    from ..operators.uv_modify import PROJECTED, maya_order
+    from ..operators.uv_modify import CUT_BORN, PROJECTED, maya_order
     loops = me.loops
     attr = me.attributes.get(PROJECTED)
-    projected = None
+    projected = born = None
     if attr is not None and attr.domain == 'FACE':
         face_of = [0] * len(me.loops)
         for p in me.polygons:
@@ -356,8 +356,12 @@ def uv_points(me, uv_layer=None):
                 face_of[li] = p.index
         flags = [d.value for d in attr.data]
         projected = (lambda li: flags[face_of[li]])
+        cut = me.attributes.get(CUT_BORN)
+        if cut is not None and cut.domain == 'CORNER':
+            marks = [d.value for d in cut.data]
+            born = marks.__getitem__
     return maya_order(sorted(groups.values(), key=lambda ls: ls[0]), lambda li: loops[li].vertex_index, projected,
-                      (lambda li: li) if projected is not None else None)
+                      (lambda li: li) if projected is not None else None, born)
 
 
 def _uv_targets(cmd, args):
