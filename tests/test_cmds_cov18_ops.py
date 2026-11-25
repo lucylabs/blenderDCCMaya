@@ -83,6 +83,30 @@ def test_offset_keys():
     cmds.pythonRunTimeCommandWithArgs("animcurve_tools.cmd.offsetcurves", "0",
                                       '"commandMode=animcurve_utilities.eCommandMode.kDopeSheet"')
     assert _times(c) == [1.0, 6.0, 11.0, 16.0, 20.0, 25.0, 30.0, 35.0]
+    cmds.selectKey(c, attribute="translateX", t=(30, 35))
+    cmds.selectKey(c, attribute="translateY", t=(30, 30), add=True)
+    cmds.pythonRunTimeCommandWithArgs("animcurve_tools.cmd.offsetcurves", "0",
+                                      '"commandMode=animcurve_utilities.eCommandMode.kDopeSheet"')
+    assert _times(c)[-2:] == [31.0, 36.0] and _times(c, "translateY")[-1] == 31.0
+
+
+def test_offset_keys_blocked_and_clamp():
+    _new()
+    c = _keys()
+    cmds.selectKey(c, attribute="translateX", t=(5, 15))
+    cmds.selectKey(c, attribute="translateY", t=(20, 20), add=True)
+    try:                                    # tx's key 20 / ty's key 10 sit inside the picked block (rows 2904-2905)
+        cmds.pythonRunTimeCommandWithArgs("animcurve_tools.cmd.offsetcurves", "0",
+                                          '"commandMode=animcurve_utilities.eCommandMode.kGraphEditor"')
+        raise AssertionError("expected an error")
+    except RuntimeError:
+        pass
+    assert _times(c) == [1.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0]
+    assert _times(c, "translateY") == [1.0, 10.0, 20.0, 30.0]
+    cmds.selectKey(c, attribute="translateX", t=(5, 20))
+    assert cmds.pythonRunTimeCommand("animcurve_tools.cmd.clampcurves", "0") == 1               # row 2906
+    assert _values(c) == [0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0]
+    assert _values(c, "translateY") == [1.0, 1.0, 1.0, 5.0]
 
 
 def _trax(two=False):

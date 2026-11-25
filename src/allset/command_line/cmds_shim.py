@@ -1642,6 +1642,14 @@ globals().update({_n: getattr(_cov18_ops, _n) for _n in _cov18_ops.__all__})
 __all__ += [_n for _n in _cov18_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov18_ops.MEL_PROCS
 
+# parity round 18a: Shape Editor groups (targetDirectory), Buffer Curve > Reference, Trax Copy Channel Offsets /
+# Group / Ungroup (cmds_r18a_ops.py)
+from . import cmds_r18a_ops as _r18a_ops  # noqa: E402
+_r18a_ops._extend_shim()
+globals().update({_n: getattr(_r18a_ops, _n) for _n in _r18a_ops.__all__})
+__all__ += [_n for _n in _r18a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r18a_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

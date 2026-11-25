@@ -12,8 +12,11 @@ Graph Editor, Dope Sheet and Trax Editor menu commands.
 - Keys > Remove Key > Redundant Keys (``...removeredundantkeys``): a selected key that isn't a curve's first or last
   and has the value of both keys beside it goes (one pass, in time order).
 - Dope Sheet > Channels > Offset Keys / Graph Editor > Curves > Offset Curves (``pythonRunTimeCommandWithArgs
-  animcurve_tools.cmd.offsetcurves 0 "commandMode=..."``): the selected keys move one frame later.
-  Without selected keys these commands stop with an error, like Maya.
+  animcurve_tools.cmd.offsetcurves 0 "commandMode=..."``): the selected keys of all picked curves move one frame
+  later as one block; an unselected key of a picked curve inside the block stops the command (nothing changes), and
+  the move stops short of the next key. Without selected keys these commands stop with an error, like Maya.
+- Graph Editor > Curves > Clamp Curves (``pythonRunTimeCommand animcurve_tools.cmd.clampcurves 0``): the selected
+  keys' values clamped to the default limits (0).
 - Trax clips are selected with ``select <clip>`` (the clip's NLA strips, listed by ``ls -sl``).
   Edit > Split (``performSplitClip``): each selected clip split at the current time into ``<clip>Start`` /
   ``<clip>End`` on one source ``<clip>StartSource``; ``<clip>Start`` is selected. Edit > Merge
@@ -58,6 +61,10 @@ BOARD = "allset_cov18_clipboard"        # scene: {"source": action, "start": fra
 TICK = 24.0 / 141120000.0               # one Maya tick in frames at 24 fps
 MERGE_GAP = 0.0101                      # Blender merges keys closer than 0.01 frame
 MSG_NO_KEYS = "No keys are selected"
+MSG_OFFSET_BLOCKED = "The selected keys can't move past the keys beside them"
+# Clamp Curves' default limits: Maya 2027.3 clamps the keys 4 and 9 to 0 (parity 2906); the kit takes 0 for both
+CLAMP_LOWER = 0.0
+CLAMP_UPPER = 0.0
 
 
 def _extend_shim():
@@ -216,14 +223,54 @@ def _redundant_keys():
 
 
 def _offset_keys(dt=1.0):
+    """Offset Keys / Offset Curves: the selected keys of all picked curves move as one block; a key that isn't
+    selected may not be passed (Maya: "a selection can't be moved past the keys on either side of it"), so an
+    unselected key of a picked curve inside the block stops the command with nothing changed (Maya 2027.3, parity
+    2904 / 2905), and the move stops at the nearest key beyond the block."""
     picked = _picked()
+    eps = 1e-4
+    lo = min(min(ts) for *_r, ts in picked)
+    hi = max(max(ts) for *_r, ts in picked)
+    room = math.inf
+    for _ob, _k, fc, _ts in picked:
+        for kp in fc.keyframe_points:
+            if kp.select_control_point:
+                continue
+            t = kp.co.x
+            if lo - eps <= t <= hi + eps:
+                raise RuntimeError(MSG_OFFSET_BLOCKED)
+            gap = t - hi if dt > 0 else lo - t
+            if gap > 0:
+                room = min(room, gap)
+    step = math.copysign(abs(dt) if room > abs(dt) else room - 1.0, dt)
+    if abs(step) < eps:
+        raise RuntimeError(MSG_OFFSET_BLOCKED)
     done = []
     for ob, k, fc, _ts in picked:
         for kp in fc.keyframe_points:
             if kp.select_control_point:
                 for attr in ("co", "handle_left", "handle_right"):
                     p = getattr(kp, attr)
-                    setattr(kp, attr, (p[0] + dt, p[1]))
+                    setattr(kp, attr, (p[0] + step, p[1]))
+        done.append((ob, k, fc))
+    _settle(done)
+    return 1
+
+
+def _clamp_keys(lower=CLAMP_LOWER, upper=CLAMP_UPPER):
+    """Graph Editor > Curves > Clamp Curves (default options): the selected keys' values held between the lower and
+    upper limit."""
+    picked = _picked()
+    done = []
+    for ob, k, fc, _ts in picked:
+        for kp in fc.keyframe_points:
+            if kp.select_control_point:
+                v = min(max(kp.co.y, lower), upper)
+                d = v - kp.co.y
+                if d:
+                    kp.co.y = v
+                    kp.handle_left.y += d
+                    kp.handle_right.y += d
         done.append((ob, k, fc))
     _settle(done)
     return 1
@@ -235,6 +282,7 @@ _PY_COMMANDS = {
     "animcurve_tools.cmd.grapheditor.removeredundantkeys": _redundant_keys,
     "animcurve_tools.cmd.dopesheet.removeredundantkeys": _redundant_keys,
     "animcurve_tools.cmd.offsetcurves": _offset_keys,
+    "animcurve_tools.cmd.clampcurves": _clamp_keys,
 }
 
 
