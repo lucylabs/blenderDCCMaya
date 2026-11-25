@@ -392,7 +392,10 @@ _WS = {"root": "", "rules": {}}
 
 
 def _default_root():
-    return os.path.join(os.path.expanduser("~"), "maya", "projects", "default").replace("\\", "/") + "/"
+    """The kit's current project (operators/project: Set Project, else the kit's default project); never the
+    user's own Maya folder (~/maya/projects/default), which GUI Maya writes."""
+    from ..operators import project as kit_project
+    return kit_project.current_root().replace("\\", "/").rstrip("/") + "/"
 
 
 def _ws_root():

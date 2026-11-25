@@ -1634,6 +1634,14 @@ globals().update({_n: getattr(_cov17_ops, _n) for _n in _cov17_ops.__all__})
 __all__ += [_n for _n in _cov17_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov17_ops.MEL_PROCS
 
+# parity coverage batch 18: Graph Editor / Dope Sheet ripple delete, redundant keys, offset keys; Trax split, merge,
+# cut / copy / paste, trim, activate keys, time warp, merge cache clips (cmds_cov18_ops.py)
+from . import cmds_cov18_ops as _cov18_ops  # noqa: E402
+_cov18_ops._extend_shim()
+globals().update({_n: getattr(_cov18_ops, _n) for _n in _cov18_ops.__all__})
+__all__ += [_n for _n in _cov18_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov18_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

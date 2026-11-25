@@ -311,6 +311,19 @@ def _copy_curve(src, dst):
     dst.extrapolation = src.extrapolation
     dst.color_mode = src.color_mode
     dst.update()
+    # Blender's update placed the automatic handles by its own rule: write Maya's tangents again, with the source
+    # curve's stored tangent types and infinity sides (operators/maya_tangents)
+    from . import maya_tangents as mt
+    src_act, dst_act = getattr(src, "id_data", None), getattr(dst, "id_data", None)
+    if isinstance(src_act, bpy.types.Action) and isinstance(dst_act, bpy.types.Action):
+        for prop in (mt.PROP, mt.INF_PROP):
+            data = src_act.get(prop)
+            entry = data.get(mt.curve_key(src)) if data is not None else None
+            if entry is not None:
+                kept = dict(dst_act.get(prop, {}))
+                kept[mt.curve_key(dst)] = entry.to_dict() if hasattr(entry, "to_dict") else entry
+                dst_act[prop] = kept
+    mt.apply(dst)
 
 
 def time_range(context, mode, start, end, curves):
@@ -466,7 +479,17 @@ def split(scene, name, frame):
         t, a1 = _local(st, frame), st.action_frame_end
         scale, slot = st.scale, st.action_slot
         st.action_frame_end = t
-        right = tr.strips.new(new, int(math.ceil(st.frame_end)), st.action)
+        # strips.new takes the Action's whole range: give it just the right part while the strip is made, so a
+        # later clip on the same track leaves room for it
+        act = st.action
+        keep = (act.use_frame_range, act.frame_start, act.frame_end)
+        act.use_frame_range = True
+        act.frame_start, act.frame_end = t, a1
+        try:
+            right = tr.strips.new(new, int(math.ceil(st.frame_end)), act)
+        finally:
+            act.frame_start, act.frame_end = keep[1], keep[2]
+            act.use_frame_range = keep[0]
         right.action_slot = slot
         right.action_frame_start, right.action_frame_end = t, a1
         right.scale = scale

@@ -11,9 +11,11 @@
   with its entries and interpolation; checker; outAlpha is the luminance like ``colorAtPoint``) into
   ``<attr>PerVertex``; the selection must be nCloth meshes ("Must select nCloth objects").
 - nCloth / nConstraint > Convert Vertex to Texture Map (``nClothVtxMapToTextureMap 1 { "bounceMap", "bounce", "1",
-  "" }``): the per-vertex values painted over the UVs into a 256 x 256 image in the sourceImages rule
-  (``<nCloth or nComponent>_<attr>Map.png``), a ``fileN`` reading it drives ``<attr>Map`` and the map type becomes
-  Texture (2). Not yet checked against GUI Maya (headless mayapy stops in the 3D Paint tool).
+  "" }``): the per-vertex values painted over the UVs into a 256 x 256 image in the sourceImages rule (GUI Maya
+  2027: ``<nClothShape>_vtx_<attr>Map<N>.iff``, also for an nComponent's map, each pixel the value interpolated at
+  its centre, rounded down to 8 bits; the kit writes the same name as PNG, Blender writes no Maya IFF, and never
+  overwrites an existing image: N counts up), a ``fileN`` reading it drives ``<attr>Map`` and the map type stays
+  (GUI Maya keeps Per-vertex; headless mayapy stops in the 3D Paint tool).
 - dynamicConstraint attributes glueStrength / strength / tangentStrength / componentRelation /
   connectWithinComponent (Tearable Surface: glue strength 0.1, component relation 1, connect within component).
 - Texturing / Hypershade > Update PSD Networks (UpdatePSDTextureItem, HypershadeUpdatePSDNetworks: psdUpdateTextures
@@ -637,6 +639,7 @@ def _paint_uvs(mesh, values, size=256):
             c = 1.0 - a - b
             inside = (a >= -1e-6) & (b >= -1e-6) & (c >= -1e-6)
             img[inside] = (a * val[0] + b * val[1] + c * val[2])[inside]
+    img = np.floor(np.clip(img, 0.0, 1.0) * 255.0 + 1e-4) / 255.0     # Maya's 8-bit file rounds down
     rgba = np.repeat(img.reshape(-1, 1), 4, axis=1)
     rgba[:, 3] = 1.0
     return rgba.ravel().tolist()
@@ -652,10 +655,19 @@ def _source_images():
     return rule if os.path.isabs(rule) else os.path.join(str(root), rule)
 
 
+def _free_image(folder, stem):
+    """``<folder>/<stem><N>.png`` with the first N from 1 that names no existing file."""
+    n = 1
+    while os.path.exists(os.path.join(folder, f"{stem}{n}.png")):
+        n += 1
+    return os.path.join(folder, f"{stem}{n}.png")
+
+
 def nClothVtxMapToTextureMap(*tokens, **kwargs):
     """nCloth / nConstraint > Convert Vertex to Texture Map > <attribute> (``nClothVtxMapToTextureMap 1 { "bounceMap",
     "bounce", "1", "" }``): each selected nCloth's (or its nComponents') ``<attr>PerVertex`` painted over the UVs
-    into a file texture that then drives ``<attr>Map`` (map type: Texture)."""
+    into a file texture (``<nClothShape>_vtx_<attr>Map<N>.png``) that then drives ``<attr>Map``; the map type
+    stays (GUI Maya 2027)."""
     _Flags("nClothVtxMapToTextureMap", kwargs).done()
     quoted = re.findall(r'"([^"]*)"', " ".join(str(t) for t in tokens))
     if not quoted:
@@ -666,8 +678,9 @@ def nClothVtxMapToTextureMap(*tokens, **kwargs):
     if base in CLOTH_MAPS:
         targets = [(("cloth", c, attr), m, _shim.shape_of(c) or c.name) for c, m in cloths]
     elif base in COMP_MAPS:
-        meshes = {m.name: m for _c, m in cloths}
-        targets = [(("comp", n, attr), meshes[d["mesh"]], n)
+        # the image is named after the nCloth shape of the component's mesh, like an nCloth map
+        meshes = {m.name: (m, _shim.shape_of(c) or c.name) for c, m in cloths}
+        targets = [(("comp", n, attr), meshes[d["mesh"]][0], meshes[d["mesh"]][1])
                    for n, d in sorted(_components().items(), key=lambda i: _num(i[0])) if d.get("mesh") in meshes]
     else:
         raise RuntimeError(f"nClothVtxMapToTextureMap: {attr} is not an nCloth / nComponent map")
@@ -680,16 +693,13 @@ def nClothVtxMapToTextureMap(*tokens, **kwargs):
         else:
             values = _store_get(_dict(node.get(MAPS)), base, "PerVertex")
         if not values:
-            raise RuntimeError(f"nClothVtxMapToTextureMap: {owner} has no per-vertex {base} values")
-        dest = os.path.join(folder, f"{owner}_{attr}.png")
+            raise RuntimeError(f"nClothVtxMapToTextureMap: {node if kind == 'comp' else owner} has no per-vertex "
+                               f"{base} values")
+        dest = _free_image(folder, f"{owner}_vtx_{attr}")
         _save_png(dest, 256, 256, _paint_uvs(mesh, values))
         fnode = _shim.shadingNode("file", asTexture=True)
         _shim.setAttr(f"{fnode}.fileTextureName", dest, type="string")
         _map_store(target, f"{fnode}.outAlpha")
-        if kind == "comp":
-            _comp_set(node, base + "MapType", 2)
-        else:
-            _cloth_set(node, base + "MapType", 2)
     _shim.select([m.name for _c, m in cloths])
     return None
 

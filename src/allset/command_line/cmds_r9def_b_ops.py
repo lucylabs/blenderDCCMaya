@@ -399,6 +399,7 @@ def _move_to_track(ob, tr, st, number):
     for k in ("blend_type", "influence", "mute", "use_auto_blend", "blend_in", "blend_out"):
         setattr(new, k, props[k])
     tr.strips.remove(st)
+    new.name = name                 # the strip names are unique per object: the copy was made while st existed
     tc.settle(ob)
     return new
 

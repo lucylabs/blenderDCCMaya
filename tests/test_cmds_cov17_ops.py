@@ -7,6 +7,8 @@ import struct
 import tempfile
 from importlib import import_module
 
+import bpy
+
 import kit
 
 runner = import_module(kit.MODULE + ".command_line.runner")
@@ -110,8 +112,19 @@ def test_vertex_to_texture_map():
         try:
             cmds.nClothVtxMapToTextureMap("1", "{", '"bendMap",', '"bend",', '"0",', '""', "}")
             f = cmds.listConnections(cs + ".bendMap", plugs=True)
-            assert f and f[0].endswith(".outAlpha") and cmds.getAttr(cs + ".bendMapType") == 2
-            assert os.path.isfile(cmds.getAttr(f[0].split(".")[0] + ".fileTextureName"))
+            assert f and f[0].endswith(".outAlpha") and cmds.getAttr(cs + ".bendMapType") == 1   # rows 2824-2847
+            path = cmds.getAttr(f[0].split(".")[0] + ".fileTextureName")
+            assert os.path.isfile(path) and os.path.basename(path) == cs + "_vtx_bendMap1.png"
+            img = bpy.data.images.load(path)
+            try:
+                px = list(img.pixels[:])      # GUI Maya's 8-bit image: the value at each pixel centre, rounded down
+                assert round(px[0] * 255) == 0 and round(px[5 * 4] * 255) == 1 and round(px[4 * 4] * 255) == 0
+                assert round(px[-4] * 255) == 190
+            finally:
+                bpy.data.images.remove(img)
+            cmds.select(pl)
+            cmds.nClothVtxMapToTextureMap("1", "{", '"bendMap",', '"bend",', '"0",', '""', "}")
+            assert os.path.isfile(os.path.join(d, cs + "_vtx_bendMap2.png"))     # never overwrites an image
         finally:
             cmds.workspace(fileRule=["sourceImages", rule])
 

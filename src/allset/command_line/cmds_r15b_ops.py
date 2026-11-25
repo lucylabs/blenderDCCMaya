@@ -259,8 +259,13 @@ def _create(cmd, owner_of):
     frames = list(range(lo, hi + 1))
     made, select = [], []
     for ob, shape, owner, sel in owner_of:
+        adding = not owner and bool(_caches(ob, owner))
         made.append(_new_cache(context, ob, shape, owner, frames))
-        if not owner:
+        if adding:
+            # Maya's default "add" mode: a second cache on the object goes through a cacheBlend, not a new switch
+            if not _gc().ordered(ob, "cacheBlend"):
+                _gc().add_node(ob, _gc().next_name("cacheBlend", _taken()), "cacheBlend", **{OWNER: owner})
+        elif not owner:
             _gc().add_node(ob, _gc().next_name("cacheSwitch", _taken()), "historySwitch")
         select.append(sel)
     context.scene.frame_set(hi)
