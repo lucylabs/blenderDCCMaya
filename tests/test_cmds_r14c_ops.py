@@ -222,7 +222,10 @@ def test_shrink_wrap_target_and_inner_object():
     assert _close(cmds.xform(p + ".vtx[12]", q=True, ws=True, t=True), (0, 1.5, 0))
     cmds.select(p, b)
     cmds.RemoveShrinkWrapInnerObject()
-    assert cmds.listConnections(sw + ".innerGeom", source=True, destination=False) is None
+    # Maya 2027.3 keeps the inner object (GUI and mayapy, parity 2471: cmds_r15c_s_ops.py)
+    assert cmds.listConnections(sw + ".innerGeom", source=True, destination=False) == ["box"]
+    _new()
+    p, s, b, sw = _wrapped()
     cmds.select(p, b)
     cmds.SetShrinkWrapTarget()
     assert cmds.listConnections(sw + ".targetGeom", source=True, destination=False) == ["box"]

@@ -229,7 +229,7 @@ def type_matches(maya_type, kind, ob):
 def _object(name):
     if isinstance(name, bpy.types.Object):
         return name
-    short = str(name).rsplit("|", 1)[-1]
+    short = str(name).rsplit("|", 1)[-1].rsplit("->", 1)[-1]    # an underworld node: curveShape1->positionMarker1
     if "." in short or "[" in short:
         raise RuntimeError(f"Components are not supported: {name}")
     ob = bpy.data.objects.get(short)
@@ -1569,6 +1569,53 @@ globals().update({_n: getattr(_cov16_ops, _n) for _n in _cov16_ops.__all__})
 __all__ += [_n for _n in _cov16_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov16_ops.MEL_PROCS
 
+# parity round 15c (surfaces / modify / deform): isoparm picks, Move Seam, Break / Smooth Tangent, NURBS masks,
+# tessellation, jiggle deformer, wire holders, containerPublish (cmds_r15c_s_ops.py)
+from . import cmds_r15c_s_ops as _r15c_s_ops  # noqa: E402
+_r15c_s_ops._extend_shim()
+globals().update({_n: getattr(_r15c_s_ops, _n) for _n in _r15c_s_ops.__all__})
+__all__ += [_n for _n in _r15c_s_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15c_s_ops.MEL_PROCS
+
+# parity round 15a: Paint Effects strokes / brushes / line modifiers / toon outlines, Display > Hide / Show > Strokes
+# (cmds_r15a_ops.py)
+from . import cmds_r15a_ops as _r15a_ops  # noqa: E402
+_r15a_ops._extend_shim()
+globals().update({_n: getattr(_r15a_ops, _n) for _n in _r15a_ops.__all__})
+__all__ += [_n for _n in _r15a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15a_ops.MEL_PROCS
+
+# nHair display / convert selection / output curves / transplant, nConstraint Replace Members (cmds_r15c_h_ops.py)
+from . import cmds_r15c_h_ops as _r15c_h_ops  # noqa: E402
+_r15c_h_ops._extend_shim()
+globals().update({_n: getattr(_r15c_h_ops, _n) for _n in _r15c_h_ops.__all__})
+__all__ += [_n for _n in _r15c_h_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15c_h_ops.MEL_PROCS
+
+# Evaluate Nodes of other types, Playback ranges, Per Instance Sharing, Prelight, vertex-order tools, stereo camera
+# sets, ghosting, Increment and Save (cmds_r15c_ops.py)
+from . import cmds_r15c_ops as _r15c_ops  # noqa: E402
+_r15c_ops._extend_shim()
+globals().update({_n: getattr(_r15c_ops, _n) for _n in _r15c_ops.__all__})
+__all__ += [_n for _n in _r15c_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15c_ops.MEL_PROCS
+
+# Fluid contents / gradients, Make Motion Field, Dynamic Surface buoy, field ownership, initial states, New Solver,
+# nParticle to Polygons, per-point emission rates, Shatter / Smoke / Delete Flow, MEL exists (cmds_r15c_d_ops.py)
+from . import cmds_r15c_d_ops as _r15c_d_ops  # noqa: E402
+_r15c_d_ops._extend_shim()
+globals().update({_n: getattr(_r15c_d_ops, _n) for _n in _r15c_d_ops.__all__})
+__all__ += [_n for _n in _r15c_d_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15c_d_ops.MEL_PROCS
+
+
+# parity round 15b: Cache > Geometry Cache and nCache (cacheFile / historySwitch / cacheBlend on the kit's PC2 point
+# caches), keys on deformer attributes, particle disk / memory caching (cmds_r15b_ops.py)
+from . import cmds_r15b_ops as _r15b_ops  # noqa: E402
+_r15b_ops._extend_shim()
+globals().update({_n: getattr(_r15b_ops, _n) for _n in _r15b_ops.__all__})
+__all__ += [_n for _n in _r15b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r15b_ops.MEL_PROCS
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

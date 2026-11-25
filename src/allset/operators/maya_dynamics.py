@@ -23,6 +23,7 @@ RB_IGNORE = "allset_rb_ignore"
 HELPER = "allset_dyn_helper"         # a hidden Blender helper no Maya node stands for (interpenetration pair)
 SHOW_INPUT = "allset_dyn_show_input"  # an nCloth mesh showing its input shape (Display Input Mesh): the output's name
 REST_MESH = "allset_dyn_rest_mesh"    # an nCloth mesh: the mesh object connected as its rest shape
+TIME_INPUT = "allset_dyn_time_input"  # a mesh fed by time1 alone (nParticle to Polygons' output mesh)
 TIME_FIRST = ('CLOTH',)
 TIME_LAST = ('SOFT_BODY',)
 
@@ -40,6 +41,8 @@ def history(ob, entries):
     modifiers go, ``time1`` comes in (before the creation node for an nCloth, after it for a soft body)."""
     mods = dyn_modifiers(ob)
     if not mods:
+        if ob.get(TIME_INPUT) and not any(e[0] == "time1" for e in entries):
+            return list(entries) + [("time1", "time", ob, "A:time1", None, None)]
         return entries
     mine = {md.name for md in mods}
     out = [e for e in entries if not (len(e) > 5 and isinstance(e[5], bpy.types.Modifier) and e[5].id_data == ob

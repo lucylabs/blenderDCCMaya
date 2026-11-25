@@ -199,7 +199,10 @@ def history_nodes(ob):
         add(name, "animCurveTU", "A:" + name)
     from ..operators import maya_dynamics
     # an nCloth / nRigid / emitter / soft body's modifier is no history node of the mesh; time1 is (Maya)
-    return maya_dynamics.history(ob, out)
+    out = maya_dynamics.history(ob, out)
+    # keyed deformer attributes (bend1_curvature) and point caches (cacheSwitch1, boxShapeCache1, time1)
+    from ..command_line import cmds_r15b_ops
+    return cmds_r15b_ops.history_extra(ob, out)
 
 
 def _target_inputs(ob, key):

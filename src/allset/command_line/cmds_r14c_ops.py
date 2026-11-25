@@ -516,23 +516,26 @@ def ArchiveScene(*args, **kwargs):
 # --- UV > Camera-based ----------------------------------------------------------------------------------------------
 
 def _view_matrix(context):
-    """World -> view matrix of the current camera: the 3D View's (a camera view: that camera), else Maya's persp."""
+    """World -> view matrix of the current camera and whether it is a perspective one: the 3D View's (a camera view:
+    that camera), else Maya's persp."""
     screen = None if bpy.app.background else getattr(context, "screen", None)
     for area in (screen.areas if screen is not None else ()):
         if area.type == 'VIEW_3D':
             r3d = area.spaces.active.region_3d
             if r3d is not None:
-                return r3d.view_matrix.copy()
+                return r3d.view_matrix.copy(), bool(r3d.is_perspective)
     from ..operators import startup_cameras, units
     cam = next((o for o in startup_cameras.cameras(bpy.context.scene) if o.name == "persp"), None)
     if cam is None:     # a scene without the startup cameras: Maya's new-scene persp
-        return startup_cameras.maya_matrix("persp", units.maya_unit(bpy.context.scene)).inverted()
-    return cam.matrix_world.inverted()
+        return startup_cameras.maya_matrix("persp", units.maya_unit(bpy.context.scene)).inverted(), True
+    persp = cam.type != 'CAMERA' or cam.data.type != 'ORTHO'
+    return cam.matrix_world.inverted(), persp
 
 
 def UVCameraBasedProjection(*args, **kwargs):
-    """UV > Camera-based: a planar projection of the selected faces along the current camera's view (u, v = the view's
-    right and up), fit to 0-1; polyPlanarProj in the history like Maya's."""
+    """UV > Camera-based: the selected faces projected through the current camera (perspective: divided by depth;
+    u, v = the view's right and up), scaled uniformly so the larger side spans 0-1 from the lower-left corner (Maya
+    2027.3 GUI, 2489); polyPlanarProj in the history like Maya's."""
     _runtime("UVCameraBasedProjection", args, kwargs)
     import bmesh
     from . import cmds_uv_ops3 as uv3
@@ -541,7 +544,7 @@ def UVCameraBasedProjection(*args, **kwargs):
     obs = uv3._edit_meshes()
     if not obs:
         raise RuntimeError("UVCameraBasedProjection: select faces of a mesh")
-    view = _view_matrix(context)
+    view, persp = _view_matrix(context)
     out = []
     for ob in obs:
         before = inputs(ob)
@@ -551,13 +554,17 @@ def UVCameraBasedProjection(*args, **kwargs):
         if not faces:
             continue
         m = view @ ob.matrix_world
-        pts = {v: (m @ v.co).xy for f in faces for v in f.verts}
+        pts = {}
+        for f in faces:
+            for v in f.verts:
+                c = m @ v.co
+                pts[v] = (c.x / -c.z, c.y / -c.z) if persp and abs(c.z) > 1e-12 else (c.x, c.y)
         lo = [min(p[i] for p in pts.values()) for i in (0, 1)]
-        span = [max(p[i] for p in pts.values()) - lo[i] or 1.0 for i in (0, 1)]
+        span = max(max(p[i] for p in pts.values()) - lo[i] for i in (0, 1)) or 1.0
         for f in faces:
             for loop in f.loops:
                 p = pts[loop.vert]
-                loop[layer].uv = ((p[0] - lo[0]) / span[0], (p[1] - lo[1]) / span[1])
+                loop[layer].uv = ((p[0] - lo[0]) / span, (p[1] - lo[1]) / span)
         bmesh.update_edit_mesh(ob.data)
         made = finish(context, ob, before, "polyPlanarProj")
         if made is not None:

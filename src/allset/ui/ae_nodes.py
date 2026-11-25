@@ -59,6 +59,7 @@ MODIFIER_NODES = {
     'LAPLACIANSMOOTH': "polyAverageVertex", 'CORRECTIVE_SMOOTH': "deltaMush", 'ARMATURE': "skinCluster",
     'LATTICE': "ffd", 'SHRINKWRAP': "shrinkWrap", 'WIREFRAME': "polyWireframe", 'ARRAY': "polyDuplicate",
     'CLOTH': "nCloth", 'COLLISION': "nRigid", 'PARTICLE_SYSTEM': "nParticle", 'SOFT_BODY': "nCloth",
+    'MESH_CACHE': "cacheFile",
     'SIMPLE_DEFORM': "nonLinear", 'CAST': "nonLinear", 'WAVE': "nonLinear", 'DISPLACE': "textureDeformer",
     'SCREW': "polyRevolve", 'EDGE_SPLIT': "polySoftEdge",
     'WEIGHTED_NORMAL': "polyNormalPerVertex", 'NODES': "geometryNodes",
