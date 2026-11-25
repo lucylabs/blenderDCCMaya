@@ -130,6 +130,11 @@ ATTRS = {
     "envFog": ([("color", _C, _g(0.5)), ("density", _F, 0.1)], []),
     "hairTubeShader": ([("specularColor", _C, _g(0.3)), ("specularPower", _F, 20.0), ("translucence", _F, 0.5),
                         ("glowIntensity", _F, 0.0), ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
+    # oceanShader / particleCloud: the values the goldens read (1875, 1876); the other attributes are not listed
+    "oceanShader": ([("translucence", _F, 0.3), ("translucenceDepth", _F, 10.0), ("glowIntensity", _F, 0.0),
+                     ("matteOpacity", _F, 1.0)], [("matteOpacityMode", _I, 2)]),
+    "particleCloud": ([("density", _F, 1.0), ("glowIntensity", _F, 0.0), ("matteOpacity", _F, 1.0)],
+                      [("matteOpacityMode", _I, 2)]),
 }
 
 # --- where the kit keeps a value ------------------------------------------------------------------------------------
@@ -196,6 +201,7 @@ _LINKS = {
     "envFog": {"color": ("node", "ShaderNodeVolumePrincipled", "Color", 1.0),
                "density": ("node", "ShaderNodeVolumePrincipled", "Density", 1.0)},
     "shadingMap": {"color": ("node", "ShaderNodeBsdfDiffuse", "Color", 1.0)},
+    "particleCloud": {"density": ("node", "ShaderNodeVolumePrincipled", "Density", 1.0)},
 }
 
 

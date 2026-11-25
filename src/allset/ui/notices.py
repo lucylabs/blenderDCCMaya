@@ -533,7 +533,7 @@ NOTICES.update({
     **{_HS_C + f"Volumetric Materials/{label}": (
         "Volume output", f"Blender renders volumes from the material's Volume output: {what}.")
        for label, what in (("Volume Shader", "a Principled Volume"), ("Volume Fog", "a Volume Scatter"),
-                           ("Light Fog", "a Volume Scatter"))},
+                           ("Light Fog", "a Volume Scatter"), ("Particle Cloud", "a Principled Volume"))},
     _HS_C + "Volumetric Materials/Env Fog": (
         "World Volume", "Blender's scene fog is a Principled Volume on the World's Volume output."),
     **{_HS_C + f"Materials/{label}": (
@@ -541,6 +541,9 @@ NOTICES.update({
        for label in ("Hair Physical Shader", "Hair Tube Shader")},
     _HS_C + "Materials/Usd Preview Surface": (
         "Principled BSDF", "Blender's USD export writes a Principled BSDF material as UsdPreviewSurface."),
+    _HS_C + "Materials/Ocean Shader": (
+        "Principled BSDF", "Blender has no ocean shader: a Principled BSDF set up as deep water (the waves are "
+        "Blender's Ocean modifier on the mesh)."),
     _HS_C + "Materials/Shading Map": (
         "Shader to RGB + Color Ramp", "Blender remaps shading to colours with Shader to RGB + a Color Ramp into an "
         "Emission shader (EEVEE)."),
@@ -1056,8 +1059,6 @@ CATEGORIES.update({
     "Hypershade/Create": (
         "Shift+A in the Shader Editor", "Blender has no node of this Maya type: add the closest node with Shift+A "
         "in the Shader Editor."),
-    "Hypershade/Create/Materials": (
-        "Principled BSDF", "Blender has no shader of this kind: start from New Material (a Principled BSDF)."),
     "Hypershade/Create/Volumetric Materials": (
         "Volume shaders", "Blender's volumes are shaders on the material's Volume output (Principled Volume) or the "
         "World's: add them with Shift+A > Volume."),

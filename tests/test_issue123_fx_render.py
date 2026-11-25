@@ -420,7 +420,8 @@ def test_hypershade_extra_materials():
     want = {'VOLUME_SHADER': 'ShaderNodeVolumePrincipled', 'VOLUME_FOG': 'ShaderNodeVolumeScatter',
             'LIGHT_FOG': 'ShaderNodeVolumeScatter', 'HAIR_PHYSICAL': 'ShaderNodeBsdfHairPrincipled',
             'HAIR_TUBE': 'ShaderNodeBsdfHairPrincipled', 'USD_PREVIEW': 'ShaderNodeBsdfPrincipled',
-            'SHADING_MAP': 'ShaderNodeShaderToRGB'}
+            'SHADING_MAP': 'ShaderNodeShaderToRGB', 'OCEAN_SHADER': 'ShaderNodeBsdfPrincipled',
+            'PARTICLE_CLOUD': 'ShaderNodeVolumePrincipled'}
     for label, kind in editor_menu_map.HS_EXTRA.items():
         before = set(bpy.data.materials)
         assert _run(f"Hypershade/Create/{label}") == {'FINISHED'}, label
@@ -433,7 +434,7 @@ def test_hypershade_extra_materials():
         (mat,) = new
         assert mat.use_fake_user and want[kind] in {n.bl_idname for n in mat.node_tree.nodes}, (label, mat.name)
         out = next(n for n in mat.node_tree.nodes if n.type == 'OUTPUT_MATERIAL')
-        socket = "Volume" if kind in {'VOLUME_SHADER', 'VOLUME_FOG', 'LIGHT_FOG'} else "Surface"
+        socket = "Volume" if kind in {'VOLUME_SHADER', 'VOLUME_FOG', 'LIGHT_FOG', 'PARTICLE_CLOUD'} else "Surface"
         assert out.inputs[socket].is_linked, (label, socket)
 
 

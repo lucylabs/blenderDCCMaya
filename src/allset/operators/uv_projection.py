@@ -77,6 +77,7 @@ def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
     k_unit = 1.0 / (unit or 1.0)
     planes = int(planes) if int(planes) in autoproj_layout.PLANE_SETS else 6
     shells = _maya_shells(faces, k_unit, optimize, planes)
+    made = [group for _proj, group, _plane in shells]          # Maya's creation order, faces in flood-fill order
     # Maya's shell order for the layout = ascending lowest face index
     shells.sort(key=lambda s: min(f.index for f in s[1]))
     flat = [{lp: proj(lp.vert.co) for g in group for lp in g.loops} for proj, group, _plane in shells]
@@ -87,11 +88,14 @@ def auto_project(bm, uv, faces, planes=6, spacing=0.2, unit=1.0, optimize=True):
         for lp, (x, y) in pts.items():
             lp[uv].uv = lay.transform(i, x, y)
     _mark_projected(bm, faces)
-    if planes == 6:
-        # Maya numbers the new UVs plane by plane: X+, X-, Y+, Y-, Z+, Z- (PLANES6 has each pair the other way)
-        from .uv_modify import mark_projected
-        for _proj, group, plane in shells:
-            mark_projected(bm, group, 1 + (plane ^ 1))
+    # Maya numbers the new UVs shell by shell in the order it made them, each shell's faces in its flood-fill order
+    # (from the face that seeded it), face corner by face corner: a rank per face (uv_modify.maya_order)
+    from .uv_modify import mark_projected
+    rank = 1
+    for group in made:
+        for f in group:
+            mark_projected(bm, [f], rank)
+            rank += 1
     return len(flat)
 
 

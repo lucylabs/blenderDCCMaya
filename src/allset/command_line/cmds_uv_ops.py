@@ -356,7 +356,8 @@ def uv_points(me, uv_layer=None):
                 face_of[li] = p.index
         flags = [d.value for d in attr.data]
         projected = (lambda li: flags[face_of[li]])
-    return maya_order(sorted(groups.values(), key=lambda ls: ls[0]), lambda li: loops[li].vertex_index, projected)
+    return maya_order(sorted(groups.values(), key=lambda ls: ls[0]), lambda li: loops[li].vertex_index, projected,
+                      (lambda li: li) if projected is not None else None)
 
 
 def _uv_targets(cmd, args):

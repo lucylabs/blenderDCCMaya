@@ -1456,6 +1456,30 @@ globals().update({_n: getattr(_cov12_ops, _n) for _n in _cov12_ops.__all__})
 __all__ += [_n for _n in _cov12_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov12_ops.MEL_PROCS
 
+# parity round 11a: Display > Polygons toggles, Select Lights Illuminating / Shadowing, vertex faces, UV Back-Facing /
+# Overlapping / Orient / Randomize Shells, Snap 2 / 3 Points, intermediateObject (cmds_r11a_ops.py)
+from . import cmds_r11a_ops as _r11a_ops  # noqa: E402
+_r11a_ops._extend_shim()
+globals().update({_n: getattr(_r11a_ops, _n) for _n in _r11a_ops.__all__})
+__all__ += [_n for _n in _r11a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r11a_ops.MEL_PROCS
+
+# parity round 11b: follicle / brush / container / fluid nodes, Construction Plane, Volume Primitives / Light, Add
+# Tweak, Assign Invisible Faces, Bake Topology To Targets, Animated Sweep, Smooth Proxy display (cmds_r11b_ops.py)
+from . import cmds_r11b_ops as _r11b_ops  # noqa: E402
+_r11b_ops._extend_shim()
+globals().update({_n: getattr(_r11b_ops, _n) for _n in _r11b_ops.__all__})
+__all__ += [_n for _n in _r11b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r11b_ops.MEL_PROCS
+
+# parity coverage batch 13: workspace, grid, Transfer Attribute Values, Evaluate Nodes, Position Along Curve,
+# deformer weights mirror / export / import, nonLinear -edit, time slider bookmarks, curve colours (cmds_cov13_ops.py)
+from . import cmds_cov13_ops as _cov13_ops  # noqa: E402
+_cov13_ops._extend_shim()
+globals().update({_n: getattr(_cov13_ops, _n) for _n in _cov13_ops.__all__})
+__all__ += [_n for _n in _cov13_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov13_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

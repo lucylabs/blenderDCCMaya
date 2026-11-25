@@ -236,9 +236,16 @@ EXTRA_KINDS = (
     ('USD_PREVIEW', "Usd Preview Surface", "Principled BSDF (USD export writes it as UsdPreviewSurface)",
      "usdPreviewSurface"),
     ('SHADING_MAP', "Shading Map", "Shader to RGB of a Diffuse BSDF remapped by a Color Ramp", "shadingMap"),
+    ('OCEAN_SHADER', "Ocean Shader", "Principled BSDF set up as deep water (Maya's wave displacement is not built)",
+     "oceanShader"),
+    ('PARTICLE_CLOUD', "Particle Cloud", "Principled Volume on the material's Volume output", "particleCloud"),
 )
 _EXTRA_BASE = {k: base for k, _l, _d, base in EXTRA_KINDS}
 ENV_FOG_DENSITY = 0.01
+# Ocean Shader: Maya's deep-water look (dark blue-green water colour, a sharp specular, water's IOR)
+OCEAN_WATER = (0.0, 0.08, 0.12, 1.0)
+OCEAN_ROUGHNESS = 0.05
+OCEAN_IOR = 1.33
 
 
 def extra_material(kind):
@@ -253,20 +260,31 @@ def extra_material(kind):
         vol.inputs["Density"].default_value = ENV_FOG_DENSITY
         tree.links.new(vol.outputs[0], out.inputs["Volume"])
         return None
-    mat = _new_material(_EXTRA_BASE[kind])
+    if kind == 'PARTICLE_CLOUD':
+        # Maya's new scene holds particleCloud1 (listed by ls -materials): a new one is particleCloud2
+        base = _EXTRA_BASE[kind]
+        taken = {m.name for m in bpy.data.materials} | {base + "1"}
+        mat = bpy.data.materials.new(f"{base}{naming.next_number(base, taken)}")
+    else:
+        mat = _new_material(_EXTRA_BASE[kind])
     nodes, links, out = _fresh_tree(mat)
-    if kind in {'VOLUME_SHADER', 'VOLUME_FOG', 'LIGHT_FOG'}:
-        vol = nodes.new('ShaderNodeVolumePrincipled' if kind == 'VOLUME_SHADER' else 'ShaderNodeVolumeScatter')
+    if kind in {'VOLUME_SHADER', 'VOLUME_FOG', 'LIGHT_FOG', 'PARTICLE_CLOUD'}:
+        vol = nodes.new('ShaderNodeVolumeScatter' if kind in {'VOLUME_FOG', 'LIGHT_FOG'} else
+                        'ShaderNodeVolumePrincipled')
         vol.location = (300, -200)
         links.new(vol.outputs[0], out.inputs["Volume"])
     elif kind in {'HAIR_PHYSICAL', 'HAIR_TUBE'}:
         hair = nodes.new('ShaderNodeBsdfHairPrincipled')
         hair.location = (300, 0)
         links.new(hair.outputs[0], out.inputs["Surface"])
-    elif kind == 'USD_PREVIEW':
+    elif kind in {'USD_PREVIEW', 'OCEAN_SHADER'}:
         bsdf = nodes.new('ShaderNodeBsdfPrincipled')
         bsdf.location = (300, 0)
         links.new(bsdf.outputs[0], out.inputs["Surface"])
+        if kind == 'OCEAN_SHADER':
+            bsdf.inputs["Base Color"].default_value = OCEAN_WATER
+            bsdf.inputs["Roughness"].default_value = OCEAN_ROUGHNESS
+            bsdf.inputs["IOR"].default_value = OCEAN_IOR
     elif kind == 'SHADING_MAP':
         emit = nodes.new('ShaderNodeEmission')
         emit.location = (400, 0)

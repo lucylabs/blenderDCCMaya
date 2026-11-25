@@ -132,7 +132,8 @@ BUILT = {"rampShader", "layeredShader", "useBackground"}
 # Maya materials built from other Blender nodes, no Principled BSDF (operators/render_more.py EXTRA_KINDS): Maya type
 # -> render_more kind
 EXTRA_TYPES = {"lightFog": 'LIGHT_FOG', "volumeFog": 'VOLUME_FOG', "volumeShader": 'VOLUME_SHADER',
-               "shadingMap": 'SHADING_MAP', "hairTubeShader": 'HAIR_TUBE', "envFog": 'ENV_FOG'}
+               "shadingMap": 'SHADING_MAP', "hairTubeShader": 'HAIR_TUBE', "envFog": 'ENV_FOG',
+               "oceanShader": 'OCEAN_SHADER', "particleCloud": 'PARTICLE_CLOUD'}
 
 # Maya's new scene: these materials exist before anything is made (fake user, kept by Delete Unused like Maya's
 # default nodes); DEFAULT_SURFACE is initialShadingGroup's surface shader, the one new shapes get (Maya 2026+).
@@ -233,8 +234,8 @@ def default_material(name=DEFAULT_SURFACE, create=True):
     maya_type = DEFAULT_TYPES.get(name) or name.rstrip("0123456789")
     mat = _make(name, maya_type)       # another material owns the name: Blender's suffix, names untouched
     mat[DEFAULT_PROP] = name
-    if name == DEFAULT_SURFACE:
-        # Maya 2027's openPBR_shader1 is darker than a new openPBRSurface: baseColor 0.4 (parity 1165)
+    if name in (DEFAULT_SURFACE, "standardSurface1"):
+        # Maya 2027's openPBR_shader1 and standardSurface1 are darker than new ones: baseColor 0.4 (parity 1165, 1969)
         bsdf = _principled(mat)
         if bsdf is not None:
             bsdf.inputs["Base Color"].default_value = DEFAULT_SURFACE_COLOR

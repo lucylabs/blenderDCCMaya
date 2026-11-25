@@ -537,7 +537,8 @@ HS_MATERIALS = {
 HS_EXTRA = {"Volumetric Materials/Volume Shader": 'VOLUME_SHADER', "Volumetric Materials/Volume Fog": 'VOLUME_FOG',
             "Volumetric Materials/Light Fog": 'LIGHT_FOG', "Volumetric Materials/Env Fog": 'ENV_FOG',
             "Materials/Hair Physical Shader": 'HAIR_PHYSICAL', "Materials/Hair Tube Shader": 'HAIR_TUBE',
-            "Materials/Usd Preview Surface": 'USD_PREVIEW', "Materials/Shading Map": 'SHADING_MAP'}
+            "Materials/Usd Preview Surface": 'USD_PREVIEW', "Materials/Shading Map": 'SHADING_MAP',
+            "Materials/Ocean Shader": 'OCEAN_SHADER', "Volumetric Materials/Particle Cloud": 'PARTICLE_CLOUD'}
 
 
 # Maya 2026 Math Utilities nodes -> (Blender shader node, its operation or ""); Math Linear Utilities has the same

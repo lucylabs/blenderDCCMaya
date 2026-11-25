@@ -81,11 +81,12 @@ def unmapped_faces(me, layer=None):
     return out
 
 
-def maya_order(pts, vert_of, projected=None):
+def maya_order(pts, vert_of, projected=None, corner=None):
     """Maya's UV-index order of UV groups ``pts`` (already in first-corner order): each vertex's first UV takes the
     vertex's place (a fresh plane / cube: map id = vertex id), the extra seam UVs follow in first-corner order; UVs
     of projected faces (``projected(loop)``: polyPlanarProjection & co. make new UVs) come last, by rank (the
-    value ``projected`` gives, ``mark_projected``), then in first-corner order."""
+    value ``projected`` gives, ``mark_projected``), then in first-corner order; with ``corner(loop)`` (the face
+    corner's place in mesh order) a UV takes the place of its lowest (rank, corner) among its corners."""
     first = {}
     extra = []
     late = []
@@ -98,7 +99,11 @@ def maya_order(pts, vert_of, projected=None):
             extra.append(ls)
         else:
             first[v] = ls
-    if projected is not None:
+    if projected is not None and corner is not None:
+        # numbered at its first corner in (rank, face corner) order: a projection that ranks each face
+        # (UV > Automatic: Maya's shell and flood-fill order) numbers face by face
+        late.sort(key=lambda ls: min((projected(lp), corner(lp)) for lp in ls if projected(lp)))
+    elif projected is not None:
         late.sort(key=lambda ls: projected(ls[0]))
     return [first[v] for v in sorted(first)] + extra + late
 
@@ -106,8 +111,10 @@ def maya_order(pts, vert_of, projected=None):
 def all_points(bm, uv):
     """Every Maya UV of the mesh (lists of loops), Maya UV-index order, and loop -> UV index."""
     layer = bm.faces.layers.int.get(PROJECTED)
-    pts = maya_order(uv_points(bm, uv, [l for f in bm.faces if not f.hide for l in f.loops]), lambda l: l.vert.index,
-                     (lambda l: l.face[layer]) if layer is not None else None)
+    loops = [l for f in bm.faces if not f.hide for l in f.loops]
+    pos = {l: i for i, l in enumerate(loops)}
+    pts = maya_order(uv_points(bm, uv, loops), lambda l: l.vert.index,
+                     (lambda l: l.face[layer]) if layer is not None else None, pos.get)
     return pts, {l: i for i, ls in enumerate(pts) for l in ls}
 
 
