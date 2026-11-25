@@ -481,9 +481,10 @@ def CreateRigidBodySolver(*args, **kwargs):
     return rigidSolver(create=True)
 
 
-# Maya rigidConstraint constraintType: nail 0, pin 1, hinge 8, spring 7 (barrier 2 ...)
-CONSTRAINTS = {"nail": (0, 'POINT', "rigidNailConstraint"), "pin": (1, 'POINT', "rigidPinConstraint"),
-               "hinge": (8, 'HINGE', "rigidHingeConstraint"), "spring": (7, 'GENERIC_SPRING', "rigidSpringConstraint")}
+# Maya rigidConstraint constraintType: pin 1, nail 2, barrier 5, spring 7, hinge 8 (Maya 2027.3)
+CONSTRAINTS = {"nail": (2, 'POINT', "rigidNailConstraint"), "pin": (1, 'POINT', "rigidPinConstraint"),
+               "hinge": (8, 'HINGE', "rigidHingeConstraint"), "spring": (7, 'GENERIC_SPRING', "rigidSpringConstraint"),
+               "barrier": (5, 'GENERIC', "rigidBarrierConstraint")}
 
 
 def _make_constraint(kind, bodies, name=None):
@@ -494,7 +495,7 @@ def _make_constraint(kind, bodies, name=None):
     if kind in ("pin", "hinge") and len(bodies) == 2:
         a, b = (_world_maya(o) for o in bodies)
         ob.location = _maya_pos([(x + y) / 2.0 for x, y in zip(a, b)])
-    elif kind == "nail" and bodies:
+    elif kind in ("nail", "barrier") and bodies:
         ob.location = bodies[0].matrix_world.translation
     _shim._view_layer()
     with _override(ob):
@@ -505,13 +506,16 @@ def _make_constraint(kind, bodies, name=None):
         rbc.object2 = bodies[1] if len(bodies) > 1 else None
     if bl_type == 'GENERIC_SPRING':
         rbc.use_spring_x = rbc.use_spring_y = rbc.use_spring_z = True
+    if kind == "barrier":                      # the body stays above the barrier plane (Maya Y = Blender Z)
+        rbc.use_limit_lin_z = True
+        rbc.limit_lin_z_lower, rbc.limit_lin_z_upper = 0.0, 1.0e6
     _set_attrs(ob, {"constraintType": ctype})
     return ob
 
 
 def constrain(*args, **kwargs):
-    """``constrain -pin / -hinge / -spring / -nail [-n name] bodies`` = Create Pin / Hinge / Spring / Nail Constraint
-    between rigid bodies (a Blender Rigid Body Constraint Empty); returns its name, selected."""
+    """``constrain -pin / -hinge / -spring / -nail / -barrier [-n name] bodies`` = Create Pin / Hinge / Spring / Nail /
+    Barrier Constraint between rigid bodies (a Blender Rigid Body Constraint Empty); returns its name, selected."""
     f = _Flags("constrain", kwargs)
     kinds = [k for k in CONSTRAINTS if f.get(k, None, False)]
     name = f.get("name", "n")
@@ -522,7 +526,7 @@ def constrain(*args, **kwargs):
     bodies = _rigid_targets(names) if names else _shim._selection()
     bodies = [o for o in bodies if o.rigid_body is not None]
     kind = kinds[0] if kinds else "nail"
-    if not bodies or (kind != "nail" and len(bodies) < 2):
+    if not bodies or (kind not in ("nail", "barrier") and len(bodies) < 2):
         raise RuntimeError("constrain: select the rigid bodies")
     ob = _make_constraint(kind, bodies[:2], name)
     _shim._view_layer()

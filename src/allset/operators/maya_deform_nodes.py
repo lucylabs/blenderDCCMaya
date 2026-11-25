@@ -39,7 +39,7 @@ from mathutils.bvhtree import BVHTree
 from . import tension_solidify_sculpt_nodes as tsn
 
 VERSION_PROP = "allset_maya_deform_version"
-VERSION = 1
+VERSION = 2          # 2: shrinkWrap Inner Object
 GROUPS = {"ffd_grid": ".Allset FFD Grid", "ffd": ".Allset FFD", "softMod": ".Allset Soft Mod",
           "shrinkWrap": ".Allset Shrink Wrap", "wrap": ".Allset Wrap", "deltaMush": ".Allset Delta Mush"}
 FFD_GRID, FFD_POST = "Grid", "Bernstein"         # ffd1Grid / ffd1Bernstein: the hidden parts of ffd1
@@ -60,7 +60,8 @@ SHRINK_WRAP_INPUTS = (("Target", 'NodeSocketObject', None), ("Weight", 'NodeSock
                       ("Closest If No Intersection", 'NodeSocketBool', False),
                       ("Bounding Box Center", 'NodeSocketBool', True), ("Along X", 'NodeSocketBool', False),
                       ("Along Y", 'NodeSocketBool', False), ("Along Z", 'NodeSocketBool', False),
-                      ("Offset", 'NodeSocketFloat', 0.0), ("Target Inflation", 'NodeSocketFloat', 0.0))
+                      ("Offset", 'NodeSocketFloat', 0.0), ("Target Inflation", 'NodeSocketFloat', 0.0),
+                      ("Inner Object", 'NodeSocketObject', None), ("Use Inner Object", 'NodeSocketBool', False))
 WRAP_INPUTS = (("Driver", 'NodeSocketObject', None), ("Base", 'NodeSocketObject', None),
                ("Weight", 'NodeSocketFloat', 1.0), ("Envelope", 'NodeSocketFloat', 1.0),
                ("Bind", 'NodeSocketString', ""))
@@ -295,6 +296,13 @@ def build_shrink_wrap():
     mask = b.combine(I["Along X"], I["Along Y"], I["Along Z"])
     axes = b.vmath('MULTIPLY', to_c, mask)
     normal = b.vmath('SCALE', b.node("GeometryNodeInputNormal").outputs[0], scale=-1.0)
+    # Toward Inner Object with an inner object (Deform > ShrinkWrap > Set Inner Object): out from its centre
+    inner = _object_info(b, I["Inner Object"])
+    ibb = b.node("GeometryNodeBoundBox")
+    b.link(inner["Geometry"], ibb.inputs["Geometry"])
+    inner_c = b.vmath('SCALE', b.vmath('ADD', ibb.outputs["Min"], ibb.outputs["Max"]), scale=0.5)
+    from_inner = b.math('MULTIPLY', I["Use Inner Object"], b.cmp(proj, 0.0, 0.25))
+    to_c = b.switch('VECTOR', from_inner, to_c, b.vmath('SUBTRACT', p, inner_c))
     direction = b.switch('VECTOR', b.cmp(proj, 2.0, 0.25), to_c, axes)
     direction = b.switch('VECTOR', b.cmp(proj, 3.0, 0.25), direction, normal)
     direction = b.vmath('NORMALIZE', direction)
@@ -660,6 +668,19 @@ def target_of(md):
     if kind == "wrap":
         return get(md, "Driver")
     return getattr(md, "target", None)
+
+
+def inner_of(md):
+    """The inner object of a kit shrinkWrap (Set Inner Object), or None."""
+    if kind_of(md) != "shrinkWrap" or not get(md, "Use Inner Object"):
+        return None
+    return get(md, "Inner Object")
+
+
+def set_inner(md, ob):
+    """Give a kit shrinkWrap the inner object ``ob`` (None: none)."""
+    set_(md, "Inner Object", ob)
+    set_(md, "Use Inner Object", ob is not None)
 
 
 def set_target(md, ob):

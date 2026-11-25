@@ -537,7 +537,8 @@ def keyframe(*args, **kwargs):
                 continue
             pts = curve_points(fc, a, b, index)
             if sl:
-                pts = [kp for kp in pts if kp.select_control_point]
+                # a key counts as selected when its in or out tangent is (selectKey -inTangent / -outTangent)
+                pts = [kp for kp in pts if kp.select_control_point or kp.select_left_handle or kp.select_right_handle]
                 if not pts:
                     continue
             groups.append((ob, key, fc, pts))

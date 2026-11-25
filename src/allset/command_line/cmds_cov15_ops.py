@@ -46,26 +46,29 @@ MEL_PROCS = ("nClothRemove",)      # lower-case runtime commands mel.eval runs b
 _BASE = {}
 CAMERA_BG_PROP = "allset_cov15_camera_bg"   # scene: {startup camera shape: [r, g, b]} (Toon > Set Camera Background Color)
 _CAMERA_BG_DEFAULT = (0.0, 0.0, 0.0)
-# Maya's assignToonShader materials: (type, name, {attribute: value}) as Maya 2027 makes them
+# Maya's assignToonShader materials: (type, name, {attribute: value}) as Maya 2027 makes them; a rampShader's outColor
+# is the value Maya's getAttr gives without a render (parity 2458-2462)
 _RAMP = {"color[0].color_Interp": 0, "color[1].color_Position": 0.5, "color[1].color_Color": (1.0, 1.0, 1.0),
          "specularity": 0.0}
 TOON = {
     "AssignToonShaderSolid": ("surfaceShader", "solidShader", {"outColor": (1.0, 1.0, 1.0)}),
     "AssignToonShaderLightAngle": ("rampShader", "lightAngleShader", dict(_RAMP, diffuse=0.0)),
-    "AssignToonShaderShadedBrightness": ("rampShader", "shadedBrightnessShader", dict(_RAMP, diffuse=1.0)),
+    "AssignToonShaderShadedBrightness": ("rampShader", "shadedBrightnessShader", dict(
+        _RAMP, diffuse=1.0, outColor=(0.5, 0.5, 0.5))),
     "AssignToonShaderThreeToneBrightness": ("rampShader", "threeToneBrightnessShader", dict(
         _RAMP, diffuse=1.0, eccentricity=0.5, **{
             "color[0].color_Color": (0.63, 0.0736653, 0.02331), "color[1].color_Color": (1.0, 0.341086, 0.311),
             "color[2].color_Position": 0.77, "color[2].color_Color": (1.0, 0.817299, 0.684),
-            "color[2].color_Interp": 1})),
+            "color[2].color_Interp": 1, "outColor": (0.63, 0.0736653, 0.02331)})),
     "AssignToonShaderDarkProfile": ("rampShader", "darkProfileShader", dict(
-        _RAMP, diffuse=0.5, **{"color[0].color_Color": (0.8, 0.8, 0.8)})),
+        _RAMP, diffuse=0.5, outColor=(0.2, 0.2, 0.2), **{"color[0].color_Color": (0.8, 0.8, 0.8)})),
     "AssignToonShaderRimLight": ("rampShader", "rimLightShader", dict(
-        _RAMP, diffuse=0.5, **{"color[0].color_Color": (0.2, 0.2, 0.2), "color[1].color_Color": (0.6, 0.6, 0.6)})),
+        _RAMP, diffuse=0.5, outColor=(1.2, 1.2, 1.2),
+        **{"color[0].color_Color": (0.2, 0.2, 0.2), "color[1].color_Color": (0.6, 0.6, 0.6)})),
     "AssignToonShaderCircleHighlight": ("rampShader", "circleHighlightShader", dict(
         _RAMP, diffuse=0.5, eccentricity=0.5, specularity=1.0, **{
             "color[0].color_Color": (0.6, 0.3, 0.3), "color[1].color_Position": 0.6,
-            "color[1].color_Color": (0.9, 0.4, 0.3)})),
+            "color[1].color_Color": (0.9, 0.4, 0.3), "outColor": (0.6, 0.3, 0.3)})),
 }
 DATA_SHADERS = ("hairPhysicalShader",)
 

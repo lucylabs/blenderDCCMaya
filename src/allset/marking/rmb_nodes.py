@@ -128,11 +128,23 @@ def input_nodes(ob):
                 else None
             if src is None and deformers_205b.is_morph(md):
                 src = deformers_205b.get(md, "Target")          # Deform > Morph reads its target live
-        if src is None or src.type != 'MESH' or src.name in seen:
-            continue
-        seen.add(src.name)
-        out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[3] != "BS"
-                   and e[0] not in {x[0] for x in out})
+        srcs = [src]
+        if md.type == 'NODES' and maya_deform_nodes.kind_of(md) == "shrinkWrap":
+            # one shrinkWrap node on several surfaces (Add Surfaces) reads them all, then the target and the inner
+            # object (Maya: shrinkWrap1, polyPlane1, polyCube1, polySphere1)
+            srcs = [o for o in bpy.context.scene.objects if o is not ob and any(
+                m.name == md.name and maya_deform_nodes.kind_of(m) == "shrinkWrap"
+                for m in getattr(o, "modifiers", ()))] + [src, maya_deform_nodes.inner_of(md)]
+        for src in srcs:
+            if src is None or src.type != 'MESH' or src.name in seen or src.name in _READING:
+                continue
+            seen.add(src.name)
+            _READING.add(ob.name)
+            try:
+                out.extend(e for e in input_nodes(src) if not e[3].startswith("C:") and e[3] != "BS"
+                           and e[0] not in {x[0] for x in out})
+            finally:
+                _READING.discard(ob.name)
     return out
 
 

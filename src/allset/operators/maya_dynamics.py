@@ -10,7 +10,8 @@
   Rigid Body World.
 
 A mesh lists the modifiers these nodes put on it in ``DYN_MODS``: Maya's ``listHistory`` doesn't show the nCloth /
-nRigid / emitter node, it shows ``time1`` (an nCloth's output mesh: first; a soft body: last), see ``history``."""
+nRigid / emitter node, it shows ``time1`` (an nCloth's output mesh: first; a soft body: last), then a connected rest
+shape mesh's history, see ``history``."""
 
 import bpy
 
@@ -20,6 +21,8 @@ DYN_INPUT = "allset_dyn_input"       # an nCloth / nRigid / soft body transform:
 RIGID_BODY = "allset_rigid_body"     # the Maya rigidBody node name of an object's Blender rigid body
 RB_IGNORE = "allset_rb_ignore"
 HELPER = "allset_dyn_helper"         # a hidden Blender helper no Maya node stands for (interpenetration pair)
+SHOW_INPUT = "allset_dyn_show_input"  # an nCloth mesh showing its input shape (Display Input Mesh): the output's name
+REST_MESH = "allset_dyn_rest_mesh"    # an nCloth mesh: the mesh object connected as its rest shape
 TIME_FIRST = ('CLOTH',)
 TIME_LAST = ('SOFT_BODY',)
 
@@ -41,12 +44,20 @@ def history(ob, entries):
     mine = {md.name for md in mods}
     out = [e for e in entries if not (len(e) > 5 and isinstance(e[5], bpy.types.Modifier) and e[5].id_data == ob
                                       and e[5].name in mine)]
+    if ob.get(SHOW_INPUT):
+        return out                 # Display Input Mesh: the input shape's own history
     names = {e[0] for e in out}
-    if "time1" in names:
-        return out
     entry = ("time1", "time", ob, "A:time1", None, None)
-    if any(md.type in TIME_FIRST for md in mods):
+    if "time1" in names:
+        pass
+    elif any(md.type in TIME_FIRST for md in mods):
         out.insert(0, entry)
     elif any(md.type in TIME_LAST for md in mods):
         out.append(entry)
+    rest = bpy.data.objects.get(str(ob.get(REST_MESH, "")))
+    if rest is not None and rest is not ob:
+        # Connect Selected Mesh to Rest Shape: Maya's listHistory goes on through restShapeMesh
+        from ..marking import rmb_nodes
+        names = {e[0] for e in out}
+        out += [tuple(e) for e in rmb_nodes.input_nodes(rest) if e[0] not in names]
     return out

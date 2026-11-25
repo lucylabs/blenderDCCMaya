@@ -89,7 +89,8 @@ _RAMP_SHADER = [   # keyable order not checked against Maya (no golden lists it)
     ("diffuse", _F, 0.8), ("forwardScatter", _F, 0.0), ("translucence", _F, 0.0), ("translucenceDepth", _F, 0.5),
     ("translucenceFocus", _F, 0.5), ("specularity", _F, 0.3), ("eccentricity", _F, 0.3),
     ("glowIntensity", _F, 0.0), ("matteOpacity", _F, 1.0)]
-_RAMP_SHADER_HIDDEN = [("colorInput", _I, 0), ("matteOpacityMode", _I, 2)]
+_RAMP_SHADER_HIDDEN = [("colorInput", _I, 0), ("matteOpacityMode", _I, 2),
+                       ("outColor", _C, _g(0.0))]     # unrendered: kept as set (Toon fill presets, cmds_cov15_ops)
 
 # Maya type -> (keyable attributes, the other attributes the kit knows)
 ATTRS = {

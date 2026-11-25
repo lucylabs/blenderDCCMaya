@@ -222,7 +222,8 @@ def type_matches(maya_type, kind, ob):
             maya_type == ob.get("allset_node_type")       # ikHandle / ikEffector empties (operators/ik_handle.py)
     st = shape_type(ob)
     return st is not None and (maya_type in (st, "shape", "dagNode") or
-                               (maya_type == "light" and st.endswith("Light")))
+                               (maya_type == "light" and st.endswith("Light")) or
+                               (maya_type == "camera" and st == "stereoRigCamera"))   # stereo_camera_rig.py
 
 
 def _object(name):
@@ -1534,6 +1535,39 @@ _cov15_ops._extend_shim()
 globals().update({_n: getattr(_cov15_ops, _n) for _n in _cov15_ops.__all__})
 __all__ += [_n for _n in _cov15_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov15_ops.MEL_PROCS
+
+# parity round 14a: Nucleus - nCloth input shape / display / rest / output space, nConstraints, Evaluate Nodes,
+# Hide / Show dynamics, Volume Curve, Connect to Time, Barrier Constraint, Goal, Springs, emitters (cmds_r14a_ops.py)
+from . import cmds_r14a_ops as _r14a_ops  # noqa: E402
+_r14a_ops._extend_shim()
+globals().update({_n: getattr(_r14a_ops, _n) for _n in _r14a_ops.__all__})
+__all__ += [_n for _n in _r14a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r14a_ops.MEL_PROCS
+
+# parity round 14c: Select > Components NURBS / vertex face masks, play and Playback > Play / Backward / Stop, Delete
+# Bookmark, Hypershade delete / select by type, bake sets, image plane node, Archive Scene (cmds_r14c_ops.py)
+from . import cmds_r14c_ops as _r14c_ops  # noqa: E402
+_r14c_ops._extend_shim()
+globals().update({_n: getattr(_r14c_ops, _n) for _n in _r14c_ops.__all__})
+__all__ += [_n for _n in _r14c_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r14c_ops.MEL_PROCS
+
+# parity round 14b: nHair (Create Hair, Delete Hair / Entire Hair System, Set Start / Rest Position, Convert
+# Selection, Randomize Follicles, Smooth), fluid emitters / Make Collide / Pond, fluid textures / heightField nodes,
+# Ocean, preview planes, dynamic locators, boats, wake (cmds_r14b_ops.py)
+from . import cmds_r14b_ops as _r14b_ops  # noqa: E402
+_r14b_ops._extend_shim()
+globals().update({_n: getattr(_r14b_ops, _n) for _n in _r14b_ops.__all__})
+__all__ += [_n for _n in _r14b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r14b_ops.MEL_PROCS
+
+# parity coverage batch 16: ls -noIntermediate, Unpublish Selection Transform, Lock / Unlock Unpublished Attributes,
+# lockNode of assets (cmds_cov16_ops.py)
+from . import cmds_cov16_ops as _cov16_ops  # noqa: E402
+_cov16_ops._extend_shim()
+globals().update({_n: getattr(_cov16_ops, _n) for _n in _cov16_ops.__all__})
+__all__ += [_n for _n in _cov16_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov16_ops.MEL_PROCS
 
 
 def _guarded(fn):

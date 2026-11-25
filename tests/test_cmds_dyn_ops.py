@@ -70,7 +70,8 @@ def test_particles_ncloth_and_delete_by_type():
     pl = cmds.polyPlane(n="cloth", sx=4, sy=4)[0]
     cmds.select(pl)
     cmds.createNCloth(0)
-    assert cmds.listRelatives("cloth", shapes=True) == ["outputCloth1"]
+    # Maya lists the cloth's input shape too, an intermediate object (parity 2400)
+    assert sorted(cmds.listRelatives("cloth", shapes=True)) == ["clothShape", "outputCloth1"]
     cmds.select("box")
     cmds.makeCollideNCloth()
     assert cmds.ls(sl=True) == ["nRigidShape1"]
