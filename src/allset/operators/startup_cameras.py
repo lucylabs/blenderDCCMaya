@@ -18,11 +18,13 @@ import math
 import bpy
 from mathutils import Euler, Matrix
 
+from .. import axis_display
 from . import film_fit, units
 
 MARK = "allset_startup_camera"
 NAMES = ("persp", "top", "front", "side")
 MAYA_LENS, MAYA_FILM_MM, MAYA_FILM_H_MM, MAYA_ORTHO_WIDTH = 35.0, 36.0, 24.0, 30.0
+MAYA_FSTOP, MAYA_FOCUS = 5.6, 5.0        # fStop, focusDistance (cm) of Maya's camera nodes
 # Maya new-scene values (Y-up, Maya units): translate, rotate (XYZ degrees), orthographic
 MAYA = {
     "persp": ((28.0, 21.0, 28.0), (-27.938352729602, 45.0, 0.0), False),
@@ -78,10 +80,12 @@ def ensure(scene, view_layer=None):
         data.lens, data.sensor_width, data.sensor_height = MAYA_LENS, MAYA_FILM_MM, MAYA_FILM_H_MM
         film_fit.set_fit(data, 'HORIZONTAL', scene)   # Fit Resolution Gate of a new scene's cameras in Maya
         data.clip_start, data.clip_end = clip["clip_start"], clip["clip_end"]
+        data.dof.aperture_fstop, data.dof.focus_distance = MAYA_FSTOP, MAYA_FOCUS * unit
         if MAYA[name][2]:
             data.type = 'ORTHO'
             data.ortho_scale = MAYA_ORTHO_WIDTH * unit
         ob = bpy.data.objects.new(name, data)
+        ob.rotation_mode = axis_display.default_rotation_mode()     # Maya's rotate order xyz
         ob[MARK] = name
         ob["allset_dag_order"] = NAMES.index(name) - len(NAMES)    # before everything (ui/outliner_order.py)
         ob.matrix_world = maya_matrix(name, unit)

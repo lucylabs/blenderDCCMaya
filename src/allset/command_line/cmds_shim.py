@@ -655,9 +655,16 @@ def _matrix_from_maya(values):
 
 
 def _euler_deg(ob, m):
-    """Maya rotate values (degrees) of the Blender matrix ``m`` in ``ob``'s rotate order."""
+    """Maya rotate values (degrees) of the Blender matrix ``m`` in ``ob``'s rotate order (Maya's solution: the middle
+    angle within +-90 degrees, where Blender's ``to_euler`` picks the smaller angle sum)."""
     order = ob.rotation_mode if ob.rotation_mode in ROTATE_ORDERS else _axes.default_rotation_mode()
-    return [_from_rad(a) for a in to_maya(m.to_3x3().normalized().to_euler(order), "ROT")]
+    e = m.to_3x3().normalized().to_euler(order)
+    mid = "XYZ".index(order[1])
+    if abs(e[mid]) > math.pi / 2 + 1e-6:
+        for i in range(3):
+            v = math.pi - e[i] if i == mid else e[i] - math.pi if e[i] >= 0 else e[i] + math.pi
+            e[i] = v - 2 * math.pi if v > math.pi else v + 2 * math.pi if v <= -math.pi else v
+    return [_from_rad(a) for a in to_maya(e, "ROT")]
 
 
 def _corners(ob):
@@ -1479,6 +1486,30 @@ _cov13_ops._extend_shim()
 globals().update({_n: getattr(_cov13_ops, _n) for _n in _cov13_ops.__all__})
 __all__ += [_n for _n in _cov13_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov13_ops.MEL_PROCS
+
+# parity round 12a: parentConstraint -skipTranslate / -skipRotate, aimConstraint objectrotation, mesh option variants
+# (cmds_r12a_ops.py)
+from . import cmds_r12a_ops as _r12a_ops  # noqa: E402
+_r12a_ops._extend_shim()
+globals().update({_n: getattr(_r12a_ops, _n) for _n in _r12a_ops.__all__})
+__all__ += [_n for _n in _r12a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r12a_ops.MEL_PROCS
+
+# parity round 12b: selectMode / selectType / ls -hilite and the Select > Components masks, optionVar and the Heads Up
+# Display toggles, animCurve nodes, Alembic Export All / Selection, Trax clip -copy / -paste (cmds_r12b_ops.py)
+from . import cmds_r12b_ops as _r12b_ops  # noqa: E402
+_r12b_ops._extend_shim()
+globals().update({_n: getattr(_r12b_ops, _n) for _n in _r12b_ops.__all__})
+__all__ += [_n for _n in _r12b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r12b_ops.MEL_PROCS
+
+# parity coverage batch 14: File > Create Reference / Reference Editor, Export All / Selection, Import, assets,
+# Hypershade utility data nodes, Display polygon / NURBS options, Stepped Preview, layer overrides (cmds_cov14_ops.py)
+from . import cmds_cov14_ops as _cov14_ops  # noqa: E402
+_cov14_ops._extend_shim()
+globals().update({_n: getattr(_cov14_ops, _n) for _n in _cov14_ops.__all__})
+__all__ += [_n for _n in _cov14_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov14_ops.MEL_PROCS
 
 
 def _guarded(fn):

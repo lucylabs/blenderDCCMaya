@@ -206,8 +206,8 @@ def AbcExport(*args, **kwargs):
         for r in roots:
             written.update(r.children_recursive)
     else:
-        from ..operators import startup_cameras
-        sel_cm = startup_cameras.excluded(scene, ctx.view_layer)
+        from .cmds_r12b_ops import StartupCamerasWritten       # Maya's Export All writes persp / top / front / side
+        sel_cm = StartupCamerasWritten(scene, ctx.view_layer)
         written = set(scene.objects)
     renamed = _Renamed(list(written), opts["strip"])
     try:

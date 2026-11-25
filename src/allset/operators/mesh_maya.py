@@ -123,6 +123,15 @@ def _tag_order(me):
         att.data.foreach_set("value", list(range(len(seq))))
 
 
+def _first_face(me):
+    att = me.attributes.get("~order_f")
+    if att is None or not len(att.data):
+        return 0
+    vals = [0] * len(att.data)
+    att.data.foreach_get("value", vals)
+    return min(vals)
+
+
 def _piece_order(me):
     """Maya polySeparate ids in each piece: what it takes keeps its relative order (Blender's Separate shuffles)."""
     bm = bmesh.new()
@@ -156,6 +165,7 @@ def separate(context, ob, node=None):
     bpy.ops.mesh.separate(type='LOOSE')
     bpy.ops.object.mode_set(mode='OBJECT')
     pieces = [ob] + [o for o in context.selected_objects if o is not ob and o is not kept]
+    pieces.sort(key=lambda o: _first_face(o.data))     # Maya: the shells in the order of their first face id
     for piece in pieces:
         _piece_order(piece.data)
     if len(pieces) < 2:

@@ -108,6 +108,9 @@ def update(depsgraph=None):
                 continue
             if surface.type not in {'MESH', 'CURVE'}:
                 continue
+            if h[KIND] == "geometry":
+                _place_on_curve(h, owner, surface, depsgraph)
+                continue
             p = tuple(owner.evaluated_get(depsgraph).matrix_world.translation)
             d = direction(h[KIND], surface, p, depsgraph)
             if d is None:
@@ -120,6 +123,27 @@ def update(depsgraph=None):
                 h.location = new
     finally:
         _state["busy"] = False
+
+
+def _own_position(owner):
+    """The owner's pivot from its own channels (before its constraints): what Maya's geometryConstraint projects."""
+    m = owner.matrix_parent_inverse @ owner.matrix_basis
+    if owner.parent is not None:
+        m = owner.parent.matrix_world @ m
+    return tuple(m.translation)
+
+
+def _place_on_curve(h, owner, curve, depsgraph):
+    if curve.type != 'CURVE':
+        return
+    q = surface_data(curve, depsgraph).closest(_own_position(owner))
+    if q is None:
+        return
+    new = Vector(q)
+    if (h.location - new).length > 1e-9 or h.parent is not None:
+        update_summary.wrote()
+        h.parent = None
+        h.location = new
 
 
 @bpy.app.handlers.persistent
@@ -163,6 +187,24 @@ def _link_like(ob, owner, context):
     evaluated as the Track To target): Maya's normal / tangent constraint is one node, with no extra object."""
     from . import constrain_multi
     constrain_multi._helper_collection().objects.link(ob)
+
+
+def add_curve_point(context, owner, curve):
+    """Maya's geometryConstraint on a curve (Blender's Shrinkwrap needs a mesh): a Copy Location at a hidden helper
+    the handlers keep at the curve point closest to the owner's own pivot. Returns the constraint."""
+    n = 1 + sum(1 for c in owner.constraints if helper_of(c) is not None and helper_of(c).get(KIND) == "geometry")
+    helper = bpy.data.objects.new(f"{owner.name}_{MAYA_NODE['geometry']}{n}Point", None)
+    helper.empty_display_size = 0.0
+    helper.hide_viewport = helper.hide_render = helper.hide_select = True
+    helper[KIND], helper[OWNER], helper[SURFACE] = "geometry", owner, curve
+    _link_like(helper, owner, context)
+    _rescan()
+    con = owner.constraints.new('COPY_LOCATION')
+    con.target = helper
+    context.view_layer.update()
+    update(context.evaluated_depsgraph_get())
+    context.view_layer.update()
+    return con
 
 
 def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.AIM_VECTOR,

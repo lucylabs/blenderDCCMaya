@@ -269,3 +269,13 @@ class CurveData:
         t = best[1]
         ln = math.sqrt(_dot(t, t))
         return tuple(x / ln for x in t) if ln > 1e-15 else None
+
+    def closest(self, p):
+        """The closest curve point to ``p`` (Maya's geometryConstraint on a curve), else None."""
+        best = None
+        for c in self.curves:
+            q = _curve_ders(c, closest_param(c, p))[0]
+            d = _dot(_sub(q, p), _sub(q, p))
+            if best is None or d < best[0]:
+                best = (d, q)
+        return None if best is None else tuple(best[1])

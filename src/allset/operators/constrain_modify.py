@@ -33,6 +33,8 @@ def maya_type(con):
     if t in {'TRACK_TO', 'DAMPED_TRACK', 'LOCKED_TRACK'}:
         h = helper_of(con)
         return h.get(KIND) if h is not None else "aim"
+    if t == 'COPY_LOCATION' and helper_of(con) is not None:
+        return helper_of(con).get(KIND)           # a geometryConstraint on a curve (constrain_199.add_curve_point)
     return {'CHILD_OF': "parent", 'COPY_TRANSFORMS': "parent", 'COPY_LOCATION': "point",
             'COPY_ROTATION': "orient", 'COPY_SCALE': "scale", 'SHRINKWRAP': "geometry"}.get(t)
 

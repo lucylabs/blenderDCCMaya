@@ -7,11 +7,11 @@ history are deleted). The handlers that move the helpers are in constrain_199.py
 
 import bpy
 
-KIND = "allset_aim_kind"             # helper empty: "normal" | "tangent"
+KIND = "allset_aim_kind"             # helper empty: "normal" | "tangent" | "geometry" (a point on a curve)
 OWNER = "allset_aim_owner"           # helper empty: the constrained object
 SURFACE = "allset_aim_surface"       # helper empty: the Maya target (mesh / curve)
-LABEL = {"normal": "Normal Constraint", "tangent": "Tangent Constraint"}
-MAYA_NODE = {"normal": "normalConstraint", "tangent": "tangentConstraint"}
+LABEL = {"normal": "Normal Constraint", "tangent": "Tangent Constraint", "geometry": "Geometry Constraint"}
+MAYA_NODE = {"normal": "normalConstraint", "tangent": "tangentConstraint", "geometry": "geometryConstraint"}
 
 
 # --- helper empties -------------------------------------------------------------------------------------

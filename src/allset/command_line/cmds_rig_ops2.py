@@ -109,7 +109,10 @@ def _surface_constraint(mtype, args, kwargs):
         if any(_surface_of(c) is t for c in _cons(owner, entry)):
             continue
         i = int(entry["next"])
-        if mtype == "geometryConstraint":
+        if mtype == "geometryConstraint" and t.type == 'CURVE':
+            from ..operators import constrain_199
+            con = constrain_199.add_curve_point(bpy.context, owner, t)     # Shrinkwrap needs a mesh
+        elif mtype == "geometryConstraint":
             con = owner.constraints.new('SHRINKWRAP')
             con.target = t
             con.shrinkwrap_type = 'NEAREST_SURFACE'

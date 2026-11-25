@@ -344,12 +344,14 @@ def PreviousTimeSliderBookmark(*args, **kwargs):
 
 
 def FrameTimeSliderBookmark(*args, **kwargs):
-    """... > Frame Bookmark: the playback range becomes the bookmark under the current time."""
+    """... > Frame Bookmark: the playback range becomes the selected bookmarks' (their nodes selected); none
+    selected: nothing changes (GUI Maya 2027, parity 2037)."""
     _runtime("FrameTimeSliderBookmark", args, kwargs)
-    t = _now()
-    bm = next((b for b in bookmarks() if b[1] <= t <= b[2]), None)
-    if bm is not None:
-        _frame(bm)
+    from .cmds_nodes import extra_selection
+    picked = set(extra_selection())
+    sel = [b for b in bookmarks() if b[0] in picked]
+    if sel:
+        _frame((sel[0][0], min(b[1] for b in sel), max(b[2] for b in sel)))
     return None
 
 
@@ -372,12 +374,14 @@ def FramePreviousTimeSliderBookmark(*args, **kwargs):
 
 
 def QuickCreateTimeSliderBookmark(*args, **kwargs):
-    """... > Create without its window: a bookmark over the playback range."""
+    """... > Create without its window: a bookmark over the selected Time Slider range, else at the current frame
+    (operators/bookmarks.current_range; GUI Maya 2027, parity 2040)."""
     _runtime("QuickCreateTimeSliderBookmark", args, kwargs)
-    scene = bpy.context.scene
+    from ..operators import bookmarks as kit_bookmarks
+    start, stop = kit_bookmarks.current_range(bpy.context)
     node = createNode("timeSliderBookmark", name="timeSliderBookmark1")
     rec = _node(node)
-    rec.update(name=node, timeRangeStart=float(scene.frame_start), timeRangeStop=float(scene.frame_end))
+    rec.update(name=node, timeRangeStart=float(start), timeRangeStop=float(stop))
     _store(node, rec)
     return node
 

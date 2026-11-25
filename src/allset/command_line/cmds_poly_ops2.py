@@ -825,7 +825,7 @@ def polyChipOff(*args, **kwargs):
                 new_faces = [g for g in res["geom"] if isinstance(g, bmesh.types.BMFace)]
             else:
                 # Maya: an extracted face keeps its id (Blender's split adds it at the end)
-                old = [(fa.index, fa.calc_center_median()) for fa in group]
+                old = [(orig[fa], fa.calc_center_median()) for fa in group]   # a split renumbers the rest
                 gset = set(group)
                 inner = [(old_edge[e], (e.verts[0].co + e.verts[1].co) / 2) for fa in group for e in fa.edges
                          if all(x in gset for x in e.link_faces)]

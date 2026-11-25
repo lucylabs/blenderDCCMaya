@@ -536,6 +536,14 @@ def abc_apply(context, path, obs, unit):
     for ob in removed:
         bpy.data.objects.remove(ob)
     frame = scene.frame_current
+    # a camera whose Xform is one matrix (a Blender-written file: Maya's axes already, parity 2062): the reader still
+    # turns it a quarter about its local X (its correction for the camera axes); take that back (unanimated cameras)
+    for ob, p in match.items():
+        if ob.type == 'CAMERA' and info[p]["samples"] is None and ob.animation_data is None and \
+                not any(c.type == 'TRANSFORM_CACHE' for c in ob.constraints):
+            ob.matrix_basis = ob.matrix_basis @ Matrix.Rotation(math.radians(-90.0), 4, 'X')
+            from . import units
+            maya_camera_defaults(ob.data, units.maya_unit(), fstop=False)     # the file's F Stop stays
     pairs = [(ob, _abc_node(info[p], frame)) for ob, p in match.items() if info[p]["samples"]]
     done = apply(context, pairs, unit)
     for ob in done:

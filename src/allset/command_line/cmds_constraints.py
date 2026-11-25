@@ -130,6 +130,8 @@ def _add_blender(owner, node, entry, target, mtype, mo, skip):
             setattr(con, "use_" + a, _maya_letter(i) not in skip.get(CHANNELS[mtype], ()))
         if entry.get("offset") is not None and not entry["targets"]:
             _apply_offset(owner, con, entry["offset"], skip.get(CHANNELS[mtype], ()))
+        elif entry.get("offset") is not None and con.type == 'COPY_LOCATION':
+            con.use_offset = True        # every target adds: own (the offset) + sum of influence x target (_reweigh)
         return con
     # Child Of: parent (t r), or the one channel group of a point / orient / scale node with Maintain Offset
     groups = CHANNELS[mtype]
@@ -153,7 +155,8 @@ def _apply_offset(owner, con, offset, skip=()):
     Copy Location adds them (``use_offset``: translate = target + offset) / Copy Rotation puts the target's rotation
     before them (``mix_mode`` BEFORE: the offset turns in the owner's local space, like Maya's)."""
     if con.type == 'COPY_LOCATION':
-        v = from_maya(offset)
+        from .cmds_shim import _to_bu
+        v = from_maya([_to_bu(float(x)) for x in offset])      # Maya units -> Blender units
         for i in range(3):
             if _maya_letter(i) not in skip:
                 owner.location[i] = v[i]
@@ -176,7 +179,16 @@ def _apply_offset(owner, con, offset, skip=()):
 
 
 def _reweigh(owner, entry):
-    """Influence of target i = w_i / (w_1 + ... + w_i): the stack gives Maya's weighted blend."""
+    """Influence of target i = w_i / (w_1 + ... + w_i): the stack gives Maya's weighted blend. A point node with an
+    offset (Copy Locations with Offset, each adding to the last): influence w_i / (w_1 + ... + w_n), the sum of the
+    weighted targets plus the offset."""
+    cons = [owner.constraints.get(c) for c in entry["targets"]]
+    if entry.get("offset") is not None and cons and all(c is not None and c.type == 'COPY_LOCATION' and c.use_offset
+                                                         for c in cons):
+        total = sum(max(0.0, float(i["w"])) for i in entry["targets"].values())
+        for con, info in zip(cons, entry["targets"].values()):
+            con.influence = (max(0.0, float(info["w"])) / total) if total > 0 else 0.0
+        return
     total = 0.0
     for cname, info in entry["targets"].items():
         con = owner.constraints.get(cname)
@@ -198,8 +210,9 @@ def _remove_node(owner, node, bake=True):
         from ..operators import constrain_multi
         constrain_multi.remove_group(owner, entry["group"])
         cons = []
-    for con in cons:
-        owner.constraints.remove(con)
+    for con in cons + [owner.constraints.get(n) for n in entry.get("limits", ())]:
+        if con is not None:
+            owner.constraints.remove(con)       # limits: a parent node's skipped channels (cmds_r12a_ops)
     h = bpy.data.objects.get(UP_PREFIX + node)
     if h is not None:
         bpy.data.objects.remove(h)

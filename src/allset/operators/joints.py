@@ -249,6 +249,19 @@ def mirrored_name(name, search, replace, taken):
     return new
 
 
+def _source_frame(ob, eb):
+    """World Maya frame of a joint to mirror: a ``joint``-command joint's axes come from its jointOrients (the cmds
+    look-alike's ``allset_joint_orient``: 0 0 0 = world-aligned, whatever the bone's direction), else the kit's frame."""
+    try:
+        from ..command_line.cmds_rig_common import JOINT_ORIENT, rest_turn
+    except ImportError:
+        return maya_frame(ob, eb)
+    bone = ob.data.bones.get(eb.name)
+    if bone is None or any(JOINT_ORIENT not in b for b in (bone, *bone.parent_recursive)):
+        return maya_frame(ob, eb)
+    return ob.matrix_world.to_3x3().normalized() @ rest_turn(bone) @ armature_world(ob)
+
+
 def mirror(ob, names, plane="XZ", behavior=True, search="", replace=""):
     """Mirror the joints and their hierarchies across a plane through the world origin; returns the new names."""
     r = Matrix.Diagonal(PLANES[plane])
@@ -273,7 +286,7 @@ def mirror(ob, names, plane="XZ", behavior=True, search="", replace=""):
             m.translation = dst.head
             dst.matrix = m
             # Maya's frame of the copy (see MAYA_FRAME): Behavior -(R F), Orientation F (world reflection R)
-            f = maya_frame(ob, src)
+            f = _source_frame(ob, src)
             set_maya_frame(ob, dst, (r.to_3x3() @ f) * -1.0 if behavior else f)
             parent = src.parent
             if parent is not None and parent.name in made:

@@ -163,8 +163,13 @@ def test_constraints():
     close(cmds.getAttr(b + ".translate")[0], (1, 2, 0), "constrained values")
     c = cmds.polyCube()[0]
     cmds.parentConstraint(a, c, st="y")
-    con = bpy.data.objects[c].constraints[0]
-    assert (con.use_location_x, con.use_location_y, con.use_location_z) == (True, True, False)
+    # skipTranslate y (Maya Y = Blender Z) leaves Blender Z free: a Copy Transforms-style constraint with that
+    # axis off, or a Child Of plus a Limit Location holding it (the Maya-offset form)
+    cons = list(bpy.data.objects[c].constraints)
+    flags = [(k.use_location_x, k.use_location_y, k.use_location_z) for k in cons if hasattr(k, "use_location_x")]
+    limits = [k for k in cons if k.type == 'LIMIT_LOCATION']
+    assert (True, True, False) in flags or (limits and limits[0].use_min_z and limits[0].use_max_z), \
+        [(k.type, getattr(k, "use_location_z", None)) for k in cons]
     close(cmds.getAttr(c + ".translate")[0], (1, 0, 3), "parent constrained")
 
 

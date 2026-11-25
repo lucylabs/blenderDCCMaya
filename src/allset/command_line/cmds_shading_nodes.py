@@ -2630,9 +2630,10 @@ def _wrap_delete(old):
         mine = [g for g in (group_of(n) for n in names) if g is not None]
         if not mine:
             return old(*args, **kwargs)
+        gone = {g.name for g in mine}          # (read before the node groups are removed)
         for g in mine:
             delete_node(g)
-        rest = [n for n in names if group_of(n) is None and n not in {g.name for g in mine}]
+        rest = [n for n in names if n not in gone and group_of(n) is None]
         return old(*rest, **kwargs) if rest else None
     return delete
 
