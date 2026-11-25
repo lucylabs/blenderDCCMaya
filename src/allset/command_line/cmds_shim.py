@@ -1511,6 +1511,30 @@ globals().update({_n: getattr(_cov14_ops, _n) for _n in _cov14_ops.__all__})
 __all__ += [_n for _n in _cov14_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov14_ops.MEL_PROCS
 
+# parity round 13a: Display > Hide / Show by type, plane, Select Next / Previous Key, more Heads Up Display toggles,
+# Hide Intermediate Objects on the deformed object, clip -paste after a named copy (cmds_r13a_ops.py)
+from . import cmds_r13a_ops as _r13a_ops  # noqa: E402
+_r13a_ops._extend_shim()
+globals().update({_n: getattr(_r13a_ops, _n) for _n in _r13a_ops.__all__})
+__all__ += [_n for _n in _r13a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r13a_ops.MEL_PROCS
+
+# parity round 13b: move -os, duplicate -renameChildren, shape attributes, layer member order, particleCloud1, cutKey
+# tangents, blendShape export / import / delete (cmds_r13b_ops.py)
+from . import cmds_r13b_ops as _r13b_ops  # noqa: E402
+_r13b_ops._extend_shim()
+globals().update({_n: getattr(_r13b_ops, _n) for _n in _r13b_ops.__all__})
+__all__ += [_n for _n in _r13b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r13b_ops.MEL_PROCS
+
+# parity coverage batch 15: Toon fill shaders, To Face Path, Cluster Curve, fluid containers, Remove nCloth,
+# rigid body collision, asset anchors / connections, Delete All Bookmarks (cmds_cov15_ops.py)
+from . import cmds_cov15_ops as _cov15_ops  # noqa: E402
+_cov15_ops._extend_shim()
+globals().update({_n: getattr(_cov15_ops, _n) for _n in _cov15_ops.__all__})
+__all__ += [_n for _n in _cov15_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov15_ops.MEL_PROCS
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""

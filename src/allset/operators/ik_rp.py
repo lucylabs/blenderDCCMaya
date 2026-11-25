@@ -153,14 +153,28 @@ def auto_preferred(arm, bones):
 
 
 def pole_angle(arm, bones, bend):
-    """Blender pole_angle reproducing Maya's plane: −signed angle (about the rest chain axis) from the base bone's X
-    to ``bend`` (armature-space rest direction of the elbow side), both made perpendicular to the axis."""
+    """Blender pole_angle reproducing Maya's plane (the rest chain axis and ``bend``, the armature-space rest
+    direction of the elbow side). Blender's IK turns the chain so that the base bone's x·cos(a) + z·sin(a) (its own
+    axes, a = pole_angle) points at the pole across the root -> goal line; with that vector in the plane (no part
+    along its normal) the chain keeps Maya's plane for any goal: the in-plane solve turns the bone about that normal
+    only (parity 2353: a base bone leaning 18° off the chain axis, its X out of the plane, drifted 0.04 cm out of it
+    with the angle measured about the chain axis)."""
     root, end = bones[0].bone, bones[-1].bone
     u = (end.tail_local - root.head_local).normalized()
-    x = root.matrix_local.to_3x3().col[0]
-    x = (x - u * x.dot(u)).normalized()
     e = (bend - u * bend.dot(u)).normalized()
-    return -_signed(x, e, u)
+    n = u.cross(e)
+    rot = root.matrix_local.to_3x3()
+    x, z = rot.col[0], rot.col[2]
+    xn, zn = x.dot(n), z.dot(n)
+    if xn * xn + zn * zn < 1e-18:
+        # the bone's X / Z plane is the chain plane: aim within it (the projections on the chain axis' normal)
+        x = (x - u * x.dot(u)).normalized()
+        return -_signed(x, e, u)
+    a = math.atan2(-xn, zn)
+    up = x * math.cos(a) + z * math.sin(a)
+    if up.dot(e) < 0.0:
+        a += math.pi
+    return math.atan2(math.sin(a), math.cos(a))
 
 
 def _rest_bend(bones, fallback):

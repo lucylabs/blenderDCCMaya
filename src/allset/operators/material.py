@@ -259,9 +259,24 @@ def is_default(mat):
     return mat is not None and _role(mat) == DEFAULT_SURFACE
 
 
+# scene: {shading group name: material name or ""} made by maya.cmds ``sets -renderable`` (command_line/cmds_uv_ops.py)
+SCRIPT_GROUPS_PROP = "allset_cmds_shading_groups"
+
+
 def shading_group_name(mat):
-    """Maya's shading group of a material: initialShadingGroup for the default surface shader, else <material>SG."""
-    return DEFAULT_GROUP if is_default(mat) else f"{mat.name}SG"
+    """Maya's shading group of a material: initialShadingGroup for the default surface shader, the group a script
+    made with ``sets -renderable`` and connected it to (Toon > Assign Fill Shader: rampShader1SG), else
+    <material>SG."""
+    if is_default(mat):
+        return DEFAULT_GROUP
+    own = f"{mat.name}SG"
+    scene = bpy.context.scene
+    groups = scene.get(SCRIPT_GROUPS_PROP) if scene is not None else None
+    if groups:
+        named = [g for g, m in groups.items() if m == mat.name]
+        if named and own not in named:
+            return named[0]
+    return own
 
 
 def give_default(ob):

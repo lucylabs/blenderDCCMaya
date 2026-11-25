@@ -82,11 +82,15 @@ def hierarchy(objects):
             p = p.parent
         if p is None:
             roots.append(ob)
+    # children in Maya's order (creation order, the kit Outliner's numbers, ui/outliner_order.py): Maya numbers the
+    # transformGeometry nodes of a frozen group's children in that order (parity 2300)
+    from ..ui import outliner_order
+    order = {ob: n for ob, n in outliner_order.numbers(list(bpy.data.objects))}
     out, stack = [], list(reversed(roots))
     while stack:
         ob = stack.pop()
         out.append(ob)
-        stack.extend(sorted(ob.children, key=lambda o: o.name, reverse=True))
+        stack.extend(sorted(ob.children, key=lambda o: (order.get(o, 0), o.name), reverse=True))
     return out
 
 
@@ -197,10 +201,13 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=(), preserve
             ob.location = (0.0, 0.0, 0.0)
             ob.delta_location = t           # the pivot stays (Maya rotatePivot)
         else:
-            if moved:   # Maya carries the pivot offset into the parent's new frame like the translate
-                carry = (frame.inverted_safe() @ w_old[ob] @ ob.matrix_basis.inverted_safe()).to_3x3()
-                ob.delta_location = carry @ Vector(ob.delta_location)
-            ob.location = t - Vector(ob.delta_location)
+            if moved:
+                # Maya keeps the translate values of a child whose parent's rotate / scale was frozen: the parent's
+                # change goes into the child's shape and its pivot, which stays in place (parity 2300: a box at
+                # 1 0 0 under a group turned 30 in Y reads translate 1 0 0, its pivot at 0.866 0 -0.5)
+                ob.delta_location = t - Vector(ob.location)
+            else:
+                ob.location = t - Vector(ob.delta_location)
         if rotate and full:
             clear_rotation(ob)
         elif moved:

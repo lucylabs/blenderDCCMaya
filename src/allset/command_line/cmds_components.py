@@ -99,18 +99,25 @@ def _verts(bm, ob, kinds):
     return vs
 
 
-def move_components(names, values, relative):
-    """Maya ``move [-r] x y z comp...`` (world space)."""
+def move_components(names, values, relative, object_space=False):
+    """Maya ``move [-r] x y z comp...`` (world space; ``-os``: in the object's space, its rotate and scale, parity
+    2307: a cube turned 45 in Z, its points moved -r -os 2 0 0 go 1.414 1.414 0 in the world)."""
     from ..operators import normals_maya, prim_history
     v = _shim.from_maya([_shim._to_bu(x) for x in values])
     bpy.context.view_layer.update()
     for ob, kinds in components(names).items():
         inv = ob.matrix_world.inverted_safe()
         listed = prim_history.listed_node(ob)[1] is not None
+        # the object's space: Maya's (no pivot offset: the kit's delta_location is Maya's pivot)
+        space = _shim.maya_world(ob) if object_space else None
         with _Mesh(ob) as bm:
             for vert in _verts(bm, ob, kinds):
                 world = ob.matrix_world @ vert.co
-                vert.co = inv @ (world + v if relative else v)
+                if space is not None:
+                    target = world + space.to_3x3() @ v if relative else space @ v
+                else:
+                    target = world + v if relative else v
+                vert.co = inv @ target
         # moved points: the creation node no longer rebuilds this shape; Maya still lists it (polyTweak later)
         prim_history.tweak(ob, listed)
         normals_maya.reapply_object(ob)        # locked normals stay as they are (Maya)

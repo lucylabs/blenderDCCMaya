@@ -488,7 +488,8 @@ def _transform(command):
         relative = bool(_flag(kwargs, "relative", "r", False))
         if parts:
             if command == "move":
-                comp.move_components(parts, values, relative)
+                comp.move_components(parts, values, relative,
+                                     object_space=bool(_flag(kwargs, "objectSpace", "os", False)))
             else:
                 comp.transform_components(parts, values, command, relative)
         if joints:
