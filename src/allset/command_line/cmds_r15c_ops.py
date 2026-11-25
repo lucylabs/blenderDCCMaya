@@ -456,14 +456,14 @@ BreakStereoRigs = _stereo("BreakStereoRigs")
 def ghosting(*args, **kwargs):
     """``ghosting <objects> -action ghost|unghost|unghostAll``: the kit's ghosts (Visualize > Ghost Selected /
     Unghost Selected / Unghost All) and the transforms' ``.ghosting``. ``-query`` fails as in Maya 2027.3
-    ("Ghosting 'Query' action did not have anything to do")."""
+    ("Ghosting 'Query' action did not have anything to do", with Maya's trailing newline)."""
     f = _Flags("ghosting", kwargs)
     query = f.get("query", "q", False)
     action = f.get("action", "a")
     f.get("allGhostedObjects", "ago", False)
     f.done()
     if query:
-        raise RuntimeError("Ghosting 'Query' action did not have anything to do")
+        raise RuntimeError("Ghosting 'Query' action did not have anything to do\n")
     from ..ui import ghosting as gh
     obs = _shim._objects(args) if list(_flatten(args)) else []
     act = str(action or "ghost")

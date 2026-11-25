@@ -1617,6 +1617,24 @@ globals().update({_n: getattr(_r15b_ops, _n) for _n in _r15b_ops.__all__})
 __all__ += [_n for _n in _r15b_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _r15b_ops.MEL_PROCS
 
+
+# parity round 16a: Set NURBS Tessellation time, Texture to Geometry, joints picked beside components, Interactive
+# Bind Skin, Fireworks / Curve Flow rigs (cmds_r16a_ops.py)
+from . import cmds_r16a_ops as _r16a_ops  # noqa: E402
+_r16a_ops._extend_shim()
+globals().update({_n: getattr(_r16a_ops, _n) for _n in _r16a_ops.__all__})
+__all__ += [_n for _n in _r16a_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _r16a_ops.MEL_PROCS
+
+# parity coverage batch 17: nCloth / nComponent texture and per-vertex maps, Convert Texture to Vertex Map, Tearable
+# Surface attributes, PSD networks, reference proxies (cmds_cov17_ops.py)
+from . import cmds_cov17_ops as _cov17_ops  # noqa: E402
+_cov17_ops._extend_shim()
+globals().update({_n: getattr(_cov17_ops, _n) for _n in _cov17_ops.__all__})
+__all__ += [_n for _n in _cov17_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _cov17_ops.MEL_PROCS
+
+
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""
     @functools.wraps(fn)

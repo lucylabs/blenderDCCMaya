@@ -824,6 +824,19 @@ def _shrink_wrap(context, v):
     return items[0][0]
 
 
+def _warp_axis(ob, curve):
+    """Curve Warp's Alignment Auto: the mesh runs along the curve on its longest object-space extent, its low end at
+    the curve's start; the Curve modifier deforms in the curve's space, so that axis is given as the curve-space
+    axis it points along (negative when it points backwards; parity 1704, 2642)."""
+    if ob.type != 'MESH' or not ob.data.vertices:
+        return 'POS_X'
+    ext = [max(v.co[i] for v in ob.data.vertices) - min(v.co[i] for v in ob.data.vertices) for i in range(3)]
+    local = max(range(3), key=lambda i: ext[i] - 1e-9 * i)
+    d = (curve.matrix_world.inverted() @ ob.matrix_world).to_3x3().col[local]
+    axis = max(range(3), key=lambda i: abs(d[i]) - 1e-9 * i)
+    return ('NEG_' if d[axis] < 0 else 'POS_') + "XYZ"[axis]
+
+
 def _curve_warp(context, v):
     items, drv = _driver(context)
     if drv is None or drv.type != 'CURVE' or not items:
@@ -832,6 +845,9 @@ def _curve_warp(context, v):
     for ob, idx in items:
         md = _add(ob, name, 'CURVE', idx)
         md.object = drv
+        md.deform_axis = _warp_axis(ob, drv)
+    if getattr(drv.data, "use_deform_bounds", True) is False:
+        drv.data.use_deform_bounds = True      # Maya's Keep Length: the mesh's low end at the curve's start
     _select_only(context, [ob for ob, _i in items], items[0][0])           # Maya: pCubeShape1
     return items[0][0]
 
