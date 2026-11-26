@@ -1,0 +1,61 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "holdMatrix1"
+ ],
+ "selection_objects": [
+  "holdMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1825_hs_holdmatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Hold Matrix (shadingNode -asUtility holdMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Hold Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "inMatrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "holdMatrix1",
+  "out_type": "holdMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

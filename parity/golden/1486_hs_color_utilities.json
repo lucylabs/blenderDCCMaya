@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "colorMath1"
+ ],
+ "selection_objects": [
+  "colorMath1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1486_hs_color_utilities",
+ "description": "Hypershade > Create > Color Utilities: channels, colorComposite, colorConstant, colorCorrect, colorMath (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Channels",
+   "Hypershade/Create/Color Utilities/Color Composite",
+   "Hypershade/Create/Color Utilities/Color Constant",
+   "Hypershade/Create/Color Utilities/Color Correct",
+   "Hypershade/Create/Color Utilities/Color Math"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_nodes": {
+   "channels": [
+    "channels1",
+    "channels"
+   ],
+   "colorComposite": [
+    "colorComposite1",
+    "colorComposite"
+   ],
+   "colorConstant": [
+    "colorConstant1",
+    "colorConstant"
+   ],
+   "colorCorrect": [
+    "colorCorrect1",
+    "colorCorrect"
+   ],
+   "colorMath": [
+    "colorMath1",
+    "colorMath"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

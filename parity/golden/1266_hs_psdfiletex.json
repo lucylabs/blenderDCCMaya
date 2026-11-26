@@ -1,0 +1,49 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "psdFileTex1"
+ ],
+ "selection_objects": [
+  "psdFileTex1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1266_hs_psdfiletex",
+ "description": "Hypershade > Create > 2D Textures > PSD File (shadingNode -asTexture psdFileTex): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/2D Textures/PSD File"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "colorGain": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "filterType": 3
+  },
+  "out_name": "psdFileTex1",
+  "out_type": "psdFileTex"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,87 @@
+{
+ "transforms": {
+  "ctrl": {
+   "path": "|ctrl",
+   "parent": null,
+   "type": "transform",
+   "shape": "ctrlShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ctrl"
+ ],
+ "selection_objects": [
+  "ctrl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1151_ct_tag_controller",
+ "description": "Control > Tag As Controller (controller) on a curve control.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Control/Tag As Controller"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_all": null,
+  "out_is": null
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

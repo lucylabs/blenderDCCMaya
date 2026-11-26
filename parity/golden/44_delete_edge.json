@@ -1,0 +1,194 @@
+{
+ "transforms": {
+  "pPlane1": {
+   "path": "|pPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pPlaneShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pPlaneShape1": {
+   "transform": "pPlane1",
+   "vertices": 4,
+   "edges": 4,
+   "faces": 1,
+   "points": [
+    [
+     -0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     3,
+     2,
+     0,
+     1
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 4,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pPlaneShape1": [
+   [
+    "polyDelEdge1",
+    "polyDelEdge"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pPlane1"
+ ],
+ "selection_objects": [
+  "pPlane1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "44_delete_edge",
+ "description": "Delete Edge/Vertex on the middle edge of a 2x1 plane (polyDelEdge -cv 1): one quad left.",
+ "parity": {
+  "issues": [],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:26:01",
+ "outputs": {
+  "out_node": [
+   "polyDelEdge1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

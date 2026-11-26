@@ -1,0 +1,125 @@
+{
+ "transforms": {
+  "bz": {
+   "path": "|bz",
+   "parent": null,
+   "type": "transform",
+   "shape": "bezierShape1",
+   "shape_type": "bezierCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "bz.cv[3]"
+ ],
+ "selection_objects": [
+  "bz"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1020_cv_bezier_smooth_tangents",
+ "description": "Curves > Bezier Curves > Tangent Options > Smooth Anchor Tangents (bezierAnchorState -smooth).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Curves/Bezier Curves/Tangent Options/Smooth Anchor Tangents"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_cvs": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    2.0,
+    0.0
+   ],
+   [
+    0.7639320225002102,
+    2.23606797749979,
+    0.0
+   ],
+   [
+    3.0,
+    0.0,
+    0.0
+   ],
+   [
+    4.0,
+    -1.0,
+    0.0
+   ],
+   [
+    5.0,
+    -2.0,
+    0.0
+   ],
+   [
+    6.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

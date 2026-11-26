@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "rotateVectorDL1"
+ ],
+ "selection_objects": [
+  "rotateVectorDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1483_hs_mathdl_transformation",
+ "description": "Hypershade > Create > Math Linear Utilities > Transformation: crossProductDL, dotProductDL, lengthDL, normalizeDL, rotateVectorDL (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Transformation/Cross Product Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Transformation/Dot Product Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Transformation/Length Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Transformation/Normalize Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Transformation/Rotate Vector Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "crossProductDL": [
+    "crossProductDL1",
+    "crossProductDL"
+   ],
+   "dotProductDL": [
+    "dotProductDL1",
+    "dotProductDL"
+   ],
+   "lengthDL": [
+    "lengthDL1",
+    "lengthDL"
+   ],
+   "normalizeDL": [
+    "normalizeDL1",
+    "normalizeDL"
+   ],
+   "rotateVectorDL": [
+    "rotateVectorDL1",
+    "rotateVectorDL"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

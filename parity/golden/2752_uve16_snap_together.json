@@ -1,0 +1,284 @@
+{
+ "transforms": {
+  "pl": {
+   "path": "|pl",
+   "parent": null,
+   "type": "transform",
+   "shape": "plShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "plShape": {
+   "transform": "pl",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 6,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "plShape": [
+   [
+    "polyMapCut1",
+    "polyMapCut"
+   ],
+   [
+    "polyPlanarProj1",
+    "polyPlanarProj"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pl.map[0:1]",
+  "pl.map[3:4]"
+ ],
+ "selection_objects": [
+  "pl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2752_uve16_snap_together",
+ "description": "UV Editor > Modify > Snap Together (UVSnapTogether, default options): two UVs of one shell, then two of the other.",
+ "parity": {
+  "tol": {
+   "uv": 0.001,
+   "out": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "UV Editor/Modify/Snap Together"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:36",
+ "outputs": {
+  "out_uv": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.5,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

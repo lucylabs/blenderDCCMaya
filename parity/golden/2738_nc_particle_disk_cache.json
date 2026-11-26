@@ -1,0 +1,185 @@
+{
+ "transforms": {
+  "emitter1": {
+   "path": "|emitter1",
+   "parent": null,
+   "type": "pointEmitter",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nParticle1": {
+   "path": "|nParticle1",
+   "parent": null,
+   "type": "transform",
+   "shape": "nParticleShape1",
+   "shape_type": "nParticle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nucleus1": {
+   "path": "|nucleus1",
+   "parent": null,
+   "type": "nucleus",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "emitter1"
+ ],
+ "selection_objects": [
+  "emitter1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2738_nc_particle_disk_cache",
+ "description": "nCache > Create Particle Disk Cache (CreateParticleDiskCache, default options) of a particle emitter.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nCache/Create Particle Disk Cache"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:35",
+ "outputs": {
+  "out_dg": [
+   "dynGlobals1"
+  ],
+  "out_pdc": "dynGlobals1"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

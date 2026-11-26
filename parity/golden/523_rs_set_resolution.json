@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "523_rs_set_resolution",
+ "description": "Render Settings: setAttr defaultResolution width 1920 / height 1080 (setAttr only: deviceAspectRatio is not\nrecomputed); camera filmFit unaffected.",
+ "parity": {
+  "issues": [
+   101,
+   345,
+   533
+  ],
+  "tol": {
+   "out": 1e-05
+  }
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_dar": 1.7777777910232544,
+  "out_res": [
+   1920,
+   1080,
+   1.7777776718139648
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

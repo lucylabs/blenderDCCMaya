@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "uvChooser1"
+ ],
+ "selection_objects": [
+  "uvChooser1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1489_hs_uv_chooser",
+ "description": "Hypershade > Create > General Utilities: uvChooser (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/Uv Chooser"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_nodes": {
+   "uvChooser": [
+    "uvChooser1",
+    "uvChooser"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

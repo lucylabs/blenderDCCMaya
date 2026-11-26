@@ -1,0 +1,106 @@
+{
+ "transforms": {
+  "camera1": {
+   "path": "|camera1",
+   "parent": null,
+   "type": "transform",
+   "shape": "cameraShape1",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "camera1"
+ ],
+ "selection_objects": [
+  "camera1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1493_hs_create_camera",
+ "description": "Hypershade > Create > Camera (Create > Cameras > Camera): a default camera.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Camera"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_cam": [
+   "camera1",
+   "cameraShape1"
+  ],
+  "out_fl": 35.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

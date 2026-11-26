@@ -1,0 +1,133 @@
+{
+ "transforms": {
+  "a": {
+   "path": "|a",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "b": {
+   "path": "|b",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "b"
+ ],
+ "selection_objects": [
+  "b"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1017_cv_intersect",
+ "description": "Curves > Intersect (curveIntersect) of two crossing curves: parameters.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Curves/Intersect"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_res": "0.25 0.5 "
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "marble1"
+ ],
+ "selection_objects": [
+  "marble1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1271_hs_marble",
+ "description": "Hypershade > Create > 3D Textures > Marble (shadingNode -asTexture marble): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Marble"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "fillerColor": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "veinColor": [
+    [
+     0.2980000078678131,
+     0.0,
+     0.0
+    ]
+   ],
+   "veinWidth": 0.10000000149011612
+  },
+  "out_name": "marble1",
+  "out_type": "marble"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

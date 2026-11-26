@@ -1,0 +1,103 @@
+{
+ "transforms": {
+  "shotCam1": {
+   "path": "|shotCam1",
+   "parent": null,
+   "type": "transform",
+   "shape": "shotCamShape1",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "shotCam1"
+ ],
+ "selection_objects": [
+  "shotCam1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1170_rs_renderable_camera",
+ "description": "Render Settings: renderable camera switched from persp to a new camera.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Render/Render Settings..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_r": [
+   true,
+   false
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

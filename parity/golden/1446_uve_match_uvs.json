@@ -1,0 +1,254 @@
+{
+ "transforms": {
+  "box": {
+   "path": "|box",
+   "parent": null,
+   "type": "transform",
+   "shape": "boxShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "boxShape": {
+   "transform": "box",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 6,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.003000020980835,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.003000020980835,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "boxShape": [
+   [
+    "polyTweakUV1",
+    "polyTweakUV"
+   ],
+   [
+    "polyMapCut1",
+    "polyMapCut"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "box.map[0:5]"
+ ],
+ "selection_objects": [
+  "box"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1446_uve_match_uvs",
+ "description": "UV Editor > Modify > Match UVs (MatchUVs, default tolerance) on two near UVs of a cut plane.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "UV Editor/Modify/Match UVs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_n": 6,
+  "out_shells": 1
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

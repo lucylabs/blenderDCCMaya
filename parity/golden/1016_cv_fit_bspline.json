@@ -1,0 +1,239 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fitBsplineCurve1": {
+   "path": "|fitBsplineCurve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fitBsplineCurveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     -1.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "fitBsplineCurveShape1": {
+   "transform": "fitBsplineCurve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    7
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.6982503567738306,
+     1.1378581622109445,
+     0.0
+    ],
+    [
+     2.286598762188383,
+     3.726206567625497,
+     0.0
+    ],
+    [
+     3.9999999999999996,
+     -3.6485292703891776,
+     0.0
+    ],
+    [
+     5.713401237811619,
+     3.7262065676254976,
+     0.0
+    ],
+    [
+     7.30174964322617,
+     1.1378581622109447,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "fitBsplineCurve1"
+ ],
+ "selection_objects": [
+  "fitBsplineCurve1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1016_cv_fit_bspline",
+ "description": "Curves > Fit B-spline (fitBspline, tolerance 0.01) on a linear curve.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Curves/Fit B-spline"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_res": [
+   "fitBsplineCurve1",
+   "fitBspline1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

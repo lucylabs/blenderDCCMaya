@@ -1,0 +1,32 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "764_ut_playback_by",
+ "description": "playbackOptions -by 2, then -by 0.5: Playback By queried back.",
+ "parity": {
+  "issues": [],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T19:18:52",
+ "outputs": {
+  "out_by05": 0.5,
+  "out_by2": 2.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

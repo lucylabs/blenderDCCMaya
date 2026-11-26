@@ -1,0 +1,130 @@
+{
+ "transforms": {
+  "bez": {
+   "path": "|bez",
+   "parent": null,
+   "type": "transform",
+   "shape": "bezierShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "bezierShape1": {
+   "transform": "bez",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     3.0,
+     0.0
+    ],
+    [
+     4.0,
+     3.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "bez"
+ ],
+ "selection_objects": [
+  "bez"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "641_nc_bezier",
+ "description": "Bezier curve (curve -bezier, one segment) then bezierCurveToNurbs: shape type and CVs.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:36:38",
+ "outputs": {
+  "out_spans": 1,
+  "out_type": "bezierCurve",
+  "out_type2": "nurbsCurve"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

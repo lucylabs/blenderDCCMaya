@@ -1,0 +1,37 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1955_sk_ik_handle_snap",
+ "description": "Skeleton > Enable IK Handle Snap (ToggleIKHandleSnap: ikSystem -snap) toggled off, then on again.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Skeleton/Enable IK Handle Snap"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:02",
+ "outputs": {
+  "out_off": false,
+  "out_on": true
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

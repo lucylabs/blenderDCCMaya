@@ -1,0 +1,87 @@
+{
+ "transforms": {
+  "place3dTexture1": {
+   "path": "|place3dTexture1",
+   "parent": null,
+   "type": "place3dTexture",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "place3dTexture1"
+ ],
+ "selection_objects": [
+  "place3dTexture1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1315_hs_place3d",
+ "description": "Hypershade > Create > General Utilities > 3d Placement (shadingNode -asUtility place3dTexture): a transform node.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/3d Placement"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_name": "place3dTexture1",
+  "out_type": "place3dTexture"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

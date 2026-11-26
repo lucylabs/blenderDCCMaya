@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ocean1"
+ ],
+ "selection_objects": [
+  "ocean1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1853_hs_ocean",
+ "description": "Hypershade > Create > 2D Textures > Ocean (shadingNode -asTexture ocean): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/2D Textures/Ocean"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "time": 0.0,
+   "scale": 10.0,
+   "alphaGain": 1.0
+  },
+  "out_name": "ocean1",
+  "out_type": "ocean"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

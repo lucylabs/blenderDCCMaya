@@ -1,0 +1,170 @@
+{
+ "transforms": {
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8660254037844387,
+    0.49999999999999994,
+    0.0,
+    0.0,
+    -0.49999999999999994,
+    0.8660254037844387,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     -0.0,
+     29.999999999999996
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8660254037844387,
+    0.49999999999999994,
+    0.0,
+    0.0,
+    -0.49999999999999994,
+    0.8660254037844387,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.4999999999999998,
+    2.598076211353316,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -1.4999999999999998,
+    2.598076211353316,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     -1.4999999999999998,
+     2.598076211353316,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "j2"
+ ],
+ "selection_objects": [
+  "j2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1541_ov_freeze_joint_rotate",
+ "description": "Modify > Freeze Transformations, Rotate (makeIdentity -apply 1 -r 1) on a rotated joint (into joint orient).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Modify/Freeze Transformations"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_jo": [
+   0.0,
+   -0.0,
+   29.999999999999996
+  ],
+  "out_r": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

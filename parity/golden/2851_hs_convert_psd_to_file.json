@@ -1,0 +1,58 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "file1"
+ ],
+ "selection_objects": [
+  "file1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2851_hs_convert_psd_to_file",
+ "description": "Hypershade > Edit > Convert PSD to File Texture (HypershadeConvertPSDToFileTexture) of a selected psdFileTex: a file texture of the Composite layer set in the images rule (Maya writes IFF, the kit PNG: the image name is compared).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Edit/Convert PSD to File Texture"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T12:04:59",
+ "outputs": {
+  "out_col": [
+   "file1.outColor"
+  ],
+  "out_img": [
+   "layers2",
+   "layers2_Composite"
+  ],
+  "out_ls": [
+   "Composite"
+  ],
+  "out_sel": [
+   "file1"
+  ],
+  "out_tex": [
+   [
+    "file1",
+    "file"
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

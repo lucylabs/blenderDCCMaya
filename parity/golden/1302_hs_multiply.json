@@ -1,0 +1,39 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "multiply1"
+ ],
+ "selection_objects": [
+  "multiply1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1302_hs_multiply",
+ "description": "Hypershade > Create > Math Utilities > Operation > Multiply (shadingNode -asUtility multiply): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Multiply"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_name": "multiply1",
+  "out_type": "multiply"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

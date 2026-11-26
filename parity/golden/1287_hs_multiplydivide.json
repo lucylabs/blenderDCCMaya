@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "multiplyDivide1"
+ ],
+ "selection_objects": [
+  "multiplyDivide1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1287_hs_multiplydivide",
+ "description": "Hypershade > Create > Math Utilities > Operation > Multiply Divide (shadingNode -asUtility multiplyDivide): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Multiply Divide"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "operation": 1,
+   "input1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "input2": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "out_name": "multiplyDivide1",
+  "out_type": "multiplyDivide"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

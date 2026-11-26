@@ -1,0 +1,68 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "place2dTexture1"
+ ],
+ "selection_objects": [
+  "place2dTexture1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "502_ht_place2d_connect_file",
+ "description": "Hypershade: file texture + place2dTexture wired like Create > File (coverage, translateFrame, ..., uv / uvFilterSize);\nlistConnections results, repeatUV edit.",
+ "parity": {
+  "issues": [
+   25,
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_connected": true,
+  "out_dst": [
+   "defaultRenderUtilityList1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1",
+   "file1"
+  ],
+  "out_repeat": [
+   [
+    4.0,
+    2.0
+   ]
+  ],
+  "out_src": [
+   "place2dTexture1.outUV"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

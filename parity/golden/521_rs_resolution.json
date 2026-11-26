@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "521_rs_resolution",
+ "description": "Render Settings defaults on a new scene: defaultResolution width / height / deviceAspectRatio / pixelAspect /\nlockDeviceAspectRatio / dotsPerInch.",
+ "parity": {
+  "issues": [
+   101,
+   345
+  ],
+  "tol": {
+   "out": 1e-05
+  }
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_res": {
+   "width": 960,
+   "height": 540,
+   "deviceAspectRatio": 1.7777776718139648,
+   "pixelAspect": 1.0,
+   "lockDeviceAspectRatio": false,
+   "dotsPerInch": 72.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

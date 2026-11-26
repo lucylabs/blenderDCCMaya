@@ -1,0 +1,130 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    5
+   ],
+   "form": [
+    "periodic"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     -0.30499999999998756,
+     -0.4750000000000024,
+     0.0
+    ],
+    [
+     1.9500000000000122,
+     3.0999999999999988,
+     0.0
+    ],
+    [
+     3.9999999999999964,
+     -1.0000000000000009,
+     0.0
+    ],
+    [
+     6.049999999999998,
+     2.0750000000000064,
+     0.0
+    ],
+    [
+     8.304999999999998,
+     -0.3174999999999961,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "637_nc_close",
+ "description": "Curves > Open/Close (closeCurve -ps 1, menu: preserve shape) of an open 5-CV curve: periodic.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_form": 2,
+  "out_spans": 5
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

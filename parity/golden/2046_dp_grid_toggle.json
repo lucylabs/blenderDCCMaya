@@ -1,0 +1,37 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2046_dp_grid_toggle",
+ "description": "Display > Grid (grid -toggle 0, then 1): the grid visibility.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Grid"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:28",
+ "outputs": {
+  "out_off": false,
+  "out_on": true
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

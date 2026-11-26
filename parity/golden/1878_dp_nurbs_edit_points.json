@@ -1,0 +1,93 @@
+{
+ "transforms": {
+  "ball": {
+   "path": "|ball",
+   "parent": null,
+   "type": "transform",
+   "shape": "ballShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ball"
+ ],
+ "selection_objects": [
+  "ball"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1878_dp_nurbs_edit_points",
+ "description": "Display > NURBS > Edit Points (ToggleEditPoints) on a selected NURBS sphere, twice.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/NURBS/Edit Points"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_off": [
+   false
+  ],
+  "out_on": [
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

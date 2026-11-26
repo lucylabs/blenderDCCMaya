@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "volumeNoise1"
+ ],
+ "selection_objects": [
+  "volumeNoise1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1275_hs_volumenoise",
+ "description": "Hypershade > Create > 3D Textures > Volume Noise (shadingNode -asTexture volumeNoise): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Volume Noise"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "threshold": 0.0,
+   "amplitude": 1.0,
+   "frequencyRatio": 2.0
+  },
+  "out_name": "volumeNoise1",
+  "out_type": "volumeNoise"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

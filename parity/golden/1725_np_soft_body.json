@@ -1,0 +1,399 @@
+{
+ "transforms": {
+  "p": {
+   "path": "|p",
+   "parent": null,
+   "type": "transform",
+   "shape": "pShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pParticle": {
+   "path": "|p|pParticle",
+   "parent": "p",
+   "type": "transform",
+   "shape": "pParticleShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pShape": {
+   "transform": "p",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -0.5,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0
+    ],
+    [
+     -0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ],
+   [
+    "time1",
+    "time"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "p"
+ ],
+ "selection_objects": [
+  "p"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1725_np_soft_body",
+ "description": "nParticles > Soft Body (soft -convert, the menu's default: make soft) of a plane.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nParticles/Soft Body"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:30",
+ "outputs": {
+  "out_kids": [
+   "pParticle",
+   "pShape"
+  ],
+  "out_s": [
+   "pParticle"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

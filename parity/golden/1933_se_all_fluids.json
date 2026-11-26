@@ -1,0 +1,90 @@
+{
+ "transforms": {
+  "fluid1": {
+   "path": "|fluid1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluid1"
+ ],
+ "selection_objects": [
+  "fluid1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1933_se_all_fluids",
+ "description": "Select > All by Type > Fluids (SelectAllFluids) after a 3D fluid container.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Select/All by Type/Fluids"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:01",
+ "outputs": {
+  "out_sel": [
+   "fluid1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

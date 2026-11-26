@@ -1,0 +1,1143 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "loftedSurface1": {
+   "path": "|loftedSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "loftedSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "snapshot1Group": {
+   "path": "|snapshot1Group",
+   "parent": null,
+   "type": "geometryVarGroup",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_1": {
+   "path": "|snapshot1Group|transform1_1",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_2": {
+   "path": "|snapshot1Group|transform1_2",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_3": {
+   "path": "|snapshot1Group|transform1_3",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape3",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_4": {
+   "path": "|snapshot1Group|transform1_4",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape4",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_5": {
+   "path": "|snapshot1Group|transform1_5",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape5",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_6": {
+   "path": "|snapshot1Group|transform1_6",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape6",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_7": {
+   "path": "|snapshot1Group|transform1_7",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape7",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_8": {
+   "path": "|snapshot1Group|transform1_8",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape8",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_9": {
+   "path": "|snapshot1Group|transform1_9",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape9",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1_10": {
+   "path": "|snapshot1Group|transform1_10",
+   "parent": "snapshot1Group",
+   "type": "transform",
+   "shape": "transform1_Shape10",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {
+  "crv.translateY": {
+   "times": [
+    1.0,
+    10.0
+   ],
+   "values": [
+    0.0,
+    5.0
+   ],
+   "samples": {
+    "1": 0.0,
+    "2": 0.1714677640603566,
+    "3": 0.6310013717421126,
+    "4": 1.296296296296296,
+    "5": 2.0850480109739373,
+    "6": 2.9149519890260627,
+    "7": 3.703703703703703,
+    "8": 4.368998628257886,
+    "9": 4.828532235939641,
+    "10": 5.0
+   },
+   "tangents_in": [
+    "auto",
+    "auto"
+   ],
+   "tangents_out": [
+    "auto",
+    "auto"
+   ]
+  }
+ },
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "loftedSurfaceShape1": {
+   "transform": "loftedSurface1",
+   "type": "nurbsSurface",
+   "degree": [
+    3,
+    1
+   ],
+   "spans": [
+    9,
+    1
+   ],
+   "form": [
+    "open",
+    "open"
+   ],
+   "cv_counts": [
+    12,
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0571559213534522,
+     0.0
+    ],
+    [
+     1.0,
+     0.0571559213534522,
+     0.0
+    ],
+    [
+     0.0,
+     0.09692781530657127,
+     0.0
+    ],
+    [
+     1.0,
+     0.09692781530657127,
+     0.0
+    ],
+    [
+     0.0,
+     0.603825348758962,
+     0.0
+    ],
+    [
+     1.0,
+     0.603825348758962,
+     0.0
+    ],
+    [
+     0.0,
+     1.2737790201102563,
+     0.0
+    ],
+    [
+     1.0,
+     1.2737790201102563,
+     0.0
+    ],
+    [
+     0.0,
+     2.078836348577789,
+     0.0
+    ],
+    [
+     1.0,
+     2.078836348577789,
+     0.0
+    ],
+    [
+     0.0,
+     2.9211636514222112,
+     0.0
+    ],
+    [
+     1.0,
+     2.9211636514222112,
+     0.0
+    ],
+    [
+     0.0,
+     3.726220979889743,
+     0.0
+    ],
+    [
+     1.0000000000000002,
+     3.726220979889743,
+     0.0
+    ],
+    [
+     0.0,
+     4.3961746512410365,
+     0.0
+    ],
+    [
+     1.0,
+     4.3961746512410365,
+     0.0
+    ],
+    [
+     0.0,
+     4.903072184693427,
+     0.0
+    ],
+    [
+     1.0000000000000002,
+     4.903072184693427,
+     0.0
+    ],
+    [
+     0.0,
+     4.942844078646547,
+     0.0
+    ],
+    [
+     1.0,
+     4.942844078646547,
+     0.0
+    ],
+    [
+     0.0,
+     5.0,
+     0.0
+    ],
+    [
+     1.0,
+     5.0,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape1": {
+   "transform": "transform1_1",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape2": {
+   "transform": "transform1_2",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.1714677640603566,
+     0.0
+    ],
+    [
+     1.0,
+     0.1714677640603566,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape3": {
+   "transform": "transform1_3",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.6310013717421126,
+     0.0
+    ],
+    [
+     1.0,
+     0.6310013717421126,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape4": {
+   "transform": "transform1_4",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     1.296296296296296,
+     0.0
+    ],
+    [
+     1.0,
+     1.296296296296296,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape5": {
+   "transform": "transform1_5",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     2.0850480109739373,
+     0.0
+    ],
+    [
+     1.0,
+     2.0850480109739373,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape6": {
+   "transform": "transform1_6",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     2.9149519890260627,
+     0.0
+    ],
+    [
+     1.0,
+     2.9149519890260627,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape7": {
+   "transform": "transform1_7",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     3.703703703703703,
+     0.0
+    ],
+    [
+     1.0,
+     3.703703703703703,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape8": {
+   "transform": "transform1_8",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     4.368998628257886,
+     0.0
+    ],
+    [
+     1.0,
+     4.368998628257886,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape9": {
+   "transform": "transform1_9",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     4.828532235939641,
+     0.0
+    ],
+    [
+     1.0,
+     4.828532235939641,
+     0.0
+    ]
+   ]
+  },
+  "transform1_Shape10": {
+   "transform": "transform1_10",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     5.0,
+     0.0
+    ],
+    [
+     1.0,
+     5.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "loftedSurface1"
+ ],
+ "selection_objects": [
+  "loftedSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1956_vi_animated_sweep",
+ "description": "Visualize > Create Animated Sweep (AnimationSweep: performAnimSweep, defaults) of a keyed curve.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Visualize/Create Animated Sweep"
+  ],
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:02",
+ "outputs": {
+  "out_sel": [
+   "loftedSurface1"
+  ],
+  "out_srf": [
+   "loftedSurfaceShape1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+reference/maya-workflow-kit-for-blender/
+parity/out/
+parity/out_*/
+*.blend1

@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "envFog1"
+ ],
+ "selection_objects": [
+  "envFog1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1490_hs_env_fog",
+ "description": "Hypershade > Create > Volumetric Materials: envFog (shadingNode -asShader), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Volumetric Materials/Env Fog"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_nodes": {
+   "envFog": [
+    "envFog1",
+    "envFog"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

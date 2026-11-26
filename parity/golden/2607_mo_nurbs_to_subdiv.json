@@ -1,0 +1,93 @@
+{
+ "transforms": {
+  "nurbsToSubd1": {
+   "path": "|nurbsToSubd1",
+   "parent": null,
+   "type": "transform",
+   "shape": "nurbsToSubdShape1",
+   "shape_type": "subdiv",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "nurbsToSubdShape1"
+ ],
+ "selection_objects": [
+  "nurbsToSubd1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2607_mo_nurbs_to_subdiv",
+ "description": "Modify > Convert > NURBS to Subdiv (CreateSubdivSurface, default options) of a NURBS sphere.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Modify/Convert/NURBS to Subdiv"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:47:56",
+ "outputs": {
+  "out_sd": [
+   "nurbsToSubdShape1"
+  ],
+  "out_t": [
+   "nurbsToSubd1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

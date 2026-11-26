@@ -1,0 +1,206 @@
+<title>Maya Kit Issue Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a working ledger. Summary strip, filter rail, then dense rows that open to show Maya vs kit side by side. */
+:root {
+  --bg: #f3f4f2;
+  --panel: #ffffff;
+  --fg: #1d2321;
+  --muted: #5f6a66;
+  --line: #d9ddd9;
+  --accent: #2f7d6d;          /* channel-box teal */
+  --accent-soft: #dcefe9;
+  --st-open: #b4441f;
+  --st-partial: #b07a12;
+  --st-wont: #6b5aa6;
+  --st-unclear: #6b7470;
+  --st-fixed: #2f7d4a;
+  --chip: #eceeeb;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161a19; --panel: #1e2321; --fg: #e5e9e7; --muted: #9aa5a1; --line: #303836;
+  --accent: #5cbfa9; --accent-soft: #1f3a34; --st-open: #ef7a52; --st-partial: #e0aa3e;
+  --st-wont: #a597dd; --st-unclear: #9aa5a1; --st-fixed: #63c483; --chip: #262c2a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161a19; --panel: #1e2321; --fg: #e5e9e7; --muted: #9aa5a1; --line: #303836;
+  --accent: #5cbfa9; --accent-soft: #1f3a34; --st-open: #ef7a52; --st-partial: #e0aa3e;
+  --st-wont: #a597dd; --st-unclear: #9aa5a1; --st-fixed: #63c483; --chip: #262c2a; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5 }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px }
+header h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; margin: 0; text-wrap: balance; letter-spacing: -0.01em }
+header p { margin: 6px 0 0; color: var(--muted); max-width: 70ch }
+header a { color: var(--accent) }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 2px; cursor: pointer; text-align: left; font: inherit; color: inherit }
+.stat:hover { border-color: var(--accent) }
+.stat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.stat[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft) }
+.stat b { font-family: var(--font-display); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums }
+.stat span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px }
+.dot { width: 8px; height: 8px; border-radius: 50% }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em; min-width: 0 }
+.filters select, .filters input { font: inherit; font-size: 14px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; text-transform: none; letter-spacing: 0 }
+.filters input[type="search"] { width: min(280px, 100%) }
+.filters .check { flex-direction: row; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--fg); padding-bottom: 7px }
+.filters button { font: inherit; background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 4px; padding: 6px 10px; cursor: pointer }
+.filters button:hover { border-color: var(--accent) }
+.count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; padding-bottom: 7px }
+
+.list { display: flex; flex-direction: column; gap: 6px }
+.row { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; border-left: 4px solid var(--st-c, var(--line)) }
+.row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: baseline; padding: 10px 14px }
+.row summary::-webkit-details-marker { display: none }
+.row summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.num { font-family: var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums }
+.title { min-width: 0; font-weight: 500 }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end }
+.tag { font-size: 11px; padding: 2px 7px; border-radius: 3px; background: var(--chip); color: var(--muted); white-space: nowrap; font-family: var(--font-mono) }
+.tag.st { color: var(--st-c); background: transparent; border: 1px solid var(--st-c) }
+.tag.cpp { color: var(--st-wont); border: 1px solid var(--st-wont); background: transparent }
+.body { padding: 0 14px 14px 90px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.body h4 { margin: 0 0 3px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); font-weight: 600 }
+.body p { margin: 0; min-width: 0 }
+.body .full { grid-column: 1 / -1; display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; color: var(--muted) }
+.body .full a { color: var(--accent) }
+.empty { padding: 40px; text-align: center; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 6px }
+@media (max-width: 640px) {
+  .row summary { grid-template-columns: 52px 1fr; }
+  .tags { grid-column: 1 / -1; justify-content: start }
+  .body { padding-left: 14px; grid-template-columns: 1fr }
+}
+@media (prefers-reduced-motion: no-preference) { .stat, .filters button { transition: border-color .15s, background .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Maya Workflow Kit: every reported issue</h1>
+    <p>All 444 issues of <a href="https://github.com/5hyuns/maya-workflow-kit-for-blender/issues" target="_blank" rel="noopener">5hyuns/maya-workflow-kit-for-blender</a> (#1 to #535), read one by one on 24 Nov 2026 and sorted by status, area and kind. Open a row to see what real Maya does next to what the kit does. About 30 early issues were closed without a note on the fix; their notes say "presumed fixed".</p>
+  </header>
+
+  <section class="summary" id="summary" aria-label="Totals by status"></section>
+
+  <section class="filters" aria-label="Filters">
+    <label for="f-q">Search<input id="f-q" type="search" placeholder="bevel, pivot, #532…"></label>
+    <label for="f-status">Status<select id="f-status"></select></label>
+    <label for="f-area">Area<select id="f-area"></select></label>
+    <label for="f-kind">Kind<select id="f-kind"></select></label>
+    <label class="check" for="f-cpp"><input id="f-cpp" type="checkbox"> Needs Blender C++</label>
+    <label class="check" for="f-rel"><input id="f-rel" type="checkbox"> Hide housekeeping</label>
+    <button id="f-reset" type="button">Reset</button>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="list" id="list" aria-live="polite">
+    <div class="empty">Loading the 444 issues…</div>
+  </section>
+</div>
+
+<script>
+const STATUS = [
+  ["gaps", "Still a gap", "var(--st-open)"],
+  ["open", "Open", "var(--st-open)"],
+  ["partially-fixed", "Partly fixed", "var(--st-partial)"],
+  ["wontfix-blender-limit", "Blender limit", "var(--st-wont)"],
+  ["wontfix-other", "Won't fix", "var(--st-wont)"],
+  ["unclear", "Unclear", "var(--st-unclear)"],
+  ["fixed", "Fixed", "var(--st-fixed)"],
+  ["duplicate", "Duplicate", "var(--st-unclear)"],
+];
+const GAP = new Set(["open", "partially-fixed", "wontfix-blender-limit", "wontfix-other", "unclear"]);
+const ORDER = {"open": 0, "partially-fixed": 1, "wontfix-blender-limit": 2, "wontfix-other": 3, "unclear": 4, "fixed": 5, "duplicate": 6};
+const label = Object.fromEntries(STATUS.map(s => [s[0], s[1]]));
+const color = Object.fromEntries(STATUS.map(s => [s[0], s[2]]));
+const $ = id => document.getElementById(id);
+let rows = [];
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+function opts(sel, values, allText) {
+  sel.innerHTML = `<option value="">${allText}</option>` + values.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+}
+function count(f) { return rows.filter(f).length; }
+
+function buildSummary() {
+  const tiles = [["gaps", "Still a gap", r => GAP.has(r.resolution)], ...STATUS.slice(1).map(([k, t]) => [k, t, r => r.resolution === k])]
+    .filter(([, , f]) => count(f) > 0);
+  $("summary").innerHTML = tiles.map(([k, t, f]) =>
+    `<button class="stat" type="button" data-status="${k}" aria-pressed="false"><b>${count(f)}</b><span><i class="dot" style="background:${color[k]}"></i>${t}</span></button>`).join("");
+  $("summary").querySelectorAll(".stat").forEach(b => b.addEventListener("click", () => {
+    $("f-status").value = $("f-status").value === b.dataset.status ? "" : b.dataset.status; render();
+  }));
+}
+
+function render() {
+  const q = $("f-q").value.trim().toLowerCase().replace(/^#/, "");
+  const st = $("f-status").value, area = $("f-area").value, kind = $("f-kind").value;
+  const cpp = $("f-cpp").checked, rel = $("f-rel").checked;
+  $("summary").querySelectorAll(".stat").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.status === st)));
+  const shown = rows.filter(r =>
+    (!st || (st === "gaps" ? GAP.has(r.resolution) : r.resolution === st)) &&
+    (!area || r.area === area) && (!kind || r.kind === kind) &&
+    (!cpp || r.needs_cpp || r.resolution === "wontfix-blender-limit") &&
+    (!rel || r.relevant_to_us !== "no") &&
+    (!q || String(r.n) === q || [r.title, r.maya_behaviour, r.kit_behaviour, r.resolution_note, r.area].join(" ").toLowerCase().includes(q))
+  ).sort((a, b) => (ORDER[a.resolution] - ORDER[b.resolution]) || a.area.localeCompare(b.area) || a.n - b.n);
+  $("count").textContent = `${shown.length} of ${rows.length} issues`;
+  if (!shown.length) { $("list").innerHTML = `<div class="empty">No issues match these filters. Press Reset to see all ${rows.length}.</div>`; return; }
+  $("list").innerHTML = shown.map(r => `
+    <details class="row" style="--st-c:${color[r.resolution]}">
+      <summary>
+        <span class="num">#${r.n}</span>
+        <span class="title">${esc(r.title)}</span>
+        <span class="tags">
+          <span class="tag st">${label[r.resolution] || esc(r.resolution)}</span>
+          <span class="tag">${esc(r.area)}</span>
+          <span class="tag">${esc(r.kind)}</span>
+          ${r.needs_cpp ? '<span class="tag cpp">C++</span>' : ""}
+        </span>
+      </summary>
+      <div class="body">
+        <div><h4>Real Maya</h4><p>${esc(r.maya_behaviour) || "<em>Not stated</em>"}</p></div>
+        <div><h4>The kit</h4><p>${esc(r.kit_behaviour) || "<em>Not stated</em>"}</p></div>
+        <div class="full">
+          <span><b>Note:</b> ${esc(r.resolution_note)}</span>
+          <span><b>For our fork:</b> ${{yes: "must have", check: "check against Maya", no: "housekeeping"}[r.relevant_to_us] || esc(r.relevant_to_us)}</span>
+          <span>GitHub: ${esc(r.state.toLowerCase())}</span>
+          <a href="https://github.com/5hyuns/maya-workflow-kit-for-blender/issues/${r.n}" target="_blank" rel="noopener">Open #${r.n} on GitHub</a>
+        </div>
+      </div>
+    </details>`).join("");
+}
+
+function remember() { try { localStorage.setItem("kitFilters", JSON.stringify({q: $("f-q").value, st: $("f-status").value, area: $("f-area").value, kind: $("f-kind").value, cpp: $("f-cpp").checked, rel: $("f-rel").checked})); } catch (e) {} }
+function restore() { try { const s = JSON.parse(localStorage.getItem("kitFilters") || "null"); if (!s) return false;
+  $("f-q").value = s.q || ""; $("f-status").value = s.st || ""; $("f-area").value = s.area || ""; $("f-kind").value = s.kind || ""; $("f-cpp").checked = !!s.cpp; $("f-rel").checked = !!s.rel; return true; } catch (e) { return false; } }
+
+fetch("issues.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  rows = data;
+  opts($("f-status"), STATUS.map(([k, t]) => [k, t]), "All statuses");
+  const areas = [...new Set(rows.map(r => r.area))].sort();
+  opts($("f-area"), areas.map(a => [a, `${a} (${count(r => r.area === a)})`]), "All areas");
+  const kinds = [...new Set(rows.map(r => r.kind))].sort();
+  opts($("f-kind"), kinds.map(k => [k, `${k} (${count(r => r.kind === k)})`]), "All kinds");
+  buildSummary();
+  if (!restore()) $("f-status").value = "gaps";
+  render();
+  ["f-q", "f-status", "f-area", "f-kind", "f-cpp", "f-rel"].forEach(id => $(id).addEventListener(id === "f-q" ? "input" : "change", () => { render(); remember(); }));
+  $("f-reset").addEventListener("click", () => { $("f-q").value = ""; $("f-status").value = ""; $("f-area").value = ""; $("f-kind").value = ""; $("f-cpp").checked = false; $("f-rel").checked = false; render(); remember(); });
+}).catch(err => {
+  $("list").innerHTML = `<div class="empty">The issue data did not load (${esc(err.message)}). Reload the page to try again.</div>`;
+});
+</script>

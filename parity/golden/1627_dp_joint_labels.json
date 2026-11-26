@@ -1,0 +1,227 @@
+{
+ "transforms": {
+  "ja": {
+   "path": "|ja",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "jb": {
+   "path": "|ja|jb",
+   "parent": "ja",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     2.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "jc": {
+   "path": "|ja|jb|jc",
+   "parent": "jb",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     4.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ja",
+  "jb"
+ ],
+ "selection_objects": [
+  "ja",
+  "jb"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1627_dp_joint_labels",
+ "description": "Display > Animation > Joint Labels (ToggleJointLabels: displayJointLabels 2) on two selected joints.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Animation/Joint Labels"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:28",
+ "outputs": {
+  "out_draw": [
+   true,
+   true,
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

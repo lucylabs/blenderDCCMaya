@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "angleBetweenDL1"
+ ],
+ "selection_objects": [
+  "angleBetweenDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1863_hs_anglebetweendl",
+ "description": "Hypershade > Create > Math Linear Utilities > Operation > Angle Between Double Linear (shadingNode -asUtility angleBetweenDL): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Operation/Angle Between Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "vector1": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "vector2": [
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "out_name": "angleBetweenDL1",
+  "out_type": "angleBetweenDL"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

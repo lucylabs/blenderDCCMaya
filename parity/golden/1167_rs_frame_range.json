@@ -1,0 +1,39 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1167_rs_frame_range",
+ "description": "Render Settings: animation on, frames 5-50 by 2 (defaultRenderGlobals).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Render/Render Settings..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_range": [
+   true,
+   5.0,
+   50.0,
+   2.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

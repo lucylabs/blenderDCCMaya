@@ -1,0 +1,95 @@
+{
+ "transforms": {
+  "j": {
+   "path": "|j",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1042_dp_joint_size",
+ "description": "Display > Animation > Joint Size (jointDisplayScale 2).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Display/Animation/Joint Size..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_scale": 2.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

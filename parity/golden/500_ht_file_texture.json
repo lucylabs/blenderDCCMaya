@@ -1,0 +1,70 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "file1"
+ ],
+ "selection_objects": [
+  "file1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "500_ht_file_texture",
+ "description": "Hypershade: Create > 2D Textures > File (shadingNode -asTexture -isColorManaged file); fileTextureName set; names,\ncolorSpace and other defaults.",
+ "parity": {
+  "issues": [
+   25,
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_defaults": {
+   "colorSpace": "sRGB Encoded Rec.709 (sRGB)",
+   "alphaGain": 1.0,
+   "alphaOffset": 0.0,
+   "colorGain": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "colorOffset": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "defaultColor": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "filterType": 3,
+   "alphaIsLuminance": false,
+   "uvTilingMode": 0,
+   "ignoreColorSpaceFileRules": false
+  },
+  "out_name": "file1",
+  "out_path": "/tmp/parity_missing_texture.png",
+  "out_type": "file"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

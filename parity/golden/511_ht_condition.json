@@ -1,0 +1,85 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "condition1"
+ ],
+ "selection_objects": [
+  "condition1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "511_ht_condition",
+ "description": "Utility condition: firstTerm 3 vs secondTerm 5 for operations 0-5 (==, !=, >, >=, <, <=); outColor true/false.",
+ "parity": {
+  "issues": [
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_defaults": [
+   0,
+   [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  ],
+  "out_res": [
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

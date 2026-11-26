@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "bulge1"
+ ],
+ "selection_objects": [
+  "bulge1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1850_hs_bulge",
+ "description": "Hypershade > Create > 2D Textures > Bulge (shadingNode -asTexture bulge): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/2D Textures/Bulge"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "uWidth": 0.10000000149011612,
+   "vWidth": 0.10000000149011612,
+   "alphaGain": 1.0
+  },
+  "out_name": "bulge1",
+  "out_type": "bulge"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

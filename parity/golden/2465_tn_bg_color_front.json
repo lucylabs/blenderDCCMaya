@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2465_tn_bg_color_front",
+ "description": "Toon > Set Camera Background Color > front (the camera's backgroundColor).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Toon/Set Camera Background Color/front"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_bg": [
+   [
+    0.20000000298023224,
+    0.4000000059604645,
+    0.6000000238418579
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,344 @@
+{
+ "transforms": {
+  "joint1": {
+   "path": "|joint1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "joint2": {
+   "path": "|joint1|joint2",
+   "parent": "joint1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    1.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    -1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    1.0,
+    -1.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "pPlane1": {
+   "path": "|pPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pPlaneShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pPlaneShape1": {
+   "transform": "pPlane1",
+   "vertices": 4,
+   "edges": 4,
+   "faces": 1,
+   "points": [
+    [
+     -1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.13793103396892548,
+     1.0
+    ],
+    [
+     -1.0,
+     0.5,
+     -1.0
+    ],
+    [
+     1.0,
+     0.5,
+     -1.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 4,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "skin": {
+    "influences": [
+     "joint1",
+     "joint2"
+    ],
+    "weights": [
+     {
+      "joint2": 1.0
+     },
+     {
+      "joint1": 0.8620689655172414,
+      "joint2": 0.13793103448275862
+     },
+     {
+      "joint1": 0.5,
+      "joint2": 0.5
+     },
+     {
+      "joint1": 0.5,
+      "joint2": 0.5
+     }
+    ]
+   }
+  }
+ },
+ "history": {
+  "pPlaneShape1": [
+   [
+    "skinCluster1",
+    "skinCluster"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "joint1"
+ ],
+ "selection_objects": [
+  "joint1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "116_skin_percent_set",
+ "description": "skinPercent -tv sets a vertex to 100% joint2 on a bound 1x1 plane; query and deformed points.",
+ "parity": {
+  "issues": [
+   20,
+   134
+  ],
+  "tol": {},
+  "dump": [
+   "skin"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:42:40",
+ "outputs": {
+  "out_w": [
+   0.0,
+   1.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

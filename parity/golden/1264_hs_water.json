@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "water1"
+ ],
+ "selection_objects": [
+  "water1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1264_hs_water",
+ "description": "Hypershade > Create > 2D Textures > Water (shadingNode -asTexture water): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/2D Textures/Water"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "numberOfWaves": 8,
+   "waveTime": 0.0
+  },
+  "out_name": "water1",
+  "out_type": "water"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,218 @@
+{
+ "transforms": {
+  "cA": {
+   "path": "|cA",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cB": {
+   "path": "|cB",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "cA",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     4.5,
+     0.0,
+     0.0
+    ],
+    [
+     8.0,
+     -2.0,
+     0.0
+    ],
+    [
+     9.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "curveShape2": {
+   "transform": "cB",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -2.0,
+     0.0
+    ],
+    [
+     8.0,
+     -2.0,
+     0.0
+    ],
+    [
+     9.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "629_nc_attach_blend",
+ "description": "attachCurve -m 1 -bb 0.5 (blend) of two curves with a gap between them.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_nodes": [
+   "cA",
+   "cB"
+  ],
+  "out_spans": 2
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,63 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "layeredShader1"
+ ],
+ "selection_objects": [
+  "layeredShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "270_material_layeredShader",
+ "description": "shadingNode layeredShader -asShader: name and every keyable attribute's default (listAttr -k order).",
+ "parity": {
+  "issues": [
+   475
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:46:02",
+ "outputs": {
+  "out_keyable": [
+   "inputs.colorR",
+   "inputs.colorG",
+   "inputs.colorB",
+   "inputs.transparencyR",
+   "inputs.transparencyG",
+   "inputs.transparencyB",
+   "inputs.glowColorR",
+   "inputs.glowColorG",
+   "inputs.glowColorB",
+   "renderPassMode",
+   "matteOpacity"
+  ],
+  "out_name": "layeredShader1",
+  "out_values": {
+   "inputs.colorR": "unreadable",
+   "inputs.colorG": "unreadable",
+   "inputs.colorB": "unreadable",
+   "inputs.transparencyR": "unreadable",
+   "inputs.transparencyG": "unreadable",
+   "inputs.transparencyB": "unreadable",
+   "inputs.glowColorR": "unreadable",
+   "inputs.glowColorG": "unreadable",
+   "inputs.glowColorB": "unreadable",
+   "renderPassMode": 1,
+   "matteOpacity": 1.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,384 @@
+{
+ "transforms": {
+  "effector1": {
+   "path": "|j1|j2|effector1",
+   "parent": "j2",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    6.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    6.0,
+    0.0
+   ]
+  },
+  "ikHandle1": {
+   "path": "|ikHandle1",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    6.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    6.0,
+    0.0
+   ]
+  },
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -0.0,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.0,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0,
+    1.0,
+    3.0,
+    2.220446049250313e-16,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.0,
+    3.0,
+    2.220446049250313e-16
+   ],
+   "joint": {
+    "world_position": [
+     1.0,
+     3.0,
+     2.220446049250313e-16
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j3": {
+   "path": "|j1|j2|j3",
+   "parent": "j2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    6.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     6.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "pv": {
+   "path": "|pv",
+   "parent": null,
+   "type": "transform",
+   "shape": "pvShape",
+   "shape_type": "locator",
+   "translate": [
+    4.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    4.0,
+    3.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.0,
+    3.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [
+  {
+   "name": "ikHandle1_poleVectorConstraint1",
+   "type": "poleVectorConstraint",
+   "owner": "ikHandle1"
+  }
+ ],
+ "selection": [
+  "pv"
+ ],
+ "selection_objects": [
+  "pv"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2143_ov13_pole_vector_weight",
+ "description": "Constrain > Pole Vector (poleVectorConstraint) on an RP IK chain, locator moved.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Constrain/Pole Vector"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:29",
+ "outputs": {
+  "out_p": [
+   1.0,
+   3.0,
+   2.220446049250313e-16
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

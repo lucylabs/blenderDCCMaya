@@ -1,0 +1,152 @@
+{
+ "transforms": {
+  "path": {
+   "path": "|path",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "stroke1": {
+   "path": "|stroke1",
+   "parent": null,
+   "type": "transform",
+   "shape": "strokeShape1",
+   "shape_type": "stroke",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "stroke1"
+ ],
+ "selection_objects": [
+  "stroke1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2656_ge_makebrushspring",
+ "description": "Generate > Brush Animation > Make Brush Spring (MakeBrushSpring, default options) of a selected stroke.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Brush Animation/Make Brush Spring"
+  ],
+  "unverified": "no change in headless mayapy (no brush spring): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {
+  "out_ac": [
+   "expression1",
+   "expression1",
+   "expression1",
+   "time1"
+  ],
+  "out_br": [
+   "defaultBrush",
+   "defaultBrush1"
+  ],
+  "out_st": [
+   "strokeShape1"
+  ],
+  "out_t": [
+   "path",
+   "stroke1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

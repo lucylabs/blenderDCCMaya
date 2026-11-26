@@ -1,0 +1,110 @@
+{
+ "transforms": {
+  "srf": {
+   "path": "|srf",
+   "parent": null,
+   "type": "transform",
+   "shape": "srfShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "srf.cv[0][0:4]",
+  "srf.cv[1][0]",
+  "srf.cv[1][4]",
+  "srf.cv[2][0]",
+  "srf.cv[2][4]",
+  "srf.cv[3][0]",
+  "srf.cv[3][4]",
+  "srf.cv[4][0:4]"
+ ],
+ "selection_objects": [
+  "srf"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "956_se_surface_border",
+ "description": "Select > Surface Border on a NURBS plane.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Select/Surface Border"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:31",
+ "outputs": {
+  "out_sel": [
+   "srf.cv[0][0]",
+   "srf.cv[0][1]",
+   "srf.cv[0][2]",
+   "srf.cv[0][3]",
+   "srf.cv[0][4]",
+   "srf.cv[1][0]",
+   "srf.cv[1][4]",
+   "srf.cv[2][0]",
+   "srf.cv[2][4]",
+   "srf.cv[3][0]",
+   "srf.cv[3][4]",
+   "srf.cv[4][0]",
+   "srf.cv[4][1]",
+   "srf.cv[4][2]",
+   "srf.cv[4][3]",
+   "srf.cv[4][4]"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

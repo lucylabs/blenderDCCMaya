@@ -1,0 +1,474 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|curve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "effector1": {
+   "path": "|s0|s1|s2|effector1",
+   "parent": "s2",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    0.8418747761613671,
+    -0.5396729206317916,
+    0.0,
+    0.0,
+    0.5396729206317916,
+    0.8418747761613671,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.644532026158288,
+    5.621109299311995,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.644532026158288,
+    5.621109299311995,
+    0.0
+   ]
+  },
+  "s0": {
+   "path": "|s0",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    1.901711190793215e-16,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -2.1182013300487226
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.9993167026327114,
+    -0.036961166638581316,
+    0.0,
+    0.0,
+    0.036961166638581316,
+    0.9993167026327114,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.901711190793215e-16,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    1.901711190793215e-16,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     1.901711190793215e-16,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "s1": {
+   "path": "|s0|s1",
+   "parent": "s0",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -12.100980314655141
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.9693631708619193,
+    -0.24563192580877108,
+    0.0,
+    0.0,
+    0.24563192580877108,
+    0.9693631708619193,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.07392233327716263,
+    1.998633405265423,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.07392233327716263,
+    1.998633405265423,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.07392233327716263,
+     1.998633405265423,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "s2": {
+   "path": "|s0|s1|s2",
+   "parent": "s1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -18.442194268168063
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8418747761613671,
+    -0.5396729206317916,
+    0.0,
+    0.0,
+    0.5396729206317916,
+    0.8418747761613671,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.5651861848947048,
+    3.9373597469892614,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.5651861848947048,
+    3.9373597469892614,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.5651861848947048,
+     3.9373597469892614,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "s3": {
+   "path": "|s0|s1|s2|s3",
+   "parent": "s2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8418747761613671,
+    -0.5396729206317916,
+    0.0,
+    0.0,
+    0.5396729206317916,
+    0.8418747761613671,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.644532026158288,
+    5.621109299311995,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.644532026158288,
+    5.621109299311995,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     1.644532026158288,
+     5.621109299311995,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "spik": {
+   "path": "|spik",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    1.644532026158288,
+    5.621109299311995,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    -32.66137591287193
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8418747761613671,
+    -0.5396729206317916,
+    0.0,
+    0.0,
+    0.5396729206317916,
+    0.8418747761613671,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.644532026158288,
+    5.621109299311995,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.644532026158288,
+    5.621109299311995,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "curve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.0,
+     1.901711190793215e-16,
+     0.0
+    ],
+    [
+     0.0,
+     2.0000000277067738,
+     0.0
+    ],
+    [
+     0.0,
+     3.99999997166416,
+     0.0
+    ],
+    [
+     2.0,
+     6.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "spik"
+ ],
+ "selection_objects": [
+  "spik"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "970_sk_ik_spline",
+ "description": "Skeleton > Create IK Spline Handle (ikHandle -solver ikSplineSolver, auto curve) on a 4-joint chain.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Skeleton/Create IK Spline Handle"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:31",
+ "outputs": {
+  "out_ik": [
+   "spik",
+   "effector1",
+   "curve1"
+  ],
+  "out_tip": [
+   1.644532026158288,
+   5.621109299311995,
+   0.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,251 @@
+{
+ "transforms": {
+  "ball_BBox": {
+   "path": "|ball_BBox",
+   "parent": null,
+   "type": "transform",
+   "shape": "ball_BBoxShape_BBox",
+   "shape_type": "mesh",
+   "translate": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  }
+ },
+ "meshes": {
+  "ball_BBoxShape_BBox": {
+   "transform": "ball_BBox",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -2.384185791015625e-07,
+     1.0,
+     1.9999995231628418
+    ],
+    [
+     2.0,
+     1.0,
+     1.9999995231628418
+    ],
+    [
+     2.0,
+     1.0,
+     4.0000001192092896
+    ],
+    [
+     -2.384185791015625e-07,
+     1.0,
+     4.0000001192092896
+    ],
+    [
+     -2.384185791015625e-07,
+     3.0,
+     1.9999995231628418
+    ],
+    [
+     -2.384185791015625e-07,
+     3.0,
+     4.0000001192092896
+    ],
+    [
+     2.0,
+     3.0,
+     4.0000001192092896
+    ],
+    [
+     2.0,
+     3.0,
+     1.9999995231628418
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     3,
+     2,
+     6,
+     5
+    ],
+    [
+     0,
+     3,
+     5,
+     4
+    ],
+    [
+     0,
+     4,
+     7,
+     1
+    ],
+    [
+     1,
+     7,
+     6,
+     2
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 0,
+   "uvs": [],
+   "face_uvs": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "history": {
+  "ball_BBoxShape_BBox": []
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ball_BBox"
+ ],
+ "selection_objects": [
+  "ball_BBox"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "878_mo_geometry_to_bbox",
+ "description": "Modify > Convert > Geometry to Bounding Box (geomToBBox -single, suffix _BBox) on a sphere.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Modify/Convert/Geometry to Bounding Box"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:29",
+ "outputs": {
+  "out_bb": [
+   -2.384185791015625e-07,
+   1.0,
+   1.9999995231628418,
+   2.0,
+   3.0,
+   4.0000001192092896
+  ],
+  "out_box": [
+   "ball_BBox"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

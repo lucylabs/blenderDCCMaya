@@ -1,0 +1,199 @@
+{
+ "transforms": {
+  "crvA": {
+   "path": "|crvA",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "crvB": {
+   "path": "|crvB",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crvA",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     -2.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "curveShape2": {
+   "transform": "crvB",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     -2.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "crvA",
+  "crvB"
+ ],
+ "selection_objects": [
+  "crvA",
+  "crvB"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1148_cv_cut",
+ "description": "Curves > Cut (CutCurve, defaults: find intersections in 3D, cut all) two crossing curves.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Curves/Cut"
+  ],
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_curves": [
+   "curveShape1",
+   "curveShape2"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

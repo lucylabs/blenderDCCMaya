@@ -1,0 +1,35 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "522_rs_current_renderer",
+ "description": "Render Settings: current renderer (defaultRenderGlobals.currentRenderer) and the image file prefix of a new scene.\nmayapy without the Arnold plug-in reports mayaSoftware (the GUI default with Arnold loaded is arnold).",
+ "parity": {
+  "issues": [
+   101,
+   123
+  ],
+  "tol": {},
+  "accepted": "currentRenderer not compared: headless mayapy has no Arnold and reports mayaSoftware; GUI Maya 2027 defaults to arnold, which the kit maps Cycles to (decision 2026-11-24)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:58:20",
+ "outputs": {
+  "out_prefix": null
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

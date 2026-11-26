@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "psd1"
+ ],
+ "selection_objects": [
+  "psd1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2850_hs_update_psd_networks",
+ "description": "Hypershade > Edit > Update PSD Networks (HypershadeUpdatePSDNetworks) of a selected psdFileTex on a lambert.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Edit/Update PSD Networks"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T12:04:59",
+ "outputs": {
+  "out_col": [
+   "psd1.outColor"
+  ],
+  "out_img": [
+   "layers2"
+  ],
+  "out_ls": [
+   "Composite"
+  ],
+  "out_sel": [
+   "psd1"
+  ],
+  "out_tex": [
+   [
+    "psd1",
+    "psdFileTex"
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

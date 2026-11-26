@@ -1,0 +1,288 @@
+{
+ "transforms": {
+  "pl": {
+   "path": "|pl",
+   "parent": null,
+   "type": "transform",
+   "shape": "plShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "plShape": {
+   "transform": "pl",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 6,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "plShape": [
+   [
+    "polyTweakUV1",
+    "polyTweakUV"
+   ],
+   [
+    "polyMapCut1",
+    "polyMapCut"
+   ],
+   [
+    "polyPlanarProj1",
+    "polyPlanarProj"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pl.map[0:5]"
+ ],
+ "selection_objects": [
+  "pl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2751_uve16_texstackshells",
+ "description": "UV Editor > Modify > Stack Shells (texStackShells({})) of the two shells of a cut plane.",
+ "parity": {
+  "tol": {
+   "uv": 0.001,
+   "out": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "UV Editor/Modify/Stack Shells"
+  ],
+  "unverified": "the runtime command acts on UI state (getComponentMask reads the UV Editor (an error in headless mayapy, batch 10)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:21:02",
+ "outputs": {
+  "out_uv": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.5,
+    1.0
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    1.0,
+    0.0
+   ],
+   [
+    1.0,
+    1.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

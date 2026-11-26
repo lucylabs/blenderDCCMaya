@@ -1,0 +1,248 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "extrudedSurface1": {
+   "path": "|extrudedSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "extrudedSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     3.0,
+     0.0
+    ],
+    [
+     4.0,
+     -1.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ]
+   ]
+  },
+  "extrudedSurfaceShape1": {
+   "transform": "extrudedSurface1",
+   "type": "nurbsSurface",
+   "degree": [
+    3,
+    1
+   ],
+   "spans": [
+    1,
+    1
+   ],
+   "form": [
+    "open",
+    "open"
+   ],
+   "cv_counts": [
+    4,
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     5.0
+    ],
+    [
+     2.0,
+     3.0,
+     0.0
+    ],
+    [
+     2.0,
+     3.0,
+     5.0
+    ],
+    [
+     4.0,
+     -1.0,
+     0.0
+    ],
+    [
+     4.0,
+     -1.0,
+     5.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     5.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "extrudedSurface1"
+ ],
+ "selection_objects": [
+  "extrudedSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "659_ns_extrude_distance",
+ "description": "extrude -et 0 (distance) -l 5 along Z of a CV curve.",
+ "parity": {
+  "issues": [
+   114,
+   138
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ],
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_nodes": [
+   "extrudedSurface1",
+   "extrude1"
+  ],
+  "out_spans": [
+   1,
+   1
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

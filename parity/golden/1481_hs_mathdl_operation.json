@@ -1,0 +1,105 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "sumDL1"
+ ],
+ "selection_objects": [
+  "sumDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1481_hs_mathdl_operation",
+ "description": "Hypershade > Create > Math Linear Utilities > Operation: absoluteDL, addDL, averageDL, divideDL, inverseLerpDL, lerpDL, logDL, moduloDL, multDL, multiplyDL, powerDL, subtractDL, sumDL (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Operation/Absolute Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Add Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Average Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Divide Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Inverse Lerp Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Lerp Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Log Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Modulo Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Mult Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Multiply Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Power Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Subtract Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Operation/Sum Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "absoluteDL": [
+    "absoluteDL1",
+    "absoluteDL"
+   ],
+   "addDL": [
+    "addDL1",
+    "addDL"
+   ],
+   "averageDL": [
+    "averageDL1",
+    "averageDL"
+   ],
+   "divideDL": [
+    "divideDL1",
+    "divideDL"
+   ],
+   "inverseLerpDL": [
+    "inverseLerpDL1",
+    "inverseLerpDL"
+   ],
+   "lerpDL": [
+    "lerpDL1",
+    "lerpDL"
+   ],
+   "logDL": [
+    "logDL1",
+    "logDL"
+   ],
+   "moduloDL": [
+    "moduloDL1",
+    "moduloDL"
+   ],
+   "multDL": [
+    "multDL1",
+    "multDL"
+   ],
+   "multiplyDL": [
+    "multiplyDL1",
+    "multiplyDL"
+   ],
+   "powerDL": [
+    "powerDL1",
+    "powerDL"
+   ],
+   "subtractDL": [
+    "subtractDL1",
+    "subtractDL"
+   ],
+   "sumDL": [
+    "sumDL1",
+    "sumDL"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

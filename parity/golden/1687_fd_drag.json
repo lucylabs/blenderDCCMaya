@@ -1,0 +1,92 @@
+{
+ "transforms": {
+  "dragField1": {
+   "path": "|dragField1",
+   "parent": null,
+   "type": "dragField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "dragField1"
+ ],
+ "selection_objects": [
+  "dragField1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1687_fd_drag",
+ "description": "Fields/Solvers > Drag (Drag runtime command, defaults) with nothing selected: a dragField at the origin.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fields/Solvers/Drag"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:29",
+ "outputs": {
+  "out_att": 1.0,
+  "out_f": [
+   "dragField1"
+  ],
+  "out_mag": 0.05
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,55 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "reverse1"
+ ],
+ "selection_objects": [
+  "reverse1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1284_hs_reverse",
+ "description": "Hypershade > Create > General Utilities > Reverse (shadingNode -asUtility reverse): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/Reverse"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "output": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "out_name": "reverse1",
+  "out_type": "reverse"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

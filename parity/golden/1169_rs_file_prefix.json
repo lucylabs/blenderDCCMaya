@@ -1,0 +1,34 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1169_rs_file_prefix",
+ "description": "Render Settings: file name prefix 'shot010/beauty'.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Render/Render Settings..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_prefix": "shot010/beauty"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

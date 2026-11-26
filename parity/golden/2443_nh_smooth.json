@@ -1,0 +1,119 @@
+{
+ "transforms": {
+  "strand": {
+   "path": "|strand",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "strand"
+ ],
+ "selection_objects": [
+  "strand"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2443_nh_smooth",
+ "description": "nHair > Modify Curves > Smooth (SmoothHairCurves, default options) of a selected NURBS curve.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nHair/Modify Curves/Smooth"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:32",
+ "outputs": {
+  "out_cv": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0189,
+    1.0,
+    0.0224
+   ],
+   [
+    0.0259,
+    2.0,
+    0.0302
+   ],
+   [
+    0.0178,
+    3.0,
+    0.0203
+   ],
+   [
+    0.0,
+    4.0,
+    0.0
+   ]
+  ],
+  "out_t": [
+   "strand"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

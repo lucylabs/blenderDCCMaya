@@ -1,0 +1,91 @@
+{
+ "transforms": {
+  "ctl": {
+   "path": "|ctl",
+   "parent": null,
+   "type": "transform",
+   "shape": "ctlShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ctl"
+ ],
+ "selection_objects": [
+  "ctl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2255_dp_hide_controllers",
+ "description": "Display > Hide > Hide Controllers (HideControllers): the visibility of those objects.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Hide/Hide Controllers"
+  ],
+  "unverified": "the runtime command acts on UI state (hideShow, a no-op in headless mayapy): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:54:12",
+ "outputs": {
+  "out_v": [
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

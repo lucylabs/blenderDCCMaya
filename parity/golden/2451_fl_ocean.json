@@ -1,0 +1,141 @@
+{
+ "transforms": {
+  "oceanPlane1": {
+   "path": "|oceanPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPlaneShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    575.0,
+    575.0,
+    575.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPreviewPlane1",
+   "shape_type": "heightField",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "oceanPreviewPlane1"
+ ],
+ "selection_objects": [
+  "transform1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2451_fl_ocean",
+ "description": "Fluids > Ocean (CreateOcean, default options).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Ocean"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_os": [
+   "oceanShader1"
+  ],
+  "out_t": [
+   "oceanPlane1",
+   "transform1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

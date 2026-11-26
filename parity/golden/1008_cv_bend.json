@@ -1,0 +1,134 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.99980003,
+     1.99980003,
+     0.0399960006
+    ],
+    [
+     3.998558161,
+     -1.000211524,
+     0.109971779
+    ],
+    [
+     5.990206568,
+     1.996415601,
+     0.3332058079
+    ],
+    [
+     7.966502209,
+     -0.0001683761035,
+     0.6407771775
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "crv"
+ ],
+ "selection_objects": [
+  "crv"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1008_cv_bend",
+ "description": "Curves > Bend (BendCurves, default options) on a 5-CV curve: CV positions.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Curves/Bend"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

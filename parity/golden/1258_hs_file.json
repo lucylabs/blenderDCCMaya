@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "file1"
+ ],
+ "selection_objects": [
+  "file1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1258_hs_file",
+ "description": "Hypershade > Create > 2D Textures > File (shadingNode -asTexture file): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/2D Textures/File"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "colorGain": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "filterType": 3,
+   "alphaIsLuminance": false
+  },
+  "out_name": "file1",
+  "out_type": "file"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

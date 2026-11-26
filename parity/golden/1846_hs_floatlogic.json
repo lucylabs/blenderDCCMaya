@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "floatLogic1"
+ ],
+ "selection_objects": [
+  "floatLogic1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1846_hs_floatlogic",
+ "description": "Hypershade > Create > Color Utilities > Float Logic (shadingNode -asUtility floatLogic): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Float Logic"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "floatA": 1.0,
+   "floatB": 1.0,
+   "operation": 0
+  },
+  "out_name": "floatLogic1",
+  "out_type": "floatLogic"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

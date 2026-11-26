@@ -1,0 +1,92 @@
+{
+ "transforms": {
+  "gravityField1": {
+   "path": "|gravityField1",
+   "parent": null,
+   "type": "gravityField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "gravityField1"
+ ],
+ "selection_objects": [
+  "gravityField1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1688_fd_gravity",
+ "description": "Fields/Solvers > Gravity (Gravity runtime command, defaults) with nothing selected: a gravityField at the origin.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fields/Solvers/Gravity"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:29",
+ "outputs": {
+  "out_att": 0.0,
+  "out_f": [
+   "gravityField1"
+  ],
+  "out_mag": 9.8
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

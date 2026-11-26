@@ -1,0 +1,54 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "place2dTexture1"
+ ],
+ "selection_objects": [
+  "place2dTexture1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1283_hs_place2dtexture",
+ "description": "Hypershade > Create > General Utilities > 2d Placement (shadingNode -asUtility place2dTexture): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/2d Placement"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "repeatUV": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "coverage": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "rotateFrame": 0.0
+  },
+  "out_name": "place2dTexture1",
+  "out_type": "place2dTexture"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

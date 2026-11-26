@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2265_pb_stepped_preview",
+ "description": "Playback > Enable Stepped Preview (PlaybackSteppedPreview), twice: playbackOptions -blockingAnim.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Playback/Enable Stepped Preview"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:18",
+ "outputs": {
+  "out_b0": false,
+  "out_back": false,
+  "out_on": true
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

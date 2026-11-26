@@ -1,0 +1,96 @@
+{
+ "transforms": {
+  "ball": {
+   "path": "|ball",
+   "parent": null,
+   "type": "transform",
+   "shape": "ballShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ball"
+ ],
+ "selection_objects": [
+  "ball"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1884_dp_nurbs_smoothness_fine",
+ "description": "Display > NURBS > Fine (NURBSSmoothnessFine: displaySmoothness, menu defaults) on a NURBS sphere.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/NURBS/Fine"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:01",
+ "outputs": {
+  "out_d": {
+   "simplifyMode": 0,
+   "simplifyU": 2,
+   "simplifyV": 2,
+   "divisionsU": 2,
+   "divisionsV": 2,
+   "curvePrecision": 15,
+   "curvePrecisionShaded": 4
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

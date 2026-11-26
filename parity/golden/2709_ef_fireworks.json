@@ -1,0 +1,3109 @@
+{
+ "transforms": {
+  "Fireworks": {
+   "path": "|Fireworks",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstPositionManip": {
+   "path": "|Fireworks|FireworksBurstPositionManip",
+   "parent": "Fireworks",
+   "type": "transform",
+   "shape": "FireworksBurstPositionManipShape",
+   "shape_type": "locator",
+   "translate": [
+    1.710037247,
+    27.86905205,
+    -1.831497542
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.710037247,
+    27.86905205,
+    -1.831497542,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.710037247,
+    27.86905205,
+    -1.831497542
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksBurstPositions": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets|FireworksBurstPositions",
+   "parent": "FireworksRockets",
+   "type": "transform",
+   "shape": "FireworksBurstPositionsShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparks": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparks",
+   "parent": "FireworksBurstSparksGroup",
+   "type": "transform",
+   "shape": "FireworksBurstSparksShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone0": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone0",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone0Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone1": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone1",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone1Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone2": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone2",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone2Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone3": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone3",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone3Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone4": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone4",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone4Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone5": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone5",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone5Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone6": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone6",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone6Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone7": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone7",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone7Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone8": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone8",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone8Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone9": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone9",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone9Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone10": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone10",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone10Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone11": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone11",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone11Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone12": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone12",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone12Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone13": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone13",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone13Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone14": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone14",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone14Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone15": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone15",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone15Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone16": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone16",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone16Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone17": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone17",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone17Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone18": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone18",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone18Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone19": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone19",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone19Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone20": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone20",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone20Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone21": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone21",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone21Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone22": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone22",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone22Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone23": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone23",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone23Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone24": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone24",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone24Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone25": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone25",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone25Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone26": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone26",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone26Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone27": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone27",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone27Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone28": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone28",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone28Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone29": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone29",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone29Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone30": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone30",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone30Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCone31": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones|FireworksBurstSparksColorCone31",
+   "parent": "FireworksBurstSparksColorCones",
+   "type": "transform",
+   "shape": "FireworksBurstSparksColorCone31Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    0.1,
+    0.1
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksColorCones": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksColorCones",
+   "parent": "FireworksBurstSparksGroup",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    -1.3877787807814457e-17
+   ]
+  },
+  "FireworksBurstSparksGroup": {
+   "path": "|Fireworks|FireworksBurstSparksGroup",
+   "parent": "Fireworks",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksBurstSparksInstancer": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksBurstSparksInstancer",
+   "parent": "FireworksBurstSparksGroup",
+   "type": "instancer",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksLaunchPositionManip": {
+   "path": "|Fireworks|FireworksLaunchPositionManip",
+   "parent": "Fireworks",
+   "type": "transform",
+   "shape": "FireworksLaunchPositionManipShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksLaunchPositions": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets|FireworksLaunchPositions",
+   "parent": "FireworksRockets",
+   "type": "transform",
+   "shape": "FireworksLaunchPositionsShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrails": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrails",
+   "parent": "FireworksTrailSparksGroup",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCone0": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones|FireworksRocketTrailsColorCone0",
+   "parent": "FireworksRocketTrailsColorCones",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsColorCone0Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.3,
+    0.05,
+    0.05
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCone1": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones|FireworksRocketTrailsColorCone1",
+   "parent": "FireworksRocketTrailsColorCones",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsColorCone1Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.3,
+    0.05,
+    0.05
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCone2": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones|FireworksRocketTrailsColorCone2",
+   "parent": "FireworksRocketTrailsColorCones",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsColorCone2Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.3,
+    0.05,
+    0.05
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCone3": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones|FireworksRocketTrailsColorCone3",
+   "parent": "FireworksRocketTrailsColorCones",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsColorCone3Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.3,
+    0.05,
+    0.05
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCone4": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones|FireworksRocketTrailsColorCone4",
+   "parent": "FireworksRocketTrailsColorCones",
+   "type": "transform",
+   "shape": "FireworksRocketTrailsColorCone4Shape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.3,
+    0.05,
+    0.05
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.3,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsColorCones": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsColorCones",
+   "parent": "FireworksTrailSparksGroup",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    -6.938893903907228e-18
+   ]
+  },
+  "FireworksRocketTrailsDrag": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsDrag",
+   "parent": "FireworksTrailSparksGroup",
+   "type": "dragField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsGravity": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsGravity",
+   "parent": "FireworksTrailSparksGroup",
+   "type": "gravityField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketTrailsInstancer": {
+   "path": "|Fireworks|FireworksTrailSparksGroup|FireworksRocketTrailsInstancer",
+   "parent": "FireworksTrailSparksGroup",
+   "type": "instancer",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRockets": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets",
+   "parent": "FireworksRocketsGroup",
+   "type": "transform",
+   "shape": "FireworksRocketsShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketsEmitter": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets|FireworksRocketsEmitter",
+   "parent": "FireworksRockets",
+   "type": "pointEmitter",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketsGravity": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRocketsGravity",
+   "parent": "FireworksRocketsGroup",
+   "type": "gravityField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksRocketsGravityHeadLocator": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRocketsGravityHeadLocator",
+   "parent": "FireworksRocketsGroup",
+   "type": "transform",
+   "shape": "FireworksRocketsGravityHeadLocatorShape",
+   "shape_type": "locator",
+   "translate": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksRocketsGravityTailLocator": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRocketsGravityTailLocator",
+   "parent": "FireworksRocketsGroup",
+   "type": "transform",
+   "shape": "FireworksRocketsGravityTailLocatorShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksRocketsGroup": {
+   "path": "|Fireworks|FireworksRocketsGroup",
+   "parent": "Fireworks",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.7,
+    0.0
+   ]
+  },
+  "FireworksRocketsHeadLocator": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets|FireworksRocketsHeadLocator",
+   "parent": "FireworksRockets",
+   "type": "transform",
+   "shape": "FireworksRocketsHeadLocatorShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksRocketsTailLocator": {
+   "path": "|Fireworks|FireworksRocketsGroup|FireworksRockets|FireworksRocketsTailLocator",
+   "parent": "FireworksRockets",
+   "type": "transform",
+   "shape": "FireworksRocketsTailLocatorShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "FireworksSparksDrag": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksSparksDrag",
+   "parent": "FireworksBurstSparksGroup",
+   "type": "dragField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksSparksGravity": {
+   "path": "|Fireworks|FireworksBurstSparksGroup|FireworksSparksGravity",
+   "parent": "FireworksBurstSparksGroup",
+   "type": "gravityField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FireworksTrailSparksGroup": {
+   "path": "|Fireworks|FireworksTrailSparksGroup",
+   "parent": "Fireworks",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [
+  {
+   "name": "FireworksRocketsHeadLocator_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "FireworksRocketsHeadLocator"
+  },
+  {
+   "name": "FireworksRocketsTailLocator_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "FireworksRocketsTailLocator"
+  }
+ ],
+ "selection": [
+  "Fireworks"
+ ],
+ "selection_objects": [
+  "Fireworks"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2709_ef_fireworks",
+ "description": "Effects > Fireworks (Fireworks, default options).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs",
+   "points"
+  ],
+  "menu": [
+   "Effects/Fireworks"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:32",
+ "outputs": {
+  "out_t": [
+   "Fireworks",
+   "FireworksBurstPositionManip",
+   "FireworksBurstPositions",
+   "FireworksBurstSparks",
+   "FireworksBurstSparksColorCone0",
+   "FireworksBurstSparksColorCone1",
+   "FireworksBurstSparksColorCone10",
+   "FireworksBurstSparksColorCone11",
+   "FireworksBurstSparksColorCone12",
+   "FireworksBurstSparksColorCone13",
+   "FireworksBurstSparksColorCone14",
+   "FireworksBurstSparksColorCone15",
+   "FireworksBurstSparksColorCone16",
+   "FireworksBurstSparksColorCone17",
+   "FireworksBurstSparksColorCone18",
+   "FireworksBurstSparksColorCone19",
+   "FireworksBurstSparksColorCone2",
+   "FireworksBurstSparksColorCone20",
+   "FireworksBurstSparksColorCone21",
+   "FireworksBurstSparksColorCone22",
+   "FireworksBurstSparksColorCone23",
+   "FireworksBurstSparksColorCone24",
+   "FireworksBurstSparksColorCone25",
+   "FireworksBurstSparksColorCone26",
+   "FireworksBurstSparksColorCone27",
+   "FireworksBurstSparksColorCone28",
+   "FireworksBurstSparksColorCone29",
+   "FireworksBurstSparksColorCone3",
+   "FireworksBurstSparksColorCone30",
+   "FireworksBurstSparksColorCone31",
+   "FireworksBurstSparksColorCone4",
+   "FireworksBurstSparksColorCone5",
+   "FireworksBurstSparksColorCone6",
+   "FireworksBurstSparksColorCone7",
+   "FireworksBurstSparksColorCone8",
+   "FireworksBurstSparksColorCone9",
+   "FireworksBurstSparksColorCones",
+   "FireworksBurstSparksGroup",
+   "FireworksBurstSparksInstancer",
+   "FireworksLaunchPositionManip",
+   "FireworksLaunchPositions",
+   "FireworksRocketTrails",
+   "FireworksRocketTrailsColorCone0",
+   "FireworksRocketTrailsColorCone1",
+   "FireworksRocketTrailsColorCone2",
+   "FireworksRocketTrailsColorCone3",
+   "FireworksRocketTrailsColorCone4",
+   "FireworksRocketTrailsColorCones",
+   "FireworksRocketTrailsDrag",
+   "FireworksRocketTrailsGravity",
+   "FireworksRocketTrailsInstancer",
+   "FireworksRockets",
+   "FireworksRocketsEmitter",
+   "FireworksRocketsGravity",
+   "FireworksRocketsGravityHeadLocator",
+   "FireworksRocketsGravityTailLocator",
+   "FireworksRocketsGroup",
+   "FireworksRocketsHeadLocator",
+   "FireworksRocketsHeadLocator_pointConstraint1",
+   "FireworksRocketsTailLocator",
+   "FireworksRocketsTailLocator_pointConstraint1",
+   "FireworksSparksDrag",
+   "FireworksSparksGravity",
+   "FireworksTrailSparksGroup"
+  ],
+  "out_types": [
+   "locator",
+   "nurbsSurface",
+   "particle"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

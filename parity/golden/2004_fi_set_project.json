@@ -1,0 +1,36 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2004_fi_set_project",
+ "description": "File > Set Project (workspace -openWorkspace) on a new project folder: the workspace root.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "File/Set Project..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:27",
+ "outputs": {
+  "out_rd": "proj_a"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

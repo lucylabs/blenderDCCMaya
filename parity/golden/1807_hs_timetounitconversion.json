@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "timeToUnitConversion1"
+ ],
+ "selection_objects": [
+  "timeToUnitConversion1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1807_hs_timetounitconversion",
+ "description": "Hypershade > Create > Math Utilities > Conversion > Time To Unit Conversion (shadingNode -asUtility timeToUnitConversion): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Conversion/Time To Unit Conversion"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": 0.0
+  },
+  "out_name": "timeToUnitConversion1",
+  "out_type": "timeToUnitConversion"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

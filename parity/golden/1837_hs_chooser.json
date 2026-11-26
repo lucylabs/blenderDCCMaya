@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "chooser1"
+ ],
+ "selection_objects": [
+  "chooser1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1837_hs_chooser",
+ "description": "Hypershade > Create > Scalar Utilities > Chooser (shadingNode -asUtility chooser): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Chooser"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_name": "chooser1",
+  "out_type": "chooser"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

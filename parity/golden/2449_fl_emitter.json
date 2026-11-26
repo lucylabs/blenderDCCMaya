@@ -1,0 +1,158 @@
+{
+ "transforms": {
+  "fluid1": {
+   "path": "|fluid1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fluidEmitter1": {
+   "path": "|fluid1|fluidEmitter1",
+   "parent": "fluid1",
+   "type": "fluidEmitter",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluidEmitter1"
+ ],
+ "selection_objects": [
+  "fluidEmitter1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2449_fl_emitter",
+ "description": "Fluids > Add/Edit Contents > Emitter (FluidEmitter) in a selected 3D container.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Add/Edit Contents/Emitter"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_em": [
+   "fluidEmitter1"
+  ],
+  "out_fl": [
+   "fluidShape1"
+  ],
+  "out_res": [
+   [
+    10,
+    10,
+    10
+   ]
+  ],
+  "out_size": [
+   [
+    10.0,
+    10.0,
+    10.0
+   ]
+  ],
+  "out_t": [
+   "fluid1",
+   "fluidEmitter1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

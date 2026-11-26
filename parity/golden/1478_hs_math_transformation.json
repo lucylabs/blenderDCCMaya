@@ -1,0 +1,75 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "vectorProduct1"
+ ],
+ "selection_objects": [
+  "vectorProduct1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1478_hs_math_transformation",
+ "description": "Hypershade > Create > Math Utilities > Transformation: crossProduct, distanceBetween, dotProduct, length, normalize, rotateVector, vectorProduct (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Cross Product",
+   "Hypershade/Create/Math Utilities/Transformation/Distance Between",
+   "Hypershade/Create/Math Utilities/Transformation/Dot Product",
+   "Hypershade/Create/Math Utilities/Transformation/Length",
+   "Hypershade/Create/Math Utilities/Transformation/Normalize",
+   "Hypershade/Create/Math Utilities/Transformation/Rotate Vector",
+   "Hypershade/Create/Math Utilities/Transformation/Vector Product"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "crossProduct": [
+    "crossProduct1",
+    "crossProduct"
+   ],
+   "distanceBetween": [
+    "distanceBetween1",
+    "distanceBetween"
+   ],
+   "dotProduct": [
+    "dotProduct1",
+    "dotProduct"
+   ],
+   "length": [
+    "length1",
+    "length"
+   ],
+   "normalize": [
+    "normalize1",
+    "normalize"
+   ],
+   "rotateVector": [
+    "rotateVector1",
+    "rotateVector"
+   ],
+   "vectorProduct": [
+    "vectorProduct1",
+    "vectorProduct"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

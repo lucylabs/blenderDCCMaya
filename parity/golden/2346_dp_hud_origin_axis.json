@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2346_dp_hud_origin_axis",
+ "description": "Display > Heads Up Display > Origin Axis (ToggleOriginAxis: toggleAxis -origin), twice.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Heads Up Display/Origin Axis"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:54:12",
+ "outputs": {
+  "out_b0": true,
+  "out_back": true,
+  "out_on": false
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

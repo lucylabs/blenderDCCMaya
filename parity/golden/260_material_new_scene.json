@@ -1,0 +1,40 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "260_material_new_scene",
+ "description": "New scene materials: ls -materials, initialShadingGroup's surface shader, lambert1's shading engines.",
+ "parity": {
+  "issues": [],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:46:02",
+ "outputs": {
+  "out_initial_sg_shader": [
+   "openPBR_shader1"
+  ],
+  "out_lambert1_sgs": null,
+  "out_materials": [
+   "lambert1",
+   "standardSurface1",
+   "openPBR_shader1",
+   "particleCloud1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,1919 @@
+
+
+######## ISSUE #424 [CLOSED] Extrude along a curve ignores Offset
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+An extrusion along a curve (faces extruded with a curve selected, or with Curve: Generated in the Extrude option box) does not use Offset. The Extrude option box has an Offset field and the plain face extrusion uses it, but the along-a-curve extrusion has no Offset row in the Channel Box and the option box value is not passed on, so the extruded faces are never shrunk or grown.
+
+In Maya, Offset applies to an extrusion along a curve too, the same way as to a plain extrusion.
+
+**Steps to reproduce**
+1. Create a plane and a curve, select the curve and the plane (plane active), Tab into Edit Mode, select a face.
+2. Edit Mesh > Extrude ❒, set Offset to 0.2, Divisions to 4, Extrude.
+3. The new rings along the curve keep the full face size; the Channel Box node has no Offset row.
+
+**Suspected cause**
+The along-a-curve extrusion spec (`operators/extrude_curve.py`) has no `offset` field, and the option box only hands Divisions, Taper, Twist, Thickness and Keep Faces Together to that path.
+
+**Not covered here:** the Taper Curve ramp and the command-line taper / twist / curve flags of the extrude command.
+--- comment by 5hyuns (2026-11-21) ---
+Thanks for the clear report. In 0.20.1 an extrusion along a curve (a selected curve or Curve: Generated in the
+Extrude option box) uses Offset the same way Maya does: each division moves the faces' border edges in by its share
+of Offset (the last one by the full value; a negative Offset grows them), after the taper. The move stays in the
+plane the faces started in, so Twist and the bends of the curve don't turn it; with Keep Faces Together off every face
+is inset on its own. The option box's Offset now reaches the extrusion along a curve, and the node has an Offset row
+in the Channel Box (after Local Translate Z) and in the In-View Editor, so you can change it afterwards.
+
+The Taper Curve ramp and the command-line flags stay as you noted. If anything still looks different from Maya,
+let us know and we'll reopen this.
+
+
+######## ISSUE #425 [CLOSED] Maya mode can replace another add-on's header draw function
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+When Maya mode turns on, the kit swaps the draw function of a few Blender headers (for example the 3D View tool header) for its own. If another add-on has already swapped the same header's draw function, the kit does not find Blender's own function in the header's draw list and replaces the first entry instead, which can be the other add-on's function. While Maya mode is on, the other add-on's part of that header is gone (turning Maya mode off puts it back).
+
+No visible damage was seen with the add-on tested so far, but any add-on that changes the same header is at risk.
+
+**Steps to reproduce**
+1. Enable an add-on that replaces `VIEW3D_HT_tool_header`'s own draw with its function (or do it from the Python console: wrap the header's draw and put the wrapper in its draw list first).
+2. Turn Maya mode on.
+3. While Maya mode is on, the header's draw list no longer holds the other add-on's function.
+
+**Suspected cause**
+`ui/own_draw.py` `_own_index` falls back to index 0 when the class's own draw is not in the list. It should leave the header alone (or append its part) when it cannot find Blender's own draw.
+--- comment by 5hyuns (2026-11-21) ---
+Fixed in 0.20.1. Maya mode now finds Blender's own draw in a header's draw list by the module it comes from, not by
+its place in the list, and only ever takes that one's place. A function another add-on put in front of a header, or in
+the place of Blender's draw, stays in the list while Maya mode is on. When Blender's draw isn't there at all, the kit
+adds its part at the end and leaves the other add-on's function alone. Switching Maya mode off gives each header's
+draw list back exactly as it was. This now covers every header the kit draws in (top bar, status bar, 3D View,
+Outliner, UV, Node, Graph Editor, Dope Sheet, Script Editor and Trax Editor), not only the ones named here.
+
+
+######## ISSUE #426 [CLOSED] One-time editor icon row error when Maya mode turns on next to another workflow add-on
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+Turning Maya mode on while another workflow add-on is enabled (seen with Blenda 4D) logs one error from the editor icon row on the first redraw: `AttributeError: 'NoneType' object has no attribute 'key'`. The next redraw is fine and nothing stays broken, but the error is printed in the console every time Maya mode is switched on.
+
+**Steps to reproduce**
+1. Install and enable Blenda 4D next to the kit.
+2. Turn Maya mode on.
+3. The system console shows the error from the editor icon row once.
+
+**Suspected cause**
+The editor icon row is drawn during the redraw that happens while Maya mode is still registering, before the operator class (or keymap item) it reads is registered, so the lookup returns None. The row should skip a button whose operator or key is not there yet.
+--- comment by 5hyuns (2026-11-21) ---
+Fixed in 0.20.1. The error did not come from the moment Maya mode turns on: it showed up after Maya mode was already
+off, when the other add-on turned off and put back a header draw it had taken over while Maya mode was on. In that
+order it had taken the kit's Dope Sheet header for Blender's own, so the kit's header came back into the list with
+the kit's buttons already gone. A kit header draw that is no longer in use now draws Blender's own header instead,
+and the kit no longer replaces the other add-on's header function in the first place (#425). With Blenda 4D the same
+sequence of switches now runs with no error on Blender 5.2 and 5.3.
+
+
+######## ISSUE #427 [CLOSED] Isolate Select with faces selected isolates the whole object
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+Isolate Select (Ctrl+1, or Show > Isolate Select > View Selected) with faces selected in component mode isolates the whole object. In Maya, isolating with components selected shows only the selected components (for example only the chosen faces of a mesh), and Add / Remove Selected Objects work on components too.
+
+**Steps to reproduce**
+1. Create a cube, Tab into Edit Mode, face mode, select two faces.
+2. Press Ctrl+1.
+3. The whole cube stays visible in the panel; in Maya only the two faces would be shown.
+
+**Suspected cause**
+The kit's Isolate Select builds on Blender's local view, which works per object. Showing only some faces needs a display-only way (the faces outside the isolate set hidden only in that panel and shown again on exit, without changing the user's own hidden faces).
+
+Possibly related to #422.
+--- comment by 5hyuns (2026-11-21) ---
+Thanks for the clear report. In 0.20.1, Isolate Select works on components like Maya:
+
+- Ctrl+1 (or Show > Isolate Select > View Selected) with faces selected shows only those faces. With vertices or
+  edges selected it shows the faces around them. An edited mesh with nothing selected leaves the isolated view, and
+  objects selected whole stay whole.
+- Show > Isolate Select now has Add Selected Objects and Remove Selected Objects. While the view isolates, they add
+  or take out objects, or faces when components are selected.
+- Leaving Isolate Select (Ctrl+1 again, the Show menu, turning the panel into another editor, Ctrl+1 from Object
+  Mode) shows the faces again, and faces you hid yourself stay hidden. Undo doesn't change what the view isolates,
+  and the four view (Space) keeps it.
+
+Two limits come from Blender itself: Blender hides faces per mesh, so while one view isolates faces the other 3D
+Views hide them too, and Object Mode draws the whole mesh (the faces are hidden in Edit Mode only).
+
+Please reopen if something still behaves differently from Maya.
+
+
+######## ISSUE #428 [CLOSED] no sliding works when use shortcut
+labels:  | author: ganesh2004jadhav-boop | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+when you use move tool while working on move tool you press CTRL + SHIFT and then move edge it should be slide
+--- comment by 5hyuns (2026-11-21) ---
+Hi, thanks for the report!
+
+I went through this on Blender 5.0, 5.1, 5.2 and 5.3, with the kit installed fresh and installed over 0.19.0, with
+Maya mode turned on before and after the update, with your own keymap edits kept, with the Industry Compatible keymap,
+and with edges picked one by one or as a loop with a double-click. In every case Ctrl+Shift+drag with the Move tool
+slides, so I couldn't make it fail.
+
+Sliding with the Move tool came in 0.20.0, so if the Extensions page shows 0.19.0 or older, please update (0.20.1 is
+the newest). Then, like Maya:
+- In component mode (F9 / F10 / F11), with the Move tool (W), hold Ctrl+Shift first, then drag any handle of the
+  manipulator: the selected vertices, edges or faces slide along the mesh's edges.
+- Ctrl+Shift+middle-drag anywhere in the viewport slides too.
+- Ctrl+Shift has to be held when the drag starts. Pressing it in the middle of a normal move keeps moving, the same
+  as in Maya; letting go of it during a slide keeps sliding.
+
+0.20.1 adds a test for the double-clicked loop and for Ctrl+Shift pressed or let go during a drag, so this keeps
+working. Sliding with the Rotate and Scale tools (Ctrl+Shift there) isn't in the kit yet; I'll track that separately.
+
+If it still doesn't slide on 0.20.1, please reopen this and say which tool and selection you used. Thank you!
+
+
+######## ISSUE #429 [CLOSED] Ctrl+Shift+drag on the Rotate / Scale manipulator does not slide components
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+In component mode, Ctrl+Shift+drag on a Move manipulator handle slides the components along their edges, like Maya. With the Rotate or Scale tool, Ctrl+Shift+drag on a manipulator handle does a normal rotate / scale. In Maya, Ctrl+Shift+drag on the Rotate and Scale manipulators also slides the components along their edges.
+
+**Steps to reproduce**
+1. Cube, Edit Mode, select an edge loop.
+2. Press E (Rotate tool), Ctrl+Shift+drag a ring of the manipulator.
+3. The loop rotates instead of sliding.
+
+**Suspected cause**
+The slide bindings are only added to the Move manipulator's handles. How far each vertex slides with Rotate / Scale differs per selection (edge loop, face, single edge), so the rule still needs to be worked out before it is added.
+--- comment by 5hyuns (2026-11-21) ---
+Thanks for the report. In Maya, Ctrl+Shift+drag with the Rotate or Scale manipulator
+is Maya's ordinary rotate / scale with the edge transform constraint applied to each vertex, and how far each vertex
+goes depends on the selection (a single vertex, a face, an edge loop and a single edge each follow a slightly
+different rule). We have the rule for faces, edge loops and single vertices worked out, but not yet for every
+selection, and we would rather not ship a slide that lands vertices somewhere Maya doesn't. So 0.20.1 keeps the
+Rotate / Scale Ctrl+Shift drag as it is (a normal rotate / scale); the Move manipulator's Ctrl+Shift slide is
+unchanged. We'll keep this issue open and come back to it.
+--- comment by 5hyuns (2026-11-22) ---
+Done in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): in mesh edit mode, Ctrl+Shift+drag on a Rotate ring or a Scale handle (or Ctrl+Shift+middle-drag with the Rotate / Scale tool) rotates or scales the selection with every vertex sliding along one of its own edges, like Maya. Closing; feel free to reopen if something looks off.
+
+
+######## ISSUE #430 [CLOSED] Ctrl+middle-drag does nothing special with the Rotate / Scale tools
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+**Version:** Maya Workflow Kit 0.20.0 (current master) · Blender 5.2 / 5.3
+
+**What happens**
+Ctrl+middle-drag in component mode works with the Move tool (moves along normals). With the Rotate or Scale tool it does nothing special. In Maya, Ctrl+middle-drag with the Rotate tool rotates about the local X axis, and with the Scale tool scales in the local YZ plane.
+
+**Steps to reproduce**
+1. Cube, Edit Mode, select a face.
+2. Press E (Rotate tool), Ctrl+middle-drag in the viewport.
+3. Nothing like Maya's local rotation happens.
+
+**Suspected cause**
+The Ctrl+middle-drag binding is only added for the Move tool.
+--- comment by 5hyuns (2026-11-21) ---
+Thanks for spotting this. In 0.20.1, Ctrl+middle-drag with the Rotate and Scale tools works on mesh components like
+Maya: with the Rotate tool each group of connected selected components turns about its own normal, around the
+group's centre; with the Scale tool the group grows or shrinks across its normal, so a face stays in its own plane.
+Separate groups (for example the top and bottom faces) each turn or scale on their own. Dragging to the right turns
+clockwise / grows, to the left the other way; only the sideways part of the drag counts, Esc puts the components back,
+and in Object Mode Ctrl+middle-drag is the plain middle drag. If anything still feels different from Maya, please
+reopen.
+
+
+######## ISSUE #431 [CLOSED] Blender 5.0: BufferError on every redraw in the Maya layout
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+On Blender 5.0, with Maya mode on and the Maya layout, every redraw of the time range bar and of the Channel Box /
+Layer Editor dock prints an error to the console:
+
+```
+BufferError: memoryview: underlying buffer is not C-contiguous
+```
+
+**Steps**
+1. Blender 5.0.1, install the kit, turn Maya mode on (Maya layout).
+2. Move the mouse over the viewport or play the animation.
+3. The console fills with the error above (hundreds of times in a short session).
+
+Blender 5.1, 5.2 and 5.3 don't show it. Blender 5.0 is not a supported version, but the extension still installs
+there.
+
+**Likely cause**
+`ui/range_bar._read_row` and `ui/maya_dock_tint._list_hole` read a framebuffer row with `read_color()` and hand the
+returned `gpu.types.Buffer` straight to `numpy.frombuffer`. On 5.0 that multi-dimensional buffer is exported as
+non-contiguous, so numpy refuses it. Reshaping the buffer to one dimension (`buf.dimensions = n`) before numpy reads
+it should work on every version.
+--- comment by 5hyuns (2026-11-21) ---
+Fixed in 0.20.1: the Maya layout on Blender 5.0 no longer prints a BufferError on every redraw of the time range bar
+and the Channel Box / Layer Editor dock.
+
+
+######## ISSUE #432 [CLOSED] macOS: Cmd copies of removed Ctrl keys remain, kit Ctrl keys have no Cmd pair
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+On macOS the kit's keymap has two gaps around Cmd:
+
+1. **Cmd copies of Ctrl keys the kit takes out stay.** The Industry Compatible keymap data is converted for macOS
+   (each Ctrl item gets a Cmd copy). When Maya mode removes or replaces a Ctrl item, the Cmd copy of it is left in the
+   keymap, so Cmd+key still runs the old Blender / Industry Compatible command next to the new Maya key.
+2. **The kit's own Ctrl keys have no Cmd pair.** Keys the kit adds with Ctrl only answer Ctrl on macOS, while Maya
+   on macOS also uses Cmd for many of its Ctrl hotkeys.
+
+Example (already fixed in 0.20.1): Cmd+1 switched Edit Mode to vertex selection instead of Isolate Select, because
+the Cmd copy of the Industry Compatible `1` key stayed and Isolate Select only had Ctrl+1.
+
+**Steps**
+1. macOS, install the kit, turn Maya mode on.
+2. Press Cmd with a key that Maya mode binds on Ctrl (for example a Ctrl key the kit added or replaced).
+3. Either nothing happens or the old Industry Compatible command runs.
+
+**Likely cause**
+The keymap patches remove and add items by their Ctrl event only; the macOS Cmd copies made by
+`keyconfig_data_oskey_from_ctrl_for_macos` are not removed with them, and kit items get no Cmd copy. A fix would
+apply the same macOS conversion after the kit's patches (or remove / add the Cmd copy next to each Ctrl change),
+then check which Ctrl keys Maya on macOS also binds to Cmd.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): on macOS the kit's Ctrl keys, including Ctrl clicks of its own tools, also answer Cmd, and Ctrl keys Maya mode removes leave no Cmd copy behind.
+
+
+######## ISSUE #433 [CLOSED] Light properties
+labels:  | author: Scorpy-laz | created: 2026-11-21 | closed: 2026-11-21
+--- body ---
+The attribute editor in Cycles doesn’t show all the light properties like spread or normalisation (I always turn it off). 
+Speaking of lights, it would be helpful to keep in the viewport only polygons and lighting, but without any overlays like light source shapes.
+
+I want to thank the developers for this add-on! It’s so helpful!
+--- comment by 5hyuns (2026-11-21) ---
+Hi @Scorpy-laz, thank you for the kind words and the report!
+
+Both are in 0.20.1:
+- The Attribute Editor's light tabs now have a **Cycles** section (closed at first, like the render engine's section
+  of a light in Maya) with Exposure, **Normalize**, **Spread** (area lights), Soft Falloff (point and spot lights),
+  Portal (area lights), Max Bounces, Multiple Importance and Shadow Caustics.
+- For "only polygons and lighting": in the panel menu choose **Show > None**, then **Show > Polygons**. The light
+  shapes are hidden and the lights keep lighting the view, like Maya. One Blender limit: Blender draws light, camera
+  and locator shapes together, so if you show Cameras or Locators again in that view, hiding Lights hides them by
+  type and they stop lighting the view.
+
+If something still looks different from Maya, please reopen.
+
+
+######## ISSUE #434 [CLOSED] UV > 3D Grab UV Tool raises a Python traceback when picked from the 3D View
+labels:  | author: 5hyuns | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+In the Maya layout, choosing UV > 3D Grab UV Tool from the main menu bar while the mouse is over a 3D View raises a
+Python traceback instead of switching to the tool:
+
+```
+File ".../scripts/startup/bl_ui/space_toolsystem_toolbar.py", in tools_from_context
+    mode = context.space_data.mode
+AttributeError: 'SpaceView3D' object has no attribute 'mode'
+```
+
+The menu item asks Blender to set the UV Editor's Grab tool while the 3D View is the active area, so Blender's tool
+lookup for the UV Editor reads `space_data.mode` from a 3D View.
+
+Steps:
+1. Turn on Maya mode (Maya layout).
+2. In Object Mode, pick UV > 3D Grab UV Tool from the main menu bar.
+3. The console shows the traceback above.
+
+Seen on Blender 5.3 with 0.20.0 and 0.20.1; the menu sweep `tests/gui/audit128/gui_menu_sweep.py` reproduces it
+(`python tests/gui/run.py --blender 5.3 --dir tests/gui/audit128 -k gui_menu_sweep`).
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): UV > 3D Grab UV Tool picked over the 3D View sets the UV Editor's Grab tool instead of raising an error.
+
+
+######## ISSUE #435 [CLOSED] Suggestion: Maya's "Selection Constraint \ Angle"
+labels:  | author: suenwaichit | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+Suggestion: Implement Maya's "Selection Constraint \ Angle" using Blender's "Select Simliar\Normal".
+From my understanding, Threshold value of 0 = 0, 0.5 = 90, 1 = 180.
+
+https://github.com/user-attachments/assets/24efeef9-8b28-4f8c-8684-9cb3e179dbc5
+--- comment by 5hyuns (2026-11-22) ---
+Thanks for the suggestion, @suenwaichit. Selection Constraint > Angle is added to the Modeling Toolkit and the tool option menus. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @suenwaichit, thank you for the suggestion and the video. Selection Constraint > Angle is in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): in the Modeling Toolkit, set Selection Constraint to Angle (it is also under Selection Constraints in the Move / Rotate / Scale / Select tool option menus). Then a click or a marquee on faces, edges or vertices also selects the connected components whose normal is within the angle of the one you picked, and Shift / Ctrl add or remove whole patches. It works on its own, so you don't need Select Similar > Normal for it.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #436 [CLOSED] Image plane: no way to make the reference image semi-transparent
+labels:  | author: Kill-butterfly | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+Hi, and thanks for the kit — coming from Maya, it's made switching to Blender much less painful.
+
+    I've been bringing in reference images with the Image Plane button in the viewport. One thing I can't figure out: how do I make the image semi-transparent so I can trace over it? In Maya I'd just lower Transparency / Alpha Gain on the imagePlane node, but I can't find that anywhere in the kit UI. The right-click Display Mode only gives None and RGBA, and Image Plane Attributes doesn't show an opacity field. I might be missing something obvious.
+
+    I did find two workarounds: Blender's own Object Data Properties > Empty > Opacity slider, or bpy.context.object.color[3] = 0.5 in the console. So it's not blocking me — it just means leaving the Maya-style UI for something pretty routine.
+
+    Would it be possible to add a Transparency row to the Attribute Editor for image planes (mapped to object.color[3], which is what the Opacity slider drives)? Even having it in the Image Plane right-click menu would help.
+
+    Thanks for reading, and thanks again for the work you're putting into this.
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @Kill-butterfly. The image plane's Attribute Editor now has Alpha Gain, so you can make the reference image semi-transparent, plus Display Mode and Image Name. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @Kill-butterfly, thank you for the kind words and for describing both workarounds. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) you don't need to leave the Maya-style UI for this any more: select the image plane, open its Attribute Editor, and in Image Plane Attributes lower Alpha Gain; the reference image becomes see-through so you can trace over it (it drives the same Opacity you found). Display Mode and Image Name are there too.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #437 [CLOSED] Disabling the Tool Box doesn't work
+labels:  | author: invader-zimm | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+In the preferences dialog (Windows->Settings/Preferences->Preferences->UI Elements) unchecking the Tool Box option doesn't really hide the toolbox, it just replaces it with the Blender version. If I try to collapse it by clicking on its right edge then dragging left, the Blender toolbox appears as an overlay over the viewport and the panel is not collapsed all the way, it just becomes less wide.
+
+Could you please add the option to completely hide/disable the toolbox?
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @invader-zimm. Turning off the Tool Box now closes its column instead of leaving Blender's toolbar there; turning it back on brings the column back. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @invader-zimm, thank you for the report. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0), unchecking Tool Box in Windows > Settings/Preferences > Preferences > UI Elements (or Windows > UI Elements > Tool Box) closes the Tool Box column completely instead of putting Blender's toolbar in its place; checking it again brings the column back on the left.
+
+Dragging the column's edge behaves as before in this version, so the Tool Box checkbox is the way to hide it completely.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #438 [CLOSED] Edge marquee selection doesnt grab all the edges it touches.
+labels:  | author: envwarby | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+This is probably a fundamental difference between blender and maya. in maya a marquee selection will grab all the edges that get touched by the drawn box. While blender on the other hand seems to only grab edges that are entirely contained within the selection box. I definitely prefer mayas approach. I googled if there is such a setting already in blender where you can switch from "entirely contained" to "touch anywhere" or perhaps "center" like you currently have with faces but I came up empty handed
+
+<img width="1238" height="1043" alt="MaqrqeeSelectionForEdgesDoesNotGrabAllTheEdges" src="https://github.com/user-attachments/assets/3d7c5863-16df-48c6-8eb1-2fdf10d239ad" />
+
+with blenders approach it is impossible to grab the edges seen in the maya shot without also grabbing the vertical lines connecting them and one by one deselecting them which  is very tedious.
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @envwarby. Edge marquee selection now picks every edge the box touches. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by envwarby (2026-11-22) ---
+hell yeah =)
+--- comment by 5hyuns (2026-11-22) ---
+Hi @envwarby, thanks again for the clear screenshot. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0), in mesh edit mode with edge selection, a marquee picks every edge it touches, like in Maya: the edges inside the box and the ones crossing its border. So the horizontal edges from your shot can be grabbed in one drag without picking up the vertical ones you then had to deselect one by one. Shift and Ctrl work as usual, and the whole drag is one undo step.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #439 [CLOSED] Planar UV Projection Z and Y Are Swapped
+labels:  | author: envwarby | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+or the buttons are miss labeled. X projection works 
+
+<img width="2106" height="835" alt="PlanarProjectionZandYAreSwapped" src="https://github.com/user-attachments/assets/0291392e-6c63-472d-bfb4-0cb2d47ec841" />
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @envwarby. Planar projection's X / Y / Z now follow the scene axes, so Y and Z are no longer swapped. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @envwarby, thank you for the report and the screenshot. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0), the Planar projection's X, Y and Z follow the scene axes, so Y and Z are no longer swapped; X stays as it was.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #440 [CLOSED] Planar Projected Uvs are not at the center of the 0to1 UV Space
+labels:  | author: envwarby | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+The uvs appear at the bottom which is not what maya is doing. When you do a uniquely unwrapped hero asset it doesnt really matter because you will place your uv shell somewhere else anyway but it is annoying if you do level-design with horizontally tiling wall textures then centered is always better.
+
+<img width="669" height="600" alt="UvShellsLandAtTheBottomNotInTheMiddleOfTheUVSpace" src="https://github.com/user-attachments/assets/dc930264-091e-40d3-b611-6f76d3ae5b32" />
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @envwarby. Planar projected UVs are now centred in the 0-1 UV space. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @envwarby, thank you, and the tiling wall textures example made the point very clear. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0), planar projected UVs land in the middle of the UV tile instead of at its bottom, so a horizontally tiling wall starts centred.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #441 [CLOSED] Shelf Editor Command Type: Python shows commands/code from wrong shelf button.
+labels:  | author: envwarby | created: 2026-11-21 | closed: 2026-11-22
+--- body ---
+I was trying to make myself 3 shelf buttons for an X,Y and Z Planar UV projection. in maya that takes a little bit of mel code where you pass some parameters to the command. I know you are not doing mel but i figured this shouldnt be too hard in python either. I was glad to see you can access the python commands that are hidden under the buttons ... except I think its always showing the ones from the first item in the shelve which for me is "create a poly cube". I rearranged the buttons to make the "create a poly cylinder" button be first to test this theory but the pyhton string always refers to: 
+
+import bpy
+
+bpy.ops.mesh.primitive_cube_add()
+
+that doesnt seem right.
+
+<img width="1600" height="836" alt="PythonCodeForDifferentButton" src="https://github.com/user-attachments/assets/6911da9c-9ce6-4978-8b81-b45994a54010" />
+--- comment by 5hyuns (2026-11-22) ---
+Thanks, @envwarby. In the Shelf Editor, Command Type: Python now shows the selected button's own command instead of another button's. I'm preparing the next version now and will post here as soon as it's out.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @envwarby, thank you for testing it so carefully (moving the cylinder button first showed it nicely). In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0), the Shelf Editor's Command Type: Python shows the selected button's own command instead of the first button's. For your three buttons, a Python command like `bpy.ops.allset.uv_planar(axis='X')` (and `'Y'`, `'Z'`) projects planar UVs along that axis.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #442 [CLOSED] UV > Cylindrical and Spherical depend on the view angle and don't fit the tile
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** UV > Cylindrical and UV > Spherical give different UVs depending on how the 3D View is turned when
+the menu item runs, and the result does not span the 0-1 tile (Cylindrical: V about -0.1 to 1.1 on a 1 x 2 x 0.5 box;
+Spherical: V 0.43 to 0.57).
+**Steps to reproduce:** 1. Create a cube, scale it to 1 x 2 x 0.5, Edit Mode, select all faces. 2. UV > Cylindrical.
+3. Undo, orbit the view to another angle, UV > Cylindrical again: the UVs differ. Same with UV > Spherical.
+**What Maya does:** the projection is placed on the selection's bounding box centre, its axis is the scene's up axis,
+and the view angle does not change the result; Cylindrical spans V 0-1 over the selection's height.
+**Version:** 0.20.1, Blender 5.2 LTS.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): UV > Cylindrical and Spherical are centred on the selection around the scene's up axis and fit the tile, whatever the view angle.
+
+
+######## ISSUE #443 [CLOSED] Some option windows read X / Y / Z as Y-up axes, unlike the Channel Box
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** the Channel Box, Symmetry and (since #439) UV > Planar use the scene's X / Y / Z as shown, but several
+option windows treat Y as the up axis (the scene's Z) and Z as the scene's -Y:
+- Edit > Duplicate Special: Translate 0 1 0 moves the copy along the scene's Z (its Translate Z in the Channel Box);
+  Rotate and Scale Y / Z are swapped the same way.
+- Constrain > Point / Orient / Scale: the Constraint axes Y / Z check boxes and the Scale Constraint Offset Y / Z.
+- Mesh > Mirror: Mirror Axis Y mirrors along the scene's Z.
+- Skeleton > Mirror Joints: Mirror Across XY / XZ reflect across the scene's XZ / XY planes.
+- Multi-Cut slice planes (XY / ZX), ShrinkWrap Along Y / Along Z, Aim-type constraints' World up vector (0 1 0).
+**Steps to reproduce:** select a cube, Edit > Duplicate Special (option box), Translate 0 1 0, Duplicate Special: the
+copy's Translate Z changes by 1 in the Channel Box, not its Translate Y.
+**What Maya does:** each value goes to the axis of the same name the Channel Box shows (Translate 0 1 0 adds 1 to the
+copy's Translate Y).
+**Note for the decision:** the Create option windows' Axis (default Y = upright) follows the same Y-up reading; making
+it follow the shown axes would also need its default changed to Z.
+**Version:** 0.20.1, Blender 5.2 LTS.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): option windows read X / Y / Z as the scene axes the Channel Box shows; option values saved by an older version keep doing what they did.
+
+
+######## ISSUE #444 [CLOSED] Extrude with edges and a curve selected ignores the curve
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** with mesh edges and a curve selected, Edit Mesh > Extrude (Curve: Selected) extrudes the edges in
+place; Divisions only adds rows on top of each other, the curve is not followed.
+**Steps to reproduce:** 1. Create a plane and a curve. 2. Select the curve, then the plane, Edit Mode, edge mode,
+select one border edge (the curve stays selected). 3. Extrude with Curve: Selected and Divisions 3.
+**What Maya does:** the edges are extruded along the curve in Divisions steps (with Taper and Twist), as faces are.
+**Version:** 0.20.1, Blender 5.2 LTS.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Extrude with edges and a curve selected extrudes the edges along the curve.
+
+
+######## ISSUE #445 [CLOSED] With Symmetry on, clicking a component selects only that side
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** with Symmetry on (Object X), clicking a vertex, edge or face selects only the clicked component; its
+mirrored partner is not selected, so a following Extrude or Bevel works on one side only. (Turning Symmetry on does
+extend the current selection to both sides.)
+**Steps to reproduce:** 1. Cube, Edit Mode, vertex selection. 2. Symmetry: Object X. 3. Click one vertex: only that
+vertex is selected.
+**What Maya does:** with Symmetry on, picking a component also selects its symmetric partner on the other side.
+**Version:** 0.20.1, Blender 5.2 LTS.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): with Symmetry on, clicks, marquees, lassos and double-clicked loops also select the mirror partners.
+
+
+######## ISSUE #446 [CLOSED] Marking Menu Editor: a Shelf Button item always runs the first button with that label
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+A marking menu item of type Shelf Button stores the shelf and the button's label only. When a shelf has several
+buttons with the same label, every such item runs the first of them.
+
+Steps
+1. Make a shelf with three buttons labelled "Planar" with different Python commands (for example X / Y / Z planar UV
+   projections), or use the FX Caching shelf, which has two "Delete Cache" buttons.
+2. Windows > Settings/Preferences > Marking Menu Editor: add three items of type Shelf Button. The list shows
+   "MyShelf / Planar" three times, with no way to tell them apart.
+3. Use the items: all three run the first "Planar" button.
+
+In Maya a shelf button dragged into a marking menu keeps that button's own command, so each item runs what its
+button does.
+
+Blender 5.2 LTS and 5.3, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): a Shelf Button item runs its own button when a shelf has several buttons with that label.
+
+
+######## ISSUE #447 [CLOSED] Windows > UI Elements > Status Line does nothing in the Maya layout
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+In the Maya layout the Status Line row stays as it is when Status Line is turned off (Windows > UI Elements, the
+hotbox's UI element items, or Preferences > UI Elements). Only the Status Line drawn in a viewport's tool header in
+other layouts reacts to it.
+
+Steps
+1. Maya mode, Maya layout.
+2. Windows > UI Elements > Status Line (turn it off).
+3. The Status Line row above the shelf is still there with all its buttons.
+
+In Maya the Status Line row goes away and the shelf stays; turning it on brings the row back.
+
+Blender 5.2.3 LTS, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): turning off the Status Line closes its row in the Maya layout; the shelf stays.
+
+
+######## ISSUE #448 [CLOSED] Turning off both Help Line and Command Line leaves Blender's status bar in their place
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+With Windows > UI Elements > Help Line and Command Line both off, the bottom row stays and shows Blender's own
+status bar (mouse hints, version) instead of closing, the same kind of problem as the Tool Box column
+(#437).
+
+Steps
+1. Maya mode, any layout.
+2. Windows > UI Elements: turn off Help Line, then Command Line.
+3. The bottom row is still there with Blender's status information.
+
+In Maya the Help Line and Command Line rows are hidden and nothing takes their place.
+
+Blender 5.2.3 LTS, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): with both Help Line and Command Line off, the bottom row goes away instead of showing Blender's status bar.
+
+
+######## ISSUE #449 [CLOSED] Switching to Blender removes another add-on's change to the timeline header or the toolbar
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+While Maya mode is on it replaces two class methods of Blender's UI: the timeline header's `draw_header`
+(`DOPESHEET_HT_editor_buttons`) and the toolbar's `tools_from_context` (`VIEW3D_PT_tools_active`); it also wraps
+`space_toolsystem_common.activate_by_id`. Switching to Blender puts back what was there when Maya mode started. An
+add-on enabled while Maya mode is on that wraps one of these loses its wrapper when Maya mode is switched off; if that
+add-on later restores what it found, it puts the kit's function back while Maya mode is off.
+
+Steps
+1. Maya mode on.
+2. Enable an add-on that wraps `DOPESHEET_HT_editor_buttons.draw_header` or `VIEW3D_PT_tools_active.tools_from_context`.
+3. Switch to Blender: the add-on's change is gone (Blender's own method is back).
+
+Expected: like the header draws fixed in 0.20.1, Maya mode takes back only its own change and leaves another
+add-on's in place (its own function doing nothing of its own while Maya mode is off).
+
+Blender 5.2.3 LTS, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): switching to Blender keeps another add-on's changes to the timeline header and the toolbar.
+
+
+######## ISSUE #450 [CLOSED] Kit editor windows asked for again stay behind other windows (Shelf Editor, Hotkey Editor, ...)
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+Floating panels come to the front when asked for again since 0.20.1, but the kit's editor windows do not: Shelf
+Editor, Hotkey Editor, Marking Menu Editor, Component Editor, Connection Editor, Hypergraph, Bookmark Manager and the
+other kit editor windows, and Windows > Modeling Editors > UV Editor. When such a window is already open behind
+another window, asking for it again does nothing visible.
+
+Steps
+1. Windows > Settings/Preferences > Shelf Editor.
+2. Windows > Settings/Preferences > Hotkey Editor: it opens over the Shelf Editor.
+3. Ask for the Shelf Editor again: it stays behind the Hotkey Editor.
+
+In Maya asking for an editor that is already open brings its window to the front.
+
+Blender 5.2.3 LTS on Windows, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): kit editor windows that are already open come to the front, at the same place and size, when asked for again.
+
+
+######## ISSUE #451 [CLOSED] Show > Joints off also hides rig controls drawn as curve shapes
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+A rig control that is a bone with a curve custom shape (the kit's NURBS control) disappears with Show > Joints off,
+because the panel's Joints filter hides whole armatures. Show > NURBS Curves already shows or hides these controls on
+their own.
+
+Steps
+1. A rig whose control bones use curve custom shapes.
+2. Viewport panel menu Show > Joints (turn it off).
+3. The controls are gone together with the joints.
+
+In Maya Show > Joints off hides the joints only; the NURBS curve controls stay visible (they follow Show > NURBS
+Curves).
+
+Blender 5.2.3 LTS, Maya Workflow Kit 0.20.1.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Show > Joints off keeps rig controls drawn as curve shapes visible.
+
+
+######## ISSUE #452 [CLOSED] Interface freezing issue
+labels:  | author: magmastk | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+The Maya interface is also lagging in edit mode, but when I switch to the Blender interface, it returns to normal and I can work as I wish; it seems the previous issue has been resolved. Thank you very much.
+--- comment by magmastk (2026-11-22) ---
+I tried to upload a video but got a ‘Failed to upload’ error. Sorry; it’s not a problem with the system, to put it simply.
+--- comment by 5hyuns (2026-11-22) ---
+Hi @magmastk, thank you for the report, and no worries about the video. You saw the Maya interface lag in Edit Mode while the Blender interface felt normal. I could reproduce a pause in Edit Mode in Maya mode on a dense mesh: right after a move or a click, the first mouse movement over the mesh waited while the kit's pre-selection highlight read the mesh again. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) that read is much faster, so the pause is gone.
+
+To be honest, one thing is still a little heavier than in Blender mode: while you drag, the kit redraws its component highlight, so on a very dense mesh Edit Mode in Maya mode can still feel slightly less smooth.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If Edit Mode still lags for you, please tell me in this issue and I'll reopen it.
+--- comment by magmastk (2026-11-23) ---
+Speaking for myself, I’m sure you’ve done a great job; there are bound to be a few shortcomings – nothing works flawlessly the first time round, especially when it comes to software. I’d like to thank you very much for your efforts.
+--- comment by 5hyuns (2026-11-24) ---
+Thank you so much for the kind words, @magmastk; they mean a lot.
+
+[0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) is out now. To be honest about what is left there: the pause in Edit Mode stays fixed, but on a very dense mesh, dragging in Edit Mode in Maya mode can still feel slightly less smooth than in Blender mode, because the kit redraws its component highlight while you drag.
+
+To update, install the zip over the one you have (Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept. One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units); scenes you already saved open unchanged.
+
+If Edit Mode starts to lag for you again, please tell me here and I'll reopen this.
+
+
+######## ISSUE #453 [CLOSED] Aim vector / Up vector and Motion Path Front / Up axis still read an object's axes the Y-up way
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** after #443 the option windows read X / Y / Z as the scene axes the Channel Box shows, but the local
+vectors of Constrain > Aim / Normal / Tangent (Aim vector, Up vector) and Animate > Motion Paths > Attach to Motion
+Path (Front axis, Up axis) still read an object's Y as its local Z and its Z as its local -Y. With the default Up vector
+0 1 0 an aimed object turns its local Z (Translate Z direction in the Channel Box) towards the world up.
+**Steps to reproduce:** create two locators, select both, Constrain > Aim (option box), Up vector 0 1 0, Add: the
+driven locator's local Z points up, not its local Y.
+**What Maya does:** the vectors are the object's own axes as the Channel Box shows them (Up vector 0 1 0 = the
+object's Y).
+**Note for the decision:** the same windows also aim joints, whose X runs down the bone; one default can't give the
+upright result for both an object (Up vector 0 0 1) and a joint (Up vector 0 1 0).
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Aim / Up vector and Motion Path Front / Up axis read the object's own axes as the Channel Box shows them.
+
+
+######## ISSUE #454 [CLOSED] The creation node's Axis / Pivot / Center in Channel Box INPUTS use the Y-up reading
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** a primitive made with Create > ... (option box) Axis Z (upright) shows Axis X 0, Axis Y 1, Axis Z 0 on
+its creation node (polyCylinder1 ...) in the Channel Box INPUTS and the Attribute Editor; Pivot / Center values are
+shown with Y and Z traded the same way. The option window and the node now show different numbers for the same axis.
+**Steps to reproduce:** Create > Polygon Primitives > Cylinder (option box), Axis Z, Create; open polyCylinder1 in the
+Channel Box INPUTS.
+**What Maya does:** the node shows the same Axis values the option window set.
+**Version:** the current development version (after #443), Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): a creation node's Axis, Pivot, Normal and Center in the Channel Box INPUTS are on the scene's axes.
+
+
+######## ISSUE #455 [CLOSED] Select > Grow on edges takes in too much, and Shrink keeps the mesh border
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** With edges selected, Select > Grow (or the > key) adds every edge of the faces around the selection. With vertices or faces selected on an open mesh, Select > Shrink (or <) never lets go of the ones on the mesh border; with the whole mesh selected it removes nothing.
+
+**Steps to reproduce:** 1. Create a Polygon Plane (4 x 4 subdivisions), right-click > Edge, click one inner edge. 2. Press > : many edges get selected. 3. Right-click > Face, select every face, press < : nothing changes.
+
+**What Maya does:** Grow on edges adds only the edges that share a vertex with the selected ones. Shrink treats the open border of the mesh as outside the selection, so the border faces / vertices go first (the whole plane shrinks to its inner faces).
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Select > Grow and Shrink follow Maya's rules on edges and on the mesh border.
+
+
+######## ISSUE #456 [CLOSED] Convert Selection > To Edge Loop on a border edge stops at the corners
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** On a Polygon Plane, select one border edge and run Select > Convert Selection > To Edge Loop: only the edges along that side are selected; the selection stops at the plane's corners.
+
+**Steps to reproduce:** 1. Create a Polygon Plane, right-click > Edge, click an edge on its outer border. 2. Select > Convert Selection > To Edge Loop.
+
+**What Maya does:** the whole border is selected, round the corners. (Select > Contiguous Edges stops at the corners in both.)
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): To Edge Loop on a border edge takes in the whole border.
+
+
+######## ISSUE #457 [CLOSED] Twist, Squash and Flare deformers bend from the middle and ignore bounds beyond -1 / 1
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Deform > Nonlinear > Twist, Squash and Flare spread their effect around the middle of the handle instead of from the Low bound to the High bound. A Twist with End angle 90 turns the bottom by -45 and the top by +45 degrees; a Flare with End flare 2 makes the bottom narrower and the top wider than the object. Squash gives a different height and bulge. Low bound values below -1 and High bound values above 1 change nothing.
+
+**Steps to reproduce:** 1. Create a polygon cube (subdivisions 2 / 4 / 2). 2. Deform > Nonlinear > Twist. 3. In the Channel Box set the twist's End Angle to 90: the cube's middle stays still and both ends turn. 4. Set High Bound to 5: nothing changes. Same with Flare (End Flare X / Z 2) and Squash (Factor 0.5).
+
+**What Maya does:** the Twist turns from Start angle at the Low bound to End angle at the High bound (the bottom stays, the top turns 90 degrees); Flare scales from Start flare at the Low bound to End flare at the High bound; bounds outside -1 / 1 stretch the effect over a longer range, so the object's result changes. Bend already works like Maya.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Twist, Squash and Flare deform like Maya in the handle's space, from the Low bound to the High bound.
+
+
+######## ISSUE #458 [CLOSED] Switching between blender and back to maya not saving viewport changes.
+labels:  | author: JinxSwe | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+When switching between Maya and Blender it doesn't save a few changes made. 
+
+1. Background. I'm use to the blueish background and always change it. Swapping to blender the background is still blue. But going back to Maya it turns grey again. 
+2. Grid. 9 times out of 10 I turn off the grid. Easier for me to see. But going Blender then back to maya it comes back and you have to turn it off again.  
+3. View port. When going to blender then back again it resets to that same default grey background with the grid in perspective mode. I always have 2 viewports open. Perspective and one of side/top/front. And maybe been focusing on one thing and have to redo if i've swapped over to blender and back. 
+
+https://youtu.be/YTr233GYfHg
+
+And all this is the same for save files. The view will go back to that default grey background with the grid in perspective mode. 
+
+
+Blender 5.3.0
+Maya workflow kit 0.20.1
+--- comment by 5hyuns (2026-11-22) ---
+Hi @JinxSwe, thank you for the clear list and the video. In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) the Maya layout keeps its viewport panels when you switch to Blender and back, and when you save the file and open it again: your blue background, the grid turned off and your two panels (perspective plus a side / top / front view, or the Four View) come back, and each panel keeps its view and its other display settings. A new scene still starts with one perspective panel.
+
+Two things are not brought back yet: the sizes of the Channel Box and Outliner docks, and Isolate Select.
+
+To update, download `maya-workflow-kit-0.21.0.zip` from the [0.21.0 release page](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) and drag it onto the Blender window (or use Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept.
+
+One change in this version that may affect you: new materials are now plain Blender Principled BSDF materials. Scenes you already saved render as before, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled ones once, if you want that.
+
+If it comes back or something still looks off, please let me know in this issue and I'll reopen it.
+
+
+######## ISSUE #459 [CLOSED] Bind Skin to Selected joints weighs joints next to an unselected branch differently
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Skin > Bind Skin with Bind to = Selected joints still uses the bone of an unselected child joint when it works out how far each selected joint reaches, so the vertices near that branch get different weights.
+
+**Steps to reproduce:** 1. Make a branched skeleton (a spine with a left and a right arm) and a mesh around it. 2. Select the spine and the left arm joints (not the right arm) and the mesh. 3. Skin > Bind Skin (options), Bind to: Selected joints, Bind Skin. 4. The vertices around the right arm's root are weighted as if the right arm's bone were still there.
+
+**What Maya does:** a joint that is not bound adds no reach to its parent: only the bones between bound joints count, and the vertices near the unbound branch go to the nearest bound joints.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): with Bind Skin to Selected joints, an unbound child no longer changes how far its parent's influence reaches.
+
+
+######## ISSUE #460 [CLOSED] Copy Skin Weights onto a skeleton with other joint names adds to the destination's weights
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Skin > Copy Skin Weights with Influence Association Closest joint, from a mesh skinned to one skeleton onto a mesh skinned to another skeleton whose joints have other names, adds the copied weights on top of the destination's own weights, so a vertex's weights sum to more than 1.
+
+**Steps to reproduce:** 1. Skin a column to a three-joint chain. 2. Skin a copy of the column to a second chain with other joint names. 3. Select the first column, then the second; Skin > Copy Skin Weights (options): Influence Association 1 = Closest joint. 4. The second column's vertices now carry their old weights plus the copied ones.
+
+**What Maya does:** the destination's weights are replaced by the copied ones (each vertex still sums to 1).
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Copy Skin Weights onto a skeleton with other joint names replaces the destination's weights instead of adding to them.
+
+
+######## ISSUE #461 [CLOSED] Sine and Wave deformers make a different shape from Maya's
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Deform > Nonlinear > Sine bends the object in a ripple of Blender's Wave modifier instead of a sine wave along the handle, and its points move by a different amount; Wave also gives other point positions (the ripple shape and the fall-off past Max radius differ).
+
+**Steps to reproduce:** 1. Create a polygon cube with 16 height subdivisions, scale it to a tall column. 2. Deform > Nonlinear > Sine. 3. Set Amplitude 0.3: the column waves with a different shape and height than in Maya. Same with a plane and Wave (Amplitude 0.2, Wavelength 1).
+
+**What Maya does:** Sine moves the points sideways along a sine curve of the handle's length (Amplitude scaled by the handle), between Low bound and High bound; Wave makes circular ripples up to Max radius.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Sine and Wave deform like Maya in the handle's space.
+
+
+######## ISSUE #462 [CLOSED] Copy Skin Weights "Closest bone" pairs joints like "Closest joint"
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** With Influence Association 1 = Closest bone, the weights land on the same joints as with Closest joint. When the destination chain runs the other way (its first joint at the top), each source joint's weight goes to the nearest destination joint instead of the joint whose bone lies along the source joint's bone.
+
+**Steps to reproduce:** 1. Skin a column to a three-joint chain going up. 2. Skin a copy of the column to a three-joint chain going down. 3. Select the first column, then the second; Skin > Copy Skin Weights (options): Influence Association 1 = Closest bone. 4. The bottom of the second column takes the weights of its bottom joint, as with Closest joint.
+
+**What Maya does:** Closest bone matches bones (the segment from a joint to its child): the source's lower bone pairs with the destination bone that lies over it, so the bottom of the column goes to the middle destination joint.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Copy Skin Weights with Closest bone pairs bones, not joints.
+
+
+######## ISSUE #463 [CLOSED] Fill Hole does nothing when only some border edges of the hole are selected
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Select one edge on the border of a hole (or a few of them) and run Mesh > Fill Hole: nothing is filled and a "No hole to fill" warning appears.
+
+**Steps to reproduce:** 1. Create a Polygon Plane, delete a few faces in its middle. 2. Right-click > Edge, click one edge of the hole. 3. Mesh > Fill Hole.
+
+**What Maya does:** the whole hole is closed with one face.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Fill Hole closes the whole hole when one of its border edges is selected.
+
+
+######## ISSUE #464 [CLOSED] Ungroup's "Preserve position" off changes nothing
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** In Edit > Ungroup ❒ with Preserve position turned off, the children still stay exactly where they were.
+
+**Steps to reproduce:** 1. Group a cube (Ctrl+G), move and rotate the group. 2. Edit > Ungroup ❒, turn Preserve position off, Ungroup.
+
+**What Maya does:** the children keep their own Translate / Rotate / Scale values under the new parent, so they jump by the group's transform.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Ungroup with Preserve position off keeps the children's local values.
+
+
+######## ISSUE #465 [OPEN] Circularize puts the circle at a different height and leaves inner vertices where they were
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 
+--- body ---
+**What happens:** On a curved mesh, select a block of faces and run Edit Mesh > Circularize: the circle lies in the plane through the average of its border vertices, and the vertex inside the block stays at its old height, sticking out of the new circle.
+
+**Steps to reproduce:** 1. Create a Polygon Plane (4 x 4), pull the middle vertex up a little and soft-select so the plane is domed. 2. Select the four middle faces. 3. Edit Mesh > Circularize.
+
+**What Maya does:** the circle lies in the plane through the average of all the selected faces' vertices, and the inner vertex is moved onto that plane.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Partly done in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Circularize on faces puts the circle at the right height and on the right plane, and moves the inner vertices onto that plane. Still open: on larger blocks Maya spreads the inner vertices further out towards the circle, and Circularize on an edge loop or on vertices may start the even spacing at another vertex. Keeping this open for those.
+
+
+######## ISSUE #466 [CLOSED] Edit Edge Flow flattens edges that end on a mesh border
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** On a domed plane, select an edge loop that runs from one border to the other and run Edit Mesh > Edit Edge Flow: the two vertices on the border drop down onto the straight line between their border neighbours, and the inner vertices settle a little below the dome.
+
+**Steps to reproduce:** 1. Create a domed Polygon Plane (4 x 4). 2. Double-click the middle edge row (border to border). 3. Edit Mesh > Edit Edge Flow.
+
+**What Maya does:** the loop keeps following the dome; the border vertices stay almost where they were.
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Edit Edge Flow keeps a loop that runs from border to border on the surface.
+
+
+######## ISSUE #467 [CLOSED] Paste Keys Insert with several Copies takes the later copy's key where two copies meet
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+With Paste method Insert and Copies above 1, the last key of one copy and the first key of the next land on the same frame. The kit kept the later copy's key there.
+
+**Steps**
+1. Key Translate X of one object at frames 1, 10 and 20 (values 0, 5, 2) and copy the keys (Key > Copy Keys).
+2. Give a second object keys at frames 1, 5, 8, 15 and 30, go to frame 5 and select it.
+3. Key > Paste Keys option box: Paste method Insert, Copies 2, Time range Current.
+4. At the frame where the two copies meet (frame 24), the value is the second copy's first key.
+
+**Maya**
+Insert keeps the earlier copy's key where two copies meet; Merge keeps the later one.
+
+**Version**
+0.20.1. Fixed in the development version.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): with Paste Keys Insert and several Copies, the earlier copy's key stays where two copies meet.
+
+
+######## ISSUE #468 [CLOSED] A new camera starts with Blender's F Stop, Focus Distance and Orthographic Width
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+Create > Cameras > Camera made a camera whose F Stop, Focus Distance and Orthographic Width were Blender's own values, so the Attribute Editor showed values a Maya camera never starts with, and switching the camera to orthographic framed a much narrower width.
+
+**Steps**
+1. Create > Cameras > Camera.
+2. Look at F Stop, Focus Distance and Orthographic Width in the Attribute Editor.
+
+**Maya**
+A new camera starts with F Stop 5.6, Focus Distance 5 and Orthographic Width 30.
+
+**Version**
+0.20.1. Fixed in the development version.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): a new camera's F Stop, Focus Distance and Orthographic Width start like in Maya instead of Blender's.
+
+
+######## ISSUE #469 [CLOSED] Bake Simulation keys are linear, so values between baked samples are straight lines
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+Key > Bake Simulation gave the baked keys linear interpolation. With Sample by above 1, the values between the baked keys followed straight lines instead of a smooth curve.
+
+**Steps**
+1. Point-constrain an object to a keyed object that moves over frames 1-10.
+2. Key > Bake Simulation option box: Time range Start/End 1-10, Sample by 2.
+3. Look at the baked curve in the Graph Editor between the keys.
+
+**Maya**
+Baked keys get the default tangents (Auto) like any new key, so the curve between samples is smooth.
+
+**Version**
+0.20.1. Fixed in the development version.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Bake Simulation gives the baked keys Auto tangents, so values between samples follow a curve.
+
+
+######## ISSUE #470 [CLOSED] A new Standard Surface starts with other Specular Roughness and Coat Roughness values than Maya's
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+A Standard Surface created in the Hypershade (or with Assign New Material) started with a Specular Roughness and a Coat Roughness different from a new standardSurface in Maya, so its highlight looked duller.
+
+**Steps**
+1. Hypershade: Create > Standard Surface.
+2. Look at Specular > Roughness and Coat > Roughness in the Attribute Editor.
+
+**Maya**
+A new standardSurface starts with Specular Roughness 0.2 and Coat Roughness 0.1.
+
+**Version**
+0.20.1. Fixed in the development version.
+--- comment by 5hyuns (2026-11-22) ---
+In [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) the kit keeps Blender's own material for new materials: a new Lambert, Blinn, Standard Surface and the rest is a plain Principled BSDF with Blender's starting values, and the Hypershade, the Attribute Editor, the menus and texture assignment are what feel like Maya. So the Standard Surface values from this issue are not set any more. Scenes made with an older version keep rendering the same, and Lighting/Shading > Convert Old Kit Materials turns their materials into plain Principled BSDF once if you want that. Closing as not planned.
+
+
+######## ISSUE #471 [CLOSED] A Linear tangent on one key straightens both neighbouring segments
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+Setting Tangents > Linear on a single key whose neighbours keep Auto tangents makes the curve a straight line on both sides of that key, all the way to the neighbouring keys.
+
+**Steps**
+1. Key Translate X at frames 1, 10 and 20 (values 0, 5, 2).
+2. In the Graph Editor select only the key at frame 10 and pick Tangents > Linear.
+3. The segments 1-10 and 10-20 both become straight lines.
+
+**Maya**
+A Linear tangent only points that key's in and out tangents at the neighbouring keys. A segment is straight only when the keys at both of its ends are linear, so here both segments stay curved near the Auto keys.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): a Linear tangent points at the neighbouring keys, and a segment is straight only between two Linear keys.
+
+
+######## ISSUE #472 [CLOSED] Linear Pre / Post Infinity keeps rising past keys whose end tangents are flat
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+Curves > Pre Infinity / Post Infinity > Linear on a curve with Auto keys continues the curve with a slope before the first key and after the last key. Setting Linear on one side also makes the other side linear.
+
+**Steps**
+1. Key Translate X at frames 1, 10 and 20 (values 0, 5, 2) with the default tangents.
+2. Graph Editor: Curves > Post Infinity > Linear, then Curves > Pre Infinity > Linear.
+3. Before frame 1 and after frame 20 the value keeps changing.
+
+**Maya**
+Linear infinity follows the end key's tangent. An Auto end key is flat, so the value stays at the first / last key's value. Each side keeps its own infinity type.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Linear infinity follows the end key's outer tangent, and each side keeps its own infinity setting.
+
+
+######## ISSUE #473 [CLOSED] Frame Selected on several objects frames them from farther away than Maya
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+With two objects selected that are apart from each other, Frame Selected (F) in the perspective view leaves more room around them than Maya does. One object alone frames the same as in Maya.
+
+**Steps**
+1. Create a polygon cube and a polygon sphere, move the sphere to X 5.
+2. Select both.
+3. Press F in the persp view: the pair fills less of the view than in Maya.
+
+**Maya**
+The view is centred on the box around both objects and comes as close as the two objects' own bounding boxes allow, so the pair fills the view up to the usual margin.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Frame Selected on several objects comes as close as their own bounding boxes allow.
+
+
+######## ISSUE #474 [CLOSED] A new scene's default material is lambert1, and the first new Standard Surface is standardSurface1
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+New objects get the lambert1 default material, and the first Standard Surface made in a scene is named standardSurface1.
+
+**Maya 2026**
+New objects get the OpenPBR Surface default material. A new scene also holds lambert1 and standardSurface1, so the first Standard Surface you create is standardSurface2.
+
+**Steps**
+1. Start a new scene in Maya mode and create a polygon cube.
+2. Look at its material in the Attribute Editor: lambert1.
+3. Create a Standard Surface in the Hypershade: it is named standardSurface1.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+
+Whether the kit should follow this (it changes the default material of every new object) is still to be decided.
+--- comment by 5hyuns (2026-11-22) ---
+The kit keeps Blender's own material (Principled BSDF) for new objects and makes working with materials feel like Maya instead: the Hypershade, the Attribute Editor, the menus and assigning textures. New objects keep getting lambert1, which in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) is a plain Principled BSDF with Blender's starting values, and giving them an OpenPBR-style starting material is not planned, so I'm closing this as not planned.
+
+
+######## ISSUE #475 [CLOSED] Ramp Shader's Specularity row changes the size of the highlight
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+In the Attribute Editor of a Ramp Shader, the Specularity row reads and changes the material's roughness, so raising it makes the highlight wider and duller instead of stronger.
+
+**Steps**
+1. Hypershade: Create > Ramp Shader, assign it to a sphere.
+2. In the Attribute Editor change Specularity.
+3. The highlight changes size, not strength.
+
+**Maya**
+Specularity is the strength of the highlight; its size is set by Eccentricity, a separate row.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+The Ramp Shader stays as it is in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): the kit builds materials on Blender's Principled BSDF rather than rebuilding Maya's own shading models, so the Specularity row keeps driving the material's roughness. Closing as not planned.
+
+
+######## ISSUE #476 [CLOSED] Locked channels are keyed
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+Lock Translate X in the Channel Box, then Key Selected, Key All Keyable or press S: the locked channel gets a key.
+In Maya a locked channel is never keyed (the other channels still are). Expected: locked channels skipped.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): locked channels are no longer keyed.
+
+
+######## ISSUE #477 [CLOSED] Channel Box rename refuses names Maya cleans up
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+Typing `1box`, `a-b`, `x.y`, `box#`, `élan` or `ns:box` in the Channel Box name field (or the Status Line rename)
+shows "not a valid name". Maya renames instead: leading digits and symbols dropped (`box`), other illegal characters
+become `_` (`a_b`, `x_y`), a trailing `#` becomes a number (`box1`), accents dropped (`elan`), a namespace prefix that
+does not exist dropped (`box`). Renaming to `Cube_01` also names the shape `Cube_Shape01`; Maya names it `Cube_Shape1`.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): renaming in the Channel Box cleans up a typed name like Maya instead of refusing it.
+
+
+######## ISSUE #478 [CLOSED] Ungroup puts the children back in their old Outliner places
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+Group pCube1 and pSphere1, then Edit > Ungroup: the Outliner shows pCube1, pSphere1, locator1. Maya puts ungrouped
+children last among their new siblings (locator1, pCube1, pSphere1), as Unparent already does in the kit.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Ungroup lists the freed children last among their new siblings in the Outliner.
+
+
+######## ISSUE #479 [CLOSED] New cameras are renderable and new directional lights have a light angle, unlike Maya
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+A camera from Create > Cameras > Camera is Renderable, and its Gate Mask Opacity is lower than a new Maya camera's. In Maya a new camera is not renderable. A new directional light's Light Angle is above 0; Maya's starts at 0.
+
+Expected: the same starting values as a new camera / directional light in Maya.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): new cameras start not renderable, and a new directional light starts with sharp shadows, like in Maya.
+
+
+######## ISSUE #480 [CLOSED] Polygon primitives other than Cylinder lack Height Baseline and Create UVs
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+After Create > Polygon Primitives > Cube (also Sphere, Cone, Plane, Torus), the creation node in the Channel Box INPUTS
+and in the Attribute Editor lists Width / Height / Subdivisions and Axis, but not Height Baseline or Create UVs. In
+Maya both are shown for these nodes (Height Baseline as a keyable channel, Create UVs as a non-keyable one), and the
+kit's Cylinder already has them. Expected: the same two rows on every polygon primitive's creation node, changing the
+mesh like on the Cylinder.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): the polygon Cube, Sphere, Cone, Plane and Torus nodes have Height Baseline and Create UVs in the Channel Box, like the Cylinder.
+
+
+######## ISSUE #481 [OPEN] Channel Box SHAPES rows of cameras, lights and locators differ from Maya
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 
+--- body ---
+- Camera: SHAPES shows Focal Length plus Clip Start / Clip End. Maya's Channel Box shows Horizontal Film Aperture,
+  Vertical Film Aperture, Focal Length, Lens Squeeze Ratio, F Stop, Focus Distance, Shutter Angle, Center Of
+  Interest and Locator Scale, and no clip planes.
+- Point / directional / spot light: only Color R/G/B and Intensity (spot: also Cone Angle, Penumbra Angle). Maya also
+  shows Use Ray Trace Shadows, Shad Color R/G/B, Use Depth Map Shadows and Dmap Bias, and Dropoff on a spot light.
+- Locator: no SHAPES section. Maya shows locatorShape1 with Local Position X/Y/Z and Local Scale X/Y/Z.
+Expected: the Maya rows where Blender has a matching setting; rows without one left out rather than replaced by
+Blender-named rows.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Partly done in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): a camera's SHAPES shows Horizontal / Vertical Film Aperture, Focal Length, F Stop, Focus Distance and Locator Scale, and lights show Use Ray Trace Shadows. Still open: rows with no matching Blender setting (camera Lens Squeeze Ratio, Shutter Angle and Center Of Interest; light Shadow Color, Use Depth Map Shadows, Dmap Bias and the spot light's Dropoff) and the locator's Local Position and Local Scale. Keeping this open for those.
+
+
+######## ISSUE #482 [CLOSED] Attribute Editor Film Aperture is shown in millimetres
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+The camera tab's Horizontal / Vertical Film Aperture show the sensor size in millimetres. Maya shows these attributes
+in inches. Expected: inches, so a value taken from a Maya scene or a camera sheet means the same.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): the Attribute Editor shows Film Aperture in inches, like Maya.
+
+
+######## ISSUE #483 [CLOSED] Sew UV Edges moves the whole shell
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+ Select the border edges between two separate UV shells and run UV > Sew UV Edges (or Cut/Sew > Sew in the UV Editor): the smaller shell is moved, turned and scaled onto the other shell.
+
+**Maya**
+ neither shell moves; only the UVs on the sewn edges are joined, each pair meeting half-way. Moving the shell is what Move and Sew does.
+
+**Steps**
+ 1. Create a Polygon Plane. 2. Cut the UVs along the middle edge row. 3. Move and rotate one half in the UV Editor. 4. Select the same edges and Sew UV Edges.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Sew UV Edges leaves the shells in place; the UVs on each edge meet half-way.
+
+
+######## ISSUE #484 [CLOSED] Move and Sew does nothing on a border inside one shell
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+ On a default Polygon Cube, select the edge where the left and back faces meet (an open border of the same UV shell) and run Cut/Sew > Move and Sew: nothing happens and a warning asks for edges between two shells.
+
+**Maya**
+ the edge is sewn like Sew UV Edges (the two UVs at each end meet half-way).
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Move and Sew on a border inside one UV shell sews it like Sew UV Edges.
+
+
+######## ISSUE #485 [CLOSED] Unfold closes a cut inside a UV shell
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+ Create a Polygon Cylinder, select all faces and run UV Editor > Modify > Unfold: the side shell's vertical cut is joined, so the side unfolds as a closed tube and comes out badly stretched.
+
+**Maya**
+ every existing UV cut stays cut; the side unfolds flat without stretching.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Unfold keeps the cuts inside a UV shell open.
+
+
+######## ISSUE #486 [CLOSED] Layout turns shells and keeps uneven texel density
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+ UV Editor > Modify > Layout rotates many shells (90 or 180 degrees, cylinder caps by odd angles) and keeps each shell's current size, so shells that were scaled up stay bigger than the rest.
+
+**Maya**
+ Layout keeps every shell's orientation and first scales the shells to their 3D size ratio, so all shells get the same texel density; then it packs them into 0-1.
+
+**Steps**
+ 1. Polygon Cube, UV > Automatic. 2. Scale one shell up in the UV Editor. 3. Select all faces, Modify > Layout.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): UV Layout keeps the shells' orientation and gives them one texel density before packing.
+
+
+######## ISSUE #487 [CLOSED] UV > Planar ignores the object's rotation, and the menu item projects differently from the option window
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens**
+ (a) On a rotated object, UV > Planar projects along the object's own axes and fits its own size. (b) Clicking UV > Planar (no options saved) projects along the faces' average direction, while the option window's Project button (X axis, Bounding box) projects along X.
+
+**Maya**
+ the projection goes along the scene's X / Y / Z axis and fits the selection's bounding box in the scene; the menu item and the option window's defaults give the same result.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): UV > Planar projects in scene space (the object's move, turn and scale count), and the menu item gives the same result as the option window's Project button.
+
+
+######## ISSUE #488 [OPEN] UV > Automatic with 3, 4, 5, 8 or 12 planes gives other shells than Maya
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 
+--- body ---
+**What happens**
+ with Planes set to anything but 6, the number of shells and how faces are grouped differ from Maya (for example a cube with 4 planes or 8 planes).
+
+**Maya**
+ faces are grouped onto the given number of planes the same way; 6 planes already match.
+
+**Version**
+0.20.1 and the current development version, Blender 5.2 LTS and 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Partly done in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): UV > Automatic groups faces like Maya for most Planes choices. A face that lies exactly halfway between two planes (for example a cube's faces with 8 planes, or some faces of a cylinder) can still go to the other plane than in Maya, so those shells differ; with 12 planes this happens in a few such cases too. Keeping this open for that.
+
+
+######## ISSUE #490 [CLOSED] Extrude along a curve: faces turn wrongly on a curve that bends in more than one plane
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Edit Mesh > Extrude with faces and a curve selected (Curve: Selected), Divisions 4, on a curve that bends sideways as well as up: each step turns the faces straight from their first direction onto that step's direction, so a sideways bend tilts the faces differently and the steps drift off by a few hundredths of a unit.
+
+**Steps to reproduce:** 1. Create a plane (1 x 1) and a cubic curve that rises and bends sideways. 2. Select the curve, then the plane's face. 3. Extrude, Divisions 4.
+
+**What Maya does:** each step turns the faces on from the previous step's direction (the turns add up along the path).
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0) together with #444: each step along the curve turns the faces on from the previous step, so a curve that bends in more than one plane keeps them right.
+
+
+######## ISSUE #491 [CLOSED] Insert Edge Loop with edge flow: the new loop sits a little off the surface curve
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Insert Edge Loop with "Insert with edge flow" on a curved surface (e.g. a plane bent into an arc): the new loop at the middle of the ring sits slightly below / above the surface curve; the gap grows with the curvature (a few hundredths of a unit on a strong bend).
+
+**Steps to reproduce:** 1. Create a Polygon Plane (4 x 4) and bend its rows into an arc. 2. Insert Edge Loop Tool options: Insert with edge flow on. 3. Insert a loop in the middle of a ring.
+
+**What Maya does:** the loop at the middle follows the same curve as Edit Edge Flow (tangents along the ring edges beyond the two ring neighbours).
+
+**Version:** 0.20.1 and the current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): Insert and Offset Edge Loop with edge flow place the new loop on the same curve as Edit Edge Flow.
+
+
+######## ISSUE #492 [CLOSED] Squash deformer: Start Smoothness and End Smoothness are missing
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** Deform > Nonlinear > Squash has no Start Smoothness / End Smoothness attributes; the bulge always has its sharp shape near the bounds.
+
+**Steps to reproduce:** 1. Create a polygon cylinder with many height divisions. 2. Deform > Nonlinear > Squash. 3. Set Factor 0.5 and look for Start Smoothness in the Channel Box.
+
+**What Maya does:** Start / End Smoothness (0 to 1) round the bulge off towards the Low / High bound; at 1 the side eases in smoothly from the bound.
+
+**Version:** current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): the Squash deformer has Start Smoothness and End Smoothness, which round the bulge off towards the bounds.
+
+
+######## ISSUE #493 [CLOSED] Twist, Squash, Flare, Sine and Wave on a lattice or a NURBS surface still use Blender's own shapes
+labels:  | author: 5hyuns | created: 2026-11-22 | closed: 2026-11-22
+--- body ---
+**What happens:** on a lattice or a NURBS surface the Twist, Squash, Flare, Sine and Wave deformers still bend around the middle and ignore bounds beyond -1 / 1 (Sine / Wave make Blender's ripple); on meshes and curves they work like Maya.
+
+**Steps to reproduce:** 1. Create a lattice (Deform > Lattice) or a NURBS plane. 2. Deform > Nonlinear > Twist, End Angle 90.
+
+**What Maya does:** the same shape as on a mesh, in the handle's space.
+
+**Version:** current development version, Blender 5.2 LTS / 5.3.
+--- comment by 5hyuns (2026-11-22) ---
+Fixed in [0.21.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.21.0): on a lattice or a NURBS surface Twist, Squash, Flare, Sine and Wave take the same shapes as on a mesh. Since a lattice or a surface can't take Geometry Nodes, the shape is kept as a shape key named after the deformer, updated when the handle, the points or a value change; its values live on the handle and can be keyed.
+
+
+######## ISSUE #494 [CLOSED] Improvements to UV Editor
+labels:  | author: suenwaichit | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+First of all, I want to say thank you for this project and the continuous improvements. I have filed a few issues in the past week and they are all resolved extremely quickly. It has far exceeded my expectation.
+
+I would like the UV Editor to have the "Move", "Rotate" and "Scale" features from Maya. Also, it would be awesome if you could make the UI look closer to Maya by left aligning the text and add glyph icons next to them.
+
+<img width="891" height="1297" alt="Screenshot 2026-11-23 103853" src="https://github.com/user-attachments/assets/e85e84d3-6344-4410-a789-6be1c55fc0a3" />
+
+<img width="890" height="1327" alt="Screenshot 2026-11-23 104036" src="https://github.com/user-attachments/assets/97dd4979-4538-47a3-bbc6-b211fd8f0573" />
+--- comment by 5hyuns (2026-11-23) ---
+Thank you for the kind words and for this request, and for all the reports you sent this past week. They help a lot.
+
+Here is how the UV Editor work is split up:
+
+- **Move, Rotate and Scale** in the UV Toolkit (the Transform section's numeric fields and buttons, with the Pivot section and the 3x3 snap grid in Align and Snap) are being done here in #494.
+- While looking at the UV Editor as a whole, I filed these as separate issues:
+  - #497: option windows for Unfold and Layout
+  - #502: option windows for the other Cut/Sew and Modify items
+  - #499: Ctrl+right-click selection conversion menu in the UV Editor
+  - #501: Ctrl+Shift+right-click tool options menu in the UV Editor
+  - #498: Optimize giving the same result as in Maya
+  - #500: Unfold / Optimize / Cut / Sew / Pin as real brush tools
+- The look you mentioned (left-aligned text with icons) is a separate step after these, and I'm keeping it on this issue.
+
+I'll post here again once these are in a release.
+--- comment by 5hyuns (2026-11-24) ---
+Hi @suenwaichit, as promised, here is the update: everything from this request is in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0). Thank you again; this one grew into the biggest UV Editor update the kit has had.
+
+**Move, Rotate and Scale.** Open the UV Toolkit (the tab on the right side of the UV Editor) and look at the Transform section:
+
+- **Pivot:** nine buttons put the pivot on a corner, an edge middle or the centre of the selected UVs (or of the UV range). Edit Pivot lets you drag it, Reset puts it back on the selection's centre. The UV Editor's own Move / Rotate / Scale turn about the same pivot.
+- **Move:** the eight arrow buttons move the selection by the step, and typing a U or V value moves the selection there. With Retain Component Spacing off, every selected UV goes onto that value.
+- **Rotate:** turns by the angle, either way; right-click a Rotate button for the preset angles. On a non-square image it turns in the image's pixels, so shapes keep their look.
+- **Scale:** by the factor in U and V, U or V; Shrink divides.
+- The step, angle and factor fields have presets, each area has its Step Snap row, and there is Distribute U / V.
+- **Align and Snap** has the 3x3 Snap grid: the selected shells move as one block onto a corner, an edge middle or the centre of the range.
+
+**The look you asked for.** The toolkit's command buttons now show a picture with the text starting from the left edge, flat until the pointer is over them, in even columns; Align is a row of six pictures. The pictures are the kit's own drawings, so they will not look exactly like Maya's icons, but each one should tell you what the button does at a glance.
+
+**The other pieces I split out** are in 0.22.0 too, and I'm closing them along with this one:
+
+- option windows for Unfold, Layout and the other Cut/Sew and Modify items (#497, #502);
+- Ctrl+right-click selection conversion menu and Ctrl+Shift+right-click tool options menu (#499, #501);
+- Optimize evening out UV distortion like Maya, with its Legacy (relax) method (#498);
+- Unfold, Optimize, Cut, Sew, Pin, Smear, Smudge, Lattice, Grab and Pinch as real brush tools in Tools, with their brush marking menu, middle-mouse drag for size and strength, and their options (#500).
+
+**What is still different:** the Unfold option window keeps "Prevent self border intersections", "Map size" and "Room space" greyed (#504), and on a shell that is squashed and bent at the same time, one Optimize iteration can leave a slightly different shape than Maya (#521). Both stay open.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > Install from Disk); your shelves, hotkeys and the kit's settings are kept. If anything in the UV Editor still feels off in real work, please open a new issue or tell me here. Your reports have been a great help.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+
+######## ISSUE #495 [CLOSED] Shift and right-click/or right-click and drag feature
+labels:  | author: quangvupantheravn | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+<img width="464" height="649" alt="image" src="https://github.com/user-attachments/assets/73a59697-18c5-4434-ac45-21720d38b0e0" />
+
+<img width="423" height="482" alt="image" src="https://github.com/user-attachments/assets/54882c17-f09f-45d6-9ba8-70b70ac22be1" />
+
+In Maya, when I hold Shift and right-click (or right-click and drag), this menu pops up. Is it possible to add this feature? Image 1 shows this action when an object is selected, and Image 2 shows it when an edge is selected.
+--- comment by 5hyuns (2026-11-24) ---
+Hi @quangvupantheravn, thank you for the request and the two screenshots, and sorry for the slow answer!
+
+Good news: the kit already has these menus. With Maya mode on, hold **Shift** and **right-click** (or right-click and drag) over the 3D View:
+
+- with an object selected you get the object menu (Extrude, Multi-Cut, Target Weld Tool ... and the list below it), like your first screenshot;
+- in edge mode you get the edge menu (Bevel Edge, Delete Edge, Flip/Spin Edge ...), like your second one;
+- vertex, face and UV modes have their own menus as well.
+
+The one thing that was missing was the pictures: the items were text only. Since [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0), the items of these menus (and of the other marking menus) show their command's picture left of the label, on the radial items and in the list below, so you can find a command by its picture like in Maya (#525). The pictures are the kit's own drawings, so they will not look exactly like Maya's icons.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > Install from Disk); your shelves, hotkeys and settings are kept.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+I'm closing this since the menus are there. If nothing opens when you try it, or a menu shows different items from what you expect, please tell me what you see and I'll reopen it.
+
+
+######## ISSUE #496 [CLOSED] Maya mode: Pose Breakdowner, Relax and Push to Breakdown have no hotkey or visible menu entry
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+From Discussion #400.
+
+**What happens**
+With Maya mode on, Blender's pose in-between tools have no hotkey and no visible menu entry:
+
+- Shift+E is Maya's Set Key on Rotate, so Blender's Pose Breakdowner shortcut is gone.
+- F3 switches the menu set, so Blender's F3 search is gone too (the kit's search is Ctrl+F).
+- The 3D View header shows the Maya menus, so Pose > In-Betweens is not on screen.
+
+Pose Breakdowner, Relax Pose to Breakdown and Push Pose from Breakdown can still be found with Ctrl+F
+("breakdown"), but an animator who uses them all the time has no direct way to reach them.
+
+**Expected**
+In Maya mode these Blender pose tools have a place a Maya user can find, for example in the Animation menu set's
+Key menu and/or the Graph Editor, without taking Maya's own hotkeys.
+
+**Steps**
+1. Maya mode on, add an armature, Pose Mode, key a bone on two frames, go to a frame between them.
+2. Press Shift+E: a rotate key is set (Maya), no breakdowner.
+3. Look through the Maya menus for Breakdowner: not found. Ctrl+F > "breakdown" finds it.
+
+Blender 5.2 LTS and 5.3, kit 0.21.0.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Key > Pose Breakdowner, Relax Pose to Breakdown and Push Pose from Breakdown sit right below Set Breakdown Key.
+
+
+######## ISSUE #497 [CLOSED] UV Editor: Unfold and Layout have no option window
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, UV Editor > Modify > Unfold and Modify > Layout have no option window. The menu items run with fixed settings, and the option box (❒) next to them opens nothing. Unfold and Layout are the two UV Editor commands used most, and in Maya users open their option windows often.
+
+Expected (like Maya):
+- Unfold ❒ opens the Unfold Options window: method, iterations, prevent border self-intersection, prevent triangle flips, map size, room space, pack. Apply / Unfold / Close as in Maya.
+- Layout ❒ opens the Layout Options window: layout method, shell padding, tile padding, map size, rotate, pre-scale, pre-rotate, layout region, stacking. Apply / Layout / Close as in Maya.
+- The settings stay between uses, and the menu item and Ctrl+U / Ctrl+L use them. The UV Toolkit Unfold / Layout buttons and Shift+right-click menu items use the same settings.
+
+Steps:
+1. Maya mode, a Polygon Cube in edit mode, open the UV Editor.
+2. Modify > Unfold ❒ or Modify > Layout ❒.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Modify > Unfold and Layout open their option windows (option box or Shift+click).
+
+
+######## ISSUE #498 [CLOSED] UV Editor: Optimize gives Blender's Minimize Stretch result instead of Maya's Optimize
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, UV Editor > Modify > Optimize (also the UV Toolkit Optimize button and the Shift+right-click menu item) runs Blender's Minimize Stretch. Its result is not Maya's Optimize result: Optimize should even out the UV distortion of the selected shells the way Maya does, keeping the shell borders and shell size the way Maya keeps them, and it has no option window.
+
+Expected (like Maya): the same UV positions as Maya's Optimize for the same mesh and settings, and Optimize ❒ opens its option window.
+
+Steps:
+1. Maya mode, a Polygon Sphere, UV > Automatic, then scale some UVs in the UV Editor.
+2. Select all faces, Modify > Optimize.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Modify > Optimize evens out UV distortion like Maya, with its options; strongly distorted shells are followed up in #521.
+
+
+######## ISSUE #499 [CLOSED] UV Editor: Ctrl+right-click opens no selection conversion marking menu
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, Ctrl+right-click in the UV Editor opens nothing. In Maya it opens the selection conversion marking menu of the UV Editor (to vertices, edges, faces, UVs, UV shell, shell border, perimeter, edge loop and so on), the same way Ctrl+right-click converts the selection in the 3D View.
+
+Expected (like Maya): Ctrl+right-click in the UV Editor (edit mode, UV mode) opens the conversion marking menu; flicking or choosing an item converts the selection and keeps the UV Editor's component mode in step.
+
+Steps:
+1. Maya mode, a Polygon Cube in edit mode, open the UV Editor.
+2. Select a few UVs, Ctrl+right-click in the UV Editor.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Ctrl+right-click in the UV Editor opens the selection conversion marking menu.
+
+
+######## ISSUE #500 [CLOSED] UV Editor: Tools > Unfold, Optimize, Cut, Sew, Pin and the other UV brushes are not brush tools
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, UV Editor > Tools > Unfold, Cut, Sew and Pin (and the Optimize, Smear, Lattice, Smudge and Symmetrize tools) are not tools: Unfold / Cut / Sew / Pin run the command once on the selection, the others are greyed. In Maya they are brush tools: you drag over UVs or edges in the UV Editor (Unfold / Optimize relax the UVs under the brush, Cut / Sew cut or sew the edges you drag across, Pin pins the UVs you paint), with a brush size and strength.
+
+Expected (like Maya): choosing the tool makes it the active UV Editor tool; dragging applies it under the brush; B + drag changes the brush size like Maya; Q / W / E / R leave the tool.
+
+Steps:
+1. Maya mode, a Polygon Sphere in edit mode, open the UV Editor.
+2. Tools > Unfold, then drag over the UVs.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Tools > Unfold, Optimize, Cut, Sew, Pin, Smear, Smudge and Lattice are UV Editor brush tools that work on the UVs under the brush.
+
+
+######## ISSUE #501 [CLOSED] UV Editor: Ctrl+Shift+right-click opens no tool options marking menu
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, Ctrl+Shift+right-click in the UV Editor opens nothing. In Maya it opens the tool options marking menu of the current tool (for the Move / Rotate / Scale tools: the manipulator mode and pivot items), the same menu Ctrl+Shift+right-click opens in the 3D View.
+
+Expected (like Maya): Ctrl+Shift+right-click in the UV Editor (edit mode, UV mode) opens the tool options marking menu of the active UV Editor tool.
+
+Steps:
+1. Maya mode, a Polygon Cube in edit mode, open the UV Editor, press W.
+2. Ctrl+Shift+right-click in the UV Editor.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Ctrl+Shift+right-click in the UV Editor opens the active tool's options marking menu.
+
+
+######## ISSUE #502 [CLOSED] UV Editor: most Cut/Sew and Modify option boxes open no window
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, most option boxes (❒) in the UV Editor's Cut/Sew and Modify menus open no window; only Modify > Straighten UVs and Modify > Randomize Shells have one. Like Maya, these items should open their option windows:
+
+- Cut/Sew: Auto Seams, Create Shell (Grid), Move and Sew, Merge, Stitch Together
+- Modify: Align, Distribute, Flip, Layout Along, Match UVs, Normalize, Rotate, Snap Together, Stack Similar, Straighten Border, Symmetrize, Unitize, Unstack
+
+(Unfold, Layout and Optimize are covered by their own issues.)
+
+Expected (like Maya): each option box opens the item's option window with Apply / <command> / Close; the settings stay between uses and the menu item uses them.
+
+Steps:
+1. Maya mode, a Polygon Cube in edit mode, open the UV Editor.
+2. Modify > Normalize ❒ (or any item above).
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Auto Seams, Move and Sew, Merge, Stitch Together and the other Modify items open their option windows.
+
+
+######## ISSUE #503 [CLOSED] UV Editor: Stitch Together runs Blender's interactive Stitch and ignores its order option
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, UV Editor > Cut/Sew > Stitch Together runs Blender's interactive Stitch, and the order option in its option window is greyed.
+
+Expected (like Maya): Stitch Together stitches the selected UV borders at once, moving the smaller shell onto the larger one (or the other way round, as chosen in the option window), with no interactive step.
+
+Steps:
+1. Maya mode, a Polygon Cube, UV > Automatic, open the UV Editor.
+2. Select two border edges that belong to different shells, Cut/Sew > Stitch Together.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Stitch Together stitches every selected border edge at once and uses its Order option.
+
+
+######## ISSUE #504 [OPEN] UV Editor: Unfold options Prevent self border intersections, Map size and Room space are not available
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 
+--- body ---
+In Maya mode, the Unfold UVs Options window shows "Prevent self border intersections", "Map size" and "Room space" greyed: Unfold does not keep a shell's border from crossing itself and does not use the map size / room space.
+
+Expected (like Maya): with "Prevent self border intersections" on, an unfolded shell's border never crosses itself; map size and room space set the space kept between parts of the shell like Maya.
+
+Steps:
+1. Maya mode, a Polygon Sphere with one long cut, open the UV Editor.
+2. Modify > Unfold ❒, look at the greyed fields; run Unfold and check the shell border.
+--- comment by 5hyuns (2026-11-24) ---
+Still open after [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the three options stay greyed in the Unfold option window.
+
+
+######## ISSUE #505 [CLOSED] UV Editor: Layout cannot spread shells over several UDIM tiles (Shell Distribution, Tiles U / V)
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, the Layout UVs Options window shows "Shell Distribution" and "Tiles U / V" greyed: Layout always packs every shell into one region.
+
+Expected (like Maya): Layout can spread the shells over several UDIM tiles (distribute by tiles across U / V) as set in the option window.
+
+Steps:
+1. Maya mode, several meshes with UVs, open the UV Editor.
+2. Modify > Layout ❒, set the distribution to several tiles.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Layout spreads shells over UDIM tiles with Shell Distribution and Tiles U / V.
+
+
+######## ISSUE #506 [CLOSED] UV Editor: Flip options Coordinate and Cut UV perimeter are missing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, the Flip UVs Options window shows "Coordinate" (pivot / selection center / global) and "Cut UV perimeter" greyed: Flip always mirrors around Blender's transform pivot.
+
+Expected (like Maya): Flip mirrors around the chosen coordinate, and with "Cut UV perimeter" on, flipping part of a shell cuts it free first.
+
+Steps:
+1. Maya mode, a Polygon Plane, open the UV Editor.
+2. Select some UVs, Modify > Flip ❒.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Modify > Flip uses its Coordinate and Cut UV Perimeter options.
+
+
+######## ISSUE #507 [CLOSED] UV Editor: Select > Convert Selection > To Vertices / Edges / Faces / UVs only switch the component type
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya mode, the UV Editor's Select > Convert Selection > To Vertices, To Edges, To Faces and To UVs only change the component type; they don't convert the selection. Starting from selected UVs, To Faces brings back the face selection from before instead of the faces of those UVs.
+
+Expected (like Maya): each item converts the selection to the vertices, edges, faces or UVs it touches (To Faces: the faces the selection fully contains) and switches the UV Editor to that component type, the same as the Ctrl+right-click conversion menu in the UV Editor.
+
+Steps:
+1. Maya mode, a Polygon Cube in edit mode, open the UV Editor.
+2. Select a few UVs, Select > Convert Selection > To Faces.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Select > Convert Selection > To Vertices / Edges / Faces / UVs convert the selection.
+
+
+######## ISSUE #508 [CLOSED] Japanese: the UV Toolkit's Drag selection mode is translated as resistance
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Japanese, the UV Toolkit's selection mode row (Pick/Marquee · Drag · Tweak/Marquee) shows "抵抗" (resistance) for Drag. It should read as the drag selection mode, for example "ドラッグ". The shared "Drag" text may need its own entry for this place.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the toolkits' Drag selection style has its own Japanese text.
+
+
+######## ISSUE #509 [CLOSED] UV Toolkit Transform: value presets, Step Snap rows, Retain Component Spacing and Distribute
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #494. The UV Toolkit Transform section now has Pivot, Move, Rotate and Scale, but these parts are still missing compared with Maya:
+
+- preset menus for the Move step (1 / 0.1 / 0.01), the Rotate angle (15 / 45 / 90 / 180) and the Scale factor (2 / 4)
+- Step Snap on / off with a value for each area, and Retain Component Spacing
+- Distribute U / V under Move
+- middle click / right click on the rotate buttons turning by 45 / 15 degrees
+- Rotate taking the image's width-to-height ratio into account
+
+Expected (like Maya): these controls in the UV Toolkit work as in Maya.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): UV Toolkit Transform has the value presets, Step Snap rows, Retain Component Spacing, Distribute U / V and image-aspect Rotate.
+
+
+######## ISSUE #510 [CLOSED] UV Editor: Optimize should keep one UV of a free shell in place like Maya
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #498. When a shell has no pinned or unselected UVs, UV Editor > Modify > Optimize keeps the shell's centre and orientation. Like Maya, it should keep one UV of the shell exactly where it was and let the rest of the shell turn slightly around it, so a shell lands in the same place as in Maya (on a cylinder with several shells the shells now sit a little off).
+
+Steps:
+1. Maya mode, a Polygon Cylinder, open the UV Editor, scale the side shell along U.
+2. Select all UVs, Modify > Optimize, compare where the shells end up.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Optimize keeps one UV of a free shell in place.
+
+
+######## ISSUE #511 [CLOSED] UV Editor: Optimize option window has no Legacy (relax) method
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+The Optimize UVs Options window lists Method: Legacy (relax) as not available. Like Maya, choosing Legacy should switch the window to the relax settings (pin UV border, pin selected / unselected UVs, edge weights uniform / world space, maximum iterations) and Optimize should relax the UVs with them.
+
+Steps:
+1. Maya mode, a mesh with UVs in edit mode, open the UV Editor.
+2. Modify > Optimize ❒, Method: Legacy.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the Optimize option window has the Legacy (relax) method.
+
+
+######## ISSUE #512 [CLOSED] UV Editor brush tools: middle-mouse drag does not change brush size / strength
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. In the UV Editor brush tools (Unfold, Optimize, Cut, Sew, Pin, Smear, Smudge, Lattice), only B + left-drag (size) and M + left-drag (strength) change the brush. Like Maya, middle-mouse drag left / right should also change the brush size and up / down its strength.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): middle-mouse drag with a UV brush tool sets the brush size and strength.
+
+
+######## ISSUE #513 [CLOSED] UV Editor Cut / Sew tools: Steady Stroke, Cut Open Ratio and Display All Shell Borders are missing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. The UV Editor Cut and Sew tools have only Edge Select Sensitivity and Size in their settings. Like Maya, they should also have Steady Stroke (with its distance), Cut Open Ratio (the gap left between the UVs a cut splits) and Display All Shell Borders.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the Cut / Sew tools have Steady Stroke with its Distance, Cut Open Ratio and Display All Shell Borders.
+
+
+######## ISSUE #514 [CLOSED] UV Editor Pin tool: Smooth paint method and Shift smoothing are missing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. The UV Editor Pin tool turns pins on (drag) or off (Ctrl + drag) only. Like Maya, it should also have the Smooth paint method and Shift + drag smoothing of the pin values.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the Pin tool has the Paint / Smooth methods, and Shift+drag smooths the pins.
+
+
+######## ISSUE #515 [CLOSED] UV Editor Lattice tool: Falloff, bounding rectangle, move manipulator and snap settings are missing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. The UV Editor Lattice tool's settings have Columns and Rows only. Like Maya, they should also have Falloff, Use bounding rectangle, Show move manipulator and the corner / center snap settings.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the Lattice tool has Falloff, Use bounding rectangle, Show move manipulator, the corner / center snap and lattice line drags.
+
+
+######## ISSUE #516 [CLOSED] UV brush marking menu: Last Tool does not show the tool name
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. With a UV brush tool active, the right-click marking menu's east item reads "Last Tool". Like Maya, it should name the tool it returns to ("Last Tool: <tool name>").
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Last Tool in the UV brush marking menu names the tool it goes back to.
+
+
+######## ISSUE #517 [CLOSED] UV Editor: Tools > Grab and Pinch are Blender's UV sculpt brushes, not Maya's UV brushes
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. UV Editor > Tools > Grab and Pinch open Blender's UV sculpt tools. Like the other UV brushes from #500, they should be UV Editor brush tools with Maya's settings and results (size and strength, Ctrl inverts, B / M + drag for size / strength, the same brush falloff).
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Tools > Grab and Pinch are UV brush tools, with Direction and Twist for Grab.
+
+
+######## ISSUE #518 [CLOSED] UV Editor Smudge tool: the Middle mouse initiates option is missing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. Maya's Smudge UV Tool options have "Middle mouse initiates", so the smudge can be started with a middle-mouse drag instead of a left-mouse drag. The kit's Smudge tool has no such option.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the Smudge tool has Middle mouse initiates.
+
+
+######## ISSUE #519 [CLOSED] UV brush marking menu: Falloff Type (Surface / Volume) does nothing
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #500. In the UV brush marking menu (right-click with a UV brush tool), Falloff Type > Surface/Volume, Surface and Volume are greyed out. Like Maya, they should set how the brush falloff reaches UVs: across the surface, by distance, or both.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Falloff Type in the UV brush marking menu sets how the Pin and Smear brushes reach the UVs.
+
+
+######## ISSUE #520 [CLOSED] UV Toolkit: Flip U / Flip V buttons and the Flip Along U / V marking menu items ignore the flip options
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #506. The UV Toolkit's Flip U / Flip V buttons and the UV marking menu's Flip Along U / V items still mirror around Blender's transform pivot. Like Maya, they should flip the selected faces using the flip options (Coordinate, Cut UV perimeter), the same as Modify > Flip.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): the UV Toolkit's Flip U / Flip V and the Flip Along U / V marking items use the Flip options.
+
+
+######## ISSUE #521 [OPEN] UV Editor: Optimize relaxes strongly distorted shells differently from Maya in one iteration
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 
+--- body ---
+Follow-up to #498 / #510. On a shell that is squashed and bent at the same time, one Optimize iteration leaves a different shape than Maya's (the shape differs by about 0.05–0.1 of the shell size). Optimize should give Maya's shape for strongly distorted shells too.
+
+Steps: Maya mode, a Polygon Plane 10 x 10, squash its UVs along U and bend them, select all UVs, Modify > Optimize (Iterations 1).
+--- comment by 5hyuns (2026-11-24) ---
+Still open after [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Optimize on a shell that is squashed and bent at the same time can still end in a slightly different shape after one iteration.
+
+
+######## ISSUE #522 [CLOSED] UV Editor: Layout Distribute over several tiles splits shells of different sizes differently from Maya
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #505. With several objects of different sizes, Layout with Shell Distribution: Distribute over several tiles puts the shells into different tiles than Maya does (equal-size shells and planes already match). The way shells are split between tiles should follow Maya.
+
+Steps: Maya mode, three Polygon Cubes of different sizes with UVs, select them, Modify > Layout ❒, Distribute, Tiles U 2.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Layout's Distribute over several tiles shares the shells out by count, tile after tile.
+
+
+######## ISSUE #523 [CLOSED] UV Editor: Stitch Together on a mirrored shell lines the edge up differently from Maya
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Follow-up to #503. When one of the two shells is mirrored (its UVs wind the other way), Stitch Together lines the edge up differently from Maya. The mirrored case should give Maya's result too.
+
+Steps: Maya mode, a Polygon Cube, UV > Automatic, flip one shell, select a border edge shared with that shell, Cut/Sew > Stitch Together.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): Stitch Together and Move and Sew fold a mirrored shell onto the other shell like Maya.
+
+
+######## ISSUE #524 [CLOSED] Selection Behaviour in UV editor is different from 3D viewport Shift click does not toggle.
+labels:  | author: envwarby | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya(and now Blender via the kit) in a 3D viewport a left click +shift will toggle the selection of what ever it hits. In Maya the same thing happens in the uv editor. In blender with the kit In the UV editor currently it only adds to the selection which is standard blender and windows and pretty much everything else behavior. Maya is the odd man out here. I think 3d viewport and uv editor should behave the same. However I would argue there should be a global setting that toggles between Mayas special case behavior and the worlds default behavior.
+
+<img width="760" height="317" alt="UVEditorShiftClickToggle" src="https://github.com/user-attachments/assets/455ed562-056a-4e2c-92ea-b379b4fcdc87" />
+--- comment by 5hyuns (2026-11-24) ---
+Thanks for the clear report and the picture, @envwarby! You were right that the UV Editor should follow the same Shift rule as the 3D View.
+
+In [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0), **Shift+marquee (Shift+drag a box) in the UV Editor toggles** the faces, edges, vertices or UVs it catches, the same as Shift+click and the 3D View:
+
+- with UV Sync Selection on, it toggles the mesh faces, edges or vertices of the current select mode (before, in face mode it could clear the whole selection);
+- with UV Sync Selection off, it toggles UVs (a UV shared by several faces counts as one), UV edges or faces (before, such a shared UV could stay picked).
+
+Shift+click toggles as before. Shift with the Lasso and Circle select still adds, as in the 3D View.
+
+About the setting you suggested: there is no switch between Maya's toggle and the "Shift adds" rule in 0.22.0; Shift toggles in the 3D View and the UV Editor like Maya. A switch like that would have to change every editor that uses the Maya rule together (3D View, UV Editor, Graph Editor, Dope Sheet), so it is a bigger change than this fix and is not part of this version.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > Install from Disk); your shelves, hotkeys and settings are kept. If a Shift selection still does something unexpected in some mode, please tell me which mode and I'll reopen this.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+
+######## ISSUE #525 [CLOSED] Marking menus: items have no icons
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+Marking menus (Shift+right-click tool menus, the right-click menus and the other marking menus) draw every item as text only. In Maya the items of these menus show the command's icon to the left of the label, both on the radial items and in the list below them, so a Maya user finds a command by its picture.
+
+Expected (like Maya): marking menu items show an icon beside their label where the command has one, in the radial positions and in the list.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): marking menu items show their command's picture left of the label, on the radial items and in the list.
+
+
+######## ISSUE #526 [CLOSED] UVs not properly split after unitize
+labels:  | author: envwarby | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+In Maya in the UV Editor after running modify > unitize each face will become its own UV shell mapped to the 0to1 UV space it will have no other UV/edges connected anywhere around itself. these UV shells are completely standalone fully surrounded by border edges.
+
+In the kit some UVs/Edges are still connected afterwards.
+
+<img width="759" height="713" alt="UvsNotProperlySplitAfteUnitze" src="https://github.com/user-attachments/assets/801a02c9-a811-480d-8bfd-c0fc57833a2e" />
+--- comment by 5hyuns (2026-11-24) ---
+Thank you, @envwarby, for spotting this and for the picture that showed the joined UVs so clearly!
+
+In [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0), **Modify > Unitize** (the menu item and its option window) makes every selected face its own UV shell on the 0-1 square, like Maya: no UV stays joined to a neighbouring face, so when you click a face in UV face mode and move it, only that face moves. A triangle goes on three corners of the square, a quad on all four, and faces with more corners spread their UVs over the four sides. The edges of those faces become seams, so Unfold will not join them again.
+
+Two small notes: where two faces would put a UV on exactly the same spot, the later face's UV sits a tiny distance towards its own face, so they really separate; you won't see this at a normal zoom. And Unitize works on the selected faces: with nothing selected it asks you to select faces. The "Create new UV Set" option in the Unitize option window is still greyed.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > Install from Disk); your shelves, hotkeys and settings are kept. If you still see a UV stay connected after Unitize, please tell me how the mesh was made and I'll reopen this.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+
+######## ISSUE #527 [CLOSED] UV Editor Orange Selection Highlight is wrong when clicking on faces in 3D viewport
+labels:  | author: envwarby | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+when you select faces in the UV editor in Maya and the blender kit they behave the same which is great! but if you select stuff in the 3d viewport it also highlights connected edges of other UV shells in orange implying that they are also selected which they are not and they also dont move when you move the selected UV shell. visually this is very confusing.
+
+<img width="1940" height="1148" alt="SelectionHighlightMismatchWhenSelectingFacesIn3DViewport" src="https://github.com/user-attachments/assets/1efdae8e-178a-4c90-839b-6734773f7181" />
+--- comment by 5hyuns (2026-11-24) ---
+Thanks again, @envwarby, and for the side-by-side picture; it made the problem easy to see.
+
+In [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0), when you pick faces in the 3D View (face mode, with UV Sync Selection on), the UV Editor draws in the selection colour only the UV edges of the faces you picked. The edges of other UV shells that sit on the same mesh edges stay unselected, so what is orange is what moves, the same as when you select in the UV Editor itself. In vertex and edge mode both sides of a selected edge are still highlighted, since both really are selected there.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > Install from Disk); your shelves, hotkeys and settings are kept. If you see an edge highlighted that does not move with the selection, please tell me and I'll reopen this.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+
+######## ISSUE #528 [CLOSED] Blender 5.3: closed outlines miss one side (marking menu option boxes and other drawn outlines)
+labels:  | author: 5hyuns | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+On Blender 5.3 every outline the kit draws as a closed loop misses one side: the option box squares in marking menus show only three sides (left side missing), and the same drawing is used for marquee / lattice / brush circles and frame outlines in other tools (edge marquee, Graph Editor scale box, lattice pick, Outliner drag, pan/zoom box, tool keys, symmetry select, UV brush circle, UV lattice). Blender 5.2 draws all four sides.
+
+Expected: closed outlines are complete on Blender 5.3 as on 5.2.
+
+Steps: Blender 5.3, Maya mode, select a cube, hold Shift and right-click in the 3D View: the option box squares of the list items have no left side.
+--- comment by 5hyuns (2026-11-24) ---
+Fixed in [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0): on Blender 5.3 the option box squares and the kit's other closed outlines draw every side.
+
+
+######## ISSUE #529 [CLOSED] Wireframe and ref image bug
+labels:  | author: JinxSwe | created: 2026-11-23 | closed: 2026-11-24
+--- body ---
+When having ref images in the scene and toggling to wireframe mode the ref image gets masked into the wireframe. 
+Same goes for the perspective view when object is overlapping ref image (Didn't get it on video).
+
+https://youtu.be/par7ffWJ8zY
+
+Blender 5.3.0
+Maya workflow kit 0.21.0
+--- comment by JinxSwe (2026-11-23) ---
+Just a sidenote.
+The ref images should not go away when going to wireframe.
+--- comment by 5hyuns (2026-11-24) ---
+Thank you for the report and the video, @JinxSwe, and for adding the Blender and kit versions; that made it quick to find.
+
+This happened only with the **gradient background** (the one Alt+B switches to in Maya mode). The kit draws that gradient after the scene, on every spot where nothing is in front of it. A reference image shown in wireframe or X-ray is drawn without depth, so the gradient painted over it, and only the parts in front of a mesh stayed visible. That is why the image looked "masked" by the wireframe, and why the same thing showed in the perspective view where an object overlapped the image. With the flat background it never happened. And as you said in your note, the reference image should not go away in wireframe: now it doesn't.
+
+In [0.22.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0), image planes stay drawn over the gradient background in wireframe and X-ray too, whole, whether or not a mesh is behind or in front of them. Meshes still draw in front of or behind the image by their own depth, as before.
+
+To update, install the 0.22.0 zip over the one you have (Edit > Preferences > Get Extensions > ▾ > Install from Disk…); your shelves, hotkeys and kit settings are kept. If a reference image still gets cut in some view or display mode, please tell me which one and I'll reopen this.
+
+One change in this version that may affect your scenes: new materials and lights are now Blender's own (Principled BSDF materials, no material on new objects until you assign one, light power in Blender's own units). Scenes you already saved open unchanged; the [release notes](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.22.0) explain it at the top.
+
+
+######## ISSUE #530 [OPEN] Merge tools are missing from the hotkey editor
+labels:  | author: envwarby | created: 2026-11-23 | closed: 
+--- body ---
+I wanted to bind merge to center to a hotkey only to find out that the hotkey editor doesnt have any merge tools on offer. Searching for weld/combine/collapse also didnt yield anything.
+
+<img width="871" height="817" alt="NoMergeTools" src="https://github.com/user-attachments/assets/b4ad2ae8-d055-401a-b454-24cbdf412e71" />
+
+
+######## ISSUE #531 [OPEN] Assign Vertex Colors appears to do nothing but its just a chain of wrong UI/UX/missing Feedback
+labels:  | author: envwarby | created: 2026-11-23 | closed: 
+--- body ---
+I added made myself an "apply vertex color"-button to a custom shelve when I press it nothing happens. When I press it in the menu also nothing happens. However when I click the paint vertex color button suddenly the colors appear and a whole bunch of brush settings appear in the "Properties/Tools Settings"-Window/Tab. The apply vertex colors menu item and shelve button should do the same it should activate that temporary vertex color display and have the color options and the "apply"-button appear in the "Properties/Tools Settings"-Window/Tab. Also the properties window should not be called that it should be called "Tools Settings" and should be dockable and probably by default be docked like the channel bar and the attribute editor on those vertical tabs on the right like all the other windows/tabs you can toggle with the buttons in the top right.
+
+<img width="1851" height="829" alt="ApplyVertexColorsAppearsToDoNothing" src="https://github.com/user-attachments/assets/2dbe032f-0320-43ad-94bd-77693af22528" />
+
+Sorry this is a messy 3 in one bug post ^^
+
+
+######## ISSUE #532 [OPEN] multiple differences between real maya and maya workflow kit bevel tool
+labels:  | author: dylanpearson004-coder | created: 2026-11-23 | closed: 
+--- body ---
+this is by far the best maya clone i've seen, but i've encountered a couple differences between the maya bevel tool and the plugins bevel tool 
+ 
+1. Ctrl + B short cut for bevel doesn't work when in selection mode, but it does in real maya
+2. viewport options box for polybevel does not open in selection mode, only in component mode, but in real maya it appears in selection mode
+
+<img width="1918" height="951" alt="Screenshot 2026-11-23 194833" src="https://github.com/user-attachments/assets/6f93e9dc-6794-495e-a5b1-d4967234c27f" />
+
+3. when beveling a cube scaled into a rectangle, using bevel tool tapers the ends, you have to select "freeze transformations" in the modify menu to get it to just bevel the edges, in real maya you dont have to freeze transformation first
+
+what real maya does:
+<img width="1918" height="953" alt="real maya" src="https://github.com/user-attachments/assets/e4c29b68-f541-4071-9bca-b1b260bca5db" />
+
+what maya kit workflow does:
+<img width="1918" height="1078" alt="maya kit" src="https://github.com/user-attachments/assets/6e29bc99-fffd-43dd-9ec4-a73658654643" />
+
+(to get the behaviour of the first image in maya work flow kit i had to go to modify and select freeze transformations, which isnt a step i've seen in any maya tutorials)
+
+left object: the desired result after freezing transformation (which tutorials dont do to get the same result)
+right object: maya workflow kits default behaviour WITHOUT freezing transformation (how the tutorial did it)
+<img width="1912" height="1073" alt="Screenshot 2026-11-23 200214" src="https://github.com/user-attachments/assets/633380e4-2376-4834-8d5c-8311c7faec1e" />
+
+(image 3 also shows the menu in point 2 not appearing in selection mode)
+
+
+######## ISSUE #533 [CLOSED] Film gate at 1920 x 1080: the drawn film gate is found the size of the resolution gate
+labels:  | author: 5hyuns | created: 2026-11-24 | closed: 2026-11-24
+--- body ---
+With a new camera (Create > Camera, Fit Resolution Gate: Fill) and the render size at 1920 x 1080, turning the film gate on with the panel toolbar's Film Gate button should show the film gate as a frame taller than the resolution gate (the render frame), centred on it.
+
+An automated GUI check of this case now finds the drawn film gate the same size as the resolution gate. The same check passes for 4:3 (1440 x 1080), portrait (1080 x 1920) and the other cases, and the render frame itself is right in all of them.
+
+Seen on Blender 5.2 with 0.22.0 and also with the 0.21.0 code; the same check passed with 0.20.1. It is not yet clear whether the drawing or the check is wrong: the first case is checked right after the camera is made, while the later cases follow other changes.
+
+Steps:
+1. New Maya scene, Render Settings image size 1920 x 1080.
+2. Create > Camera, look through it (Panels > Look Through Selected).
+3. Click the Film Gate button in the panel toolbar.
+4. Compare the film gate with the resolution gate.
+--- comment by 5hyuns (2026-11-24) ---
+Checked: the kit draws the film gate correctly here (the right size, centred on the resolution gate). The problem was in the automated check itself: its small marker object was made where the camera is and moved away only after the first case, so in that case the check read the film gate against the inside of the marker. The check now places the marker before it looks. Nothing changes in the kit, so I'm closing this.
+
+
+######## ISSUE #534 [CLOSED] Status Line Rename: a refused name shows no Help Line message
+labels:  | author: 5hyuns | created: 2026-11-24 | closed: 2026-11-24
+--- body ---
+In the Status Line input field's Rename mode, a name that can't be an object name, for example `1x` or `a-b`, is refused: the selected objects keep their names. But nothing tells you why: the Help Line shows no message.
+
+Expected: like the other refused entries of the input field, the Help Line says that the name is not valid, so the user knows the rename did not happen.
+
+Seen on Blender 5.2 and 5.3 with 0.22.0, and also with the 0.21.0 code.
+
+Steps:
+1. Select a few objects.
+2. Switch the Status Line input field to Rename and type `1x` (or `a-b`), then Enter.
+3. The names stay as they were, and the Help Line stays empty.
+--- comment by 5hyuns (2026-11-24) ---
+Checked: this is not a bug. Since #477 the Status Line Rename cleans up a typed name like Maya instead of refusing it (`1x` becomes `x`, `a-b` becomes `a_b`), and only a name with no usable characters (for example `123`) is refused, with a Help Line message saying so. The automated check still expected the old refusal; it now checks the current behaviour. Closing.
+
+
+######## ISSUE #535 [OPEN] UV Editor: button placements
+labels:  | author: suenwaichit | created: 2026-11-24 | closed: 
+--- body ---
+Fantastic work on the UV Editor in 0.22.0 and it was done in such a short amount of time. This update makes it a lot closer to Maya.
+I just have a few more nitpicks on the UI. The button's order and placement are a bit off and some text is missing, e.g. Unstack -> Unstack Shells.
+In some cases, the "UV-U-V" buttons can be reduced to just "U-V" buttons to match Maya.
+It would be a damn near perfect clone when these are fixed as well.
+
+<img width="1002" height="1331" alt="Screenshot 2026-11-24 092802" src="https://github.com/user-attachments/assets/2f833273-63d4-46df-8852-a29f37ec86ec" />
+
+<img width="992" height="1312" alt="Screenshot 2026-11-24 093359" src="https://github.com/user-attachments/assets/59e25902-3621-43d3-b39e-5b9973b89bf1" />

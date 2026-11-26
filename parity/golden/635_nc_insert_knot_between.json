@@ -1,0 +1,139 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    7
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.6666666666666666,
+     1.0,
+     0.0
+    ],
+    [
+     1.777777777777778,
+     1.8888888888888888,
+     0.0
+    ],
+    [
+     3.0000000000000004,
+     1.388888888888889,
+     0.0
+    ],
+    [
+     4.666666666666667,
+     -5.551115123125783e-17,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "635_nc_insert_knot_between",
+ "description": "insertKnotCurve between two params (-ib 1 -nk 2): two knots evenly between u=0 and u=1.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_spans": 4
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

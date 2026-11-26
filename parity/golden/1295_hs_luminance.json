@@ -1,0 +1,48 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "luminance1"
+ ],
+ "selection_objects": [
+  "luminance1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1295_hs_luminance",
+ "description": "Hypershade > Create > Color Utilities > Luminance (shadingNode -asUtility luminance): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Luminance"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "value": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "out_name": "luminance1",
+  "out_type": "luminance"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

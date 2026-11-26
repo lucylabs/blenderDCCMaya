@@ -1,0 +1,68 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "multiplyPointByMatrixDL1"
+ ],
+ "selection_objects": [
+  "multiplyPointByMatrixDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1869_hs_multiplypointbymatrixdl",
+ "description": "Hypershade > Create > Math Linear Utilities > Transformation > Multiply Point By Matrix Double Linear (shadingNode -asUtility multiplyPointByMatrixDL): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Transformation/Multiply Point By Matrix Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "multiplyPointByMatrixDL1",
+  "out_type": "multiplyPointByMatrixDL"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

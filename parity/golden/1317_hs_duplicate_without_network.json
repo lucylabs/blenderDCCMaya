@@ -1,0 +1,49 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "checker1"
+ ],
+ "selection_objects": [
+  "checker1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1317_hs_duplicate_without_network",
+ "description": "Hypershade > Edit > Duplicate > Without Network (duplicate) of a blinn with a checker.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Edit/Duplicate/Without Network"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_dup": [
+   "blinn2"
+  ],
+  "out_mats": [
+   "blinn1",
+   "blinn2",
+   "lambert1",
+   "openPBR_shader1",
+   "particleCloud1",
+   "standardSurface1"
+  ],
+  "out_up": null
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

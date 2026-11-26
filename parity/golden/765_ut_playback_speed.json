@@ -1,0 +1,36 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "765_ut_playback_speed",
+ "description": "playbackOptions -playbackSpeed 0.5 -maxPlaybackSpeed 1, then -fps 25: speeds and fps queried back.",
+ "parity": {
+  "issues": [
+   308
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T19:18:52",
+ "outputs": {
+  "out_fps": 0.0,
+  "out_mps": 1.0,
+  "out_ps": 0.5,
+  "out_unit": "film"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

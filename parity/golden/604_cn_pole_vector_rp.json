@@ -1,0 +1,395 @@
+{
+ "transforms": {
+  "ankle": {
+   "path": "|hip|knee|ankle",
+   "parent": "knee",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    -4.0,
+    -0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.42640143271122,
+    -0.12792042981336638,
+    -0.8954430086935643,
+    0.0,
+    0.33277263779788147,
+    0.9427069386470858,
+    0.02379074104940701,
+    0.0,
+    0.841097015637827,
+    -0.30812333806935743,
+    0.4445400081231582,
+    0.0,
+    4.440892098500626e-16,
+    -6.999980296572604,
+    0.9999971852246585,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.440892098500626e-16,
+    -6.999980296572604,
+    0.9999971852246585
+   ],
+   "joint": {
+    "world_position": [
+     4.440892098500626e-16,
+     -6.999980296572604,
+     0.9999971852246585
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "effector1": {
+   "path": "|hip|knee|effector1",
+   "parent": "knee",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    -4.0,
+    -0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    0.42640143271122,
+    -0.12792042981336638,
+    -0.8954430086935643,
+    0.0,
+    0.33277263779788147,
+    0.9427069386470858,
+    0.02379074104940701,
+    0.0,
+    0.841097015637827,
+    -0.30812333806935743,
+    0.4445400081231582,
+    0.0,
+    4.440892098500626e-16,
+    -6.999980296572604,
+    0.9999971852246585,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.440892098500626e-16,
+    -6.999980296572604,
+    0.9999971852246585
+   ]
+  },
+  "hip": {
+   "path": "|hip",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -40.1081721977037,
+    63.56538967739318,
+    -16.69924423399366
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.42640143271122,
+    -0.12792042981336638,
+    -0.8954430086935643,
+    0.0,
+    -0.3327726377978816,
+    0.8983372536073682,
+    -0.28679705422861496,
+    0.0,
+    0.841097015637827,
+    0.4202696068210677,
+    0.3404838731388117,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "knee": {
+   "path": "|hip|knee",
+   "parent": "hip",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    -4.0,
+    0.5
+   ],
+   "rotate": [
+    43.171585798743706,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.42640143271122,
+    -0.12792042981336638,
+    -0.8954430086935643,
+    0.0,
+    0.33277263779788147,
+    0.9427069386470858,
+    0.02379074104940701,
+    0.0,
+    0.841097015637827,
+    -0.30812333806935743,
+    0.4445400081231582,
+    0.0,
+    1.7516390590104398,
+    -3.383214211018939,
+    1.3174301534838657,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.7516390590104398,
+    -3.383214211018939,
+    1.3174301534838657
+   ],
+   "joint": {
+    "world_position": [
+     1.7516390590104398,
+     -3.383214211018939,
+     1.3174301534838657
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "leg_ik": {
+   "path": "|leg_ik",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    -7.0,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    -7.0,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    -7.0,
+    1.0
+   ]
+  },
+  "leg_pv": {
+   "path": "|leg_pv",
+   "parent": null,
+   "type": "transform",
+   "shape": "leg_pvShape",
+   "shape_type": "locator",
+   "translate": [
+    3.0,
+    -4.0,
+    2.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.0,
+    -4.0,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    -4.0,
+    2.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [
+  {
+   "name": "leg_ik_poleVectorConstraint1",
+   "type": "poleVectorConstraint",
+   "owner": "leg_ik"
+  }
+ ],
+ "selection": [
+  "leg_pv"
+ ],
+ "selection_objects": [
+  "leg_pv"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "604_cn_pole_vector_rp",
+ "description": "IK RP handle + poleVectorConstraint: moving the pole locator flips the elbow plane; elbow world position.",
+ "parity": {
+  "issues": [
+   106
+  ],
+  "tol": {
+   "pos": 0.001,
+   "angle": 0.01
+  }
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_knee": [
+   1.7516390590104398,
+   -3.383214211018939,
+   1.3174301534838657
+  ],
+  "out_pole": [
+   [
+    3.0,
+    -4.0,
+    2.0
+   ]
+  ],
+  "out_pvc": [
+   "leg_ik_poleVectorConstraint1",
+   "poleVectorConstraint"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

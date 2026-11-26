@@ -1,0 +1,88 @@
+{
+ "transforms": {
+  "pts": {
+   "path": "|pts",
+   "parent": null,
+   "type": "transform",
+   "shape": "ptsShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pts"
+ ],
+ "selection_objects": [
+  "pts"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2740_nc_memory_disable",
+ "description": "nCache > Memory Caching > Disable (DisableMemoryCaching) of a selected particle object.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nCache/Memory Caching/Disable"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:35",
+ "outputs": {
+  "out_cd": false
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

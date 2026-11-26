@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "quatToEuler1"
+ ],
+ "selection_objects": [
+  "quatToEuler1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1806_hs_quattoeuler",
+ "description": "Hypershade > Create > Math Utilities > Conversion > Quat To Euler (shadingNode -asUtility quatToEuler): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Conversion/Quat To Euler"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "inputQuatW": 1.0,
+   "inputRotateOrder": 0
+  },
+  "out_name": "quatToEuler1",
+  "out_type": "quatToEuler"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

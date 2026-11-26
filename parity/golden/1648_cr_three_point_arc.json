@@ -1,0 +1,167 @@
+{
+ "transforms": {
+  "arc": {
+   "path": "|arc",
+   "parent": null,
+   "type": "transform",
+   "shape": "arcShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "arcShape": {
+   "transform": "arc",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    8
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    11
+   ],
+   "cvs": [
+    [
+     2.220446049250313e-16,
+     2.465190328815662e-32,
+     0.0
+    ],
+    [
+     2.509237739095435e-16,
+     0.2601204293548376,
+     0.0
+    ],
+    [
+     0.10413625683590938,
+     0.7860556346865504,
+     0.0
+    ],
+    [
+     0.5489687109388774,
+     1.4508258229458946,
+     0.0
+    ],
+    [
+     1.2147075251700117,
+     1.895922447768442,
+     0.0
+    ],
+    [
+     2.0,
+     2.0520387761157797,
+     0.0
+    ],
+    [
+     2.785292474829988,
+     1.8959224477684415,
+     0.0
+    ],
+    [
+     3.4510312890611234,
+     1.4508258229458946,
+     0.0
+    ],
+    [
+     3.8958637431640906,
+     0.7860556346865504,
+     0.0
+    ],
+    [
+     4.0,
+     0.2601204293548377,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "arcShape"
+ ],
+ "selection_objects": [
+  "arc"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1648_cr_three_point_arc",
+ "description": "Create > Curve Tools > Three Point Circular Arc (the tool's makeThreePointCircularArc node) through three points.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Curve Tools/Three Point Circular Arc"
+  ],
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:29",
+ "outputs": {
+  "out_len": 6.2829,
+  "out_r": 2.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

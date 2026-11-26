@@ -1,0 +1,469 @@
+{
+ "transforms": {
+  "e1": {
+   "path": "|e1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "e2": {
+   "path": "|e2",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "e3": {
+   "path": "|e3",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape3",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "e4": {
+   "path": "|e4",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape4",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "squareSurface1": {
+   "path": "|squareSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "squareSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "e1",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "curveShape2": {
+   "transform": "e2",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     1.0,
+     1.5
+    ],
+    [
+     5.0,
+     1.0,
+     2.5
+    ],
+    [
+     4.0,
+     0.0,
+     4.0
+    ]
+   ]
+  },
+  "curveShape3": {
+   "transform": "e3",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     4.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     4.0
+    ]
+   ]
+  },
+  "curveShape4": {
+   "transform": "e4",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "squareSurfaceShape1": {
+   "transform": "squareSurface1",
+   "type": "nurbsSurface",
+   "degree": [
+    1,
+    3
+   ],
+   "spans": [
+    1,
+    1
+   ],
+   "form": [
+    "open",
+    "open"
+   ],
+   "cv_counts": [
+    2,
+    4
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.3333333333333333
+    ],
+    [
+     0.0,
+     0.0,
+     2.6666666666666665
+    ],
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     1.0,
+     1.4999999999999998
+    ],
+    [
+     5.0,
+     1.0,
+     2.4999999999999996
+    ],
+    [
+     4.0,
+     0.0,
+     4.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "squareSurface1"
+ ],
+ "selection_objects": [
+  "squareSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "664_ns_square",
+ "description": "Surfaces > Square (squareSurface) of the same four corner-meeting curves.",
+ "parity": {
+  "issues": [
+   114,
+   138
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ],
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_nodes": [
+   "squareSurface1",
+   "squareSrf1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

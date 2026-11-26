@@ -1,0 +1,67 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "condition2"
+ ],
+ "selection_objects": [
+  "condition2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "516_ht_node_names_ls",
+ "description": "Hypershade naming: two of each texture / utility (checker, ramp, multiplyDivide, condition), ls -textures, ls -type,\nnodeType.",
+ "parity": {
+  "issues": [
+   25,
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_md": [
+   "multiplyDivide1",
+   "multiplyDivide2"
+  ],
+  "out_names": [
+   "checker1",
+   "checker2",
+   "ramp1",
+   "ramp2",
+   "multiplyDivide1",
+   "multiplyDivide2",
+   "condition1",
+   "condition2"
+  ],
+  "out_textures": [
+   "checker1",
+   "checker2",
+   "ramp1",
+   "ramp2"
+  ],
+  "out_types": [
+   "checker",
+   "checker",
+   "ramp",
+   "ramp",
+   "multiplyDivide",
+   "multiplyDivide",
+   "condition",
+   "condition"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,98 @@
+{
+ "transforms": {
+  "directionalLight1": {
+   "path": "|directionalLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "directionalLightShape1",
+   "shape_type": "directionalLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "directionalLightShape1"
+ ],
+ "selection_objects": [
+  "directionalLight1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1313_hs_light_directionallight",
+ "description": "Hypershade > Create > Lights > Directional Light (shadingNode -asLight directionalLight).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Lights/Directional Light"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_intensity": 1.0,
+  "out_name": "directionalLight1",
+  "out_shape": [
+   "directionalLightShape1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,58 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "colorMask1"
+ ],
+ "selection_objects": [
+  "colorMask1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1845_hs_colormask",
+ "description": "Hypershade > Create > Color Utilities > Color Mask (shadingNode -asUtility colorMask): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Color Mask"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "inColor": [
+    [
+     0.30000001192092896,
+     0.30000001192092896,
+     0.30000001192092896
+    ]
+   ],
+   "inAlpha": 1.0,
+   "mask": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "out_name": "colorMask1",
+  "out_type": "colorMask"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

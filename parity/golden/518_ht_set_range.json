@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "setRange1"
+ ],
+ "selection_objects": [
+  "setRange1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "518_ht_set_range",
+ "description": "Utility setRange: value (5, 0.5, 20), oldMin 0, oldMax 10, min 0, max 1 -> outValue.",
+ "parity": {
+  "issues": [
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_name": "setRange1",
+  "out_value": [
+   [
+    0.5,
+    0.05000000074505806,
+    1.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

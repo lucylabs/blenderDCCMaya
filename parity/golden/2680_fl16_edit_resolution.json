@@ -1,0 +1,93 @@
+{
+ "transforms": {
+  "fluid1": {
+   "path": "|fluid1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluid1"
+ ],
+ "selection_objects": [
+  "fluid1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2680_fl16_edit_resolution",
+ "description": "Fluids > Edit Fluid Resolution (EditFluidResolution, default options) of a selected 3D container.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Edit Fluid Resolution"
+  ],
+  "unverified": "the runtime command acts on UI state (performFluids ResampleFluid (batch 15's headless run had a script error)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:23",
+ "outputs": {
+  "out_res": [
+   10,
+   10,
+   10
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

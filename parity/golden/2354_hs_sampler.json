@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "sampler1"
+ ],
+ "selection_objects": [
+  "sampler1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2354_hs_sampler",
+ "description": "Hypershade > Create > Math Utilities/Rounding/Sampler (shadingNode sampler -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Rounding/Sampler"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:54:13",
+ "outputs": {
+  "out_n": "sampler1",
+  "out_type": "sampler"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

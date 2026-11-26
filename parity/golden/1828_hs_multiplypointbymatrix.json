@@ -1,0 +1,68 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "multiplyPointByMatrix1"
+ ],
+ "selection_objects": [
+  "multiplyPointByMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1828_hs_multiplypointbymatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Multiply Point By Matrix (shadingNode -asUtility multiplyPointByMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Multiply Point By Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "multiplyPointByMatrix1",
+  "out_type": "multiplyPointByMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

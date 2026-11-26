@@ -1,0 +1,317 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "line": {
+   "path": "|line",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ring": {
+   "path": "|ring",
+   "parent": null,
+   "type": "transform",
+   "shape": "ringShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     3.0,
+     0.0
+    ],
+    [
+     4.0,
+     -1.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "curveShape2": {
+   "transform": "line",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    2
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     10.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "ringShape": {
+   "transform": "ring",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    8
+   ],
+   "form": [
+    "periodic"
+   ],
+   "cv_counts": [
+    8
+   ],
+   "cvs": [
+    [
+     1.56722324978245,
+     1.5672232497824476,
+     0.0
+    ],
+    [
+     -2.528634121565865e-16,
+     2.216388375108776,
+     0.0
+    ],
+    [
+     -1.5672232497824485,
+     1.5672232497824485,
+     0.0
+    ],
+    [
+     -2.216388375108776,
+     6.42253901447446e-16,
+     0.0
+    ],
+    [
+     -1.567223249782449,
+     -1.567223249782448,
+     0.0
+    ],
+    [
+     -6.678410727181039e-16,
+     -2.2163883751087763,
+     0.0
+    ],
+    [
+     1.5672232497824476,
+     -1.5672232497824488,
+     0.0
+    ],
+    [
+     2.216388375108776,
+     -1.190426519856117e-15,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "line"
+ ],
+ "selection_objects": [
+  "line"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "643_nc_arclen",
+ "description": "arclen of a CV curve, a radius-2 circle and a 10-unit line.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {
+   "out": 0.001
+  },
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_circle": 12.558762657673592,
+  "out_crv": 9.249894795693598,
+  "out_line": 10.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

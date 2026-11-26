@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "negateDL1"
+ ],
+ "selection_objects": [
+  "negateDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1864_hs_negatedl",
+ "description": "Hypershade > Create > Math Linear Utilities > Operation > Negate Double Linear (shadingNode -asUtility negateDL): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Operation/Negate Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": 0.0
+  },
+  "out_name": "negateDL1",
+  "out_type": "negateDL"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

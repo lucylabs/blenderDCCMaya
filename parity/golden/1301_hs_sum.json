@@ -1,0 +1,39 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "sum1"
+ ],
+ "selection_objects": [
+  "sum1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1301_hs_sum",
+ "description": "Hypershade > Create > Math Utilities > Operation > Sum (shadingNode -asUtility sum): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Sum"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_name": "sum1",
+  "out_type": "sum"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

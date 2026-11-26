@@ -1,0 +1,49 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "stucco1"
+ ],
+ "selection_objects": [
+  "stucco1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1274_hs_stucco",
+ "description": "Hypershade > Create > 3D Textures > Stucco (shadingNode -asTexture stucco): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Stucco"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "shaker": 20.0,
+   "channel1": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "out_name": "stucco1",
+  "out_type": "stucco"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

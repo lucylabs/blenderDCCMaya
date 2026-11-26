@@ -1,0 +1,55 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "contrast1"
+ ],
+ "selection_objects": [
+  "contrast1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1291_hs_contrast",
+ "description": "Hypershade > Create > Color Utilities > Contrast (shadingNode -asUtility contrast): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Contrast"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "contrast": [
+    [
+     2.0,
+     2.0,
+     2.0
+    ]
+   ],
+   "bias": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  "out_name": "contrast1",
+  "out_type": "contrast"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

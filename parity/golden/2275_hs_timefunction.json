@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "timeFunction1"
+ ],
+ "selection_objects": [
+  "timeFunction1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2275_hs_timefunction",
+ "description": "Hypershade > Create > Math Utilities/Conversion/Time Function (shadingNode timeFunction -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Conversion/Time Function"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:18",
+ "outputs": {
+  "out_n": "timeFunction1",
+  "out_type": "timeFunction"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

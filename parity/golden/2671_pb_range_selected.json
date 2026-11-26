@@ -1,0 +1,40 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2671_pb_range_selected",
+ "description": "Playback > Set Range to > Selected (PlaybackRangeHighlight): the time slider highlight.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Playback/Set Range to/Selected"
+  ],
+  "unverified": "setPlaybackRangeToHighlight (reads the Time Slider highlight) isn't defined in headless mayapy: record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:47:57",
+ "outputs": {
+  "out_r": [
+   1.0,
+   120.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

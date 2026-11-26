@@ -1,0 +1,423 @@
+{
+ "transforms": {
+  "box": {
+   "path": "|box",
+   "parent": null,
+   "type": "transform",
+   "shape": "boxShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "boxShape": {
+   "transform": "box",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 14,
+   "uvs": [
+    [
+     0.33000001311302185,
+     0.0
+    ],
+    [
+     0.6633333563804626,
+     0.0
+    ],
+    [
+     0.33000001311302185,
+     0.25
+    ],
+    [
+     0.6633333563804626,
+     0.25
+    ],
+    [
+     0.33000001311302185,
+     0.5
+    ],
+    [
+     0.6633333563804626,
+     0.5
+    ],
+    [
+     0.33000001311302185,
+     0.75
+    ],
+    [
+     0.6633333563804626,
+     0.75
+    ],
+    [
+     0.33000001311302185,
+     1.0
+    ],
+    [
+     0.6633333563804626,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.33000001311302185,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.33000001311302185,
+      0.75
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      1.0
+     ],
+     [
+      0.33000001311302185,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "boxShape": [
+   [
+    "polyCube1",
+    "polyCube"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "box"
+ ],
+ "selection_objects": [
+  "box"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1901_dp_poly_culling_options_keep_wire",
+ "description": "Display > Polygons > Culling Options > Keep Wire (ToggleKeepWireCulling: setPolygonDisplaySettings) on a selected cube.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Polygons/Culling Options/Keep Wire"
+  ],
+  "unverified": "the runtime command calls a UI procedure that headless mayapy lacks (setPolygonDisplaySettings): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T04:36:40",
+ "outputs": {
+  "out_d": {
+   "displayVertices": false,
+   "displayBorders": false,
+   "displayEdges": 0,
+   "displayCenter": false,
+   "displayTriangles": false,
+   "displayUVs": false,
+   "displayMapBorders": false,
+   "displayItemNumbers": 0,
+   "displayNonPlanar": false,
+   "backfaceCulling": 1,
+   "vertexBackfaceCulling": true,
+   "displayNormal": false,
+   "normalType": 1,
+   "displayTangent": false,
+   "displayInvisibleFaces": false,
+   "borderWidth": 2.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

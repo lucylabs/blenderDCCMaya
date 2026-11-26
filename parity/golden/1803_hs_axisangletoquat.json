@@ -1,0 +1,51 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "axisAngleToQuat1"
+ ],
+ "selection_objects": [
+  "axisAngleToQuat1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1803_hs_axisangletoquat",
+ "description": "Hypershade > Create > Math Utilities > Conversion > Axis Angle To Quat (shadingNode -asUtility axisAngleToQuat): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Conversion/Axis Angle To Quat"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "inputAxis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "inputAngle": 0.0
+  },
+  "out_name": "axisAngleToQuat1",
+  "out_type": "axisAngleToQuat"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

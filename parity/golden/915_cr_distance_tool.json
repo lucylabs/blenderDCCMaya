@@ -1,0 +1,207 @@
+{
+ "transforms": {
+  "distanceDimension1": {
+   "path": "|distanceDimension1",
+   "parent": null,
+   "type": "transform",
+   "shape": "distanceDimensionShape1",
+   "shape_type": "distanceDimShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "locator1": {
+   "path": "|locator1",
+   "parent": null,
+   "type": "transform",
+   "shape": "locatorShape1",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "locator2": {
+   "path": "|locator2",
+   "parent": null,
+   "type": "transform",
+   "shape": "locatorShape2",
+   "shape_type": "locator",
+   "translate": [
+    3.0,
+    4.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    4.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "locatorShape2",
+  "distanceDimension1"
+ ],
+ "selection_objects": [
+  "locator2",
+  "distanceDimension1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "915_cr_distance_tool",
+ "description": "Create > Measure Tools > Distance Tool (distanceDimension) between (0,0,0) and (3,4,0).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Create/Measure Tools/Distance Tool"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:30",
+ "outputs": {
+  "out_dd": "distanceDimensionShape1",
+  "out_dist": 5.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

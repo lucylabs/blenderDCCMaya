@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "distanceBetweenDL1"
+ ],
+ "selection_objects": [
+  "distanceBetweenDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1868_hs_distancebetweendl",
+ "description": "Hypershade > Create > Math Linear Utilities > Transformation > Distance Between Double Linear (shadingNode -asUtility distanceBetweenDL): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Transformation/Distance Between Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "point1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "point2": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "out_name": "distanceBetweenDL1",
+  "out_type": "distanceBetweenDL"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

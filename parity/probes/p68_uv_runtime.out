@@ -1,0 +1,10 @@
+texUnstackShells 1;
+texUnstackShells 1;
+texUnstackShells 1;
+Error: Number of arguments on call to alignUV does not match number of parameters in procedure definition.
+rc_UVUnstackShells "performUnstackShells 0;"
+rc_AlignUV "performTextureViewAlignUVsOptions false"
+unstack.f[*] {"err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+unstack.map[*] {"err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+unstack {"err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+align {"err": null, "changed": false, "after": [0.0, 0.0, 0.25, 0.0, 0.5, 0.0, 0.75, 0.0, 1.0, 0.0, 0.0, 1.0, 0.25, 1.05, 0.5, 1.0, 0.71, 1.0, 1.0, 1.0]}

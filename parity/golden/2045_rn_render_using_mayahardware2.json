@@ -1,0 +1,36 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2045_rn_render_using_mayahardware2",
+ "description": "Render > Render Using > Maya Hardware 2.0 (defaultRenderGlobals.currentRenderer mayaHardware2).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Render/Render Using/Maya Hardware 2.0"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:28",
+ "outputs": {
+  "out_r": "mayaHardware2"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

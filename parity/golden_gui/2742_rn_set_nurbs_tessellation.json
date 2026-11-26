@@ -1,0 +1,101 @@
+{
+ "transforms": {
+  "ns": {
+   "path": "|ns",
+   "parent": null,
+   "type": "transform",
+   "shape": "nsShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ns"
+ ],
+ "selection_objects": [
+  "ns"
+ ],
+ "scene": {
+  "time": 10.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2742_rn_set_nurbs_tessellation",
+ "description": "Render > Set NURBS Tessellation (PerformTessellationSetup, default options) of a selected NURBS sphere.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Render/Set NURBS Tessellation"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T11:29:10",
+ "outputs": {
+  "out_tess": [
+   1,
+   7,
+   1,
+   13,
+   false,
+   true,
+   false,
+   0.983,
+   false,
+   true,
+   2,
+   1.5,
+   1.5
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

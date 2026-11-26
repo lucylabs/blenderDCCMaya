@@ -1,0 +1,91 @@
+{
+ "transforms": {
+  "fluid1": {
+   "path": "|fluid1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluid1"
+ ],
+ "selection_objects": [
+  "fluid1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2735_nc_create_fluid_cache",
+ "description": "nCache > Create New Cache > Maya Fluid (CreateFluidCache, default options) of a 3D container.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nCache/Create New Cache/Maya Fluid"
+  ],
+  "unverified": "no change in headless mayapy (no fluid cacheFile): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:21:02",
+ "outputs": {
+  "out_cf": [],
+  "out_en": [],
+  "out_hc": []
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

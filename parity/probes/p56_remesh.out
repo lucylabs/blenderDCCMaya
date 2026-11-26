@@ -1,0 +1,19 @@
+This plugin does not support createPlatformOpenGLContext!
+cube2 {"before": {"v": 8, "f": 6, "hist": [[2.0, 12]]}, "after": {"v": 50, "e": 144, "f": 96, "hist": [[0.707, 96], [1.0, 48]], "bbox": [-1.0, -1.0, -1.0, 1.0, 1.0, 1.0]}}
+defaults {"maxEdgeLength": 1.0, "collapseThreshold": 20.0, "smoothStrength": 0.0, "tessellateBorders": true}
+cube1 {"before": {"v": 8, "f": 6, "hist": [[1.0, 12]]}, "after": {"v": 14, "e": 36, "f": 24, "hist": [[0.707, 24], [1.0, 12]], "bbox": [-0.5, -0.5, -0.5, 0.5, 0.5, 0.5]}}
+cube4 {"before": {"v": 8, "f": 6, "hist": [[4.0, 12]]}, "after": {"v": 194, "e": 576, "f": 384, "hist": [[0.707, 384], [1.0, 192]], "bbox": [-2.0, -2.0, -2.0, 2.0, 2.0, 2.0]}}
+cube2_s2 {"before": {"v": 26, "f": 24, "hist": [[1.0, 48]]}, "after": {"v": 50, "e": 144, "f": 96, "hist": [[0.707, 96], [1.0, 48]], "bbox": [-1.0, -1.0, -1.0, 1.0, 1.0, 1.0]}}
+box_421 {"before": {"v": 8, "f": 6, "hist": [[1.0, 4], [2.0, 4], [4.0, 4]]}, "after": {"v": 114, "e": 336, "f": 224, "hist": [[0.25, 24], [0.5, 52], [0.515, 68], [0.559, 104], [0.625, 20], [0.8, 4], [0.901, 28], [1.0, 36]], "bbox": [-2.0, -1.0, -0.5, 2.0, 1.0, 0.5]}}
+plane {"before": {"v": 4, "f": 1, "hist": [[2.0, 4]]}, "after": {"v": 13, "e": 28, "f": 16, "hist": [[0.707, 16], [1.0, 12]], "bbox": [-1.0, -0.0, -1.0, 1.0, 0.0, 1.0]}}
+plane_s4 {"before": {"v": 25, "f": 16, "hist": [[0.5, 40]]}, "after": {"v": 25, "e": 56, "f": 32, "hist": [[0.5, 40], [0.707, 16]], "bbox": [-1.0, -0.0, -1.0, 1.0, 0.0, 1.0]}}
+sphere {"before": {"v": 42, "f": 48, "hist": [[0.383, 16], [0.518, 48], [0.663, 16], [0.765, 8]]}, "after": {"v": 42, "e": 120, "f": 80, "hist": [[0.383, 16], [0.518, 48], [0.663, 16], [0.722, 16], [0.765, 8], [0.88, 16]], "bbox": [-1.0, -1.0, -1.0, 1.0, 1.0, 1.0]}}
+cube2_mel1 {"before": {"v": 8, "f": 6, "hist": [[2.0, 12]]}, "after": {"v": 50, "e": 144, "f": 96, "hist": [[0.707, 96], [1.0, 48]], "bbox": [-1.0, -1.0, -1.0, 1.0, 1.0, 1.0]}}
+Traceback (most recent call last):
+  File "/DATA/lucylabs/experiments/BlenderDCC/parity/probes/p56_remesh.py", line 27, in <module>
+    run('cube2_rft2', lambda: cmds.polyCube(w=2, h=2, d=2, n='c')[0], refineThreshold=2.0)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/lucylabs/experiments/BlenderDCC/parity/probes/p56_remesh.py", line 14, in run
+    n = cmds.polyRemesh(c, **kw)[0]
+        ~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: Invalid flag 'refineThreshold'

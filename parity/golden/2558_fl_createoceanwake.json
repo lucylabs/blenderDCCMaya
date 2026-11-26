@@ -1,0 +1,240 @@
+{
+ "transforms": {
+  "OceanWakeEmitter2": {
+   "path": "|OceanWakeEmitter2",
+   "parent": null,
+   "type": "fluidEmitter",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "fluidTexture3D1": {
+   "path": "|fluidTexture3D1",
+   "parent": null,
+   "type": "transform",
+   "shape": "OceanWakeTexture1",
+   "shape_type": "fluidTexture3D",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-16,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "oceanPlane1": {
+   "path": "|oceanPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPlaneShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    575.0,
+    575.0,
+    575.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPreviewPlane1",
+   "shape_type": "heightField",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "OceanWakeEmitter2"
+ ],
+ "selection_objects": [
+  "OceanWakeEmitter2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2558_fl_createoceanwake",
+ "description": "Fluids > Create Wake (CreateOceanWake) on an ocean.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Create Wake"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:37",
+ "outputs": {
+  "out_loc": [],
+  "out_t": [
+   "OceanWakeEmitter2",
+   "fluidTexture3D1",
+   "oceanPlane1",
+   "transform1"
+  ],
+  "out_types": [
+   "fluidTexture3D",
+   "heightField",
+   "nurbsSurface"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,68 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "multiplyVectorByMatrix1"
+ ],
+ "selection_objects": [
+  "multiplyVectorByMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1829_hs_multiplyvectorbymatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Multiply Vector By Matrix (shadingNode -asUtility multiplyVectorByMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Multiply Vector By Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "multiplyVectorByMatrix1",
+  "out_type": "multiplyVectorByMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

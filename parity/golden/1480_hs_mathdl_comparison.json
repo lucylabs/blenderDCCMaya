@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "minDL1"
+ ],
+ "selection_objects": [
+  "minDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1480_hs_mathdl_comparison",
+ "description": "Hypershade > Create > Math Linear Utilities > Comparison: equalDL, greaterThanDL, lessThanDL, maxDL, minDL (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Comparison/Equal Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Comparison/Greater Than Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Comparison/Less Than Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Comparison/Max Double Linear",
+   "Hypershade/Create/Math Linear Utilities/Comparison/Min Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "equalDL": [
+    "equalDL1",
+    "equalDL"
+   ],
+   "greaterThanDL": [
+    "greaterThanDL1",
+    "greaterThanDL"
+   ],
+   "lessThanDL": [
+    "lessThanDL1",
+    "lessThanDL"
+   ],
+   "maxDL": [
+    "maxDL1",
+    "maxDL"
+   ],
+   "minDL": [
+    "minDL1",
+    "minDL"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

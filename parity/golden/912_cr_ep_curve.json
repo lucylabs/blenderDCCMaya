@@ -1,0 +1,139 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|curve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "curve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    3
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    6
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.6666666666666665,
+     1.111111111111111,
+     0.0
+    ],
+    [
+     1.9999999999999996,
+     3.333333333333332,
+     0.0
+    ],
+    [
+     3.9999999999999996,
+     -1.333333333333333,
+     0.0
+    ],
+    [
+     5.333333333333332,
+     0.8888888888888888,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "curve1"
+ ],
+ "selection_objects": [
+  "curve1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "912_cr_ep_curve",
+ "description": "Create > Curve Tools > EP Curve Tool result (curve -editPoint, degree 3) through four points.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Create/Curve Tools/EP Curve Tool"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:30",
+ "outputs": {
+  "out_crv": "curve1"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

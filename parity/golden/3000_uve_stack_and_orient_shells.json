@@ -1,0 +1,313 @@
+{
+ "transforms": {
+  "pl": {
+   "path": "|pl",
+   "parent": null,
+   "type": "transform",
+   "shape": "plShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "plShape": {
+   "transform": "pl",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.32500797510147095,
+     0.0
+    ],
+    [
+     0.825007975101471,
+     0.0
+    ],
+    [
+     0.17502398788928986,
+     0.3749488592147827
+    ],
+    [
+     0.32500797510147095,
+     1.0
+    ],
+    [
+     0.9749919772148132,
+     0.6250511407852173
+    ],
+    [
+     0.17499200999736786,
+     0.6249488592147827
+    ],
+    [
+     0.9750239253044128,
+     0.37505120038986206
+    ],
+    [
+     0.825007975101471,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.32500797510147095,
+      0.0
+     ],
+     [
+      0.825007975101471,
+      0.0
+     ],
+     [
+      0.825007975101471,
+      1.0
+     ],
+     [
+      0.32500797510147095,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.9750239253044128,
+      0.37505120038986206
+     ],
+     [
+      0.9749919772148132,
+      0.6250511407852173
+     ],
+     [
+      0.17499200999736786,
+      0.6249488592147827
+     ],
+     [
+      0.17502398788928986,
+      0.3749488592147827
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "plShape": [
+   [
+    "polyTweakUV2",
+    "polyTweakUV"
+   ],
+   [
+    "polyLayoutUV1",
+    "polyLayoutUV"
+   ],
+   [
+    "polyTweakUV1",
+    "polyTweakUV"
+   ],
+   [
+    "polyMapCut1",
+    "polyMapCut"
+   ],
+   [
+    "polyPlanarProj1",
+    "polyPlanarProj"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pl.map[0:7]"
+ ],
+ "selection_objects": [
+  "pl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3000_uve_stack_and_orient_shells",
+ "description": "UV Editor > Modify > Stack and Orient Shells (Orient Shells: UVOrientShells, then Stack Shells: texStackShells({})) of a cut plane's two shells, one turned 30 degrees and scaled.",
+ "parity": {
+  "tol": {
+   "uv": 0.001,
+   "out": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "UV Editor/Modify/Stack and Orient Shells"
+  ],
+  "unverified": "the menu's command string isn't in the GUI dump (Qt menu); Orient then Stack per the UV Editor reference, read the item's command in GUI Maya; headless mayapy stops in getComponentMask (UV Editor selection mask): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T16:57:32",
+ "outputs": {
+  "out_err": false,
+  "out_uv": [
+   [
+    0.325,
+    0.0
+   ],
+   [
+    0.825,
+    0.0
+   ],
+   [
+    0.175,
+    0.3749
+   ],
+   [
+    0.325,
+    1.0
+   ],
+   [
+    0.975,
+    0.6251
+   ],
+   [
+    0.175,
+    0.6249
+   ],
+   [
+    0.975,
+    0.3751
+   ],
+   [
+    0.825,
+    1.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

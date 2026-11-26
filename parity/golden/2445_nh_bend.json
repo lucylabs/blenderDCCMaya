@@ -1,0 +1,119 @@
+{
+ "transforms": {
+  "strand": {
+   "path": "|strand",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "strand"
+ ],
+ "selection_objects": [
+  "strand"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2445_nh_bend",
+ "description": "nHair > Modify Curves > Bend (BendCurves, default options) of a selected NURBS curve.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nHair/Modify Curves/Bend"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:32",
+ "outputs": {
+  "out_cv": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.4997,
+    0.9994,
+    0.04
+   ],
+   [
+    -0.4937,
+    1.9743,
+    0.4307
+   ],
+   [
+    0.4569,
+    3.0082,
+    0.1347
+   ],
+   [
+    0.1261,
+    3.914,
+    0.6327
+   ]
+  ],
+  "out_t": [
+   "strand"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

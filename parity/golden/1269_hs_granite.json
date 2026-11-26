@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "granite1"
+ ],
+ "selection_objects": [
+  "granite1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1269_hs_granite",
+ "description": "Hypershade > Create > 3D Textures > Granite (shadingNode -asTexture granite): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Granite"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "color1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "cellSize": 0.15000000596046448,
+   "density": 1.0
+  },
+  "out_name": "granite1",
+  "out_type": "granite"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

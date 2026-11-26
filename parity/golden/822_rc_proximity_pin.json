@@ -1,0 +1,480 @@
+{
+ "transforms": {
+  "pinInput": {
+   "path": "|plate|pinInput",
+   "parent": "plate",
+   "type": "transform",
+   "shape": "pinInputShape",
+   "shape_type": "locator",
+   "translate": [
+    0.5,
+    0.25,
+    0.5
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.5,
+    2.25,
+    0.5,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.5,
+    2.25,
+    0.5
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pinMe": {
+   "path": "|pinMe",
+   "parent": null,
+   "type": "transform",
+   "shape": "pinMeShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.5,
+    2.25,
+    0.5,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.5,
+    2.25,
+    0.5
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "plate": {
+   "path": "|plate",
+   "parent": null,
+   "type": "transform",
+   "shape": "plateShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "plateShape": {
+   "transform": "plate",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -2.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     0.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     2.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     -2.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0,
+     0.0
+    ],
+    [
+     -2.0,
+     2.0000000000000004,
+     -2.0
+    ],
+    [
+     0.0,
+     2.0000000000000004,
+     -2.0
+    ],
+    [
+     2.0,
+     2.0000000000000004,
+     -2.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "plateShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "proximityPin1",
+  "pinInput"
+ ],
+ "selection_objects": [
+  "proximityPin1",
+  "pinInput"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "822_rc_proximity_pin",
+ "description": "Constrain > Proximity Pin (plane then locator selected), then move the plane: pinned locator's world position.",
+ "parity": {
+  "issues": [
+   112,
+   280
+  ],
+  "tol": {
+   "out": 0.0001
+  },
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T19:18:52",
+ "outputs": {
+  "out_locs": [
+   "pinInput",
+   "pinMe"
+  ],
+  "out_pos": [
+   [
+    0.5,
+    2.25,
+    0.5
+   ],
+   [
+    0.5,
+    2.25,
+    0.5
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

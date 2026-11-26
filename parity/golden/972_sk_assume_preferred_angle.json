@@ -1,0 +1,219 @@
+{
+ "transforms": {
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.7660444431189781,
+    0.6427876096865394,
+    0.0,
+    0.0,
+    -0.6427876096865394,
+    0.7660444431189781,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    1.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     2.0,
+     1.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j3": {
+   "path": "|j1|j2|j3",
+   "parent": "j2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.7660444431189781,
+    0.6427876096865394,
+    0.0,
+    0.0,
+    -0.6427876096865394,
+    0.7660444431189781,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.2855752193730787,
+    3.5320888862379562,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -1.2855752193730787,
+    3.5320888862379562,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     -1.2855752193730787,
+     3.5320888862379562,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "972_sk_assume_preferred_angle",
+ "description": "Skeleton > Assume Preferred Angle (joint -edit -assumePreferredAngles -children).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Skeleton/Assume Preferred Angle"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:31",
+ "outputs": {
+  "out_r": [
+   0.0,
+   0.0,
+   40.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

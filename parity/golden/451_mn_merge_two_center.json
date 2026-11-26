@@ -1,0 +1,309 @@
+{
+ "transforms": {
+  "p": {
+   "path": "|p",
+   "parent": null,
+   "type": "transform",
+   "shape": "pShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pShape": {
+   "transform": "p",
+   "vertices": 8,
+   "edges": 10,
+   "faces": 3,
+   "points": [
+    [
+     -0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     1.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     0.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     1.0,
+     2.220446049250313e-16,
+     -1.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     1,
+     2,
+     4,
+     0
+    ],
+    [
+     3,
+     0,
+     6,
+     5
+    ],
+    [
+     0,
+     4,
+     7,
+     6
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.25,
+     0.25
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.25,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.25,
+      0.25
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pShape": [
+   [
+    "polyMergeVert1",
+    "polyMergeVert"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "p",
+  "p.vtx[0]"
+ ],
+ "selection_objects": [
+  "p"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "451_mn_merge_two_center",
+ "description": "Target-weld alternative: polyMergeVertex -am 1 of two non-adjacent vertices (merge at their center).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T16:33:03",
+ "outputs": {
+  "out_counts": {
+   "vertex": 8,
+   "face": 3
+  },
+  "out_node": [
+   "polyMergeVert1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

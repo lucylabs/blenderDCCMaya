@@ -1,0 +1,100 @@
+{
+ "transforms": {
+  "plane1": {
+   "path": "|plane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "planeShape1",
+   "shape_type": "sketchPlane",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    89.99999999999999
+   ],
+   "scale": [
+    12.0,
+    12.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.6645352591003757e-15,
+    12.0,
+    0.0,
+    0.0,
+    -12.0,
+    2.6645352591003757e-15,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "plane1"
+ ],
+ "selection_objects": [
+  "plane1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1938_cr_construction_plane",
+ "description": "Create > Construction Plane (CreateConstructionPlane, defaults).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Construction Plane"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:01",
+ "outputs": {
+  "out_p": [
+   "planeShape1"
+  ],
+  "out_r": [
+   [
+    0.0,
+    -0.0,
+    89.99999999999999
+   ]
+  ],
+  "out_sel": [
+   "plane1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

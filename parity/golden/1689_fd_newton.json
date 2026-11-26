@@ -1,0 +1,92 @@
+{
+ "transforms": {
+  "newtonField1": {
+   "path": "|newtonField1",
+   "parent": null,
+   "type": "newtonField",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "newtonField1"
+ ],
+ "selection_objects": [
+  "newtonField1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1689_fd_newton",
+ "description": "Fields/Solvers > Newton (Newton runtime command, defaults) with nothing selected: a newtonField at the origin.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fields/Solvers/Newton"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:29",
+ "outputs": {
+  "out_att": 1.0,
+  "out_f": [
+   "newtonField1"
+  ],
+  "out_mag": 5.0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

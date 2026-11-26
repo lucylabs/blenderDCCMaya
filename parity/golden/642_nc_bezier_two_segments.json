@@ -1,0 +1,147 @@
+{
+ "transforms": {
+  "bez": {
+   "path": "|bez",
+   "parent": null,
+   "type": "transform",
+   "shape": "bezierShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "bezierShape1": {
+   "transform": "bez",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    7
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     -2.0,
+     0.0
+    ],
+    [
+     5.0,
+     -2.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "bez"
+ ],
+ "selection_objects": [
+  "bez"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "642_nc_bezier_two_segments",
+ "description": "Bezier curve with two segments (7 points) converted with bezierCurveToNurbs: midpoint position.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:36:38",
+ "outputs": {
+  "out_mid": [
+   3.0,
+   0.0,
+   0.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "layeredTexture1"
+ ],
+ "selection_objects": [
+  "layeredTexture1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1279_hs_layeredtexture",
+ "description": "Hypershade > Create > Layered Texture (shadingNode -asTexture layeredTexture): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Layered Texture"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "alphaIsLuminance": false
+  },
+  "out_name": "layeredTexture1",
+  "out_type": "layeredTexture"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,181 @@
+{
+ "transforms": {
+  "camera1": {
+   "path": "|camera1_group|camera1",
+   "parent": "camera1_group",
+   "type": "transform",
+   "shape": "cameraShape1",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "rotate": [
+    10.14210615657386,
+    -26.565051177078036,
+    2.73365058215824e-13
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8944271909999155,
+    6.938893903907227e-18,
+    0.44721359549995854,
+    0.0,
+    -0.07874992309581495,
+    0.9843740386976976,
+    0.15749984619162954,
+    0.0,
+    -0.4402254531628127,
+    -0.1760901812651226,
+    0.8804509063256238,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.41732,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 30.0,
+    "centerOfInterest": 11.357816691600547,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 0
+   }
+  },
+  "camera1_aim": {
+   "path": "|camera1_group|camera1_aim",
+   "parent": "camera1_group",
+   "type": "transform",
+   "shape": "camera1_aimShape",
+   "shape_type": "locator",
+   "translate": [
+    5.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    5.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.0,
+    2.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [
+  {
+   "name": "camera1_group",
+   "type": "lookAt",
+   "owner": null
+  }
+ ],
+ "selection": [
+  "camera1",
+  "camera1_aim"
+ ],
+ "selection_objects": [
+  "camera1",
+  "camera1_aim"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "205_camera_aim",
+ "description": "Create > Cameras > Camera and Aim (CreateCameraAim): the group, the aim locator and the camera's rotation after the aim moves.",
+ "parity": {
+  "issues": [
+   299,
+   468
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:43:23",
+ "outputs": {
+  "out_cam_ro": [
+   10.142106156573856,
+   -26.56505117707803,
+   4.44496029619226e-16
+  ],
+  "out_cam_ws": [
+   0.0,
+   0.0,
+   10.0
+  ],
+  "out_transforms": [
+   "camera1",
+   "camera1_aim",
+   "camera1_group"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

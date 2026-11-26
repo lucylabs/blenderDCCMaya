@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "condition1"
+ ],
+ "selection_objects": [
+  "condition1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1282_hs_condition",
+ "description": "Hypershade > Create > General Utilities > Condition (shadingNode -asUtility condition): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/Condition"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "operation": 0,
+   "firstTerm": 0.0,
+   "colorIfTrue": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "colorIfFalse": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "out_name": "condition1",
+  "out_type": "condition"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

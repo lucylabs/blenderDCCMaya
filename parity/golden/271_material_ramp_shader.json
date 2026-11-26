@@ -1,0 +1,53 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "rampShader1"
+ ],
+ "selection_objects": [
+  "rampShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "271_material_ramp_shader",
+ "description": "shadingNode rampShader -asShader: specularity, eccentricity, first colour / specular colour entries, colorInput.",
+ "parity": {
+  "issues": [
+   475
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:46:02",
+ "outputs": {
+  "out_name": "rampShader1",
+  "out_values": {
+   "specularity": 0.30000001192092896,
+   "eccentricity": 0.30000001192092896,
+   "color[0].color_Color": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "color[0].color_Position": 0.0,
+   "specularColor[0].specularColor_Color": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "colorInput": 0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

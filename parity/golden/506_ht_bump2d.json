@@ -1,0 +1,53 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "blinn1"
+ ],
+ "selection_objects": [
+  "blinn1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "506_ht_bump2d",
+ "description": "Hypershade: bump2d utility (file.outAlpha -> bump2d.bumpValue -> blinn.normalCamera); defaults and connections.",
+ "parity": {
+  "issues": [
+   25,
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_defaults": [
+   1.0,
+   0,
+   1.0
+  ],
+  "out_in": [
+   "file1.outAlpha"
+  ],
+  "out_names": [
+   "file1",
+   "bump2d1",
+   "blinn1"
+  ],
+  "out_out": [
+   "bump2d1.outNormal"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,299 @@
+{
+ "transforms": {
+  "joint1": {
+   "path": "|joint1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "joint2": {
+   "path": "|joint1|joint2",
+   "parent": "joint1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    1.9999999999999996,
+    2.9999999999999996,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.9999999999999996,
+    2.9999999999999996,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.9999999999999996,
+    2.9999999999999996,
+    1.0
+   ],
+   "joint": {
+    "world_position": [
+     1.9999999999999996,
+     2.9999999999999996,
+     1.0
+    ],
+    "jointOrient": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "joint3": {
+   "path": "|joint1|joint2|joint3",
+   "parent": "joint2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    2.999999999999999,
+    0.9999999999999998,
+    -1.0000000000000004
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    4.999999999999998,
+    3.999999999999999,
+    -4.440892098500626e-16,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.999999999999998,
+    3.999999999999999,
+    -4.440892098500626e-16
+   ],
+   "joint": {
+    "world_position": [
+     4.999999999999998,
+     3.999999999999999,
+     -4.440892098500626e-16
+    ],
+    "jointOrient": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "joint4": {
+   "path": "|joint1|joint2|joint3|joint4",
+   "parent": "joint3",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.9999999999999997,
+    -2.0000000000000013,
+    -0.9999999999999983
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    5.999999999999998,
+    1.9999999999999978,
+    -0.9999999999999988,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.999999999999998,
+    1.9999999999999978,
+    -0.9999999999999988
+   ],
+   "joint": {
+    "world_position": [
+     5.999999999999998,
+     1.9999999999999978,
+     -0.9999999999999988
+    ],
+    "jointOrient": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "joint4"
+ ],
+ "selection_objects": [
+  "joint4"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "232_orient_joint_none",
+ "description": "Orient Joint -oj none -ch (world orientation, zero joint orients) after an xyz orient.",
+ "parity": {
+  "issues": [
+   141
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:42:42",
+ "outputs": {
+  "out_jo": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

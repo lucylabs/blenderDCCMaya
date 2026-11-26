@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "brush1",
+  "brush2"
+ ],
+ "selection_objects": [
+  "brush1",
+  "brush2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1936_se_all_brushes",
+ "description": "Select > All by Type > Brushes (SelectAllBrushes) with two Paint Effects brush nodes.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Select/All by Type/Brushes"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:01",
+ "outputs": {
+  "out_sel": [
+   "brush1",
+   "brush2"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

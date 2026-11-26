@@ -1,0 +1,316 @@
+{
+ "transforms": {
+  "effector1": {
+   "path": "|j1|j2|effector1",
+   "parent": "j2",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    -1.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    1.4771199818852665e-09,
+    0.0,
+    0.0,
+    -1.4771199818852665e-09,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.9999999970457598,
+    3.9999999940915196,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.9999999970457598,
+    3.9999999940915196,
+    0.0
+   ]
+  },
+  "ikHandle1": {
+   "path": "|ikHandle1",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    2.0,
+    4.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    4.0,
+    0.0
+   ]
+  },
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    -53.13010243878874
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5999999988183038,
+    -0.8000000008862721,
+    0.0,
+    0.0,
+    0.8000000008862721,
+    0.5999999988183038,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    1.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    53.13010252342148
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    1.4771199818852665e-09,
+    0.0,
+    0.0,
+    -1.4771199818852665e-09,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.0000000014771198,
+    0.9999999955686393,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0000000014771198,
+    0.9999999955686393,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     3.0000000014771198,
+     0.9999999955686393,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j3": {
+   "path": "|j1|j2|j3",
+   "parent": "j2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    -1.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    1.4771199818852665e-09,
+    0.0,
+    0.0,
+    -1.4771199818852665e-09,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.9999999970457598,
+    3.9999999940915196,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.9999999970457598,
+    3.9999999940915196,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     1.9999999970457598,
+     3.9999999940915196,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ikHandle1"
+ ],
+ "selection_objects": [
+  "ikHandle1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2353_ky_enable_ik_solver",
+ "description": "Key > IK/FK Keys > Enable IK Solver (ikSystem -solve off, then on) with an IK chain.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Key/IK/FK Keys/Enable IK Solver"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:56:58",
+ "outputs": {
+  "out_off": false,
+  "out_on": true
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

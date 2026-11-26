@@ -1,0 +1,138 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    3
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    6
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.8356088003116087,
+     1.253413200467413,
+     0.0
+    ],
+    [
+     2.027611853390106,
+     1.7700287151927063,
+     0.0
+    ],
+    [
+     5.555442049721116,
+     0.37519770660184387,
+     0.0
+    ],
+    [
+     6.877200902862116,
+     1.1227990971378843,
+     0.0
+    ],
+    [
+     8.0,
+     8.326672684688674e-17,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "622_nc_rebuild_kr2",
+ "description": "rebuildCurve -s 3 -d 3 -kr 2 (parameter range 0 to #spans).",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_range": [
+   0.0,
+   3.0
+  ],
+  "out_spans": 3
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

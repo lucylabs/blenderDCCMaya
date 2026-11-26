@@ -1,0 +1,103 @@
+{
+ "transforms": {
+  "cone1": {
+   "path": "|cone1",
+   "parent": null,
+   "type": "transform",
+   "shape": "coneShape1",
+   "shape_type": "renderCone",
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.5,
+    2.5,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    5.551115123125783e-16,
+    -2.5,
+    0.0,
+    0.0,
+    2.0,
+    4.440892098500626e-16,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "coneShape1"
+ ],
+ "selection_objects": [
+  "cone1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1941_cr_volume_cone",
+ "description": "Create > Volume Primitives > Cone (CreateVolumeCone: createImplicitVolume cone).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Volume Primitives/Cone"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:13:34",
+ "outputs": {
+  "out_mat": [
+   "coneFog",
+   "lambert1",
+   "openPBR_shader1",
+   "particleCloud1",
+   "standardSurface1"
+  ],
+  "out_sel": [
+   "coneShape1"
+  ],
+  "out_t": [
+   "cone1"
+  ],
+  "out_types": [
+   "renderCone"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

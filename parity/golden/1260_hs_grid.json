@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "grid1"
+ ],
+ "selection_objects": [
+  "grid1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1260_hs_grid",
+ "description": "Hypershade > Create > 2D Textures > Grid (shadingNode -asTexture grid): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/2D Textures/Grid"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "lineColor": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "fillerColor": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "uWidth": 0.10000000149011612
+  },
+  "out_name": "grid1",
+  "out_type": "grid"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

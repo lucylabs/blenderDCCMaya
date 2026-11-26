@@ -1,0 +1,96 @@
+{
+ "transforms": {
+  "surf": {
+   "path": "|surf",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "surf.u[0.5]"
+ ],
+ "selection_objects": [
+  "surf"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2640_su16_breaktangent",
+ "description": "Surfaces > Surface Editing > Break Tangent (BreakTangent) at the isoparm u[0.5] of a NURBS plane.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Surfaces/Surface Editing/Break Tangent"
+  ],
+  "unverified": "the runtime command acts on UI state (the surface editing tool script (batch 15's isoparm pick failed headless)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {
+  "out_cvn": 35,
+  "out_sp": [
+   4,
+   2
+  ],
+  "out_t": [
+   "surf"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

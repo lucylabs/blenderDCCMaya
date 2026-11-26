@@ -1,0 +1,305 @@
+{
+ "transforms": {
+  "pl": {
+   "path": "|pl",
+   "parent": null,
+   "type": "transform",
+   "shape": "plShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "plShape": {
+   "transform": "pl",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     1.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.0,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     1.0,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.4417468309402466,
+     0.7839101552963257
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0582531690597534,
+     0.21608984470367432
+    ],
+    [
+     0.6582531929016113,
+     0.9089101552963257
+    ],
+    [
+     0.8417468070983887,
+     0.09108984470367432
+    ],
+    [
+     0.5,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.8417468070983887,
+      0.09108984470367432
+     ],
+     [
+      1.0582531690597534,
+      0.21608984470367432
+     ],
+     [
+      0.6582531929016113,
+      0.9089101552963257
+     ],
+     [
+      0.4417468309402466,
+      0.7839101552963257
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "plShape": [
+   [
+    "polyTweakUV1",
+    "polyTweakUV"
+   ],
+   [
+    "polyMapCut1",
+    "polyMapCut"
+   ],
+   [
+    "polyPlanarProj1",
+    "polyPlanarProj"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pl.map[0:7]"
+ ],
+ "selection_objects": [
+  "pl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3000_uve_stack_and_orient_shells",
+ "description": "UV Editor > Modify > Stack and Orient Shells (Orient Shells: UVOrientShells, then Stack Shells: texStackShells({})) of a cut plane's two shells, one turned 30 degrees and scaled.",
+ "parity": {
+  "tol": {
+   "uv": 0.001,
+   "out": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "UV Editor/Modify/Stack and Orient Shells"
+  ],
+  "unverified": "the menu's command string isn't in the GUI dump (Qt menu); Orient then Stack per the UV Editor reference, read the item's command in GUI Maya; headless mayapy stops in getComponentMask (UV Editor selection mask): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T16:42:12",
+ "outputs": {
+  "out_err": true,
+  "out_uv": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.5,
+    0.0
+   ],
+   [
+    0.4417,
+    0.7839
+   ],
+   [
+    0.0,
+    1.0
+   ],
+   [
+    1.0583,
+    0.2161
+   ],
+   [
+    0.6583,
+    0.9089
+   ],
+   [
+    0.8417,
+    0.0911
+   ],
+   [
+    0.5,
+    1.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

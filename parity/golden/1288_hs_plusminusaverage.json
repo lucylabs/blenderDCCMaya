@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "plusMinusAverage1"
+ ],
+ "selection_objects": [
+  "plusMinusAverage1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1288_hs_plusminusaverage",
+ "description": "Hypershade > Create > Math Utilities > Operation > Plus Minus Average (shadingNode -asUtility plusMinusAverage): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Plus Minus Average"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "operation": 1
+  },
+  "out_name": "plusMinusAverage1",
+  "out_type": "plusMinusAverage"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

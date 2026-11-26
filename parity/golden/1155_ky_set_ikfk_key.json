@@ -1,0 +1,881 @@
+{
+ "transforms": {
+  "effector1": {
+   "path": "|ja|jb|effector1",
+   "parent": "jb",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    4.0,
+    0.0
+   ]
+  },
+  "ikh": {
+   "path": "|ikh",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    4.0,
+    0.0
+   ]
+  },
+  "ja": {
+   "path": "|ja",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "jb": {
+   "path": "|ja|jb",
+   "parent": "ja",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    1.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     2.0,
+     1.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "jc": {
+   "path": "|ja|jb|jc",
+   "parent": "jb",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    2.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     4.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {
+  "ikh.rotateX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.rotateY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.rotateZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.scaleX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    1.0
+   ],
+   "samples": {
+    "1": 1.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.scaleY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    1.0
+   ],
+   "samples": {
+    "1": 1.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.scaleZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    1.0
+   ],
+   "samples": {
+    "1": 1.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.translateX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.translateY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    4.0
+   ],
+   "samples": {
+    "1": 4.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.translateZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.ikBlend": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    1.0
+   ],
+   "samples": {
+    "1": 1.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "clamped"
+   ]
+  },
+  "ikh.offset": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.roll": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.twist": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.visibility": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    1.0
+   ],
+   "samples": {
+    "1": 1.0
+   },
+   "tangents_in": [
+    "spline"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "ikh.poleVectorX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.poleVectorY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    -0.0
+   ],
+   "samples": {
+    "1": -0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ikh.poleVectorZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    2.0
+   ],
+   "samples": {
+    "1": 2.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.rotateX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.rotateY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.rotateZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.translateX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.translateY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.translateZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "ja.preferredAngleX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "ja.preferredAngleY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "ja.preferredAngleZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "jb.rotateX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "jb.rotateY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "jb.rotateZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "auto"
+   ]
+  },
+  "jb.preferredAngleX": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "jb.preferredAngleY": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  },
+  "jb.preferredAngleZ": {
+   "times": [
+    1.0
+   ],
+   "values": [
+    0.0
+   ],
+   "samples": {
+    "1": 0.0
+   },
+   "tangents_in": [
+    "auto"
+   ],
+   "tangents_out": [
+    "step"
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "ikh"
+ ],
+ "selection_objects": [
+  "ikh"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1155_ky_set_ikfk_key",
+ "description": "Key > IK/FK Keys > Set IK/FK Key (SetIKFKKeyframe) on an IK handle at frame 1.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Key/IK/FK Keys/Set IK/FK Key"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_joint_keyed": [
+   "jb_rotateX",
+   "jb_rotateY",
+   "jb_rotateZ"
+  ],
+  "out_keyed": [
+   "ikh_ikBlend",
+   "ikh_offset",
+   "ikh_poleVectorX",
+   "ikh_poleVectorY",
+   "ikh_poleVectorZ",
+   "ikh_roll",
+   "ikh_rotateX",
+   "ikh_rotateY",
+   "ikh_rotateZ",
+   "ikh_scaleX",
+   "ikh_scaleY",
+   "ikh_scaleZ",
+   "ikh_translateX",
+   "ikh_translateY",
+   "ikh_translateZ",
+   "ikh_twist",
+   "ikh_visibility"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,119 @@
+{
+ "transforms": {
+  "strand": {
+   "path": "|strand",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "strand"
+ ],
+ "selection_objects": [
+  "strand"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2444_nh_curl",
+ "description": "nHair > Modify Curves > Curl (CurlCurves, default options) of a selected NURBS curve.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nHair/Modify Curves/Curl"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:32",
+ "outputs": {
+  "out_cv": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.3571,
+    1.0047,
+    -0.0455
+   ],
+   [
+    -0.23,
+    1.9899,
+    0.4304
+   ],
+   [
+    0.6558,
+    2.9992,
+    -0.3568
+   ],
+   [
+    0.0063,
+    3.9961,
+    -0.2999
+   ]
+  ],
+  "out_t": [
+   "strand"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

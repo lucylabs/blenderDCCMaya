@@ -1,0 +1,145 @@
+{
+ "transforms": {
+  "camera1": {
+   "path": "|camera1",
+   "parent": null,
+   "type": "transform",
+   "shape": "cameraShape1",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {
+  "camera1.translateX": {
+   "times": [
+    1.0,
+    24.0
+   ],
+   "values": [
+    0.0,
+    10.0
+   ],
+   "samples": {
+    "1": 0.0,
+    "2": 0.055066984466179004,
+    "3": 0.21369277554039617,
+    "4": 0.4660146297361716,
+    "5": 0.8021698035670257,
+    "6": 1.2122955535464783,
+    "7": 1.6865291361880497,
+    "8": 2.2150078080052595,
+    "9": 2.7878688255116293,
+    "10": 3.3952494452206787,
+    "11": 4.027286923645927,
+    "12": 4.6741185173008954,
+    "13": 5.325881482699103,
+    "14": 5.972713076354074,
+    "15": 6.604750554779322,
+    "16": 7.21213117448837,
+    "17": 7.784992191994741,
+    "18": 8.31347086381195,
+    "19": 8.787704446453521,
+    "20": 9.197830196432976,
+    "21": 9.533985370263828,
+    "22": 9.786307224459605,
+    "23": 9.94493301553382,
+    "24": 10.0
+   },
+   "tangents_in": [
+    "auto",
+    "auto"
+   ],
+   "tangents_out": [
+    "auto",
+    "auto"
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "320_io_animated_camera",
+ "description": "File interop: a camera keyed along X with its focal length keyed 35 -> 85.",
+ "parity": {
+  "import": [
+   "fbx",
+   "abc"
+  ],
+  "reexport": [
+   "fbx"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:57:11",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "exported": {
+  "fbx": "ok",
+  "abc": "ok"
+ }
+}

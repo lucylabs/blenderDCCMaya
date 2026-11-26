@@ -1,0 +1,95 @@
+{
+ "transforms": {
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "heightField1",
+   "shape_type": "heightField",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "heightField1"
+ ],
+ "selection_objects": [
+  "transform1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2486_hs_heightfield",
+ "description": "Hypershade > Create > General Utilities/Height Field (shadingNode heightField -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/General Utilities/Height Field"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_n": "heightField1",
+  "out_p": [
+   "transform1"
+  ],
+  "out_t": [
+   "transform1"
+  ],
+  "out_type": "heightField"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

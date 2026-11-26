@@ -1,0 +1,592 @@
+{
+ "transforms": {
+  "back": {
+   "path": "|root|back",
+   "parent": "root",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    -2.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    -2.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     -2.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "front": {
+   "path": "|root|front",
+   "parent": "root",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     2.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "p": {
+   "path": "|p",
+   "parent": null,
+   "type": "transform",
+   "shape": "pShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "root": {
+   "path": "|root",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {
+  "pShape": {
+   "transform": "p",
+   "vertices": 10,
+   "edges": 13,
+   "faces": 4,
+   "points": [
+    [
+     -0.5,
+     -4.440892098500626e-16,
+     2.0
+    ],
+    [
+     0.5,
+     -4.440892098500626e-16,
+     2.0
+    ],
+    [
+     -0.5,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     0.5,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     -0.5,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0,
+     0.0
+    ],
+    [
+     -0.5,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     0.5,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     -0.5,
+     4.440892098500626e-16,
+     -2.0
+    ],
+    [
+     0.5,
+     4.440892098500626e-16,
+     -2.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     9,
+     8
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 10,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     0.75
+    ],
+    [
+     1.0,
+     0.75
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.25
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      0.75
+     ],
+     [
+      0.0,
+      0.75
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.75
+     ],
+     [
+      1.0,
+      0.75
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "skin": {
+    "influences": [
+     "root",
+     "front",
+     "back"
+    ],
+    "weights": [
+     {
+      "root": 0.2,
+      "front": 0.8
+     },
+     {
+      "root": 0.2,
+      "front": 0.8
+     },
+     {
+      "root": 0.2,
+      "front": 0.8
+     },
+     {
+      "root": 0.2,
+      "front": 0.8
+     },
+     {
+      "root": 0.996551724137931,
+      "front": 0.0034482758620689655
+     },
+     {
+      "root": 0.996551724137931,
+      "front": 0.0034482758620689655
+     },
+     {
+      "root": 0.2,
+      "back": 0.8
+     },
+     {
+      "root": 0.2,
+      "back": 0.8
+     },
+     {
+      "root": 0.2,
+      "back": 0.8
+     },
+     {
+      "root": 0.2,
+      "back": 0.8
+     }
+    ]
+   }
+  }
+ },
+ "history": {
+  "pShape": [
+   [
+    "skinCluster1",
+    "skinCluster"
+   ],
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "root"
+ ],
+ "selection_objects": [
+  "root"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "478_mn_mirror_skin_xy",
+ "description": "Skin > Mirror Skin Weights across XY (mirrorMode XY) on a plane along Z bound to front / back joints.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "dump": [
+   "skin"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T16:33:03",
+ "outputs": {
+  "out_w": [
+   0.2,
+   0.8,
+   0.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

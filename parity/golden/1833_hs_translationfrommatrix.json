@@ -1,0 +1,61 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "translationFromMatrix1"
+ ],
+ "selection_objects": [
+  "translationFromMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1833_hs_translationfrommatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Translation From Matrix (shadingNode -asUtility translationFromMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Translation From Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "translationFromMatrix1",
+  "out_type": "translationFromMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

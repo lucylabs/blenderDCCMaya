@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "curveInfo1"
+ ],
+ "selection_objects": [
+  "curveInfo1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1839_hs_curveinfo",
+ "description": "Hypershade > Create > Scalar Utilities > Curve Info (shadingNode -asUtility curveInfo): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Curve Info"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_name": "curveInfo1",
+  "out_type": "curveInfo"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,108 @@
+{
+ "transforms": {
+  "fluid1": {
+   "path": "|fluid1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluid1"
+ ],
+ "selection_objects": [
+  "fluid1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2448_fl_2d_container",
+ "description": "Fluids > 2D Container (Create2DContainer, default options).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/2D Container"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_em": [],
+  "out_fl": [
+   "fluidShape1"
+  ],
+  "out_res": [
+   [
+    40,
+    40,
+    1
+   ]
+  ],
+  "out_size": [
+   [
+    10.0,
+    10.0,
+    0.25
+   ]
+  ],
+  "out_t": [
+   "fluid1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

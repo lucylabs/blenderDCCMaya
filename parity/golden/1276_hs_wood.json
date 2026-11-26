@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "wood1"
+ ],
+ "selection_objects": [
+  "wood1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1276_hs_wood",
+ "description": "Hypershade > Create > 3D Textures > Wood (shadingNode -asTexture wood): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Wood"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "fillerColor": [
+    [
+     0.8240000009536743,
+     0.6269999742507935,
+     0.47099998593330383
+    ]
+   ],
+   "veinColor": [
+    [
+     0.15700000524520874,
+     0.07800000160932541,
+     0.039000000804662704
+    ]
+   ],
+   "veinSpread": 0.25
+  },
+  "out_name": "wood1",
+  "out_type": "wood"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,49 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "useBackground1"
+ ],
+ "selection_objects": [
+  "useBackground1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1309_hs_usebackground",
+ "description": "Hypershade > Create > Materials > Use Background (shadingNode -asShader useBackground): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Materials/Use Background"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "specularColor": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "reflectivity": 0.5
+  },
+  "out_name": "useBackground1",
+  "out_type": "useBackground"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,34 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1003_pb_loop_continuous",
+ "description": "Playback > Playback Looping > Continuous (playbackOptions -loop continuous).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Playback/Playback Looping/Continuous"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_loop": "continuous"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

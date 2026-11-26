@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "cloud1"
+ ],
+ "selection_objects": [
+  "cloud1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1268_hs_cloud",
+ "description": "Hypershade > Create > 3D Textures > Cloud (shadingNode -asTexture cloud): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Cloud"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "color1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "color2": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "contrast": 0.5
+  },
+  "out_name": "cloud1",
+  "out_type": "cloud"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

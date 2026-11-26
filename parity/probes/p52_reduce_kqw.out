@@ -1,0 +1,4 @@
+This plugin does not support createPlatformOpenGLContext!
+kqw0 [{"vertex": 118, "face": 131}, {"vertex": 118, "face": 126}, {"vertex": 118, "face": 124}, {"vertex": 118, "face": 127}, {"vertex": 118, "face": 131}]
+kqw0.5 [{"vertex": 115, "face": 95}, {"vertex": 118, "face": 107}, {"vertex": 118, "face": 124}, {"vertex": 111, "face": 97}, {"vertex": 107, "face": 92}]
+kqw1 [{"vertex": 110, "face": 90}, {"vertex": 117, "face": 96}, {"vertex": 110, "face": 90}, {"vertex": 110, "face": 90}, {"vertex": 117, "face": 96}]

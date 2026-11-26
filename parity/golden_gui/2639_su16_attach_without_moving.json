@@ -1,0 +1,135 @@
+{
+ "transforms": {
+  "surfA": {
+   "path": "|surfA",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "surfB": {
+   "path": "|surfB",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfBShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.5,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.5,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2639_su16_attach_without_moving",
+ "description": "Surfaces > Attach Without Moving (AttachSurfaceWithoutMoving) of two plane edge isoparms.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Surfaces/Attach Without Moving"
+  ],
+  "unverified": "the runtime command acts on UI state (attachWithoutMoving (batch 15's isoparm pick failed headless)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {
+  "out_ns": 2,
+  "out_t": [
+   "surfA",
+   "surfB"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

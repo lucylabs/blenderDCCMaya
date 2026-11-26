@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+
+id = "dcc_workflows"
+version = "0.1.0"
+name = "DCC Workflows"
+tagline = "Familiar 3D and compositing workflows for artists coming from other packages"
+maintainer = "LucyLabs"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+tags = ["3D View", "User Interface"]
+
+[permissions]
+files = "Saves a backup of your theme colours so they can be restored"

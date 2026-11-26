@@ -1,0 +1,2287 @@
+{
+ "debug": [
+  "Graph Editor: 0 new menus after opening",
+  "Graph Editor: 20 menus",
+  "Dope Sheet: 0 new menus after opening",
+  "Dope Sheet: 15 menus",
+  "UV Editor: 0 new menus after opening",
+  "UV Editor: 0 menus",
+  "Shape Editor: 0 new menus after opening",
+  "Shape Editor: 0 menus",
+  "Trax Editor: 0 new menus after opening",
+  "Trax Editor: 10 menus"
+ ],
+ "items": {
+  "Dope Sheet/Attributes/Clear Below": {
+   "command": "filterUIHandleSelectAllAttributeFilters dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem782\" 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem782"
+  },
+  "Dope Sheet/Attributes/Driven by Anim Curve": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem785\" animCurveFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem785"
+  },
+  "Dope Sheet/Attributes/Driven by Driven Key": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem787\" drivenKeyFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem787"
+  },
+  "Dope Sheet/Attributes/Driven by Expression": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem786\" expressionFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem786"
+  },
+  "Dope Sheet/Attributes/Hidden": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem784\" DefaultHiddenAttributesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem784"
+  },
+  "Dope Sheet/Attributes/Keyable": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem788\" keyableFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem788"
+  },
+  "Dope Sheet/Attributes/Published": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem794\" publishedFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem794"
+  },
+  "Dope Sheet/Attributes/Rotate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem790\" rotateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem790"
+  },
+  "Dope Sheet/Attributes/Scale": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem789\" scaleFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem789"
+  },
+  "Dope Sheet/Attributes/Scale Rotate Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem792\" scaleRotateTranslateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem792"
+  },
+  "Dope Sheet/Attributes/Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem791\" translateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem791"
+  },
+  "Dope Sheet/Attributes/User Defined": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem793\" dynamicFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu44|FilterUIAttributeFilterSubMenu|menuItem793"
+  },
+  "Dope Sheet/Channels/Bake Channel": {
+   "command": "performBakeResults 6 dopeSheetPanel1OutlinerSelection",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1357"
+  },
+  "Dope Sheet/Channels/Lock Channel": {
+   "command": "DopeSheetLockChannel",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1355"
+  },
+  "Dope Sheet/Channels/Mute Channel": {
+   "command": "doMuteChannel dopeSheetPanel1OutlinerSelection -true",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1353"
+  },
+  "Dope Sheet/Channels/Offset Keys": {
+   "command": "pythonRunTimeCommandWithArgs animcurve_tools.cmd.offsetcurves 0 \"commandMode=animcurve_utilities.eCommandMode.kDopeSheet\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1360"
+  },
+  "Dope Sheet/Channels/Spreadsheet...": {
+   "command": "OpenAnimSpreadsheet dopeSheetPanel1OutlinerSelection",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1363"
+  },
+  "Dope Sheet/Channels/Unlock Channel": {
+   "command": "DopeSheetUnlockChannel",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1356"
+  },
+  "Dope Sheet/Channels/Unmute Channel": {
+   "command": "doMuteChannel dopeSheetPanel1OutlinerSelection -false",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu41|menuItem1354"
+  },
+  "Dope Sheet/Edit/Copy": {
+   "command": "performCopyKeyArgList 1 {\"6\", \"dopeSheetPanel1OutlinerSelection\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|copyItem"
+  },
+  "Dope Sheet/Edit/Cut": {
+   "command": "performCutKeyArgList 1 {\"6\", \"dopeSheetPanel1OutlinerSelection\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|cutItem"
+  },
+  "Dope Sheet/Edit/Delete": {
+   "command": "performClearKeyArgList 1 {\"6\", \"dopeSheetPanel1OutlinerSelection\", \"0\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|clearItem"
+  },
+  "Dope Sheet/Edit/Paste": {
+   "command": "performPasteKeyArgList 1 {\"0\", \"dopeSheetPanel1OutlinerSelection\", \"2\"}",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|pasteItem"
+  },
+  "Dope Sheet/Edit/Redo": {
+   "command": "Redo",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|animRedoItem"
+  },
+  "Dope Sheet/Edit/Scale": {
+   "command": "performScaleKeyArgList 1 {\"6\", \"dopeSheetPanel1OutlinerSelection\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|scaleItem"
+  },
+  "Dope Sheet/Edit/Select Unsnapped": {
+   "command": "performSnapKeyArgList 2 { \"12\", \"dopeSheetPanel1OutlinerSelection\", \"1\", \"1\" } ",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|selectUnsnappedItem"
+  },
+  "Dope Sheet/Edit/Snap": {
+   "command": "performSnapKeyArgList 2 { \"9\", \"dopeSheetPanel1OutlinerSelection\", \"1\", \"1\" }",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|snapItem"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Insert Keys": {
+   "command": "DopeSheetInsertKeysTool",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1307"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Move Keys Tool": {
+   "command": "MoveTool",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1311"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Move Nearest Picked Key": {
+   "command": "DopeSheetMoveNearestPickedKey",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1309"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Scale Keys Tool": {
+   "command": "ScaleTool",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1313"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Select Keys": {
+   "command": "DopeSheetSelectKeys",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1306"
+  },
+  "Dope Sheet/Edit/Transformation Tools/Select Tool": {
+   "command": "SelectTool",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|transAnimItem|menuItem1305"
+  },
+  "Dope Sheet/Edit/Undo": {
+   "command": "Undo",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu39|animUndoItem"
+  },
+  "Dope Sheet/Help/Find Menu": {
+   "command": "OpenMenuFinder",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem882"
+  },
+  "Dope Sheet/Help/Help on Dope Sheet": {
+   "command": "showHelp DopeSheet",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem888"
+  },
+  "Dope Sheet/Help/MEL Command Reference": {
+   "command": "OpenMelCmdRef",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem890"
+  },
+  "Dope Sheet/Help/Maya Help": {
+   "command": "Help",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem883"
+  },
+  "Dope Sheet/Help/Maya Home Page": {
+   "command": "OpenHomePage",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem894"
+  },
+  "Dope Sheet/Help/Node and Attribute Reference": {
+   "command": "OpenNodeAttrRef",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem892"
+  },
+  "Dope Sheet/Help/Python Command Reference": {
+   "command": "OpenPyCmdRef",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem891"
+  },
+  "Dope Sheet/Help/Search": {
+   "command": "SearchEngine",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem881"
+  },
+  "Dope Sheet/Help/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem884|highlightWhatsNewHelpMenuItem"
+  },
+  "Dope Sheet/Help/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem884|menuItem885"
+  },
+  "Dope Sheet/Keys/Add Inbetween": {
+   "command": "doInbetweenKeyEdit true dopeSheetPanel1DopeSheetEd false true true",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|addInbetweenItem"
+  },
+  "Dope Sheet/Keys/Convert to Breakdown": {
+   "command": "doBreakdownKeyEdit true dopeSheetPanel1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|makeBreakdownsItem"
+  },
+  "Dope Sheet/Keys/Convert to Key": {
+   "command": "doBreakdownKeyEdit false dopeSheetPanel1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|makeKeysItem"
+  },
+  "Dope Sheet/Keys/Mute Key": {
+   "command": "doMuteKey -true",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|muteChannelItem"
+  },
+  "Dope Sheet/Keys/Remove Inbetween": {
+   "command": "doInbetweenKeyEdit false dopeSheetPanel1DopeSheetEd false true true",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeInbetweenItem"
+  },
+  "Dope Sheet/Keys/Remove Key/After Current Frame": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.rmv_aftercurrent 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|removeAfterCurItem"
+  },
+  "Dope Sheet/Keys/Remove Key/Before Current Frame": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.rmv_beforecurrent 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|removeBeforeCurItem"
+  },
+  "Dope Sheet/Keys/Remove Key/Outside Selected Range": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.rmv_outsideselected 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|removeOutsideSelectedRangeItem"
+  },
+  "Dope Sheet/Keys/Remove Key/Redundant Keys": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.removeredundantkeys 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|removeRedundantKeysItem"
+  },
+  "Dope Sheet/Keys/Remove Key/Ripple Delete": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.rippledelete 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|rippleDeleteItem"
+  },
+  "Dope Sheet/Keys/Remove Key/Unsnapped": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.dopesheet.deletesubframes 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|removeKeyHierItem|removeUnsnappedKeysItem"
+  },
+  "Dope Sheet/Keys/Unmute Key": {
+   "command": "doMuteKey -false",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu42|unmuteChannelItem"
+  },
+  "Dope Sheet/List/Add Selected Objects": {
+   "command": "addSelectedToEditorWithOptions \"useHier dopeSheetMenu\" dopeSheetPanel1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu43|addToListItem"
+  },
+  "Dope Sheet/List/Auto Load Selected Objects": {
+   "command": "toggleAutoLoad dopeSheetPanel1OutlineEd #1",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu43|autoLoadItem"
+  },
+  "Dope Sheet/List/Hierarchy Below": {
+   "command": "setHierarchyBelow #1 dopeSheetPanel1DopeSheetEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|frameLayout16|formLayout108|flowLayout8\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu43|hierItem"
+  },
+  "Dope Sheet/List/Load Selected Objects": {
+   "command": "doReload dopeSheetPanel1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu43|reloadItem"
+  },
+  "Dope Sheet/Objects/Asset": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1325\" DefaultContainerFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1325"
+  },
+  "Dope Sheet/Objects/Cameras": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1331\" DefaultCameraShapesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1331"
+  },
+  "Dope Sheet/Objects/Characters": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1334\" characterSetsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1334"
+  },
+  "Dope Sheet/Objects/Clear Below": {
+   "command": "filterUIHandleSelectAllObjectFilters dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1323\" 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1323"
+  },
+  "Dope Sheet/Objects/Clips": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1335\" clipsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1335"
+  },
+  "Dope Sheet/Objects/GPU Cache": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1330\" CustomGPUCacheFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1330"
+  },
+  "Dope Sheet/Objects/Geometry": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1326\" DefaultGeometryFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1326"
+  },
+  "Dope Sheet/Objects/IkHandles": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1333\" DefaultIkHandlesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1333"
+  },
+  "Dope Sheet/Objects/Joints": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1332\" DefaultJointsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1332"
+  },
+  "Dope Sheet/Objects/MASH": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1337\" MashFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1337"
+  },
+  "Dope Sheet/Objects/NURBS Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1327\" DefaultNURBSObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1327"
+  },
+  "Dope Sheet/Objects/Polygon Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1328\" DefaultPolygonObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1328"
+  },
+  "Dope Sheet/Objects/Sets": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1336\" DefaultSetsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1336"
+  },
+  "Dope Sheet/Objects/Subdiv Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1329\" DefaultSubdivObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1329"
+  },
+  "Dope Sheet/Show/Attributes/Clear Below": {
+   "command": "filterUIHandleSelectAllAttributeFilters dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem867\" 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem867"
+  },
+  "Dope Sheet/Show/Attributes/Driven by Anim Curve": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem870\" animCurveFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem870"
+  },
+  "Dope Sheet/Show/Attributes/Driven by Driven Key": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem872\" drivenKeyFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem872"
+  },
+  "Dope Sheet/Show/Attributes/Driven by Expression": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem871\" expressionFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem871"
+  },
+  "Dope Sheet/Show/Attributes/Hidden": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem869\" DefaultHiddenAttributesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem869"
+  },
+  "Dope Sheet/Show/Attributes/Keyable": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem873\" keyableFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem873"
+  },
+  "Dope Sheet/Show/Attributes/Published": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem879\" publishedFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem879"
+  },
+  "Dope Sheet/Show/Attributes/Rotate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem875\" rotateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem875"
+  },
+  "Dope Sheet/Show/Attributes/Scale": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem874\" scaleFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem874"
+  },
+  "Dope Sheet/Show/Attributes/Scale Rotate Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem877\" scaleRotateTranslateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem877"
+  },
+  "Dope Sheet/Show/Attributes/Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem876\" translateFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem876"
+  },
+  "Dope Sheet/Show/Attributes/User Defined": {
+   "command": "filterUIHandleAttributeFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem878\" dynamicFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIAttributeFilterSubMenu|menuItem878"
+  },
+  "Dope Sheet/Show/Auxiliary Nodes...": {
+   "command": "minorNodesWindow",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|menuItem800"
+  },
+  "Dope Sheet/Show/Create Entry...": {
+   "command": "filterUIShowSaveFilterWindow dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUISaveFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUISaveFilterMenuItem"
+  },
+  "Dope Sheet/Show/Delete Entry...": {
+   "command": "filterUIShowDeleteFilterWindow \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIDeleteFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIDeleteFilterMenuItem"
+  },
+  "Dope Sheet/Show/Invert Shown": {
+   "command": "filterUIInvertFilter dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIInvertFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIInvertFilterMenuItem"
+  },
+  "Dope Sheet/Show/Objects/Asset": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1325\" DefaultContainerFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1325"
+  },
+  "Dope Sheet/Show/Objects/Cameras": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1331\" DefaultCameraShapesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1331"
+  },
+  "Dope Sheet/Show/Objects/Characters": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1334\" characterSetsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1334"
+  },
+  "Dope Sheet/Show/Objects/Clear Below": {
+   "command": "filterUIHandleSelectAllObjectFilters dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1323\" 0",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1323"
+  },
+  "Dope Sheet/Show/Objects/Clips": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1335\" clipsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1335"
+  },
+  "Dope Sheet/Show/Objects/GPU Cache": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1330\" CustomGPUCacheFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1330"
+  },
+  "Dope Sheet/Show/Objects/Geometry": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1326\" DefaultGeometryFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1326"
+  },
+  "Dope Sheet/Show/Objects/IkHandles": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1333\" DefaultIkHandlesFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1333"
+  },
+  "Dope Sheet/Show/Objects/Joints": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1332\" DefaultJointsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1332"
+  },
+  "Dope Sheet/Show/Objects/MASH": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1337\" MashFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1337"
+  },
+  "Dope Sheet/Show/Objects/NURBS Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1327\" DefaultNURBSObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1327"
+  },
+  "Dope Sheet/Show/Objects/Polygon Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1328\" DefaultPolygonObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1328"
+  },
+  "Dope Sheet/Show/Objects/Sets": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1336\" DefaultSetsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1336"
+  },
+  "Dope Sheet/Show/Objects/Subdiv Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu\" \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1329\" DefaultSubdivObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIObjectFilterSubMenu|menuItem1329"
+  },
+  "Dope Sheet/Show/Select Attributes...": {
+   "command": "filterUISelectAttributes dopeSheetPanel1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUISelectAttributesMenuItem"
+  },
+  "Dope Sheet/Show/Show All": {
+   "command": "filterUIClearFilter dopeSheetPanel1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIClearFilterMenuItem"
+  },
+  "Dope Sheet/Show/Show Auxiliary Nodes": {
+   "command": "showMinorNodes #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|showAuxNodesItem"
+  },
+  "Dope Sheet/Show/Show Selected Type(s)": {
+   "command": "filterUIFilterSelection dopeSheetPanel1OutlineEd \"dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUISaveFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|formLayout107|paneLayout4|dopeSheetPanel1OutlineEdForm|dopeSheetPanel1OutlineEd|dopeSheetPanel1OutlineEdPopup|menuItem796|FilterUIFilterSelectionMenuItem"
+  },
+  "Dope Sheet/View/Auto Frame": {
+   "command": "dopeSheetEditor -edit -autoFit #1 dopeSheetPanel1DopeSheetEd;optionVar -intValue dopeSheetAutoFit #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|displayAutoFitItem"
+  },
+  "Dope Sheet/View/Center Current Time": {
+   "command": "DopeSheetCenterCurrentTime",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|menuItem1319"
+  },
+  "Dope Sheet/View/Channel Sets": {
+   "command": "dopeSheetEditor -edit -showChannelSets #1 dopeSheetPanel1DopeSheetEd;optionVar -intValue dopeSheetShowChannelSets #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|showChannelSetsItem"
+  },
+  "Dope Sheet/View/Dope Sheet Summary": {
+   "command": "dopeSheetEditor -edit -showSummary #1 dopeSheetPanel1DopeSheetEd;optionVar -intValue dopeSheetShowSummary #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|showSummaryItem"
+  },
+  "Dope Sheet/View/Frame All": {
+   "command": "DopeSheetFrameAll",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|menuItem1316"
+  },
+  "Dope Sheet/View/Frame Playback Range": {
+   "command": "DopeSheetFramePlaybackRange",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|menuItem1318"
+  },
+  "Dope Sheet/View/Frame Selection": {
+   "command": "DopeSheetFrameSelected",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|menuItem1317"
+  },
+  "Dope Sheet/View/Scene Summary": {
+   "command": "dopeSheetEditor -edit -showScene #1 dopeSheetPanel1DopeSheetEd;optionVar -intValue dopeSheetShowSceneSummary #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|showSceneItem"
+  },
+  "Dope Sheet/View/Show Key Values": {
+   "command": "dopeSheetEditor -edit -showKeyValues #1 dopeSheetPanel1DopeSheetEd;optionVar -intValue dopeSheetShowKeyValues #1;",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|menu40|showKeyValuesItem"
+  },
+  "Dope Sheet/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem884|highlightWhatsNewHelpMenuItem"
+  },
+  "Dope Sheet/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "dopeSheetPanel1Window|dopeSheetPanel1|HelpMenu|menuItem884|menuItem885"
+  },
+  "Graph Editor/Attributes/Clear Below": {
+   "command": "filterUIHandleSelectAllAttributeFilters graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem599\" 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem599"
+  },
+  "Graph Editor/Attributes/Driven by Anim Curve": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem602\" animCurveFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem602"
+  },
+  "Graph Editor/Attributes/Driven by Driven Key": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem604\" drivenKeyFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem604"
+  },
+  "Graph Editor/Attributes/Driven by Expression": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem603\" expressionFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem603"
+  },
+  "Graph Editor/Attributes/Hidden": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem601\" DefaultHiddenAttributesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem601"
+  },
+  "Graph Editor/Attributes/Keyable": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem605\" keyableFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem605"
+  },
+  "Graph Editor/Attributes/Published": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem611\" publishedFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem611"
+  },
+  "Graph Editor/Attributes/Rotate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem607\" rotateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem607"
+  },
+  "Graph Editor/Attributes/Scale": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem606\" scaleFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem606"
+  },
+  "Graph Editor/Attributes/Scale Rotate Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem609\" scaleRotateTranslateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem609"
+  },
+  "Graph Editor/Attributes/Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem608\" translateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem608"
+  },
+  "Graph Editor/Attributes/User Defined": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem610\" dynamicFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu38|FilterUIAttributeFilterSubMenu|menuItem610"
+  },
+  "Graph Editor/Curves/Bake Channel": {
+   "command": "performBakeResults 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|bakeResultsItem"
+  },
+  "Graph Editor/Curves/Buffer Curve/Reference": {
+   "command": "makeReferenceBufferCurve graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|bufferCurveMenuItem|bufferReferenceItem"
+  },
+  "Graph Editor/Curves/Buffer Curve/Snapshot": {
+   "command": "animCurveEditor -e -showBufferCurves 1 graphEditor1GraphEd; bufferCurve -animation \"keys\" -overwrite true",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|bufferCurveMenuItem|bufferSnapItem"
+  },
+  "Graph Editor/Curves/Change Rotation Interp/Independent Euler": {
+   "command": "performRotationInterpolation none graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|rotationInterpolationHierItem|menuItem1202"
+  },
+  "Graph Editor/Curves/Change Rotation Interp/Quaternion Cubic": {
+   "command": "performRotationInterpolation quaternionSquad graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|rotationInterpolationHierItem|menuItem1205"
+  },
+  "Graph Editor/Curves/Change Rotation Interp/Quaternion Slerp": {
+   "command": "performRotationInterpolation quaternionSlerp graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|rotationInterpolationHierItem|menuItem1204"
+  },
+  "Graph Editor/Curves/Change Rotation Interp/Quaternion Tangent Dependent": {
+   "command": "performRotationInterpolation quaternion graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|rotationInterpolationHierItem|menuItem1206"
+  },
+  "Graph Editor/Curves/Change Rotation Interp/Synchronized Euler": {
+   "command": "performRotationInterpolation euler graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|rotationInterpolationHierItem|menuItem1203"
+  },
+  "Graph Editor/Curves/Clamp Curves": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.clampcurves 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|clampCurvesItem"
+  },
+  "Graph Editor/Curves/Default Tangent Weight/Non-weighted Tangents": {
+   "command": "keyTangent -edit -global -weightedTangents 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|graphEdDefaultTangentWeightsItem|nonWeighted"
+  },
+  "Graph Editor/Curves/Default Tangent Weight/Weighted Tangents": {
+   "command": "keyTangent -edit -global -weightedTangents 1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|graphEdDefaultTangentWeightsItem|weighted"
+  },
+  "Graph Editor/Curves/Euler Filter": {
+   "command": "performEulerFilter graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|eulerFilterItem"
+  },
+  "Graph Editor/Curves/Isolate Curve": {
+   "command": "isolateAnimCurve #1 graphEditor1FromOutliner graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|isolateCurveItem"
+  },
+  "Graph Editor/Curves/Key Reducer Filter": {
+   "command": "performKeyReducer 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|keyReducerFilterItem"
+  },
+  "Graph Editor/Curves/Key Sync Filter": {
+   "command": "performKeySync 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|keySyncFilterItem"
+  },
+  "Graph Editor/Curves/Lock Channel": {
+   "command": "GraphEditorLockChannel",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|templateChannelItem"
+  },
+  "Graph Editor/Curves/Mute Channel": {
+   "command": "doMuteChannel graphEditor1FromOutliner -true",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|muteChannelItem"
+  },
+  "Graph Editor/Curves/Non-weighted Tangents": {
+   "command": "doKeyTangent \"-edit -weightedTangents false\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|menuItem1209"
+  },
+  "Graph Editor/Curves/Offset Curves": {
+   "command": "pythonRunTimeCommandWithArgs animcurve_tools.cmd.offsetcurves 0 \"commandMode=animcurve_utilities.eCommandMode.kGraphEditor\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|offsetCurvesItem"
+  },
+  "Graph Editor/Curves/Peak Removal Filter": {
+   "command": "performPeakRemover 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|peakRemoverFilterItem"
+  },
+  "Graph Editor/Curves/Pin Channel": {
+   "command": "doPinChannel graphEditor1OutlineEd graphEditor1FromOutliner 1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|pinChannelItem"
+  },
+  "Graph Editor/Curves/Post Infinity/Constant": {
+   "command": "doSetInfinity \"-poi constant\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|postInfinityHierItem|menuItem1198"
+  },
+  "Graph Editor/Curves/Post Infinity/Cycle": {
+   "command": "doSetInfinity \"-poi cycle\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|postInfinityHierItem|menuItem1194"
+  },
+  "Graph Editor/Curves/Post Infinity/Cycle with Offset": {
+   "command": "doSetInfinity \"-poi cycleRelative\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|postInfinityHierItem|menuItem1195"
+  },
+  "Graph Editor/Curves/Post Infinity/Linear": {
+   "command": "doSetInfinity \"-poi linear\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|postInfinityHierItem|menuItem1197"
+  },
+  "Graph Editor/Curves/Post Infinity/Oscillate": {
+   "command": "doSetInfinity \"-poi oscillate\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|postInfinityHierItem|menuItem1196"
+  },
+  "Graph Editor/Curves/Pre Infinity/Constant": {
+   "command": "doSetInfinity \"-pri constant\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|preInfinityHierItem|menuItem1193"
+  },
+  "Graph Editor/Curves/Pre Infinity/Cycle": {
+   "command": "doSetInfinity \"-pri cycle\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|preInfinityHierItem|menuItem1189"
+  },
+  "Graph Editor/Curves/Pre Infinity/Cycle with Offset": {
+   "command": "doSetInfinity \"-pri cycleRelative\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|preInfinityHierItem|menuItem1190"
+  },
+  "Graph Editor/Curves/Pre Infinity/Linear": {
+   "command": "doSetInfinity \"-pri linear\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|preInfinityHierItem|menuItem1192"
+  },
+  "Graph Editor/Curves/Pre Infinity/Oscillate": {
+   "command": "doSetInfinity \"-pri oscillate\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|preInfinityHierItem|menuItem1191"
+  },
+  "Graph Editor/Curves/Reorder Rotation...": {
+   "command": "pythonRunTimeCommand reorder_rotation.ui 1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|reorderRotationItem"
+  },
+  "Graph Editor/Curves/Resample Curve": {
+   "command": "performResample 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|resampleItem"
+  },
+  "Graph Editor/Curves/Simplify Curve": {
+   "command": "performSimplify 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|simplifyItem"
+  },
+  "Graph Editor/Curves/Smooth Filter (Butterworth)": {
+   "command": "performButterworth 3 graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|butterworthFilterItem"
+  },
+  "Graph Editor/Curves/Smooth Filter (Gaussian)": {
+   "command": "pythonRunTimeCommandWithArgs gaussiansmooth.cmd_create 0 \"forceNoPreview=True\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|gaussianSmoothFilterItem"
+  },
+  "Graph Editor/Curves/Spreadsheet...": {
+   "command": "OpenAnimSpreadsheet graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|spreadSheetItem"
+  },
+  "Graph Editor/Curves/Swap Buffer Curve": {
+   "command": "bufferCurve -animation \"keys\" -swap",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|bufferSwapItem"
+  },
+  "Graph Editor/Curves/Unlock Channel": {
+   "command": "GraphEditorUnlockChannel",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|untemplateChannelItem"
+  },
+  "Graph Editor/Curves/Unmute Channel": {
+   "command": "doMuteChannel graphEditor1FromOutliner -false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|unmuteChannelItem"
+  },
+  "Graph Editor/Curves/Unpin Channel": {
+   "command": "doPinChannel graphEditor1OutlineEd graphEditor1FromOutliner 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|unpinChannelItem"
+  },
+  "Graph Editor/Curves/Weighted Tangents": {
+   "command": "doKeyTangent \"-edit -weightedTangents true\" graphEditor1GraphEd \"bufferCurve usePin\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu34|menuItem1210"
+  },
+  "Graph Editor/Edit/Change Curve Color": {
+   "command": "performChangeAnimCurveColor 0 graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|changeCurveColorItem"
+  },
+  "Graph Editor/Edit/Copy": {
+   "command": "performCopyKeyArgList 1 {\"3\", \"graphEditor1GraphEd\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|copyItem"
+  },
+  "Graph Editor/Edit/Cut": {
+   "command": "performCutKeyArgList 1 {\"3\", \"graphEditor1GraphEd\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|cutItem"
+  },
+  "Graph Editor/Edit/Delete": {
+   "command": "performClearKeyArgList 1 {\"3\", \"graphEditor1GraphEd\", \"0\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|clearItem"
+  },
+  "Graph Editor/Edit/Paste": {
+   "command": "performPasteKeyArgList 1 {\"3\", \"graphEditor1GraphEd\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|pasteItem"
+  },
+  "Graph Editor/Edit/Preferences": {
+   "command": "preferencesWnd Animation;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|openAnimPrefs"
+  },
+  "Graph Editor/Edit/Redo": {
+   "command": "Redo",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|animRedoItem"
+  },
+  "Graph Editor/Edit/Remove Curve Color": {
+   "command": "string $curves[] = `findActiveAnimCurves graphEditor1OutlineEd`;for ($curve in $curves){setAttr ($curve + \".useCurveColor\") 0;}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|removeCurveColorItem"
+  },
+  "Graph Editor/Edit/Scale": {
+   "command": "performScaleKeyArgList 1 {\"3\", \"graphEditor1GraphEd\", \"1\"}",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|scaleItem"
+  },
+  "Graph Editor/Edit/Scene Time Warp/Add Scene Time Warp": {
+   "command": "AddTimeWarp",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|timeWarpSubMenu|addTimeWarpItem"
+  },
+  "Graph Editor/Edit/Scene Time Warp/Delete Scene Time Warp": {
+   "command": "DeleteTimeWarp",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|timeWarpSubMenu|deleteTimeWarpItem"
+  },
+  "Graph Editor/Edit/Scene Time Warp/Enable Scene Time Warp": {
+   "command": "setAttr time1.enableTimewarp (!`getAttr time1.enableTimewarp`); currentTime `currentTime -q`;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|timeWarpSubMenu|enableTimeWarpItem"
+  },
+  "Graph Editor/Edit/Scene Time Warp/Select Scene Time Warp": {
+   "command": "SelectTimeWarp",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|timeWarpSubMenu|selectTimeWarpItem"
+  },
+  "Graph Editor/Edit/Select Curve Nodes": {
+   "command": "string $curves[] = `findActiveAnimCurves graphEditor1OutlineEd`;select -replace $curves;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|selectCurveNodesItem"
+  },
+  "Graph Editor/Edit/Select Unsnapped": {
+   "command": "performSnapKeyArgList 2 { \"6\", \"graphEditor1GraphEd\", \"1\", \"0\" } ",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|selectUnsnappedItem"
+  },
+  "Graph Editor/Edit/Set Curve Colors...": {
+   "command": "showCurveColorWindow graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|setCurveColorsItem"
+  },
+  "Graph Editor/Edit/Snap": {
+   "command": "performSnapKeyArgList 2 { \"3\", \"graphEditor1GraphEd\", \"1\", \"0\" }",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|snapItem"
+  },
+  "Graph Editor/Edit/Transformation Tools/Lattice Deform Keys Tool": {
+   "command": "LatticeDeformKeysTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|menuItem1171"
+  },
+  "Graph Editor/Edit/Transformation Tools/Move Keys Tool": {
+   "command": "MoveTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|menuItem1167"
+  },
+  "Graph Editor/Edit/Transformation Tools/Region Keys Tool": {
+   "command": "RegionKeysTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|menuItem1173"
+  },
+  "Graph Editor/Edit/Transformation Tools/Retime Tool": {
+   "command": "RetimeKeysTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|menuItem1174"
+  },
+  "Graph Editor/Edit/Transformation Tools/Scale Keys Tool": {
+   "command": "ScaleTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|menuItem1169"
+  },
+  "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Grab Tool": {
+   "command": "SculptKeysGrabTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|transAnimItem|menuItem1177"
+  },
+  "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Key Reducer Tool": {
+   "command": "SculptKeysReduceTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|transAnimItem|menuItem1183"
+  },
+  "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smear Tool": {
+   "command": "SculptKeysSmearTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|transAnimItem|menuItem1181"
+  },
+  "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smooth Tool": {
+   "command": "SculptKeysSmoothTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|transAnimItem|transAnimItem|menuItem1179"
+  },
+  "Graph Editor/Edit/Undo": {
+   "command": "Undo",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu31|animUndoItem"
+  },
+  "Graph Editor/Help/Find Menu": {
+   "command": "OpenMenuFinder",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem699"
+  },
+  "Graph Editor/Help/Help on Graph Editor": {
+   "command": "showHelp GraphEditor",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem705"
+  },
+  "Graph Editor/Help/MEL Command Reference": {
+   "command": "OpenMelCmdRef",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem707"
+  },
+  "Graph Editor/Help/Maya Help": {
+   "command": "Help",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem700"
+  },
+  "Graph Editor/Help/Maya Home Page": {
+   "command": "OpenHomePage",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem711"
+  },
+  "Graph Editor/Help/Node and Attribute Reference": {
+   "command": "OpenNodeAttrRef",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem709"
+  },
+  "Graph Editor/Help/Python Command Reference": {
+   "command": "OpenPyCmdRef",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem708"
+  },
+  "Graph Editor/Help/Search": {
+   "command": "SearchEngine",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem698"
+  },
+  "Graph Editor/Help/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem701|highlightWhatsNewHelpMenuItem"
+  },
+  "Graph Editor/Help/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem701|menuItem702"
+  },
+  "Graph Editor/Keys/Add Inbetween": {
+   "command": "doInbetweenKeyEdit true graphEditor1GraphEd true false false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|addInbetweenItem"
+  },
+  "Graph Editor/Keys/Add Key Tool": {
+   "command": "AddKeysTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|addKeysItem"
+  },
+  "Graph Editor/Keys/Convert to Breakdown": {
+   "command": "doBreakdownKeyEdit true graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|makeBreakdownsItem"
+  },
+  "Graph Editor/Keys/Convert to Key": {
+   "command": "doBreakdownKeyEdit false graphEditor1FromOutliner",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|makeKeysItem"
+  },
+  "Graph Editor/Keys/Insert Key Tool": {
+   "command": "InsertKeysTool",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|insertKeysItem"
+  },
+  "Graph Editor/Keys/Mute Key": {
+   "command": "doMuteKey -true",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|muteChannelItem"
+  },
+  "Graph Editor/Keys/Remove Inbetween": {
+   "command": "doInbetweenKeyEdit false graphEditor1GraphEd true false false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeInbetweenItem"
+  },
+  "Graph Editor/Keys/Remove Key/After Current Frame": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.rmv_aftercurrent 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|removeAfterCurItem"
+  },
+  "Graph Editor/Keys/Remove Key/Before Current Frame": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.rmv_beforecurrent 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|removeBeforeCurItem"
+  },
+  "Graph Editor/Keys/Remove Key/Outside Selected Range": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.rmv_outsideselected 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|removeOutsideSelectedRangeItem"
+  },
+  "Graph Editor/Keys/Remove Key/Redundant Keys": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.removeredundantkeys 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|removeRedundantKeysItem"
+  },
+  "Graph Editor/Keys/Remove Key/Ripple Delete": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.rippledelete 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|rippleDeleteItem"
+  },
+  "Graph Editor/Keys/Remove Key/Unsnapped": {
+   "command": "pythonRunTimeCommand animcurve_tools.cmd.grapheditor.deletesubframes 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|removeKeyHierItem|removeUnsnappedKeysItem"
+  },
+  "Graph Editor/Keys/Unmute Key": {
+   "command": "doMuteKey  -false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu35|unmuteChannelItem"
+  },
+  "Graph Editor/List/Add Selected Objects": {
+   "command": "addSelectedToEditorWithOptions \"useSUC useAutoExpandAnimShapes\" graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|addToListItem"
+  },
+  "Graph Editor/List/Auto Load Selected Objects": {
+   "command": "toggleAutoLoad graphEditor1OutlineEd #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|autoLoadItem"
+  },
+  "Graph Editor/List/Bookmarks/Bookmark Current Objects": {
+   "command": "createBookmark graphEditor1OutlineEd bookmarkAnimCurves false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|bookMarkHierItem|bookAnimMarkObjectsItem"
+  },
+  "Graph Editor/List/Bookmarks/Bookmark Selected Curves": {
+   "command": "string $objects[] = `ls -sl`;string $curves[] = `findActiveAnimCurves graphEditor1OutlineEd`;select -replace $curves;createBookmark graphEditor1OutlineEd bookmarkAnimCurves false; select -replace $objects;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|bookMarkHierItem|bookAnimMarkCurvesItem"
+  },
+  "Graph Editor/List/Bookmarks/Remove All Bookmarks": {
+   "command": "removeBookmark {} bookmarkAnimCurves",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|bookMarkHierItem|removeAllBookmarksItem"
+  },
+  "Graph Editor/List/Load Selected Objects": {
+   "command": "doReload graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|reloadItem"
+  },
+  "Graph Editor/List/Show Animated Shapes/All": {
+   "command": "optionVar -intValue graphEditorAutoExpandAnimatedShapes true; optionVar -intValue graphEditorAutoExpandAllAnimatedShapes true;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|expandAnimatedShapesSubMenuItem|expandAnimatedShapesAllItem"
+  },
+  "Graph Editor/List/Show Animated Shapes/None": {
+   "command": "optionVar -intValue graphEditorAutoExpandAnimatedShapes false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|expandAnimatedShapesSubMenuItem|expandAnimatedShapesNoneItem"
+  },
+  "Graph Editor/List/Show Animated Shapes/One": {
+   "command": "optionVar -intValue graphEditorAutoExpandAnimatedShapes true; optionVar -intValue graphEditorAutoExpandAllAnimatedShapes false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|expandAnimatedShapesSubMenuItem|expandAnimatedShapesOneItem"
+  },
+  "Graph Editor/List/Show Upstream Curves": {
+   "command": "outlinerEditor -e -suc #1 graphEditor1OutlineEd;animCurveEditor -e -suc #1 graphEditor1GraphEd;optionVar -intValue graphEditorShowUpstreamCurves #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu37|showUpstreamCurvesItem"
+  },
+  "Graph Editor/Objects/Asset": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1213\" DefaultContainerFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1213"
+  },
+  "Graph Editor/Objects/Cameras": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1219\" DefaultCameraShapesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1219"
+  },
+  "Graph Editor/Objects/Characters": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1222\" characterSetsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1222"
+  },
+  "Graph Editor/Objects/Clear Below": {
+   "command": "filterUIHandleSelectAllObjectFilters graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1211\" 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1211"
+  },
+  "Graph Editor/Objects/Clips": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1223\" clipsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1223"
+  },
+  "Graph Editor/Objects/GPU Cache": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1218\" CustomGPUCacheFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1218"
+  },
+  "Graph Editor/Objects/Geometry": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1214\" DefaultGeometryFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1214"
+  },
+  "Graph Editor/Objects/IkHandles": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1221\" DefaultIkHandlesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1221"
+  },
+  "Graph Editor/Objects/Joints": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1220\" DefaultJointsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1220"
+  },
+  "Graph Editor/Objects/MASH": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1225\" MashFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1225"
+  },
+  "Graph Editor/Objects/NURBS Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1215\" DefaultNURBSObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1215"
+  },
+  "Graph Editor/Objects/Polygon Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1216\" DefaultPolygonObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1216"
+  },
+  "Graph Editor/Objects/Sets": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1224\" DefaultSetsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1224"
+  },
+  "Graph Editor/Objects/Subdiv Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1217\" DefaultSubdivObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1217"
+  },
+  "Graph Editor/Select/All": {
+   "command": "selectType -animCurve true -animKeyframe true -animBreakdown true -animInTangent true -animOutTangent true",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selAnyItem"
+  },
+  "Graph Editor/Select/Curve": {
+   "command": "selectType -animCurve #1; optionVar -intValue curveSelectionOn #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selCurveItem"
+  },
+  "Graph Editor/Select/In Tangent": {
+   "command": "selectType -animInTangent #1; optionVar -intValue inTanSelectionOn #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selInTanItem"
+  },
+  "Graph Editor/Select/Key": {
+   "command": "selectType -animKeyframe #1 -animBreakdown #1; optionVar -intValue keySelectionOn #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selKeyframeItem"
+  },
+  "Graph Editor/Select/Only Curve": {
+   "command": "selectType -animCurve true -animKeyframe false -animBreakdown false -animInTangent false -animOutTangent false",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selOnlyCurve"
+  },
+  "Graph Editor/Select/Out Tangent": {
+   "command": "selectType -animOutTangent #1; optionVar -intValue outTanSelectionOn #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|selOutTanItem"
+  },
+  "Graph Editor/Select/Pre-Select Highlight": {
+   "command": "animCurveEditor -e -psh #1 graphEditor1GraphEd;optionVar -intValue graphEditorPreSelectHighlight #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|preSelectHighlightItem"
+  },
+  "Graph Editor/Select/Prefer Selected Curves": {
+   "command": "animCurveEditor -e -lsc #1 graphEditor1GraphEd;optionVar -intValue graphEditorLimitToSelected #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|limitToSelectedCurvesItem"
+  },
+  "Graph Editor/Select/Snap time to selection": {
+   "command": "SnapTimeToSelection",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu33|snapTimeToSelectionItem"
+  },
+  "Graph Editor/Show/Attributes/Clear Below": {
+   "command": "filterUIHandleSelectAllAttributeFilters graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem684\" 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem684"
+  },
+  "Graph Editor/Show/Attributes/Driven by Anim Curve": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem687\" animCurveFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem687"
+  },
+  "Graph Editor/Show/Attributes/Driven by Driven Key": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem689\" drivenKeyFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem689"
+  },
+  "Graph Editor/Show/Attributes/Driven by Expression": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem688\" expressionFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem688"
+  },
+  "Graph Editor/Show/Attributes/Hidden": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem686\" DefaultHiddenAttributesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem686"
+  },
+  "Graph Editor/Show/Attributes/Keyable": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem690\" keyableFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem690"
+  },
+  "Graph Editor/Show/Attributes/Published": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem696\" publishedFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem696"
+  },
+  "Graph Editor/Show/Attributes/Rotate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem692\" rotateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem692"
+  },
+  "Graph Editor/Show/Attributes/Scale": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem691\" scaleFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem691"
+  },
+  "Graph Editor/Show/Attributes/Scale Rotate Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem694\" scaleRotateTranslateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem694"
+  },
+  "Graph Editor/Show/Attributes/Translate": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem693\" translateFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem693"
+  },
+  "Graph Editor/Show/Attributes/User Defined": {
+   "command": "filterUIHandleAttributeFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem695\" dynamicFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIAttributeFilterSubMenu|menuItem695"
+  },
+  "Graph Editor/Show/Auxiliary Nodes...": {
+   "command": "minorNodesWindow",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|menuItem617"
+  },
+  "Graph Editor/Show/Create Entry...": {
+   "command": "filterUIShowSaveFilterWindow graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUISaveFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUISaveFilterMenuItem"
+  },
+  "Graph Editor/Show/Delete Entry...": {
+   "command": "filterUIShowDeleteFilterWindow \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIDeleteFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIDeleteFilterMenuItem"
+  },
+  "Graph Editor/Show/Invert Shown": {
+   "command": "filterUIInvertFilter graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIInvertFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIInvertFilterMenuItem"
+  },
+  "Graph Editor/Show/Objects/Asset": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1213\" DefaultContainerFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1213"
+  },
+  "Graph Editor/Show/Objects/Cameras": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1219\" DefaultCameraShapesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1219"
+  },
+  "Graph Editor/Show/Objects/Characters": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1222\" characterSetsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1222"
+  },
+  "Graph Editor/Show/Objects/Clear Below": {
+   "command": "filterUIHandleSelectAllObjectFilters graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1211\" 0",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1211"
+  },
+  "Graph Editor/Show/Objects/Clips": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1223\" clipsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1223"
+  },
+  "Graph Editor/Show/Objects/GPU Cache": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1218\" CustomGPUCacheFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1218"
+  },
+  "Graph Editor/Show/Objects/Geometry": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1214\" DefaultGeometryFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1214"
+  },
+  "Graph Editor/Show/Objects/IkHandles": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1221\" DefaultIkHandlesFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1221"
+  },
+  "Graph Editor/Show/Objects/Joints": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1220\" DefaultJointsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1220"
+  },
+  "Graph Editor/Show/Objects/MASH": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1225\" MashFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1225"
+  },
+  "Graph Editor/Show/Objects/NURBS Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1215\" DefaultNURBSObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1215"
+  },
+  "Graph Editor/Show/Objects/Polygon Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1216\" DefaultPolygonObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1216"
+  },
+  "Graph Editor/Show/Objects/Sets": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1224\" DefaultSetsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1224"
+  },
+  "Graph Editor/Show/Objects/Subdiv Objects": {
+   "command": "filterUIHandleObjectFilterMenuItem graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu\" \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1217\" DefaultSubdivObjectsFilter",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIObjectFilterSubMenu|menuItem1217"
+  },
+  "Graph Editor/Show/Select Attributes...": {
+   "command": "filterUISelectAttributes graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUISelectAttributesMenuItem"
+  },
+  "Graph Editor/Show/Show All": {
+   "command": "filterUIClearFilter graphEditor1OutlineEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIClearFilterMenuItem"
+  },
+  "Graph Editor/Show/Show Auxiliary Nodes": {
+   "command": "showMinorNodes #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|showAuxNodesItem"
+  },
+  "Graph Editor/Show/Show Selected Type(s)": {
+   "command": "filterUIFilterSelection graphEditor1OutlineEd \"graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUISaveFilterMenuItem\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|formLayout104|paneLayout2|graphEditor1OutlineEdForm|paneLayout3|graphEditor1OutlineEd|graphEditor1OutlineEdPopup|menuItem613|FilterUIFilterSelectionMenuItem"
+  },
+  "Graph Editor/Tangents/Auto/Auto Custom": {
+   "command": "TangentAutoCustom",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|AutoSubMenuItem|menuItem1247"
+  },
+  "Graph Editor/Tangents/Auto/Auto Ease": {
+   "command": "TangentAutoEase",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|AutoSubMenuItem|menuItem1245"
+  },
+  "Graph Editor/Tangents/Auto/Auto Mix": {
+   "command": "TangentAutoMix",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|AutoSubMenuItem|menuItem1246"
+  },
+  "Graph Editor/Tangents/Auto/Auto Span": {
+   "command": "TangentAuto",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|AutoSubMenuItem|menuItem1244"
+  },
+  "Graph Editor/Tangents/Break Tangents": {
+   "command": "doKeyTangent \"-lock off\" graphEditor1GraphEd noOptions",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|breakTanItem"
+  },
+  "Graph Editor/Tangents/Clamped": {
+   "command": "doKeyTangent \"-itt clamped -ott clamped\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1251"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Auto Custom": {
+   "command": "doEditDefaultTangent 0 autocustom",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|autocustom"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Auto Ease": {
+   "command": "doEditDefaultTangent 0 autoease",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|autoease"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Auto Mix": {
+   "command": "doEditDefaultTangent 0 automix",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|automix"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Auto Span": {
+   "command": "doEditDefaultTangent 0 auto",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|auto"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Clamped": {
+   "command": "doEditDefaultTangent 0 clamped",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|clamped"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Flat": {
+   "command": "doEditDefaultTangent 0 flat",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|flat"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Linear": {
+   "command": "doEditDefaultTangent 0 linear",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|linear"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Plateau": {
+   "command": "doEditDefaultTangent 0 plateau",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|plateau"
+  },
+  "Graph Editor/Tangents/Default In Tangent/Spline": {
+   "command": "doEditDefaultTangent 0 spline",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1280|spline"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Auto Custom": {
+   "command": "doEditDefaultTangent 1 autocustom",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|autocustom"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Auto Ease": {
+   "command": "doEditDefaultTangent 1 autoease",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|autoease"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Auto Mix": {
+   "command": "doEditDefaultTangent 1 automix",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|automix"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Auto Span": {
+   "command": "doEditDefaultTangent 1 auto",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|auto"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Clamped": {
+   "command": "doEditDefaultTangent 1 clamped",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|clamped"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Flat": {
+   "command": "doEditDefaultTangent 1 flat",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|flat"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Linear": {
+   "command": "doEditDefaultTangent 1 linear",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|linear"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Plateau": {
+   "command": "doEditDefaultTangent 1 plateau",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|plateau"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Spline": {
+   "command": "doEditDefaultTangent 1 spline",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|spline"
+  },
+  "Graph Editor/Tangents/Default Out Tangent/Stepped": {
+   "command": "doEditDefaultTangent 1 step",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1281|step"
+  },
+  "Graph Editor/Tangents/Fixed": {
+   "command": "doKeyTangent \"-itt fixed -ott fixed\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1253"
+  },
+  "Graph Editor/Tangents/Flat": {
+   "command": "doKeyTangent \"-itt flat -ott flat\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1252"
+  },
+  "Graph Editor/Tangents/Free Tangent Length": {
+   "command": "doKeyTangent \"-weightLock off\" graphEditor1GraphEd noOptions",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|tanWeightFreeItem"
+  },
+  "Graph Editor/Tangents/In Tangent/Auto/Auto Custom": {
+   "command": "doKeyTangent \"-itt autocustom\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|AutoSubMenuItem|menuItem1260"
+  },
+  "Graph Editor/Tangents/In Tangent/Auto/Auto Ease": {
+   "command": "doKeyTangent \"-itt autoease\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|AutoSubMenuItem|menuItem1258"
+  },
+  "Graph Editor/Tangents/In Tangent/Auto/Auto Mix": {
+   "command": "doKeyTangent \"-itt automix\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|AutoSubMenuItem|menuItem1259"
+  },
+  "Graph Editor/Tangents/In Tangent/Auto/Auto Span": {
+   "command": "doKeyTangent \"-itt auto\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|AutoSubMenuItem|menuItem1257"
+  },
+  "Graph Editor/Tangents/In Tangent/Clamped": {
+   "command": "doKeyTangent \"-itt clamped\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1264"
+  },
+  "Graph Editor/Tangents/In Tangent/Fixed": {
+   "command": "doKeyTangent \"-itt fixed\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1266"
+  },
+  "Graph Editor/Tangents/In Tangent/Flat": {
+   "command": "doKeyTangent \"-itt flat\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1265"
+  },
+  "Graph Editor/Tangents/In Tangent/Linear": {
+   "command": "doKeyTangent \"-itt linear\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1263"
+  },
+  "Graph Editor/Tangents/In Tangent/Plateau": {
+   "command": "doKeyTangent \"-itt plateau\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1267"
+  },
+  "Graph Editor/Tangents/In Tangent/Spline": {
+   "command": "doKeyTangent \"-itt spline\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|inTanHierItem|menuItem1262"
+  },
+  "Graph Editor/Tangents/Linear": {
+   "command": "doKeyTangent \"-itt linear -ott linear\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1250"
+  },
+  "Graph Editor/Tangents/Lock Tangent Length": {
+   "command": "doKeyTangent \"-weightLock on\" graphEditor1GraphEd noOptions",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|tanWeightLockItem"
+  },
+  "Graph Editor/Tangents/Out Tangent/Auto/Auto Custom": {
+   "command": "doKeyTangent \"-ott autocustom\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|AutoSubMenuItem|menuItem1271"
+  },
+  "Graph Editor/Tangents/Out Tangent/Auto/Auto Ease": {
+   "command": "doKeyTangent \"-ott autoease\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|AutoSubMenuItem|menuItem1269"
+  },
+  "Graph Editor/Tangents/Out Tangent/Auto/Auto Mix": {
+   "command": "doKeyTangent \"-ott automix\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|AutoSubMenuItem|menuItem1270"
+  },
+  "Graph Editor/Tangents/Out Tangent/Auto/Auto Span": {
+   "command": "doKeyTangent \"-ott auto\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|AutoSubMenuItem|menuItem1268"
+  },
+  "Graph Editor/Tangents/Out Tangent/Clamped": {
+   "command": "doKeyTangent \"-ott clamped\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1275"
+  },
+  "Graph Editor/Tangents/Out Tangent/Fixed": {
+   "command": "doKeyTangent \"-ott fixed\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1277"
+  },
+  "Graph Editor/Tangents/Out Tangent/Flat": {
+   "command": "doKeyTangent \"-ott flat\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1276"
+  },
+  "Graph Editor/Tangents/Out Tangent/Linear": {
+   "command": "doKeyTangent \"-ott linear\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1274"
+  },
+  "Graph Editor/Tangents/Out Tangent/Plateau": {
+   "command": "doKeyTangent \"-ott plateau\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1278"
+  },
+  "Graph Editor/Tangents/Out Tangent/Spline": {
+   "command": "doKeyTangent \"-ott spline\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|outTanHierItem|menuItem1273"
+  },
+  "Graph Editor/Tangents/Plateau": {
+   "command": "doKeyTangent \"-itt plateau -ott plateau\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1254"
+  },
+  "Graph Editor/Tangents/Spline": {
+   "command": "doKeyTangent \"-itt spline -ott spline\" graphEditor1GraphEd \"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|menuItem1249"
+  },
+  "Graph Editor/Tangents/Stepped": {
+   "command": "doToggleSteppedTangents step graphEditor1GraphEd\"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|stepMenuItem"
+  },
+  "Graph Editor/Tangents/Stepped Next": {
+   "command": "doToggleSteppedTangents stepnext graphEditor1GraphEd\"bufferCurve\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|stepNextMenuItem"
+  },
+  "Graph Editor/Tangents/Unify Tangents": {
+   "command": "doKeyTangent \"-lock on\" graphEditor1GraphEd noOptions",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu36|unifyTanItem"
+  },
+  "Graph Editor/View/Absolute View": {
+   "command": "GraphEditorAbsoluteView",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|absoluteViewItem"
+  },
+  "Graph Editor/View/Auto Frame": {
+   "command": "animCurveEditor -edit -autoFit #1 graphEditor1GraphEd;optionVar -intValue graphEditorAutoFit #1;menuItem -e -enable #1 displayAutoFitTimeItem;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayAutoFitItem"
+  },
+  "Graph Editor/View/Auto Frame Time": {
+   "command": "animCurveEditor -edit -autoFitTime #1 graphEditor1GraphEd;optionVar -intValue graphEditorAutoFitTime #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayAutoFitTimeItem"
+  },
+  "Graph Editor/View/Center Current Time": {
+   "command": "GraphEditorFrameCenterView",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|menuItem1290"
+  },
+  "Graph Editor/View/Channel Sets": {
+   "command": "animCurveEditor -e -showChannelSets #1 graphEditor1GraphEd; optionVar -iv graphEditorShowChannelSets #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showChannelSetsItem"
+  },
+  "Graph Editor/View/Clip Time": {
+   "command": "animCurveEditor -edit -clipTime #1 graphEditor1GraphEd;optionVar -intValue graphEditorClipTime #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|clipTimeItem"
+  },
+  "Graph Editor/View/Curve Name/Active Only": {
+   "command": "animCurveEditor -edit -showCurveNames false-showActiveCurveNames true graphEditor1GraphEd; optionVar -iv graphEditorShowCurveNames false; optionVar -iv graphEditorShowActiveCurveNames true;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayCurveNamesMenu|displayCurveNamesActiveItem"
+  },
+  "Graph Editor/View/Curve Name/Always": {
+   "command": "animCurveEditor -edit -showCurveNames true -showActiveCurveNames false graphEditor1GraphEd; optionVar -iv graphEditorShowCurveNames true; optionVar -iv graphEditorShowActiveCurveNames false;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayCurveNamesMenu|displayCurveNamesAlwaysItem"
+  },
+  "Graph Editor/View/Curve Name/Never": {
+   "command": "animCurveEditor -edit -showCurveNames false -showActiveCurveNames false graphEditor1GraphEd; optionVar -iv graphEditorShowCurveNames false; optionVar -iv graphEditorShowActiveCurveNames false;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayCurveNamesMenu|displayCurveNamesNeverItem"
+  },
+  "Graph Editor/View/Frame/Frame All": {
+   "command": "GraphEditorFrameAll",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|frameAnimItem|menuItem1287"
+  },
+  "Graph Editor/View/Frame/Frame Playback Range": {
+   "command": "GraphEditorFramePlaybackRange",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|frameAnimItem|menuItem1289"
+  },
+  "Graph Editor/View/Frame/Frame Selection": {
+   "command": "GraphEditorFrameSelected",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|frameAnimItem|menuItem1288"
+  },
+  "Graph Editor/View/Highlight Affected Curves": {
+   "command": "animCurveEditor -edit -hac #1 graphEditor1GraphEd;optionVar -intValue graphEditorHighlightAffectedCurves #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|highlighAffectedCurvesItem"
+  },
+  "Graph Editor/View/Infinity": {
+   "command": "animCurveEditor -edit -displayInfinities #1 graphEditor1GraphEd; optionVar -intValue graphEditorDisplayInfinities #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayInfinityItem"
+  },
+  "Graph Editor/View/Key View/Detailed": {
+   "command": "animCurveEditor -edit -simpleKeyView false graphEditor1GraphEd; optionVar -iv graphEditorSimpleKeyView false;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|keyViewMenu|keyViewDetailedItem"
+  },
+  "Graph Editor/View/Key View/Simple": {
+   "command": "animCurveEditor -edit -simpleKeyView true graphEditor1GraphEd; optionVar -iv graphEditorSimpleKeyView true;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|keyViewMenu|keyViewSimpleItem"
+  },
+  "Graph Editor/View/Keys/Active Only": {
+   "command": "menuItem -e -enable true graphEditor1Window|graphEditor1|menu32|displayTangentMenu; animCurveEditor -edit -displayKeys false -displayActiveKeys true graphEditor1GraphEd; optionVar -iv graphEditorDisplayKeys false; optionVar -iv graphEditorDisplayActiveKeys true;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayKeyframeMenu|displayKeyActiveItem"
+  },
+  "Graph Editor/View/Keys/Always": {
+   "command": "menuItem -e -enable true graphEditor1Window|graphEditor1|menu32|displayTangentMenu; animCurveEditor -edit -displayKeys true -displayActiveKeys false graphEditor1GraphEd; optionVar -iv graphEditorDisplayKeys true; optionVar -iv graphEditorDisplayActiveKeys false;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayKeyframeMenu|displayKeyAlwaysItem"
+  },
+  "Graph Editor/View/Keys/Never": {
+   "command": "menuItem -e -enable false graphEditor1Window|graphEditor1|menu32|displayTangentMenu; animCurveEditor -edit -displayKeys false -displayActiveKeys false graphEditor1GraphEd; optionVar -iv graphEditorDisplayKeys false; optionVar -iv graphEditorDisplayActiveKeys false;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayKeyframeMenu|displayKeyNeverItem"
+  },
+  "Graph Editor/View/Lock Play Range Shades": {
+   "command": "animCurveEditor -edit -lockPlayRangeShades #1 graphEditor1GraphEd;optionVar -intValue graphEditorLockPlayRangeShades #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|lockPlayRangeShadesItem"
+  },
+  "Graph Editor/View/Normalized View": {
+   "command": "GraphEditorNormalizedView",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayNormalizedItem"
+  },
+  "Graph Editor/View/Redo View Change": {
+   "command": "RedoViewChange",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|menuItem1285"
+  },
+  "Graph Editor/View/Renormalize": {
+   "command": "animCurveEditor -edit -renormalizeCurves graphEditor1GraphEd",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|renormalizeCurvesCommandItem"
+  },
+  "Graph Editor/View/Show Buffer Curves": {
+   "command": "if (#1) performShowBufferCurves 0 graphEditor1GraphEd; else animCurveEditor -edit -showBufferCurves #1 graphEditor1GraphEd; optionVar -iv graphEditorShowBufferCurves #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showBuffersItem"
+  },
+  "Graph Editor/View/Show Lock/Mute Buttons": {
+   "command": "animCurveEditor -e -showRowButtons #1 graphEditor1GraphEd; optionVar -iv graphEditorShowRowButtons #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showLockMuteItem"
+  },
+  "Graph Editor/View/Show Pins": {
+   "command": "animCurveEditor -e -showPins #1 graphEditor1GraphEd; optionVar -iv graphEditorShowPins #1",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showPinsItem"
+  },
+  "Graph Editor/View/Show Play Range Shades": {
+   "command": "animCurveEditor -edit -showPlayRangeShades #1 graphEditor1GraphEd;optionVar -intValue graphEditorShowPlayRangeShades #1;menuItem -e -enable #1 lockPlayRangeShadesItem;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showPlayRangeShadesItem"
+  },
+  "Graph Editor/View/Show Results": {
+   "command": "if (#1) performShowResults 0 graphEditor1GraphEd; else animCurveEditor -edit -showResults #1 graphEditor1GraphEd; optionVar -iv graphEditorShowResult #1;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|showResultsItem"
+  },
+  "Graph Editor/View/Simple Toolbar": {
+   "command": "graphEditorSetToolbarType #1 graphEditor1GraphEd;\ngraphEditorCreateToolbar graphEditor1 graphEditor1Window|graphEditor1|formLayout104|frameLayout15|formLayout105|flowLayout7 graphEditor1Window|graphEditor1|formLayout104|frameLayout15|formLayout105;\n",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|animCurveEditorViewModeItem"
+  },
+  "Graph Editor/View/Stacked View": {
+   "command": "GraphEditorStackedView",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|stackedCurvesItem"
+  },
+  "Graph Editor/View/Tangents/Always": {
+   "command": "GraphEditorAlwaysDisplayTangents",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayTangentMenu|displayTangentAlwaysItem"
+  },
+  "Graph Editor/View/Tangents/Never": {
+   "command": "GraphEditorNeverDisplayTangents",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayTangentMenu|displayTangentNeverItem"
+  },
+  "Graph Editor/View/Tangents/On Active Keys": {
+   "command": "GraphEditorDisplayTangentActive",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|displayTangentMenu|displayTangentActiveItem"
+  },
+  "Graph Editor/View/Theme/Classic": {
+   "command": "applyTheme graphEditor1GraphEd \"classic\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1297"
+  },
+  "Graph Editor/View/Theme/Color Preferences": {
+   "command": "catchQuiet(eval(\"source colorPrefWnd.mel\")); colorPrefOpenToFrame general_graphEditor;",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1299"
+  },
+  "Graph Editor/View/Theme/Colorblind Compatible": {
+   "command": "applyTheme graphEditor1GraphEd \"colorblind\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1296"
+  },
+  "Graph Editor/View/Theme/Dark": {
+   "command": "applyTheme graphEditor1GraphEd \"dark\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1293"
+  },
+  "Graph Editor/View/Theme/Export Current Theme": {
+   "command": "exportCurrentTheme",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1300"
+  },
+  "Graph Editor/View/Theme/Light": {
+   "command": "applyTheme graphEditor1GraphEd \"light\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1294"
+  },
+  "Graph Editor/View/Theme/TRS Distinct": {
+   "command": "applyTheme graphEditor1GraphEd \"trs_distinct\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|themeMenu|menuItem1295"
+  },
+  "Graph Editor/View/Time Ruler Placement/Bottom": {
+   "command": "animCurveEditor -edit -timelinePositionTop off graphEditor1GraphEd; optionVar -sv graphEdTimelinePos \"Bottom\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|timelinePlacementMenu|timelinePlacementBottomItem"
+  },
+  "Graph Editor/View/Time Ruler Placement/Top": {
+   "command": "animCurveEditor -edit -timelinePositionTop on graphEditor1GraphEd; optionVar -sv graphEdTimelinePos \"Top\"",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|timelinePlacementMenu|timelinePlacementTopItem"
+  },
+  "Graph Editor/View/Undo View Change": {
+   "command": "UndoViewChange",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|menu32|menuItem1284"
+  },
+  "Graph Editor/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem701|highlightWhatsNewHelpMenuItem"
+  },
+  "Graph Editor/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "graphEditor1Window|graphEditor1|HelpMenu|menuItem701|menuItem702"
+  },
+  "Trax Editor/Create/Animation Clip": {
+   "command": "CreateClip; doReload clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createClipItem"
+  },
+  "Trax Editor/Create/Blend": {
+   "command": "performBlendClip 0 clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|blendClipsItem"
+  },
+  "Trax Editor/Create/Character Set": {
+   "command": "CreateCharacter",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createCharacterItem"
+  },
+  "Trax Editor/Create/Constraint Clip": {
+   "command": "CreateConstraintClip; doReload clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createConstraintClipItem"
+  },
+  "Trax Editor/Create/Expression Clip": {
+   "command": "CreateExpressionClip; doReload clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createExpressionClipItem"
+  },
+  "Trax Editor/Create/Geometry Cache": {
+   "command": "geometryCache",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|geometryCacheItem"
+  },
+  "Trax Editor/Create/Pose": {
+   "command": "performCreatePose 0",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createPoseItem"
+  },
+  "Trax Editor/Create/Quick Select Set...": {
+   "command": "createCharacterQuickSelect",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createClipQuickSelectSetItem"
+  },
+  "Trax Editor/Create/Time Warp": {
+   "command": "performCreateClipTimeWarp 0 clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu49|createClipTimeWarpItem"
+  },
+  "Trax Editor/Edit/Copy": {
+   "command": "doCopyClipArgList 1 { \"clipEditorPanel1ClipEditor\" }",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1377"
+  },
+  "Trax Editor/Edit/Copy Channel Offsets": {
+   "command": "copyClipChannelOffsets",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|copyChannelOffsetsItem"
+  },
+  "Trax Editor/Edit/Cut": {
+   "command": "doCutClipArgList 1 { \"clipEditorPanel1ClipEditor\" }",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1376"
+  },
+  "Trax Editor/Edit/Duplicate": {
+   "command": "performDuplicateClip( 0, \"\")",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|duplicateClipItem"
+  },
+  "Trax Editor/Edit/Group": {
+   "command": "createCharacterSummary {}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|groupClipItem"
+  },
+  "Trax Editor/Edit/Merge": {
+   "command": "performBakeClip 0 clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|bakeClipsItem"
+  },
+  "Trax Editor/Edit/Merge Cache Clips": {
+   "command": "performMergeCacheClip 0 clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|mergeCacheClipsItem"
+  },
+  "Trax Editor/Edit/Paste": {
+   "command": "performPasteClip 0",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1378"
+  },
+  "Trax Editor/Edit/Quick Select Sets/No Quick Select Sets Defined": {
+   "command": "",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|selectClipItem|menuItem1387"
+  },
+  "Trax Editor/Edit/Redo": {
+   "command": "Redo",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|redoItem"
+  },
+  "Trax Editor/Edit/Set Clip Ghost Root": {
+   "command": "performSetOffsetObject; performSetHierarchyRoot; ",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1386"
+  },
+  "Trax Editor/Edit/Split": {
+   "command": "performSplitClip 0 clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|splitClipItem"
+  },
+  "Trax Editor/Edit/Trim After": {
+   "command": "traxTrim 1 {}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1382"
+  },
+  "Trax Editor/Edit/Trim Before": {
+   "command": "traxTrim 0 {}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|menuItem1381"
+  },
+  "Trax Editor/Edit/Undo": {
+   "command": "Undo",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|undoItem"
+  },
+  "Trax Editor/Edit/Ungroup": {
+   "command": "removeFromCharacterSummary {}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu46|ungroupClipItem"
+  },
+  "Trax Editor/File/Character Mapper...": {
+   "command": "optionVar -intValue MClabels 0; mapcharWindow",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|menuItem1371"
+  },
+  "Trax Editor/File/Export Animation Clip...": {
+   "command": "evalEcho(\"doExportClipArgList 1 {\\\"clipEditorPanel1ClipEditor\\\"}\")",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|SaveClipItem"
+  },
+  "Trax Editor/File/Export Character Map...": {
+   "command": "performExportCharacterMap 0",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|SaveCharacterMapItem"
+  },
+  "Trax Editor/File/Import Animation Clip to Characters...": {
+   "command": "performImportClipToChar 0",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|openClipToCharItem"
+  },
+  "Trax Editor/File/Import Animation Clip...": {
+   "command": "doImportClipArgList(\"4\",{\"0\",\"0\"})",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|openClipItem"
+  },
+  "Trax Editor/File/Import Audio...": {
+   "command": "optionVar -stringValue defaultFileImportType \"audio\";Import",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|importAudioFileItem"
+  },
+  "Trax Editor/File/Import Cache...": {
+   "command": "attachGeometryCache",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|attachGeometryCacheItem"
+  },
+  "Trax Editor/File/Visor...": {
+   "command": "{VisorWindow; string $pnl=visorPanelName();if(size($pnl)>0) visorPanelMenuCommand( $pnl, \"selectOrCreateTabByLabel Character Clips\");}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu45|openLibClipItem"
+  },
+  "Trax Editor/Help/Find Menu": {
+   "command": "OpenMenuFinder",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem896"
+  },
+  "Trax Editor/Help/Help on Trax": {
+   "command": "showHelp TraxEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem902"
+  },
+  "Trax Editor/Help/MEL Command Reference": {
+   "command": "OpenMelCmdRef",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem904"
+  },
+  "Trax Editor/Help/Maya Help": {
+   "command": "Help",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem897"
+  },
+  "Trax Editor/Help/Maya Home Page": {
+   "command": "OpenHomePage",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem908"
+  },
+  "Trax Editor/Help/Node and Attribute Reference": {
+   "command": "OpenNodeAttrRef",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem906"
+  },
+  "Trax Editor/Help/Python Command Reference": {
+   "command": "OpenPyCmdRef",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem905"
+  },
+  "Trax Editor/Help/Search": {
+   "command": "SearchEngine",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem895"
+  },
+  "Trax Editor/Help/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem898|highlightWhatsNewHelpMenuItem"
+  },
+  "Trax Editor/Help/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem898|menuItem899"
+  },
+  "Trax Editor/Library/Insert Clip/No clips on characters loaded in Trax": {
+   "command": "",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu50|insertLibraryClipItem|menuItem1373"
+  },
+  "Trax Editor/Library/Insert Pose/No poses on characters loaded in Trax": {
+   "command": "",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu50|insertLibraryPoseItem|menuItem1374"
+  },
+  "Trax Editor/List/Add Selected Characters": {
+   "command": "addSelectedToEditorWithOptions \"useCharacters\" clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu51|addToListItem"
+  },
+  "Trax Editor/List/Auto Load Selected Characters": {
+   "command": "toggleAutoLoad clipEditorPanel1ClipEditor #1; optionVar -intValue traxAutoLoadSel #1",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu51|autoLoadItem"
+  },
+  "Trax Editor/List/Bookmarks/Bookmark Current Characters": {
+   "command": "createBookmark clipEditorPanel1ClipEditor bookmarkClips false",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu51|bookMarkHierItem|bookAnimMarkObjectsItem"
+  },
+  "Trax Editor/List/Bookmarks/Remove All Bookmarks": {
+   "command": "removeBookmark {} bookmarkClips",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu51|bookMarkHierItem|removeAllBookmarksItem"
+  },
+  "Trax Editor/List/Load Selected Characters": {
+   "command": "doReload clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu51|reloadItem"
+  },
+  "Trax Editor/Modify/Activate/Deactivate Keys": {
+   "command": "doActivateClipArgList 1 { \"clipEditorPanel1ClipEditor\",\"2\"}",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu48|activateClipItem"
+  },
+  "Trax Editor/Modify/Attribute Editor...": {
+   "command": "openAEWindow",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu48|clipPropItem"
+  },
+  "Trax Editor/Modify/Enable/Disable": {
+   "command": "doEnableClipArgList 2 { \"2\", \"1\" }",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu48|enableClipItem"
+  },
+  "Trax Editor/Modify/Match Clips": {
+   "command": "performMatchClip 0",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu48|matchClipsItem"
+  },
+  "Trax Editor/Modify/Remove Empty Tracks": {
+   "command": "removeEmptyTracks clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu48|removeTrackItem"
+  },
+  "Trax Editor/View/Center Current Time": {
+   "command": "clipEditor -edit -lookAt currentTime clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|menuItem1368"
+  },
+  "Trax Editor/View/Frame All": {
+   "command": "FrameAll",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|frameAllItem"
+  },
+  "Trax Editor/View/Frame All Scene Clips": {
+   "command": "frameAllSceneClips clipEditorPanel1ClipEditor; FrameAll;",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|menuItem1369"
+  },
+  "Trax Editor/View/Frame Playback Range": {
+   "command": "frameTimelineRange clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|frameTimelineItem"
+  },
+  "Trax Editor/View/Frame Selection": {
+   "command": "FrameSelected",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|menuItem1367"
+  },
+  "Trax Editor/View/Graph Anim Curves...": {
+   "command": "clipGraphEditor clipEditorPanel1ClipEditor",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|menu47|graphCurvesClipItem"
+  },
+  "Trax Editor/What's New/Highlight What's New": {
+   "command": "HighlightWhatsNew",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem898|highlightWhatsNewHelpMenuItem"
+  },
+  "Trax Editor/What's New/List of What's New": {
+   "command": "ShowWhatsNew",
+   "source_type": "mel",
+   "ui_path": "clipEditorPanel1Window|clipEditorPanel1|HelpMenu|menuItem898|menuItem899"
+  }
+ },
+ "maya": "2027"
+}

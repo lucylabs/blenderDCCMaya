@@ -1,0 +1,95 @@
+{
+ "transforms": {
+  "fluidTexture3D1": {
+   "path": "|fluidTexture3D1",
+   "parent": null,
+   "type": "transform",
+   "shape": "fluidTexture3DShape1",
+   "shape_type": "fluidTexture3D",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fluidTexture3DShape1"
+ ],
+ "selection_objects": [
+  "fluidTexture3D1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2485_hs_fluidtexture3d",
+ "description": "Hypershade > Create > 3D Textures/Fluid Texture 3D (shadingNode fluidTexture3D -asTexture).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/3D Textures/Fluid Texture 3D"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_n": "fluidTexture3DShape1",
+  "out_p": [
+   "fluidTexture3D1"
+  ],
+  "out_t": [
+   "fluidTexture3D1"
+  ],
+  "out_type": "fluidTexture3D"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

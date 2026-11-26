@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "blendTwoAttr1"
+ ],
+ "selection_objects": [
+  "blendTwoAttr1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1299_hs_blendtwoattr",
+ "description": "Hypershade > Create > Scalar Utilities > Blend Two Attr (shadingNode -asUtility blendTwoAttr): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Blend Two Attr"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "attributesBlender": 0.0
+  },
+  "out_name": "blendTwoAttr1",
+  "out_type": "blendTwoAttr"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

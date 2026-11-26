@@ -1,0 +1,290 @@
+{
+ "transforms": {
+  "planarTrimmedSurface1": {
+   "path": "|planarTrimmedSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "planarTrimmedSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sq": {
+   "path": "|sq",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "planarTrimmedSurfaceShape1": {
+   "transform": "planarTrimmedSurface1",
+   "type": "nurbsSurface",
+   "degree": [
+    3,
+    3
+   ],
+   "spans": [
+    1,
+    1
+   ],
+   "form": [
+    "open",
+    "open"
+   ],
+   "cv_counts": [
+    4,
+    4
+   ],
+   "cvs": [
+    [
+     -4.440892098500626e-16,
+     0.0,
+     -4.440892098500626e-16
+    ],
+    [
+     1.3333333333333324,
+     0.0,
+     -4.440892098500626e-16
+    ],
+    [
+     2.6666666666666656,
+     0.0,
+     -4.440892098500626e-16
+    ],
+    [
+     3.9999999999999987,
+     0.0,
+     -4.440892098500626e-16
+    ],
+    [
+     -4.440892098500626e-16,
+     0.0,
+     1.3333333333333328
+    ],
+    [
+     1.3333333333333324,
+     0.0,
+     1.3333333333333328
+    ],
+    [
+     2.6666666666666656,
+     0.0,
+     1.3333333333333328
+    ],
+    [
+     3.9999999999999987,
+     0.0,
+     1.3333333333333328
+    ],
+    [
+     -4.440892098500626e-16,
+     0.0,
+     2.666666666666666
+    ],
+    [
+     1.3333333333333324,
+     0.0,
+     2.666666666666666
+    ],
+    [
+     2.6666666666666656,
+     0.0,
+     2.666666666666666
+    ],
+    [
+     3.9999999999999987,
+     0.0,
+     2.666666666666666
+    ],
+    [
+     -4.440892098500626e-16,
+     0.0,
+     3.9999999999999987
+    ],
+    [
+     1.3333333333333324,
+     0.0,
+     3.9999999999999987
+    ],
+    [
+     2.6666666666666656,
+     0.0,
+     3.9999999999999987
+    ],
+    [
+     3.9999999999999987,
+     0.0,
+     3.9999999999999987
+    ]
+   ]
+  },
+  "curveShape1": {
+   "transform": "sq",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     4.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "planarTrimmedSurface1"
+ ],
+ "selection_objects": [
+  "planarTrimmedSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "660_ns_planar",
+ "description": "Surfaces > Planar (planarSrf) of a closed linear square curve: a trimmed planar surface.",
+ "parity": {
+  "issues": [
+   114,
+   138
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ],
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_nodes": [
+   "planarTrimmedSurface1",
+   "planarTrimSurface1"
+  ],
+  "out_type": "nurbsSurface"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

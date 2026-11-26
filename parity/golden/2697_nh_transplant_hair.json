@@ -1,0 +1,6974 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|hairSystem1Follicles|scalp2Follicle6|curve1",
+   "parent": "scalp2Follicle6",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve2": {
+   "path": "|hairSystem1Follicles|scalp2Follicle19|curve2",
+   "parent": "scalp2Follicle19",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve3": {
+   "path": "|hairSystem1Follicles|scalp2Follicle31|curve3",
+   "parent": "scalp2Follicle31",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve4": {
+   "path": "|hairSystem1Follicles|scalp2Follicle43|curve4",
+   "parent": "scalp2Follicle43",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve5": {
+   "path": "|hairSystem1Follicles|scalp2Follicle56|curve5",
+   "parent": "scalp2Follicle56",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve6": {
+   "path": "|hairSystem1Follicles|scalp2Follicle68|curve6",
+   "parent": "scalp2Follicle68",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve7": {
+   "path": "|hairSystem1Follicles|scalp2Follicle80|curve7",
+   "parent": "scalp2Follicle80",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve8": {
+   "path": "|hairSystem1Follicles|scalp2Follicle93|curve8",
+   "parent": "scalp2Follicle93",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve9": {
+   "path": "|hairSystem1Follicles|scalp2Follicle94|curve9",
+   "parent": "scalp2Follicle94",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve10": {
+   "path": "|hairSystem1Follicles|scalp2Follicle95|curve10",
+   "parent": "scalp2Follicle95",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve11": {
+   "path": "|hairSystem1Follicles|scalp2Follicle96|curve11",
+   "parent": "scalp2Follicle96",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve12": {
+   "path": "|hairSystem1Follicles|scalp2Follicle97|curve12",
+   "parent": "scalp2Follicle97",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve13": {
+   "path": "|hairSystem1Follicles|scalp2Follicle98|curve13",
+   "parent": "scalp2Follicle98",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve14": {
+   "path": "|hairSystem1Follicles|scalp2Follicle99|curve14",
+   "parent": "scalp2Follicle99",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve15": {
+   "path": "|hairSystem1Follicles|scalp2Follicle100|curve15",
+   "parent": "scalp2Follicle100",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve16": {
+   "path": "|hairSystem1Follicles|scalp2Follicle101|curve16",
+   "parent": "scalp2Follicle101",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve17": {
+   "path": "|hairSystem1Follicles|scalp2Follicle102|curve17",
+   "parent": "scalp2Follicle102",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve18": {
+   "path": "|hairSystem1Follicles|scalp2Follicle103|curve18",
+   "parent": "scalp2Follicle103",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve19": {
+   "path": "|hairSystem1Follicles|scalp2Follicle104|curve19",
+   "parent": "scalp2Follicle104",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve20": {
+   "path": "|hairSystem1Follicles|scalp2Follicle105|curve20",
+   "parent": "scalp2Follicle105",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve21": {
+   "path": "|hairSystem1Follicles|scalp2Follicle106|curve21",
+   "parent": "scalp2Follicle106",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve22": {
+   "path": "|hairSystem1Follicles|scalp2Follicle107|curve22",
+   "parent": "scalp2Follicle107",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve23": {
+   "path": "|hairSystem1Follicles|scalp2Follicle108|curve23",
+   "parent": "scalp2Follicle108",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve24": {
+   "path": "|hairSystem1Follicles|scalp2Follicle109|curve24",
+   "parent": "scalp2Follicle109",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve25": {
+   "path": "|hairSystem1Follicles|scalp2Follicle110|curve25",
+   "parent": "scalp2Follicle110",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve26": {
+   "path": "|hairSystem1Follicles|scalp2Follicle111|curve26",
+   "parent": "scalp2Follicle111",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve27": {
+   "path": "|hairSystem1Follicles|scalp2Follicle112|curve27",
+   "parent": "scalp2Follicle112",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve28": {
+   "path": "|hairSystem1Follicles|scalp2Follicle113|curve28",
+   "parent": "scalp2Follicle113",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve29": {
+   "path": "|hairSystem1Follicles|scalp2Follicle114|curve29",
+   "parent": "scalp2Follicle114",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve30": {
+   "path": "|hairSystem1Follicles|scalp2Follicle115|curve30",
+   "parent": "scalp2Follicle115",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve31": {
+   "path": "|hairSystem1Follicles|scalp2Follicle116|curve31",
+   "parent": "scalp2Follicle116",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve32": {
+   "path": "|hairSystem1Follicles|scalp2Follicle117|curve32",
+   "parent": "scalp2Follicle117",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve33": {
+   "path": "|hairSystem1Follicles|scalp2Follicle118|curve33",
+   "parent": "scalp2Follicle118",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve34": {
+   "path": "|hairSystem1Follicles|scalp2Follicle119|curve34",
+   "parent": "scalp2Follicle119",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve35": {
+   "path": "|hairSystem1Follicles|scalp2Follicle120|curve35",
+   "parent": "scalp2Follicle120",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve36": {
+   "path": "|hairSystem1Follicles|scalp2Follicle121|curve36",
+   "parent": "scalp2Follicle121",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve37": {
+   "path": "|hairSystem1Follicles|scalp2Follicle122|curve37",
+   "parent": "scalp2Follicle122",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve38": {
+   "path": "|hairSystem1Follicles|scalp2Follicle123|curve38",
+   "parent": "scalp2Follicle123",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve39": {
+   "path": "|hairSystem1Follicles|scalp2Follicle124|curve39",
+   "parent": "scalp2Follicle124",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve40": {
+   "path": "|hairSystem1Follicles|scalp2Follicle125|curve40",
+   "parent": "scalp2Follicle125",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve41": {
+   "path": "|hairSystem1Follicles|scalp2Follicle126|curve41",
+   "parent": "scalp2Follicle126",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve42": {
+   "path": "|hairSystem1Follicles|scalp2Follicle127|curve42",
+   "parent": "scalp2Follicle127",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve43": {
+   "path": "|hairSystem1Follicles|scalp2Follicle128|curve43",
+   "parent": "scalp2Follicle128",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve44": {
+   "path": "|hairSystem1Follicles|scalp2Follicle129|curve44",
+   "parent": "scalp2Follicle129",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve45": {
+   "path": "|hairSystem1Follicles|scalp2Follicle130|curve45",
+   "parent": "scalp2Follicle130",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve46": {
+   "path": "|hairSystem1Follicles|scalp2Follicle131|curve46",
+   "parent": "scalp2Follicle131",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve47": {
+   "path": "|hairSystem1Follicles|scalp2Follicle132|curve47",
+   "parent": "scalp2Follicle132",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve48": {
+   "path": "|hairSystem1Follicles|scalp2Follicle133|curve48",
+   "parent": "scalp2Follicle133",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve49": {
+   "path": "|hairSystem1Follicles|scalp2Follicle134|curve49",
+   "parent": "scalp2Follicle134",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve50": {
+   "path": "|hairSystem1Follicles|scalp2Follicle135|curve50",
+   "parent": "scalp2Follicle135",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve51": {
+   "path": "|hairSystem1Follicles|scalp2Follicle136|curve51",
+   "parent": "scalp2Follicle136",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve52": {
+   "path": "|hairSystem1Follicles|scalp2Follicle137|curve52",
+   "parent": "scalp2Follicle137",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve53": {
+   "path": "|hairSystem1Follicles|scalp2Follicle138|curve53",
+   "parent": "scalp2Follicle138",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve54": {
+   "path": "|hairSystem1Follicles|scalp2Follicle139|curve54",
+   "parent": "scalp2Follicle139",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve55": {
+   "path": "|hairSystem1Follicles|scalp2Follicle140|curve55",
+   "parent": "scalp2Follicle140",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve56": {
+   "path": "|hairSystem1Follicles|scalp2Follicle141|curve56",
+   "parent": "scalp2Follicle141",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "curve57": {
+   "path": "|hairSystem1Follicles|scalp2Follicle142|curve57",
+   "parent": "scalp2Follicle142",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "curve58": {
+   "path": "|hairSystem1Follicles|scalp2Follicle143|curve58",
+   "parent": "scalp2Follicle143",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "curve59": {
+   "path": "|hairSystem1Follicles|scalp2Follicle144|curve59",
+   "parent": "scalp2Follicle144",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "curve60": {
+   "path": "|hairSystem1Follicles|scalp2Follicle145|curve60",
+   "parent": "scalp2Follicle145",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "curve61": {
+   "path": "|hairSystem1Follicles|scalp2Follicle146|curve61",
+   "parent": "scalp2Follicle146",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "curve62": {
+   "path": "|hairSystem1Follicles|scalp2Follicle147|curve62",
+   "parent": "scalp2Follicle147",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "curve63": {
+   "path": "|hairSystem1Follicles|scalp2Follicle148|curve63",
+   "parent": "scalp2Follicle148",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "curve64": {
+   "path": "|hairSystem1Follicles|scalp2Follicle149|curve64",
+   "parent": "scalp2Follicle149",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "hairSystem1": {
+   "path": "|hairSystem1",
+   "parent": null,
+   "type": "transform",
+   "shape": "hairSystemShape1",
+   "shape_type": "hairSystem",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "hairSystem1Follicles": {
+   "path": "|hairSystem1Follicles",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nucleus1": {
+   "path": "|nucleus1",
+   "parent": null,
+   "type": "nucleus",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pfxHair1": {
+   "path": "|pfxHair1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pfxHairShape1",
+   "shape_type": "pfxHair",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "scalp": {
+   "path": "|scalp",
+   "parent": null,
+   "type": "transform",
+   "shape": "scalpShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "scalp2": {
+   "path": "|scalp2",
+   "parent": null,
+   "type": "transform",
+   "shape": "scalp2Shape",
+   "shape_type": "mesh",
+   "translate": [
+    3.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    0.0,
+    0.0
+   ]
+  },
+  "scalp2Follicle6": {
+   "path": "|hairSystem1Follicles|scalp2Follicle6",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape6",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle19": {
+   "path": "|hairSystem1Follicles|scalp2Follicle19",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape19",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle31": {
+   "path": "|hairSystem1Follicles|scalp2Follicle31",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape31",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle43": {
+   "path": "|hairSystem1Follicles|scalp2Follicle43",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape43",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle56": {
+   "path": "|hairSystem1Follicles|scalp2Follicle56",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape56",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle68": {
+   "path": "|hairSystem1Follicles|scalp2Follicle68",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape68",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle80": {
+   "path": "|hairSystem1Follicles|scalp2Follicle80",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape80",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle93": {
+   "path": "|hairSystem1Follicles|scalp2Follicle93",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape93",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle94": {
+   "path": "|hairSystem1Follicles|scalp2Follicle94",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape94",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle95": {
+   "path": "|hairSystem1Follicles|scalp2Follicle95",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape95",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle96": {
+   "path": "|hairSystem1Follicles|scalp2Follicle96",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape96",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle97": {
+   "path": "|hairSystem1Follicles|scalp2Follicle97",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape97",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle98": {
+   "path": "|hairSystem1Follicles|scalp2Follicle98",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape98",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle99": {
+   "path": "|hairSystem1Follicles|scalp2Follicle99",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape99",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle100": {
+   "path": "|hairSystem1Follicles|scalp2Follicle100",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape100",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle101": {
+   "path": "|hairSystem1Follicles|scalp2Follicle101",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape101",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle102": {
+   "path": "|hairSystem1Follicles|scalp2Follicle102",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape102",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle103": {
+   "path": "|hairSystem1Follicles|scalp2Follicle103",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape103",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle104": {
+   "path": "|hairSystem1Follicles|scalp2Follicle104",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape104",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle105": {
+   "path": "|hairSystem1Follicles|scalp2Follicle105",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape105",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle106": {
+   "path": "|hairSystem1Follicles|scalp2Follicle106",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape106",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle107": {
+   "path": "|hairSystem1Follicles|scalp2Follicle107",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape107",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle108": {
+   "path": "|hairSystem1Follicles|scalp2Follicle108",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape108",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle109": {
+   "path": "|hairSystem1Follicles|scalp2Follicle109",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape109",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle110": {
+   "path": "|hairSystem1Follicles|scalp2Follicle110",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape110",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle111": {
+   "path": "|hairSystem1Follicles|scalp2Follicle111",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape111",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle112": {
+   "path": "|hairSystem1Follicles|scalp2Follicle112",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape112",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle113": {
+   "path": "|hairSystem1Follicles|scalp2Follicle113",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape113",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle114": {
+   "path": "|hairSystem1Follicles|scalp2Follicle114",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape114",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle115": {
+   "path": "|hairSystem1Follicles|scalp2Follicle115",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape115",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle116": {
+   "path": "|hairSystem1Follicles|scalp2Follicle116",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape116",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle117": {
+   "path": "|hairSystem1Follicles|scalp2Follicle117",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape117",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle118": {
+   "path": "|hairSystem1Follicles|scalp2Follicle118",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape118",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle119": {
+   "path": "|hairSystem1Follicles|scalp2Follicle119",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape119",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle120": {
+   "path": "|hairSystem1Follicles|scalp2Follicle120",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape120",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle121": {
+   "path": "|hairSystem1Follicles|scalp2Follicle121",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape121",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle122": {
+   "path": "|hairSystem1Follicles|scalp2Follicle122",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape122",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle123": {
+   "path": "|hairSystem1Follicles|scalp2Follicle123",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape123",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle124": {
+   "path": "|hairSystem1Follicles|scalp2Follicle124",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape124",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle125": {
+   "path": "|hairSystem1Follicles|scalp2Follicle125",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape125",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle126": {
+   "path": "|hairSystem1Follicles|scalp2Follicle126",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape126",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle127": {
+   "path": "|hairSystem1Follicles|scalp2Follicle127",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape127",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle128": {
+   "path": "|hairSystem1Follicles|scalp2Follicle128",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape128",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle129": {
+   "path": "|hairSystem1Follicles|scalp2Follicle129",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape129",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle130": {
+   "path": "|hairSystem1Follicles|scalp2Follicle130",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape130",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle131": {
+   "path": "|hairSystem1Follicles|scalp2Follicle131",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape131",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle132": {
+   "path": "|hairSystem1Follicles|scalp2Follicle132",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape132",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle133": {
+   "path": "|hairSystem1Follicles|scalp2Follicle133",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape133",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle134": {
+   "path": "|hairSystem1Follicles|scalp2Follicle134",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape134",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle135": {
+   "path": "|hairSystem1Follicles|scalp2Follicle135",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape135",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle136": {
+   "path": "|hairSystem1Follicles|scalp2Follicle136",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape136",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle137": {
+   "path": "|hairSystem1Follicles|scalp2Follicle137",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape137",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle138": {
+   "path": "|hairSystem1Follicles|scalp2Follicle138",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape138",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle139": {
+   "path": "|hairSystem1Follicles|scalp2Follicle139",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape139",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle140": {
+   "path": "|hairSystem1Follicles|scalp2Follicle140",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape140",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle141": {
+   "path": "|hairSystem1Follicles|scalp2Follicle141",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape141",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  },
+  "scalp2Follicle142": {
+   "path": "|hairSystem1Follicles|scalp2Follicle142",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape142",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.942890293094024e-16,
+    0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.942890293094024e-16,
+    0.875
+   ]
+  },
+  "scalp2Follicle143": {
+   "path": "|hairSystem1Follicles|scalp2Follicle143",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape143",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -1.3877787807814457e-16,
+    0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -1.3877787807814457e-16,
+    0.625
+   ]
+  },
+  "scalp2Follicle144": {
+   "path": "|hairSystem1Follicles|scalp2Follicle144",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape144",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -8.326672684688674e-17,
+    0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -8.326672684688674e-17,
+    0.375
+   ]
+  },
+  "scalp2Follicle145": {
+   "path": "|hairSystem1Follicles|scalp2Follicle145",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape145",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    -2.7755575615628914e-17,
+    0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    -2.7755575615628914e-17,
+    0.125
+   ]
+  },
+  "scalp2Follicle146": {
+   "path": "|hairSystem1Follicles|scalp2Follicle146",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape146",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    2.7755575615628914e-17,
+    -0.125,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    2.7755575615628914e-17,
+    -0.125
+   ]
+  },
+  "scalp2Follicle147": {
+   "path": "|hairSystem1Follicles|scalp2Follicle147",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape147",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    8.326672684688674e-17,
+    -0.375,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    8.326672684688674e-17,
+    -0.375
+   ]
+  },
+  "scalp2Follicle148": {
+   "path": "|hairSystem1Follicles|scalp2Follicle148",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape148",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.3877787807814457e-16,
+    -0.625,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.3877787807814457e-16,
+    -0.625
+   ]
+  },
+  "scalp2Follicle149": {
+   "path": "|hairSystem1Follicles|scalp2Follicle149",
+   "parent": "hairSystem1Follicles",
+   "type": "transform",
+   "shape": "scalp2FollicleShape149",
+   "shape_type": "follicle",
+   "translate": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ],
+   "rotate": [
+    89.99999999999999,
+    -0.0,
+    180.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    -1.0,
+    1.2246467991473532e-16,
+    0.0,
+    0.0,
+    -2.465190328815662e-32,
+    -2.220446049250313e-16,
+    1.0,
+    0.0,
+    1.2246467991473532e-16,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    2.0,
+    1.942890293094024e-16,
+    -0.875,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.0,
+    1.942890293094024e-16,
+    -0.875
+   ]
+  }
+ },
+ "meshes": {
+  "scalpShape": {
+   "transform": "scalp",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -1.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     0.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     1.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     0.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     1.0,
+     2.220446049250313e-16,
+     -1.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  },
+  "scalp2Shape": {
+   "transform": "scalp2",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     2.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     3.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     4.0,
+     -2.220446049250313e-16,
+     1.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     3.0,
+     2.220446049250313e-16,
+     -1.0
+    ],
+    [
+     4.0,
+     2.220446049250313e-16,
+     -1.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "scalpShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ],
+  "scalp2Shape": [
+   [
+    "polyPlane2",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "scalp2Follicle6",
+  "scalp2Follicle19",
+  "scalp2Follicle31",
+  "scalp2Follicle43",
+  "scalp2Follicle56",
+  "scalp2Follicle68",
+  "scalp2Follicle80",
+  "scalp2Follicle93",
+  "scalp2Follicle94",
+  "scalp2Follicle95",
+  "scalp2Follicle96",
+  "scalp2Follicle97",
+  "scalp2Follicle98",
+  "scalp2Follicle99",
+  "scalp2Follicle100",
+  "scalp2Follicle101",
+  "scalp2Follicle102",
+  "scalp2Follicle103",
+  "scalp2Follicle104",
+  "scalp2Follicle105",
+  "scalp2Follicle106",
+  "scalp2Follicle107",
+  "scalp2Follicle108",
+  "scalp2Follicle109",
+  "scalp2Follicle110",
+  "scalp2Follicle111",
+  "scalp2Follicle112",
+  "scalp2Follicle113",
+  "scalp2Follicle114",
+  "scalp2Follicle115",
+  "scalp2Follicle116",
+  "scalp2Follicle117",
+  "scalp2Follicle118",
+  "scalp2Follicle119",
+  "scalp2Follicle120",
+  "scalp2Follicle121",
+  "scalp2Follicle122",
+  "scalp2Follicle123",
+  "scalp2Follicle124",
+  "scalp2Follicle125",
+  "scalp2Follicle126",
+  "scalp2Follicle127",
+  "scalp2Follicle128",
+  "scalp2Follicle129",
+  "scalp2Follicle130",
+  "scalp2Follicle131",
+  "scalp2Follicle132",
+  "scalp2Follicle133",
+  "scalp2Follicle134",
+  "scalp2Follicle135",
+  "scalp2Follicle136",
+  "scalp2Follicle137",
+  "scalp2Follicle138",
+  "scalp2Follicle139",
+  "scalp2Follicle140",
+  "scalp2Follicle141",
+  "scalp2Follicle142",
+  "scalp2Follicle143",
+  "scalp2Follicle144",
+  "scalp2Follicle145",
+  "scalp2Follicle146",
+  "scalp2Follicle147",
+  "scalp2Follicle148",
+  "scalp2Follicle149"
+ ],
+ "selection_objects": [
+  "scalp2Follicle6",
+  "scalp2Follicle19",
+  "scalp2Follicle31",
+  "scalp2Follicle43",
+  "scalp2Follicle56",
+  "scalp2Follicle68",
+  "scalp2Follicle80",
+  "scalp2Follicle93",
+  "scalp2Follicle94",
+  "scalp2Follicle95",
+  "scalp2Follicle96",
+  "scalp2Follicle97",
+  "scalp2Follicle98",
+  "scalp2Follicle99",
+  "scalp2Follicle100",
+  "scalp2Follicle101",
+  "scalp2Follicle102",
+  "scalp2Follicle103",
+  "scalp2Follicle104",
+  "scalp2Follicle105",
+  "scalp2Follicle106",
+  "scalp2Follicle107",
+  "scalp2Follicle108",
+  "scalp2Follicle109",
+  "scalp2Follicle110",
+  "scalp2Follicle111",
+  "scalp2Follicle112",
+  "scalp2Follicle113",
+  "scalp2Follicle114",
+  "scalp2Follicle115",
+  "scalp2Follicle116",
+  "scalp2Follicle117",
+  "scalp2Follicle118",
+  "scalp2Follicle119",
+  "scalp2Follicle120",
+  "scalp2Follicle121",
+  "scalp2Follicle122",
+  "scalp2Follicle123",
+  "scalp2Follicle124",
+  "scalp2Follicle125",
+  "scalp2Follicle126",
+  "scalp2Follicle127",
+  "scalp2Follicle128",
+  "scalp2Follicle129",
+  "scalp2Follicle130",
+  "scalp2Follicle131",
+  "scalp2Follicle132",
+  "scalp2Follicle133",
+  "scalp2Follicle134",
+  "scalp2Follicle135",
+  "scalp2Follicle136",
+  "scalp2Follicle137",
+  "scalp2Follicle138",
+  "scalp2Follicle139",
+  "scalp2Follicle140",
+  "scalp2Follicle141",
+  "scalp2Follicle142",
+  "scalp2Follicle143",
+  "scalp2Follicle144",
+  "scalp2Follicle145",
+  "scalp2Follicle146",
+  "scalp2Follicle147",
+  "scalp2Follicle148",
+  "scalp2Follicle149"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2697_nh_transplant_hair",
+ "description": "nHair > Transplant Hair (TransplantHair, default options): the hair system, then a new surface.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "nHair/Transplant Hair"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:30",
+ "outputs": {
+  "out_f": 64,
+  "out_par": [
+   "scalp2Shape"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

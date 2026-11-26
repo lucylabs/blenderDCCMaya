@@ -1,0 +1,11 @@
+"""Dope Sheet > Edit > Transformation Tools > Insert Keys at frame 7 (setKeyframe -insert)."""
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Dope Sheet/Edit/Transformation Tools/Insert Keys', 'Graph Editor/Keys/Insert Key Tool']}
+
+import maya.cmds as cmds
+
+c = cmds.polyCube(n="box")[0]
+for t, v in ((1, 0), (5, 3), (10, 6), (15, 2), (20, 8)):
+    cmds.setKeyframe(c, attribute="translateX", t=t, v=v)
+cmds.setKeyframe(c, attribute="translateX", insert=True, t=7)
+out_times = cmds.keyframe(c, attribute="translateX", q=True, timeChange=True)
+out_vals = cmds.keyframe(c, attribute="translateX", q=True, valueChange=True)

@@ -1,0 +1,48 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "shadingMap1"
+ ],
+ "selection_objects": [
+  "shadingMap1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1308_hs_shadingmap",
+ "description": "Hypershade > Create > Materials > Shading Map (shadingNode -asShader shadingMap): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Materials/Shading Map"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "color": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  "out_name": "shadingMap1",
+  "out_type": "shadingMap"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

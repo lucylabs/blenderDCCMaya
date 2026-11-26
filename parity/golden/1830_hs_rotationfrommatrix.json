@@ -1,0 +1,61 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "rotationFromMatrix1"
+ ],
+ "selection_objects": [
+  "rotationFromMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1830_hs_rotationfrommatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Rotation From Matrix (shadingNode -asUtility rotationFromMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Rotation From Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "rotationFromMatrix1",
+  "out_type": "rotationFromMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

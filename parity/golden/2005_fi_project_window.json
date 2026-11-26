@@ -1,0 +1,37 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2005_fi_project_window",
+ "description": "File > Project Window (workspace -fileRule) setting the images and scenes folders of the project.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "File/Project Window"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:27",
+ "outputs": {
+  "out_img": "renders",
+  "out_scn": "maya_scenes"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "520_rs_render_globals",
+ "description": "Render Settings defaults on a new scene: defaultRenderGlobals startFrame / endFrame / byFrameStep / animation /\nimageFormat / extensionPadding / outFormatControl / putFrameBeforeExt / periodInExt.",
+ "parity": {
+  "issues": [
+   101,
+   123
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_globals": {
+   "startFrame": 1.0,
+   "endFrame": 10.0,
+   "byFrameStep": 1.0,
+   "animation": false,
+   "imageFormat": 32,
+   "extensionPadding": 4,
+   "outFormatControl": 0,
+   "putFrameBeforeExt": false,
+   "periodInExt": 1
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

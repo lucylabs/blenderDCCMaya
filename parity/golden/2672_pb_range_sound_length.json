@@ -1,0 +1,36 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2672_pb_range_sound_length",
+ "description": "Playback > Set Range to > Sound Length (PlaybackRangeSound) with a 2 s clip at frame 1.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Playback/Set Range to/Sound Length"
+  ],
+  "unverified": "setPlaybackRangeToSound isn't defined in headless mayapy: record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {},
+ "status": "error",
+ "error": "cannot open sound file",
+ "unsupported": [],
+ "traceback": "Traceback (most recent call last):\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/common.py\", line 99, in run_scenario\n    exec(compile(src, path, \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/scenarios/2672_pb_range_sound_length.py\", line 9, in <module>\n    cmds.sound(file=F, offset=1, n=\"tone\")\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unable to dynamically load : libaudiofile.so\nlibaudiofile.so: cannot open shared object file: No such file or directory\ncannot open sound file\n\n",
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

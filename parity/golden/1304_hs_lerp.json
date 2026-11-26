@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "lerp1"
+ ],
+ "selection_objects": [
+  "lerp1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1304_hs_lerp",
+ "description": "Hypershade > Create > Math Utilities > Operation > Lerp (shadingNode -asUtility lerp): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Lerp"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "input1": 0.0,
+   "input2": 0.0,
+   "weight": 0.0
+  },
+  "out_name": "lerp1",
+  "out_type": "lerp"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

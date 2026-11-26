@@ -1,0 +1,166 @@
+{
+ "transforms": {
+  "arc": {
+   "path": "|arc",
+   "parent": null,
+   "type": "transform",
+   "shape": "arcShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "arcShape": {
+   "transform": "arc",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    8
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    11
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     4.440892098500626e-16
+    ],
+    [
+     0.13578823645907023,
+     0.0,
+     0.12145269090691868
+    ],
+    [
+     0.4302638985719475,
+     0.0,
+     0.34006412777317996
+    ],
+    [
+     0.923556260761215,
+     0.0,
+     0.5820165654077843
+    ],
+    [
+     1.4527134424675754,
+     0.0,
+     0.7305642069258284
+    ],
+    [
+     1.9999999999999998,
+     0.0,
+     0.7806159302874012
+    ],
+    [
+     2.547286557532425,
+     0.0,
+     0.7305642069258279
+    ],
+    [
+     3.076443739238785,
+     0.0,
+     0.5820165654077836
+    ],
+    [
+     3.5697361014280515,
+     0.0,
+     0.3400641277731802
+    ],
+    [
+     3.8642117635409288,
+     0.0,
+     0.12145269090691849
+    ],
+    [
+     3.999999999999999,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "arcShape"
+ ],
+ "selection_objects": [
+  "arc"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1649_cr_two_point_arc",
+ "description": "Create > Curve Tools > Two Point Circular Arc (the tool's makeTwoPointCircularArc node) between two points, radius 3.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Curve Tools/Two Point Circular Arc"
+  ],
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:29",
+ "outputs": {
+  "out_len": 4.3784
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

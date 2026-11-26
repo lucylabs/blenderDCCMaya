@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "mandelbrot1"
+ ],
+ "selection_objects": [
+  "mandelbrot1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1852_hs_mandelbrot",
+ "description": "Hypershade > Create > 2D Textures > Mandelbrot (shadingNode -asTexture mandelbrot): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/2D Textures/Mandelbrot"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "centerU": 0.0,
+   "centerV": 0.0,
+   "alphaGain": 1.0
+  },
+  "out_name": "mandelbrot1",
+  "out_type": "mandelbrot"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

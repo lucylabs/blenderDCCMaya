@@ -1,0 +1,212 @@
+{
+ "transforms": {
+  "nParticle1": {
+   "path": "|nParticle1",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nucleus1": {
+   "path": "|nucleus1",
+   "parent": null,
+   "type": "nucleus",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "polySurface1": {
+   "path": "|polySurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "polySurfaceShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "polySurfaceShape1": {
+   "transform": "polySurface1",
+   "vertices": 0,
+   "edges": 0,
+   "faces": 0,
+   "points": [],
+   "face_vertices": [],
+   "edge_vertices": [],
+   "uv_sets": [],
+   "uv_set": null,
+   "uv_count": 0,
+   "uvs": [],
+   "face_uvs": []
+  }
+ },
+ "history": {
+  "polySurfaceShape1": [
+   [
+    "time1",
+    "time"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "polySurface1"
+ ],
+ "selection_objects": [
+  "polySurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2561_mo_convert_nparticle_to_polygons",
+ "description": "Modify > Convert > nParticle to Polygons (NParticleToPolygons) of a selected 3-point nParticle.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs",
+   "points"
+  ],
+  "menu": [
+   "Modify/Convert/nParticle to Polygons"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:37",
+ "outputs": {
+  "out_m": [
+   "polySurfaceShape1"
+  ],
+  "out_t": [
+   "nParticle1",
+   "nucleus1",
+   "polySurface1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

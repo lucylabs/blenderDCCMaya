@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "choice1"
+ ],
+ "selection_objects": [
+  "choice1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1836_hs_choice",
+ "description": "Hypershade > Create > Scalar Utilities > Choice (shadingNode -asUtility choice): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Choice"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "selector": 0
+  },
+  "out_name": "choice1",
+  "out_type": "choice"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

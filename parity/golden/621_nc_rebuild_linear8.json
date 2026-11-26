@@ -1,0 +1,154 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    8
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    9
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.6372401303106111,
+     0.9558601954659165,
+     0.0
+    ],
+    [
+     1.6491069278738475,
+     1.6346322560641775,
+     0.0
+    ],
+    [
+     2.7763123115338946,
+     1.502980300574882,
+     0.0
+    ],
+    [
+     3.7458834615405316,
+     0.774606114419522,
+     0.0
+    ],
+    [
+     4.876857486798502,
+     0.8086766874391613,
+     0.0
+    ],
+    [
+     5.992588069581274,
+     1.104882381633694,
+     0.0
+    ],
+    [
+     7.183568718058205,
+     0.8164312819417926,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "621_nc_rebuild_linear8",
+ "description": "rebuildCurve -s 8 -d 1 (linear, 8 spans) with keepRange 1 (keep original parameter range).",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_deg": 1,
+  "out_range": [
+   0.0,
+   2.0
+  ],
+  "out_spans": 8
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

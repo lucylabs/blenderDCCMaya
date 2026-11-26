@@ -1,0 +1,90 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "bezierCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "crv"
+ ],
+ "selection_objects": [
+  "crv"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "877_mo_nurbs_to_bezier",
+ "description": "Modify > Convert > NURBS Curve to Bezier (nurbsCurveToBezier) on a 4-CV curve.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Modify/Convert/NURBS Curve to Bezier"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:29",
+ "outputs": {
+  "out_cvs": 4,
+  "out_type": "bezierCurve"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

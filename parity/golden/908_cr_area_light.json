@@ -1,0 +1,97 @@
+{
+ "transforms": {
+  "areaLight1": {
+   "path": "|areaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "areaLightShape1",
+   "shape_type": "areaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "areaLight1"
+ ],
+ "selection_objects": [
+  "areaLight1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "908_cr_area_light",
+ "description": "Create > Lights > Area Light (default intensity and colour).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Create/Lights/Area Light"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:30",
+ "outputs": {
+  "out_sel": [
+   "areaLight1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

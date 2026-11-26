@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2212_ref_unload_related",
+ "description": "Reference Editor > Reference > Unload Related References (the reference of the selected object).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Reference Editor/Reference/Unload Related References"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:17",
+ "outputs": {
+  "out_loaded": false,
+  "out_refs": 1,
+  "out_t": []
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

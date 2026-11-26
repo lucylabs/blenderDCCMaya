@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2344_dp_hud_symmetry",
+ "description": "Display > Heads Up Display > Symmetry (ToggleSymmetryDisplay), twice: the HUD option variables that change.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Display/Heads Up Display/Symmetry"
+  ],
+  "unverified": "the runtime command acts on UI state (heads-up display): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:54:12",
+ "outputs": {
+  "out_back": [],
+  "out_on": []
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

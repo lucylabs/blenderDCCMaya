@@ -1,0 +1,36 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2527_vi_bm_delete_all",
+ "description": "Visualize > Time Slider Bookmarks > Delete All Bookmarks (DeleteAllBookmarks).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Visualize/Time Slider Bookmarks/Delete All Bookmarks"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:34",
+ "outputs": {
+  "out_bm": []
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

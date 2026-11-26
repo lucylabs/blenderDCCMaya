@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "projection1"
+ ],
+ "selection_objects": [
+  "projection1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1859_hs_projection",
+ "description": "Hypershade > Create > General Utilities > Projection (shadingNode -asUtility projection): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/General Utilities/Projection"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "alphaGain": 1.0,
+   "wrap": true
+  },
+  "out_name": "projection1",
+  "out_type": "projection"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

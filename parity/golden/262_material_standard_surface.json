@@ -1,0 +1,72 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "standardSurface3"
+ ],
+ "selection_objects": [
+  "standardSurface3"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "262_material_standard_surface",
+ "description": "shadingNode standardSurface -asShader twice: names and the defaults of key attributes.",
+ "parity": {
+  "issues": [],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:46:02",
+ "outputs": {
+  "out_names": [
+   "standardSurface2",
+   "standardSurface3"
+  ],
+  "out_values": {
+   "standardSurface2.specularRoughness": 0.20000000298023224,
+   "standardSurface2.coatRoughness": 0.10000000149011612,
+   "standardSurface2.sheenRoughness": 0.30000001192092896,
+   "standardSurface2.subsurfaceRadius": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "standardSurface2.thinFilmIOR": 1.5,
+   "standardSurface2.base": 1.0,
+   "standardSurface2.baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "standardSurface2.specular": 1.0,
+   "standardSurface3.specularRoughness": 0.20000000298023224,
+   "standardSurface3.coatRoughness": 0.10000000149011612,
+   "standardSurface3.sheenRoughness": 0.30000001192092896,
+   "standardSurface3.subsurfaceRadius": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "standardSurface3.thinFilmIOR": 1.5,
+   "standardSurface3.base": 1.0,
+   "standardSurface3.baseColor": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929
+   ],
+   "standardSurface3.specular": 1.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

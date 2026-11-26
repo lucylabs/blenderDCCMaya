@@ -1,0 +1,6 @@
+name "displacementShader1"
+inherited ["displacementShader"]
+attrs [["message", null, "ERR", "msg", true, false, null], ["caching", "bool", false, "cch", true, true, null], ["frozen", "bool", false, "fzn", true, true, null], ["isHistoricallyInteresting", "byte", 2, "ihi", true, true, null], ["nodeState", "enum", 0, "nds", true, true, null], ["binMembership", "string", null, "bnm", true, true, null], ["displacementMode", "enum", 0, "dm", true, true, null], ["displacement", "float", 0.0, "d", true, true, null], ["vectorDisplacement", "float3", [[0.0, 0.0, 0.0]], "vd", true, true, ["vectorDisplacementX", "vectorDisplacementY", "vectorDisplacementZ"]], ["scale", "float", 1.0, "scl", true, true, null], ["vectorEncoding", "enum", 0, "ve", true, true, null], ["vectorSpace", "enum", 1, "vs", true, true, null], ["yIsUp", "bool", true, "yup", true, true, null], ["tangent", "float3", [[0.0, 0.0, 0.0]], "tan", true, true, ["tangentX", "tangentY", "tangentZ"]]]
+conns ["displacementShader1.message", "defaultShaderList1.shaders[6]"]
+sgconn ["displacementShader1.displacement"]
+sel ["displacementShader1"]

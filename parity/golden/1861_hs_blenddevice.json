@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "blendDevice1"
+ ],
+ "selection_objects": [
+  "blendDevice1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1861_hs_blenddevice",
+ "description": "Hypershade > Create > General Utilities > Blend Device (shadingNode -asUtility blendDevice): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/General Utilities/Blend Device"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "blender": 1.0,
+   "time": 1.0
+  },
+  "out_name": "blendDevice1",
+  "out_type": "blendDevice"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

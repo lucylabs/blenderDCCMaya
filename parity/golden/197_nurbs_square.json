@@ -1,0 +1,440 @@
+{
+ "transforms": {
+  "bottomnurbsSquare1": {
+   "path": "|nurbsSquare1|bottomnurbsSquare1",
+   "parent": "nurbsSquare1",
+   "type": "transform",
+   "shape": "bottomnurbsSquareShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "leftnurbsSquare1": {
+   "path": "|nurbsSquare1|leftnurbsSquare1",
+   "parent": "nurbsSquare1",
+   "type": "transform",
+   "shape": "leftnurbsSquareShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "nurbsSquare1": {
+   "path": "|nurbsSquare1",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "rightnurbsSquare1": {
+   "path": "|nurbsSquare1|rightnurbsSquare1",
+   "parent": "nurbsSquare1",
+   "type": "transform",
+   "shape": "rightnurbsSquareShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "topnurbsSquare1": {
+   "path": "|nurbsSquare1|topnurbsSquare1",
+   "parent": "nurbsSquare1",
+   "type": "transform",
+   "shape": "topnurbsSquareShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "bottomnurbsSquareShape1": {
+   "transform": "bottomnurbsSquare1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     -0.4999999999999999,
+     0.0,
+     -0.5
+    ],
+    [
+     -0.16666666666666657,
+     0.0,
+     -0.5
+    ],
+    [
+     0.16666666666666674,
+     0.0,
+     -0.5
+    ],
+    [
+     0.5,
+     0.0,
+     -0.5
+    ]
+   ]
+  },
+  "leftnurbsSquareShape1": {
+   "transform": "leftnurbsSquare1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     -0.4999999999999999,
+     0.0,
+     0.5
+    ],
+    [
+     -0.4999999999999999,
+     0.0,
+     0.16666666666666669
+    ],
+    [
+     -0.4999999999999999,
+     0.0,
+     -0.16666666666666663
+    ],
+    [
+     -0.4999999999999999,
+     0.0,
+     -0.49999999999999994
+    ]
+   ]
+  },
+  "rightnurbsSquareShape1": {
+   "transform": "rightnurbsSquare1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.5000000000000001,
+     0.0,
+     -0.5
+    ],
+    [
+     0.5000000000000001,
+     0.0,
+     -0.16666666666666669
+    ],
+    [
+     0.5000000000000001,
+     0.0,
+     0.16666666666666663
+    ],
+    [
+     0.5000000000000001,
+     0.0,
+     0.49999999999999994
+    ]
+   ]
+  },
+  "topnurbsSquareShape1": {
+   "transform": "topnurbsSquare1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.5000000000000001,
+     0.0,
+     0.5
+    ],
+    [
+     0.1666666666666668,
+     0.0,
+     0.5
+    ],
+    [
+     -0.16666666666666652,
+     0.0,
+     0.5
+    ],
+    [
+     -0.49999999999999983,
+     0.0,
+     0.5
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "nurbsSquare1"
+ ],
+ "selection_objects": [
+  "nurbsSquare1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "197_nurbs_square",
+ "description": "Create > NURBS Primitives > Square (nurbsSquare, menu defaults: the command's options with the menu's Y axis): four linear curves under a group.",
+ "parity": {
+  "issues": [
+   11,
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:49:53",
+ "outputs": {
+  "out_children": [
+   "topnurbsSquare1",
+   "leftnurbsSquare1",
+   "bottomnurbsSquare1",
+   "rightnurbsSquare1"
+  ],
+  "out_nodes": [
+   "nurbsSquare1",
+   "makeNurbsSquare1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

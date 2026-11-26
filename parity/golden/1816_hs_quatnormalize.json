@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "quatNormalize1"
+ ],
+ "selection_objects": [
+  "quatNormalize1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1816_hs_quatnormalize",
+ "description": "Hypershade > Create > Math Utilities > Operation > Quat Normalize (shadingNode -asUtility quatNormalize): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Quat Normalize"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "inputQuatX": 0.0,
+   "inputQuatW": 1.0
+  },
+  "out_name": "quatNormalize1",
+  "out_type": "quatNormalize"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

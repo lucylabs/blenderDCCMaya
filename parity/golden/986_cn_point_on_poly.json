@@ -1,0 +1,412 @@
+{
+ "transforms": {
+  "loc": {
+   "path": "|loc",
+   "parent": null,
+   "type": "transform",
+   "shape": "locShape",
+   "shape_type": "locator",
+   "translate": [
+    -1.0,
+    1.9999999999999996,
+    2.0
+   ],
+   "rotate": [
+    1.2722218725854067e-14,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    1.9999999999999996,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -1.0,
+    1.9999999999999996,
+    2.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "p": {
+   "path": "|p",
+   "parent": null,
+   "type": "transform",
+   "shape": "pShape",
+   "shape_type": "mesh",
+   "translate": [
+    1.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.0,
+    2.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pShape": {
+   "transform": "p",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -1.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     1.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     3.0,
+     1.9999999999999996,
+     2.0
+    ],
+    [
+     -1.0,
+     2.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     3.0,
+     2.0,
+     0.0
+    ],
+    [
+     -1.0,
+     2.0000000000000004,
+     -2.0
+    ],
+    [
+     1.0,
+     2.0000000000000004,
+     -2.0
+    ],
+    [
+     3.0,
+     2.0000000000000004,
+     -2.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [
+  {
+   "name": "loc_pointOnPolyConstraint1",
+   "type": "pointOnPolyConstraint",
+   "owner": "loc"
+  }
+ ],
+ "selection": [
+  "loc"
+ ],
+ "selection_objects": [
+  "loc"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "986_cn_point_on_poly",
+ "description": "Constrain > Point On Poly (pointOnPolyConstraint) of a locator to vertex 2 of a moved plane.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Constrain/Point On Poly"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:32",
+ "outputs": {
+  "out_con": [
+   "loc_pointOnPolyConstraint1"
+  ],
+  "out_p": [
+   -1.0,
+   1.9999999999999996,
+   2.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,80 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "tan1"
+ ],
+ "selection_objects": [
+  "tan1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1479_hs_math_trig",
+ "description": "Hypershade > Create > Math Utilities > Trigonometry: acos, asin, atan, atan2, cos, pi, sin, tan (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Trigonometry/Acos",
+   "Hypershade/Create/Math Utilities/Trigonometry/Asin",
+   "Hypershade/Create/Math Utilities/Trigonometry/Atan",
+   "Hypershade/Create/Math Utilities/Trigonometry/Atan 2",
+   "Hypershade/Create/Math Utilities/Trigonometry/Cos",
+   "Hypershade/Create/Math Utilities/Trigonometry/Pi",
+   "Hypershade/Create/Math Utilities/Trigonometry/Sin",
+   "Hypershade/Create/Math Utilities/Trigonometry/Tan"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "acos": [
+    "acos1",
+    "acos"
+   ],
+   "asin": [
+    "asin1",
+    "asin"
+   ],
+   "atan": [
+    "atan1",
+    "atan"
+   ],
+   "atan2": [
+    "atan21",
+    "atan2"
+   ],
+   "cos": [
+    "cos1",
+    "cos"
+   ],
+   "pi": [
+    "pi1",
+    "pi"
+   ],
+   "sin": [
+    "sin1",
+    "sin"
+   ],
+   "tan": [
+    "tan1",
+    "tan"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

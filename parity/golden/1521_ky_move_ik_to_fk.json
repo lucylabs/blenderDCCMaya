@@ -1,0 +1,319 @@
+{
+ "transforms": {
+  "effector1": {
+   "path": "|j1|j2|effector1",
+   "parent": "j2",
+   "type": "ikEffector",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    4.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    0.9396926207859084,
+    0.3420201433256687,
+    0.0,
+    0.0,
+    -0.3420201433256687,
+    0.9396926207859084,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0
+   ]
+  },
+  "ik1": {
+   "path": "|ik1",
+   "parent": null,
+   "type": "ikHandle",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0
+   ]
+  },
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    20.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.9396926207859084,
+    0.3420201433256687,
+    0.0,
+    0.0,
+    -0.3420201433256687,
+    0.9396926207859084,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    4.0,
+    1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.9396926207859084,
+    0.3420201433256687,
+    0.0,
+    0.0,
+    -0.3420201433256687,
+    0.9396926207859084,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.3680805733026749,
+    3.7587704831436337,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -1.3680805733026749,
+    3.7587704831436337,
+    1.0
+   ],
+   "joint": {
+    "world_position": [
+     -1.3680805733026749,
+     3.7587704831436337,
+     1.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j3": {
+   "path": "|j1|j2|j3",
+   "parent": "j2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    4.0,
+    -1.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.9396926207859084,
+    0.3420201433256687,
+    0.0,
+    0.0,
+    -0.3420201433256687,
+    0.9396926207859084,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -2.7361611466053497,
+    7.517540966287267,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     -2.7361611466053497,
+     7.517540966287267,
+     0.0
+    ],
+    "jointOrient": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ik1"
+ ],
+ "selection_objects": [
+  "ik1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1521_ky_move_ik_to_fk",
+ "description": "Key > IK/FK Keys > Move IK to FK (MoveIKtoFK): the handle snapped to the FK chain end.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Key/IK/FK Keys/Move IK to FK"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_h": [
+   -2.7362,
+   7.5175,
+   0.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

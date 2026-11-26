@@ -1,0 +1,18 @@
+Error: texUnstackShells;
+Error: Line 1.17: Wrong number of arguments on call to texUnstackShells.
+Error: texUnstackShells;
+Error: Line 1.17: Wrong number of arguments on call to texUnstackShells.
+what_texUnstackShells "Script found in"
+what_alignUV "Script found in"
+what_texAlignShells "Script found in"
+what_polyAlignUV "Unknown"
+what_texLinearAlignUVs "Script found in"
+what_performUnstackShells "Script found in"
+what_performTextureViewAlignUVsOptions "Script found in"
+what_u3dLayout "Unknown"
+texUnstackShells 1.map[*] {"r": null, "err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+texUnstackShells 1.f[*] {"r": null, "err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+texUnstackShells 0.map[*] {"r": null, "err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+texUnstackShells 0.f[*] {"r": null, "err": null, "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+texUnstackShells.map[*] {"r": null, "err": "Error occurred during execution of MEL script\nLine 1.17: Wrong number of arguments on call to texUnstackShells.", "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}
+texUnstackShells.f[*] {"r": null, "err": "Error occurred during execution of MEL script\nLine 1.17: Wrong number of arguments on call to texUnstackShells.", "changed": false, "after": [0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0], "hist": ["boxShape", "groupId7", "initialShadingGroup", "groupId6"]}

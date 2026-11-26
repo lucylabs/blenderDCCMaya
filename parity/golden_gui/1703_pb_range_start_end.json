@@ -1,0 +1,39 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1703_pb_range_start_end",
+ "description": "Playback > Set Range to > Start/End (PlaybackRangeStartEnd) after narrowing the playback range.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Playback/Set Range to/Start/End"
+  ],
+  "unverified": "the runtime command left the scene unchanged in headless mayapy: record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T03:06:30",
+ "outputs": {
+  "out_r": [
+   10.0,
+   20.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,11 @@
+"""Fields/Solvers > Vortex (Vortex runtime command, defaults) with nothing selected: a vortexField at the origin."""
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Fields/Solvers/Vortex']}
+
+import maya.cmds as cmds
+import maya.mel as mel
+
+cmds.select(clear=True)
+mel.eval("Vortex")
+out_f = cmds.ls(type="vortexField")
+out_mag = round(cmds.getAttr(out_f[0] + ".magnitude"), 4)
+out_att = round(cmds.getAttr(out_f[0] + ".attenuation"), 4)

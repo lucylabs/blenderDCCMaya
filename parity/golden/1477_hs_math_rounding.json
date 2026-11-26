@@ -1,0 +1,70 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "truncate1"
+ ],
+ "selection_objects": [
+  "truncate1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1477_hs_math_rounding",
+ "description": "Hypershade > Create > Math Utilities > Rounding: ceil, clampRange, floor, round, smoothStep, truncate (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Rounding/Ceil",
+   "Hypershade/Create/Math Utilities/Rounding/Clamp Range",
+   "Hypershade/Create/Math Utilities/Rounding/Floor",
+   "Hypershade/Create/Math Utilities/Rounding/Round",
+   "Hypershade/Create/Math Utilities/Rounding/Smooth Step",
+   "Hypershade/Create/Math Utilities/Rounding/Truncate"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "ceil": [
+    "ceil1",
+    "ceil"
+   ],
+   "clampRange": [
+    "clampRange1",
+    "clampRange"
+   ],
+   "floor": [
+    "floor1",
+    "floor"
+   ],
+   "round": [
+    "round1",
+    "round"
+   ],
+   "smoothStep": [
+    "smoothStep1",
+    "smoothStep"
+   ],
+   "truncate": [
+    "truncate1",
+    "truncate"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

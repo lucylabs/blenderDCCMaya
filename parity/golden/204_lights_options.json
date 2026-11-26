@@ -1,0 +1,166 @@
+{
+ "transforms": {
+  "key": {
+   "path": "|key",
+   "parent": null,
+   "type": "transform",
+   "shape": "keyShape",
+   "shape_type": "pointLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 2.0,
+    "color": [
+     1.0,
+     0.5,
+     0.25
+    ],
+    "decayRate": 0,
+    "emitDiffuse": true,
+    "emitSpecular": true
+   }
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 59.99999999999999,
+    "penumbraAngle": 5.0,
+    "dropoff": 2.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "spotLight1"
+ ],
+ "selection_objects": [
+  "spotLight1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "204_lights_options",
+ "description": "pointLight -i 2 -rgb 1 0.5 0.25 -n key; spotLight -ca 60 -p 5 -dro 2: attributes.",
+ "parity": {
+  "issues": [
+   433,
+   481
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:42:42",
+ "outputs": {
+  "out_key": "keyShape",
+  "out_key_color": [
+   1.0,
+   0.5,
+   0.25
+  ],
+  "out_parent": [
+   "key"
+  ],
+  "out_spot": "spotLightShape1",
+  "out_spot_cone": 59.99999999999999
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

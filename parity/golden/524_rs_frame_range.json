@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "524_rs_frame_range",
+ "description": "Render Settings: animation on, start 10 / end 50 / by frame 2; playbackOptions stay at the scene range.",
+ "parity": {
+  "issues": [
+   101
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_pb": [
+   1.0,
+   120.0
+  ],
+  "out_rg": [
+   true,
+   10.0,
+   50.0,
+   2.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

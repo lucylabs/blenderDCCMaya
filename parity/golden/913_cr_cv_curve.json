@@ -1,0 +1,134 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|curve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "curve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     3.0,
+     2.0,
+     1.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "curve1"
+ ],
+ "selection_objects": [
+  "curve1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "913_cr_cv_curve",
+ "description": "Create > Curve Tools > CV Curve Tool result (curve -point, degree 3) with five CVs.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Create/Curve Tools/CV Curve Tool"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:30",
+ "outputs": {
+  "out_crv": "curve1"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

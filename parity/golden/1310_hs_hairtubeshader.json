@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "hairTubeShader1"
+ ],
+ "selection_objects": [
+  "hairTubeShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1310_hs_hairtubeshader",
+ "description": "Hypershade > Create > Materials > Hair Tube Shader (shadingNode -asShader hairTubeShader): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Materials/Hair Tube Shader"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "specularPower": 20.0
+  },
+  "out_name": "hairTubeShader1",
+  "out_type": "hairTubeShader"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

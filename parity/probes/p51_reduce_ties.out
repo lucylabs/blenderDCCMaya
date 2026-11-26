@@ -1,0 +1,7 @@
+This plugin does not support createPlatformOpenGLContext!
+base {"vertex": 191, "face": 255}
+jit1e-07 [{"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}]
+jit1e-06 [{"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}]
+jit1e-05 [{"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}, {"vertex": 191, "face": 255}]
+jit0.0001 [{"vertex": 191, "face": 272}, {"vertex": 191, "face": 277}, {"vertex": 191, "face": 251}]
+rot [{"vertex": 191, "face": 265}, {"vertex": 191, "face": 250}, {"vertex": 191, "face": 260}, {"vertex": 191, "face": 262}]

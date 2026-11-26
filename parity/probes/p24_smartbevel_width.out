@@ -1,0 +1,28 @@
+row cube w1 h1 d1 e0 | 0.134350285
+row cube w1 h3 d1 e0 | 0.134350285
+row cube w1 h1 d3 e0 | 0.134350285
+row cube w1 h3 d3 e0 | 0.40305087
+row cube w2 h1 d1 e0 | 0.134350285
+row cube w1 h0.5 d1 e0 | 0.067175142
+row cube w1 h1 d0.5 e0 | 0.067175142
+row cube w1 h0.5 d0.5 e0 | 0.067175142
+row cube w0.5 h0.5 d0.5 e0 | 0.067175142
+row cube w10 h10 d10 e0 | 1.343502879
+row cube w1 h2 d1 e0 | 0.134350285
+row cube sx2 e0 | 0.134350285
+row cube sy2 e0 | 0.134350285
+row cube sx3 e0 | 0.134350285
+row cube sy3 e0 | 0.134350285
+row cube e[0, 1] | 0.06691274
+row cube e[0, 2] | 0.134350285
+row cube e[0, 4] | 0.06691274
+row cube e[0, 1, 2, 3] | 0.06691274
+row cube e[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] | 0.067043938
+row cube e[0, 5] | 0.06691274
+row cube e[0, 6] | 0.06691274
+row plane e0 | 0.067175142
+row cyl e0 | 0.265392542
+row cyl e20 | 0.265392542
+row cyl e40 | 0.189999893
+row cube moved e0 | 0.134350285
+row cube scaled2 e0 | 0.26870057

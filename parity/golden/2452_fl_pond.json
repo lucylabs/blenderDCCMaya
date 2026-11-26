@@ -1,0 +1,108 @@
+{
+ "transforms": {
+  "Pond1": {
+   "path": "|Pond1",
+   "parent": null,
+   "type": "transform",
+   "shape": "PondShape1",
+   "shape_type": "fluidShape",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-16,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "Pond1"
+ ],
+ "selection_objects": [
+  "Pond1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2452_fl_pond",
+ "description": "Fluids > Pond (CreatePond, default options).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Pond"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_em": [],
+  "out_fl": [
+   "PondShape1"
+  ],
+  "out_res": [
+   [
+    100,
+    100,
+    1
+   ]
+  ],
+  "out_size": [
+   [
+    20.0,
+    20.0,
+    3.0
+   ]
+  ],
+  "out_t": [
+   "Pond1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2327_al_create_empty",
+ "description": "Layer Editor > Animation Layers > Create Empty Layer (animLayer) twice: names and parents.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Layer Editor/Animation Layers/Create Empty Layer"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:18",
+ "outputs": {
+  "out_l": [
+   "animLayer1",
+   "animLayer2"
+  ],
+  "out_p": [
+   "BaseAnimation",
+   "BaseAnimation"
+  ],
+  "out_root": "BaseAnimation"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

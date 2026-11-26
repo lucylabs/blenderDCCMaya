@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1723_fd_create_rigid_solver",
+ "description": "Fields/Solvers > Create Rigid Body Solver (CreateRigidBodySolver: rigidSolver -create).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fields/Solvers/Create Rigid Body Solver"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T02:53:30",
+ "outputs": {
+  "out_s": [
+   "rigidSolver"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

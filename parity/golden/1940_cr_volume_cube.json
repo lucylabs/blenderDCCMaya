@@ -1,0 +1,103 @@
+{
+ "transforms": {
+  "box1": {
+   "path": "|box1",
+   "parent": null,
+   "type": "transform",
+   "shape": "boxShape1",
+   "shape_type": "renderBox",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "boxShape1"
+ ],
+ "selection_objects": [
+  "box1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1940_cr_volume_cube",
+ "description": "Create > Volume Primitives > Cube (CreateVolumeCube: createImplicitVolume cube).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Volume Primitives/Cube"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:13:34",
+ "outputs": {
+  "out_mat": [
+   "cubeFog",
+   "lambert1",
+   "openPBR_shader1",
+   "particleCloud1",
+   "standardSurface1"
+  ],
+  "out_sel": [
+   "boxShape1"
+  ],
+  "out_t": [
+   "box1"
+  ],
+  "out_types": [
+   "renderBox"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

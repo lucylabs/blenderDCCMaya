@@ -1,0 +1,49 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "movie1"
+ ],
+ "selection_objects": [
+  "movie1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1265_hs_movie",
+ "description": "Hypershade > Create > 2D Textures > Movie (shadingNode -asTexture movie): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/2D Textures/Movie"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "colorGain": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "useFrameExtension": false
+  },
+  "out_name": "movie1",
+  "out_type": "movie"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

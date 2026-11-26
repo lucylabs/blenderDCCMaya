@@ -1,0 +1,191 @@
+{
+ "transforms": {
+  "oceanPlane1": {
+   "path": "|oceanPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPlaneShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    575.0,
+    575.0,
+    575.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    575.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPreviewPlane1",
+   "shape_type": "heightField",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    10.0,
+    1.0,
+    10.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform2": {
+   "path": "|transform2",
+   "parent": null,
+   "type": "transform",
+   "shape": "oceanPreviewPlane1",
+   "shape_type": "heightField",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    1.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "transform2|oceanPreviewPlane1"
+ ],
+ "selection_objects": [
+  "transform2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2554_fl_addoceanpreviewplane",
+ "description": "Fluids > Add Preview Plane (AddOceanPreviewPlane) on an ocean.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Fluids/Add Preview Plane"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:37",
+ "outputs": {
+  "out_loc": [],
+  "out_t": [
+   "oceanPlane1",
+   "transform1",
+   "transform2"
+  ],
+  "out_types": [
+   "heightField",
+   "nurbsSurface"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

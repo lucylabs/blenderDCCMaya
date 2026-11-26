@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "noise1"
+ ],
+ "selection_objects": [
+  "noise1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "505_ht_noise",
+ "description": "Hypershade: noise texture default attributes.",
+ "parity": {
+  "issues": [
+   25,
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_defaults": {
+   "threshold": 0.0,
+   "amplitude": 1.0,
+   "ratio": 0.7070000171661377,
+   "frequencyRatio": 2.0,
+   "depthMax": 3,
+   "inflection": false,
+   "time": 0.0,
+   "frequency": 8.0,
+   "noiseType": 1,
+   "density": 1.0
+  },
+  "out_name": "noise1"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,1839 @@
+
+
+######## ISSUE #1 [CLOSED] Soft Select (B): middle-mouse drag does not change the falloff radius; soft select seems on by default
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya)
+- Soft Select is **off** by default.
+- `B` toggles Soft Select on/off.
+- Hold `B` and **middle-mouse drag** left/right to change the falloff radius interactively; the radius is shown on screen while dragging.
+
+### Actual
+- Soft Select appears to be **on by default** after switching to Maya.
+- Hold `B` + middle-mouse drag does **not** change the radius.
+
+### Notes
+- Check the B hold-key handler (`operators/keystate.py`, hold/tap framework) and the proportional-editing default applied by the Maya preference preset.
+--- comment by 5hyuns (2026-10-21) ---
+**Root cause (audit step 128)**
+
+1. *MMB drag does nothing* — `src/allset/operators/taphold.py:117` the tap/hold modal only starts a drag on `LEFTMOUSE` PRESS; `SoftSelectBinding.click` (:172-180) is never called for MIDDLEMOUSE, so an MMB press while B is held falls through to Blender's MMB orbit (`3D View` keymap). Maya resizes with B + LMB **or** MMB drag, and Maya users use MMB.
+ Fix: accept `MIDDLEMOUSE` PRESS/RELEASE in the TapHold modal for bindings that ask for it (`SoftSelectBinding.buttons = {'LEFTMOUSE','MIDDLEMOUSE'}`), consume the MMB so navigation doesn't start; draw the radius circle while dragging (only the header text shows it now,:194-200).
+2. *"On by default"* — a clean config + Maya Workflow Kit layout starts with both `use_proportional_edit_objects` and `use_proportional_edit` off (`tests/gui/audit128/gui_model_session.py` check "startup: soft select off" PASS). What the user sees is most likely #15: soft select is two Blender flags (object / component, `taphold.py:132-134` `proportional_prop`), so B in one mode leaves the other mode's flag on from an earlier session/file — it "is on" when entering the other mode. Also a file saved with soft select on keeps it (Blender stores it per scene; Maya keeps it as a global setting).
+ Fix: one Maya state (WindowManager / add-on pref) mirrored into both Blender flags on mode change and file load (like `operators/symmetry.py` does for symmetry, step 36).
+
+Related files: `src/allset/keymap/maya_patches.py:183-187` (B binding), `src/allset/operators/taphold.py:135-200`.
+
+
+######## ISSUE #2 [CLOSED] Soft Select: vertices inside the falloff are not coloured by influence
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use.**
+
+### Expected (Maya)
+With Soft Select on, the affected components are drawn with a colour ramp by influence (Maya default: yellow → orange/red → black at the edge of the falloff), so the user sees what the move will affect before moving.
+
+### Actual
+No per-vertex colouring; only Blender's proportional-editing circle (if any) is visible.
+
+### Notes
+- Needs a viewport overlay (GPU draw handler) that evaluates the falloff (radius, curve) per selected-mesh vertex and draws coloured points; update on selection/radius change, keep it cheap on dense meshes.
+- Should follow the falloff curve/radius used by the transform so the preview matches the result.
+--- comment by 5hyuns (2026-10-21) ---
+**Root cause (audit step 128)**
+
+Not implemented: nothing in the kit draws soft-select influence (`grep proportional` only finds the B binding in `src/allset/operators/taphold.py` and the toolkit/menu toggles). Blender itself has no falloff colouring — it only draws the proportional circle *during* a transform.
+
+Fix direction:
+- POST_VIEW draw handler in the 3D View (edit mesh, soft select on, something selected): per vertex distance to the nearest selected element (Blender's Surface/Volume rule: `use_proportional_connected` = connected distance, else 3D distance; `use_proportional_projected` = 2D), weight = Blender's falloff (`proportional_edit_falloff`, radius `proportional_size`), colour = Maya ramp.
+- Cache per (mesh, selection signature, radius, falloff) with numpy + KD-tree (`mathutils.kdtree`), like `operators/preselect.py`'s BVH cache (step 74); recompute on depsgraph geometry/selection updates and during the B radius drag.
+- Draw as points (gpu `POINT` shader with per-vertex colour) under the vertex overlay.
+
+
+######## ISSUE #3 [CLOSED] Tool Box: double-clicking a tool icon does not open its Tool Settings
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use.**
+
+### Expected (Maya)
+Double-clicking a tool icon in the left vertical Tool Box (Select, Lasso, Paint Select, Move, Rotate, Scale) opens that tool's **Tool Settings** (options) window.
+
+### Actual
+Double-click only activates the tool; no Tool Settings window opens.
+
+### Notes
+- Tool Box: `ui/toolbox.py` / `ui/tool_dock.py`; Tool Settings dock: `ui/tool_settings.py` (step 106).
+- Should open/focus the docked Tool Settings, or a floating one when it is hidden.
+--- comment by 5hyuns (2026-10-21) ---
+**Root cause (audit step 128)**
+
+The Tool Box column is Blender's C toolbar region (`src/allset/ui/toolbox.py`, `is_toolbox`); its icons are UI buttons that run `wm.tool_set_by_id`. A UI button eats the double-click itself, no keymap sees it (the only Tool Box keymap item is `allset.toolbox_guard` on LEFTMOUSE CLICK in "3D View", `src/allset/keymap/maya_patches.py:563-566`, which never fires over a button), and nothing in the kit reacts to a second click on the already-active tool. So there is no code path from "double-click a tool" to `allset.editor_toggle(editor='TOOL_SETTINGS', show=True)` (`src/allset/ui/status_line.py:335-360`, `ui/tool_dock.py toggle(show_only=True)`).
+
+Fix direction (no C hook available):
+- Detect it from the tool change itself: the persistent 0.25 s timer of `operators/tool_keys.py` (step 35, last tool) already sees tool changes — record (tool id, time) on every `wm.tool_set_by_id` coming from the toolbar region and, when the same tool is set again within the system double-click time (`preferences.inputs.mouse_double_click_time`), open the Tool Settings dock (`tool_dock.toggle(context, show_only=True)`).
+- Or wrap the toolbar draw (already filtered by the kit) so each Tool Box icon is a kit operator button (`allset.toolbox_tool`) that sets the tool and checks `event.value == 'DOUBLE_CLICK'` / the time since its last press.
+
+
+######## ISSUE #4 [CLOSED] Torn-off panels (::::: handle): floating window size feels wrong, always tall regardless of content
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use.**
+
+### Expected (Maya)
+A panel torn off by its `:::::` handle becomes a floating window sized to its content (a short menu or panel gives a short window), placed near the cursor/original position.
+
+### Actual
+The floating window looks awkward and is always tall, no matter how much content the panel or menu has.
+
+### Notes
+- Docking model: step 116 (`ui/dock_tabs.py` and related).
+- Measure the content height of the torn-off panel/menu and size the new window to it (with min/max), keep the Maya title/handle look.
+--- comment by 5hyuns (2026-10-21) ---
+**Root cause (audit step 128)**
+
+Blender (4.5–5.2) has no Python API to size a window: the kit makes floating panels with `screen.area_dupli('INVOKE_DEFAULT')` (`src/allset/operators/menu_extras.open_window`), and **the new window gets the size of the area it copied**.
+- Panels: `src/allset/ui/maya_dock.py:303-330` `tear_off` duplicates the dock area itself → the window is as tall as the whole right-hand dock column, whatever the panel holds.
+- Menus: `src/allset/ui/maya_dock.py:387-399` `tear_menu` deliberately copies the *tallest* Properties/Outliner area (`max(side, key=lambda a: a.height)`), so a 6-item menu gets a full-height window.
+
+Fix direction: before `area_dupli`, split the source area so the copied part has the wanted size (content height = rows × row height × UI scale + title, clamped; width = Maya's torn-menu width), duplicate that part and close it again (`screen.area_split` / `area_close` work in a GUI session, step 106), restoring the source layout; or place the copy with `Window.x/y` not being writable, at least choose the smallest suitable area (e.g. the Outliner for panels) instead of the tallest.
+
+
+######## ISSUE #5 [CLOSED] Marking menu closes by itself while dragging down, and whenever the cursor moves over the Time Slider / key area below the viewport
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+1. Select an object.
+2. Right-click to open the marking menu and drag down through the menu (or move along a submenu / the list part).
+3. Sometimes the menu disappears while the cursor is still over it.
+4. When the menu is drawn over the lower part of the editor (above the Time Slider / key bar area at the bottom), moving the cursor onto that part makes the menu vanish.
+
+### Expected (Maya)
+The marking menu and its list/submenus stay open while the cursor is over any of their items, wherever they are drawn on screen, until the button is released or an item is chosen.
+
+### Actual
+The menu closes early: at random while dragging down, and reliably when the cursor crosses into another area/region (the Time Slider / key area under the viewport).
+
+### Suspected cause (to verify)
+- The custom marking menu engine (GPU modal) is bound to the 3D View region; when the cursor enters a different area or region (timeline / footer / another editor), the modal gets the event in another context or receives a leave/WINDOW_DEACTIVATE-like event and cancels.
+- Menu items drawn outside the invoking region's rect may not get hit-tested.
+- Check the engine's event handling for region-change, MOUSEMOVE outside region, and gesture timeout.
+
+
+######## ISSUE #6 [CLOSED] Channel Box: drag over value fields to select several channels; one typed value goes into all of them
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya)
+- In the Channel Box, click on a value field (or the empty area of a row) and **drag up/down across several rows** to select multiple channels at once (e.g. Translate X → Scale Z). Shift/Ctrl+click extend/toggle the channel selection, like Maya.
+- The selected value fields are highlighted.
+- Typing a value and pressing Enter writes **that one value into every selected channel** (on every selected object). Relative entry (`+=5`, `*=2`) applies per channel too.
+- The selected channels are also what middle-drag (virtual slider), Key Selected, Lock/Unlock etc. act on.
+
+### Actual
+Dragging across value fields does not multi-select channels; a typed value goes only to the one field that was edited.
+
+### Notes
+- Channel Box: `ui/channel_box.py`, entry `ui/cb_entry.py` (step 38 added relative entry on all selected *objects*, not multiple *channels*).
+- Blender's UI field drag-toggle won't do this by itself; likely needs a channel-selection state per row (drawn highlight) + a modal for press-drag over the rows, and the entry operator writing to all selected channels.
+
+
+######## ISSUE #7 [CLOSED] Layer Editor UX and icon sizes differ a lot from Maya (rows, V/P boxes, toolbar icons, tabs)
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).** The Layer Editor (Display / Anim tabs under the Channel Box) looks and behaves very differently from Maya.
+
+### What differs (from the user's screen)
+- **Layer row**: V / P toggles are wide stretched buttons spanning the whole row; in Maya each layer row is compact: small square **V** (visibility) and **P/T/R** (playback / display type: normal / template / reference) boxes on the left, a colour swatch, then the layer name. Row height and box size match Maya's ~20 px rows.
+- **Toolbar icons**: the row of icons (new layer, new layer from selected, move up/down, options) is small and spread out; Maya shows its Layer Editor icon buttons in a fixed order at Maya's size on the right of the Layers/Options/Help menu row.
+- **Tabs**: Display / Anim tabs look like large Blender tab buttons; Maya uses slim tabs.
+- **Empty area**: the panel leaves a large empty block with a stray handle; in Maya the layer list fills the area with its own background.
+- **Interaction**: double-click name to rename, right-click a layer for its menu (Add Selected Objects, Remove, Select Objects, Membership…, Attributes), click V/T/R to cycle, colour swatch double-click for colour; drag to reorder.
+
+### Expected
+Match Maya 2022's Layer Editor layout, sizes and interactions.
+
+### Notes
+- `ui/layer_editor.py` (step 6), Channel Box dock `ui/channel_box.py`, docking (step 116).
+- User display: 125 % DPI.
+
+
+######## ISSUE #8 [CLOSED] Quick Layout: Single Perspective View shows the Top view, and the perspective camera is hard to get back from Four View
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+1. Use the Quick Layout buttons at the bottom of the left vertical Tool Box.
+2. Switch to **Four View**, then try to get back to a single perspective camera.
+3. Click **Single Perspective View**.
+
+### Expected (Maya)
+- Four View is always **top (top-left), persp (top-right), front (bottom-left), side (bottom-right)**, and the persp panel is the perspective camera (`persp`) with its own tumble state.
+- **Single Perspective View** maximises the `persp` camera view (the last perspective view the user had), never an ortho view.
+- Space tap toggles between the panel under the cursor maximised and the four-view layout, keeping each panel's camera.
+
+### Actual
+- From Four View it is hard to get back to the perspective camera (the perspective panel is not reliably kept / found).
+- **Single Perspective View gives the Top view** instead of persp.
+
+### Suspected cause (to verify)
+The single-view operator probably maximises whichever quad region is active/first (top-left = top) or resets the 3D View's region_3d to the last ortho; it should pick the quad view's perspective region (or restore the saved persp view matrix) — Blender's quad view keeps 4 RegionView3D, the persp one is the 4th (`region_quadviews` / `space.region_3d`).
+Files: Tool Box quick layouts `ui/toolbox.py`, view operators (step 4 camera/view feel, Space tap four-view).
+
+
+######## ISSUE #9 [CLOSED] Looking through a created camera (Panels > Perspective > camera1), pressing F jumps back to the persp view instead of framing with that camera
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+1. Create a camera (Create > Cameras > Camera).
+2. In the viewport panel menu choose **Panels > Perspective > camera1** (the camera you created), so the viewport looks through it.
+3. In the Outliner select a mesh.
+4. Press **F** (Frame Selected) with the cursor over the viewport.
+
+### Expected (Maya)
+F frames the selection **by moving the camera you are looking through** (camera1 dollies/tracks to frame the object; its centre of interest updates). The panel keeps looking through camera1.
+
+### Actual
+The viewport **switches back to the default `persp` view** (leaves the camera view) instead of framing with camera1.
+
+### Suspected cause (to verify)
+Blender's `view3d.view_selected` on a camera view exits camera view (region_3d.view_perspective 'CAMERA' → 'PERSP') unless the camera is locked to the view (`space.lock_camera`). The kit's Maya frame operator (step 4 / step ~23 "Frame with Maya's fit") calls the Blender frame without handling the camera-view case.
+Fix direction: when the panel looks through a camera object, frame by moving that camera (temporarily enable lock_camera_to_view or compute the camera transform directly) and keep `view_perspective = 'CAMERA'`; same for A (frame all) and Shift+F / Shift+A. Also check other view ops that may kick the panel out of the camera (Alt+tumble/track/dolly should move the looked-through camera in Maya).
+
+
+######## ISSUE #10 [CLOSED] Viewport panel toolbar: several buttons can't be toggled off again, and some do nothing
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).** In the viewport **panel toolbar** (the icon row under View / Shading / Lighting / Show / Renderer / Panels), several buttons either **cannot be turned off again after turning them on**, or **do nothing**.
+
+### The row (left → right, from the user's screenshot)
+- Camera group: select camera, camera attributes, (lock camera), bookmarks, image plane, 2D pan/zoom, Grease Pencil
+- Display group: grid, film gate, resolution gate, gate mask, field chart, safe action, safe title
+- Shading group: wireframe, smooth shade all, (wireframe on shaded), textured, use all lights, shadows
+- isolate select, X-ray, X-ray joints, (backface culling / ambient occlusion…)
+- exposure field (10.0), gamma field (2.70), colour-management view (Filmic Log)
+
+### Expected (Maya)
+Every toggle button reflects its state (pressed / not pressed) and a second click turns the option off again; every non-toggle button performs its action. Buttons with no Blender counterpart are shown greyed with the one-line note, as elsewhere in the kit.
+
+### Actual
+Some toggles stay on (a second click does not turn them off), some buttons have no visible effect. (The user did not record which exact ones; the audit should test every button.)
+
+### To do
+- Test each button in Maya mode (headless where possible + GUI simulated click): state before → click → state → click → state; record a table (button, Blender property/operator it maps to, toggles back?, works?).
+- Fix the toggles to read their state from the real Blender property (depress=…) and flip it, and fix the dead ones or grey them out with the note.
+- Files: viewport panel bar / panel toolbar (step 37 "Maya viewport panel menus", step 113 "viewport panel bar"), `ui/panel_menus.py`, `ui/view_furniture.py`, editor chrome.
+
+User screenshot: kept by the maintainer (panel toolbar row).
+
+
+######## ISSUE #11 [CLOSED] Primitives show no INPUTS in the Channel Box: polygon (sphere, cube, cylinder...) and NURBS (circle, square...) creation attributes are missing
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+Create > NURBS Primitives > Circle (also Square, and other NURBS/curve primitives); look at the Channel Box on the right.
+
+### Expected (Maya)
+The Channel Box shows the transform channels **and an INPUTS section with the creation node** (e.g. `makeNurbCircle1`) whose attributes are editable right there: **Radius**, Normal X/Y/Z, Center X/Y/Z, Sweep, Degree, Sections, Tolerance… For Square (`makeNurbsSquare1`): Side Length 1/2, Spans per side, Degree, Normal… Changing them updates the curve live (construction history). Polygon primitives already work this way in the kit (`polyCube1` etc.).
+
+### Actual
+No INPUTS / creation-node attributes appear for NURBS circle, square, etc.; there is no Radius or similar to edit.
+
+### Notes
+- Polygon primitives get their history node via the kit's Maya creation (step 10 / extrude history); NURBS/curve primitives need the same: keep the creation parameters (Blender curve primitives lose their operator props after the redo panel closes), expose them as an INPUTS node in the Channel Box (and Attribute Editor tab), and rebuild the curve when they change.
+- Check every NURBS primitive in the Create menu (circle, square, sphere, cube, cylinder, cone, plane, torus) and curve tools, and also any other primitive families that are missing INPUTS.
+- Files: `operators/create.py`, `ui/channel_box.py` (INPUTS section), Attribute Editor history tab.
+--- comment by 5hyuns (2026-10-21) ---
+**Update from the user:** polygon primitives are affected too: **Sphere, Cube, Cylinder and the others** also show no INPUTS / creation node in the Channel Box (no Radius, Subdivisions Axis/Height, Width/Height/Depth...).
+
+Expected (Maya): `polySphere1` (Radius, Subdivisions Axis, Subdivisions Height, Axis…), `polyCube1` (Width, Height, Depth, Subdivisions W/H/D), `polyCylinder1` (Radius, Height, Subdivisions Axis/Height/Caps…), `polyCone1`, `polyTorus1`, `polyPlane1`, etc., editable live.
+
+Note: the docs/README claim INPUTS (history nodes) exist for primitives. Check whether this is a regression (it may have worked in an earlier step and broken later, e.g. after the rename to the `allset` package / Maya Workflow Kit, opt-in changes in step 115, or docking in step 116). Find the cause with a failing test first.
+
+
+######## ISSUE #12 [CLOSED] Poly Cylinder (and other primitives) do not use Maya's topology: caps should be triangle fans around a centre vertex, with Subdivisions Caps
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya `polyCylinder` factory defaults)
+- Caps are **triangle fans around a centre vertex** (Subdivisions Caps = 1): every cap edge vertex is connected to a centre vertex, as the user drew on the screenshot.
+- `polyCylinder1` in INPUTS exposes **Subdivisions Axis (20), Subdivisions Height (1), Subdivisions Caps (1)**, Radius (1), Height (2), Round Cap, Create UVs; changing Subdivisions Caps adds concentric rings inside the cap live.
+- Same rule for `polyCone` (base cap fan), `polySphere`/`polyTorus` topology and other primitives: match Maya's factory topology and vertex/face counts.
+
+### Actual
+The cylinder is created with a single **n-gon cap** (Blender's default `cap_fill_type = 'NGON'`), no centre vertex, and there is no Subdivisions Caps input to change it (see #11 for the missing INPUTS).
+
+### Fix direction
+- Build primitives with Maya's topology: cylinder/cone caps as triangle fans (`cap_fill_type='TRIFAN'`) and extra cap subdivisions as rings when Subdivisions Caps > 1; check default counts (axis 20, height 1, caps 1) and pivot/size (cm display).
+- Compare vertex/face counts with Maya 2022 for each poly primitive at factory settings (polySphere 20×20, polyCube 1×1×1, polyCylinder 20/1/1, polyCone 20/1/0, polyPlane 10×10, polyTorus 20×20, …) and add a headless test per primitive.
+
+User screenshot (cap edges drawn in red): kept by the maintainer.
+Related: #11.
+
+
+######## ISSUE #13 [CLOSED] UV Editor: checker toggle can be turned on but not off again
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+UV Editor (UV Toolkit / UV editor toolbar) → turn the **checker** (checker map / Display checkered tiles) **on**, then click it again to turn it off.
+
+### Expected (Maya)
+The checker toggle turns the checker texture display on and off; the button shows its state.
+
+### Actual
+After turning it on, clicking again does **not** turn the checker off.
+
+### Notes
+Same family as #10 (toggle buttons that don't turn off): the button probably runs an "enable" operator instead of reading/flipping the real state (e.g. a temporary checker material/image assigned to the viewport or UV editor background that is never removed). Check every toggle in the UV Editor toolbar / UV Toolkit the same way (state → click → state → click → state).
+Files: `ui/uv_toolkit.py`, UV editor chrome (step 41 / 104).
+
+
+######## ISSUE #14 [CLOSED] Material colour changes don't show in the viewport (shaded mode ignores the material colour)
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Repro
+1. Assign a material (e.g. Lambert / Blinn from the marking menu, Shift+T, or Lighting/Shading > Assign New Material).
+2. Change its **Color** in the Attribute Editor (or material settings).
+3. Look at the viewport in the default Maya shaded mode (5 / smooth shade).
+
+### Expected (Maya)
+The new colour shows in the viewport immediately in shaded mode (Maya's default viewport shows the material colour).
+
+### Actual
+The viewport does not show the colour change.
+
+### Suspected cause (to verify)
+- The Maya display mode (5 = smooth shade) maps to Blender Solid shading with `color_type` = 'SINGLE' or 'OBJECT' instead of 'MATERIAL', so material colours are ignored; or the kit writes the colour to the node tree's Principled/diffuse input but Solid mode reads `material.diffuse_color` (viewport display colour), which is not synced.
+- Fix: in Maya shaded modes use Solid `color_type='MATERIAL'` (and/or keep `material.diffuse_color` in sync with the Attribute Editor colour), and 6 (textured) should show textures. Check all colour/transparency attributes the AE exposes.
+Files: display-mode operators (4/5/6/7), `operators/material.py`, Attribute Editor material tab.
+
+
+######## ISSUE #15 [CLOSED] Soft Select state is not shared between object and component mode (B in object mode, F11 -> off)
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+Soft Select is one global setting (`softSelect -sse`). Turn it on with B in object mode, press F11 (faces) and it is still on; turn it off anywhere and it is off everywhere.
+
+**Actual**
+B in object mode turns on Blender's *object* proportional editing only. After F11 the component mode soft select is off (and the other way round), so the user sees soft select "forget" itself whenever they switch between object and component mode. Related to #1 (radius / default state) but a separate cause.
+
+**Repro steps**
+1. Clean config, Maya mode, Maya Workflow Kit layout, Create > Polygon Primitives > Cube.
+2. B in object mode → soft select on.
+3. F11 → face mode: soft select is off.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_model_session` (check "Soft select is one Maya setting: still on after F11").
+
+**Suspected cause**
+`src/allset/operators/taphold.py:132-134` `proportional_prop()` picks `use_proportional_edit_objects` in object mode and `use_proportional_edit` otherwise, so the B binding only toggles one of Blender's two per-mode flags. Fix direction: B (and the Tool Settings / menu toggle) sets both flags together; or a depsgraph/mode-change sync copies the state over.
+
+**Severity**: P2 (feature works, but the state is surprising in every modelling session)
+
+
+######## ISSUE #16 [CLOSED] Ctrl+B Bevel starts a mouse-following modal; Esc leaves no bevel (Maya bevels at once)
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-23
+--- body ---
+**Expected (Maya 2022)**
+Ctrl+B (Edit Mesh > Bevel) bevels the selected edges/faces at once with the factory offset (polyBevel3, fraction 0.5 / offset as set in the option box) and shows the In-View Editor / manipulator to adjust it. The bevel is already in the scene; Esc or clicking elsewhere keeps it.
+
+**Actual**
+Ctrl+B starts Blender's interactive bevel modal (`MESH_OT_bevel`) that follows the mouse and waits for a click. A Maya user who presses Esc (or Enter without moving) gets *no bevel at all* (faces 14 -> 14). The modal also blocks every other key until it is confirmed.
+
+**Repro steps**
+1. Cube, F11, select the top face (or edges).
+2. Ctrl+B → mouse moves resize the bevel, nothing is applied yet.
+3. Esc → the mesh is unchanged.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_model_session` (checks "Ctrl+B bevels at once" / "Ctrl+B leaves a bevel").
+
+**Suspected cause**
+`src/allset/operators/component.py:49-52` `ALLSET_OT_bevel.invoke` calls `bpy.ops.mesh.bevel('INVOKE_DEFAULT')`. Fix direction: run the exec path (`execute`, Maya default offset × `maya_unit()`) and offer the drag/adjust afterwards (Adjust Last Operation / the step-65 In-View Editor pattern used for Extrude).
+
+**Severity**: P2
+--- comment by 5hyuns (2026-10-23) ---
+Fixed in aef175f (step 139: Edit Mesh / UV with Maya results), released in 0.3.0.
+
+
+######## ISSUE #17 [CLOSED] Ctrl+D in component mode duplicates faces inside the mesh instead of duplicating the object
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+Ctrl+D (Edit > Duplicate) with faces selected in component mode duplicates the *object* (pCube2, in place, Maya names); the original mesh is unchanged. Duplicating faces inside the mesh is Edit Mesh > Duplicate (polyDuplicateEdge/Face) — a different command.
+
+**Actual**
+In edit mode Ctrl+D is still Blender's `mesh.duplicate_move`: the selected faces are copied inside pCube1 (faces 14 -> 15) and a grab modal starts. No pCube2 is created.
+
+**Repro steps**
+1. Cube, F11, select one face.
+2. Ctrl+D → a face copy starts moving with the mouse inside the same object.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_model_session` (check "Ctrl+D (face mode) = new object pCube2").
+
+**Suspected cause**
+`src/allset/keymap/maya_patches.py:351-354` replaces Ctrl+D only in "Object Mode"; the "Mesh" keymap keeps IC's `mesh.duplicate_move`. Fix direction: Mesh Ctrl+D = `allset.duplicate` on the edited object(s) (Maya acts on the objects that own the components).
+
+**Severity**: P2
+
+
+######## ISSUE #18 [CLOSED] Delete History (Alt+Shift+D, Edit > Delete by Type > History) does nothing in component mode
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+Alt+Shift+D / Edit > Delete by Type > History works while in component mode: it deletes history on the objects whose components are selected (polyExtrudeFace etc. nodes disappear from the INPUTS / AE).
+
+**Actual**
+In component mode Alt+Shift+D does nothing and the menu item returns CANCELLED: the kit extrusion record (`polyExtrudeFace1` in INPUTS) stays. Maya users delete history all the time while modelling, without leaving component mode.
+
+**Repro steps**
+1. Cube, F11, select a face, Ctrl+E (INPUTS shows polyExtrudeFace1).
+2. Alt+Shift+D → nothing. Edit > Delete by Type > History → nothing.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_model_session2` (checks "Alt+Shift+D in component mode deletes history", "Edit > Delete by Type > History works in component mode").
+
+**Suspected cause**
+`src/allset/operators/history.py:184-186` `ALLSET_OT_delete_history.poll` (and `ALLSET_OT_delete_by_type.poll`, :205) accept `context.mode == 'OBJECT'` only. Fix direction: allow EDIT_MESH, act on `context.objects_in_mode`, drop the extrude `Record`, stay in edit mode.
+
+**Severity**: P2
+
+
+######## ISSUE #19 [CLOSED] Switching Maya -> Blender in the Maya Workflow Kit layout leaves empty Maya strips / dock, and File > New still opens the Maya template
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected**
+Switching Maya → Blender (Preferences button / switch) gives back a normal Blender screen in the file that is open, and File > New afterwards opens Blender's default startup file.
+
+**Actual**
+When the open file is the Maya Workflow Kit template (what "Make Blender feel like Maya" opens, and every Maya-mode start), switching to Blender leaves:
+- the two Maya Status Line / Shelf strips as empty Image Editor strips at the top,
+- the header-less Properties dock (Channel Box slot) showing Blender's Tool tab without a header,
+- and File > New still loads the **Maya_Workflow_Kit** app template (Maya layout comes back in "Blender mode").
+A user who tries Blender mode and back sees a broken Blender, not "Blender as it was".
+
+**Repro steps**
+1. Clean config, install, choose Maya in the welcome dialog (opens the Maya layout).
+2. Preferences > Add-ons > Maya Workflow Kit > switch to Blender.
+3. Screen still has the empty strips + dock. File > New → Maya layout again.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_switch_template_blender` (3 FAIL checks).
+
+**Suspected cause**
+- `src/allset/switch.py:345-351` `leave_layout()` only undoes a workspace `enter_layout()` appended (`PREV_KEY`); the template's own workspace has no `PREV_KEY`, so nothing is reverted.
+- `set_mode(False)` (`switch.py:440-458`) never resets `preferences.app_template`, so File > New keeps loading the kit template.
+Fix direction: on the switch to Blender, if the window shows a kit template screen, switch to a factory-like workspace (or load the factory startup via `first_start.open_layout_later` with no template) and clear `app_template` in the snapshot restore.
+
+**Severity**: P1 (the Maya | Blender round trip is a headline feature and leaves Blender broken)
+
+
+######## ISSUE #20 [CLOSED] Paint Skin Weights does not normalize: painted / flooded weights sum to 2 (Maya default = Interactive normalization)
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+Paint Skin Weights uses Normalize Weights = Interactive by default: painting joint3 at value 1 lowers the other influences so every vertex keeps a total weight of 1. Flood with Replace 1.0 gives joint3 = 1 and every other joint 0.
+
+**Actual**
+Entering Paint Skin Weights through the kit leaves Blender's `tool_settings.use_auto_normalize = False`. Painting joint3 just adds weight: vertex sums reach 2.0 (joint1 keeps 0.915). Flood Replace 1.0 leaves the other groups untouched (sum 2.0). The deformation is wrong (vertices move twice as far) and nothing tells a Maya user why.
+
+**Repro steps**
+1. Joint chain (3 joints), cube, Bind Skin.
+2. Skin > Paint Skin Weights, pick joint3, paint the low vertices at value 1 (or Flood).
+3. Inspect weights: joint1 + joint3 sums are 2.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_rig_paint_normalize` (2 FAIL checks).
+
+**Suspected cause**
+`src/allset/operators/skin.py` (Paint Skin Weights entry, around :392 / :509) and `src/allset/ui/paint_weights.py` never turn on `use_auto_normalize`; the only place that sets it is the menu radio in `src/allset/ui/menu_map.py:684-686`. Fix direction: Paint Skin Weights sets `use_auto_normalize = True` (Maya Interactive) and the tool settings show Normalize Weights with Maya's default; Flood/Replace must normalise too.
+
+**Severity**: P1 (rigging result is wrong, silently)
+
+
+######## ISSUE #21 [CLOSED] Torn-off Display menu: Hide / Show do nothing in the floating window
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+A torn-off menu window runs its items exactly like the menu.
+
+**Actual**
+In a torn-off Display menu window, Display > Hide / Display > Show are greyed / do nothing (both in object mode and in component mode), while every other item that works from the viewport also works in the torn window.
+
+**Repro steps**
+1. Display menu → click the dotted tear-off line.
+2. In the floating window click Hide (with pCube1 selected) → nothing.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_ui_torn_menu_run` (check "every menu item that works in the viewport also works in a torn-off menu window (2 lost)").
+
+**Suspected cause**
+`src/allset/ui/menu_map.py:244-245` maps them to `object.hide_view_set` / `object.hide_view_clear`, whose poll needs a 3D View context; the torn window is a Properties editor. Fix direction: map to `allset.visibility` (step 16, already Maya-shaped) or run them under a viewport override like the panel menu operators (`panel_menus.main_region`).
+
+**Severity**: P3
+
+
+######## ISSUE #22 [CLOSED] Component selection: no Maya double-click loop select or 'pick two, select the run between' (edge / vertex / face)
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya 2022, component selection)
+- **Double-click** an edge → selects the whole **edge loop** (Maya: "Select Edge Loop" on double-click, `polySelectSp -loop`).
+- **Edge / vertex / face, pick one then Shift+double-click a second one in the same row** → selects the **continuous run between them** along the loop or ring (partial loop / "Select Edge Loop tool" between two components, Maya `polySelectSp -loop` with two picks / Shift+double-click).
+- Faces: double-click a face selects the face loop in the direction of the edge nearest the click; vertices: double-click selects the vertex loop.
+- Ring: Select > Select Edge Ring / Shift+double-click across ring direction; also the **Select Edge Loop / Edge Ring / Border Edge tools** from the Select menu with the same picking.
+- Automatic direction: the loop direction follows the component nearest the cursor (no manual axis needed).
+
+### Actual
+No double-click loop selection and no "between two picks" continuous selection in vertex / edge / face mode.
+
+### Notes
+- Blender has `mesh.loop_select` (Alt+click), `mesh.edgering_select`, and `mesh.shortest_path_pick` (Ctrl+click: path between two picks) — map Maya's double-click → loop, Shift+double-click second component → shortest path *restricted to the same loop/ring* (fallback shortest path), keeping Maya's Shift = toggle rule for single clicks.
+- Check keymap conflicts with the kit's selection rules (Shift toggle, Ctrl deselect, Ctrl+Shift add) and with double-click on objects.
+
+
+######## ISSUE #24 [CLOSED] Status Line IPR toggle: turning IPR off always returns Solid shading (Wireframe / other modes lost)
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+The Status Line IPR button starts / stops IPR rendering; the viewport keeps whatever shading mode the user had (Wireframe stays Wireframe after IPR is stopped).
+
+**Actual**
+`allset.ipr_toggle` switches the main viewport shading to Rendered and back to **Solid** whatever it was before: Wireframe (4) / Material Preview users lose their mode after one IPR on/off.
+
+**Repro steps**
+1. Main viewport Shading > Wireframe (4).
+2. Status Line IPR on, then IPR off → the viewport is Smooth Shaded (Solid), not Wireframe.
+
+GUI repro: `python tests/gui/run.py --dir tests/gui/audit128 -k gui_toggle_roundtrip` (check "IPR on/off from Wireframe gives Wireframe back").
+
+**Suspected cause**
+`src/allset/ui/status_line.py:300-311` `ALLSET_OT_ipr_toggle.execute`: `shading.type = 'SOLID' if shading.type == 'RENDERED' else 'RENDERED'`. Fix: remember the previous shading type per space (e.g. an ID/WM prop keyed by the space pointer) and restore it.
+
+**Severity**: P3
+
+
+######## ISSUE #25 [CLOSED] Hypershade window layout is completely different from Maya's (Browser, Create, Material Viewer, Graph work area, Property Editor)
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).** The Hypershade window layout is completely different from Maya's.
+
+### Expected (Maya 2022 Hypershade, default layout)
+A separate floating window titled **Hypershade** with Maya's menu bar (File, Edit, View, Create, Tabs, Graph, Window, Options, Help) and these docked panels:
+- **Browser** (top-left): tabs **Materials / Textures / Utilities / Rendering / Lights / Cameras / Shading Groups / Bake Sets / Projects / Asset Nodes**, swatch grid of the scene's nodes.
+- **Create** (left, under the browser): Favorites / Maya / Arnold category tree on the left and a node list/swatch area on the right, with a search field.
+- **Material Viewer** (top-right): rendered preview of the selected material (Hardware / Arnold), with shape and environment options.
+- **Graph / Node Editor work area** (centre/bottom): tabbed **Untitled_1** graph with nodes and connections, a graph toolbar (input / output / input and output connections, clear, rearrange, add/remove…), and the bin.
+- **Property Editor** (right): attributes of the selected node (Lambert/Blinn: Color, Transparency, Ambient Color, Incandescence, Bump Mapping, Diffuse…).
+
+### Actual
+The kit's Hypershade does not follow this layout (panels, positions, tabs and toolbar differ).
+
+### To do
+- Match Maya 2022's Hypershade at the same size/UI scale.
+- Rebuild the Hypershade window layout with Blender areas: Browser (asset-like swatch grid of materials/textures), Create list, Material Viewer (material preview), node editor (Shader Editor) as the Graph work area with Maya's toolbar, Property Editor (AE material tab). Keep it a separate window like Maya.
+- Files: `ui/hypershade.py` (step 104/105 "Hypershade the Maya way").
+
+
+######## ISSUE #27 [CLOSED] Multi-Cut does not work like Maya's (click/drag points, Shift snap %, Ctrl edge-loop cut, Backspace, RMB to finish)
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).** Multi-Cut does not work the way it does in Maya.
+
+### Expected (Maya 2022 Multi-Cut, Mesh Tools > Multi-Cut / Shift+RMB > Multi-Cut)
+- **Click on edges** to place cut points; points snap along the edge with a % readout; click inside a face to add a point there; the cut line previews live.
+- **Click and drag along an edge** slides the point; **Shift** snaps to the edge-snap step (default 25 %, with the % label); **Ctrl** hover = **edge loop cut** preview across the ring; **Ctrl+Shift** = loop at snap step; **Ctrl+MMB** = centred loop.
+- **Click on a vertex** to start from it; **Backspace** removes the last point; **RMB / Enter** completes the cut and stays in the tool for the next cut; **Esc/Q** exits.
+- Drag across faces = slice through; tool works on several meshes.
+
+### Actual
+The kit's Multi-Cut behaves like Blender's Knife (or a different flow), not like the above.
+
+### Notes
+Blender has `mesh.knife_tool` (cuts, snapping, Ctrl midpoint) and `mesh.loopcut_slide`; Maya's Multi-Cut is a modal that combines both with Maya's modifier keys. Spec: (multi-cut / modeling toolkit), Maya option window values.
+
+
+######## ISSUE #28 [CLOSED] Tools have no options: Tool Settings are missing for Multi-Cut and most other tools
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).** In Maya every tool has a **Tool Settings** panel with options (double-click the tool icon, or the option box ❒ in the menu). In the kit **most tools show no options at all** (Multi-Cut, and the user expects the same problem in other tools).
+
+### Expected (Maya 2022)
+Tool Settings with Maya's sections/fields and factory defaults, e.g.
+- **Multi-Cut**: Snap Step % (25), Smoothing Angle (0), Edge Flow, Subdivisions (1), Delete Faces, Extract Faces / Offset, Cut Faces only…
+- **Move/Rotate/Scale**: Axis Orientation, Pivot, Step Snap, Preserve Children, Soft Selection section (falloff mode, radius, curve).
+- **Select/Lasso/Paint Select**: Selection style (marquee/drag/camera based), soft selection.
+- **Extrude / Bevel / Bridge / Insert Edge Loop / Offset Edge Loop / Target Weld / Connect / Quad Draw / Smooth / Sculpt**: their Maya option fields.
+
+### Actual
+No options for most tools (the Tool Settings dock is empty or shows Blender's generic settings).
+
+### To do
+- Inventory every tool reachable from the Tool Box, shelves, marking menus and Mesh Tools / Edit Mesh menus: does it have a Tool Settings panel with Maya's fields and defaults? (table in docs)
+- Implement the missing Tool Settings (map to Blender tool/operator properties where they exist; grey with the one-line note where Blender has no equivalent), opened by tool-icon double-click (#3) and the menu option box.
+Related: #3 (double-click opens Tool Settings), step 106 Tool Settings dock.
+
+
+######## ISSUE #36 [CLOSED] Crash: closing an editor window opened from a Maya menu (Wireframe Color, Shape Editor, UV Set Editor...) within 2 s crashes Blender
+labels: bug, user-report, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected**
+Opening a Maya editor window from a menu and closing it again right away is harmless.
+
+**Actual**
+Blender **crashes** (EXCEPTION_ACCESS_VIOLATION, `BKE_workspace_active_screen_get` ← `rna_Window_screen_get`) when a Properties-based editor window opened from a Maya menu is closed within ~2 s, and always when its tab can't be set (e.g. nothing active). Unsaved work is lost.
+
+Affected menu items (all `menu_map._props(tab)` → `allset.open_editor(ui_type='PROPERTIES', tab=...)`): Display > Wireframe Color..., Windows > Animation Editors > Shape Editor, Rendering Editors > Render Layer Editor, Relationship Editors > Render Layers / Light Linking, Mesh Display > Color Set Editor, UV > UV Set Editor (+ UV Editor menu), Audio > Adjust Volume, Lighting/Shading > Light Linking Editor.
+
+**Repro steps**
+1. Maya mode, deselect everything (no active object).
+2. Display > Wireframe Color... → a Properties window opens.
+3. Close it with its OS close button within 2 s → Blender crashes.
+
+GUI repro (crashes today): `python tests/gui/run.py --dir tests/gui/audit128 -k gui_props_window_close_crash`. Found by the step 128 menu sweep (`tests/gui/audit128/gui_menu_sweep.py`), Python backtrace `operators/menu_extras.py:94 in tick`.
+
+**Suspected cause**
+`src/allset/operators/menu_extras.py:85-110` `properties_tab_later()` keeps the `bpy.types.Window` of the new window in a timer closure and reads `window.screen` every 0.05 s for up to 40 tries. After the window is closed the Python wrapper still points at freed memory; `window.screen` dereferences it (no ReferenceError for Window) → access violation. `sidebar_tab_later()` (same file, used by Hypershade `ui/hypershade.py:185`, Light Editor `ui/light_editor.py:120`, `ui/editor_chrome.py:696-698`) has the same pattern.
+Fix: never touch a stored Window after a tick: keep `window.as_pointer()` and look it up again each tick in `bpy.context.window_manager.windows` (`next((w for w in wm.windows if w.as_pointer() == ptr), None)`), stop when it's gone; stop retrying at once when the tab can't exist (no active object for OBJECT/DATA).
+
+**Severity**: P0 (crash, data loss)
+--- comment by 5hyuns (2026-10-21) ---
+**Crash log confirms the cause** (Blender 4.5.4, `EXCEPTION_ACCESS_VIOLATION`):
+
+```
+BKE_workspace_active_screen_get <- rna_Window_screen_get <- pyrna_struct_getattro <- py_timer_execute
+Python: allset/operators/menu_extras.py, line 94 in tick   ->  window.screen.areas[0]...
+```
+
+`properties_tab_later()` (and the similar timer above it) keeps a `bpy.types.Window` Python reference across timer ticks. When the window is closed, the reference is **not** invalidated (no `ReferenceError`), so `window.screen` dereferences freed memory → hard crash; the `try/except` cannot catch it.
+
+**Fix:** never keep a `Window`/`Screen`/`Area` object across ticks. Store `window.as_pointer()` (and area index), and at each tick look the window up again: `w = next((w for w in bpy.context.window_manager.windows if w.as_pointer() == ptr), None)`; if missing → `return None`. Apply to every `bpy.app.timers` callback in the kit (grep `timers.register`) — same pattern in docking/tear-off, editor-window openers, menu_extras. Add a GUI regression test: open each editor window from the Maya menus and close it within 0.1–2 s, Blender must survive. **Priority P0 (crash).**
+
+
+######## ISSUE #37 [CLOSED] No Auto Key button: keyed channels are not keyed automatically when changed on another frame
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya 2022)
+- **Auto Key toggle button** at the right end of the Range Slider / Time Slider area (key icon, red when on; also Alt+Shift+... / Animation Preferences > Auto Key). With Auto Key on, after a channel already has a key (e.g. set with **S**), going to another frame and changing that channel (move/rotate/scale, Channel Box edit) **sets a key automatically** on the changed channels.
+- Auto Key mode "key only changed channels / all keyable" as in Maya prefs.
+
+### Actual
+There is no Auto Key button in the Maya layout; changing a keyed object on another frame does not key it.
+
+### Notes
+Blender has `scene.tool_settings.use_keyframe_insert_auto` (+ `auto_keying_mode`, "Only Insert Available" ≈ Maya's "only keyed channels"). Put Maya's Auto Key button (and the Animation Preferences button next to it) in the kit's Time Slider strip, bound to that setting with Maya's default behaviour (Only Insert Available ON, so only already-keyed channels get keys).
+
+
+######## ISSUE #38 [CLOSED] Time Slider shows no key markers (ticks/diamonds) at keyed frames
+labels: bug, maya-parity, user-report | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Reported in real use (Blender 4.5, Maya mode).**
+
+### Expected (Maya 2022)
+The **Time Slider** at the bottom shows a **red tick mark at every frame that has a key** for the selected object(s) (Maya draws thin red lines/ticks; Blender users know them as diamonds). Keys update immediately after S / Shift+W/E/R / auto key, and the ticks can be selected/moved with Shift+drag in the Time Slider.
+
+### Actual
+After keying with S, the Time Slider area at the bottom shows **no key markers** (no ticks/diamonds) at the keyed frames.
+
+### Notes
+The kit's Time Slider is a Timeline/Dope Sheet area: check `space.show_only_selected`/key display options, whether the summary channel is hidden or the region is too short to draw keys, and whether S keys go to an action the timeline is not showing (e.g. layered actions in 4.4+/slots). Add a GUI test: key a cube at frames 1 and 10, screenshot the Time Slider, assert key markers drawn (or read `timeline` keyframe draw via `bpy.ops.screen.keyframe_jump` + region pixels).
+
+
+######## ISSUE #40 [CLOSED] Store review (extensions.blender.org): remove exec/eval, import hooks, theme, user_disabling and persistent changes; tags = User Interface only
+labels: store-review | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+Moderator feedback on the extensions.blender.org submission (2026-10-21), quoted:
+
+> Using exec and eval are not allowed. Should be removed.
+> Manually modifying sys paths or modules is not allowed. Should be removed as well.
+> Modifying theme XML file is not allowed. I would recommend fully removing theme modification in this add-on. Users can install a theme if they want to themselves. Everything related to theme should be removed. You can recommend a theme in description on the website.
+> Remove user_disabling. Add-on should uninstall normally without additional functions. Everything that is registered should be unregistered. No modifications should be made with add-on that requires additional steps to be unmade. If such modifications are happening, please remove them from the add-on.
+> Remove all tags except User Interface.
+
+### Checklist (found in `src/allset`)
+- [ ] **exec / eval**: `command_line/runner.py:125-126` (Command Line / Script Editor Python), `ui/shelf.py:165` (shelf button scripts). Replace with Blender's own execution path (store the code in a Text datablock and run it with `bpy.ops.text.run_script`, or open it in Blender's Python Console), or drop the feature. No `exec`, `eval`, `compile(...,'exec')` anywhere (add a test that greps the package).
+- [ ] **sys.path / sys.modules / import hooks**: `command_line/runner.py:40-74` (`builtins.__import__` hook that answers `maya` / `maya.cmds`), `ui/render_settings.py:334` (`sys.modules.get`). Remove the import hook (offer the cmds layer as a normal submodule the user imports explicitly, e.g. `from bl_ext.user_default.allset import cmds`, or drop it); replace `sys.modules` lookups with direct imports.
+- [ ] **Theme: remove everything**: `theme/` (studio_grey*.xml + `__init__.py`), every place that loads, applies, saves or restores a theme (compat.py, first_start.py, preferences.py, prefs_preset.py, switch.py, ui/* colour reads that depend on the kit theme). The kit must look right with the user's own theme. Recommend a theme in the listing/website text instead (optionally publish the grey theme later as a **separate theme extension**).
+- [ ] **No changes that outlive the add-on**: remove `switch.user_disabling()` and `app_template.remove_on_disable()`; `unregister()` must undo everything `register()` did and nothing may need extra steps to undo after uninstall. Audit and remove/convert:
+  - the **app template** copied into the user scripts folder (`app_template/`, "Maya Workflow Kit" startup.blend/splash) → must not write files outside the extension; drop it or keep the layout as an operator that builds the workspace in the current file,
+  - **user preferences** changed by the switch/presets (`prefs_preset.py`: input, navigation, keymap prefs, UI scale, etc.) → no persistent prefs writes; use add-on keymaps (`wm.keyconfigs.addon`) that disappear on unregister; do not call `bpy.ops.wm.save_userpref`,
+  - any files written to the user config/scripts dirs, startup files, `bpy.app.handlers` / timers / draw handlers / msgbus left registered.
+  - Add a test: install → register → enable Maya mode → unregister/uninstall → user prefs, keymaps, config folder and handlers are identical to before.
+- [ ] **Tags**: `blender_manifest.toml` → `tags = ["User Interface"]` only.
+- [ ] Update docs, README, listing text, site, `docs/DISTRIBUTION.md` (what changed and why), and reply to the moderator listing every item and how it was resolved.
+
+Priority: **blocks the store listing**; do before the 0.2.1 release.
+
+
+######## ISSUE #42 [CLOSED] ui/shelf.py store_path falls back to user_resource('CONFIG') (writes outside the extension)
+labels: store-review | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+src/allset/ui/shelf.py:54-61 store_path(): when bpy.utils.extension_path_user raises (legacy add-on build) the shelves file goes to bpy.utils.user_resource('CONFIG', path='allset', create=True) = the user's Blender config folder, outside the extension. In the extension build the fallback never runs, but the code is in the reviewed package and the step 130 scan (tests/test_step130_package_scan.py, test_no_writes_outside_the_extension) flags user_resource. Drop the fallback from the extension (legacy zip only) or remove it.
+
+Refs #40
+
+
+######## ISSUE #43 [CLOSED] Maya menu items write Blender preferences (Graph Editor default tangents / key display, HUD frame rate)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+Found while auditing for #40 (step 130, lane C: "no persistent changes").
+
+Several Maya menu items write Blender **user preferences** directly, so a click in Maya mode changes settings that
+stay after switching to Blender / disabling / removing the extension:
+
+- Graph Editor > Tangents > default tangent items (Auto / Spline / Clamped / Plateau / Linear / Stepped) set
+  `preferences.edit.keyframe_new_handle_type` / `keyframe_new_interpolation_type`
+  (`src/allset/ui/editor_menu_map.py:50-57`).
+- Graph Editor > View > Keys > Always / Active Only set `preferences.edit.show_only_selected_curve_keyframes`
+  (`src/allset/ui/editor_menu_map.py:181-182`).
+- Display > Heads Up Display > Frame Rate toggles `preferences.view.show_playback_fps` (`src/allset/ui/menu_map.py:587`).
+
+Expected (reviewer, #40): "No modifications should be made with add-on that requires additional steps to be unmade."
+These are user-picked commands (like Blender's own Preferences editor), but they are kit menu items, so either keep
+the Maya default per scene / per editor without the preference, or draw them as notices pointing to Blender's
+Preferences. File > Save Preferences (`wm.save_userpref`) is Blender's own command and is not part of this.
+
+
+######## ISSUE #44 [CLOSED] Ctrl+N (Maya New Scene) opens Blender's default file instead of the Maya layout after the app template removal
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+Found in step 130 (#40, lane C). Until step 129 Maya's New Scene (Ctrl+N, File > New Scene, the Status Line "new"
+button) ran `wm.read_homefile`, which opened the Maya layout because the app template copied into the user's scripts
+folder was the active template. Step 130 removes that copy (nothing written outside the extension), so
+`wm.read_homefile` now opens Blender's default General file: a Maya user who presses Ctrl+N loses the Maya layout
+(cm units, Maya views, Status Line, shelf, Channel Box).
+
+Lane C maps File > New Scene, the Status Line button and the New Scene option window to the new
+`allset.new_maya_scene` ("New Scene in Maya Layout": `wm.read_homefile(filepath=<startup.blend inside the
+extension>)`, preferences kept). The Ctrl+N key item (`keymap/mapping.py` "NewScene" -> `wm.read_homefile`) is
+lane K's file and still opens Blender's default file.
+
+Expected: Ctrl+N in Maya mode = `allset.new_maya_scene`, like the menu.
+
+
+######## ISSUE #47 [CLOSED] Step 130 master: GUI Hypershade window no longer opens (gui_step105_windows fails)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+On master e40c3e0 (after the step 130 H+C merge) `ALLSET_SANDBOX=x python tests/gui/run.py -k step105` fails at s_hs: `menu('Windows/Rendering Editors/Hypershade')` returns {'FINISHED'} but no new window exists (`newest()` is None), then AttributeError 'NoneType' object has no attribute 'screen'. Reproduced twice in lane E and once in a clean master worktree; it passed before the H+C merge (lane E run on d2fc205 + lane E changes). Not caused by lane E (command line / shelf / render_settings).
+
+Refs #40
+--- comment by 5hyuns (2026-10-21) ---
+Cause: `first_start._on_load_post` is armed on register until a 0 s timer disarms it. Enabling the kit and loading a Maya scene in the same tick (GUI tests' setup; a script) fires load_post while still armed -> `open_layout_later()` reads the Maya scene a second time on the next tick, which closes every extra window (the Hypershade window opened in between). Fix: `new_maya_scene()` disarms the start-in-Maya-layout hook (the Maya scene is already loaded).
+
+
+######## ISSUE #48 [CLOSED] Step 130 master: gui_step7_top_ui calls removed operator allset.layout_remove
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+On master e40c3e0, tests/gui/gui_step7_top_ui.py:201 calls `bpy.ops.allset.layout_remove()`, which lane C removed with the app template (step 130). The GUI test step raises AttributeError 'Calling operator "bpy.ops.allset.layout_remove" error, could not be found'. The test needs to follow the new layout model (switch.enter_layout / no template).
+
+Refs #40
+
+
+######## ISSUE #49 [CLOSED] tools/dogfood.py fails at the first step: dogfood_session still calls allset.layout_install / the removed app template
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+After step 130 lane C (app template removed, 42ee618), `tools/dogfood_session.py` s_first_start still runs `bpy.ops.allset.layout_install()` and `wm.read_homefile(app_template="Maya_Workflow_Kit")`: the session stops with `AttributeError: Calling operator "bpy.ops.allset.layout_install" error, could not be found` and no dogfood check runs.
+
+Expected: the session loads the Maya layout the step 130 way (`first_start.new_maya_scene()`, like `tests/gui/sim.load_maya_layout`). Found by lane K (Refs #40).
+
+
+######## ISSUE #50 [CLOSED] Step 130 master: dogfood session fails Alt+RMB dolly, then h / Ctrl+1 / . , / = / F11 after Delete + Ctrl+Z
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+`python tools/dogfood.py` on master 6b75e21 (with the #49 fix in dogfood_session only, Maya-style keyconfig still active, i.e. independent of lane K) — same result on lane K's branch:
+
+```
+FAIL Alt+RMB drag dollies (0.0248 -> 0.0248)
+PASS Delete removes pCube1
+PASS Ctrl+Z restores pCube1
+FAIL h toggles visibility of the selection (hidden)
+FAIL Ctrl+1 isolates the selection (local view)
+FAIL '.' steps to the next key (frame 1 -> 1)
+FAIL Alt+. steps one frame (10 -> 2)
+FAIL ',' steps to the previous key (11 -> 2)
+FAIL '=' grows the manipulator
+FAIL F11 -> face mode (mode OBJECT modal [] -> OBJECT)
+FAIL step raised RuntimeError('Operator bpy.ops.object.mode_set.poll() Context missing active object')
+```
+Before step 130 all dogfood checks passed. Likely two causes: Alt+RMB dolly (Maya navigation preferences no longer applied, lane C removed prefs_preset) and no active/selected object after Delete + Ctrl+Z (every later check acts on the selection). Needs a look by the integrator (Refs #40).
+
+
+######## ISSUE #52 [CLOSED] Panel toolbar is cut off at UI scale 1.25 (no Maya density preset since step 130): needs a Maya-style overflow
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-21
+--- body ---
+**Expected (Maya 2022)**
+The panel toolbar of a viewport is fully visible in the default layout; when a panel is too narrow Maya shows an overflow arrow (») with the hidden buttons.
+
+**Actual (after step 130)**
+The kit no longer sets Blender's UI scale (the "Maya density" preference preset was removed for the store review, #40). At Windows 125 % (effective UI scale 1.25) the main viewport's panel toolbar is wider than its header: the last buttons (gamma, colour management) are cut off and only reachable by Ctrl+wheel scrolling the header. `tests/gui/gui_step129_panel_toolbar.py` found 32 of 35 buttons.
+
+**Fix direction**
+Fit the toolbar to the header width: drop / fold the lowest-priority groups into a Maya-style » overflow menu when the header is narrower than the toolbar (header draw knows `context.region.width`), or make the template viewport wider.
+
+Refs #40
+
+
+######## ISSUE #76 [CLOSED] Manipulator axis colours and dormant wireframe colour differ from Maya (look_compare viewport 7/12)
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-21 | closed: 2026-10-23
+--- body ---
+After step 134 (kit-fixed selection / component colours) tools/look_compare.py viewport is 7/12 within ΔE00 5. Left:
+- Move manipulator axes: kit X #ff3653, Y #8adb00, Z #3b64a5 (Blender theme gizmo colours); Maya X #e60000, Y #00e600, Z #0000ff (ΔE00 15 / 8 / 21). The kit Move / Scale manipulator (ui/manipulator.py) can use kit-fixed Maya colours; Rotate keeps Blender's C gizmo (check what is possible).
+- Dormant wireframe (unselected object in wireframe mode): Maya #000460 dark blue, kit #181818 (ΔE00 26).
+- Selected-face tint: the tint check gives alpha -1.27 (kit raw mean #ab8c6e vs Maya #918477): the check assumes the base shading of shot 02/03; re-check the method with the kit stipple (ui/component_colors.py).
+
+Found in step 134.
+
+
+######## ISSUE #79 [CLOSED] Cant get it to work in Blender 5.2.3 LTS
+labels:  | author: shibberd | created: 2026-10-23 | closed: 2026-10-23
+--- body ---
+Maya Workflow Kit: switch failed: 'module' object is not iterable
+Traceback (most recent call last):
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\switch.py", line 307, in _apply_pending
+    set_mode(on, layout=layout)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\switch.py", line 262, in set_mode
+    register_mode()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\switch.py", line 244, in register_mode
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\__init__.py", line 22, in register
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\render_settings.py", line 438, in register
+    wrap_panels()      # after the kit panels: Blender's re-registered ones come after them
+    ~~~~~~~~~~~^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\render_settings.py", line 392, in wrap_panels
+    for cls in render_panels():
+               ~~~~~~~~~~~~~^^
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\render_settings.py", line 364, in render_panels
+    return sorted(out, key=registration_key)
+  File "C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\render_settings.py", line 344, in registration_key
+    seq = list(_module_names(cls).get("classes", ()) or ())
+TypeError: 'module' object is not iterable
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+UILayout.operator(): unknown operator 'allset.new_maya_scene'
+
+C:\Users\MyPC\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\user_default\allset\ui\status_line.py:425
+--- comment by 5hyuns (2026-10-23) ---
+Thanks — fixed for 0.3.0. The cause wasn't Blender 5.2.3 itself (tested on the official 5.2.3 build): another installed add-on has a Render-tab panel whose module defines `classes` as a submodule, and the kit's Render Settings code expected a list there. The kit now ignores such values. If you can, tell us which add-ons you have enabled so we can double-check.
+--- comment by 5hyuns (2026-10-27) ---
+Hi @shibberd, thank you for reporting this! 🙏 Your report is why the kit now supports Blender 4.5 through 5.2.
+
+**0.5.0** is out now and you're credited in the release notes. Thanks for giving it a try! 😊
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #80 [CLOSED] After extruding the faces, I can't move them as usual.
+labels:  | author: Jimejime-cc | created: 2026-10-23 | closed: 2026-10-23
+--- body ---
+After extruding the faces, I can't move them as usual.
+Also, the behavior where pressing F9–F12 changes the selection mode doesn't seem to be working correctly.
+<img width="561" height="458" alt="Image" src="https://github.com/user-attachments/assets/785e2aa9-8e16-450a-9a7b-3b0f0d3fe6c7" />
+--- comment by 5hyuns (2026-10-27) ---
+Thanks again @Jimejime-cc for this one! 🙏 Reports like this from real modeling work are exactly what makes the kit better.
+
+**0.5.0** is out now and you're credited in the release notes.
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #81 [CLOSED] Maya UI reset
+labels:  | author: sporksalot | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Would be nice if there was a way to reset the Maya UI back to the default.  
+i was playing around and messed things up, and i have no idea how to get back to the default.
+
+Though it looks like restarting Blender fix it.
+
+-e
+--- comment by 5hyuns (2026-10-27) ---
+Thanks again @sporksalot! 🙏 **0.5.0** is out now, and you're credited in the release notes. Really appreciate the help.
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #82 [CLOSED] file menu option boxes don't work
+labels:  | author: sporksalot | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Opening a menu item options box from the file menu does seem to work for any of the ones i tried.
+i tried:
+Display>Grid
+Display>Toggle Show/Hide
+Key>Set Key
+Constrain>Parent
+
+thx-e
+--- comment by 5hyuns (2026-10-23) ---
+Thanks for the report. Reproduced: in the kit's Maya menus the option box (the square after the label) is part of the same menu button, so a plain click runs the command. The option window opens with **press and hold on the item, then pick "Option Box"** from the small row that appears. Blender can't tell where on a menu row you clicked, and a second button on the same row breaks Blender's menu layout. Planned for 0.4.0: open the option window from a hold (no drag) or a modifier click, and say so in the tooltip.
+--- comment by 5hyuns (2026-10-25) ---
+@sporksalot Follow-up: this is fixed in **0.4.1** (now on extensions.blender.org and in the [GitHub release](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.4.1)).
+
+In the Maya menus (Display, Key, Constrain, ...) a click on the option box (❒) now opens the options window, and a click on the label runs the command, like in Maya. Press-and-hold and Shift/Ctrl+click still work too.
+
+Thanks again for the report. If any option box still doesn't open for you, please reply here with the menu item.
+--- comment by sporksalot (2026-10-26) ---
+thanks. we'll check it out.
+i'm very excited about this project.   
+thx-e
+--- comment by 5hyuns (2026-10-27) ---
+Hi @sporksalot, thank you for taking the time to report this (and #81)! 🙏 Both helped shape the latest releases.
+
+**0.5.0** is out now and you're credited in the release notes as one of the testers. Thanks for helping out! 😊
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #83 [CLOSED] UI scale 1.5: Channel Box pane scrolls with about two rows of empty space above the Layer Editor
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in step 142 (lane UI) at --ui-scale 1.2 (effective 1.5) in the 1600x900 GUI test window, Maya layout, a new pCube1 selected (gui_step142_ui cb shot).
+
+The dock is short in widget units at 1.5, so ui/channel_box.cb_share caps the Channel Box part at CB_SHARE_MAX 0.62 and pane_room gives 9 lines: Translate X .. Scale Z show with the scroll arrows on the name line, Visibility / SHAPES / INPUTS scroll away, but about 1.5 U (two 0.8 U rows) stays empty between Scale Z and the Layer Editor splitter. The fixed-row estimate (PANE_TOP + menu bar + name line) seems larger than what is drawn at this scale.
+
+Expected: the scroll window fills its pane (11 lines here), like at 1.25 where all 13 lines show.
+
+Files: src/allset/ui/channel_box.py (cb_share, pane_room, PANE_TOP). Not caused by the step 142 dock strip (the strip keeps the root layout spacing; the numbers follow from pane_room).
+
+
+######## ISSUE #84 [CLOSED] Double click select edge loop error
+labels:  | author: kubilaykilinc | created: 2026-10-23 | closed: 2026-10-23
+--- body ---
+<img width="1510" height="1043" alt="Image" src="https://github.com/user-attachments/assets/366a00c6-5c04-465f-8d97-92801eea9b54" />
+--- comment by 5hyuns (2026-10-27) ---
+Hi @kubilaykilinc, thank you for reporting this! 🙏 It helped us get double-click loop selection closer to Maya.
+
+**0.5.0** is out now and you're credited in the release notes. Thanks for testing! 😊
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #85 [CLOSED] Narrow Maya dock truncates labels and values: Channel Box "Chann...", AE Scale "1." for 1.5 (1600 x 900, UI 1.25)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Seen in the retaken release screenshots (step 142 lane MEDIA, #41): `docs/screenshots/01_layout.png` – `07_*.png` (release_check, 1600 x 900 window, effective UI scale 1.25) after the narrow dock of #78.
+
+- Channel Box menu bar shows **"Chann..."** instead of Maya's "Channels" (Edit / Object / Show fit).
+- Attribute Editor Transform Attributes: Scale of pCube1 (1.5) reads **"1."** in two of the three fields; Translate / Rotate columns are ~50 px wide. AE header buttons read "Sele... / Fo... / Attrib...", node tabs "pC... pol... la...", "Pre..." (Presets), "Load Attr...".
+- In the 1920 x 1080 marketing shots the AE Translate field shows "62 c" (unit cut) and the node tabs "GE... Cyli... poly...".
+
+Maya 2022 at this width shows full numbers (its AE uses a float field that shrinks the font / drops decimals but never cuts digits). Expected: numbers never cut (fewer decimals or a wider field column), menu bar labels fit or the dock keeps the Channels label.
+
+Refs #78, #41
+
+
+######## ISSUE #86 [CLOSED] Create Joints from the shelf: Adjust Last Operation panel opens over the shelf icons and eats the next shelf click
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found while retaking the rigging clip (step 142 lane MEDIA, #41), Blender 4.5, Maya layout at 1920 x 1080 / UI 1.25.
+
+Steps: Rigging shelf > Create Joints, click 4 joints in the viewport, Enter. Blender opens the Adjust Last Operation (HUD) panel "Joint Tool" (Secondary Axis ...) in the **shelf strip** (the Image Editor area the operator was invoked from), at its top-left, over the shelf tab row and the first icons (Create Joints / Insert Joints / IK Handle ...). The next click on the IK Handle shelf icon hits the panel instead, so no IK handle is made (clip check: "Joint Tool made the skeleton (4 joints), IK handle None"). Picture: `tmp/marketing/clips/rigging/f0016.png` of that run.
+
+`allset.joint_tool` is `{'REGISTER', 'UNDO'}` (operators/joints.py:172). Maya shows no redo panel there (its tool settings live in Tool Settings). Expected: no HUD over the shelf — e.g. the HUD in the 3D View the joints were placed in, or no REGISTER for the window-level modal (step 134 note: REGISTER+UNDO opens the HUD), keeping the options in the Tool Settings window.
+
+Probably the same for other window-level tools started from the shelf / Status Line (IK Handle Tool, Create Polygon ...).
+
+Refs #41
+
+
+######## ISSUE #87 [CLOSED] Channel Box: RMB on a channel name shows only Blender's button menu (Maya Channels items like Key Selected missing)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found while retaking the channel_box_keys clip (step 142 lane MEDIA, #41), Blender 4.5, Maya layout, 1920 x 1080 / UI 1.25.
+
+Steps: select an object with keys (battery of the Security Bot scene), LMB on the Channel Box name **Rotate Z**, RMB on it. The menu that opens is Blender's button context menu titled "Rotate Z" (Insert Keyframe, Add Driver, Open Drivers Editor, Keying Set..., Copy Data Path...) — the Maya Channels items (Key Selected, Breakdown Selected, Mute / Unmute, Delete, Break Connections, Lock, Hide, Make Nonkeyable; `channel_box.RMB_ITEMS`, prepended by `draw_button_menu`) are not there. Picking the row where Key Selected used to be does nothing for the channel (clip check: "Key Selected keyed Rotate Z at 36 ([1])").
+
+Likely cause: the channel names are now the toggle property `allset_cb.<key>_sel` (seen with button_under_mouse: `allset_cb.rz_sel`), not the `allset.cb_select_channel` operator `is_cb_button` looks for (ui/channel_box.py:1252); the `button_pointer` fallback apparently doesn't match either. No GUI test covers this menu (no `tests/gui` file mentions cb_key_selected).
+
+Maya: RMB in the Channel Box = the Channels menu.
+
+Refs #41
+
+
+######## ISSUE #89 [CLOSED] Quad Draw leftovers: overlay colour options, Tab+MMB strip resize, Ctrl+Shift+RMB options menu
+labels: help wanted, maya-parity | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-30
+--- body ---
+Follow-up of #30. Quad Draw, Create Polygon and Append to Polygon are kit tools with Maya's clicks, modifier keys and Tool Settings now. Still greyed with a notice:
+- Tool Settings: Live Constraint Wireframe Overlay, Mesh Color, Mesh Alpha, Surface Offset (Draw overlay frame).
+- Tab+MMB drag in empty space (resize strips).
+- Ctrl+Shift+RMB options marking menu.
+- Rules marked [K] (not in Maya): which polygon Shift+click fills among nearby dots, Append's point plane, quad strip width.
+
+## Status
+
+Moved to 0.8.0 (2026-10-29). Sized as large (more than a day): the overlay colour options need a new draw pass for the Quad Draw live surface, the Tab+MMB strip resize and the Ctrl+Shift+RMB options menu are two new modal paths, and the remaining fill / point-plane / strip-width rules have to be worked out before they can be built. 0.7.0 is kept to the open bug reports and daily-workflow fixes.
+--- comment by Kevorama (2026-10-29) ---
+**Comment on #89** (Quad Draw leftovers)
+
+Hi! I saw the help wanted label on this one. I'm a long-time Maya user and teacher, so here's how the two Maya interactions behave, in case it helps pin them down.
+
+**Tab + MMB drag in empty space (strip size)**
+- Hold Tab, then MMB-drag anywhere off the mesh. Dragging right widens the strip and dragging left narrows it.
+- While dragging, Maya shows a preview strip.
+- The new width sticks for the next Tab+LMB strips and is the same value as the Tool Settings width.
+
+**Ctrl + Shift + RMB options marking menu**
+- Multi-cut Tool
+- Relax
+- Soften/Harden Edges
+- Clear Dots
+- Extend
+- Snap to Backfaces (Tickbox)
+- Reset Settings
+
+**Offer**
+Tab+MMB looks like the smallest piece. There's already a stub for it in `ALLSET_OT_quad_draw_tab.modal`, and it would only need to change `qd_strip_width` during the drag and show a preview. I'm happy to send a small PR with a test for just that part, if that's useful and doesn't clash with how you're planning the 0.8.0 work. As with #175, #205 and #223, I'd write it with an AI assistant (Claude Code) and test it by hand in Blender 5.2.
+--- comment by 5hyuns (2026-10-30) ---
+Thanks for describing how Maya behaves here, @Kevorama — it helped. The Quad Draw options are now Maya's Ctrl+Shift+RMB marking menu on `master`. The other items in this issue are still open.
+--- comment by 5hyuns (2026-10-30) ---
+Thanks again, @Kevorama, for describing how Maya's Tab + middle-drag works — it made the last piece easy to pin down. On `master` (next release):
+
+- **Tab + middle-drag in empty space** sets the quad strip width: dragging right widens the strip, dragging left narrows it, and a preview strip of the new width shows while you drag. The width stays for the next Tab + left-drag strips and is the same value as Quad Strip Width in Tool Settings; Esc puts the old width back.
+- The **Live Constraint options** (Wireframe Overlay, Mesh Color, Mesh Alpha, Surface Offset) work in Tool Settings, and the **Ctrl+Shift+RMB** options marking menu is in.
+
+Three smaller rules still follow the kit's own choice: which polygon Shift+click fills when several dots are close, which plane Append to Polygon puts free points on, and that the strip width counts screen pixels. If you know how Maya decides any of these, a description like the one above would help a lot.
+
+
+######## ISSUE #91 [CLOSED] Selection wire stays at the rest shape while a skinned / simulated mesh plays (green lead wire doesn't follow deformation)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A, live GUI session at UI scale 1.25).
+
+**Expected (Maya 2022)**
+The lead object's green wireframe (and the white wire of other selected objects) follows the deformed shape while the scene plays and after playback stops: a skinned cylinder bending at its middle joint shows the green wire on the bent mesh; an nCloth plane shows it where the cloth has fallen.
+
+**Actual**
+The kit wire stays at the rest shape. The shaded mesh bends / falls, the green wire stays straight / where the mesh was before the frame change, during playback and after stopping (frame 106).
+
+Screenshots (local, not tracked): `tmp/audit145a/wf2_125/shots/d06_skinned_playing_wire.png` (playing), `d07_skinned_stopped_wire.png` (stopped), `tmp/audit145a/wf125/shots/f02_ncloth_frame30.png` (nCloth: green line and shaded plane at different heights).
+
+**Repro**
+1. Maya mode, Maya layout. Skeleton > Create Joints: three clicks in the front view, Enter.
+2. Create a Polygon Cylinder over the chain, select skeleton + cylinder, Skin > Bind Skin.
+3. Key joint2 rotate X = 0 at frame 1 and 45 deg at frame 10.
+4. Select the cylinder, play (Alt+V) and stop.
+
+**Suspected cause**
+`src/allset/ui/selection_wire.py:207-219`: the cached edge batch per object is only dropped from `depsgraph_update_post` (`is_updated_geometry`); a frame change (playback, `frame_set`, scrubbing) evaluates the depsgraph without that handler, so the batch keeps the first evaluated shape. Needs a `frame_change_post` drop for objects whose evaluated geometry depends on time (armature / cloth / particles / lattice / shape-key animation), or a cheap per-frame check. `ui/component_colors.py` may have the same issue in edit mode.
+
+**Severity**
+4 (wrong feedback on every animated deforming object), frequency 3 (any skinned or simulated playback).
+
+
+######## ISSUE #94 [CLOSED] Bind Skin on a non-uniformly scaled mesh leaves a joint without influence (joint2 missing)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A). Verdict: plausible (seen once; the same chain with a frozen / uniform-scale cylinder got all three joints).
+
+**Expected (Maya 2022)**
+Skin > Bind Skin on a cylinder that was scaled in the Channel Box (Scale Y 8, non-uniform) binds to every joint of the chain: joint1, joint2, joint3 are all influences with weights, and Paint Skin Weights lists all three.
+
+**Actual**
+After Bind Skin the cylinder had vertex groups only for `joint1` and `joint3`; `joint2` is missing from the influences (Paint Skin Weights list shows joint1, joint3). Blender's status bar shows "Active object has non-uniform scale". With the same chain and a cylinder whose scale was frozen first, the groups were joint1 / joint2 / joint3 (42 / 39 / 33 vertices).
+
+Evidence: `tmp/audit145a/wf125/session.log` (`bind [('ARMATURE', 'skeleton1')] groups ['joint1', 'joint3']`), `tmp/audit145a/wf125/shots/d05_paint_skin_weights.png`; uniform case `tmp/audit145a/wf2_125/session.log` (`bind uniform: groups ['joint1', 'joint2', 'joint3']`).
+
+**Repro**
+1. Front view, Skeleton > Create Joints: three clicks top to bottom, Enter.
+2. Create > Polygon Primitives > Cylinder, in the Channel Box Scale X/Z 0.5, Scale Y ~8 so it covers the chain.
+3. Select skeleton then cylinder, Skin > Bind Skin, then Skin > Paint Skin Weights: joint2 is not in the list.
+
+**Suspected cause**
+`src/allset/operators/skin.py:341` binds with `object.parent_set(type='ARMATURE_AUTO')` (bone heat), which works on the object-scaled mesh; with non-uniform object scale the heat solve can leave a bone without weights and Blender drops / never creates its group. Maya's default bind (closest distance) doesn't care about the transform. Bind in world space (temporarily apply the scale, or compute weights on world positions) and always create a group for every bound joint.
+
+**Severity**
+4 (a joint silently doesn't deform the mesh), frequency 2 (scaled proxy meshes are common when skinning).
+
+
+######## ISSUE #95 [CLOSED] Deform > Lattice: ffd1Lattice Scale shows 0.02 in the cm scene (Maya 2)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A).
+
+**Expected (Maya 2022)**
+Create a Polygon Sphere (radius 1), Deform > Lattice: `ffd1Lattice` is selected and the Channel Box shows Scale X / Y / Z = 2 / 2 / 2 (the lattice fits the 2-unit bounding box), S / T / U Divisions 2 / 5 / 2.
+
+**Actual**
+The Channel Box shows `ffd1Lattice` Scale X / Y / Z = 0.02 / 0.02 / 0.02 in the Maya Workflow Kit (cm) scene. The value is the bounding box size in metres; scale has no unit, so the display can't convert it and a Maya user reads a lattice 100x too small. The lattice is also drawn in Blender's orange selection colour, not Maya's lead green.
+
+Evidence: `tmp/audit145a/wf125/shots/e01_lattice.png`, `tmp/audit145a/wf2_125/shots/e02_lattice_framed.png`, log `lattice (0.0199, 0.0199, 0.0199) 2 2 5`.
+
+**Repro**
+1. Maya layout (cm). Create > Polygon Primitives > Sphere.
+2. Deform > Lattice. Look at the Channel Box Scale rows.
+
+**Suspected cause**
+`src/allset/operators/deformers.py:334` `lob.scale = size` with `size` in Blender units. Maya's numbers come from a lattice whose points span the unit cube in Maya units; in the cm template the lattice data (or its points) should carry the `maya_unit()` factor so the object scale reads like Maya (2), or the Channel Box should show the Maya value for kit lattices.
+
+**Severity**
+3 (wrong numbers when the user types a lattice size), frequency 2.
+
+
+######## ISSUE #96 [CLOSED] Graph Editor: visibility listed as 'Hide Viewport', all attribute rows highlighted, translate curves drawn in metres
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A). Follow-up of #66 (closed: value numbers).
+
+**Expected (Maya 2022)**
+Key a cube with S at frame 1 and frame 24 (Translate X 0 -> 5), open Windows > Animation Editors > Graph Editor: the outliner lists pCube1 > Translate X/Y/Z, Rotate X/Y/Z, Scale X/Y/Z, **Visibility**; only the pCube1 row is highlighted; Frame All shows the Translate X curve rising from 0 to 5 next to the Scale curves at 1.
+
+**Actual**
+- The visibility channel is listed as **"Hide Viewport"** (Blender property name).
+- Every attribute row is highlighted with the selection blue, the red / green / blue attribute names sit on the blue band and are hard to read.
+- Curves are drawn in Blender units: Translate X goes 0 -> 0.05 (metres) while Scale stays at 1.0, so the translate curve is a nearly flat line at the bottom of the view (Maya: a 0 -> 5 ramp, five times higher than the scale curves). The kit's Maya-unit labels (#66) only replace the axis numbers while the mouse is over the editor; the curve shapes stay in metres.
+
+
+**Repro**
+1. Create a cube, frame 1: S. Frame 24: Translate X = 5, S.
+2. Windows > Animation Editors > Graph Editor, F (frame all).
+
+**Suspected cause**
+`src/allset/ui/editor_chrome.py:459` `MAYA_ATTR` has no `hide_viewport` -> "Visibility" (attr_label falls back to the title-cased property). Row highlight: `editor_chrome.py` draws `SELECT` for every selected channel (Blender selects all channels of a selected object). Curve height: Blender draws location F-curves in BU; a Maya-unit view would need a per-curve display scale (normalised view is not the same thing).
+
+**Severity**
+3 (curve editing in the wrong scale), frequency 3 (every Graph Editor use with translate keys).
+
+
+######## ISSUE #97 [CLOSED] Channel Box INPUTS shows 'Armature' after Bind Skin (Maya skinCluster1)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A).
+
+**Expected (Maya 2022)**
+After Skin > Bind Skin the Channel Box of the bound mesh shows under INPUTS `skinCluster1` (with its Envelope etc. when expanded), like other kit deformers (`nCloth1`, `nParticle1`, `ffd1`).
+
+**Actual**
+INPUTS shows **"Armature"** (the Blender modifier name) with Blender's modifier viewport toggle icon next to it.
+
+Evidence: `tmp/audit145a/wf125/shots/d04_bind_skin.png`, `tmp/audit145a/wf2_125/shots/d06_skinned_playing_wire.png`.
+
+**Repro**
+1. Create joints, create a cylinder, Skin > Bind Skin.
+2. Select the cylinder: Channel Box INPUTS = "Armature".
+
+**Suspected cause**
+`src/allset/operators/skin.py:341` (`object.parent_set(type='ARMATURE_AUTO')`) leaves the modifier named "Armature"; the kit renames other deformer modifiers to their Maya node names (`attribute_editor.MODIFIER_NODES` gives `<type><n>` for AE tabs) but the Channel Box INPUTS row uses the modifier name. Rename the modifier to `skinCluster<N>` at bind time (and map its rows to Maya skinCluster attributes).
+
+**Severity**
+2, frequency 2 (every skinned mesh).
+
+
+######## ISSUE #98 [CLOSED] Blender tooltip 'Move selected items' on the Move manipulator
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A); first noted in audit 8 but never filed.
+
+**Expected (Maya 2022)**
+Resting the mouse on the Move manipulator shows nothing (Maya has no tooltips on manipulators); the Help Line already explains the tool.
+
+**Actual**
+Blender's gizmo tooltip appears next to the handle: "Move selected items" (and on Blender's build "Shortcut: drag-Left Mouse"). It pops up every time the mouse pauses on the manipulator while working.
+
+
+**Repro**
+1. Create a cube, W.
+2. Hold the mouse still over an arrow of the manipulator for ~1 s.
+
+**Suspected cause**
+The kit Move / Scale manipulator (`src/allset/ui/manipulator.py:499-513`, `gz.target_set_operator(...)`) uses gizmos whose target operator is `transform.translate`; Blender shows the operator description as a gizmo tooltip. Gizmo tooltips can be suppressed per gizmo (no operator description / `use_tooltip = False` on the gizmo if available in 4.5, else an empty description operator wrapper).
+
+**Severity**
+2, frequency 3 (constant while moving objects).
+
+
+######## ISSUE #100 [CLOSED] Blender report texts in the status bar (keying set, 'Blender has no effector', non-uniform scale, Anim Player)
+labels: bug, found-by-audit | author: 5hyuns | created: 2026-10-23 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, lane A).
+
+**Expected (Maya 2022)**
+The Help Line row shows Maya's tool help; command results go to the Command Line result field in Maya wording (or nothing). Blender internals ("keying set", "non-uniform scale", "Blender has ...") don't appear.
+
+**Actual**
+Blender report texts show in the status bar next to the Help Line, truncated in the middle:
+- Shift+W: "Successfully added 3... keying set 'Location'" (`tmp/audit145a/s100/shots/k06_keys_timeslider.png`)
+- Create IK Handle: "Created ikHandle1. Blender has n...e bone that ends at the end joint." (`tmp/audit145a/wf125/shots/d03_ik_handle.png`)
+- Paint Skin Weights: "Active object has non-uniform scale" (`d05_paint_skin_weights.png`)
+- Insert: "Pivot e..." (`tmp/audit145a/s100/shots/k05_lights_7.png`); playback: "Anim Player" job item (`tmp/audit145a/wf2_125/shots/d06_skinned_playing_wire.png`).
+The Help Line itself sometimes lags one tool behind (after W it still read "Select Tool: click or drag to select..." in `s100/shots/b02_cube_selected_move.png`).
+
+**Repro**
+Create a cube, Shift+W; or Skeleton > Create IK Handle on a 3-joint chain.
+
+**Suspected cause**
+`self.report({'INFO'}, ...)` texts from kit operators (`src/allset/operators/skin.py:23` `EFFECTOR_NOTE` in the IK handle report) and Blender operators run by kit keys (`anim.keyframe_insert` with a keying set for Shift+W) land in Blender's status bar report area, which the kit's status bar layout keeps. Maya-worded reports (or none) for kit operators; for Blender operators run by Maya keys, run them so they don't report (or reword).
+
+**Severity**
+2, frequency 3.
+
+
+######## ISSUE #101 [CLOSED] Render and display basics: default light, render option windows, Test Resolution / Batch Render, Grid Options
+labels: bug, maya-parity, found-by-audit | author: 5hyuns | created: 2026-10-24 | closed: 2026-10-24
+--- body ---
+Found in audit 9 (step 145, score 9). Tracked as step 152.
+
+**Expected (Maya 2022)**
+- A new scene with no lights renders lit: Maya renders with its default light while the scene has no light (Render Settings > Common > Render Options > Enable Default Light, on by factory).
+- Render > Render Current Frame ❒ / Render Sequence ❒ open Maya's option windows.
+- Render > Test Resolution and Batch Render work (test resolution = render size percentage, batch render = a background render process).
+- Display > Grid ❒ opens Maya's Grid Options (length and width, grid lines every, subdivisions, colours) and the viewport grid follows them.
+
+**Actual**
+- A cube in a fresh Maya Workflow Kit scene renders dark (no light, Blender world only).
+- The Render Current Frame / Render Sequence option boxes have no settings.
+- Test Resolution / Batch Render are greyed.
+- The kit grid (`ui/maya_grid.py`) is fixed at ±12 units, Display > Grid ❒ has no options.
+
+**Severity**
+3 (first render of every new scene looks broken), frequency 3.
+
+
+######## ISSUE #102 [CLOSED] Channel Box and Time Slider look
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-25
+--- body ---
+Planned work (roadmap). Found in the kit's own audit, not a user report.
+
+Top visual differences of lane B: Maya's Channel Box has row backgrounds, bold section headers (SHAPES / INPUTS / OUTPUTS) and the three CB/LE icons, the kit draws flat rows (src/allset/ui/channel_box.py Lines); Maya's Time Slider current frame is a grey cell with a vertical line, the kit still shows Blender's blue frame bubble (C overlay, no RNA switch: try confining it, else document). Use Maya's colours / crop_time_slider.png. Verify: tools/look_compare.py at ALLSET_GUI_UI_SCALE=0.8 with new kit-drawn samples for CB row background, header and current-frame cell (dE00 < 5), GUI -k step135,step186, screenshots.
+
+Target: next release. This issue closes when the work is merged (`Fixes #N`).
+--- comment by 5hyuns (2026-10-25) ---
+Done in step 195 (commit 586eda2): the dock areas are lifted to Maya's grey #444444 (Channel Box background ΔE00 6.5 -> 0.0), the SHAPES row is a field like Maya's bar, the Time Slider's current-time block matches Maya (#525252). Blender's own blue frame box can't be hidden (C overlay, theme colour) — documented.
+
+
+######## ISSUE #103 [CLOSED] Maya option windows for primitives and character sets
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Planned work (roadmap). Found in the kit's own audit, not a user report.
+
+Lane A NB3 + lane B #3: option boxes of the 7 new polygon primitives (Pipe, Helix, Gear, Soccer Ball, Super Ellipse, Spherical Harmonics, Ultra Shape), the other polygon / NURBS primitives without a window, and Create Character Set open Blender's Adjust Last Operation (kind redo) where Maya opens an option window; Curves Cut / Detach / Smooth / Reverse / Straighten, Arc tools, Merge UVs, Contour Stretch, Preferred Angle, Add Influence are 'generic'. Read Maya's window fields and factory defaults and add Window specs in src/allset/operators/option_windows_*.py. Verify: tests/test_step140_option_count (python tools/menu_count.py --options) window paths 120 -> >= 135, redo / generic down, headless new spec tests (defaults equal Maya), GUI shot of two windows.
+
+Target: next release. This issue closes when the work is merged (`Fixes #N`).
+
+
+######## ISSUE #104 [CLOSED] Small Maya polish batch
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Planned work (roadmap). Found in the kit's own audit, not a user report.
+
+Step 192 dogfood + blindspots, each small: (1) in-view message and the In-View Editor box draw over the hotbox (tmp/dogfood/shots/07_hotbox.png; Maya's hotbox covers them) -> hide both while the hotbox / a marking menu is up; (2) the Command Line result field keeps 'Undo: Group' through later P / Shift+P / F8 / Delete / Ctrl+E (step 182 G4 still present) -> every kit command result replaces it; (3) Attribute Editor tabs / menu labels cut ('pCu...', 'Sele...', 'Fo...', 'Pre...', 11_attribute_editor.png) -> Maya dock width for the AE tab or shorter Maya-style tab text; (4) Mesh > Cleanup... draws a submenu arrow next to its option box (b03_mesh_menu.png; Maya: leaf with box only); (5) stale 'Blender has no character sets' notices src/allset/ui/notices.py:48-49, 336-340, 848-850 and greyed Windows > Relationship Editors > Character Sets, Graph / Dope Show > Characters -> connect to operators/character_sets.py; (6) panel Show > NURBS CVs / NURBS Hulls greyed though NURBS surfaces exist -> overlay toggles (ui/panel_menu_data.py). Verify: menu_count / menu_consistency, rg 'no character sets' src = 0, GUI -k step52,step72,step99 shots, python tools/dogfood.py.
+
+Target: next release. This issue closes when the work is merged (`Fixes #N`).
+
+
+######## ISSUE #105 [CLOSED] Graph Editor depth 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Planned work (roadmap). Found in the kit's own audit, not a user report.
+
+Graph Editor is 154 / 229 working (four audits); greyed: Edit > Transformation Tools > Retime Tool, Buffer Curve Snapshot / Swap Buffer Curve, Weighted Tangents / Free Tangent Weight, Pin Channel. Also: a Graph Editor shown in a main pane keeps Blender's sidebar (Active F-Curve, 'RNA Array Index', tmp/dogfood/audit192_session/shots/b04_graph_editor.png) -> hide it in kit Graph Editors like Maya (no such sidebar). Check Retime Tool and weighted tangent handle lengths in Maya first, implement in operators/graph_keys.py / graph_key_menu.py. Verify: Maya key values within 1e-4, Graph Editor >= 165 / 229, GUI -k step92,step150,step157.
+
+Target: next release. This issue closes when the work is merged (`Fixes #N`).
+
+
+######## ISSUE #106 [CLOSED] Skin and Constrain tools 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Planned work (roadmap). Found in the kit's own audit, not a user report.
+
+Skin 19 / 28 and Constrain 11 / 20 working. Add Move Weights to Influences, Bake Deformation to Skin Weights, Enable / Disable Weight Post Normalization, Constrain > Normal / Tangent, Remove Target, Set Rest Position. Verify: Maya comparison within 1e-5 per command, Skin >= 24 / 28, Constrain >= 16 / 20 in tools/menu_count.py, headless tests per command, full headless.
+
+Target: next release. This issue closes when the work is merged (`Fixes #N`).
+
+
+######## ISSUE #108 [OPEN] Maya menu coverage and roadmap
+labels: documentation, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 
+--- body ---
+Where Maya Workflow Kit stands on the five Maya workflows it is built for: rigging, skinning, deformers and animation, all the way to a game engine. Each chain is followed end to end in the kit and checked step by step: positions, weights, keys and FBX contents. The Maya menu percentage is no longer the goal. What counts is whether a Maya user gets through the whole chain.
+
+**Last update:** 0.6.0 release check (Oct 28, 2026) — kit sessions for all five chains re-run on the 0.6.0 build.
+
+| Chain | Steps OK / awkward / broken | Goes end to end with Maya hands? | Notes |
+|---|---|---|---|
+| 1. NURBS curve → control → offset → constraint → Set Driven Key → keys | 13 / 0 / 0 | **Yes** | Driven keys on a transform channel can rarely show a stale value (#186) |
+| 2. Curve rigs: Spline IK, CV clusters, motion path, flow path, wire, loft, pins | 10 / 0 / 0 | **Yes** | Only the loft polygon count differs |
+| 3. Joints → orient / mirror → IK → IK/FK → bind → paint weights → mirror / copy → bake → FBX → re-import | 18 / 0 / 0 | **Yes** | IK RP on 3+ bone chains bends the middle joints a little differently (#181) |
+| 4. Blend shapes → in-betweens / combinations → driven keys → correctives → deformer order → FBX | 8 / 0 / 0 | **Yes** | Pose Space Deformation blends overlapping poses linearly |
+| 5. Received rig (Maya FBX, Rigify) → keys → Graph Editor → layers → trails → Playblast → bake → clips → FBX | 11 / 0 / 1 | **Yes** | Importing Maya's skinned FBX: joints exact, mesh up to 0.03 cm off (same in 0.5.0, #189) |
+
+Every step that passed matches Maya. The first-hour modeling chain (cylinder → extrude → bevel → UV → joints → IK → skin → keys → FBX) goes through too.
+
+**0.6.0 — release QA found these, fixed in 0.6.0:**
+- [x] #149 Bevel vertex order like Maya
+- [x] #150 UV Automatic layout and history like Maya
+- [x] #151 Auto tangents with Maya 2026's ease
+- [x] #152 Maya warnings instead of silence or Python errors on wrong selections
+- [x] #153 Step Snap per tool (Move / Rotate / Scale keep their own Relative / Absolute)
+- [x] #154 Game Exporter as a window that stays open
+- [x] #155 Polish from the 0.6.0 fresh-eye session
+- [ ] #147 Release prep 0.6.0
+
+Done for 0.6.0: #140 #141 #142 #143 #144 #145 #146 #148 #124.
+
+**Next (0.7.0):** #179 #180 #181 #182 #184 #185 #186 #187 #189.
+
+Not planned for now: #89 Quad Draw leftovers, #123 FX and Render menu places, #127 Maya 2027 Skin Tools.
+
+Missing something you use every day in Maya? Open an issue with the menu path or the step that blocks you. User reports are handled before the audit list.
+--- comment by 5hyuns (2026-10-30) ---
+Update for the next release (0.8.0), all on `master`:
+- Fixed / added from user reports: Time Slider middle-mouse drag and Panels > Tear Off (#255), Render Sequence for all renderable cameras + Skip existing frames (#252), project autosave (#254), live Sweep Mesh node (#238), Alt+LMB tumble with Emulate 3 Button Mouse on Windows (#242), Hypergraph: Hierarchy window (#232), Japanese and Simplified Chinese translations (#197).
+- Roadmap items: Quad Draw strip width preview (#89, done), Graph Editor key tools / value lines / drags (#211, done), Bevel n-gon caps / non-planar faces / vertex and face order (#213, corners of three bevelled edges still open), 75 more FX / Rendering / Hypershade items on Blender systems (#123, continuing), a first Skin Tools layer stack (#127).
+--- comment by 5hyuns (2026-11-02) ---
+0.10.0 is out. New since 0.9.0: rename from the Channel Box and numpad keys like a Maya keyboard (#283), Auto Key
+and Time Slider ticks on points (#272), blendShape weights in layers, character sets and Set Driven Key (#271),
+saved workspaces, an IPR render window and a clearer Graph Editor (#277), a full UV Toolkit with UV edge / face
+selection and pre-selection (#264), Bevel closer to Maya (#213), Transform Constraint from the Move handles and
+Along Normals (#280 #262), Booleans with three or more objects (#284) and room for other add-ons' menus (#221).
+Main Maya menus: 1,015 of 1,895 items run a command; the others are greyed with a note on what to use instead.
+The five workflow chains in the table were last checked in 0.6.0.
+--- comment by 5hyuns (2026-11-07) ---
+0.13.0 is out. New since 0.12.0, all from your reports: Maya 2027's Smart Bevel as an editable node (#303), the
+Universal Manipulator on mesh components (#318), modular Graph Editor / Dope Sheet / UV Editor windows with Tear
+Off and docking, and HumanIK leading to Rigify (#319), an interactive Connect Tool and Outliner / naming / selection
+fixes (#322), Transform Component, Extrude along a curve, edge extrusion, Insert Knot, UDIM grid and Light Linking
+(#321), Booleans with construction history (#324), the camera list and Alt+LMB+MMB dolly (#325), constraint weights
+as Channel Box channels (#329), joint display and size settings (#320, #328), selection highlight in Rendered shading
+(#330) and the Channel Box, bevel, marking menu, Repeat Last and window fixes (#316, #331, #332, #333, #334).
+
+Roadmap items: the bridge keymap (#226) is waiting for its contributor's pull request; the remaining Bevel corner
+cases (#213) and the FX / Rendering menu families (#123) stay open for a later version. The five workflow chains
+still go end to end.
+--- comment by 5hyuns (2026-11-21) ---
+Update for 0.20.1:
+
+New Maya menu items that now run:
+- Visualize > Create Turntable: a copy of the view's camera turns once around the selected objects, on a group
+  pivoted at their centre, and the view looks through it. The option box sets the number of frames and the direction.
+- Select > Components > Control Vertex for NURBS curves and surfaces, Select > Surface Border and Select > CV
+  Selection Boundary.
+- Shape Editor > Shapes > Rebuild Target: a mesh of the selected target, placed where the base is.
+- Edit > Delete All by Type > Sounds, and Windows > Home (Blender's start screen).
+
+Main Maya menus: 1,076 of 1,911 items run a command; every other one is greyed with a note on what to use instead.
+
+Still open on the roadmap: Shape Editor Merge Targets and Blend Shape Swap, Display > Transform Display (rotate /
+scale pivots, selection handles) and Component IDs, Visualize > Create Animated Sweep, Edit Mesh > Project Curve on
+Mesh, Trax clip Cut / Copy / Paste, plus the remaining Bevel corner cases (#213) and the FX / Rendering families
+(#123). Most of the other greyed items are systems Blender doesn't have (XGen, Paint Effects, Muscle, NURBS surface
+trimming and fillets, Bifrost).
+
+Missing something you use every day in Maya? Open an issue with the menu path; user reports go first.
+
+
+######## ISSUE #109 [CLOSED] Audit 15 fix batch
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Delete History and cleanup fixes, Time Slider current frame at 125 % UI, Channel Box and Outliner header details.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #110 [CLOSED] Graph Editor depth 3
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Pin channels, Load / Add Selected, Show > Attributes filters and the remaining Graph Editor / Dope Sheet menu items.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #111 [CLOSED] Animation layers 4
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Extract, copy and delete-empty layers, Zero / Full weight keys and selecting several layers at once.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #112 [CLOSED] Deform 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+More Maya deformers: Tension, Jiggle, Morph, Shrink Wrap options, UV Pin and Proximity Pin.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #113 [CLOSED] UV Editor depth 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Auto Seams, Create Shell (Grid), Split, Cycle UVs, UV statistics and other UV Editor items still greyed.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #114 [CLOSED] Curves 3
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Daily Curves menu items: Lock Length, Bend, Curl, Scale Curvature, Align, Edit Curve Tool, Duplicate Surface Curves.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #115 [CLOSED] maya.cmds look-alike 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+More maya.cmds commands for user scripts: parent, group, duplicate, setKeyframe, playbackOptions, spaceLocator, file.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #116 [CLOSED] Reference Editor
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Maya's Reference Editor window: list references, Reload, Unload, Replace, Import Objects from Reference.
+
+Found in an internal audit (audit 15, Oct 25 2026). Planned for the next release.
+
+
+######## ISSUE #117 [CLOSED] Audit 16 fix batch
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Small fixes found in an internal audit (audit 16, Oct 26 2026):
+
+- Windows > Relationship Editors > Light Linking opens the kit's light linking editor instead of the Properties tab.
+- New sets, display layers, animation layers, character sets and bookmarks are numbered like Maya (one past the highest), and pasted objects get Maya's `pasted__` prefix instead of `.001`.
+- The kit Outliner lists the cameras (persp, top, front, side) first, like Maya.
+- The Attribute Editor shows its node tabs as one row of tabs (like Maya), and the dock widens so its buttons fit.
+- The Curves and nHair Bend / Curl / Scale Curvature option boxes open the same Maya window.
+
+
+######## ISSUE #118 [CLOSED] Blender 5.x test pass 3
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Run the whole test suite on Blender 5.0, 5.1 and 5.2 again after this release's new features (Graph Editor, animation layers, Deform, UV Editor, Curves, maya.cmds, Reference Editor) and fix what differs, so the kit keeps working on Blender 5.x.
+
+
+######## ISSUE #119 [CLOSED] Component, Shape and Connection Editors
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Maya's Component Editor, Shape Editor and Connection Editor: today these Windows menu items only open plain Blender editors. Add Maya-style windows: a Component Editor table (vertex positions and skin weights per joint, editable), a Shape Editor (blend shape targets with weights, add / edit target) and a Connection Editor (two node lists, connect matching attributes as drivers).
+
+
+######## ISSUE #120 [CLOSED] Render parity 2
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+Rendering closer to Maya's defaults: the default lambert1 looks as bright as in Maya, Maya's Ambient and Volume lights are available, and Maya's default light also lights Blender's own F12 render.
+
+
+######## ISSUE #121 [CLOSED] Maya Preferences window and Hotkey Editor
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+A Maya-style Preferences window (Windows > Settings/Preferences > Preferences) for the kit's own settings grouped like Maya's categories (Interface, Display, Animation, Selection, Undo ...), and a Hotkey Editor that lists the Maya hotkeys the kit binds and lets you change them.
+
+
+######## ISSUE #122 [CLOSED] maya.cmds look-alike 3
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-26
+--- body ---
+More maya.cmds commands for user scripts (makeIdentity, parentConstraint / pointConstraint / orientConstraint / scaleConstraint, joint, connectAttr / disconnectAttr, nodeType / objectType, attributeQuery, currentUnit, sets, shadingNode, polyExtrudeFacet) and the Script Editor History menu.
+
+
+######## ISSUE #123 [OPEN] FX and Render: Maya menu places, Blender engines
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 
+--- body ---
+Planned work (roadmap). Maya FX / Rendering menu items a Maya user looks for open Blender's own systems (Cloth, Collision, Rigid Body, Force Fields, particles / Geometry Nodes, Mantaflow, Bake / Cache, Cycles / EEVEE render settings, Shader Editor) from the Maya menu position, with a tooltip saying what the Blender feature is. Blender's own engines are kept instead of re-implementing Maya's (nCloth, nCache, NURBS surfaces). A Maya-to-Blender concept table goes into the docs.
+
+## Status
+
+Moved to 0.8.0 (2026-10-29). Sized as large (more than a day): the FX and Rendering menu sets still have about 280 greyed items (FX 242, Rendering 39) plus 132 in the Hypershade menus; each family (nCloth, nHair, nConstraint, nCache, Fields, Fluids / Bifrost, particles, render settings) needs its Blender counterpart wired from the Maya menu place, a tooltip in Maya terms, and the concept table in the docs. 0.7.0 is kept to the open bug reports and daily-workflow fixes.
+--- comment by 5hyuns (2026-10-30) ---
+Progress on `master`: 75 more Maya FX / Rendering / Hypershade menu items now run Blender's own systems from the Maya menu position, each with a tooltip naming the Blender feature it uses (greyed: FX 242 → 204, Rendering 39 → 25, Hypershade 132 → 109).
+- nParticles: Fill Object, Instancer, Create Options. Fluids: Emitter, Edit Fluid Resolution.
+- nCloth: Rest Shape, Paint Vertex Properties on the cloth's vertex groups.
+- nConstraint: Transform Constraint (pin group + hook empty), Disable Collision, membership commands, Remove.
+- nCache: Particle Disk Cache, Transfer Cache To Input Mesh. Fields/Solvers: Initial State, Volume Curve / Curve Flow (Curve Guide), Set Active / Passive Key, Break Rigid Body Connections, Create Rigid Body Solver.
+- Rendering: Toon fill shaders (EEVEE Shader to RGB), Camera Background Color (World), Transfer Maps (Cycles Bake), Stereo > Create.
+- Hypershade: volume, hair, USD Preview and Shading Map materials, plus more utility and texture nodes.
+
+`docs/fx_render_concepts.md` has the Maya → Blender concept table. Still greyed, with notices: nCloth texture maps, nHair follicle systems, most nConstraint types, pond / boat / wake fluids, Fireworks / Lightning / Shatter, toon line maps, PSD networks and Maya-only Hypershade utilities.
+
+
+######## ISSUE #124 [CLOSED] First hour as a Maya user
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-25 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Follow the first hour of a Maya user who just installed the kit, side by side with Maya 2022: install, model a prop, UVs, a small rig with IK and skin, a bounce animation, one render and FBX export. Every step is logged as blocked / awkward / OK and the top problems are fixed.
+
+
+######## ISSUE #126 [CLOSED] Paint Skin Weights: rest of Maya Tool Settings parity (influence menu, Flood opacity, numeric display)
+labels:  | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Follow-up of PR #125 (Paint Skin Weights workspace). Done on branch `merge-pr125` for 0.5.0: Tool Settings sections renamed / reordered to Maya 2024+ (Skin Clusters / Influences / Brush / Visualization / Stroke / Stylus Pressure / Display), Channel Box stays the Channel Box in weight paint mode.
+
+Left:
+
+- [ ] Influence list RMB menu with Maya's items and labels: Lock Selected / Unlock Selected / Lock Unselected / Unlock Unselected / Select Verts / Add Affected Verts / Remove Affected Verts; sort Alphabetically / By Hierarchy (default) / Flat (`:788-793`). The kit menu has Lock / Unlock all, Invert (keep as extras).
+- [ ] Check whether Maya's Flood multiplies by Opacity and match `operators/weight_paint.flood`.
+- [ ] Maya 2024+ Visualization: numeric weight display ("Show Numbers") — no Blender counterpart; decide notice vs. kit-drawn numbers.
+- [ ] Maya 2024+ several skinClusters on one mesh (Skin Clusters list) — the kit maps one Armature modifier.
+- [ ] Brush section is long: consider Maya's Profile row (brush shape buttons) instead of Blender's falloff panel.
+
+
+######## ISSUE #127 [CLOSED] Future: Maya 2027 Skin Tools (ngSkinTools-based weight layers)
+labels: help wanted | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-31
+--- body ---
+Maya 2027 added **Skin Tools** (ngSkinTools-based, its own window): Layers, Influences (mask), Paint / Set Weights / Effect / Mirror tabs; on a mesh with initialised layers Skin > Paint Skin Weights opens Skin Tools. Sources: [Skin Tools quickstart 2027](https://help.autodesk.com/cloudhelp/2027/ENU/Maya-CharacterAnimation/files/GUID-2ABD18C8-8CCF-44B9-99E0-EDEE4A56A3E6.htm), [2027 What's New skin](https://help.autodesk.com/cloudhelp/2027/ENU/Maya-WhatsNew/files/GUID-46722737-9D1C-41BA-85D0-83F7F3D13682.htm); summary in `PR125_MAYA_LATER.md` 6.
+
+Future work, not planned for 0.5.0: decide whether the kit offers a Skin Tools look-alike (layer stack on top of vertex groups) for Maya 2027 users. The Channel Box is not involved in any version.
+--- comment by 5hyuns (2026-10-30) ---
+A first Skin Tools look-alike is on `master`. Select a skinned mesh, open Paint Skin Weights' Tool Settings and click **Skin Tools (layers)** in Skin Clusters, then **Initialize Skin Layers**: the current weights become the base layer. Layers can be added, duplicated, deleted, reordered, renamed, switched off and faded, and each has its own weights and a **Mask** that sets where it covers the layers below; the skin's weights are always the result of the whole stack. Pick a joint (or the Mask) under Influences and click **Paint** to weight paint that layer (Ctrl+click on a joint switches joints). **Set Weights** (Replace / Add / Scale / Smooth) works on the selected vertices, **Mirror** copies one side of the layer onto the other (joints paired by label, then by place), and **Assign from Closest Joint** gives a new layer starting weights. Layers are saved with the file and every edit is one undo step. Once a mesh has layers, Skin > Paint Skin Weights opens Skin Tools.
+Not yet: the Effect tab, Interactive Mirror while painting, the newer Skin menu items and Bind Skin's Initialize option, several skin clusters per mesh. Feedback from users of Maya's Skin Tools on how the layers feel is very welcome.
+--- comment by 5hyuns (2026-10-31) ---
+Skin Tools weight layers are in [0.8.0](https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.8.0): Paint Skin Weights' Tool Settings > Skin Clusters > **Skin Tools (layers)** > Initialize Skin Layers, then layers with their own weights and masks, Paint / Set Weights / Mirror. Closing this one; please open a new issue for anything in Skin Tools that works differently from Maya.
+
+
+######## ISSUE #128 [CLOSED] Anim chain fixes 1: Bake, joints, pick walk
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Small links in the rigging/animation chain, in Maya 2026.
+- Bake Simulation: turning off "Keep unbaked keys" must not delete constraints (Maya keeps them; Disable implicit control only disconnects).
+- Joint Tool: after Enter/Q/W/E/R select the new chain's root (or the branch parent) and switch to the Select tool; hit radius = the drawn joint sphere, not 10 px.
+- Picking a skeleton from the Outliner / select-all shows the root joint's channels in the Channel Box.
+- Pick walk: follow controller tags first; without tags skip hidden bone collections (e.g. Rigify MCH/ORG).
+
+
+######## ISSUE #129 [CLOSED] Anim chain fixes 2: paint shortcuts, Spline IK, curve clusters, deformer order
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+- Paint Skin Weights: Alt+F floods with the Maya 2026 rule (opacity multiplied, selected vertices only, locks kept), influence list right-click menu with Maya's 7 items, Ctrl+Alt+C/V copy/paste vertex weights, Ctrl+. / Ctrl+, next/previous influence.
+- IK Spline Handle can use an existing curve (Auto Create Curve off).
+- Clusters on curve CVs actually deform the curve (Blender Hook).
+- Set Blend Shape Target Weight Keys.
+- Deformation order can be changed (Reorder Deformers / middle-drag in the inputs list).
+
+
+######## ISSUE #130 [CLOSED] Menus follow Maya 2026
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+The kit's menus were parsed from Maya 2022. Rebuild them from Maya 2026: new items (ML Deformer, Paint Membership, Pose Editor, Booleans, Unsmooth, Smart Extrude, Reorder Rotation, Zero Pivot, Polygon Type, Motion Trail Editor, Blue Pencil, Ghosting Editor ...) and removed ones (Create Editable Motion Trail, Subdiv Primitives). New items without a kit action show Maya's place and point to the Blender feature or say plainly they are not available.
+
+
+######## ISSUE #131 [CLOSED] Quaternion bones: Euler in the Channel Box, keys with S
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Most received rigs (Rigify, FBX imports) use quaternion bones, so S didn't key rotation and the Channel Box showed no Rotate rows. Show them as Euler Rotate X/Y/Z like Maya, write back as quaternions, key with S / Shift+E. FBX imports get Euler XYZ like Maya.
+
+
+######## ISSUE #132 [CLOSED] Rig FBX export matches Maya (joint orient as PreRotation)
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Skinned rigs exported to FBX now open in Maya and game engines like a Maya export: joint orientation goes to PreRotation with rest rotation 0, segment scale compensate is written, no extra armature root node, deform bones only when asked, and constraint-driven animation is baked.
+
+
+######## ISSUE #133 [CLOSED] Rig FBX import and IK/FK switch
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+- FBX rigs exported from Maya come in with Euler XYZ bones and keys, the same pose as in Maya.
+- IK/FK: Maya's IK Handle 'IK Blend' maps to the IK constraint influence; Animation > IK/FK Keys works.
+
+
+######## ISSUE #134 [CLOSED] Paint Skin Weights: numeric weights, several skin clusters, remaining Tool Settings
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Rest of #126. Numeric weight display (2 decimals, yellow, up to 2,000 numbers on screen, beyond that only around the brush), a mesh with a second skin cluster gets Maya's question and a warning (Blender keeps one skin per mesh for export), and the remaining Maya 2026 Tool Settings fields.
+
+
+######## ISSUE #135 [CLOSED] Animating a received rig: clips and motion trail
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Working on a rig you received: game clips (Game Exporter-style clip list → Blender actions/NLA), Motion Trail display settings like Maya 2026 (Visualize menu, Motion Trail Editor), and the Time Editor basics where they map cleanly.
+
+
+######## ISSUE #136 [CLOSED] Controls from NURBS curves (bone custom shapes)
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Make rig controls the Maya way: draw a NURBS circle/square, then turn it into a control (custom shape on a bone), colour it (Drawing Overrides), add an offset group, constrain, Set Driven Key. Click selection uses the drawn shape, and shape curves stay out of FBX exports.
+
+
+######## ISSUE #137 [CLOSED] Blend shape in-betweens, combinations and corrective shapes
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Blend Shape in-between targets, combination targets, and pose-space corrective shapes (Pose Editor) driven like Maya 2026, built on shape keys and simple-expression drivers (no Python auto-run needed).
+
+
+######## ISSUE #138 [CLOSED] Curve rig leftovers: motion path, flow path, loft
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+Remaining curve-based rigging: Attach to Motion Path options, Flow Path Object, Loft to a mesh for ribbon rigs.
+
+
+######## ISSUE #139 [CLOSED] can't move using the snap feature
+labels: bug, user-report | author: Jimejime-cc | created: 2026-10-26 | closed: 2026-10-27
+--- body ---
+I can't move using the snap feature
+I can't move using the snap feature to align with the grid or vertices
+The icon appears to be active, but the feature isn't working
+<img width="404" height="479" alt="Image" src="https://github.com/user-attachments/assets/355fe1f8-adf8-4ce2-aa25-8695b960447e" />
+--- comment by 5hyuns (2026-10-26) ---
+@Jimejime-cc Thank you for the report and the screenshot! I can see the snap icon is on but the move doesn't snap, which isn't how it should work.
+
+I'm on it now and will fix it as fast as I can. I'll post the cause and the fix here, and the next release will include it.
+--- comment by 5hyuns (2026-10-26) ---
+Thanks for the report and the screenshot.
+
+**Cause:** in Blender, the Snapping "Affect: Move" setting turns off *every* snap mode for Move, not just step snapping. The kit's **Step Snap: Off** button (Move Tool Settings, also Reset Tool) was clearing that setting. After that, Snap to Grid / Snap to Points still looked on in the Status Line, but Move never snapped. Opening another file carried the broken setting over.
+
+**Fix:** Step Snap now keeps its own on/off state per tool and leaves Move snapping alone while a grid, point or curve snap is on. The Status Line snap buttons, the X / C / V hold keys and opening a file switch it back on for scenes saved in the broken state. Tested with the Move manipulator (object mode and vertices in Edit mode) in Blender 4.5 and 5.2.
+
+It will be in the next release. Until then, you can work around it with Blender's snapping popover (magnet icon in the header) > Affect > turn **Move** back on.
+--- comment by 5hyuns (2026-10-27) ---
+Hi @Jimejime-cc, thank you so much for reporting this! 🙏 And thanks for testing the kit in real work, this report and #80 both helped a lot.
+
+The snapping fix is in **0.5.0**, which is out now. You're also credited in the release notes. 😊
+
+📥 Blender Extensions: https://extensions.blender.org/add-ons/allset/
+📝 Release notes: https://github.com/5hyuns/maya-workflow-kit-for-blender/releases/tag/v0.5.0
+
+If anything else feels off compared to Maya, please keep the reports coming!
+
+
+######## ISSUE #140 [CLOSED] Engine clips: Game Exporter FBX with Maya scale, mirrored joints and only the clip takes
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found when following the joints → skin → engine chain side by side with Maya 2026.
+
+File > Game Exporter with "one file per clip" writes joints at 1/100 of their size and puts the mirrored arm in the wrong place when the file is opened in Maya, while File > Export Selection of the same rig is correct. With animation layers in the scene, the layer strips also end up as extra takes, so Maya and game engines open a 0–2000 frame take first.
+
+Goal: clip files match Maya's Game Exporter: same scale and joint positions as Export Selection, and exactly one take per clip.
+
+
+######## ISSUE #141 [CLOSED] Joint orientation the Maya way: Orient Joint click and jointOrient in FBX
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found in the joints → skin → engine chain audit.
+
+- Skeleton > Orient Joint (plain click) opens the options dialog, and while it stays open the keyboard does nothing (Alt+F, Q...). In Maya a plain click runs the command with the saved options; only ❒ opens the window.
+- After Orient Joint, an exported rig opened in Maya has different Joint Orient values than the same rig built in Maya (the elbow bends on Rotate Z instead of Rotate Y; the end joint keeps no orientation).
+
+Goal: the plain click runs at once, and the FBX joint orientation equals Maya's Orient Joint result.
+
+
+######## ISSUE #142 [CLOSED] Constraints on child joints
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found in the curve → control → constraint chain audit.
+
+A Point constraint (and probably Parent) on a child joint does nothing: kit joints are connected bones, and Blender ignores location constraints on connected bones. In Maya the child joint moves to the weighted average of its targets.
+
+Goal: Constrain > Point / Parent on any joint gives Maya's result, including several targets with weights.
+
+
+######## ISSUE #143 [CLOSED] Animation layers on joints: key, bake and export
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found in the animation → engine chain audit (a received Maya rig and a Rigify rig).
+
+- With a joint in an animation layer, S sets no key on the layer ("Nothing keyable selected").
+- Key > Bake Simulation in a scene with layers doubles the base animation (the pose changes; Maya's bake keeps it).
+- Layer members are the whole skeleton, not the selected joints.
+
+Goal: keying, baking and exporting joints on animation layers work like Maya's.
+
+
+######## ISSUE #144 [CLOSED] FBX round trip 3: kit files back into the kit, blend shapes next to deformers
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found in the joints → engine and blend shape chain audit.
+
+- File > Import of an FBX the kit exported brings the skinned mesh in at 1/100 size and turned 90°, and the Time Slider range comes back as 0–24 instead of the file's range. Maya opens the same file correctly.
+- A mesh with blend shapes and another deformer (cluster, lattice...) loses all its blend shapes in the exported FBX. Maya keeps them.
+
+Goal: kit → FBX → kit round trips keep the mesh, the range and the blend shapes.
+
+
+######## ISSUE #145 [CLOSED] Received Rigify rigs to the engine
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Found when animating a Rigify rig with Maya hands (Rigify ships with Blender 4.5).
+
+- Exporting the rig writes 278 joints, including helper bones that don't deform, and Maya shows names like `DEFFBXASC045spine`.
+- Up arrow (pick walk) from the upper arm control goes to a spine tweak control instead of the shoulder control.
+
+Goal: an engine-ready export with only the deforming joints and Maya-safe names, and pick walk that follows the controls.
+
+
+######## ISSUE #146 [CLOSED] Rig and animation hand polish
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Planned work (roadmap). Small things a Maya hand trips over in the rigging and animation chains:
+
+- Key > IK/FK Keys > Enable IK Solver shows no check mark.
+- Skin > Paint Skin Weights starts on the last influence; Maya starts on the first.
+- File > Import of an animated FBX sets the Time Slider to a different range than the file.
+
+
+######## ISSUE #147 [CLOSED] Release prep 0.6.0
+labels: roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Release preparation for Maya Workflow Kit 0.6.0: version bump, changelog and short release notes, full test runs on Blender 4.5 and 5.2, packaging and a draft GitHub release.
+
+
+######## ISSUE #148 [CLOSED] Four View: four real panels, each with its own shading and display
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+In Maya's Four View every panel is its own view: one can be in Smooth Shade, another in Wireframe, each has its own panel menu bar, camera and Show settings.
+
+The kit currently uses Blender's Quad View, which only splits one 3D View with a cross: all four panes share one header, one shading mode and one overlay set.
+
+Expected: Four View (Space tap, Panels > Layouts > Four View, hotbox) splits into four real 3D View panels (top / persp / front / side in Maya's order) with independent shading, overlays and Show settings, a Maya panel menu bar on each, and Space tap maximizes the panel under the cursor and restores the four panels afterwards.
+
+
+######## ISSUE #149 [CLOSED] Bevel vertex order like Maya
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found in the first-hour audit on Maya 2026 (step 239). Edit Mesh > Bevel on an extruded cylinder cap now gives Maya's shape (within 1e-5 cm), but the new vertices are numbered in a different order than Maya's polyBevel3 (pairs swapped). Only matters for tools that match vertices by index (weights or blend shapes exported by index).
+
+Goal: number the bevel's new vertices the way Maya does.
+
+
+######## ISSUE #150 [CLOSED] UV Automatic layout and history like Maya
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found in the first-hour audit on Maya 2026 (step 239). UV > Automatic on a beveled cylinder makes the same number of shells as Maya (6), but the packed layout differs slightly (V range 0.96 vs Maya 0.93), and the Channel Box INPUTS show no polyAutoProj1 node the way Maya does.
+
+Goal: Maya's shell placement and an editable polyAutoProj entry in INPUTS.
+
+
+######## ISSUE #151 [CLOSED] Auto tangents with Maya 2026's ease
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found in the first-hour audit on Maya 2026 (step 239). A three-key bounce (0 / 1.5 / 0 on an IK handle) keyed with S uses Maya's default Auto tangents; between the keys the kit's curve eases a little differently, so the joints are up to 0.04 cm away from Maya at frames 6 and 18 (on a 1.5 cm bounce).
+
+Goal: Maya 2026 Auto tangent shape for new keys.
+
+
+######## ISSUE #152 [CLOSED] Maya warnings instead of silence or Python errors on wrong selections
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found by the 0.6.0 release QA (seeded monkey and a fresh-eye session as a Maya user). Some Maya commands, run with a selection they don't apply to, either do nothing without a word or show a raw Python error. Maya prints a short warning in both cases.
+
+- Deform > Cluster on an object scaled to 0 on one axis: Python error (singular matrix).
+- Mesh > Remesh / Conform / Reduce with a joint active: Python error instead of a warning.
+- nHair > Paint Hair Follicles with a mesh active: Python error.
+- Smooth Tool, UV > Convert Selection > To Faces, Shift+Q All Components and Constrain > Closest Point on a hidden active object: "Cannot edit hidden object" error.
+- Skin > Bind Skin with only an IK handle or only a curve selected, Constrain > Parent with one object, Key > Hold Current Keys / Move IK to FK on a plain skeleton: nothing happens and nothing is said.
+
+Expected: a Maya-style warning in the Command Line result field, no traceback.
+
+
+######## ISSUE #153 [CLOSED] Step Snap per tool (Move / Rotate / Scale keep their own Relative / Absolute)
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found by the 0.6.0 release QA (toggle invariant checker). Maya keeps Step Snap (Off / Relative / Absolute) per tool: Move, Rotate and Scale each have their own. In the kit, Relative / Absolute is shared: setting Move to Relative also shows (and really makes) Rotate and Scale relative, because Blender has one increment setting and one Absolute Grid Snap flag for all three transforms.
+
+The screen and Blender agree, so nothing looks wrong, but it is not Maya's per-tool behaviour. Either keep a per-tool value and apply it when a transform starts, or document it as a known limit.
+--- comment by 5hyuns (2026-10-28) ---
+Fixed: Move, Rotate and Scale now keep their own Step Snap (Off / Relative / Absolute), as Maya's tool contexts do. Blender has one Absolute Grid Snap setting for all transforms, so the kit stores each tool's mode and puts it into that setting when the tool's transform can start: when you switch to the tool (W / E / R), press its manipulator, or MMB-drag. Turning Step Snap on for one tool no longer makes the others step. The release QA toggle checker now checks this rule and finds nothing. It will be in 0.6.0.
+
+
+######## ISSUE #154 [CLOSED] Game Exporter as a window that stays open
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found by the 0.6.0 release QA (fresh-eye session as a Maya user). Maya's Game Exporter is a window you keep open while you work. In the kit it is a popup: one click outside closes it and drops the File Name and clip edits.
+
+Smaller points from the same session:
+- the Up Axis Y / Z buttons have no "Up Axis" label;
+- File Name starts empty (Maya starts with the scene name);
+- a new clip row shows the "Clip Name" placeholder as its name.
+--- comment by 5hyuns (2026-10-28) ---
+Fixed: File > Game Exporter is now a window that stays open while you work, like Maya's. A click in the main window no longer closes it, and the File Name and clip edits are kept on the scene. The Up Axis Y / Z buttons now have their "Up Axis" label, and the export errors use Maya's wording.
+
+In Maya 2026: File Name starts **empty** there too (the field shows the grey hint "Enter a filename", or "Multi File Prefix" / "Clip File Prefix" when exporting several files), and a new clip has an empty name shown as the "Clip Name" hint with the playback range. The kit now matches that. It will be in 0.6.0.
+
+
+######## ISSUE #155 [CLOSED] Polish from the 0.6.0 fresh-eye session
+labels: maya-parity, found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found by the 0.6.0 release QA (fresh-eye session as a Maya user, Blender 4.5 and 5.2). Smaller things a Maya user notices:
+
+- The Status Line snap buttons are undo steps ("Undo: Snap Toggle"): Ctrl+Z undoes the toggle before the last edit. In Maya snap toggles are not in the undo queue.
+- Clicking "Symmetry: Off" in the Status Line puts a text cursor in the label instead of opening the drop-down.
+- The layout re-flows mid-session (shelf icon size, Outliner / Channel Box widths) after Four View or a dialog closes.
+- The root joint's Channel Box shows Translate 0 / 0 / 0 even when it is away from the origin (Maya shows the root's position).
+- The Outliner says "skeleton1" while the Channel Box says "joint1".
+- Orient Joint's result text talks about Blender internals and is cut off.
+- Blender's "Move" redo panel shows after a manipulator drag (Maya has none).
+- F frames a cube edge to edge with no margin.
+- Four View panels are labelled "top -Y", "front -Z", "side -X".
+- Visualize > Ghost Selected answers only the object name.
+- After some menu items the skeleton leaves pose mode and the Channel Box hint is cut off.
+
+
+######## ISSUE #156 [CLOSED] Joints can't be moved after placement (Edit before skinning, Move Skinned Joints after)
+labels: maya-parity, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Reported by @cnzim in https://github.com/5hyuns/maya-workflow-kit-for-blender/pull/125#issuecomment-6437408724 (thank you!).
+
+After placing joints with the Joint Tool you can only rotate them; moving a joint is a dead end. In Maya a joint is a transform: select it and move it with W at any time. The header Edit / Pose picker that used to cover this is now off by default.
+
+Proposed (from @cnzim, matches how Maya feels):
+- Joints **not skinned** to a mesh: selecting a joint enters Edit mode, so Move / Rotate / Scale reposition the joint freely (like Maya's translate / jointOrient).
+- Joints **skinned** to a mesh: selecting a joint enters Pose mode (posing deforms the mesh, like Maya).
+- **Skin > Move Skinned Joints** (Maya's own menu item) switches a skinned skeleton to Edit mode so joints can be repositioned without deforming the mesh, then back.
+
+Check: moving a child joint changes its translate (bone length) and keeps children in place or not, Move Skinned Joints behaviour, undo.
+--- comment by 5hyuns (2026-10-27) ---
+Thanks a lot @cnzim for the report and the proposal — this is in and will be public with the 0.6.0 release.
+
+How it works now:
+- **Not skinned yet:** with the **Move tool (W)** on, the skeleton switches to Edit mode with the picked joint and the joints below it selected, so dragging moves the joint and its children like Maya's translate (the moved joint and its children land where Maya puts them, the parent stays put). Switching to Rotate / Scale / Select (E / R / Q) goes back to Pose mode with the same joints picked, so the Channel Box, S keys and pick walk keep working.
+- **Skinned:** picking joints poses them, like before.
+- **Skin > Move Skinned Joints** now works: the skinned skeleton goes to Edit mode, you move the joints, the mesh doesn't move, and the new place becomes the bind (posing afterwards bends about it). Run the menu item again (or F8) to go back to posing.
+- One known difference left, tracked in #160: when you move a child joint, Blender turns the parent bone toward it, while Maya keeps the parent's orientation.
+
+
+######## ISSUE #158 [CLOSED] PR #125 integration check: joint workflow script out of date
+labels: found-by-audit, roadmap | author: 5hyuns | created: 2026-10-27 | closed: 2026-10-28
+--- body ---
+Found while checking every feature of PR #125 (by @cnzim) for the 0.6.0 QA: no PR feature was lost, but one of the PR's integration checks no longer runs.
+
+`tests/integration/blender_joint_workflow.py` calls the Joint Tool's modal handler with a stand-in object. Since the Joint Tool learned to find a 3D view by itself (step 217), the handler needs a method the stand-in doesn't have, so the check stops with `AttributeError: ... '_any_view'`. Joint placement itself works (the GUI check `gui_pr125_joint_tool` passes: W ends the tool, switches to Move and keeps the branch joint selected).
+
+Fix: give the stand-in the method, or drive a real operator instance, and run the integration checks on Blender 4.5 and 5.2 again.
+--- comment by 5hyuns (2026-10-28) ---
+Fixed. Two of the PR #125 integration checks used stand-ins that were older than the code they drive: the Joint Tool stand-in lacked the 3D-view lookup added in step 217 (and its finish stub didn't match the real rule), and the viewport check copied a single selection helper, so a helper added later (`_pose_miss`) was missing. Its empty-click expectation also predated the #171 fix: an empty click in Pose Mode now stays in Pose with the joints deselected. The stand-ins now take the real methods, the Joint Tool's view lookup returns nothing instead of failing without a window, and all seven integration checks pass on Blender 4.5.4 and 5.2.3.

@@ -1,0 +1,220 @@
+{
+ "transforms": {
+  "stereoCamera": {
+   "path": "|stereoCamera",
+   "parent": null,
+   "type": "stereoRigTransform",
+   "shape": "stereoCameraCenterCamShape",
+   "shape_type": "stereoRigCamera",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "stereoCameraLeft": {
+   "path": "|stereoCamera|stereoCameraLeft",
+   "parent": "stereoCamera",
+   "type": "transform",
+   "shape": "stereoCameraLeftShape",
+   "shape_type": "camera",
+   "translate": [
+    -3.175,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -3.175,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    -3.175,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  },
+  "stereoCameraRight": {
+   "path": "|stereoCamera|stereoCameraRight",
+   "parent": "stereoCamera",
+   "type": "transform",
+   "shape": "stereoCameraRightShape",
+   "shape_type": "camera",
+   "translate": [
+    3.175,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.175,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.175,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "stereoCamera",
+  "camSet"
+ ],
+ "selection_objects": [
+  "stereoCamera",
+  "camSet"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2744_st_break_links",
+ "description": "Stereo > Break Links (BreakStereoRigs) after Make Links.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Stereo/Break Links"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:57:35",
+ "outputs": {
+  "out_cs": [
+   "camSet"
+  ],
+  "out_l": [],
+  "out_t": [
+   "stereoCamera",
+   "stereoCameraLeft",
+   "stereoCameraRight"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

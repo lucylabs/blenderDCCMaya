@@ -1,0 +1,201 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "locator1": {
+   "path": "|locator1",
+   "parent": null,
+   "type": "transform",
+   "shape": "locatorShape1",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     2.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    3
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    6
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.6666666666663792,
+     1.1610206661674431,
+     0.0
+    ],
+    [
+     2.0000000000002194,
+     2.7090482210586218,
+     0.0
+    ],
+    [
+     3.999999999999666,
+     0.7740137774448594,
+     0.0
+    ],
+    [
+     5.333333333333334,
+     0.0,
+     0.0
+    ],
+    [
+     6.000000000000001,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "locator1"
+ ],
+ "selection_objects": [
+  "locator1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "961_de_point_on_curve",
+ "description": "Deform > Point On Curve (pointCurveConstraint, history on) on edit point 1 of a curve, locator moved.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Deform/Point On Curve"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:31",
+ "outputs": {
+  "out_res": [
+   "locator1",
+   "leastSquaresModifier1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

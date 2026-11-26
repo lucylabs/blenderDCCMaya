@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "floatCondition1"
+ ],
+ "selection_objects": [
+  "floatCondition1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1840_hs_floatcondition",
+ "description": "Hypershade > Create > Scalar Utilities > Float Condition (shadingNode -asUtility floatCondition): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Float Condition"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "floatA": 1.0,
+   "floatB": 1.0,
+   "condition": false
+  },
+  "out_name": "floatCondition1",
+  "out_type": "floatCondition"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

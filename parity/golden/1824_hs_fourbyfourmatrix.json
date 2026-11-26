@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "fourByFourMatrix1"
+ ],
+ "selection_objects": [
+  "fourByFourMatrix1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1824_hs_fourbyfourmatrix",
+ "description": "Hypershade > Create > Math Utilities > Transformation > Four By Four Matrix (shadingNode -asUtility fourByFourMatrix): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Transformation/Four By Four Matrix"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "in00": 1.0,
+   "in11": 1.0,
+   "in30": 0.0
+  },
+  "out_name": "fourByFourMatrix1",
+  "out_type": "fourByFourMatrix"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

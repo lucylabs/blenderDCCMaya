@@ -1,0 +1,257 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "offsetNurbsCurve1": {
+   "path": "|offsetNurbsCurve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "offsetNurbsCurveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     3.0,
+     0.0
+    ],
+    [
+     4.0,
+     -1.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "offsetNurbsCurveShape1": {
+   "transform": "offsetNurbsCurve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    8
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    11
+   ],
+   "cvs": [
+    [
+     -0.41851066481888854,
+     0.27938702293832973,
+     0.0
+    ],
+    [
+     -0.004467367561339551,
+     0.8536216330865266,
+     0.0
+    ],
+    [
+     0.8495651721909147,
+     1.9606571605729752,
+     0.0
+    ],
+    [
+     2.446252520801108,
+     2.310696337676135,
+     0.0
+    ],
+    [
+     3.4523577321584993,
+     1.5987621117480044,
+     0.0
+    ],
+    [
+     3.9559999349218344,
+     1.2930109197538309,
+     0.0
+    ],
+    [
+     4.210720802133371,
+     1.1963906093908612,
+     0.0
+    ],
+    [
+     4.616819626692867,
+     1.2492474546416468,
+     0.0
+    ],
+    [
+     6.053080236107233,
+     1.8154451041498492,
+     0.0
+    ],
+    [
+     7.564965938174635,
+     1.1657279501125992,
+     0.0
+    ],
+    [
+     8.352689674303143,
+     0.3525702415792814,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "offsetNurbsCurve1"
+ ],
+ "selection_objects": [
+  "offsetNurbsCurve1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "626_nc_offset_open",
+ "description": "offsetCurve -d 0.5 of an open planar CV curve in the XY plane (normal Z).",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_nodes": [
+   "offsetNurbsCurve1",
+   "offsetCurve1"
+  ],
+  "out_spans": 8
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

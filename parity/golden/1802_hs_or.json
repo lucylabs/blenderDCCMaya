@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "or1"
+ ],
+ "selection_objects": [
+  "or1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1802_hs_or",
+ "description": "Hypershade > Create > Math Utilities > Comparison > Or (shadingNode -asUtility or): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Comparison/Or"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input1": false,
+   "input2": false
+  },
+  "out_name": "or1",
+  "out_type": "or"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

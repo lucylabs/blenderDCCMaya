@@ -1,0 +1,48 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "hsvToRgb1"
+ ],
+ "selection_objects": [
+  "hsvToRgb1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1293_hs_hsvtorgb",
+ "description": "Hypershade > Create > Color Utilities > Hsv To Rgb (shadingNode -asUtility hsvToRgb): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Hsv To Rgb"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "inHsv": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "out_name": "hsvToRgb1",
+  "out_type": "hsvToRgb"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

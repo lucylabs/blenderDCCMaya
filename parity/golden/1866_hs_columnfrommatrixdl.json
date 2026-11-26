@@ -1,0 +1,62 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "columnFromMatrixDL1"
+ ],
+ "selection_objects": [
+  "columnFromMatrixDL1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1866_hs_columnfrommatrixdl",
+ "description": "Hypershade > Create > Math Linear Utilities > Transformation > Column From Matrix Double Linear (shadingNode -asUtility columnFromMatrixDL): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Linear Utilities/Transformation/Column From Matrix Double Linear"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "input": 0,
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "out_name": "columnFromMatrixDL1",
+  "out_type": "columnFromMatrixDL"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

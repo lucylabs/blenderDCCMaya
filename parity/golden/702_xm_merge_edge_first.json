@@ -1,0 +1,257 @@
+{
+ "transforms": {
+  "merged": {
+   "path": "|merged",
+   "parent": null,
+   "type": "transform",
+   "shape": "mergedShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "mergedShape": {
+   "transform": "merged",
+   "vertices": 6,
+   "edges": 7,
+   "faces": 2,
+   "points": [
+    [
+     -0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     0.5,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     -0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     0.5,
+     1.1102230246251565e-16,
+     -0.5
+    ],
+    [
+     2.0,
+     -1.1102230246251565e-16,
+     0.5
+    ],
+    [
+     2.0,
+     1.1102230246251565e-16,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     1,
+     4,
+     5,
+     3
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "mergedShape": [
+   [
+    "polyMergeEdge1",
+    "polyMergeEdge"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "merged"
+ ],
+ "selection_objects": [
+  "merged"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "702_xm_merge_edge_first",
+ "description": "polyMergeEdge -mm 0 (to the first edge) of two border edges 0.5 apart.",
+ "parity": {
+  "issues": [],
+  "tol": {},
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:28",
+ "outputs": {
+  "out_counts": {
+   "vertex": 6,
+   "edge": 7,
+   "face": 2
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "solidFractal1"
+ ],
+ "selection_objects": [
+  "solidFractal1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1273_hs_solidfractal",
+ "description": "Hypershade > Create > 3D Textures > Solid Fractal (shadingNode -asTexture solidFractal): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Solid Fractal"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "amplitude": 1.0,
+   "ratio": 0.7070000171661377,
+   "threshold": 0.0
+  },
+  "out_name": "solidFractal1",
+  "out_type": "solidFractal"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

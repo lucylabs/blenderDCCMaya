@@ -1,0 +1,267 @@
+# Maya parity harness
+
+Runs the same maya.cmds scenario in real Maya (headless mayapy) and in headless Blender with the kit
+(`kit/src/allset`, its `maya.cmds` look-alike injected as `maya.cmds`), dumps the resulting scene from both into one
+JSON schema (Maya axes, centimetres, degrees) and reports every difference.
+
+## Run
+
+```sh
+cd /DATA/lucylabs/experiments/BlenderDCC/parity
+# 1. record Maya golden files (only needed when a scenario changes; Maya trial ends ~2026-12-24)
+/usr/autodesk/maya2027/bin/mayapy run_maya.py            # all, ~10 s after start-up
+/usr/autodesk/maya2027/bin/mayapy run_maya.py -k bevel   # only names containing "bevel"
+# 2. run the same scenarios in Blender (one headless process each, -j in parallel, ~1 s each)
+python3 run_blender.py -j 12
+python3 run_blender.py -k 12_ --no-adapters              # shim only, no stand-ins
+# 3. compare -> console PASS/FAIL + report.md
+python3 compare.py
+```
+
+- `golden/<name>.json`: Maya's result (+ Maya version and date). Committed results: keep them, they are the only
+  Maya reference once the trial expires.
+- `out/<name>.json`, `out/logs/<name>.log`: Blender's result and log.
+- `report.md`: per-scenario table and the concrete differences.
+
+Blender runs use a sandboxed user folder (`BLENDER_USER_RESOURCES`, the extension symlinked into
+`extensions/user_default`; set `PARITY_SANDBOX` to move it), `-b --factory-startup`, software GL. The child
+(`blender_child.py`) enables the extension, sets Up Axis Y, Maya mode on (`switch.set_mode(True, layout=False)`) and
+**Maya Units** (1 BU = 1 cm), empties the scene, then runs the scenario.
+
+## Files
+
+| File | Runs in | Does |
+|---|---|---|
+| `common.py` | both | scenario list / header, exec with `Unsupported` handling, JSON helpers |
+| `run_maya.py`, `dump_maya.py` | mayapy | fresh scene per scenario (`file -new -force`), dump with maya.cmds + OpenMaya API 2.0 |
+| `run_blender.py` | python3 | launches Blender per scenario in parallel |
+| `blender_child.py`, `dump_blender.py` | Blender | session setup, `maya.cmds` injection, dump |
+| `blender_adapters.py` | Blender | stand-ins for commands the shim lacks, built on the kit's menu operators |
+| `compare.py` | python3 | diff + `report.md` |
+
+## What is compared
+
+Per transform (Maya's startup cameras excluded; kit joints = bones, the skeleton object is listed in
+`extra_objects`): name, parent, type, shape name and type, translate / rotate / scale / rotateOrder / visibility
+(the kit's `getAttr`, i.e. Channel Box numbers), world matrix (the kit's `maya_world`, pivot excluded like Maya's
+`worldMatrix`), world rotate pivot (`xform -q -ws -rp`), joint world position / jointOrient / radius, camera and
+locator shape attributes. Per mesh (evaluated, world space): counts, vertex positions (by index; if all match after
+nearest-point matching: "same shape, different vertex order"), face vertex lists, edge ids, UV set name, UV count,
+per face-corner UVs (a face whose UVs polyMapDel deleted: none, the kit's `uv_modify.unmapped_faces`). History (Maya `listHistory` minus DAG and shading-group nodes vs the kit's Channel Box INPUTS
+list `marking/rmb_nodes.input_nodes`), animation curves (key times / values and every in-between frame; a kit custom
+property's curve counts as the Maya attribute of its name, a `hide_viewport` curve as visibility), selection,
+current time, and every module-level `out_*` variable of the scenario (query results).
+
+Default tolerances: positions 1e-4 cm, angles 1e-3 deg (modulo 360), scale / matrix / UV 1e-4, query results 1e-3.
+
+Not exactly comparable (by design):
+- UV count: Maya shares UV ids; Blender stores UVs per face corner. Ours counts distinct (vertex, UV) pairs.
+- Tangent types are listed as notes only (Maya auto vs Blender auto_clamped); the in-between values are compared.
+- Shape attributes the kit's `getAttr` can't read are reported as such and, for cameras, compared from Blender data.
+
+## Adding a scenario
+
+Create `scenarios/<NN>_<name>.py` with plain maya.cmds code, exactly as an artist would write it:
+
+```python
+"""One line: what it does (shown in the report)."""
+PARITY = {"issues": [532], "tol": {"pos": 1e-3}, "skip": ["uvs"]}   # optional
+
+import maya.cmds as cmds
+
+cube = cmds.polyCube()[0]
+cmds.scale(4, 1, 1, cube)
+out_node = cmds.polyBevel3(cube + ".e[1]", fraction=0.5)   # out_* variables are saved and compared
+```
+
+`tol` keys: pos, angle, scale, matrix, uv, out, normal, weight. `skip`: "uvs", "edge_ids" (for differences already
+reported by another scenario), "points" (algorithm-dependent vertex placement such as polyReduce / booleans: counts and
+bounding box only), "meshes" / "history" / "outputs" / "selection" (whole sections left out, with an `accepted` reason: a runtime
+command that changes nothing when Maya runs it from a script, 1437, 1445; a selection order Maya itself doesn't keep, 2067). `unverified` (a reason string): no valid Maya recording yet; the row is always reported UNVERIFIED, never PASS. `limit` (a reason string): a row that still differs because of a documented Blender limit is reported as LIMIT, not FAIL, and counted apart (never as PASS). `accepted_skip` (with an `accepted` reason, for a golden that is a headless-mayapy artefact):
+`{"outputs": [out_* names], "normals": [mesh shape names]}` leaves those query results / face-corner normals out
+(65, 717). `"shape_names": {our shape: Maya shape}` compares our shape under Maya's name where Maya let two
+transforms keep shapes of one name (the golden keeps the last one; Blender names are unique; 466). `"unevaluated": [transforms]` takes those transforms' channel values, world matrix, pivot and mesh points as ours where Maya left a channel keyed at another time un-evaluated until the time changes (Blender evaluates animation at once; keys and query results still compared; 818). `dump` (opt-in extra data, both dumpers): "normals" (per face-corner world normals), "creases"
+(edge crease as Maya / OpenSubdiv sharpness; Blender's crease c is compared as 10 * c^2), "skin" (per-vertex skin
+weights by joint), "blendshape" (target weights by alias / shape-key name), "nurbs" (per NURBS curve / surface shape: degree, spans, form,
+unique CV counts and CV world positions; a periodic form's repeated CVs are left out; a surface whose U and V run the
+other way in ours is compared transposed and reported). Light shapes (point / spot / directional / area / ambient)
+dump intensity, color and their type's main attributes like cameras do. Driven keys (animCurveU*) are not listed
+as animation (time curves only). Constraint nodes are never listed as
+transforms; `constraints` lists (name, type, owner) and is compared by (owner, type).
+
+`run_maya.py` loads the plug-ins a default Maya session has (Unfold3D for u3d*, modelingToolkit for polyPlatonic,
+polyBoolean, matrixNodes, quatNodes). When Maya names a result mesh differently (polyCBoolOp's polySurface1), the
+comparison pairs it with ours by the newest history node. The kit keeps a command's input shapes (polyCBoolOp,
+polyUnite, polySeparate) as hidden mesh objects tagged ``allset_bool_input`` (Maya's ``transformN`` holding an
+intermediate shape): `dump_blender.py` lists them as shapeless transforms. A displayed intermediate object (Deform > Display Intermediate Objects: the kit's `<shape>Orig` child object) is a shape of the deformed transform in Maya: not listed as a transform, and a selected one counts as its transform in `ls -sl -o`. Then record it in Maya (`run_maya.py -k <name>`), run it in Blender and compare.
+
+Scenarios may call `maya.mel.eval("<runtime command or proc> ...")` for menu items that only exist as MEL (Select >
+Grow, Create > Cameras > Camera and Aim, Search and Replace Names). On the Blender side `maya.mel.eval` runs a bare
+runtime command (one capitalised word, no arguments) natively when the kit's shim has a command of that name (Maya
+registers runtime commands as commands too, e.g. `SetRestPosition`), else the stand-in `ADAPTERS["mel:<first word>"]`
+if there is one, else the scenario is "unsupported: mel <first word>".
+
+Maya Python packages the kit has a module for are injected the same way: `maya.app.renderSetup.model.renderSetup`
+(`command_line/render_setup.py`) and `maya.app.stereo.stereoCameraRig` (`command_line/stereo_camera_rig.py`, Create >
+Cameras > Stereo Camera). The Blender dump lists nothing as selected while the kit is in component (Edit) mode with
+no component picked (Maya: the objects are hilited, not selected; parity 2495).
+
+On the Blender side a command missing from the shim makes the scenario "unsupported: <command>" (an unknown flag:
+"unsupported: <cmd>: Invalid flag 'x'"), unless `blender_adapters.py` has a stand-in for it; stand-in runs are
+marked "adapter" in the report. Use only Maya's public API in scenarios and in `dump_maya.py`.
+
+## File interop (scenarios 300+)
+
+A scenario builds a scene with maya.cmds as usual and declares the exchange formats in its header:
+
+```python
+PARITY = {"import": ["fbx", "obj", "abc"], "reexport": ["fbx", "obj"], "dump": ["normals", "materials"]}
+```
+
+- `import`: `run_maya.py` records the golden, then Maya exports the scene (File > Export All with the translator's
+  default options: FBX with smoothing groups / skins / shapes, OBJ with groups, materials, normals, Alembic with
+  `-uvWrite -writeFaceSets` over the keyed range) to `files/<name>.<ext>` (`io_maya.py`). `run_blender.py` adds one
+  Blender process per format that runs the kit's **File > Import** (`allset.file_import`, Best Guess, Maya Units and
+  Axes on) instead of the scenario body: row `<name>@<fmt>`. A string `"files/<name>.fbx"` is accepted too.
+- `reexport`: after the normal shim run the child runs the kit's **File > Export All** (`allset.file_export_all`,
+  Maya preset) to `out/reexport/<name>.<ext>`; when the shim run is incomplete, the `@fbx` import child's re-export
+  (`<name>@rt.<ext>`, Maya -> FBX -> kit -> kit export) is used. `mayapy run_maya.py --reimport -k <pattern>` imports
+  each into a fresh Maya scene and dumps `out_reimport/<name>@<fmt>.json`: row `<name>@re-<fmt>`.
+- Control: `--reimport` also imports Maya's own files back into Maya (`out_reimport/<name>@ctl-<fmt>.json`).
+  A difference that Maya's own round trip of the same format shows word for word is the format's, not the kit's:
+  it is moved to a note ("also in Maya's own FBX round trip").
+- Not compared in io rows: history, query results, selection (`compare.IO_SKIP`), edge ids; OBJ: transforms,
+  animation; Alembic: animation (a cache, not keys). `PARITY["io_skip"] = {fmt or "*": [section]}` adds more;
+  `PARITY["io_only"]` drops the shim row.
+- USD: Maya 2027 here has no mayaUsd plug-in, so Maya can't write or read USD (format left out).
+
+Opt-in dumps added for batch 3: `materials` (material per face id and colour), `layers` (display layers: members
+without shapes, visibility, displayType, hideOnPlayback; object sets: members), `uv_sets` (UV set names compared),
+`joint_anim` (Blender: animated joint channels sampled through the kit's `getAttr` per frame).
+
+Run order: `run_maya.py -k X` -> `run_blender.py -k X` -> `run_maya.py --reimport -k X` -> `compare.py -k X`
+(use `--report <path>` when other runs share `report.md`).
+
+## Batch 7 (scenarios 750-826): units / time, Cache, Audio, rendering, skin layers, keys, rig control
+
+- Audio (776-781): mayapy's `sound` needs `libaudiofile.so`, which Ubuntu 24.04 doesn't install. Without sudo:
+  `apt-get download libaudiofile1 && dpkg-deb -x libaudiofile1_*.deb <dir>`, `ln -s libaudiofile.so.1
+  <dir>/usr/lib/x86_64-linux-gnu/libaudiofile.so`, then record with
+  `LD_LIBRARY_PATH=<dir>/usr/lib/x86_64-linux-gnu mayapy run_maya.py -k _au_`. Test clips: `files/b7_tone_2s.wav`,
+  `files/b7_tone_1s.wav` (8 kHz mono sine, generated with Python's `wave`).
+- Alembic (766-774) runs AbcExport / AbcImport in the scenario body (Maya writes `files/b7_*.abc`; the Blender
+  stand-ins write / read `out/b7abc/`). Maya's AbcImport drives transforms with an AlembicNode (no animCurves); the
+  kit's import keys the channels, so "animation ... only in ours" in those rows is that difference.
+- Skin layers (791-793): Maya 2027's Initialize Skin Layers is the bundled ngSkinTools2 plug-in; layers are read with
+  its `ngst2Layers` command (`-q -listLayers` JSON, `-q -vertexInfluenceWeights -layerId -vertexId`). Delete Skin
+  Layers left the layer data node in mayapy (not recorded).
+- Muted channels (806, 808): Maya's dump doesn't list a channel whose curve goes through a mute node, so
+  "animation ... only in ours" there is the dumper's, not the kit's.
+- Not covered (GUI): gpuCache, Toon (assignNewPfxToon), Key > Bake Channel / Hold Current Keys as runtime commands
+  (they read the Graph Editor / animationList; scenarios use bakeResults / setKeyframe -insert instead).
+
+## Batch 9 (scenarios 1100-1319): untested menu and editor items
+
+`report_batch9.md` (report.md stays the PASS baseline; `master/build_master.py` reads report_batch9.md for the rows
+report.md lacks, `EXTRA_REPORTS`). Editor menu items (Graph Editor, Dope Sheet, UV Editor, Hypershade) are linked by
+`PARITY["menu"]` and by the batch-9 CMD_PATHS / FLAG_PATHS entries. mayapy keeps `keyTangent -g` and
+`symmetricModelling` between scenarios: a scenario that changes them restores them at its end. Headless-incompatible
+items (hideShow, ghosting, hyperShade -assign, Snap Point to Point, Move Seam) are listed in report_batch9.md.
+
+## Batch 10 (scenarios 1400-1553): editor menu bars, remaining main-menu items, option variants
+
+`report_batch10.md` (in `EXTRA_REPORTS`; report.md untouched). Graph Editor / UV Editor / Shape Editor / Trax /
+Hypershade editor items and main-menu items, plus 2-3 non-default option variants of the most-used commands
+("ov_" rows). Adapters in the "batch 10" section of blender_adapters.py. Headless-incompatible items (texStackShells and
+the other getComponentMask procedures, cutCopyPaste, LOD, Add / Remove Inbetween) are listed in report_batch10.md.
+
+## Batch 11 (scenarios 1600-1729): untested menu items, coverage round
+
+`report_batch11.md` (in `EXTRA_REPORTS`; generator `tools/gen11.py`, gaps = dropped rows). Runtime command strings were
+read in mayapy (`runTimeCommand -q -command`). Rows marked `unverified` are no-ops in headless mayapy (hideShow /
+showLastHidden, LOD group, Evaluate Nodes > Expressions, UV Pin, Curve Warp, Pose Interpolator, light-link
+selection, Playback Start/End, Reset Display, Rigid Body Interpenetration): record them in GUI Maya with
+gui_record.py. Record with `flock -o` (plain flock leaks the lock to Autodesk's ADPClientService for minutes).
+`-k 16,17` also matches older rows (substring): pass the exact names (`ls scenarios | grep -E '^1[67][0-9][0-9]_'`).
+
+## Batch 13 (scenarios 2000-2148): untested menu items and option variants
+
+`report_batch13.md` (in `EXTRA_REPORTS`; generator `tools/gen13.py`, dropped rows in its `DROP`). File (new / open /
+save / project), Edit / Modify / Deform / Select / Graph Editor / Visualize bookmarks / Trax / Render / Display /
+Alembic menu items, plus "ov13_" non-default option variants of everyday modelling, rigging, constraint, key and UV
+commands. Scenarios write their files under `/tmp/claude-1000/parity13` (Alembic: `files/b13_*.abc`). Rows marked
+`unverified` (component masks / Object-Component, Heads Up Display toggles, Frame Bookmark, Create bookmark) act on
+UI state that headless mayapy leaves unchanged: record them in GUI Maya with gui_record.py.
+
+## Batch 14 (scenarios 2200-2362): references, assets, Display, Hypershade, editor items, option variants
+
+`report_batch14.md` (in `EXTRA_REPORTS`; generator `tools/gen14.py`, dropped rows in its `DROP`). File > Create
+Reference and the Reference Editor (each scenario saves its own source scene under `files/b14/`: Maya writes `.ma`, the
+kit the same path with `.blend`), Export All / Selection and Import, Create / Modify > Asset, Display polygon / NURBS /
+object display options, Graph Editor + Dope Sheet key items, Hypershade nodes and Select / Delete All by Type, Shape
+Editor, Texturing, "ov14_" option variants of Edit > Duplicate / Group / Parent and Modify > Freeze / Reset / Center
+Pivot / Match / Add Attribute / Search and Replace. Layer Editor / Channel Box / Render Settings / Render Layer Editor
+rows use `menu` paths outside the master list (those editor menus aren't in the dump). Referenced rows are LIMIT: the
+kit's referenced mesh is the source's linked data, so its creation node keeps the file's name. `dump_blender.py` leaves
+out an unloaded reference's objects (Maya has no such nodes). Rows marked `unverified` (Hide / Show by type via
+hideShow, the Heads Up Display toggles whose set*Visibility procedures aren't in mayapy, Select Next / Previous Key)
+need a GUI recording. Headless mayapy lacks setPolygonDisplaySettings / ignoreHardwareShader / doFastInteractionItem
+/ incrementAndSaveScene / setPlaybackRangeTo*: those rows use the commands the items set, or are dropped.
+
+## Batch 15 (scenarios 2400-2568): dynamics, Toon, Hypershade, assets, untested-menu sweep
+
+`report_batch15.md` (in `EXTRA_REPORTS`; generator `tools/gen15.py`, dropped rows in its `DROP`). nCloth (create,
+remove, rest shape, output space, display mesh), nConstraint (every constraint kind, members), nHair (Create Hair,
+Modify Curves, hair system items), Fluids (containers, emitters, ocean / pond locators and boats), Toon fill shaders
+and camera background colours, Shrink Wrap target / inner / surfaces, Hypershade delete / select by type and create
+items, Select > To Face Path / Cluster Curve / component masks, Fields/Solvers, nParticles, Effects, Modify > Asset
+anchors / Publish Connections, Modify > Convert, File > Archive Scene, Create > Stereo Camera. Scenarios write their
+files under `files/b15/`. After `compare.py --report report_batch15.md`, run `python3 tools/gen15.py --notes`: it
+appends the untested items that are pure window / tool openers or UI state ("Not scriptable", with a reason), the
+skipped plug-ins and the items not attempted yet. Rows marked `unverified` (hideShow, doEnableNodeItems,
+hyperShadePanelMenuCommand, doShrinkWrapArgList removals, setSelectMode masks, play, Delete current bookmark) are
+headless no-ops: record them in GUI Maya with gui_record.py.
+
+## Parallel runs
+
+Set `PARITY_OUT=$PARITY_SANDBOX/out` (with your own `PARITY_SANDBOX`) so `run_blender.py` and `compare.py` read and write a private results folder; without it both use `parity/out`, shared by every run. `-k` is a substring match: pass exact scenario names to avoid re-running (or re-recording) other rows.
+
+## Batch 16 (scenarios 2600-2761): the rest of the scriptable menu items
+
+`report_batch16.md` (in `EXTRA_REPORTS`; generator `tools/gen16.py`, dropped rows in its `DROP`, rows that recorded
+as headless no-ops in its `UNV`). Batch 15's "Not attempted yet" items: File > Increment and Save, LOD, Polygon Type,
+Modify > Convert subdiv / type / texture / displacement, asset lock / unpublish, Display hide / show of strokes, hair
+systems, markers and CVs, Paint Effects (Generate) strokes, brushes, modifiers and curve utilities, Toon outlines,
+Skin, Set Motion Path Key, Playback ranges, ghosting, Fluids, nHair conversions / display / dynamic curves, nCache and
+geometry cache items, Fields/Solvers initial state, Effects, NURBS tessellation, Stereo links, Graph Editor key
+selection, UV Editor stack / snap / instance sharing, Convert to File Texture, Save Reference Edits, Trax constraint /
+expression clips. Record with the batch-7 `LD_LIBRARY_PATH` (2672 makes a sound node). Cache rows point the
+workspace's `fileCache` rule at `files/b16/cache_<row>` and restore it. On the Blender side `blender_child.py` points a file rule into `files/` at `<PARITY_OUT>/kit_files/` instead (the kit's PC2 caches never land beside Maya's), and `dump_blender.py` leaves out a modifier input's key curve (a deformer attribute: Maya keys the deformer node, `bend1_curvature`, not the transform). Ghosting (2673-2675) hangs headless mayapy:
+those rows raise under `about -batch` and are GUI-only. `python3 tools/gen16.py --notes` rewrites the "Not
+scriptable" (gen15's classifier plus `NOT_SCRIPTABLE16`), "Plug-ins skipped" and "Not attempted yet" (`LEFT16`, with
+a reason each) sections of report_batch16.md.
+
+## Batch 17 (scenarios 2800-2855): menu items with a known command string
+
+`report_batch17.md` (in `EXTRA_REPORTS`; generator `tools/gen17.py`). Each scenario runs the exact command string
+of its menu item from `master/maya2027_menu_commands.json` (dumped in GUI Maya with `menuItem -q -command`) through
+`maya.mel.eval`: nCloth / nConstraint > Convert Texture to Vertex Map (a black-grey-white V ramp on the map sampled at
+the vertex UVs) and Convert Vertex to Texture Map, nConstraint > Tearable Surface, Texturing / Hypershade > Update PSD
+Networks and Convert PSD to File Texture (`files/b17/layers2.psd`, written by gen17: two raw 8x8 layers; Maya writes
+`files/b17/images/layers2_Composite.iff`, the scenario points the images rule there and restores it), Reference
+Editor > Proxy (`proxyAdd` / `proxySwitch` / `proxyRemove`, sources saved under `files/b17/`) and Shape Editor > Edit >
+Group. Rows marked `unverified` (Convert Vertex to Texture Map: the 3D Paint file texture fails in headless mayapy;
+proxyRemove: deferred; ShapeEditorNewGroup: Shape Editor selection) need a GUI recording. Convert PSD to Layered
+Texture is left out: Maya's PSD reader finds no layer sets in a hand-written PSD. `python3 tools/gen17.py --notes`
+rewrites the untested-item lists at the end of report_batch17.md (`LEFT17`).
+
+## Batch 19 (scenarios 3000-3006): UV Editor and Shape Editor menu bars
+
+`report_batch19.md` (in `EXTRA_REPORTS`; generator `tools/gen19.py`). These menus are Qt-built in Maya 2027, so the GUI
+`menuItem -q -command` dump has no strings for them: commands come from Maya's public docs and runtime command names
+(`runTimeCommand -q -command` in mayapy). UV Editor > Modify > Stack and Orient Shells (UVOrientShells then
+texStackShells, unverified: the string is assumed and headless mayapy stops in getComponentMask), Image > Update PSD
+Networks (UpdatePSDTextureItem), Shape Editor > Shapes > Merge Targets (`blendShape -e -mergeSource ... -mergeTarget`),
+Create > Add Combination Target and Edit > Deselect All (unverified: they read the Shape Editor's selection / call UI
+procedures). Every other UV Editor / Shape Editor item is a tool, view toggle, window or Help item: listed with a reason
+under "Not scriptable" by `python3 tools/gen19.py --notes`.

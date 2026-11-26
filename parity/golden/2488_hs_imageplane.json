@@ -1,0 +1,95 @@
+{
+ "transforms": {
+  "imagePlane1": {
+   "path": "|imagePlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "imagePlaneShape1",
+   "shape_type": "imagePlane",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "imagePlaneShape1"
+ ],
+ "selection_objects": [
+  "imagePlane1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2488_hs_imageplane",
+ "description": "Hypershade > Create > Image Plane (shadingNode imagePlane -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Image Plane"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_n": "imagePlaneShape1",
+  "out_p": [
+   "imagePlane1"
+  ],
+  "out_t": [
+   "imagePlane1"
+  ],
+  "out_type": "imagePlane"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

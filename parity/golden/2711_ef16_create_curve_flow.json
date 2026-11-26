@@ -1,0 +1,4238 @@
+{
+ "transforms": {
+  "Circles": {
+   "path": "|Flow|ControlObjects|Circles",
+   "parent": "ControlObjects",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    -2.220446049250313e-16
+   ]
+  },
+  "ControlObjects": {
+   "path": "|Flow|ControlObjects",
+   "parent": "Flow",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Flow": {
+   "path": "|Flow",
+   "parent": null,
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Flow_circle_0_0": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_0_0",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_0_0Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -45.0,
+    90.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    -1.1102230246251568e-16,
+    0.0,
+    0.7071067811865476,
+    0.7071067811865476,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Flow_circle_0_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_0_1",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_0_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.3,
+    0.271,
+    0.0
+   ],
+   "rotate": [
+    -39.00747255212104,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.6294217415694667,
+    0.7770638784808231,
+    -5.551115123125783e-17,
+    0.0,
+    0.7770638784808233,
+    0.6294217415694667,
+    0.0,
+    0.0,
+    0.3,
+    0.271,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.3,
+    0.271,
+    0.0
+   ]
+  },
+  "Flow_circle_0_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_0_2",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_0_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0
+   ],
+   "rotate": [
+    -32.619243071192805,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    5.5511151231257815e-17,
+    -0.9999999999999998,
+    0.0,
+    -0.5390536964233669,
+    0.8422714006615115,
+    -5.5511151231257815e-17,
+    0.0,
+    0.8422714006615114,
+    0.5390536964233669,
+    2.220446049250313e-16,
+    0.0,
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0
+   ]
+  },
+  "Flow_circle_0_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_0_3",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_0_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.9,
+    0.657,
+    0.0
+   ],
+   "rotate": [
+    -26.10485400909929,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.44001524777298323,
+    0.8979903015775171,
+    -5.551115123125783e-17,
+    0.0,
+    0.897990301577517,
+    0.44001524777298323,
+    1.1102230246251565e-16,
+    0.0,
+    0.9,
+    0.657,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.9,
+    0.657,
+    0.0
+   ]
+  },
+  "Flow_circle_0_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_0_4",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_0_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ],
+   "rotate": [
+    -19.79887635452493,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.33871946827274163,
+    0.9408874118687268,
+    -5.551115123125784e-17,
+    0.0,
+    0.9408874118687269,
+    0.33871946827274163,
+    2.220446049250313e-16,
+    0.0,
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ]
+  },
+  "Flow_circle_1_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_1_1",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_1_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    1.5,
+    0.875,
+    0.0
+   ],
+   "rotate": [
+    -14.036243467926472,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.24253562503633286,
+    0.9701425001453319,
+    -4.163336342344337e-17,
+    0.0,
+    0.9701425001453319,
+    0.24253562503633286,
+    1.1102230246251565e-16,
+    0.0,
+    1.5,
+    0.875,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.5,
+    0.875,
+    0.0
+   ]
+  },
+  "Flow_circle_1_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_1_2",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_1_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0
+   ],
+   "rotate": [
+    -9.090276920822323,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.1579905011066729,
+    0.9874406319167054,
+    -8.326672684688677e-17,
+    0.0,
+    0.9874406319167056,
+    0.1579905011066729,
+    2.220446049250313e-16,
+    0.0,
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0
+   ]
+  },
+  "Flow_circle_1_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_1_3",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_1_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    2.1,
+    0.9729999999999999,
+    0.0
+   ],
+   "rotate": [
+    -5.142764557884227,
+    90.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.08963769949589033,
+    0.9959744388432288,
+    -2.0816681711721685e-17,
+    0.0,
+    0.9959744388432288,
+    0.08963769949589034,
+    1.1102230246251565e-16,
+    0.0,
+    2.1,
+    0.9729999999999999,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.1,
+    0.9729999999999999,
+    0.0
+   ]
+  },
+  "Flow_circle_1_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_1_4",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_1_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ],
+   "rotate": [
+    -2.290610042638521,
+    89.99999999999991,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.6653345369377348e-15,
+    0.0,
+    -1.0,
+    0.0,
+    -0.039968038348871436,
+    0.9992009587217894,
+    -6.591949208711867e-17,
+    0.0,
+    0.9992009587217894,
+    0.03996803834887143,
+    1.6653345369377348e-15,
+    0.0,
+    2.4000000000000004,
+    0.992,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ]
+  },
+  "Flow_circle_2_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_2_1",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_2_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0
+   ],
+   "rotate": [
+    -0.5729386976834807,
+    89.99999999999957,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    7.438494264988549e-15,
+    8.673617379884035e-19,
+    -0.9999999999999999,
+    0.0,
+    -0.009999500037496785,
+    0.9999500037496876,
+    -7.37257477290143e-17,
+    0.0,
+    0.9999500037496875,
+    0.009999500037496785,
+    7.438494264988549e-15,
+    0.0,
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0
+   ]
+  },
+  "Flow_circle_2_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_2_2",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_2_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    3.0,
+    1.0,
+    0.0
+   ],
+   "rotate": [
+    -0.0,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.220446049250313e-16,
+    0.0,
+    3.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Flow_circle_2_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_2_3",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_2_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0
+   ],
+   "rotate": [
+    -0.5729386976834863,
+    89.99999999999959,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    7.105427357601002e-15,
+    0.0,
+    -0.9999999999999999,
+    0.0,
+    -0.00999950003749688,
+    0.9999500037496876,
+    -7.112366251504909e-17,
+    0.0,
+    0.9999500037496875,
+    0.00999950003749688,
+    7.105427357601002e-15,
+    0.0,
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0
+   ]
+  },
+  "Flow_circle_2_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_2_4",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_2_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    3.6,
+    1.008,
+    0.0
+   ],
+   "rotate": [
+    -2.290610042638523,
+    89.99999999999991,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.6653345369377348e-15,
+    0.0,
+    -1.0,
+    0.0,
+    -0.039968038348871464,
+    0.9992009587217894,
+    -6.938893903907228e-17,
+    0.0,
+    0.9992009587217894,
+    0.039968038348871464,
+    1.6653345369377348e-15,
+    0.0,
+    3.6,
+    1.008,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.6,
+    1.008,
+    0.0
+   ]
+  },
+  "Flow_circle_3_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_3_1",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_3_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0
+   ],
+   "rotate": [
+    -5.14276455788429,
+    89.99999999999993,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-15,
+    0.0,
+    -1.0,
+    0.0,
+    -0.08963769949589143,
+    0.9959744388432287,
+    -9.71445146547012e-17,
+    0.0,
+    0.9959744388432288,
+    0.08963769949589143,
+    1.1102230246251565e-15,
+    0.0,
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0
+   ]
+  },
+  "Flow_circle_3_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_3_2",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_3_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    4.199999999999999,
+    1.064,
+    0.0
+   ],
+   "rotate": [
+    -9.090276920822289,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    3.3306690738754696e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.15799050110667232,
+    0.9874406319167055,
+    -6.93889390390723e-17,
+    0.0,
+    0.9874406319167057,
+    0.15799050110667232,
+    3.3306690738754696e-16,
+    0.0,
+    4.199999999999999,
+    1.064,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.199999999999999,
+    1.064,
+    0.0
+   ]
+  },
+  "Flow_circle_3_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_3_3",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_3_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    4.5,
+    1.125,
+    0.0
+   ],
+   "rotate": [
+    -14.036243467926496,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    3.3306690738754696e-16,
+    0.0,
+    -0.9999999999999998,
+    0.0,
+    -0.2425356250363332,
+    0.9701425001453319,
+    -4.163336342344336e-17,
+    0.0,
+    0.9701425001453317,
+    0.2425356250363332,
+    3.3306690738754696e-16,
+    0.0,
+    4.5,
+    1.125,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.5,
+    1.125,
+    0.0
+   ]
+  },
+  "Flow_circle_3_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_3_4",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_3_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ],
+   "rotate": [
+    -19.798876354525003,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    5.551115123125783e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.33871946827274285,
+    0.9408874118687264,
+    -1.6653345369377348e-16,
+    0.0,
+    0.9408874118687265,
+    0.33871946827274285,
+    4.440892098500626e-16,
+    0.0,
+    4.8,
+    1.2160000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ]
+  },
+  "Flow_circle_4_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_4_1",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_4_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0
+   ],
+   "rotate": [
+    -26.10485400909935,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    5.551115123125783e-16,
+    -2.7755575615628914e-17,
+    -1.0,
+    0.0,
+    -0.4400152477729842,
+    0.8979903015775167,
+    -1.942890293094024e-16,
+    0.0,
+    0.8979903015775166,
+    0.4400152477729842,
+    4.440892098500626e-16,
+    0.0,
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0
+   ]
+  },
+  "Flow_circle_4_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_4_2",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_4_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    5.400000000000001,
+    1.5120000000000002,
+    0.0
+   ],
+   "rotate": [
+    -32.6192430711928,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    -5.551115123125784e-17,
+    -1.0000000000000002,
+    0.0,
+    -0.5390536964233669,
+    0.8422714006615116,
+    -2.2204460492503136e-16,
+    0.0,
+    0.8422714006615117,
+    0.539053696423367,
+    1.1102230246251565e-16,
+    0.0,
+    5.400000000000001,
+    1.5120000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.400000000000001,
+    1.5120000000000002,
+    0.0
+   ]
+  },
+  "Flow_circle_4_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles|Flow_circle_4_3",
+   "parent": "Flow_subCircles",
+   "type": "transform",
+   "shape": "Flow_circle_4_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    5.7,
+    1.729,
+    0.0
+   ],
+   "rotate": [
+    -39.00747255212106,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    -5.5511151231257815e-17,
+    -1.0,
+    0.0,
+    -0.6294217415694668,
+    0.777063878480823,
+    -1.1102230246251563e-16,
+    0.0,
+    0.7770638784808228,
+    0.629421741569467,
+    2.220446049250313e-16,
+    0.0,
+    5.7,
+    1.729,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.7,
+    1.729,
+    0.0
+   ]
+  },
+  "Flow_circle_4_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles|Flow_circle_4_4",
+   "parent": "Flow_controlCircles",
+   "type": "transform",
+   "shape": "Flow_circle_4_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    -45.0,
+    90.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    -1.1102230246251568e-16,
+    0.0,
+    0.7071067811865476,
+    0.7071067811865476,
+    0.0,
+    0.0,
+    6.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    6.0,
+    2.0,
+    0.0
+   ]
+  },
+  "Flow_circles": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles",
+   "parent": "Circles",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    -2.220446049250313e-16
+   ]
+  },
+  "Flow_controlCircles": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_controlCircles",
+   "parent": "Flow_circles",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    -2.220446049250313e-16
+   ]
+  },
+  "Flow_controlLocator_0": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_0",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape0",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocator_1": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_1",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.2,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocator_2": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_2",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.4,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocator_3": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_3",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.6,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocator_4": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_4",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.8,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocator_5": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1|superDuplicatedCurveShape1->|Flow_controlLocator_5",
+   "parent": "superDuplicatedCurveShape1",
+   "type": "transform",
+   "shape": "Flow_controlLocator_Shape5",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_controlLocators": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators",
+   "parent": "Flow_locators",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Flow_distanceShell": {
+   "path": "|Flow|ControlObjects|Flow_distanceShell",
+   "parent": "ControlObjects",
+   "type": "transform",
+   "shape": "Flow_distanceShellShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Flow_emitter": {
+   "path": "|Flow|Flow_emitter",
+   "parent": "Flow",
+   "type": "pointEmitter",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Flow_goal": {
+   "path": "|Flow|ControlObjects|Locators|Flow_goal",
+   "parent": "Locators",
+   "type": "transform",
+   "shape": "Flow_goalShape",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_0_0": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_0_0",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_0_Shape0",
+   "shape_type": "locator",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_0_1": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_0_1",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_0_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    0.3,
+    0.271,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.3,
+    0.271,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.3,
+    0.271,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_0_2": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_0_2",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_0_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.6000000000000001,
+    0.4880000000000001,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_0_3": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_0_3",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_0_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    0.9,
+    0.657,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.9,
+    0.657,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.9,
+    0.657,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_0_4": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_0_4",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_0_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_1_1": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_1_1",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_1_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    1.5,
+    0.875,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    1.5,
+    0.875,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.5,
+    0.875,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_1_2": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_1_2",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_1_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.8000000000000003,
+    0.9359999999999999,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_1_3": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_1_3",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_1_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    2.1,
+    0.9729999999999999,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    2.1,
+    0.9729999999999999,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.1,
+    0.9729999999999999,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_1_4": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_1_4",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_1_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    2.4000000000000004,
+    0.992,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_2_1": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_2_1",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_2_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.7000000000000006,
+    0.9990000000000002,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_2_2": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_2_2",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_2_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    3.0,
+    1.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    3.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_2_3": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_2_3",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_2_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.3000000000000007,
+    1.0010000000000001,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_2_4": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_2_4",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_2_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    3.6,
+    1.008,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    3.6,
+    1.008,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.6,
+    1.008,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_3_1": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_3_1",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_3_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.9000000000000004,
+    1.0270000000000001,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_3_2": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_3_2",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_3_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    4.199999999999999,
+    1.064,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    4.199999999999999,
+    1.064,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.199999999999999,
+    1.064,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_3_3": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_3_3",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_3_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    4.5,
+    1.125,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    4.5,
+    1.125,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.5,
+    1.125,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_3_4": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_3_4",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_3_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    4.8,
+    1.2160000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_4_1": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_4_1",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_4_Shape1",
+   "shape_type": "locator",
+   "translate": [
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.1000000000000005,
+    1.3430000000000004,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_4_2": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_4_2",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_4_Shape2",
+   "shape_type": "locator",
+   "translate": [
+    5.400000000000001,
+    1.5120000000000002,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    5.400000000000001,
+    1.5120000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.400000000000001,
+    1.5120000000000002,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_4_3": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators|Flow_locator_4_3",
+   "parent": "Flow_subLocators",
+   "type": "transform",
+   "shape": "Flow_locator_4_Shape3",
+   "shape_type": "locator",
+   "translate": [
+    5.7,
+    1.729,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    5.7,
+    1.729,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    5.7,
+    1.729,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locator_4_4": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_4_4",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "Flow_locator_4_Shape4",
+   "shape_type": "locator",
+   "translate": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.0,
+    6.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "Flow_locators": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators",
+   "parent": "Locators",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Flow_particle": {
+   "path": "|Flow|Flow_particle",
+   "parent": "Flow",
+   "type": "transform",
+   "shape": "Flow_particleShape",
+   "shape_type": "particle",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Flow_scalableCircles": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles",
+   "parent": "Circles",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    -2.220446049250313e-16
+   ]
+  },
+  "Flow_subCircles": {
+   "path": "|Flow|ControlObjects|Circles|Flow_circles|Flow_subCircles",
+   "parent": "Flow_circles",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    -2.220446049250313e-16
+   ]
+  },
+  "Flow_subLocators": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_subLocators",
+   "parent": "Flow_locators",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Locators": {
+   "path": "|Flow|ControlObjects|Locators",
+   "parent": "ControlObjects",
+   "type": "transform",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    1.0,
+    0.0
+   ]
+  },
+  "SelectionLocal": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|Flow_locator_0_0|SelectionLocal",
+   "parent": "Flow_locator_0_0",
+   "type": "transform",
+   "shape": "SelectionLocalShape",
+   "shape_type": "locator",
+   "translate": [
+    0.17669459286380373,
+    0.7142450304745331,
+    -0.610089989505525
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.35338918572760747,
+    1.4284900609490663,
+    -1.22017997901105,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.35338918572760747,
+    1.4284900609490663,
+    -1.22017997901105
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "SelectionLocator": {
+   "path": "|Flow|ControlObjects|Locators|Flow_locators|Flow_controlLocators|SelectionLocator",
+   "parent": "Flow_controlLocators",
+   "type": "transform",
+   "shape": "SelectionLocatorShape",
+   "shape_type": "locator",
+   "translate": [
+    0.35338918572760747,
+    1.4284900609490663,
+    -1.22017997901105
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.35338918572760747,
+    1.4284900609490663,
+    -1.22017997901105,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.35338918572760747,
+    1.4284900609490663,
+    -1.22017997901105
+   ],
+   "shape_attrs": {
+    "localPosition": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "localScale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "control_Circle_0": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_0",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_0Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -45.0,
+    90.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    -1.1102230246251568e-16,
+    0.0,
+    0.7071067811865476,
+    0.7071067811865476,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "control_Circle_1": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_1",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_1Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ],
+   "rotate": [
+    -19.79887635452493,
+    89.99999999999999,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.220446049250313e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.33871946827274163,
+    0.9408874118687268,
+    -5.551115123125784e-17,
+    0.0,
+    0.9408874118687269,
+    0.33871946827274163,
+    2.220446049250313e-16,
+    0.0,
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.2000000000000002,
+    0.7840000000000003,
+    0.0
+   ]
+  },
+  "control_Circle_2": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_2",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_2Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ],
+   "rotate": [
+    -2.290610042638521,
+    89.99999999999991,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.6653345369377348e-15,
+    0.0,
+    -1.0,
+    0.0,
+    -0.039968038348871436,
+    0.9992009587217894,
+    -6.591949208711867e-17,
+    0.0,
+    0.9992009587217894,
+    0.03996803834887143,
+    1.6653345369377348e-15,
+    0.0,
+    2.4000000000000004,
+    0.992,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.4000000000000004,
+    0.992,
+    0.0
+   ]
+  },
+  "control_Circle_3": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_3",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_3Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    3.6,
+    1.008,
+    0.0
+   ],
+   "rotate": [
+    -2.290610042638523,
+    89.99999999999991,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.6653345369377348e-15,
+    0.0,
+    -1.0,
+    0.0,
+    -0.039968038348871464,
+    0.9992009587217894,
+    -6.938893903907228e-17,
+    0.0,
+    0.9992009587217894,
+    0.039968038348871464,
+    1.6653345369377348e-15,
+    0.0,
+    3.6,
+    1.008,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.6,
+    1.008,
+    0.0
+   ]
+  },
+  "control_Circle_4": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_4",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_4Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ],
+   "rotate": [
+    -19.798876354525003,
+    89.99999999999997,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    5.551115123125783e-16,
+    0.0,
+    -1.0,
+    0.0,
+    -0.33871946827274285,
+    0.9408874118687264,
+    -1.6653345369377348e-16,
+    0.0,
+    0.9408874118687265,
+    0.33871946827274285,
+    4.440892098500626e-16,
+    0.0,
+    4.8,
+    1.2160000000000002,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.8,
+    1.2160000000000002,
+    0.0
+   ]
+  },
+  "control_Circle_5": {
+   "path": "|Flow|ControlObjects|Circles|Flow_scalableCircles|control_Circle_5",
+   "parent": "Flow_scalableCircles",
+   "type": "transform",
+   "shape": "control_Circle_5Shape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    6.0,
+    2.0,
+    0.0
+   ],
+   "rotate": [
+    -45.0,
+    90.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.1102230246251565e-16,
+    0.0,
+    -1.0000000000000002,
+    0.0,
+    -0.7071067811865476,
+    0.7071067811865475,
+    -1.1102230246251568e-16,
+    0.0,
+    0.7071067811865476,
+    0.7071067811865476,
+    0.0,
+    0.0,
+    6.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    6.0,
+    2.0,
+    0.0
+   ]
+  },
+  "path": {
+   "path": "|path",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "superDuplicatedCurve1": {
+   "path": "|Flow|ControlObjects|superDuplicatedCurve1",
+   "parent": "ControlObjects",
+   "type": "transform",
+   "shape": "superDuplicatedCurveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": false,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [
+  {
+   "name": "Flow_circle_0_0_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_0_0"
+  },
+  {
+   "name": "Flow_circle_0_0_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_0_0"
+  },
+  {
+   "name": "Flow_circle_0_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_0_1"
+  },
+  {
+   "name": "Flow_circle_0_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_0_1"
+  },
+  {
+   "name": "Flow_circle_0_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_0_2"
+  },
+  {
+   "name": "Flow_circle_0_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_0_2"
+  },
+  {
+   "name": "Flow_circle_0_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_0_3"
+  },
+  {
+   "name": "Flow_circle_0_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_0_3"
+  },
+  {
+   "name": "Flow_circle_0_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_0_4"
+  },
+  {
+   "name": "Flow_circle_0_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_0_4"
+  },
+  {
+   "name": "Flow_circle_1_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_1_1"
+  },
+  {
+   "name": "Flow_circle_1_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_1_1"
+  },
+  {
+   "name": "Flow_circle_1_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_1_2"
+  },
+  {
+   "name": "Flow_circle_1_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_1_2"
+  },
+  {
+   "name": "Flow_circle_1_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_1_3"
+  },
+  {
+   "name": "Flow_circle_1_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_1_3"
+  },
+  {
+   "name": "Flow_circle_1_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_1_4"
+  },
+  {
+   "name": "Flow_circle_1_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_1_4"
+  },
+  {
+   "name": "Flow_circle_2_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_2_1"
+  },
+  {
+   "name": "Flow_circle_2_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_2_1"
+  },
+  {
+   "name": "Flow_circle_2_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_2_2"
+  },
+  {
+   "name": "Flow_circle_2_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_2_2"
+  },
+  {
+   "name": "Flow_circle_2_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_2_3"
+  },
+  {
+   "name": "Flow_circle_2_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_2_3"
+  },
+  {
+   "name": "Flow_circle_2_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_2_4"
+  },
+  {
+   "name": "Flow_circle_2_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_2_4"
+  },
+  {
+   "name": "Flow_circle_3_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_3_1"
+  },
+  {
+   "name": "Flow_circle_3_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_3_1"
+  },
+  {
+   "name": "Flow_circle_3_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_3_2"
+  },
+  {
+   "name": "Flow_circle_3_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_3_2"
+  },
+  {
+   "name": "Flow_circle_3_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_3_3"
+  },
+  {
+   "name": "Flow_circle_3_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_3_3"
+  },
+  {
+   "name": "Flow_circle_3_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_3_4"
+  },
+  {
+   "name": "Flow_circle_3_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_3_4"
+  },
+  {
+   "name": "Flow_circle_4_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_4_1"
+  },
+  {
+   "name": "Flow_circle_4_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_4_1"
+  },
+  {
+   "name": "Flow_circle_4_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_4_2"
+  },
+  {
+   "name": "Flow_circle_4_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_4_2"
+  },
+  {
+   "name": "Flow_circle_4_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_4_3"
+  },
+  {
+   "name": "Flow_circle_4_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_4_3"
+  },
+  {
+   "name": "Flow_circle_4_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "Flow_circle_4_4"
+  },
+  {
+   "name": "Flow_circle_4_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "Flow_circle_4_4"
+  },
+  {
+   "name": "SelectionLocator_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "SelectionLocator"
+  },
+  {
+   "name": "control_Circle_0_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_0"
+  },
+  {
+   "name": "control_Circle_0_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_0"
+  },
+  {
+   "name": "control_Circle_1_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_1"
+  },
+  {
+   "name": "control_Circle_1_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_1"
+  },
+  {
+   "name": "control_Circle_2_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_2"
+  },
+  {
+   "name": "control_Circle_2_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_2"
+  },
+  {
+   "name": "control_Circle_3_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_3"
+  },
+  {
+   "name": "control_Circle_3_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_3"
+  },
+  {
+   "name": "control_Circle_4_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_4"
+  },
+  {
+   "name": "control_Circle_4_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_4"
+  },
+  {
+   "name": "control_Circle_5_pointConstraint1",
+   "type": "pointConstraint",
+   "owner": "control_Circle_5"
+  },
+  {
+   "name": "control_Circle_5_tangentConstraint1",
+   "type": "tangentConstraint",
+   "owner": "control_Circle_5"
+  }
+ ],
+ "selection": [
+  "Flow"
+ ],
+ "selection_objects": [
+  "Flow"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2711_ef16_create_curve_flow",
+ "description": "Effects > Flow > Create Curve Flow (CurveFlow, default options) along a selected curve.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Effects/Flow/Create Curve Flow"
+  ],
+  "unverified": "the runtime command acts on UI state (performDynamicsClipEffects Flow (batch 15's headless run failed)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:21:01",
+ "outputs": {
+  "out_t": [
+   "Circles",
+   "ControlObjects",
+   "Flow",
+   "Flow_circle_0_0",
+   "Flow_circle_0_0_pointConstraint1",
+   "Flow_circle_0_0_tangentConstraint1",
+   "Flow_circle_0_1",
+   "Flow_circle_0_1_pointConstraint1",
+   "Flow_circle_0_1_tangentConstraint1",
+   "Flow_circle_0_2",
+   "Flow_circle_0_2_pointConstraint1",
+   "Flow_circle_0_2_tangentConstraint1",
+   "Flow_circle_0_3",
+   "Flow_circle_0_3_pointConstraint1",
+   "Flow_circle_0_3_tangentConstraint1",
+   "Flow_circle_0_4",
+   "Flow_circle_0_4_pointConstraint1",
+   "Flow_circle_0_4_tangentConstraint1",
+   "Flow_circle_1_1",
+   "Flow_circle_1_1_pointConstraint1",
+   "Flow_circle_1_1_tangentConstraint1",
+   "Flow_circle_1_2",
+   "Flow_circle_1_2_pointConstraint1",
+   "Flow_circle_1_2_tangentConstraint1",
+   "Flow_circle_1_3",
+   "Flow_circle_1_3_pointConstraint1",
+   "Flow_circle_1_3_tangentConstraint1",
+   "Flow_circle_1_4",
+   "Flow_circle_1_4_pointConstraint1",
+   "Flow_circle_1_4_tangentConstraint1",
+   "Flow_circle_2_1",
+   "Flow_circle_2_1_pointConstraint1",
+   "Flow_circle_2_1_tangentConstraint1",
+   "Flow_circle_2_2",
+   "Flow_circle_2_2_pointConstraint1",
+   "Flow_circle_2_2_tangentConstraint1",
+   "Flow_circle_2_3",
+   "Flow_circle_2_3_pointConstraint1",
+   "Flow_circle_2_3_tangentConstraint1",
+   "Flow_circle_2_4",
+   "Flow_circle_2_4_pointConstraint1",
+   "Flow_circle_2_4_tangentConstraint1",
+   "Flow_circle_3_1",
+   "Flow_circle_3_1_pointConstraint1",
+   "Flow_circle_3_1_tangentConstraint1",
+   "Flow_circle_3_2",
+   "Flow_circle_3_2_pointConstraint1",
+   "Flow_circle_3_2_tangentConstraint1",
+   "Flow_circle_3_3",
+   "Flow_circle_3_3_pointConstraint1",
+   "Flow_circle_3_3_tangentConstraint1",
+   "Flow_circle_3_4",
+   "Flow_circle_3_4_pointConstraint1",
+   "Flow_circle_3_4_tangentConstraint1",
+   "Flow_circle_4_1",
+   "Flow_circle_4_1_pointConstraint1",
+   "Flow_circle_4_1_tangentConstraint1",
+   "Flow_circle_4_2",
+   "Flow_circle_4_2_pointConstraint1",
+   "Flow_circle_4_2_tangentConstraint1",
+   "Flow_circle_4_3",
+   "Flow_circle_4_3_pointConstraint1",
+   "Flow_circle_4_3_tangentConstraint1",
+   "Flow_circle_4_4",
+   "Flow_circle_4_4_pointConstraint1",
+   "Flow_circle_4_4_tangentConstraint1",
+   "Flow_circles",
+   "Flow_controlCircles",
+   "Flow_controlLocators",
+   "Flow_distanceShell",
+   "Flow_emitter",
+   "Flow_goal",
+   "Flow_locator_0_0",
+   "Flow_locator_0_1",
+   "Flow_locator_0_2",
+   "Flow_locator_0_3",
+   "Flow_locator_0_4",
+   "Flow_locator_1_1",
+   "Flow_locator_1_2",
+   "Flow_locator_1_3",
+   "Flow_locator_1_4",
+   "Flow_locator_2_1",
+   "Flow_locator_2_2",
+   "Flow_locator_2_3",
+   "Flow_locator_2_4",
+   "Flow_locator_3_1",
+   "Flow_locator_3_2",
+   "Flow_locator_3_3",
+   "Flow_locator_3_4",
+   "Flow_locator_4_1",
+   "Flow_locator_4_2",
+   "Flow_locator_4_3",
+   "Flow_locator_4_4",
+   "Flow_locators",
+   "Flow_particle",
+   "Flow_scalableCircles",
+   "Flow_subCircles",
+   "Flow_subLocators",
+   "Locators",
+   "SelectionLocal",
+   "SelectionLocator",
+   "SelectionLocator_pointConstraint1",
+   "control_Circle_0",
+   "control_Circle_0_pointConstraint1",
+   "control_Circle_0_tangentConstraint1",
+   "control_Circle_1",
+   "control_Circle_1_pointConstraint1",
+   "control_Circle_1_tangentConstraint1",
+   "control_Circle_2",
+   "control_Circle_2_pointConstraint1",
+   "control_Circle_2_tangentConstraint1",
+   "control_Circle_3",
+   "control_Circle_3_pointConstraint1",
+   "control_Circle_3_tangentConstraint1",
+   "control_Circle_4",
+   "control_Circle_4_pointConstraint1",
+   "control_Circle_4_tangentConstraint1",
+   "control_Circle_5",
+   "control_Circle_5_pointConstraint1",
+   "control_Circle_5_tangentConstraint1",
+   "path",
+   "superDuplicatedCurve1",
+   "superDuplicatedCurveShape1->Flow_controlLocator_0",
+   "superDuplicatedCurveShape1->Flow_controlLocator_1",
+   "superDuplicatedCurveShape1->Flow_controlLocator_2",
+   "superDuplicatedCurveShape1->Flow_controlLocator_3",
+   "superDuplicatedCurveShape1->Flow_controlLocator_4",
+   "superDuplicatedCurveShape1->Flow_controlLocator_5"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

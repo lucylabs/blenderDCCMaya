@@ -1,0 +1,90 @@
+{
+ "transforms": {
+  "ctrl": {
+   "path": "|ctrl",
+   "parent": null,
+   "type": "transform",
+   "shape": "ctrlShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ctrl"
+ ],
+ "selection_objects": [
+  "ctrl"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "537_dp_override_shape",
+ "description": "Drawing overrides on a joint chain's root and on a curve shape (overrideEnabled + overrideColor 17 on the shape),\nvalues read back from transform and shape.",
+ "parity": {
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_shape": [
+   "ctrlShape",
+   true,
+   17
+  ],
+  "out_xform": [
+   false,
+   0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

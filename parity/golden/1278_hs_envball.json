@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "envBall1"
+ ],
+ "selection_objects": [
+  "envBall1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1278_hs_envball",
+ "description": "Hypershade > Create > Environment Textures > Env Ball (shadingNode -asTexture envBall): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/Environment Textures/Env Ball"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "eyeSpace": false,
+   "reflect": true
+  },
+  "out_name": "envBall1",
+  "out_type": "envBall"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

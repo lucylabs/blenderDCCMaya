@@ -1,0 +1,457 @@
+{
+ "transforms": {
+  "pCube1": {
+   "path": "|pCube1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pCubeShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pCubeShape1": {
+   "transform": "pCube1",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pCubeShape1": [
+   [
+    "polyPlanarProj1",
+    "polyPlanarProj"
+   ],
+   [
+    "polyCube1",
+    "polyCube"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "pCube1",
+  "pCube1.f[0:5]"
+ ],
+ "selection_objects": [
+  "pCube1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "119_node_attrs_planar_proj",
+ "description": "UV > Planar (md y) on a cube: polyPlanarProj1 keyable / Channel Box attributes in order with their values (for the kit's Channel Box INPUTS rows).",
+ "parity": {
+  "issues": [
+   454
+  ],
+  "tol": {},
+  "skip": [
+   "uvs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:42:40",
+ "outputs": {
+  "out_cb_values": {},
+  "out_channel_box": [],
+  "out_keyable": [
+   "projectionCenter",
+   "projectionCenterX",
+   "projectionCenterY",
+   "projectionCenterZ",
+   "imageCenter",
+   "imageCenterX",
+   "imageCenterY",
+   "rotate",
+   "rotateX",
+   "rotateY",
+   "rotateZ",
+   "projectionScale",
+   "projectionWidth",
+   "projectionHeight",
+   "imageScale",
+   "imageScaleU",
+   "imageScaleV",
+   "rotationAngle",
+   "radius"
+  ],
+  "out_node": "polyPlanarProj1",
+  "out_values": {
+   "projectionCenter": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "projectionCenterX": 0.0,
+   "projectionCenterY": 0.0,
+   "projectionCenterZ": 0.0,
+   "imageCenter": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "imageCenterX": 0.5,
+   "imageCenterY": 0.5,
+   "rotate": [
+    [
+     -90.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "rotateX": -90.0,
+   "rotateY": 0.0,
+   "rotateZ": 0.0,
+   "projectionScale": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "projectionWidth": 1.0,
+   "projectionHeight": 1.0,
+   "imageScale": [
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "imageScaleU": 1.0,
+   "imageScaleV": 1.0,
+   "rotationAngle": 0.0,
+   "radius": 10.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "unitConversion1"
+ ],
+ "selection_objects": [
+  "unitConversion1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1485_hs_scalar_utilities",
+ "description": "Hypershade > Create > Scalar Utilities: floatComposite, floatConstant, floatCorrect, floatMath, unitConversion (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Scalar Utilities/Float Composite",
+   "Hypershade/Create/Scalar Utilities/Float Constant",
+   "Hypershade/Create/Scalar Utilities/Float Correct",
+   "Hypershade/Create/Scalar Utilities/Float Math",
+   "Hypershade/Create/Scalar Utilities/Unit Conversion"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_nodes": {
+   "floatComposite": [
+    "floatComposite1",
+    "floatComposite"
+   ],
+   "floatConstant": [
+    "floatConstant1",
+    "floatConstant"
+   ],
+   "floatCorrect": [
+    "floatCorrect1",
+    "floatCorrect"
+   ],
+   "floatMath": [
+    "floatMath1",
+    "floatMath"
+   ],
+   "unitConversion": [
+    "unitConversion1",
+    "unitConversion"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

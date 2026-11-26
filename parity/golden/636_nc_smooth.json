@@ -1,0 +1,139 @@
+{
+ "transforms": {
+  "zig": {
+   "path": "|zig",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "zig",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    4
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    7
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     2.2394209044466904,
+     2.8626915706494582,
+     0.0
+    ],
+    [
+     2.999999999999999,
+     2.2986417568393165,
+     0.0
+    ],
+    [
+     3.7605790955533083,
+     2.8626915706494582,
+     0.0
+    ],
+    [
+     5.0,
+     2.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "636_nc_smooth",
+ "description": "Curves > Smooth (smoothCurve -s 10) on all CVs of a zig-zag 7-CV curve, ends kept.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {
+   "pos": 0.001
+  },
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:38:37",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

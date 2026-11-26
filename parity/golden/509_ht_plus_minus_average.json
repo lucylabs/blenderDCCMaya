@@ -1,0 +1,63 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "plusMinusAverage1"
+ ],
+ "selection_objects": [
+  "plusMinusAverage1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "509_ht_plus_minus_average",
+ "description": "Utility plusMinusAverage: input1D[0..2] and input3D[0..1] with sum / subtract / average.",
+ "parity": {
+  "issues": [
+   122
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_default_op": 1,
+  "out_res": [
+   [
+    3.5,
+    [
+     11.0,
+     22.0,
+     33.0
+    ]
+   ],
+   [
+    -0.5,
+    [
+     -9.0,
+     -18.0,
+     -27.0
+    ]
+   ],
+   [
+    1.1666666269302368,
+    [
+     5.5,
+     11.0,
+     16.5
+    ]
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

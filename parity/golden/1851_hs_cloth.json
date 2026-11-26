@@ -1,0 +1,46 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "cloth1"
+ ],
+ "selection_objects": [
+  "cloth1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1851_hs_cloth",
+ "description": "Hypershade > Create > 2D Textures > Cloth (shadingNode -asTexture cloth): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/2D Textures/Cloth"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "uWidth": 0.75,
+   "vWidth": 0.75,
+   "alphaGain": 1.0
+  },
+  "out_name": "cloth1",
+  "out_type": "cloth"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

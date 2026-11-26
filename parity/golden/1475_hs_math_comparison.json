@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "min1"
+ ],
+ "selection_objects": [
+  "min1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1475_hs_math_comparison",
+ "description": "Hypershade > Create > Math Utilities > Comparison: equal, greaterThan, lessThan, max, min (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Comparison/Equal",
+   "Hypershade/Create/Math Utilities/Comparison/Greater Than",
+   "Hypershade/Create/Math Utilities/Comparison/Less Than",
+   "Hypershade/Create/Math Utilities/Comparison/Max",
+   "Hypershade/Create/Math Utilities/Comparison/Min"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "equal": [
+    "equal1",
+    "equal"
+   ],
+   "greaterThan": [
+    "greaterThan1",
+    "greaterThan"
+   ],
+   "lessThan": [
+    "lessThan1",
+    "lessThan"
+   ],
+   "max": [
+    "max1",
+    "max"
+   ],
+   "min": [
+    "min1",
+    "min"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

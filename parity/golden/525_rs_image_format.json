@@ -1,0 +1,38 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "525_rs_image_format",
+ "description": "Render Settings: image format PNG (32) then JPEG (8), and the imfPluginKey string.",
+ "parity": {
+  "issues": [
+   101
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:05:51",
+ "outputs": {
+  "out_default": [
+   32,
+   ""
+  ],
+  "out_jpg": 8,
+  "out_png": 32
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

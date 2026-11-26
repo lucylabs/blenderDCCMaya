@@ -1,0 +1,70 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "subtract1"
+ ],
+ "selection_objects": [
+  "subtract1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1476_hs_math_operation",
+ "description": "Hypershade > Create > Math Utilities > Operation: average, inverseLerp, log, modulo, power, subtract (shadingNode -asUtility), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Math Utilities/Operation/Average",
+   "Hypershade/Create/Math Utilities/Operation/Inverse Lerp",
+   "Hypershade/Create/Math Utilities/Operation/Log",
+   "Hypershade/Create/Math Utilities/Operation/Modulo",
+   "Hypershade/Create/Math Utilities/Operation/Power",
+   "Hypershade/Create/Math Utilities/Operation/Subtract"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:29",
+ "outputs": {
+  "out_nodes": {
+   "average": [
+    "average1",
+    "average"
+   ],
+   "inverseLerp": [
+    "inverseLerp1",
+    "inverseLerp"
+   ],
+   "log": [
+    "log1",
+    "log"
+   ],
+   "modulo": [
+    "modulo1",
+    "modulo"
+   ],
+   "power": [
+    "power1",
+    "power"
+   ],
+   "subtract": [
+    "subtract1",
+    "subtract"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

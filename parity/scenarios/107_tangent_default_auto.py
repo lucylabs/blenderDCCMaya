@@ -1,0 +1,9 @@
+"""Default tangents (Maya 2027 default: auto) on translateY keys 1/8/16/24 with an overshoot case."""
+PARITY = {"issues": [151], "tol": {}, "skip": ["uvs"]}  # UVs: see 01_poly_cube (cmds.polyCube UV layout)
+
+import maya.cmds as cmds
+
+cube = cmds.polyCube()[0]
+for t, v in ((1, 0), (8, 10), (16, 10.5), (24, 0)):
+    cmds.setKeyframe(cube, attribute="translateY", t=t, v=v)
+out_itt = cmds.keyTangent(cube, attribute="translateY", q=True, inTangentType=True)

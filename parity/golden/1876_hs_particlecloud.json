@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "particleCloud2"
+ ],
+ "selection_objects": [
+  "particleCloud2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1876_hs_particlecloud",
+ "description": "Hypershade > Create > Volumetric Materials > Particle Cloud (shadingNode -asShader particleCloud): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Volumetric Materials/Particle Cloud"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "density": 1.0,
+   "glowIntensity": 0.0
+  },
+  "out_name": "particleCloud2",
+  "out_type": "particleCloud"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1168_rs_defaults",
+ "description": "Render Settings defaults in a new scene: size, frame range, image format.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Render/Render Settings..."
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:38",
+ "outputs": {
+  "out_anim": false,
+  "out_fmt": 32,
+  "out_range": [
+   1.0,
+   10.0
+  ],
+  "out_wh": [
+   960,
+   540
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

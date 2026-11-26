@@ -1,0 +1,54 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "psd1"
+ ],
+ "selection_objects": [
+  "psd1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3001_uve19_update_psd_networks",
+ "description": "UV Editor > Image > Update PSD Networks (UpdatePSDTextureItem, the Texturing menu's item) of a selected psdFileTex on a lambert.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "UV Editor/Image/Update PSD Networks"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T16:41:14",
+ "outputs": {
+  "out_col": [
+   "psd1.outColor"
+  ],
+  "out_ls": [
+   "Composite"
+  ],
+  "out_sel": [
+   "psd1"
+  ],
+  "out_tex": [
+   [
+    "psd1",
+    "psdFileTex"
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

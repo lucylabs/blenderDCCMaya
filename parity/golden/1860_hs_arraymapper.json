@@ -1,0 +1,45 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "arrayMapper1"
+ ],
+ "selection_objects": [
+  "arrayMapper1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1860_hs_arraymapper",
+ "description": "Hypershade > Create > General Utilities > Array Mapper (shadingNode -asUtility arrayMapper): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/General Utilities/Array Mapper"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:12:00",
+ "outputs": {
+  "out_attrs": {
+   "minValue": 0.0,
+   "maxValue": 1.0
+  },
+  "out_name": "arrayMapper1",
+  "out_type": "arrayMapper"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

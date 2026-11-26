@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "envSphere1"
+ ],
+ "selection_objects": [
+  "envSphere1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1487_hs_env_textures",
+ "description": "Hypershade > Create > Environment Textures: envCube, envSphere (shadingNode -asTexture), node names and types.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Environment Textures/Env Cube",
+   "Hypershade/Create/Environment Textures/Env Sphere"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T22:02:30",
+ "outputs": {
+  "out_nodes": {
+   "envCube": [
+    "envCube1",
+    "envCube"
+   ],
+   "envSphere": [
+    "envSphere1",
+    "envSphere"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

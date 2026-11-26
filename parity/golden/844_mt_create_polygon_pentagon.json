@@ -1,0 +1,214 @@
+{
+ "transforms": {
+  "penta": {
+   "path": "|penta",
+   "parent": null,
+   "type": "transform",
+   "shape": "pentaShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pentaShape": {
+   "transform": "penta",
+   "vertices": 5,
+   "edges": 5,
+   "faces": 1,
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     3.0,
+     0.0
+    ],
+    [
+     -1.0,
+     1.5,
+     0.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 5,
+   "uvs": [
+    [
+     0.25,
+     0.0
+    ],
+    [
+     0.75,
+     0.0
+    ],
+    [
+     1.0,
+     0.375
+    ],
+    [
+     0.5,
+     0.75
+    ],
+    [
+     0.0,
+     0.375
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.75,
+      0.0
+     ],
+     [
+      1.0,
+      0.375
+     ],
+     [
+      0.5,
+      0.75
+     ],
+     [
+      0.0,
+      0.375
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pentaShape": [
+   [
+    "polyCreateFace1",
+    "polyCreateFace"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "penta"
+ ],
+ "selection_objects": [
+  "penta"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "844_mt_create_polygon_pentagon",
+ "description": "Mesh Tools > Create Polygon (polyCreateFacet) with five points in the XY plane.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Mesh Tools/Create Polygon"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {
+  "out_f": [
+   "penta",
+   "polyCreateFace1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

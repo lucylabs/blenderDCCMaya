@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "hairPhysicalShader1"
+ ],
+ "selection_objects": [
+  "hairPhysicalShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2483_hs_hairphysicalshader",
+ "description": "Hypershade > Create > Materials/Hair Physical Shader (shadingNode hairPhysicalShader -asShader).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Materials/Hair Physical Shader"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T07:50:33",
+ "outputs": {
+  "out_n": "hairPhysicalShader1",
+  "out_p": null,
+  "out_t": [],
+  "out_type": "hairPhysicalShader"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

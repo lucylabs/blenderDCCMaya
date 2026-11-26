@@ -1,0 +1,103 @@
+{
+ "transforms": {
+  "sphere1": {
+   "path": "|sphere1",
+   "parent": null,
+   "type": "transform",
+   "shape": "sphereShape1",
+   "shape_type": "renderSphere",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "sphereShape1"
+ ],
+ "selection_objects": [
+  "sphere1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1939_cr_volume_sphere",
+ "description": "Create > Volume Primitives > Sphere (CreateVolumeSphere: createImplicitVolume sphere).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Volume Primitives/Sphere"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T04:13:34",
+ "outputs": {
+  "out_mat": [
+   "lambert1",
+   "openPBR_shader1",
+   "particleCloud1",
+   "sphereFog",
+   "standardSurface1"
+  ],
+  "out_sel": [
+   "sphereShape1"
+  ],
+  "out_t": [
+   "sphere1"
+  ],
+  "out_types": [
+   "renderSphere"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

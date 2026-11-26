@@ -1,0 +1,131 @@
+{
+ "transforms": {
+  "ns": {
+   "path": "|ns",
+   "parent": null,
+   "type": "transform",
+   "shape": "nsShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2638_su_move_seam",
+ "description": "Surfaces > Move Seam (MoveSurfaceSeam) of a NURBS sphere to the isoparm u[1].",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Surfaces/Move Seam"
+  ],
+  "unverified": "no change in headless mayapy (the isoparm pick): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {
+  "out_cv": [
+   [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "out_rng": [
+   0.0,
+   4.0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

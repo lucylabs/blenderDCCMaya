@@ -1,0 +1,237 @@
+{
+ "transforms": {
+  "j1": {
+   "path": "|j1",
+   "parent": null,
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9486832980505139,
+    0.3162277660168377,
+    0.0,
+    0.0,
+    -0.3162277660168377,
+    0.9486832980505139,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "jointOrient": [
+     18.434948822922,
+     -0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j2": {
+   "path": "|j1|j2",
+   "parent": "j1",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.162277660168379,
+    7.771561172376096e-16
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9486832980505138,
+    -0.316227766016838,
+    0.0,
+    0.0,
+    0.316227766016838,
+    0.9486832980505138,
+    0.0,
+    0.0,
+    2.9999999999999996,
+    1.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    2.9999999999999996,
+    1.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     2.9999999999999996,
+     1.0
+    ],
+    "jointOrient": [
+     -36.869897645844006,
+     0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  },
+  "j3": {
+   "path": "|j1|j2|j3",
+   "parent": "j2",
+   "type": "joint",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    3.162277660168379,
+    2.220446049250313e-16
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9999999999999999,
+    -1.1102230246251565e-16,
+    0.0,
+    0.0,
+    1.1102230246251565e-16,
+    0.9999999999999999,
+    0.0,
+    0.0,
+    5.999999999999999,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    5.999999999999999,
+    0.0
+   ],
+   "joint": {
+    "world_position": [
+     0.0,
+     5.999999999999999,
+     0.0
+    ],
+    "jointOrient": [
+     18.43494882292201,
+     -0.0,
+     0.0
+    ],
+    "radius": 1.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "j3"
+ ],
+ "selection_objects": [
+  "j3"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2111_ov13_orient_yzx_zup",
+ "description": "Skeleton > Orient Joint (joint -e -oj yzx -sao zup -ch) of a three-joint chain.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Skeleton/Orient Joint"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T05:14:28",
+ "outputs": {
+  "out_jo": [
+   [
+    18.434948822922,
+    -0.0,
+    0.0
+   ],
+   [
+    -36.869897645844006,
+    0.0,
+    0.0
+   ],
+   [
+    18.43494882292201,
+    -0.0,
+    0.0
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

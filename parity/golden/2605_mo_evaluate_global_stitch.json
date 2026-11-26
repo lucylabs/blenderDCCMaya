@@ -1,0 +1,233 @@
+{
+ "transforms": {
+  "surfA": {
+   "path": "|surfA",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfAShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "surfAglobalStitchedSurface1": {
+   "path": "|surfAglobalStitchedSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfAglobalStitchedSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "surfB": {
+   "path": "|surfB",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfBShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    2.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.1,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.1,
+    0.0,
+    0.0
+   ]
+  },
+  "surfBglobalStitchedSurface1": {
+   "path": "|surfBglobalStitchedSurface1",
+   "parent": null,
+   "type": "transform",
+   "shape": "surfBglobalStitchedSurfaceShape1",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    2.1,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    2.1,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    2.1,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "surfAglobalStitchedSurface1",
+  "surfBglobalStitchedSurface1"
+ ],
+ "selection_objects": [
+  "surfAglobalStitchedSurface1",
+  "surfBglobalStitchedSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2605_mo_evaluate_global_stitch",
+ "description": "Modify > Evaluate Nodes > Global Stitch off, then on (doEnableNodeItems false / true globalstitch).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Modify/Evaluate Nodes/Global Stitch"
+  ],
+  "unverified": "the runtime command acts on UI state (doEnableNodeItems, a no-op in headless mayapy (2011_mo_evaluate_fluids too)): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T08:47:56",
+ "outputs": {
+  "out_off": 0,
+  "out_on": 0
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

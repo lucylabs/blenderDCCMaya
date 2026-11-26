@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "doubleShadingSwitch1"
+ ],
+ "selection_objects": [
+  "doubleShadingSwitch1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2269_hs_doubleshadingswitch",
+ "description": "Hypershade > Create > Switch Utilities > Double Switch (shadingNode doubleShadingSwitch -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Switch Utilities/Double Switch"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:18",
+ "outputs": {
+  "out_ls": [
+   "doubleShadingSwitch1"
+  ],
+  "out_n": "doubleShadingSwitch1",
+  "out_type": "doubleShadingSwitch"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

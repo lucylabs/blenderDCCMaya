@@ -1,0 +1,42 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "bump3d1"
+ ],
+ "selection_objects": [
+  "bump3d1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1281_hs_bump3d",
+ "description": "Hypershade > Create > General Utilities > Bump 3d (shadingNode -asUtility bump3d): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/General Utilities/Bump 3d"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "bumpDepth": 1.0
+  },
+  "out_name": "bump3d1",
+  "out_type": "bump3d"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

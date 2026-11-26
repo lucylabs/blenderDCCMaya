@@ -1,0 +1,209 @@
+{
+ "transforms": {
+  "directionalLight1": {
+   "path": "|directionalLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "directionalLightShape1",
+   "shape_type": "directionalLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    -45.0,
+    -29.999999999999996,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8660254037844387,
+    -2.7755575615628914e-17,
+    0.49999999999999994,
+    0.0,
+    0.35355339059327373,
+    0.7071067811865476,
+    -0.6123724356957946,
+    0.0,
+    -0.3535533905932737,
+    0.7071067811865476,
+    0.6123724356957946,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 0.800000011920929,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pointLight1": {
+   "path": "|pointLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pointLightShape1",
+   "shape_type": "pointLight",
+   "translate": [
+    0.0,
+    5.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    5.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    5.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 2.0,
+    "color": [
+     1.0,
+     0.5,
+     0.25
+    ],
+    "decayRate": 0,
+    "emitDiffuse": true,
+    "emitSpecular": true
+   }
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    4.0,
+    6.0,
+    2.0
+   ],
+   "rotate": [
+    -59.99999999999999,
+    29.999999999999996,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    0.8660254037844386,
+    -5.551115123125783e-17,
+    -0.5,
+    0.0,
+    -0.43301270189221924,
+    0.5000000000000001,
+    -0.75,
+    0.0,
+    0.2500000000000001,
+    0.8660254037844386,
+    0.4330127018922194,
+    0.0,
+    4.0,
+    6.0,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    4.0,
+    6.0,
+    2.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.5,
+    "color": [
+     0.19999998807907104,
+     0.3999999761581421,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 50.0,
+    "penumbraAngle": 0.0,
+    "dropoff": 0.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "314_io_lights",
+ "description": "File interop: point, spot (cone 50) and directional lights with intensity and colour, placed and rotated.",
+ "parity": {
+  "import": [
+   "fbx"
+  ],
+  "reexport": [
+   "fbx"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:57:11",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "exported": {
+  "fbx": "ok"
+ }
+}

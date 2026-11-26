@@ -1,0 +1,43 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "surfaceShader1"
+ ],
+ "selection_objects": [
+  "surfaceShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "269_material_surfaceShader",
+ "description": "shadingNode surfaceShader -asShader: name and every keyable attribute's default (listAttr -k order).",
+ "parity": {
+  "issues": [
+   475
+  ],
+  "tol": {}
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:46:02",
+ "outputs": {
+  "out_keyable": [
+   "materialAlphaGain"
+  ],
+  "out_name": "surfaceShader1",
+  "out_values": {
+   "materialAlphaGain": 1.0
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

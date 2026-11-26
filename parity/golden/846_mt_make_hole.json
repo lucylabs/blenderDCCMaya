@@ -1,0 +1,272 @@
+{
+ "transforms": {
+  "m": {
+   "path": "|m",
+   "parent": null,
+   "type": "transform",
+   "shape": "mShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "mShape": {
+   "transform": "m",
+   "vertices": 8,
+   "edges": 8,
+   "faces": 1,
+   "points": [
+    [
+     -2.0,
+     -4.440892098500626e-16,
+     2.0
+    ],
+    [
+     2.0,
+     -4.440892098500626e-16,
+     2.0
+    ],
+    [
+     -2.0,
+     4.440892098500626e-16,
+     -2.0
+    ],
+    [
+     2.0,
+     4.440892098500626e-16,
+     -2.0
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2,
+     4,
+     6,
+     7,
+     5
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 8,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "mShape": [
+   [
+    "polyMergeFace1",
+    "polyMergeFace"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "m"
+ ],
+ "selection_objects": [
+  "m"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "846_mt_make_hole",
+ "description": "Mesh Tools > Make Hole (polyMergeFacet, default merge mode) of a small face into a big face of one mesh.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs",
+   "points"
+  ],
+  "menu": [
+   "Mesh Tools/Make Hole"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:29",
+ "outputs": {
+  "out_counts": {
+   "vertex": 8,
+   "face": 1
+  },
+  "out_node": [
+   "polyMergeFace1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

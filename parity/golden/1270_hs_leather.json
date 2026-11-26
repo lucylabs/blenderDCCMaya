@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "leather1"
+ ],
+ "selection_objects": [
+  "leather1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1270_hs_leather",
+ "description": "Hypershade > Create > 3D Textures > Leather (shadingNode -asTexture leather): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Leather"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "cellColor": [
+    [
+     0.37299999594688416,
+     0.15700000524520874,
+     0.05900000035762787
+    ]
+   ],
+   "creaseColor": [
+    [
+     0.23499999940395355,
+     0.11800000071525574,
+     0.0
+    ]
+   ],
+   "cellSize": 0.5
+  },
+  "out_name": "leather1",
+  "out_type": "leather"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

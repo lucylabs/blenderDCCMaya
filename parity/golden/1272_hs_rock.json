@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "rock1"
+ ],
+ "selection_objects": [
+  "rock1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1272_hs_rock",
+ "description": "Hypershade > Create > 3D Textures > Rock (shadingNode -asTexture rock): node name, type and default values.",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Hypershade/Create/3D Textures/Rock"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:43:39",
+ "outputs": {
+  "out_attrs": {
+   "color1": [
+    [
+     0.23499999940395355,
+     0.0,
+     0.0
+    ]
+   ],
+   "color2": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "grainSize": 0.009999999776482582
+  },
+  "out_name": "rock1",
+  "out_type": "rock"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

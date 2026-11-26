@@ -1,0 +1,149 @@
+{
+ "transforms": {
+  "ring": {
+   "path": "|ring",
+   "parent": null,
+   "type": "transform",
+   "shape": "ringShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "ringShape": {
+   "transform": "ring",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    5
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    8
+   ],
+   "cvs": [
+    [
+     -5.551115123125783e-17,
+     1.224646799147353e-16,
+     -2.0
+    ],
+    [
+     -0.5224077499274832,
+     1.2246467991473532e-16,
+     -2.0
+    ],
+    [
+     -1.5672232497824485,
+     9.596474681976943e-17,
+     -1.5672232497824485
+    ],
+    [
+     -2.216388375108776,
+     3.932670923237572e-32,
+     -6.42253901447446e-16
+    ],
+    [
+     -1.567223249782449,
+     -9.596474681976939e-17,
+     1.567223249782448
+    ],
+    [
+     -6.678410727181039e-16,
+     -1.357146464622183e-16,
+     2.2163883751087763
+    ],
+    [
+     1.0448154998549648,
+     -1.0921471336725239e-16,
+     1.7836116248912246
+    ],
+    [
+     1.4142135623730943,
+     -8.659560562354935e-17,
+     1.4142135623730954
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "ring"
+ ],
+ "selection_objects": [
+  "ring"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "639_nc_open_circle",
+ "description": "Open/Close on a periodic circle (closeCurve opens it): form open, CVs kept.",
+ "parity": {
+  "issues": [
+   114
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T17:35:27",
+ "outputs": {
+  "out_form": 0,
+  "out_spans": 5
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

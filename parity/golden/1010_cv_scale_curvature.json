@@ -1,0 +1,134 @@
+{
+ "transforms": {
+  "crv": {
+   "path": "|crv",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "crv",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    5
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     2.0,
+     -1.2246467990000002e-16
+    ],
+    [
+     3.567465319,
+     -1.247006694,
+     -4.1563416970000003e-17
+    ],
+    [
+     5.360872357,
+     1.880882561,
+     1.868457565e-17
+    ],
+    [
+     7.214262197,
+     -0.2556908878,
+     2.353113938e-16
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "crv"
+ ],
+ "selection_objects": [
+  "crv"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "1010_cv_scale_curvature",
+ "description": "Curves > Scale Curvature (ScaleCurvature, default options) on a 5-CV curve: CV positions.",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [],
+  "dump": [
+   "nurbs"
+  ],
+  "menu": [
+   "Curves/Scale Curvature"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T21:21:28",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

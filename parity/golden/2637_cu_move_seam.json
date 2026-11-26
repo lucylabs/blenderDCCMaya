@@ -1,0 +1,128 @@
+{
+ "transforms": {
+  "ring": {
+   "path": "|ring",
+   "parent": null,
+   "type": "transform",
+   "shape": "ringShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2637_cu_move_seam",
+ "description": "Curves > Move Seam (MoveCurveSeam) of a circle to the curve point u[2].",
+ "parity": {
+  "tol": {
+   "pos": 0.001
+  },
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Curves/Move Seam"
+  ],
+  "unverified": "no change in headless mayapy (the curve point pick): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-25T09:20:59",
+ "outputs": {
+  "out_cv": [
+   [
+    -1.5672,
+    0.0,
+    -0.0
+   ],
+   [
+    -1.1082,
+    -0.0,
+    1.1082
+   ],
+   [
+    -0.0,
+    -0.0,
+    1.5672
+   ],
+   [
+    1.1082,
+    -0.0,
+    1.1082
+   ],
+   [
+    1.5672,
+    -0.0,
+    0.0
+   ],
+   [
+    1.1082,
+    0.0,
+    -1.1082
+   ],
+   [
+    0.0,
+    0.0,
+    -1.5672
+   ],
+   [
+    -1.1082,
+    0.0,
+    -1.1082
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "recorded_in": "GUI Maya 2027.3 (headless mayapy differs here; headless copy in golden_headless/)"
+}

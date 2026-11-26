@@ -1,0 +1,140 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|curve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "curve1",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    3
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    6
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0000000000000002,
+     1.1111111111111114,
+     0.0
+    ],
+    [
+     3.0000000000000013,
+     3.333333333333334,
+     0.0
+    ],
+    [
+     5.999999999999995,
+     -1.3333333333333335,
+     0.0
+    ],
+    [
+     8.0,
+     0.8888888888888888,
+     0.0
+    ],
+    [
+     9.0,
+     2.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [
+  "curve1"
+ ],
+ "selection_objects": [
+  "curve1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "199_curve_ep",
+ "description": "EP Curve (curve -ep ... -d 3) through four points: the CVs Maya solves for.",
+ "parity": {
+  "issues": [
+   114,
+   208
+  ],
+  "tol": {},
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-24T15:42:42",
+ "outputs": {
+  "out_curve": "curve1",
+  "out_spans": 3
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

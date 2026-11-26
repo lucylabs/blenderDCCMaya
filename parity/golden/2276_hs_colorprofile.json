@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "colorProfile1"
+ ],
+ "selection_objects": [
+  "colorProfile1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2276_hs_colorprofile",
+ "description": "Hypershade > Create > Color Utilities/Color Profile (shadingNode colorProfile -asUtility).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/Create/Color Utilities/Color Profile"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-25T06:34:18",
+ "outputs": {
+  "out_n": "colorProfile1",
+  "out_type": "colorProfile"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}
