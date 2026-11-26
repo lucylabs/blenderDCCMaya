@@ -55,6 +55,9 @@ Alternatives: Maya first and Nuke later (easier, risk left for last), or Nuke fi
 - Commit or push only when the user asks.
 - Discuss, then implement; present 2-3 options for design choices.
 
+## Repo: https://github.com/lucylabs/blenderDCCMaya (private, created 2026-11-26)
+- `main` = this project folder (parity/, master/, docs/, dcc_workflows/, CLAUDE.md); `kit/` is a submodule = branch `dcc` of the same repo. Clone with `git clone --recurse-submodules`. Not tracked: parity/out*, reference/maya-workflow-kit-for-blender.
+
 ## Fork (main code from 2026-11-24): kit/
 - `kit/` = git clone of the Maya Workflow Kit, remote `upstream`, our branch `dcc`. Extension source `kit/src/allset`; internal package/operator names stay `allset` (930+ operators, saved props) so upstream fixes can still merge; only the visible name is "DCC Workflows".
 - Runs on Blender 5.2.4 LTS at ~/apps/blender-5.2.4-linux-x64 (`~/.local/bin/blender52`); linked into ~/.config/blender/5.2/extensions/user_default/allset.
