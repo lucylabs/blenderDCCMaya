@@ -1,0 +1,1085 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiNearestPoints1"
+ ],
+ "selection_objects": [
+  "aiNearestPoints1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3818_ai_textures_b",
+ "description": "Arnold aiTriplanar, aiThinFilm, aiLine, aiNearestPoints: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiLine": {
+   "name": "aiLine1",
+   "type": "aiLine",
+   "inherited": [
+    "THdependNode",
+    "aiLine"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "out_line_id",
+    "out_segment_id",
+    "out_line_uv",
+    "out_line_uvX",
+    "out_line_uvY",
+    "backgroundColorA",
+    "backgroundColor",
+    "backgroundColorR",
+    "backgroundColorG",
+    "backgroundColorB",
+    "coordinateSystem",
+    "numLines",
+    "numSegments",
+    "colorA",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "width",
+    "length",
+    "interval",
+    "decimateMode",
+    "density",
+    "smoothMode",
+    "smoothness",
+    "intervalOffsetMode",
+    "lineOffsetMode",
+    "offset",
+    "offsetX",
+    "offsetY",
+    "style",
+    "amplitude",
+    "frequency",
+    "phase",
+    "tipShape",
+    "tipRatio",
+    "tipFade",
+    "tipBias",
+    "numLayers",
+    "blendMode",
+    "shiftPerLayer",
+    "shiftPerLayerX",
+    "shiftPerLayerY",
+    "rotationPerLayer",
+    "skipTransform"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "out_line_id": [
+     "long",
+     0
+    ],
+    "out_segment_id": [
+     "long",
+     0
+    ],
+    "out_line_uv": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_line_uvX": [
+     "float",
+     0.0
+    ],
+    "out_line_uvY": [
+     "float",
+     0.0
+    ],
+    "backgroundColorA": [
+     "float",
+     1.0
+    ],
+    "backgroundColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "backgroundColorR": [
+     "float",
+     1.0
+    ],
+    "backgroundColorG": [
+     "float",
+     1.0
+    ],
+    "backgroundColorB": [
+     "float",
+     1.0
+    ],
+    "coordinateSystem": [
+     "enum",
+     0
+    ],
+    "numLines": [
+     "long",
+     4
+    ],
+    "numSegments": [
+     "long",
+     1
+    ],
+    "colorA": [
+     "float",
+     1.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     0.0
+    ],
+    "colorG": [
+     "float",
+     0.0
+    ],
+    "colorB": [
+     "float",
+     0.0
+    ],
+    "width": [
+     "float",
+     0.25
+    ],
+    "length": [
+     "float",
+     0.8999999761581421
+    ],
+    "interval": [
+     "float",
+     0.0
+    ],
+    "decimateMode": [
+     "enum",
+     0
+    ],
+    "density": [
+     "float",
+     1.0
+    ],
+    "smoothMode": [
+     "enum",
+     0
+    ],
+    "smoothness": [
+     "float",
+     0.0
+    ],
+    "intervalOffsetMode": [
+     "enum",
+     0
+    ],
+    "lineOffsetMode": [
+     "enum",
+     0
+    ],
+    "offset": [
+     "float2",
+     [
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "offsetX": [
+     "float",
+     0.5
+    ],
+    "offsetY": [
+     "float",
+     0.5
+    ],
+    "style": [
+     "enum",
+     0
+    ],
+    "amplitude": [
+     "float",
+     0.0
+    ],
+    "frequency": [
+     "float",
+     1.0
+    ],
+    "phase": [
+     "float",
+     0.0
+    ],
+    "tipShape": [
+     "enum",
+     0
+    ],
+    "tipRatio": [
+     "float",
+     0.25
+    ],
+    "tipFade": [
+     "float",
+     0.0
+    ],
+    "tipBias": [
+     "float",
+     0.5
+    ],
+    "numLayers": [
+     "long",
+     1
+    ],
+    "blendMode": [
+     "enum",
+     0
+    ],
+    "shiftPerLayer": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "shiftPerLayerX": [
+     "float",
+     0.0
+    ],
+    "shiftPerLayerY": [
+     "float",
+     0.0
+    ],
+    "rotationPerLayer": [
+     "float",
+     0.25
+    ],
+    "skipTransform": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiLine1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiLine1"
+   ]
+  },
+  "out_aiNearestPoints": {
+   "name": "aiNearestPoints1",
+   "type": "aiNearestPoints",
+   "inherited": [
+    "THdependNode",
+    "aiNearestPoints"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "count",
+    "distance",
+    "position",
+    "positionX",
+    "positionY",
+    "positionZ",
+    "out_float",
+    "out_rgb",
+    "out_rgbR",
+    "out_rgbG",
+    "out_rgbB",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "out_vec",
+    "out_vecX",
+    "out_vecY",
+    "out_vecZ",
+    "out_vec2",
+    "out_vec2X",
+    "out_vec2Y",
+    "maxPoints",
+    "searchRadius",
+    "pointcloudMode",
+    "pointcloudFile",
+    "pointcloudGrid",
+    "pointcloudNode",
+    "queryPosition",
+    "queryPositionX",
+    "queryPositionY",
+    "queryPositionZ",
+    "outputAttribute",
+    "averageByMax",
+    "normalizeDistance",
+    "aiUserOptions",
+    "frame",
+    "useFrameExtension"
+   ],
+   "keyable": [
+    "pointcloudNode",
+    "frame",
+    "useFrameExtension"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "count": [
+     "long",
+     0
+    ],
+    "distance": [
+     "float",
+     0.0
+    ],
+    "position": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "positionX": [
+     "float",
+     0.0
+    ],
+    "positionY": [
+     "float",
+     0.0
+    ],
+    "positionZ": [
+     "float",
+     0.0
+    ],
+    "out_float": [
+     "float",
+     0.0
+    ],
+    "out_rgb": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_rgbR": [
+     "float",
+     0.0
+    ],
+    "out_rgbG": [
+     "float",
+     0.0
+    ],
+    "out_rgbB": [
+     "float",
+     0.0
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "out_vec": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_vecX": [
+     "float",
+     0.0
+    ],
+    "out_vecY": [
+     "float",
+     0.0
+    ],
+    "out_vecZ": [
+     "float",
+     0.0
+    ],
+    "out_vec2": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_vec2X": [
+     "float",
+     0.0
+    ],
+    "out_vec2Y": [
+     "float",
+     0.0
+    ],
+    "maxPoints": [
+     "long",
+     1
+    ],
+    "searchRadius": [
+     "doubleLinear",
+     1.0
+    ],
+    "pointcloudMode": [
+     "enum",
+     0
+    ],
+    "pointcloudFile": [
+     "string",
+     ""
+    ],
+    "pointcloudGrid": [
+     "string",
+     ""
+    ],
+    "pointcloudNode": "error",
+    "queryPosition": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "queryPositionX": [
+     "float",
+     0.0
+    ],
+    "queryPositionY": [
+     "float",
+     0.0
+    ],
+    "queryPositionZ": [
+     "float",
+     0.0
+    ],
+    "outputAttribute": [
+     "string",
+     ""
+    ],
+    "averageByMax": [
+     "bool",
+     false
+    ],
+    "normalizeDistance": [
+     "bool",
+     false
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "frame": [
+     "long",
+     0
+    ],
+    "useFrameExtension": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiNearestPoints1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiNearestPoints1"
+   ]
+  },
+  "out_aiThinFilm": {
+   "name": "aiThinFilm1",
+   "type": "aiThinFilm",
+   "inherited": [
+    "THdependNode",
+    "aiThinFilm"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "thicknessMin",
+    "thicknessMax",
+    "thickness",
+    "iorMedium",
+    "iorFilm",
+    "iorInternal"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "thicknessMin": [
+     "float",
+     250.0
+    ],
+    "thicknessMax": [
+     "float",
+     400.0
+    ],
+    "thickness": [
+     "float",
+     0.0
+    ],
+    "iorMedium": [
+     "float",
+     1.0
+    ],
+    "iorFilm": [
+     "float",
+     1.5
+    ],
+    "iorInternal": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiThinFilm1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiThinFilm1"
+   ]
+  },
+  "out_aiTriplanar": {
+   "name": "aiTriplanar1",
+   "type": "aiTriplanar",
+   "inherited": [
+    "THdependNode",
+    "aiTriplanar"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "inputY",
+    "inputYR",
+    "inputYG",
+    "inputYB",
+    "inputZ",
+    "inputZR",
+    "inputZG",
+    "inputZB",
+    "scale",
+    "scaleX",
+    "scaleY",
+    "scaleZ",
+    "rotate",
+    "rotateX",
+    "rotateY",
+    "rotateZ",
+    "offset",
+    "offsetX",
+    "offsetY",
+    "offsetZ",
+    "coordSpace",
+    "prefName",
+    "blend",
+    "cell",
+    "cellRotate",
+    "cellBlend",
+    "inputPerAxis",
+    "flipOnOppositeDirection",
+    "normalType",
+    "nrefName"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     1.0
+    ],
+    "inputG": [
+     "float",
+     1.0
+    ],
+    "inputB": [
+     "float",
+     1.0
+    ],
+    "inputY": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "inputYR": [
+     "float",
+     1.0
+    ],
+    "inputYG": [
+     "float",
+     1.0
+    ],
+    "inputYB": [
+     "float",
+     1.0
+    ],
+    "inputZ": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "inputZR": [
+     "float",
+     1.0
+    ],
+    "inputZG": [
+     "float",
+     1.0
+    ],
+    "inputZB": [
+     "float",
+     1.0
+    ],
+    "scale": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "scaleX": [
+     "float",
+     1.0
+    ],
+    "scaleY": [
+     "float",
+     1.0
+    ],
+    "scaleZ": [
+     "float",
+     1.0
+    ],
+    "rotate": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "rotateX": [
+     "float",
+     0.0
+    ],
+    "rotateY": [
+     "float",
+     0.0
+    ],
+    "rotateZ": [
+     "float",
+     0.0
+    ],
+    "offset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "offsetX": [
+     "float",
+     0.0
+    ],
+    "offsetY": [
+     "float",
+     0.0
+    ],
+    "offsetZ": [
+     "float",
+     0.0
+    ],
+    "coordSpace": [
+     "enum",
+     1
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "blend": [
+     "float",
+     0.0
+    ],
+    "cell": [
+     "bool",
+     false
+    ],
+    "cellRotate": [
+     "float",
+     0.0
+    ],
+    "cellBlend": [
+     "float",
+     0.10000000149011612
+    ],
+    "inputPerAxis": [
+     "bool",
+     false
+    ],
+    "flipOnOppositeDirection": [
+     "bool",
+     true
+    ],
+    "normalType": [
+     "enum",
+     0
+    ],
+    "nrefName": [
+     "string",
+     "Nref"
+    ]
+   },
+   "connections": [
+    "aiTriplanar1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiTriplanar1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

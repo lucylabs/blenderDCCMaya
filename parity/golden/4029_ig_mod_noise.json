@@ -1,0 +1,581 @@
+{
+ "transforms": {
+  "groom": {
+   "path": "|groom",
+   "parent": null,
+   "type": "transform",
+   "shape": "groom_Shape",
+   "shape_type": "xgmSplineDescription",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pPlane1": {
+   "path": "|pPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pPlaneShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pPlaneShape1": {
+   "transform": "pPlane1",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     0.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pPlaneShape1": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "xgmModifierNoise1"
+ ],
+ "selection_objects": [
+  "xgmModifierNoise1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {
+  "groom_Shape": {
+   "transform": "groom",
+   "count": 4,
+   "history": [
+    [
+     "xgmModifierNoise1",
+     "xgmModifierNoise"
+    ],
+    [
+     "sculpt",
+     "xgmModifierSculpt"
+    ],
+    [
+     "scale",
+     "xgmModifierScale"
+    ],
+    [
+     "groom_base",
+     "xgmSplineBase"
+    ],
+    [
+     "polyPlane1",
+     "polyPlane"
+    ]
+   ],
+   "nodes": {
+    "xgmModifierNoise1": {
+     "mute": false,
+     "mask": 1.0,
+     "frequency": 1.0,
+     "magnitude": 1.0,
+     "correlation": 0.0,
+     "preserveLength": 0.0,
+     "live": true
+    },
+    "sculpt": {
+     "mute": false,
+     "activeTweak": 1,
+     "mask": 1.0,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    },
+    "scale": {
+     "mute": false,
+     "mask": 1.0,
+     "scale": 1.0
+    },
+    "groom_base": {
+     "resolution": [
+      3.0
+     ],
+     "densityMultiplier": 1.0,
+     "densityMask": 1.0,
+     "generatorSeed": 1,
+     "interpolate": true,
+     "interpFrom": 0,
+     "interpSmoothness": 0.0,
+     "initLength": 2.0,
+     "initWidth": 1.0,
+     "cvCount": 5,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    }
+   },
+   "shape_attrs": {
+    "width": 0.10000000149011612,
+    "widthTaper": 0.0,
+    "widthTaperStart": 0.0
+   },
+   "bound": [
+    "pPlaneShape1"
+   ],
+   "splines": [
+    [
+     [
+      -2.7252652645111084,
+      -7.789656443107408e-16,
+      3.5081493854522705
+     ],
+     [
+      -2.720752000808716,
+      0.5076341032981873,
+      3.4919145107269287
+     ],
+     [
+      -2.7249693870544434,
+      1.0044387578964233,
+      3.539151430130005
+     ],
+     [
+      -2.7214934825897217,
+      1.5649079084396362,
+      3.624393939971924
+     ],
+     [
+      -2.707390069961548,
+      2.0259039402008057,
+      3.532855272293091
+     ]
+    ],
+    [
+     [
+      -2.631448984146118,
+      3.749433427970727e-16,
+      -1.6885946989059448
+     ],
+     [
+      -2.6167242527008057,
+      0.4925439953804016,
+      -1.728433609008789
+     ],
+     [
+      -2.6124608516693115,
+      0.930715024471283,
+      -1.702351689338684
+     ],
+     [
+      -2.6057236194610596,
+      1.4360051155090332,
+      -1.7399522066116333
+     ],
+     [
+      -2.490013599395752,
+      2.068490743637085,
+      -1.7684262990951538
+     ]
+    ],
+    [
+     [
+      1.5912083387374878,
+      6.619048439672492e-16,
+      -2.98095440864563
+     ],
+     [
+      1.5601341724395752,
+      0.5085421800613403,
+      -3.0187253952026367
+     ],
+     [
+      1.5541632175445557,
+      1.0679872035980225,
+      -3.053901433944702
+     ],
+     [
+      1.5991699695587158,
+      1.604232668876648,
+      -3.0449042320251465
+     ],
+     [
+      1.6090189218521118,
+      2.2283267974853516,
+      -3.2036285400390625
+     ]
+    ],
+    [
+     [
+      2.6966612339019775,
+      -3.424015810432038e-16,
+      1.5420396327972412
+     ],
+     [
+      2.704752206802368,
+      0.538237988948822,
+      1.5213267803192139
+     ],
+     [
+      2.6938345432281494,
+      0.9624145030975342,
+      1.482790470123291
+     ],
+     [
+      2.6620590686798096,
+      1.5126032829284668,
+      1.4246952533721924
+     ],
+     [
+      2.834205389022827,
+      2.0300471782684326,
+      1.3157929182052612
+     ]
+    ]
+   ]
+  }
+ },
+ "scenario": "4029_ig_mod_noise",
+ "description": "Noise modifier with its defaults (frequency 1, magnitude 1).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Interactive Groom Editor"
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "limit": "root placement: XGen's own seeded random generator (the kit spreads the same number of splines with Blender's random generator); count, CV counts, lengths, widths, history and node values are compared; XGen's own noise function (the kit's Noise modifier uses Blender's noise: different offsets per CV)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:35",
+ "outputs": {
+  "out_count": 4,
+  "out_desc": "|groom|groom_Shape"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

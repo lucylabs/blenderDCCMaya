@@ -1,0 +1,708 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiGaussianSplatShader1"
+ ],
+ "selection_objects": [
+  "aiGaussianSplatShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3814_ai_other_shaders",
+ "description": "Arnold aiClipGeo, aiAxfShader, aiMaterialXShader, aiGaussianSplatShader: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiAxfShader": {
+   "name": "aiAxfShader1",
+   "type": "aiAxfShader",
+   "inherited": [
+    "THdependNode",
+    "aiAxfShader"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/axf_shader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "axfFilePath",
+    "texturePath",
+    "uvScale"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "axfFilePath": [
+     "string",
+     null
+    ],
+    "texturePath": [
+     "string",
+     null
+    ],
+    "uvScale": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiAxfShader1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiAxfShader1"
+   ]
+  },
+  "out_aiClipGeo": {
+   "name": "aiClipGeo1",
+   "type": "aiClipGeo",
+   "inherited": [
+    "THdependNode",
+    "aiClipGeo"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "intersectionA",
+    "intersection",
+    "intersectionR",
+    "intersectionG",
+    "intersectionB",
+    "traceSet",
+    "inclusive"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "intersectionA": [
+     "float",
+     0.0
+    ],
+    "intersection": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "intersectionR": [
+     "float",
+     0.0
+    ],
+    "intersectionG": [
+     "float",
+     0.0
+    ],
+    "intersectionB": [
+     "float",
+     0.0
+    ],
+    "traceSet": [
+     "string",
+     ""
+    ],
+    "inclusive": [
+     "bool",
+     true
+    ]
+   },
+   "connections": [
+    "aiClipGeo1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiClipGeo1"
+   ]
+  },
+  "out_aiGaussianSplatShader": {
+   "name": "aiGaussianSplatShader1",
+   "type": "aiGaussianSplatShader",
+   "inherited": [
+    "THdependNode",
+    "aiGaussianSplatShader"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "emissionWeight",
+    "emissionTint",
+    "emissionTintR",
+    "emissionTintG",
+    "emissionTintB",
+    "diffuseWeight",
+    "diffuseTint",
+    "diffuseTintR",
+    "diffuseTintG",
+    "diffuseTintB",
+    "diffuseRoughness"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "emissionWeight": [
+     "float",
+     1.0
+    ],
+    "emissionTint": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "emissionTintR": [
+     "float",
+     1.0
+    ],
+    "emissionTintG": [
+     "float",
+     1.0
+    ],
+    "emissionTintB": [
+     "float",
+     1.0
+    ],
+    "diffuseWeight": [
+     "float",
+     0.0
+    ],
+    "diffuseTint": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "diffuseTintR": [
+     "float",
+     1.0
+    ],
+    "diffuseTintG": [
+     "float",
+     1.0
+    ],
+    "diffuseTintB": [
+     "float",
+     1.0
+    ],
+    "diffuseRoughness": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiGaussianSplatShader1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiGaussianSplatShader1"
+   ]
+  },
+  "out_aiMaterialXShader": {
+   "name": "aiMaterialXShader1",
+   "type": "aiMaterialXShader",
+   "inherited": [
+    "THdependNode",
+    "aiMaterialXShader"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/axf_shader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "materialXFilePath",
+    "materialName",
+    "outDisplacement",
+    "outVolume"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "materialXFilePath": [
+     "string",
+     null
+    ],
+    "materialName": [
+     "string",
+     null
+    ],
+    "outDisplacement": "error",
+    "outVolume": "error"
+   },
+   "connections": [
+    "aiMaterialXShader1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiMaterialXShader1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

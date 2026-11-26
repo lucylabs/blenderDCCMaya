@@ -1,0 +1,59 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiImage1"
+ ],
+ "selection_objects": [
+  "aiImage1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3855_ai_duplicate_network",
+ "description": "Edit > Duplicate of an aiStandardSurface (duplicate) and of its network (duplicate -upstreamNodes): names, values and connections of the copies.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_d1": [
+   [
+    "aiStandardSurface2"
+   ],
+   0.699999988079071,
+   null
+  ],
+  "out_d2": [
+   [
+    "aiStandardSurface3",
+    "aiImage2"
+   ],
+   [
+    "aiStandardSurface3.baseColor",
+    "aiImage2.outColor"
+   ]
+  ],
+  "out_ls": [
+   [
+    "aiStandardSurface1",
+    "aiStandardSurface2",
+    "aiStandardSurface3"
+   ],
+   [
+    "aiImage1",
+    "aiImage2"
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

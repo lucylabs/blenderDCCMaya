@@ -1,0 +1,69 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiLayerShader1"
+ ],
+ "selection_objects": [
+  "aiLayerShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3847_ai_layer_shader",
+ "description": "aiLayerShader: two layers (input1 / input2 from aiStandardSurface, mix1 / mix2, enable flags), layer names.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:46",
+ "outputs": {
+  "out_conns": [
+   "aiLayerShader1.input1",
+   "aiLayerShader1.input2",
+   "aiLayerShader1.message",
+   "base_mtl.outColor",
+   "defaultShaderList1.shaders[8]",
+   "dirt_mtl.outColor"
+  ],
+  "out_values": {
+   "mix1": 1.0,
+   "mix2": 0.4000000059604645,
+   "enable1": true,
+   "enable2": false,
+   "enable3": false,
+   "name1": "base",
+   "name2": "dirt",
+   "input1": [
+    [
+     0.800000011920929,
+     0.800000011920929,
+     0.800000011920929
+    ]
+   ],
+   "input2": [
+    [
+     0.800000011920929,
+     0.800000011920929,
+     0.800000011920929
+    ]
+   ],
+   "input3": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

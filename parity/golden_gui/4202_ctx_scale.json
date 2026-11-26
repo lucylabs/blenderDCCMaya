@@ -1,0 +1,71 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4202_ctx_scale",
+ "description": "Tool context: Scale Tool settings through manipScaleContext on Maya's context \"Scale\".\n\nThe context Modify/Transformation Tools/Scale Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then mode, snap, snapValue, preventNegativeScale set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Modify/Transformation Tools/Scale Tool"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "mode": 0,
+   "snap": false,
+   "snapValue": 1.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "preventNegativeScale": true,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none"
+  },
+  "out_edited": {
+   "mode": 2,
+   "snap": true,
+   "snapValue": 0.25,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "preventNegativeScale": false,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none"
+  },
+  "out_restored": {
+   "mode": 0,
+   "snap": false,
+   "snapValue": 1.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "preventNegativeScale": true,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none"
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -2680,7 +2680,7 @@ Hypershade > File > Export Selected Network (HypershadeExportSelectedNetwork) of
 
 ## Not scriptable
 
-Untested menu items that only open a window / editor / tool or change UI state (no scriptable scene result): record nothing (976).
+Untested menu items that only open a window / editor / tool or change UI state (no scriptable scene result): record nothing (973).
 
 - File/Save Preferences: writes the user preferences (savePrefs; no scene result)
 - File/Export to Offline File...: opens a window / dialog or acts on the UI (no scene result)
@@ -2706,16 +2706,12 @@ Untested menu items that only open a window / editor / tool or change UI state (
 - Create/Polygon Primitives/Interactive Creation: opens a window / dialog or acts on the UI (no scene result)
 - Create/Polygon Primitives/Exit On Completion: opens a window / dialog or acts on the UI (no scene result)
 - Create/Cameras/Multi Stereo Rig: opens the Custom Multi Rig tool window (cameraSetTool.createIt)
-- Create/Curve Tools/Pencil Curve Tool: interactive tool (a context, no scriptable result)
 - Create/Measure Tools/Parameter Tool: interactive tool (a context, no scriptable result)
 - Create/Measure Tools/Arc Length Tool: interactive tool (a context, no scriptable result)
 - Create/Scene Assembly/Assembly Definition...: opens a window / dialog or acts on the UI (no scene result)
 - Create/Scene Assembly/Assembly Reference...: opens a window / dialog or acts on the UI (no scene result)
 - Select/Shortest Edge Path Tool: interactive tool (a context, no scriptable result)
 - Select/Use Constraints...: opens a window / dialog or acts on the UI (no scene result)
-- Modify/Transformation Tools/Move Tool: interactive tool (a context, no scriptable result)
-- Modify/Transformation Tools/Rotate Tool: interactive tool (a context, no scriptable result)
-- Modify/Transformation Tools/Scale Tool: interactive tool (a context, no scriptable result)
 - Modify/Transformation Tools/Type Manipulator: viewport / UI state or a submenu of a window (no scene result)
 - Modify/Transformation Tools/Universal Manipulator: viewport / UI state or a submenu of a window (no scene result)
 - Modify/Transformation Tools/Move Normal Tool: interactive tool (a context, no scriptable result)
@@ -2856,7 +2852,6 @@ Untested menu items that only open a window / editor / tool or change UI state (
 - Mesh Tools/Paint Reduce Weights: interactive tool (a context, no scriptable result)
 - Mesh Tools/Paint Transfer Attributes: interactive tool (a context, no scriptable result)
 - Mesh Tools/Quad Draw: opens a window / dialog or acts on the UI (no scene result)
-- Mesh Tools/Sculpting Tools/Sculpt Tool: interactive tool (a context, no scriptable result)
 - Mesh Tools/Sculpting Tools/Smooth Tool: interactive tool (a context, no scriptable result)
 - Mesh Tools/Sculpting Tools/Relax Tool: interactive tool (a context, no scriptable result)
 - Mesh Tools/Sculpting Tools/Grab Tool: interactive tool (a context, no scriptable result)
@@ -3620,6 +3615,8 @@ Untested menu items that only open a window / editor / tool or change UI state (
 - Trax Editor/Help/Python Command Reference: editor display / view state (no scene result)
 - Trax Editor/Help/Node and Attribute Reference: editor display / view state (no scene result)
 - Trax Editor/Help/Maya Home Page: editor display / view state (no scene result)
+- Arnold/Utilities/Generate VDB LODs...: opens a window / dialog or acts on the UI (no scene result)
+- Arnold/Utilities/Light Editor: opens a window / dialog or acts on the UI (no scene result)
 - Control/Set Current Character Set/Character Set Editor: opens a window / dialog or acts on the UI (no scene result)
 - Control/Set Current Character Set/None: viewport / UI state or a submenu of a window (no scene result)
 - Help/Autodesk App Store: opens help / web pages
@@ -3661,7 +3658,7 @@ Untested menu items that only open a window / editor / tool or change UI state (
 
 ## Plug-ins skipped
 
-Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live links) (171).
+Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live links) (164).
 
 - File/Game Exporter: Game Exporter plug-in
 - File/Send To Unity/All: Unity live link
@@ -3672,7 +3669,6 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 - File/Send To Unreal/Set Unreal Project: Unreal live link
 - File/Adobe(R) After Effects(R) Live Link: After Effects live link
 - Create/Open Flow Studio: web service
-- Create/Bifrost Graph: Bifrost
 - Create/SVG: SVG plug-in
 - Create/Adobe(R) Illustrator(R) Object...: Illustrator import
 - Create/Universal Scene Description (USD)/Stage with New Layer: mayaUsd (not installed)
@@ -3762,17 +3758,13 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 - Deform/Muscle/Bonus Rigging/Fix Surface Attach to allow for Poly Smooth: Maya Muscle plug-in
 - Generate/XGen Editor: XGen
 - Generate/XGen Library: XGen
-- Generate/Create Description...: XGen
 - Generate/Import Collections or Descriptions...: XGen
-- Generate/Export Collections or Descriptions...: XGen
 - Generate/Export Selection as Archive(s)...: XGen
 - Generate/Batch Convert Scenes to Archives...: XGen
 - Generate/Convert XGen Primitives to Polygons...: XGen
 - Generate/Convert to Interactive Groom...: XGen
 - Generate/Import Preset...: XGen
 - Generate/Export as Preset...: XGen
-- Generate/Create Interactive Groom Splines: XGen interactive groom
-- Generate/Interactive Groom Editor: XGen interactive groom
 - Generate/Interactive Grooming Tools/Density Brush: XGen interactive groom
 - Generate/Interactive Grooming Tools/Place Brush: XGen interactive groom
 - Generate/Interactive Grooming Tools/Length Brush: XGen interactive groom
@@ -3789,13 +3781,11 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 - Generate/Interactive Grooming Tools/Select Brush: XGen interactive groom
 - Generate/Cache/Create New Cache: XGen cache
 - Generate/Cache/Import Cache: XGen cache
-- Generate/Cache/Export Cache: XGen cache
 - Generate/Cache/Disable All Caches On Selected: XGen cache
 - Generate/Cache/Enable All Caches On Selected: XGen cache
 - Generate/Cache/Replace Cache: XGen cache
 - Generate/Cache/Delete Cache: XGen cache
 - Generate/Cache/Delete Nodes Ahead of Cache: XGen cache
-- Generate/Convert Interactive Groom to Polygons...: XGen interactive groom
 - Generate/Display HUD: XGen
 - Generate/Character Generator: web service
 - Generate/ReCap: ReCap plug-in
@@ -3837,7 +3827,7 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 
 ## Not attempted yet
 
-Scriptable but still untested (9).
+Scriptable but still untested (70).
 
 - Effects/Apply Effect: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
 - Effects/Collide with Effect: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
@@ -3848,3 +3838,64 @@ Scriptable but still untested (9).
 - Hypershade/Create/Color Utilities/Cpv Color: no cpvColor node type in this Maya (a renderer plug-in node)
 - Reference Editor/Proxy/Switch Tag for Active Proxy to: the proxy procedures' arguments aren't public (needs a GUI recording of the menu items)
 - Reference Editor/Proxy/Switch Tag for Proxy: the proxy procedures' arguments aren't public (needs a GUI recording of the menu items)
+- Arnold/About
+- Arnold/Curve Collector
+- Arnold/Flush Caches/All
+- Arnold/Flush Caches/Quad Lights
+- Arnold/Flush Caches/Selected Textures
+- Arnold/Flush Caches/Skydome Lights
+- Arnold/Flush Caches/Textures
+- Arnold/Gaussian Splat
+- Arnold/Help/Arnold Community
+- Arnold/Help/Arnold for Maya Forum
+- Arnold/Help/Arnold Renderer Website
+- Arnold/Help/Developer Guide
+- Arnold/Help/Learning Scenes
+- Arnold/Help/Release Notes
+- Arnold/Help/Support Blog
+- Arnold/Help/Tutorials
+- Arnold/Help/User Guide
+- Arnold/Licensing/License Manager
+- Arnold/Licensing/Licensing Help
+- Arnold/Licensing/Purchase Subscription
+- Arnold/Lights/Area Light
+- Arnold/Lights/Light Portal
+- Arnold/Lights/Mesh Light
+- Arnold/Lights/Photometric Light
+- Arnold/Lights/Physical Sky
+- Arnold/Lights/Skydome Light
+- Arnold/Open Arnold RenderView
+- Arnold/Open RenderView Logs
+- Arnold/Operators/aiCollection
+- Arnold/Operators/aiDisable
+- Arnold/Operators/aiIncludeGraph
+- Arnold/Operators/aiLookSwitch
+- Arnold/Operators/aiMaterialx
+- Arnold/Operators/aiMerge
+- Arnold/Operators/aiSetParameter
+- Arnold/Operators/aiSetTransform
+- Arnold/Operators/aiStringReplace
+- Arnold/Operators/aiSwitchOperator
+- Arnold/Operators/Export Operator Graph
+- Arnold/Operators/Import Operator Graph
+- Arnold/Render
+- Arnold/Scene Export/Export All to .ASS..
+- Arnold/Scene Export/Export All to Alembic ..
+- Arnold/Scene Export/Export All to USD ..
+- Arnold/Scene Export/Export Selection to .ASS..
+- Arnold/Scene Export/Export Selection to Alembic ..
+- Arnold/Scene Export/Export Selection to USD ..
+- Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface
+- Arnold/Shaders/Convert Legacy Shaders to Arnold
+- Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface
+- Arnold/Shaders/Export Selected Shaders
+- Arnold/Shaders/Import Arnold Shaders
+- Arnold/Shaders/Reload Shaders
+- Arnold/StandIn
+- Arnold/Utilities/Arnold Denoiser (noice)
+- Arnold/Utilities/Bake Selected Geometry
+- Arnold/Utilities/Export Selection to MaterialX
+- Arnold/Utilities/Render Selection To Texture
+- Arnold/Utilities/TX Manager
+- Arnold/Utilities/Update TX Files
+- Arnold/Volume

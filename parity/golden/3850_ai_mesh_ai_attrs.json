@@ -1,0 +1,1192 @@
+{
+ "transforms": {
+  "box": {
+   "path": "|box",
+   "parent": null,
+   "type": "transform",
+   "shape": "boxShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dome": {
+   "path": "|dome",
+   "parent": null,
+   "type": "transform",
+   "shape": "domeShape",
+   "shape_type": "nurbsSurface",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ring": {
+   "path": "|ring",
+   "parent": null,
+   "type": "transform",
+   "shape": "ringShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "boxShape": {
+   "transform": "box",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 14,
+   "uvs": [
+    [
+     0.33000001311302185,
+     0.0
+    ],
+    [
+     0.6633333563804626,
+     0.0
+    ],
+    [
+     0.33000001311302185,
+     0.25
+    ],
+    [
+     0.6633333563804626,
+     0.25
+    ],
+    [
+     0.33000001311302185,
+     0.5
+    ],
+    [
+     0.6633333563804626,
+     0.5
+    ],
+    [
+     0.33000001311302185,
+     0.75
+    ],
+    [
+     0.6633333563804626,
+     0.75
+    ],
+    [
+     0.33000001311302185,
+     1.0
+    ],
+    [
+     0.6633333563804626,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.33000001311302185,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.33000001311302185,
+      0.75
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      1.0
+     ],
+     [
+      0.33000001311302185,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "boxShape": [
+   [
+    "polyCube1",
+    "polyCube"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "dome"
+ ],
+ "selection_objects": [
+  "dome"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3850_ai_mesh_ai_attrs",
+ "description": "Arnold attributes on mesh, NURBS curve and surface shapes (aiSubdivType / Iterations, aiOpaque, visibility, aiDispHeight, curve aiRenderCurve ...), defaults and setAttr.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_curve": [
+   [
+    "aiUserOptions",
+    "aiSelfShadows",
+    "aiOpaque",
+    "aiMatte",
+    "aiTraceSets",
+    "aiSssSetname",
+    "aiInteriorSet",
+    "aiToonId",
+    "aiVisibleInDiffuseReflection",
+    "aiVisibleInSpecularReflection",
+    "aiVisibleInDiffuseTransmission",
+    "aiVisibleInSpecularTransmission",
+    "aiVisibleInVolume",
+    "aiMinPixelWidth",
+    "aiMode",
+    "aiRenderCurve",
+    "aiCurveWidth",
+    "aiSampleRate",
+    "aiCurveShader",
+    "aiCurveShaderR",
+    "aiCurveShaderG",
+    "aiCurveShaderB",
+    "aiExportRefPoints"
+   ],
+   {
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiSelfShadows": [
+     "bool",
+     true
+    ],
+    "aiOpaque": [
+     "bool",
+     true
+    ],
+    "aiMatte": [
+     "bool",
+     false
+    ],
+    "aiTraceSets": [
+     "string",
+     ""
+    ],
+    "aiSssSetname": [
+     "string",
+     ""
+    ],
+    "aiInteriorSet": [
+     "string",
+     ""
+    ],
+    "aiToonId": [
+     "string",
+     ""
+    ],
+    "aiVisibleInDiffuseReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInDiffuseTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInVolume": [
+     "bool",
+     true
+    ],
+    "aiMinPixelWidth": [
+     "float",
+     0.0
+    ],
+    "aiMode": [
+     "enum",
+     0
+    ],
+    "aiRenderCurve": [
+     "bool",
+     false
+    ],
+    "aiCurveWidth": [
+     "float",
+     0.009999999776482582
+    ],
+    "aiSampleRate": [
+     "long",
+     5
+    ],
+    "aiCurveShader": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiCurveShaderR": [
+     "float",
+     0.0
+    ],
+    "aiCurveShaderG": [
+     "float",
+     0.0
+    ],
+    "aiCurveShaderB": [
+     "float",
+     0.0
+    ],
+    "aiExportRefPoints": [
+     "bool",
+     true
+    ]
+   },
+   []
+  ],
+  "out_curve_set": [
+   true,
+   0.25
+  ],
+  "out_mesh": [
+   [
+    "aiUserOptions",
+    "aiOverrideLightLinking",
+    "aiOverrideShaders",
+    "aiUseFrameExtension",
+    "aiFrameNumber",
+    "aiUseSubFrame",
+    "aiFrameOffset",
+    "aiOverrideNodes",
+    "aiNamespace",
+    "aiOverrideReceiveShadows",
+    "aiOverrideDoubleSided",
+    "aiOverrideSelfShadows",
+    "aiOverrideOpaque",
+    "aiOverrideMatte",
+    "aiCastShadows",
+    "aiShadowDensity",
+    "aiExposure",
+    "aiSamples",
+    "aiNormalize",
+    "aiFilters",
+    "aiDiffuse",
+    "aiSpecular",
+    "aiSss",
+    "aiIndirect",
+    "aiVolume",
+    "aiMaxBounces",
+    "aiVolumeSamples",
+    "aiSamplingMode",
+    "aiAov",
+    "aiUseColorTemperature",
+    "aiColorTemperature",
+    "aiShadowColor",
+    "aiShadowColorR",
+    "aiShadowColorG",
+    "aiShadowColorB",
+    "aiCastVolumetricShadows",
+    "aiSelfShadows",
+    "aiOpaque",
+    "aiMatte",
+    "aiTraceSets",
+    "aiSssSetname",
+    "aiInteriorSet",
+    "aiToonId",
+    "aiVisibleInDiffuseReflection",
+    "aiVisibleInSpecularReflection",
+    "aiVisibleInDiffuseTransmission",
+    "aiVisibleInSpecularTransmission",
+    "aiVisibleInVolume",
+    "aiSubdivType",
+    "aiSubdivIterations",
+    "aiSubdivAdaptiveMetric",
+    "aiSubdivPixelError",
+    "aiSubdivAdaptiveSpace",
+    "aiSubdivUvSmoothing",
+    "aiSubdivSmoothDerivs",
+    "aiSubdivFrustumIgnore",
+    "aiDispHeight",
+    "aiDispPadding",
+    "aiDispZeroValue",
+    "aiDispAutobump",
+    "aiAutobumpVisibility",
+    "aiExportTangents",
+    "aiExportColors",
+    "aiExportRefPoints",
+    "aiExportRefNormals",
+    "aiExportRefTangents",
+    "aiStepSize",
+    "aiVolumePadding",
+    "aiMotionVectorSource",
+    "aiMotionVectorUnit",
+    "aiMotionVectorScale",
+    "aiTranslator"
+   ],
+   {
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiOverrideLightLinking": [
+     "bool",
+     true
+    ],
+    "aiOverrideShaders": [
+     "bool",
+     true
+    ],
+    "aiUseFrameExtension": [
+     "bool",
+     false
+    ],
+    "aiFrameNumber": [
+     "long",
+     0
+    ],
+    "aiUseSubFrame": [
+     "bool",
+     false
+    ],
+    "aiFrameOffset": [
+     "float",
+     0.0
+    ],
+    "aiOverrideNodes": [
+     "bool",
+     false
+    ],
+    "aiNamespace": [
+     "string",
+     ""
+    ],
+    "aiOverrideReceiveShadows": [
+     "bool",
+     false
+    ],
+    "aiOverrideDoubleSided": [
+     "bool",
+     false
+    ],
+    "aiOverrideSelfShadows": [
+     "bool",
+     false
+    ],
+    "aiOverrideOpaque": [
+     "bool",
+     false
+    ],
+    "aiOverrideMatte": [
+     "bool",
+     false
+    ],
+    "aiCastShadows": [
+     "bool",
+     true
+    ],
+    "aiShadowDensity": [
+     "float",
+     1.0
+    ],
+    "aiExposure": [
+     "float",
+     0.0
+    ],
+    "aiSamples": [
+     "long",
+     1
+    ],
+    "aiNormalize": [
+     "bool",
+     true
+    ],
+    "aiFilters": "error",
+    "aiDiffuse": [
+     "float",
+     1.0
+    ],
+    "aiSpecular": [
+     "float",
+     1.0
+    ],
+    "aiSss": [
+     "float",
+     1.0
+    ],
+    "aiIndirect": [
+     "float",
+     1.0
+    ],
+    "aiVolume": [
+     "float",
+     1.0
+    ],
+    "aiMaxBounces": [
+     "long",
+     999
+    ],
+    "aiVolumeSamples": [
+     "long",
+     2
+    ],
+    "aiSamplingMode": [
+     "enum",
+     0
+    ],
+    "aiAov": [
+     "string",
+     "default"
+    ],
+    "aiUseColorTemperature": [
+     "bool",
+     false
+    ],
+    "aiColorTemperature": [
+     "float",
+     6500.0
+    ],
+    "aiShadowColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiShadowColorR": [
+     "float",
+     0.0
+    ],
+    "aiShadowColorG": [
+     "float",
+     0.0
+    ],
+    "aiShadowColorB": [
+     "float",
+     0.0
+    ],
+    "aiCastVolumetricShadows": [
+     "bool",
+     true
+    ],
+    "aiSelfShadows": [
+     "bool",
+     true
+    ],
+    "aiOpaque": [
+     "bool",
+     true
+    ],
+    "aiMatte": [
+     "bool",
+     false
+    ],
+    "aiTraceSets": [
+     "string",
+     ""
+    ],
+    "aiSssSetname": [
+     "string",
+     ""
+    ],
+    "aiInteriorSet": [
+     "string",
+     ""
+    ],
+    "aiToonId": [
+     "string",
+     ""
+    ],
+    "aiVisibleInDiffuseReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInDiffuseTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInVolume": [
+     "bool",
+     true
+    ],
+    "aiSubdivType": [
+     "enum",
+     0
+    ],
+    "aiSubdivIterations": [
+     "byte",
+     1
+    ],
+    "aiSubdivAdaptiveMetric": [
+     "enum",
+     0
+    ],
+    "aiSubdivPixelError": [
+     "float",
+     0.0
+    ],
+    "aiSubdivAdaptiveSpace": [
+     "enum",
+     0
+    ],
+    "aiSubdivUvSmoothing": [
+     "enum",
+     0
+    ],
+    "aiSubdivSmoothDerivs": [
+     "bool",
+     false
+    ],
+    "aiSubdivFrustumIgnore": [
+     "bool",
+     false
+    ],
+    "aiDispHeight": [
+     "float",
+     1.0
+    ],
+    "aiDispPadding": [
+     "float",
+     0.0
+    ],
+    "aiDispZeroValue": [
+     "float",
+     0.0
+    ],
+    "aiDispAutobump": [
+     "bool",
+     false
+    ],
+    "aiAutobumpVisibility": [
+     "byte",
+     1
+    ],
+    "aiExportTangents": [
+     "bool",
+     false
+    ],
+    "aiExportColors": [
+     "bool",
+     false
+    ],
+    "aiExportRefPoints": [
+     "bool",
+     true
+    ],
+    "aiExportRefNormals": [
+     "bool",
+     false
+    ],
+    "aiExportRefTangents": [
+     "bool",
+     false
+    ],
+    "aiStepSize": [
+     "float",
+     0.0
+    ],
+    "aiVolumePadding": [
+     "float",
+     0.0
+    ],
+    "aiMotionVectorSource": [
+     "string",
+     "velocityPV"
+    ],
+    "aiMotionVectorUnit": [
+     "enum",
+     0
+    ],
+    "aiMotionVectorScale": [
+     "float",
+     1.0
+    ],
+    "aiTranslator": [
+     "string",
+     ""
+    ]
+   },
+   [
+    "aiFilters"
+   ]
+  ],
+  "out_mesh_set": {
+   "aiSubdivType": 1,
+   "aiSubdivIterations": 2,
+   "aiOpaque": false,
+   "aiDispHeight": 0.5,
+   "aiVisibleInDiffuseReflection": false,
+   "aiSelfShadows": false,
+   "aiMatte": true,
+   "aiDispZeroValue": 0.10000000149011612,
+   "aiSubdivAdaptiveMetric": 2
+  },
+  "out_surface": [
+   [
+    "aiUserOptions",
+    "aiSelfShadows",
+    "aiOpaque",
+    "aiMatte",
+    "aiTraceSets",
+    "aiSssSetname",
+    "aiInteriorSet",
+    "aiToonId",
+    "aiVisibleInDiffuseReflection",
+    "aiVisibleInSpecularReflection",
+    "aiVisibleInDiffuseTransmission",
+    "aiVisibleInSpecularTransmission",
+    "aiVisibleInVolume",
+    "aiSubdivType",
+    "aiSubdivIterations",
+    "aiSubdivAdaptiveMetric",
+    "aiSubdivPixelError",
+    "aiSubdivAdaptiveSpace",
+    "aiSubdivUvSmoothing",
+    "aiSubdivSmoothDerivs",
+    "aiSubdivFrustumIgnore",
+    "aiDispHeight",
+    "aiDispPadding",
+    "aiDispZeroValue",
+    "aiDispAutobump",
+    "aiAutobumpVisibility",
+    "aiExportTangents",
+    "aiExportColors",
+    "aiExportRefPoints",
+    "aiExportRefNormals",
+    "aiExportRefTangents",
+    "aiStepSize",
+    "aiVolumePadding",
+    "aiMotionVectorSource",
+    "aiMotionVectorUnit",
+    "aiMotionVectorScale"
+   ],
+   {
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiSelfShadows": [
+     "bool",
+     true
+    ],
+    "aiOpaque": [
+     "bool",
+     true
+    ],
+    "aiMatte": [
+     "bool",
+     false
+    ],
+    "aiTraceSets": [
+     "string",
+     ""
+    ],
+    "aiSssSetname": [
+     "string",
+     ""
+    ],
+    "aiInteriorSet": [
+     "string",
+     ""
+    ],
+    "aiToonId": [
+     "string",
+     ""
+    ],
+    "aiVisibleInDiffuseReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularReflection": [
+     "bool",
+     true
+    ],
+    "aiVisibleInDiffuseTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInSpecularTransmission": [
+     "bool",
+     true
+    ],
+    "aiVisibleInVolume": [
+     "bool",
+     true
+    ],
+    "aiSubdivType": [
+     "enum",
+     0
+    ],
+    "aiSubdivIterations": [
+     "byte",
+     1
+    ],
+    "aiSubdivAdaptiveMetric": [
+     "enum",
+     0
+    ],
+    "aiSubdivPixelError": [
+     "float",
+     0.0
+    ],
+    "aiSubdivAdaptiveSpace": [
+     "enum",
+     0
+    ],
+    "aiSubdivUvSmoothing": [
+     "enum",
+     0
+    ],
+    "aiSubdivSmoothDerivs": [
+     "bool",
+     false
+    ],
+    "aiSubdivFrustumIgnore": [
+     "bool",
+     false
+    ],
+    "aiDispHeight": [
+     "float",
+     1.0
+    ],
+    "aiDispPadding": [
+     "float",
+     0.0
+    ],
+    "aiDispZeroValue": [
+     "float",
+     0.0
+    ],
+    "aiDispAutobump": [
+     "bool",
+     false
+    ],
+    "aiAutobumpVisibility": [
+     "byte",
+     1
+    ],
+    "aiExportTangents": [
+     "bool",
+     false
+    ],
+    "aiExportColors": [
+     "bool",
+     false
+    ],
+    "aiExportRefPoints": [
+     "bool",
+     true
+    ],
+    "aiExportRefNormals": [
+     "bool",
+     false
+    ],
+    "aiExportRefTangents": [
+     "bool",
+     false
+    ],
+    "aiStepSize": [
+     "float",
+     0.0
+    ],
+    "aiVolumePadding": [
+     "float",
+     0.0
+    ],
+    "aiMotionVectorSource": [
+     "string",
+     "velocityPV"
+    ],
+    "aiMotionVectorUnit": [
+     "enum",
+     0
+    ],
+    "aiMotionVectorScale": [
+     "float",
+     1.0
+    ]
+   },
+   []
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

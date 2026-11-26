@@ -1,0 +1,451 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiRampFloat1"
+ ],
+ "selection_objects": [
+  "aiRampFloat1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3821_ai_ramps",
+ "description": "Arnold aiRampRgb, aiRampFloat: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiRampFloat": {
+   "name": "aiRampFloat1",
+   "type": "aiRampFloat",
+   "inherited": [
+    "THdependNode",
+    "aiRampFloat"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "type",
+    "input",
+    "wrap",
+    "offset",
+    "offsetScale",
+    "uvset",
+    "useImplicitUvs",
+    "wrapUvs",
+    "start",
+    "startX",
+    "startY",
+    "startZ",
+    "end",
+    "endX",
+    "endY",
+    "endZ",
+    "radius",
+    "coordSpace",
+    "aiUserOptions",
+    "ramp",
+    "ramp.ramp_Position",
+    "ramp.ramp_FloatValue",
+    "ramp.ramp_Interp"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "type": [
+     "enum",
+     2
+    ],
+    "input": [
+     "float",
+     0.0
+    ],
+    "wrap": [
+     "enum",
+     1
+    ],
+    "offset": [
+     "float",
+     0.0
+    ],
+    "offsetScale": [
+     "float",
+     1.0
+    ],
+    "uvset": [
+     "string",
+     ""
+    ],
+    "useImplicitUvs": [
+     "enum",
+     0
+    ],
+    "wrapUvs": [
+     "bool",
+     false
+    ],
+    "start": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "startX": [
+     "float",
+     0.0
+    ],
+    "startY": [
+     "float",
+     0.0
+    ],
+    "startZ": [
+     "float",
+     0.0
+    ],
+    "end": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "endX": [
+     "float",
+     1.0
+    ],
+    "endY": [
+     "float",
+     1.0
+    ],
+    "endZ": [
+     "float",
+     1.0
+    ],
+    "radius": [
+     "doubleLinear",
+     1.0
+    ],
+    "coordSpace": [
+     "enum",
+     1
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "ramp": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ]
+   },
+   "connections": [
+    "aiRampFloat1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiRampFloat1"
+   ]
+  },
+  "out_aiRampRgb": {
+   "name": "aiRampRgb1",
+   "type": "aiRampRgb",
+   "inherited": [
+    "THdependNode",
+    "aiRampRgb"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "type",
+    "input",
+    "wrap",
+    "offset",
+    "offsetScale",
+    "uvset",
+    "useImplicitUvs",
+    "wrapUvs",
+    "start",
+    "startX",
+    "startY",
+    "startZ",
+    "end",
+    "endX",
+    "endY",
+    "endZ",
+    "radius",
+    "coordSpace",
+    "aiUserOptions",
+    "ramp",
+    "ramp.ramp_Position",
+    "ramp.ramp_Color",
+    "ramp.ramp_ColorR",
+    "ramp.ramp_ColorG",
+    "ramp.ramp_ColorB",
+    "ramp.ramp_Interp"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "type": [
+     "enum",
+     2
+    ],
+    "input": [
+     "float",
+     0.0
+    ],
+    "wrap": [
+     "enum",
+     1
+    ],
+    "offset": [
+     "float",
+     0.0
+    ],
+    "offsetScale": [
+     "float",
+     1.0
+    ],
+    "uvset": [
+     "string",
+     ""
+    ],
+    "useImplicitUvs": [
+     "enum",
+     0
+    ],
+    "wrapUvs": [
+     "bool",
+     false
+    ],
+    "start": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "startX": [
+     "float",
+     0.0
+    ],
+    "startY": [
+     "float",
+     0.0
+    ],
+    "startZ": [
+     "float",
+     0.0
+    ],
+    "end": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "endX": [
+     "float",
+     1.0
+    ],
+    "endY": [
+     "float",
+     1.0
+    ],
+    "endZ": [
+     "float",
+     1.0
+    ],
+    "radius": [
+     "doubleLinear",
+     1.0
+    ],
+    "coordSpace": [
+     "enum",
+     1
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "ramp": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ]
+   },
+   "connections": [
+    "aiRampRgb1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiRampRgb1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

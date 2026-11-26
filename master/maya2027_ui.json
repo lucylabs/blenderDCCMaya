@@ -15500,6 +15500,510 @@
     "option_box": false,
     "checkbox": false,
     "menu_set": "common"
+   },
+   {
+    "path": "Arnold/Render",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Open Arnold RenderView",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Open RenderView Logs",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export All to .ASS..",
+    "section": "",
+    "option_box": true,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export All to Alembic ..",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export All to USD ..",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export Selection to .ASS..",
+    "section": "",
+    "option_box": true,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export Selection to Alembic ..",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Scene Export/Export Selection to USD ..",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Area Light",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Skydome Light",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Mesh Light",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Photometric Light",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Light Portal",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Lights/Physical Sky",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Export Selected Shaders",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Import Arnold Shaders",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Reload Shaders",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/Export Operator Graph",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/Import Operator Graph",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiSetParameter",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiMaterialx",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiSwitchOperator",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiCollection",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiSetTransform",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiDisable",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiMerge",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiIncludeGraph",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiStringReplace",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Operators/aiLookSwitch",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/StandIn",
+    "section": "",
+    "option_box": true,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Curve Collector",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Volume",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Gaussian Splat",
+    "section": "",
+    "option_box": true,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Flush Caches/Textures",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Flush Caches/Selected Textures",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Flush Caches/Skydome Lights",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Flush Caches/Quad Lights",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Flush Caches/All",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Arnold Denoiser (noice)",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Bake Selected Geometry",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Render Selection To Texture",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/TX Manager",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Update TX Files",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Generate VDB LODs...",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Light Editor",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Utilities/Export Selection to MaterialX",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Licensing/License Manager",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Licensing/Licensing Help",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Licensing/Purchase Subscription",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/User Guide",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Tutorials",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Arnold Community",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Arnold for Maya Forum",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Learning Scenes",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Arnold Renderer Website",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Support Blog",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Developer Guide",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/Help/Release Notes",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
+   },
+   {
+    "path": "Arnold/About",
+    "section": "",
+    "option_box": false,
+    "checkbox": false,
+    "menu_set": "common",
+    "plugin": "mtoa 5.6.4"
    }
   ],
   "riggingMenuSet": [
@@ -23557,7 +24061,8 @@
   "riggingMenuSet: 5 own menus",
   "animationMenuSet: 7 own menus",
   "dynamicsMenuSet: 9 own menus",
-  "renderingMenuSet: 5 own menus"
+  "renderingMenuSet: 5 own menus",
+  "Arnold menu merged from maya2027_arnold_ui.json (GUI Maya + MtoA 5.6.4, parity/ui/arnold_menu_record.py)"
  ],
  "hotkey_set": "Maya_Default"
 }

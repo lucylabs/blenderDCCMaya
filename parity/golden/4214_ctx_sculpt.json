@@ -1,0 +1,86 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4214_ctx_sculpt",
+ "description": "Tool context: Sculpt Tool settings through sculptMeshCacheCtx on Maya's context \"sculptMeshCacheContext\".\n\nThe context Mesh Tools/Sculpting Tools/Sculpt Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then size, strength, inverted, mirror, useSteadyStroke set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Mesh Tools/Sculpting Tools/Sculpt Tool"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:36",
+ "outputs": {
+  "out_default": {
+   "size": 10.0,
+   "strength": 10.0,
+   "inverted": false,
+   "useGlobalSize": true,
+   "useScreenSpace": false,
+   "buildUpRate": 0.5,
+   "falloffType": 0,
+   "mirror": 0,
+   "wholeStroke": false,
+   "updatePlane": false,
+   "useSteadyStroke": false,
+   "steadyStrokeDistance": 4.0,
+   "minSize": 0.25,
+   "minStrength": 0.0,
+   "direction": 1,
+   "orientToSurface": false
+  },
+  "out_edited": {
+   "size": 10.0,
+   "strength": 50.0,
+   "inverted": true,
+   "useGlobalSize": true,
+   "useScreenSpace": false,
+   "buildUpRate": 0.5,
+   "falloffType": 0,
+   "mirror": 1,
+   "wholeStroke": false,
+   "updatePlane": false,
+   "useSteadyStroke": true,
+   "steadyStrokeDistance": 4.0,
+   "minSize": 0.25,
+   "minStrength": 0.0,
+   "direction": 1,
+   "orientToSurface": false
+  },
+  "out_restored": {
+   "size": 10.0,
+   "strength": 10.0,
+   "inverted": false,
+   "useGlobalSize": true,
+   "useScreenSpace": false,
+   "buildUpRate": 0.5,
+   "falloffType": 0,
+   "mirror": 0,
+   "wholeStroke": false,
+   "updatePlane": false,
+   "useSteadyStroke": false,
+   "steadyStrokeDistance": 4.0,
+   "minSize": 0.25,
+   "minStrength": 0.0,
+   "direction": 1,
+   "orientToSurface": false
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

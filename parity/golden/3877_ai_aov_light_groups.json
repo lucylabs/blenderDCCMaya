@@ -1,0 +1,187 @@
+{
+ "transforms": {
+  "aiAreaLight1": {
+   "path": "|aiAreaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "aiAreaLight2": {
+   "path": "|aiAreaLight2",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape2",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiAreaLight2"
+ ],
+ "selection_objects": [
+  "aiAreaLight2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3877_ai_aov_light_groups",
+ "description": "AOV light groups and Cryptomatte: lights' aiAov (light group names), addAOV with lightGroups / lightGroupsList, crypto_object / crypto_material AOVs (the cryptomatte shader MtoA connects), AOV defaultValue shader.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_aovs": [
+   [
+    "crypto_material",
+    "aiAOV_crypto_material",
+    3
+   ],
+   [
+    "crypto_object",
+    "aiAOV_crypto_object",
+    2
+   ],
+   [
+    "diffuse",
+    "aiAOV_diffuse",
+    0
+   ],
+   [
+    "specular",
+    "aiAOV_specular",
+    1
+   ]
+  ],
+  "out_crypto": {
+   "aiAOV_crypto_object": [
+    5,
+    [
+     "aiAOV_crypto_object.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_crypto_object.outputs[0].filter",
+     "defaultArnoldFilter.message",
+     "aiAOV_crypto_object.message",
+     "defaultArnoldRenderOptions.aovList[2]"
+    ]
+   ],
+   "aiAOV_crypto_material": [
+    5,
+    [
+     "aiAOV_crypto_material.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_crypto_material.outputs[0].filter",
+     "defaultArnoldFilter.message",
+     "aiAOV_crypto_material.message",
+     "defaultArnoldRenderOptions.aovList[3]"
+    ]
+   ]
+  },
+  "out_nodes": [
+   "aiAOV_crypto_material",
+   "aiAOV_crypto_object",
+   "aiAOV_diffuse",
+   "aiAOV_specular",
+   "defaultArnoldDisplayDriver",
+   "defaultArnoldDriver",
+   "defaultArnoldFilter"
+  ],
+  "out_values": [
+   true,
+   "key fill",
+   "key",
+   "fill"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

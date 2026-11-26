@@ -1,0 +1,360 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiPhysicalSky1"
+ ],
+ "selection_objects": [
+  "aiPhysicalSky1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3836_ai_physical_sky",
+ "description": "Arnold aiPhysicalSky: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiPhysicalSky": {
+   "name": "aiPhysicalSky1",
+   "type": "aiPhysicalSky",
+   "inherited": [
+    "THdependNode",
+    "aiPhysicalSky"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture/environment:swatch/ArnoldRenderSwatch:texture/environment"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "turbidity",
+    "groundAlbedo",
+    "groundAlbedoR",
+    "groundAlbedoG",
+    "groundAlbedoB",
+    "useDegrees",
+    "elevation",
+    "azimuth",
+    "sunDirection",
+    "sunDirectionX",
+    "sunDirectionY",
+    "sunDirectionZ",
+    "enableSun",
+    "enableSky",
+    "sunSize",
+    "sunTint",
+    "sunTintR",
+    "sunTintG",
+    "sunTintB",
+    "skyTint",
+    "skyTintR",
+    "skyTintG",
+    "skyTintB",
+    "intensity",
+    "X",
+    "XX",
+    "XY",
+    "XZ",
+    "Y",
+    "YX",
+    "YY",
+    "YZ",
+    "Z",
+    "ZX",
+    "ZY",
+    "ZZ"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "turbidity": [
+     "float",
+     3.0
+    ],
+    "groundAlbedo": [
+     "float3",
+     [
+      [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ]
+     ]
+    ],
+    "groundAlbedoR": [
+     "float",
+     0.10000000149011612
+    ],
+    "groundAlbedoG": [
+     "float",
+     0.10000000149011612
+    ],
+    "groundAlbedoB": [
+     "float",
+     0.10000000149011612
+    ],
+    "useDegrees": [
+     "bool",
+     true
+    ],
+    "elevation": [
+     "float",
+     45.0
+    ],
+    "azimuth": [
+     "float",
+     90.0
+    ],
+    "sunDirection": [
+     "float3",
+     [
+      [
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    ],
+    "sunDirectionX": [
+     "float",
+     0.0
+    ],
+    "sunDirectionY": [
+     "float",
+     1.0
+    ],
+    "sunDirectionZ": [
+     "float",
+     0.0
+    ],
+    "enableSun": [
+     "bool",
+     true
+    ],
+    "enableSky": [
+     "bool",
+     true
+    ],
+    "sunSize": [
+     "float",
+     0.5099999904632568
+    ],
+    "sunTint": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "sunTintR": [
+     "float",
+     1.0
+    ],
+    "sunTintG": [
+     "float",
+     1.0
+    ],
+    "sunTintB": [
+     "float",
+     1.0
+    ],
+    "skyTint": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "skyTintR": [
+     "float",
+     1.0
+    ],
+    "skyTintG": [
+     "float",
+     1.0
+    ],
+    "skyTintB": [
+     "float",
+     1.0
+    ],
+    "intensity": [
+     "float",
+     1.0
+    ],
+    "X": [
+     "float3",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "XX": [
+     "float",
+     1.0
+    ],
+    "XY": [
+     "float",
+     0.0
+    ],
+    "XZ": [
+     "float",
+     0.0
+    ],
+    "Y": [
+     "float3",
+     [
+      [
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    ],
+    "YX": [
+     "float",
+     0.0
+    ],
+    "YY": [
+     "float",
+     1.0
+    ],
+    "YZ": [
+     "float",
+     0.0
+    ],
+    "Z": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ],
+    "ZX": [
+     "float",
+     0.0
+    ],
+    "ZY": [
+     "float",
+     0.0
+    ],
+    "ZZ": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiPhysicalSky1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiPhysicalSky1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

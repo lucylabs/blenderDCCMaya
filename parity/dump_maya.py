@@ -319,6 +319,12 @@ def dump(extras=()):
         if _short(s) not in objs:
             objs.append(_short(s))
     data["selection_objects"] = objs
+    import mash_dump                # opt-in MASH per-point output ("mash" / "mash@frames")
+    if mash_dump.wanted(extras):
+        data["mash"] = mash_dump.dump_maya(extras)
     data["scene"] = {"time": float(cmds.currentTime(q=True)), "linear": cmds.currentUnit(q=True, linear=True),
                      "angle": cmds.currentUnit(q=True, angle=True), "up": cmds.upAxis(q=True, axis=True)}
+    if "xgen" in extras:            # opt-in Interactive Groom descriptions (xgen_dump.py); last: it imports and
+        import xgen_dump            # deletes an Alembic of the splines
+        data["xgen"] = xgen_dump.maya(cmds, _history)
     return data

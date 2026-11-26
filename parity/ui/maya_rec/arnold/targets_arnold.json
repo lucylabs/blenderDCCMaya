@@ -1,0 +1,270 @@
+[
+{
+"path": "Arnold/Render",
+"kind": "item"
+},
+{
+"path": "Arnold/Open Arnold RenderView",
+"kind": "item"
+},
+{
+"path": "Arnold/Open RenderView Logs",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "option"
+},
+{
+"path": "Arnold/Scene Export/Export All to Alembic ..",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export All to USD ..",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "option"
+},
+{
+"path": "Arnold/Scene Export/Export Selection to Alembic ..",
+"kind": "item"
+},
+{
+"path": "Arnold/Scene Export/Export Selection to USD ..",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Area Light",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Skydome Light",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Mesh Light",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Photometric Light",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Light Portal",
+"kind": "item"
+},
+{
+"path": "Arnold/Lights/Physical Sky",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Export Selected Shaders",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Import Arnold Shaders",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Reload Shaders",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+"kind": "item"
+},
+{
+"path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/Export Operator Graph",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/Import Operator Graph",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiSetParameter",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiMaterialx",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiSwitchOperator",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiCollection",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiSetTransform",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiDisable",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiMerge",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiIncludeGraph",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiStringReplace",
+"kind": "item"
+},
+{
+"path": "Arnold/Operators/aiLookSwitch",
+"kind": "item"
+},
+{
+"path": "Arnold/StandIn",
+"kind": "item"
+},
+{
+"path": "Arnold/StandIn",
+"kind": "option"
+},
+{
+"path": "Arnold/Curve Collector",
+"kind": "item"
+},
+{
+"path": "Arnold/Volume",
+"kind": "item"
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "item"
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "option"
+},
+{
+"path": "Arnold/Flush Caches/Textures",
+"kind": "item"
+},
+{
+"path": "Arnold/Flush Caches/Selected Textures",
+"kind": "item"
+},
+{
+"path": "Arnold/Flush Caches/Skydome Lights",
+"kind": "item"
+},
+{
+"path": "Arnold/Flush Caches/Quad Lights",
+"kind": "item"
+},
+{
+"path": "Arnold/Flush Caches/All",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Arnold Denoiser (noice)",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Bake Selected Geometry",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Render Selection To Texture",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/TX Manager",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Update TX Files",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Generate VDB LODs...",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Light Editor",
+"kind": "item"
+},
+{
+"path": "Arnold/Utilities/Export Selection to MaterialX",
+"kind": "item"
+},
+{
+"path": "Arnold/Licensing/License Manager",
+"kind": "item"
+},
+{
+"path": "Arnold/Licensing/Licensing Help",
+"kind": "item"
+},
+{
+"path": "Arnold/Licensing/Purchase Subscription",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/User Guide",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Tutorials",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Arnold Community",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Arnold for Maya Forum",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Learning Scenes",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Arnold Renderer Website",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Support Blog",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Developer Guide",
+"kind": "item"
+},
+{
+"path": "Arnold/Help/Release Notes",
+"kind": "item"
+},
+{
+"path": "Arnold/About",
+"kind": "item"
+}
+]

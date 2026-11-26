@@ -1,0 +1,65 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4205_ctx_ik_spline",
+ "description": "Tool context: Create IK Spline Handle settings through ikSplineHandleCtx on Maya's context \"ikSplineHandleContext\".\n\nThe context Skeleton/Create IK Spline Handle starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then numSpans, simplifyCurve, rootTwistMode, twistType, createCurve set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Skeleton/Create IK Spline Handle"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "createCurve": true,
+   "createRootAxis": false,
+   "numSpans": 1,
+   "parentCurve": true,
+   "rootOnCurve": true,
+   "rootTwistMode": false,
+   "simplifyCurve": true,
+   "snapCurve": false,
+   "twistType": "linear"
+  },
+  "out_edited": {
+   "createCurve": false,
+   "createRootAxis": false,
+   "numSpans": 3,
+   "parentCurve": true,
+   "rootOnCurve": true,
+   "rootTwistMode": true,
+   "simplifyCurve": false,
+   "snapCurve": false,
+   "twistType": "easeIn"
+  },
+  "out_restored": {
+   "createCurve": true,
+   "createRootAxis": false,
+   "numSpans": 1,
+   "parentCurve": true,
+   "rootOnCurve": true,
+   "rootTwistMode": false,
+   "simplifyCurve": true,
+   "snapCurve": false,
+   "twistType": "linear"
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

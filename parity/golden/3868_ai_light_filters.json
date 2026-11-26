@@ -1,0 +1,214 @@
+{
+ "transforms": {
+  "aiAreaLight1": {
+   "path": "|aiAreaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 40.0,
+    "penumbraAngle": 0.0,
+    "dropoff": 0.0
+   }
+  },
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiLightBlocker1",
+   "shape_type": "aiLightBlocker",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiLightDecay1"
+ ],
+ "selection_objects": [
+  "aiLightDecay1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3868_ai_light_filters",
+ "description": "Light filters on lights: aiLightBlocker / aiBarndoor / aiGobo / aiLightDecay connected to aiFilters[] of a spotLight and an aiAreaLight (the Attribute Editor's Light Filters add), connections.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_area": [
+   "aiAreaLightShape1.aiFilters[0]",
+   "aiLightBlocker1.message",
+   "aiAreaLightShape1.aiFilters[1]",
+   "aiLightDecay1.message"
+  ],
+  "out_blk_parent": [
+   "transform1"
+  ],
+  "out_mi": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "out_spot": [
+   "spotLightShape1.aiFilters[0]",
+   "aiBarndoor1.message",
+   "spotLightShape1.aiFilters[1]",
+   "aiGobo1.message"
+  ],
+  "out_values": [
+   0.20000000298023224,
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,605 @@
+{
+ "transforms": {
+  "collection1": {
+   "path": "|collection1",
+   "parent": null,
+   "type": "xgmPalette",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "description1": {
+   "path": "|collection1|description1",
+   "parent": "collection1",
+   "type": "transform",
+   "shape": "description1Shape",
+   "shape_type": "xgmDescription",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "skin": {
+   "path": "|skin",
+   "parent": null,
+   "type": "transform",
+   "shape": "skinShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "skinShape": {
+   "transform": "skin",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     0.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "skinShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "skin"
+ ],
+ "selection_objects": [
+  "skin"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {},
+ "scenario": "4054_xg_set_attr",
+ "description": "XGen Editor: Primitive length 2.5, Generator density 5 (xgenm.setAttr / getAttr).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Create Description..."
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "todo": "legacy XGen collections / descriptions (xgenm API, xgmPalette / xgmDescription nodes)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:36",
+ "outputs": {
+  "out_attrs": {
+   "description1": {
+    "RendermanRenderer": {
+     "percent": "100.0",
+     "startPercent": "0.0",
+     "inCameraOnly": "false",
+     "inCameraMargin": "0.0",
+     "length_XP": "true",
+     "width_XP": "true",
+     "T_XP": "false",
+     "stray_XP": "false",
+     "id_XP": "false",
+     "descid_XP": "false",
+     "ri_XP": "true",
+     "rf_XP": "true",
+     "u_XS": "true",
+     "v_XS": "true",
+     "faceid_XS": "true",
+     "geomid_XS": "false",
+     "geomName_XS": "true",
+     "P_XS": "true",
+     "Pref_XS": "false",
+     "Pg_XS": "false",
+     "Prefg_XS": "false",
+     "N_XS": "true",
+     "Ng_XS": "false",
+     "Nref_XS": "false",
+     "Nrefg_XS": "false",
+     "dPdu_XS": "true",
+     "dPduref_XS": "false",
+     "dPdug_XS": "false",
+     "dPdurefg_XS": "false",
+     "dPdv_XS": "true",
+     "dPdvref_XS": "false",
+     "dPdvg_XS": "false",
+     "dPdvrefg_XS": "false",
+     "renderer": "None",
+     "renderMethod": "2",
+     "draMode": "0",
+     "primitiveBound": "1.0"
+    },
+    "SplinePrimitive": {
+     "_patchNames": "",
+     "length": "2.5",
+     "width": "$a=0.1;#0.005,0.5\\n$a",
+     "depth": "$a=1.0;#0.05,5.0\\n$a",
+     "offU": "$a=0.0;#-2.0,2.0\\n$a",
+     "offV": "$a=0.0;#-2.0,2.0\\n$a",
+     "offN": "$a=0.0;#-180.0,180.0\\n$a",
+     "aboutN": "$a=0.0;#-180.0,180.0\\n$a",
+     "regionMap": "${DESC}/Region/",
+     "regionMask": "0.0",
+     "iMethod": "1",
+     "useCache": "false",
+     "liveMode": "true",
+     "_wireNames": "",
+     "cacheFileName": "${DESC}/guides.abc",
+     "attrCVCount": "3",
+     "bendParam[0]": "$a=0.500000;#0.0,1.0\\n$a",
+     "bendU[0]": "$a=0.0;#-2.0,2.0\\n$a",
+     "bendV[0]": "$a=0.0;#-2.0,2.0\\n$a",
+     "fxCVCount": "5",
+     "uniformCVs": "true",
+     "taper": "$a=0.0;#-1.0,1.0\\n$a",
+     "taperStart": "$a=0.0;#0.0,1.0\\n$a",
+     "displayWidth": "true",
+     "faceCamera": "true",
+     "tubeShade": "true",
+     "tubes": "",
+     "guideSpacing": "1.0",
+     "guideMask": "1.0",
+     "cutParam": "1.0",
+     "texelsPerUnit": "10.0",
+     "CVFrequency": "1.0",
+     "widthRamp": "rampUI(0,1,1:1,1,1)"
+    },
+    "RandomGenerator": {
+     "displacement": "$a=0.0;#-1.0,1.0\\n$a",
+     "vectorDisplacement": "0",
+     "bump": "$a=0.0;#-1.0,1.0\\n$a",
+     "offset": "$a=0.0;#-1.0,1.0\\n$a",
+     "cullFlag": "false",
+     "cullBackface": "false",
+     "cullFrustrum": "false",
+     "cullAngleBF": "0.0",
+     "cullAngleF": "0.0",
+     "cullExpr": "$a=0.0;#0.0,1.0\\n$a",
+     "density": "5.0",
+     "mask": "1.0 # map('${DESC}/density/')",
+     "dcFlag": "false",
+     "scFlag": "true",
+     "usePoints": "false",
+     "pointDir": "${DESC}/Points/",
+     "ptLength": "1.0"
+    },
+    "GLRenderer": {
+     "percent": "100.0",
+     "startPercent": "0.0",
+     "inCameraOnly": "true",
+     "inCameraMargin": "0.0",
+     "patchNames": "false",
+     "faceIds": "false",
+     "primIDs": "false",
+     "primIDsAt": "1.0",
+     "vertices": "false",
+     "poly": "false",
+     "culled": "false",
+     "unitCube": "false",
+     "color": "$a=[0,0,0];#color\\n$a",
+     "guideColor": "$a=[1.0,0.4313725,0.0];#color\\n$a",
+     "TEXCOORD3": "[ $cWidth, 0, 0 ]  # red channel reserved by XGen",
+     "TEXCOORD4": "",
+     "TEXCOORD5": "",
+     "TEXCOORD6": "",
+     "TEXCOORD7": "",
+     "splineSegments": "2",
+     "primNumLimit": "100000000"
+    }
+   }
+  },
+  "out_desc_attrs": {
+   "description1": {
+    "name": "description1",
+    "flipNormals": "false",
+    "strayPercentage": "0.0",
+    "lodFlag": "false",
+    "averageWidth": "1.0",
+    "pixelCullSize": "0.0",
+    "pixelFadeSize": "20.0",
+    "cullFade": "0.1",
+    "minDensity": "0.01",
+    "cullWidthRatio": "0.01",
+    "maxWidthRatio": "20.0",
+    "groom": "",
+    "descriptionId": "0"
+   }
+  },
+  "out_descs": [
+   "description1"
+  ],
+  "out_nodes": [
+   [
+    "collection1",
+    "xgmPalette"
+   ],
+   [
+    "description1Shape",
+    "xgmDescription"
+   ]
+  ],
+  "out_objects": {
+   "description1": [
+    "RendermanRenderer",
+    "SplinePrimitive",
+    "RandomGenerator",
+    "GLRenderer"
+   ]
+  },
+  "out_palettes": [
+   "collection1"
+  ],
+  "out_set": [
+   true,
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

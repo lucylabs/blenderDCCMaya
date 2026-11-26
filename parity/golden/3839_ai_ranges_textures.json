@@ -1,0 +1,4380 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiUserDataColor1"
+ ],
+ "selection_objects": [
+  "aiUserDataColor1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3839_ai_ranges_textures",
+ "description": "aiImage / aiNoise / aiRampRgb / aiColorCorrect / aiRange / aiNormalMap / aiBump2d / aiTriplanar / aiCellNoise / aiCurvature / aiAmbientOcclusion / aiFacingRatio / aiUserDataColor: attributeQuery ranges, short names, enums.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_aiAmbientOcclusion": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCamera": [
+    "n",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraX": [
+    "nx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraY": [
+    "ny",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraZ": [
+    "nz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColor": [
+    "hwc",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorR": [
+    "hwcr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorG": [
+    "hwcg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorB": [
+    "hwcb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "samples": [
+    "samples",
+    "long",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     10.0
+    ]
+   ],
+   "spread": [
+    "spread",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "nearClip": [
+    "near_clip",
+    "doubleLinear",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     100.0
+    ]
+   ],
+   "farClip": [
+    "far_clip",
+    "doubleLinear",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     2000.0
+    ]
+   ],
+   "falloff": [
+    "falloff",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     100.0
+    ]
+   ],
+   "black": [
+    "black",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "blackR": [
+    "blackr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "blackG": [
+    "blackg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "blackB": [
+    "blackb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "white": [
+    "white",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "whiteR": [
+    "whiter",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "whiteG": [
+    "whiteg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "whiteB": [
+    "whiteb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normal": [
+    "normal",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalX": [
+    "normalx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalY": [
+    "normaly",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalZ": [
+    "normalz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "invertNormals": [
+    "invert_normals",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "traceSet": [
+    "trace_set",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inclusive": [
+    "inclusive",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "selfOnly": [
+    "self_only",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiBump2d": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValue": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueX": [
+    "outx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueY": [
+    "outy",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueZ": [
+    "outz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "bumpMap": [
+    "bump_map",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "bumpHeight": [
+    "bump_height",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "normal": [
+    "normal",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalX": [
+    "normalx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalY": [
+    "normaly",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalZ": [
+    "normalz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "out_aiCellNoise": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "pattern": [
+    "pattern",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     6.0
+    ],
+    null,
+    null,
+    [
+     "noise1:noise2:cell1:cell2:worley1:worley2:alligator"
+    ]
+   ],
+   "additive": [
+    "additive",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "octaves": [
+    "octaves",
+    "long",
+    null,
+    null,
+    [
+     1.0
+    ],
+    [
+     8.0
+    ]
+   ],
+   "randomness": [
+    "randomness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "lacunarity": [
+    "lacunarity",
+    "float",
+    [
+     9.999999747378752e-05
+    ],
+    null,
+    [
+     1.0
+    ],
+    [
+     5.0
+    ]
+   ],
+   "amplitude": [
+    "amplitude",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "scale": [
+    "scale",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleX": [
+    "scalex",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleY": [
+    "scaley",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleZ": [
+    "scalez",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offset": [
+    "offset",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetX": [
+    "offsetx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetY": [
+    "offsety",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetZ": [
+    "offsetz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coordSpace": [
+    "coord_space",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     3.0
+    ],
+    null,
+    null,
+    [
+     "world:object:Pref:uv"
+    ]
+   ],
+   "prefName": [
+    "pref_name",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "P": [
+    "P",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PX": [
+    "Px",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PY": [
+    "Py",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PZ": [
+    "Pz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "time": [
+    "time",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color": [
+    "color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "colorR": [
+    "colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "colorG": [
+    "colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "colorB": [
+    "colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "palette": [
+    "palette",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "paletteR": [
+    "paletter",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "paletteG": [
+    "paletteg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "paletteB": [
+    "paletteb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "density": [
+    "density",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiColorCorrect": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputA": [
+    "inputa",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input": [
+    "input",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputR": [
+    "inputr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputG": [
+    "inputg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputB": [
+    "inputb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "alphaIsLuminance": [
+    "alpha_is_luminance",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "alphaMultiply": [
+    "alpha_multiply",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     10.0
+    ]
+   ],
+   "alphaAdd": [
+    "alpha_add",
+    "float",
+    null,
+    null,
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "invert": [
+    "invert",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "invertAlpha": [
+    "invert_alpha",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "gamma": [
+    "gamma",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "hueShift": [
+    "hue_shift",
+    "float",
+    null,
+    null,
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "saturation": [
+    "saturation",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "contrast": [
+    "contrast",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "contrastPivot": [
+    "contrast_pivot",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "exposure": [
+    "exposure",
+    "float",
+    null,
+    null,
+    [
+     -10.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "multiply": [
+    "multiply",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyR": [
+    "multiplyr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyG": [
+    "multiplyg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyB": [
+    "multiplyb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "add": [
+    "add",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "addR": [
+    "addr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "addG": [
+    "addg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "addB": [
+    "addb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mask": [
+    "mask",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiCurvature": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "output": [
+    "output",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "convex:concave:both"
+    ]
+   ],
+   "samples": [
+    "samples",
+    "long",
+    [
+     1.0
+    ],
+    null,
+    [
+     1.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "radius": [
+    "radius",
+    "doubleLinear",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     5.0
+    ]
+   ],
+   "spread": [
+    "spread",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "threshold": [
+    "threshold",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "bias": [
+    "bias",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "multiply": [
+    "multiply",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "traceSet": [
+    "trace_set",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inclusive": [
+    "inclusive",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "selfOnly": [
+    "self_only",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiFacingRatio": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValue": [
+    "out",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "bias": [
+    "bias",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "gain": [
+    "gain",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "linear": [
+    "linear",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "invert": [
+    "invert",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiImage": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "filename": [
+    "filename",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "colorSpace": [
+    "cs",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "filter": [
+    "filter",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     3.0
+    ],
+    null,
+    null,
+    [
+     "closest:bilinear:bicubic:smart_bicubic"
+    ]
+   ],
+   "mipmapBias": [
+    "mipmap_bias",
+    "long",
+    null,
+    null,
+    null,
+    null
+   ],
+   "singleChannel": [
+    "single_channel",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "startChannel": [
+    "start_channel",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "swrap": [
+    "swrap",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     5.0
+    ],
+    null,
+    null,
+    [
+     "periodic:black:clamp:mirror:file:missing"
+    ]
+   ],
+   "twrap": [
+    "twrap",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     5.0
+    ],
+    null,
+    null,
+    [
+     "periodic:black:clamp:mirror:file:missing"
+    ]
+   ],
+   "sscale": [
+    "sscale",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tscale": [
+    "tscale",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sflip": [
+    "sflip",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "tflip": [
+    "tflip",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "soffset": [
+    "soffset",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "toffset": [
+    "toffset",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "swapSt": [
+    "swap_st",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "uvcoords": [
+    "uvcoords",
+    "float2",
+    null,
+    null,
+    null,
+    null
+   ],
+   "uvcoordsX": [
+    "uvcoordsx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "uvcoordsY": [
+    "uvcoordsy",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "uvset": [
+    "uvset",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiply": [
+    "multiply",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyR": [
+    "multiplyr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyG": [
+    "multiplyg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "multiplyB": [
+    "multiplyb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offset": [
+    "offset",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetR": [
+    "offsetr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetG": [
+    "offsetg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetB": [
+    "offsetb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "ignoreMissingTextures": [
+    "ignore_missing_textures",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "missingTextureColorA": [
+    "missing_texture_colora",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "missingTextureColor": [
+    "missing_texture_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "missingTextureColorR": [
+    "missing_texture_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "missingTextureColorG": [
+    "missing_texture_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "missingTextureColorB": [
+    "missing_texture_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiUserOptions": [
+    "ai_user_options",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "autoTx": [
+    "autotx",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "colorManagementConfigFileEnabled": [
+    "cmcf",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "colorManagementConfigFilePath": [
+    "cmcp",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "colorManagementEnabled": [
+    "cme",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "colorProfile": [
+    "cp",
+    "long",
+    null,
+    null,
+    null,
+    null
+   ],
+   "workingSpace": [
+    "ws",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "useFrameExtension": [
+    "useFrameExtension",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frame": [
+    "frame",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "ignoreColorSpaceFileRules": [
+    "ifr",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiNoise": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "octaves": [
+    "octaves",
+    "long",
+    null,
+    null,
+    [
+     1.0
+    ],
+    [
+     8.0
+    ]
+   ],
+   "distortion": [
+    "distortion",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "lacunarity": [
+    "lacunarity",
+    "float",
+    [
+     9.999999747378752e-05
+    ],
+    null,
+    [
+     1.0
+    ],
+    [
+     5.0
+    ]
+   ],
+   "amplitude": [
+    "amplitude",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "scale": [
+    "scale",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleX": [
+    "scalex",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleY": [
+    "scaley",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleZ": [
+    "scalez",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offset": [
+    "offset",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetX": [
+    "offsetx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetY": [
+    "offsety",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetZ": [
+    "offsetz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coordSpace": [
+    "coord_space",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     3.0
+    ],
+    null,
+    null,
+    [
+     "world:object:Pref:uv"
+    ]
+   ],
+   "prefName": [
+    "pref_name",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "P": [
+    "P",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PX": [
+    "Px",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PY": [
+    "Py",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "PZ": [
+    "Pz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "time": [
+    "time",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color1": [
+    "color1",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color1R": [
+    "color1r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color1G": [
+    "color1g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color1B": [
+    "color1b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color2": [
+    "color2",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color2R": [
+    "color2r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color2G": [
+    "color2g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "color2B": [
+    "color2b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mode": [
+    "mode",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null,
+    [
+     "scalar:vector"
+    ]
+   ]
+  },
+  "out_aiNormalMap": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValue": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueX": [
+    "outx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueY": [
+    "outy",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outValueZ": [
+    "outz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input": [
+    "input",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputX": [
+    "inputx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputY": [
+    "inputy",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputZ": [
+    "inputz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangent": [
+    "tangent",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentX": [
+    "tangentx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentY": [
+    "tangenty",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentZ": [
+    "tangentz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normal": [
+    "normal",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalX": [
+    "normalx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalY": [
+    "normaly",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalZ": [
+    "normalz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "order": [
+    "order",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     5.0
+    ],
+    null,
+    null,
+    [
+     "XYZ:XZY:YXZ:YZX:ZXY:ZYX"
+    ]
+   ],
+   "invertX": [
+    "invert_x",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "invertY": [
+    "invert_y",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "invertZ": [
+    "invert_z",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "colorToSigned": [
+    "color_to_signed",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "tangentSpace": [
+    "tangent_space",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "strength": [
+    "strength",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     4.0
+    ]
+   ],
+   "tangentSpaceType": [
+    "tangent_space_type",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null,
+    [
+     "standard:mikk"
+    ]
+   ]
+  },
+  "out_aiRampRgb": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "type": [
+    "type",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "custom:u:v:diagonal:radial:circular:box:time:3d_linear:3d_spherical:3d_cylindrical"
+    ]
+   ],
+   "input": [
+    "input",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "wrap": [
+    "wrap",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "periodic:clamp:mirror"
+    ]
+   ],
+   "offset": [
+    "offset",
+    "float",
+    null,
+    null,
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "offsetScale": [
+    "offset_scale",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "uvset": [
+    "uvset",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "useImplicitUvs": [
+    "use_implicit_uvs",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "off:on:curves_only"
+    ]
+   ],
+   "wrapUvs": [
+    "wrap_uvs",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "start": [
+    "start",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "startX": [
+    "startx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "startY": [
+    "starty",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "startZ": [
+    "startz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "end": [
+    "end",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "endX": [
+    "endx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "endY": [
+    "endy",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "endZ": [
+    "endz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "radius": [
+    "radius",
+    "doubleLinear",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coordSpace": [
+    "coord_space",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null,
+    [
+     "world:object"
+    ]
+   ],
+   "aiUserOptions": [
+    "ai_user_options",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "ramp": [
+    "aiRamp",
+    "compound",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "out_aiRange": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input": [
+    "input",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputR": [
+    "inputr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputG": [
+    "inputg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputB": [
+    "inputb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputMin": [
+    "input_min",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "inputMax": [
+    "input_max",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "outputMin": [
+    "output_min",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "outputMax": [
+    "output_max",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ],
+   "smoothstep": [
+    "smoothstep",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "contrast": [
+    "contrast",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     2.0
+    ]
+   ],
+   "contrastPivot": [
+    "contrast_pivot",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "bias": [
+    "bias",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "gain": [
+    "gain",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     10.0
+    ]
+   ]
+  },
+  "out_aiTriplanar": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input": [
+    "input",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputR": [
+    "inputr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputG": [
+    "inputg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputB": [
+    "inputb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputY": [
+    "input_Y",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputYR": [
+    "input_Yr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputYG": [
+    "input_Yg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputYB": [
+    "input_Yb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputZ": [
+    "input_Z",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputZR": [
+    "input_Zr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputZG": [
+    "input_Zg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "inputZB": [
+    "input_Zb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scale": [
+    "scale",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleX": [
+    "scalex",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleY": [
+    "scaley",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "scaleZ": [
+    "scalez",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rotate": [
+    "rotate",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rotateX": [
+    "rotatex",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rotateY": [
+    "rotatey",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rotateZ": [
+    "rotatez",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offset": [
+    "offset",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetX": [
+    "offsetx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetY": [
+    "offsety",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "offsetZ": [
+    "offsetz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coordSpace": [
+    "coord_space",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "world:object:Pref"
+    ]
+   ],
+   "prefName": [
+    "pref_name",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "blend": [
+    "blend",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    [
+     1.0
+    ]
+   ],
+   "cell": [
+    "cell",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "cellRotate": [
+    "cell_rotate",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "cellBlend": [
+    "cell_blend",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "inputPerAxis": [
+    "input_per_axis",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "flipOnOppositeDirection": [
+    "flip_on_opposite_direction",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "normalType": [
+    "normal_type",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "shading:smooth_and_displaced:smooth_before_displacing"
+    ]
+   ],
+   "nrefName": [
+    "nref_name",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "out_aiUserDataColor": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "attribute": [
+    "colorAttrName",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "defaultA": [
+    "defaultValuea",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "default": [
+    "defaultValue",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "defaultR": [
+    "defaultValuer",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "defaultG": [
+    "defaultValueg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "defaultB": [
+    "defaultValueb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

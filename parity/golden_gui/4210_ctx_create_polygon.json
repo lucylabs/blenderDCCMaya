@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4210_ctx_create_polygon",
+ "description": "Tool context: Create Polygon settings through polyCreateFacetCtx on Maya's context \"polyCreateFacetContext\".\n\nThe context Mesh Tools/Create Polygon starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then subdivision, texture, planarConstraint, maximumNumberOfPoints set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Mesh Tools/Create Polygon"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:36",
+ "outputs": {
+  "out_default": {
+   "maximumNumberOfPoints": -1,
+   "planarConstraint": true,
+   "subdivision": 1,
+   "texture": 1
+  },
+  "out_edited": {
+   "maximumNumberOfPoints": 4,
+   "planarConstraint": true,
+   "subdivision": 3,
+   "texture": 2
+  },
+  "out_restored": {
+   "maximumNumberOfPoints": -1,
+   "planarConstraint": true,
+   "subdivision": 1,
+   "texture": 1
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

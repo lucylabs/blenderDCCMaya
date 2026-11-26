@@ -1,0 +1,581 @@
+{
+ "transforms": {
+  "groom": {
+   "path": "|groom",
+   "parent": null,
+   "type": "transform",
+   "shape": "groom_Shape",
+   "shape_type": "xgmSplineDescription",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pPlane1": {
+   "path": "|pPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pPlaneShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pPlaneShape1": {
+   "transform": "pPlane1",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     0.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pPlaneShape1": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "xgmModifierCut1"
+ ],
+ "selection_objects": [
+  "xgmModifierCut1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {
+  "groom_Shape": {
+   "transform": "groom",
+   "count": 4,
+   "history": [
+    [
+     "xgmModifierCut1",
+     "xgmModifierCut"
+    ],
+    [
+     "sculpt",
+     "xgmModifierSculpt"
+    ],
+    [
+     "scale",
+     "xgmModifierScale"
+    ],
+    [
+     "groom_base",
+     "xgmSplineBase"
+    ],
+    [
+     "polyPlane1",
+     "polyPlane"
+    ]
+   ],
+   "nodes": {
+    "xgmModifierCut1": {
+     "mute": false,
+     "cutMode": 1,
+     "mask": 1.0,
+     "amount": 0.0,
+     "percentage": 50.0,
+     "minRemainLength": 0.0,
+     "redistributingCV": true
+    },
+    "sculpt": {
+     "mute": false,
+     "activeTweak": 1,
+     "mask": 1.0,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    },
+    "scale": {
+     "mute": false,
+     "mask": 1.0,
+     "scale": 1.0
+    },
+    "groom_base": {
+     "resolution": [
+      3.0
+     ],
+     "densityMultiplier": 1.0,
+     "densityMask": 1.0,
+     "generatorSeed": 1,
+     "interpolate": true,
+     "interpFrom": 0,
+     "interpSmoothness": 0.0,
+     "initLength": 2.0,
+     "initWidth": 1.0,
+     "cvCount": 5,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    }
+   },
+   "shape_attrs": {
+    "width": 0.10000000149011612,
+    "widthTaper": 0.0,
+    "widthTaperStart": 0.0
+   },
+   "bound": [
+    "pPlaneShape1"
+   ],
+   "splines": [
+    [
+     [
+      -2.7252652645111084,
+      -7.789656443107408e-16,
+      3.5081493854522705
+     ],
+     [
+      -2.7252652645111084,
+      0.25,
+      3.5081493854522705
+     ],
+     [
+      -2.7252652645111084,
+      0.5,
+      3.5081493854522705
+     ],
+     [
+      -2.7252652645111084,
+      0.75,
+      3.5081493854522705
+     ],
+     [
+      -2.7252652645111084,
+      1.0,
+      3.5081493854522705
+     ]
+    ],
+    [
+     [
+      -2.631448984146118,
+      3.749433427970727e-16,
+      -1.6885946989059448
+     ],
+     [
+      -2.631448984146118,
+      0.25,
+      -1.6885946989059448
+     ],
+     [
+      -2.631448984146118,
+      0.5,
+      -1.6885946989059448
+     ],
+     [
+      -2.631448984146118,
+      0.75,
+      -1.6885946989059448
+     ],
+     [
+      -2.631448984146118,
+      1.0,
+      -1.6885946989059448
+     ]
+    ],
+    [
+     [
+      1.5912083387374878,
+      6.619048439672492e-16,
+      -2.98095440864563
+     ],
+     [
+      1.5912083387374878,
+      0.25,
+      -2.98095440864563
+     ],
+     [
+      1.5912083387374878,
+      0.5,
+      -2.98095440864563
+     ],
+     [
+      1.5912083387374878,
+      0.75,
+      -2.98095440864563
+     ],
+     [
+      1.5912083387374878,
+      1.0,
+      -2.98095440864563
+     ]
+    ],
+    [
+     [
+      2.6966612339019775,
+      -3.424015810432038e-16,
+      1.5420396327972412
+     ],
+     [
+      2.6966612339019775,
+      0.25,
+      1.5420396327972412
+     ],
+     [
+      2.6966612339019775,
+      0.5,
+      1.5420396327972412
+     ],
+     [
+      2.6966612339019775,
+      0.75,
+      1.5420396327972412
+     ],
+     [
+      2.6966612339019775,
+      1.0,
+      1.5420396327972412
+     ]
+    ]
+   ]
+  }
+ },
+ "scenario": "4020_ig_mod_cut_percentage",
+ "description": "Cut modifier Percentage mode, 50 %.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Interactive Groom Editor"
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "limit": "root placement: XGen's own seeded random generator (the kit spreads the same number of splines with Blender's random generator); count, CV counts, lengths, widths, history and node values are compared"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:35",
+ "outputs": {
+  "out_count": 4,
+  "out_desc": "|groom|groom_Shape"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

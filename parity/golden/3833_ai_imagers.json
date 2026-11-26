@@ -1,0 +1,1623 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiImagerWhiteBalance1"
+ ],
+ "selection_objects": [
+  "aiImagerWhiteBalance1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3833_ai_imagers",
+ "description": "Arnold aiImagerColorCorrect, aiImagerColorCurves, aiImagerDenoiserNoice, aiImagerDenoiserOidn, aiImagerDenoiserOptix, aiImagerExposure, aiImagerInference, aiImagerLensEffects, aiImagerLightMixer, aiImagerOverlay, aiImagerShader, aiImagerTonemap, aiImagerWhiteBalance: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiImagerColorCorrect": {
+   "name": "aiImagerColorCorrect1",
+   "type": "aiImagerColorCorrect",
+   "inherited": [
+    "THdependNode",
+    "aiImagerColorCorrect"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "mainSaturation",
+    "mainContrast",
+    "mainGamma",
+    "mainGain",
+    "mainGainR",
+    "mainGainG",
+    "mainGainB",
+    "mainOffset",
+    "mainOffsetR",
+    "mainOffsetG",
+    "mainOffsetB",
+    "shadowsSaturation",
+    "shadowsContrast",
+    "shadowsGamma",
+    "shadowsGain",
+    "shadowsGainR",
+    "shadowsGainG",
+    "shadowsGainB",
+    "shadowsOffset",
+    "shadowsOffsetR",
+    "shadowsOffsetG",
+    "shadowsOffsetB",
+    "midtonesSaturation",
+    "midtonesContrast",
+    "midtonesGamma",
+    "midtonesGain",
+    "midtonesGainR",
+    "midtonesGainG",
+    "midtonesGainB",
+    "midtonesOffset",
+    "midtonesOffsetR",
+    "midtonesOffsetG",
+    "midtonesOffsetB",
+    "highlightsSaturation",
+    "highlightsContrast",
+    "highlightsGamma",
+    "highlightsGain",
+    "highlightsGainR",
+    "highlightsGainG",
+    "highlightsGainB",
+    "highlightsOffset",
+    "highlightsOffsetR",
+    "highlightsOffsetG",
+    "highlightsOffsetB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "mainSaturation": [
+     "float",
+     1.0
+    ],
+    "mainContrast": [
+     "float",
+     1.0
+    ],
+    "mainGamma": [
+     "float",
+     1.0
+    ],
+    "mainGain": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "mainGainR": [
+     "float",
+     1.0
+    ],
+    "mainGainG": [
+     "float",
+     1.0
+    ],
+    "mainGainB": [
+     "float",
+     1.0
+    ],
+    "mainOffset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "mainOffsetR": [
+     "float",
+     0.0
+    ],
+    "mainOffsetG": [
+     "float",
+     0.0
+    ],
+    "mainOffsetB": [
+     "float",
+     0.0
+    ],
+    "shadowsSaturation": [
+     "float",
+     1.0
+    ],
+    "shadowsContrast": [
+     "float",
+     1.0
+    ],
+    "shadowsGamma": [
+     "float",
+     1.0
+    ],
+    "shadowsGain": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "shadowsGainR": [
+     "float",
+     1.0
+    ],
+    "shadowsGainG": [
+     "float",
+     1.0
+    ],
+    "shadowsGainB": [
+     "float",
+     1.0
+    ],
+    "shadowsOffset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "shadowsOffsetR": [
+     "float",
+     0.0
+    ],
+    "shadowsOffsetG": [
+     "float",
+     0.0
+    ],
+    "shadowsOffsetB": [
+     "float",
+     0.0
+    ],
+    "midtonesSaturation": [
+     "float",
+     1.0
+    ],
+    "midtonesContrast": [
+     "float",
+     1.0
+    ],
+    "midtonesGamma": [
+     "float",
+     1.0
+    ],
+    "midtonesGain": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "midtonesGainR": [
+     "float",
+     1.0
+    ],
+    "midtonesGainG": [
+     "float",
+     1.0
+    ],
+    "midtonesGainB": [
+     "float",
+     1.0
+    ],
+    "midtonesOffset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "midtonesOffsetR": [
+     "float",
+     0.0
+    ],
+    "midtonesOffsetG": [
+     "float",
+     0.0
+    ],
+    "midtonesOffsetB": [
+     "float",
+     0.0
+    ],
+    "highlightsSaturation": [
+     "float",
+     1.0
+    ],
+    "highlightsContrast": [
+     "float",
+     1.0
+    ],
+    "highlightsGamma": [
+     "float",
+     1.0
+    ],
+    "highlightsGain": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "highlightsGainR": [
+     "float",
+     1.0
+    ],
+    "highlightsGainG": [
+     "float",
+     1.0
+    ],
+    "highlightsGainB": [
+     "float",
+     1.0
+    ],
+    "highlightsOffset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "highlightsOffsetR": [
+     "float",
+     0.0
+    ],
+    "highlightsOffsetG": [
+     "float",
+     0.0
+    ],
+    "highlightsOffsetB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerColorCorrect1"
+   ]
+  },
+  "out_aiImagerColorCurves": {
+   "name": "aiImagerColorCurves1",
+   "type": "aiImagerColorCurves",
+   "inherited": [
+    "THdependNode",
+    "aiImagerColorCurves"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "workingColorSpace",
+    "aiUserOptions",
+    "rampRGB",
+    "rampRGB.rampRGB_Position",
+    "rampRGB.rampRGB_FloatValue",
+    "rampRGB.rampRGB_Interp",
+    "rampR",
+    "rampR.rampR_Position",
+    "rampR.rampR_FloatValue",
+    "rampR.rampR_Interp",
+    "rampG",
+    "rampG.rampG_Position",
+    "rampG.rampG_FloatValue",
+    "rampG.rampG_Interp",
+    "rampB",
+    "rampB.rampB_Position",
+    "rampB.rampB_FloatValue",
+    "rampB.rampB_Interp"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "workingColorSpace": [
+     "string",
+     ""
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "rampRGB": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "rampR": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "rampG": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "rampB": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerColorCurves1"
+   ]
+  },
+  "out_aiImagerDenoiserNoice": {
+   "name": "aiImagerDenoiserNoice1",
+   "type": "aiImagerDenoiserNoice",
+   "inherited": [
+    "THdependNode",
+    "aiImagerDenoiserNoice"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "patchRadius",
+    "searchRadius",
+    "filterStrength",
+    "outputSuffix"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "patchRadius": [
+     "long",
+     3
+    ],
+    "searchRadius": [
+     "long",
+     9
+    ],
+    "filterStrength": [
+     "float",
+     0.44999998807907104
+    ],
+    "outputSuffix": [
+     "string",
+     ""
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerDenoiserNoice1"
+   ]
+  },
+  "out_aiImagerDenoiserOidn": {
+   "name": "aiImagerDenoiserOidn1",
+   "type": "aiImagerDenoiserOidn",
+   "inherited": [
+    "THdependNode",
+    "aiImagerDenoiserOidn"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "outputSuffix",
+    "albedo",
+    "renderDevice"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "outputSuffix": [
+     "string",
+     ""
+    ],
+    "albedo": [
+     "string",
+     "denoise_albedo_noisy"
+    ],
+    "renderDevice": [
+     "enum",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerDenoiserOidn1"
+   ]
+  },
+  "out_aiImagerDenoiserOptix": {
+   "name": "aiImagerDenoiserOptix1",
+   "type": "aiImagerDenoiserOptix",
+   "inherited": [
+    "THdependNode",
+    "aiImagerDenoiserOptix"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "outputSuffix",
+    "blend",
+    "clamp",
+    "clampMin",
+    "clampMax",
+    "useFeatureAovs"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "outputSuffix": [
+     "string",
+     ""
+    ],
+    "blend": [
+     "float",
+     1.0
+    ],
+    "clamp": [
+     "bool",
+     false
+    ],
+    "clampMin": [
+     "float",
+     0.0
+    ],
+    "clampMax": [
+     "float",
+     1.0
+    ],
+    "useFeatureAovs": [
+     "bool",
+     true
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerDenoiserOptix1"
+   ]
+  },
+  "out_aiImagerExposure": {
+   "name": "aiImagerExposure1",
+   "type": "aiImagerExposure",
+   "inherited": [
+    "THdependNode",
+    "aiImagerExposure"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "exposure"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "exposure": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerExposure1"
+   ]
+  },
+  "out_aiImagerInference": {
+   "name": "aiImagerInference1",
+   "type": "aiImagerInference",
+   "inherited": [
+    "THdependNode",
+    "aiImagerInference"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "input",
+    "enable",
+    "layerSelection",
+    "inferenceDevice",
+    "modelPath",
+    "transformPreset",
+    "colorSpace",
+    "inputMultiply",
+    "outputDivide",
+    "blend",
+    "blendMode"
+   ],
+   "keyable": [
+    "input"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "input": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "inferenceDevice": [
+     "enum",
+     0
+    ],
+    "modelPath": [
+     "string",
+     ""
+    ],
+    "transformPreset": [
+     "enum",
+     1
+    ],
+    "colorSpace": [
+     "string",
+     "sRGB"
+    ],
+    "inputMultiply": [
+     "float",
+     1.0
+    ],
+    "outputDivide": [
+     "float",
+     1.0
+    ],
+    "blend": [
+     "float",
+     1.0
+    ],
+    "blendMode": [
+     "enum",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerInference1"
+   ]
+  },
+  "out_aiImagerLensEffects": {
+   "name": "aiImagerLensEffects1",
+   "type": "aiImagerLensEffects",
+   "inherited": [
+    "THdependNode",
+    "aiImagerLensEffects"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "vignetting",
+    "bloomThreshold",
+    "bloomTint",
+    "bloomTintR",
+    "bloomTintG",
+    "bloomTintB",
+    "bloomRadius",
+    "bloomStrength",
+    "bloomMode",
+    "bloomShapeFilename",
+    "bloomShapeRotation",
+    "apertureBlades",
+    "apertureBladeCurvature",
+    "apertureDispersion"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "vignetting": [
+     "float",
+     0.0
+    ],
+    "bloomThreshold": [
+     "float",
+     0.8999999761581421
+    ],
+    "bloomTint": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "bloomTintR": [
+     "float",
+     1.0
+    ],
+    "bloomTintG": [
+     "float",
+     1.0
+    ],
+    "bloomTintB": [
+     "float",
+     1.0
+    ],
+    "bloomRadius": [
+     "float",
+     4.0
+    ],
+    "bloomStrength": [
+     "float",
+     0.0
+    ],
+    "bloomMode": [
+     "enum",
+     2
+    ],
+    "bloomShapeFilename": [
+     "string",
+     ""
+    ],
+    "bloomShapeRotation": [
+     "float",
+     0.0
+    ],
+    "apertureBlades": [
+     "long",
+     6
+    ],
+    "apertureBladeCurvature": [
+     "float",
+     0.0
+    ],
+    "apertureDispersion": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerLensEffects1"
+   ]
+  },
+  "out_aiImagerLightMixer": {
+   "name": "aiImagerLightMixer1",
+   "type": "aiImagerLightMixer",
+   "inherited": [
+    "THdependNode",
+    "aiImagerLightMixer"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerName",
+    "layerEnable",
+    "layerSolo",
+    "layerTint",
+    "layerTint.layerTintR",
+    "layerTint.layerTintG",
+    "layerTint.layerTintB",
+    "layerIntensity",
+    "layerExposure",
+    "outputName"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerName": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerEnable": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerSolo": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerTint": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerIntensity": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerExposure": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "outputName": [
+     "string",
+     "RGBA"
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerLightMixer1"
+   ]
+  },
+  "out_aiImagerOverlay": {
+   "name": "aiImagerOverlay1",
+   "type": "aiImagerOverlay",
+   "inherited": [
+    "THdependNode",
+    "aiImagerOverlay"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "input",
+    "enable",
+    "layerSelection",
+    "outputSuffix",
+    "text",
+    "valign",
+    "halign",
+    "marginLeft",
+    "marginRight",
+    "marginTop",
+    "marginBottom",
+    "font",
+    "fontSize",
+    "adjustFontSize",
+    "fontColor",
+    "fontColorR",
+    "fontColorG",
+    "fontColorB",
+    "backgroundOpacity",
+    "backgroundColor",
+    "backgroundColorR",
+    "backgroundColorG",
+    "backgroundColorB",
+    "aiUserOptions",
+    "customTokens"
+   ],
+   "keyable": [
+    "input",
+    "customTokens"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "input": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "outputSuffix": [
+     "string",
+     ""
+    ],
+    "text": [
+     "string",
+     "<frame_time> | <resolution> | <render_device> | <camera> | <samples> | <memory>"
+    ],
+    "valign": [
+     "enum",
+     2
+    ],
+    "halign": [
+     "enum",
+     0
+    ],
+    "marginLeft": [
+     "long",
+     20
+    ],
+    "marginRight": [
+     "long",
+     20
+    ],
+    "marginTop": [
+     "long",
+     20
+    ],
+    "marginBottom": [
+     "long",
+     20
+    ],
+    "font": [
+     "string",
+     "default"
+    ],
+    "fontSize": [
+     "long",
+     24
+    ],
+    "adjustFontSize": [
+     "bool",
+     true
+    ],
+    "fontColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "fontColorR": [
+     "float",
+     1.0
+    ],
+    "fontColorG": [
+     "float",
+     1.0
+    ],
+    "fontColorB": [
+     "float",
+     1.0
+    ],
+    "backgroundOpacity": [
+     "float",
+     0.699999988079071
+    ],
+    "backgroundColor": [
+     "float3",
+     [
+      [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ]
+     ]
+    ],
+    "backgroundColorR": [
+     "float",
+     0.05000000074505806
+    ],
+    "backgroundColorG": [
+     "float",
+     0.05000000074505806
+    ],
+    "backgroundColorB": [
+     "float",
+     0.05000000074505806
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "customTokens": [
+     "string",
+     ""
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerOverlay1"
+   ]
+  },
+  "out_aiImagerShader": {
+   "name": "aiImagerShader1",
+   "type": "aiImagerShader",
+   "inherited": [
+    "THdependNode",
+    "aiImagerShader"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "shader",
+    "samples",
+    "uvMode",
+    "renderDevice",
+    "runEveryPass"
+   ],
+   "keyable": [
+    "shader"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "shader": "error",
+    "samples": [
+     "long",
+     1
+    ],
+    "uvMode": [
+     "enum",
+     0
+    ],
+    "renderDevice": [
+     "enum",
+     0
+    ],
+    "runEveryPass": [
+     "bool",
+     true
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerShader1"
+   ]
+  },
+  "out_aiImagerTonemap": {
+   "name": "aiImagerTonemap1",
+   "type": "aiImagerTonemap",
+   "inherited": [
+    "THdependNode",
+    "aiImagerTonemap"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "mode",
+    "filmicToeStrength",
+    "filmicToeLength",
+    "filmicShoulderStrength",
+    "filmicShoulderLength",
+    "filmicShoulderAngle",
+    "reinhardHighlights",
+    "reinhardShadows",
+    "lutFilename",
+    "lutWorkingColorSpace",
+    "heatmapMin",
+    "heatmapMax",
+    "heatmapInputMode",
+    "preserveSaturation",
+    "gamma",
+    "mix"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "mode": [
+     "enum",
+     0
+    ],
+    "filmicToeStrength": [
+     "float",
+     0.0
+    ],
+    "filmicToeLength": [
+     "float",
+     0.5
+    ],
+    "filmicShoulderStrength": [
+     "float",
+     0.0
+    ],
+    "filmicShoulderLength": [
+     "float",
+     0.5
+    ],
+    "filmicShoulderAngle": [
+     "float",
+     0.0
+    ],
+    "reinhardHighlights": [
+     "float",
+     1.0
+    ],
+    "reinhardShadows": [
+     "float",
+     0.0
+    ],
+    "lutFilename": [
+     "string",
+     ""
+    ],
+    "lutWorkingColorSpace": [
+     "string",
+     ""
+    ],
+    "heatmapMin": [
+     "float",
+     0.0
+    ],
+    "heatmapMax": [
+     "float",
+     1.0
+    ],
+    "heatmapInputMode": [
+     "enum",
+     0
+    ],
+    "preserveSaturation": [
+     "bool",
+     false
+    ],
+    "gamma": [
+     "float",
+     1.0
+    ],
+    "mix": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerTonemap1"
+   ]
+  },
+  "out_aiImagerWhiteBalance": {
+   "name": "aiImagerWhiteBalance1",
+   "type": "aiImagerWhiteBalance",
+   "inherited": [
+    "THdependNode",
+    "aiImagerWhiteBalance"
+   ],
+   "classification": [
+    "imager:rendernode/arnold/imager:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "layerSelection",
+    "mode",
+    "temperature",
+    "illuminant",
+    "custom",
+    "customR",
+    "customG",
+    "customB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "layerSelection": [
+     "string",
+     "RGBA"
+    ],
+    "mode": [
+     "enum",
+     0
+    ],
+    "temperature": [
+     "float",
+     6500.0
+    ],
+    "illuminant": [
+     "enum",
+     0
+    ],
+    "custom": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "customR": [
+     "float",
+     1.0
+    ],
+    "customG": [
+     "float",
+     1.0
+    ],
+    "customB": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiImagerWhiteBalance1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,86 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4215_ctx_joint",
+ "description": "Tool context: Create Joints settings through jointCtx on Maya's context \"jointContext\".\n\nThe context Skeleton/Create Joints starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then autoJointOrient, secondaryAxisOrient, degreeOfFreedomJ, createIKHandle, symmetry set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Skeleton/Create Joints"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:09:11",
+ "outputs": {
+  "out_default": {
+   "autoJointOrient": "xyz",
+   "secondaryAxisOrient": "yup",
+   "degreeOfFreedomJ": "xyz",
+   "createIKHandle": false,
+   "jointAutoLimits": false,
+   "largeBoneLength": 30.0,
+   "largeBoneRadius": 2.0,
+   "smallBoneLength": 1.0,
+   "smallBoneRadius": 0.5,
+   "scaleCompensateJ": true,
+   "autoOrientSecondaryAxis": true,
+   "symmetry": false,
+   "symmetryAxis": "x",
+   "snapHandleH": true,
+   "solverTypeH": "ikRPsolver",
+   "variableBoneSize": true
+  },
+  "out_edited": {
+   "autoJointOrient": "yzx",
+   "secondaryAxisOrient": "zup",
+   "degreeOfFreedomJ": "xz",
+   "createIKHandle": true,
+   "jointAutoLimits": false,
+   "largeBoneLength": 30.0,
+   "largeBoneRadius": 2.0,
+   "smallBoneLength": 1.0,
+   "smallBoneRadius": 0.5,
+   "scaleCompensateJ": true,
+   "autoOrientSecondaryAxis": true,
+   "symmetry": true,
+   "symmetryAxis": "x",
+   "snapHandleH": true,
+   "solverTypeH": "ikRPsolver",
+   "variableBoneSize": true
+  },
+  "out_restored": {
+   "autoJointOrient": "xyz",
+   "secondaryAxisOrient": "yup",
+   "degreeOfFreedomJ": "xyz",
+   "createIKHandle": false,
+   "jointAutoLimits": false,
+   "largeBoneLength": 30.0,
+   "largeBoneRadius": 2.0,
+   "smallBoneLength": 1.0,
+   "smallBoneRadius": 0.5,
+   "scaleCompensateJ": true,
+   "autoOrientSecondaryAxis": true,
+   "symmetry": false,
+   "symmetryAxis": "x",
+   "snapHandleH": true,
+   "solverTypeH": "ikRPsolver",
+   "variableBoneSize": true
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

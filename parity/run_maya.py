@@ -13,7 +13,27 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 
-PLUGINS = ["Unfold3D", "modelingToolkit", "polyBoolean", "matrixNodes", "quatNodes"]
+PLUGINS = ["Unfold3D", "modelingToolkit", "polyBoolean", "matrixNodes", "quatNodes", "xgenToolkit"]
+# Arnold (MtoA) for the 38xx_ai_* rows: the Maya bundle's MtoA unpacked to ~/apps/mtoa2027 (no system install);
+# found through MAYA_MODULE_PATH, Arnold's usage reporting off. Loaded by the scenarios themselves (loadPlugin mtoa).
+MTOA = os.path.expanduser("~/apps/mtoa2027")
+if os.path.isdir(MTOA):
+    os.environ["MAYA_MODULE_PATH"] = os.pathsep.join(p for p in (os.environ.get("MAYA_MODULE_PATH"), MTOA) if p)
+    os.environ.setdefault("ARNOLD_ADP_DISABLE", "1")
+    os.environ.setdefault("ARNOLD_ADP_OPTIN", "0")
+# Never write under the user's ~/maya (FBX logs, prefs, XGen/project folders): a scratch Maya app dir, seeded once
+# with a read-only copy of the user's 2027 prefs so goldens see the same preferences. No data to Autodesk.
+APP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "maya_app")
+if "MAYA_APP_DIR" not in os.environ:
+    if not os.path.isdir(APP_DIR):
+        import shutil
+        src = os.path.expanduser("~/maya/2027/prefs")
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(APP_DIR, "2027", "prefs"))
+        os.makedirs(APP_DIR, exist_ok=True)
+    os.environ["MAYA_APP_DIR"] = APP_DIR
+for _k in ("MAYA_DISABLE_CER", "MAYA_DISABLE_CIP", "MAYA_DISABLE_ADP", "MAYA_DISABLE_CLIC_IPM"):
+    os.environ.setdefault(_k, "1")
 
 
 def main():

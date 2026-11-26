@@ -1,0 +1,966 @@
+{
+ "transforms": {
+  "ambientLight1": {
+   "path": "|ambientLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "ambientLightShape1",
+   "shape_type": "ambientLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "ambientShade": 0.44999998807907104
+   }
+  },
+  "areaLight1": {
+   "path": "|areaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "areaLightShape1",
+   "shape_type": "areaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0
+   }
+  },
+  "directionalLight1": {
+   "path": "|directionalLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "directionalLightShape1",
+   "shape_type": "directionalLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pointLight1": {
+   "path": "|pointLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pointLightShape1",
+   "shape_type": "pointLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "emitDiffuse": true,
+    "emitSpecular": true
+   }
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 40.0,
+    "penumbraAngle": 0.0,
+    "dropoff": 0.0
+   }
+  },
+  "volumeLight1": {
+   "path": "|volumeLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "volumeLightShape1",
+   "shape_type": "volumeLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "ambientLight1"
+ ],
+ "selection_objects": [
+  "ambientLight1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3867_ai_maya_lights_ai_attrs",
+ "description": "Arnold attributes on Maya's lights (point, spot, directional, area, volume, ambient): ai* names, defaults (aiExposure, aiSamples, aiNormalize, aiRadius, aiAngle ...) and setAttr.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_set": [
+   2.0,
+   0.5,
+   4,
+   false,
+   0.30000001192092896,
+   0.20000000298023224,
+   1.5,
+   0.25,
+   false
+  ],
+  "out_tables": {
+   "pointLight": [
+    [
+     "aiUserOptions",
+     "aiCastShadows",
+     "aiShadowDensity",
+     "aiExposure",
+     "aiSamples",
+     "aiNormalize",
+     "aiFilters",
+     "aiDiffuse",
+     "aiSpecular",
+     "aiSss",
+     "aiIndirect",
+     "aiVolume",
+     "aiMaxBounces",
+     "aiVolumeSamples",
+     "aiSamplingMode",
+     "aiAov",
+     "aiUseColorTemperature",
+     "aiColorTemperature",
+     "aiCastVolumetricShadows",
+     "aiRadius",
+     "aiCamera",
+     "aiTransmission"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiCastShadows": [
+      "bool",
+      true
+     ],
+     "aiShadowDensity": [
+      "float",
+      1.0
+     ],
+     "aiExposure": [
+      "float",
+      0.0
+     ],
+     "aiSamples": [
+      "long",
+      1
+     ],
+     "aiNormalize": [
+      "bool",
+      true
+     ],
+     "aiFilters": "error",
+     "aiDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiSpecular": [
+      "float",
+      1.0
+     ],
+     "aiSss": [
+      "float",
+      1.0
+     ],
+     "aiIndirect": [
+      "float",
+      1.0
+     ],
+     "aiVolume": [
+      "float",
+      1.0
+     ],
+     "aiMaxBounces": [
+      "long",
+      999
+     ],
+     "aiVolumeSamples": [
+      "long",
+      2
+     ],
+     "aiSamplingMode": [
+      "enum",
+      0
+     ],
+     "aiAov": [
+      "string",
+      "default"
+     ],
+     "aiUseColorTemperature": [
+      "bool",
+      false
+     ],
+     "aiColorTemperature": [
+      "float",
+      6500.0
+     ],
+     "aiCastVolumetricShadows": [
+      "bool",
+      true
+     ],
+     "aiRadius": [
+      "float",
+      0.0
+     ],
+     "aiCamera": [
+      "float",
+      0.0
+     ],
+     "aiTransmission": [
+      "float",
+      0.0
+     ]
+    },
+    [
+     "aiFilters"
+    ]
+   ],
+   "spotLight": [
+    [
+     "aiUserOptions",
+     "aiCastShadows",
+     "aiShadowDensity",
+     "aiExposure",
+     "aiSamples",
+     "aiNormalize",
+     "aiFilters",
+     "aiDiffuse",
+     "aiSpecular",
+     "aiSss",
+     "aiIndirect",
+     "aiVolume",
+     "aiMaxBounces",
+     "aiVolumeSamples",
+     "aiSamplingMode",
+     "aiAov",
+     "aiUseColorTemperature",
+     "aiColorTemperature",
+     "aiCastVolumetricShadows",
+     "aiAspectRatio",
+     "aiRadius",
+     "aiLensRadius",
+     "aiRoundness"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiCastShadows": [
+      "bool",
+      true
+     ],
+     "aiShadowDensity": [
+      "float",
+      1.0
+     ],
+     "aiExposure": [
+      "float",
+      0.0
+     ],
+     "aiSamples": [
+      "long",
+      1
+     ],
+     "aiNormalize": [
+      "bool",
+      true
+     ],
+     "aiFilters": "error",
+     "aiDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiSpecular": [
+      "float",
+      1.0
+     ],
+     "aiSss": [
+      "float",
+      1.0
+     ],
+     "aiIndirect": [
+      "float",
+      1.0
+     ],
+     "aiVolume": [
+      "float",
+      1.0
+     ],
+     "aiMaxBounces": [
+      "long",
+      999
+     ],
+     "aiVolumeSamples": [
+      "long",
+      2
+     ],
+     "aiSamplingMode": [
+      "enum",
+      0
+     ],
+     "aiAov": [
+      "string",
+      "default"
+     ],
+     "aiUseColorTemperature": [
+      "bool",
+      false
+     ],
+     "aiColorTemperature": [
+      "float",
+      6500.0
+     ],
+     "aiCastVolumetricShadows": [
+      "bool",
+      true
+     ],
+     "aiAspectRatio": [
+      "float",
+      1.0
+     ],
+     "aiRadius": [
+      "float",
+      0.0
+     ],
+     "aiLensRadius": [
+      "float",
+      0.0
+     ],
+     "aiRoundness": [
+      "float",
+      1.0
+     ]
+    },
+    [
+     "aiFilters"
+    ]
+   ],
+   "directionalLight": [
+    [
+     "aiUserOptions",
+     "aiCastShadows",
+     "aiShadowDensity",
+     "aiExposure",
+     "aiSamples",
+     "aiNormalize",
+     "aiFilters",
+     "aiDiffuse",
+     "aiSpecular",
+     "aiSss",
+     "aiIndirect",
+     "aiVolume",
+     "aiMaxBounces",
+     "aiVolumeSamples",
+     "aiAov",
+     "aiUseColorTemperature",
+     "aiColorTemperature",
+     "aiAngle",
+     "aiCastVolumetricShadows"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiCastShadows": [
+      "bool",
+      true
+     ],
+     "aiShadowDensity": [
+      "float",
+      1.0
+     ],
+     "aiExposure": [
+      "float",
+      0.0
+     ],
+     "aiSamples": [
+      "long",
+      1
+     ],
+     "aiNormalize": [
+      "bool",
+      true
+     ],
+     "aiFilters": "error",
+     "aiDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiSpecular": [
+      "float",
+      1.0
+     ],
+     "aiSss": [
+      "float",
+      1.0
+     ],
+     "aiIndirect": [
+      "float",
+      1.0
+     ],
+     "aiVolume": [
+      "float",
+      1.0
+     ],
+     "aiMaxBounces": [
+      "long",
+      999
+     ],
+     "aiVolumeSamples": [
+      "long",
+      2
+     ],
+     "aiAov": [
+      "string",
+      "default"
+     ],
+     "aiUseColorTemperature": [
+      "bool",
+      false
+     ],
+     "aiColorTemperature": [
+      "float",
+      6500.0
+     ],
+     "aiAngle": [
+      "float",
+      0.0
+     ],
+     "aiCastVolumetricShadows": [
+      "bool",
+      true
+     ]
+    },
+    [
+     "aiFilters"
+    ]
+   ],
+   "areaLight": [
+    [
+     "aiUserOptions",
+     "aiCastShadows",
+     "aiShadowDensity",
+     "aiExposure",
+     "aiSamples",
+     "aiNormalize",
+     "aiFilters",
+     "aiDiffuse",
+     "aiSpecular",
+     "aiSss",
+     "aiIndirect",
+     "aiVolume",
+     "aiMaxBounces",
+     "aiVolumeSamples",
+     "aiSamplingMode",
+     "aiAov",
+     "aiUseColorTemperature",
+     "aiColorTemperature",
+     "aiResolution",
+     "aiSpread",
+     "aiRoundness",
+     "aiSoftEdge",
+     "aiCastVolumetricShadows",
+     "aiCamera",
+     "aiTransmission"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiCastShadows": [
+      "bool",
+      true
+     ],
+     "aiShadowDensity": [
+      "float",
+      1.0
+     ],
+     "aiExposure": [
+      "float",
+      0.0
+     ],
+     "aiSamples": [
+      "long",
+      1
+     ],
+     "aiNormalize": [
+      "bool",
+      true
+     ],
+     "aiFilters": "error",
+     "aiDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiSpecular": [
+      "float",
+      1.0
+     ],
+     "aiSss": [
+      "float",
+      1.0
+     ],
+     "aiIndirect": [
+      "float",
+      1.0
+     ],
+     "aiVolume": [
+      "float",
+      1.0
+     ],
+     "aiMaxBounces": [
+      "long",
+      999
+     ],
+     "aiVolumeSamples": [
+      "long",
+      2
+     ],
+     "aiSamplingMode": [
+      "enum",
+      0
+     ],
+     "aiAov": [
+      "string",
+      "default"
+     ],
+     "aiUseColorTemperature": [
+      "bool",
+      false
+     ],
+     "aiColorTemperature": [
+      "float",
+      6500.0
+     ],
+     "aiResolution": [
+      "long",
+      512
+     ],
+     "aiSpread": [
+      "float",
+      1.0
+     ],
+     "aiRoundness": [
+      "float",
+      0.0
+     ],
+     "aiSoftEdge": [
+      "float",
+      0.0
+     ],
+     "aiCastVolumetricShadows": [
+      "bool",
+      true
+     ],
+     "aiCamera": [
+      "float",
+      0.0
+     ],
+     "aiTransmission": [
+      "float",
+      0.0
+     ]
+    },
+    [
+     "aiFilters"
+    ]
+   ],
+   "volumeLight": [
+    [
+     "aiUserOptions",
+     "aiCastShadows",
+     "aiShadowDensity",
+     "aiExposure",
+     "aiSamples",
+     "aiNormalize",
+     "aiFilters",
+     "aiDiffuse",
+     "aiSpecular",
+     "aiSss",
+     "aiIndirect",
+     "aiVolume",
+     "aiMaxBounces",
+     "aiVolumeSamples",
+     "aiSamplingMode",
+     "aiAov",
+     "aiUseColorTemperature",
+     "aiColorTemperature",
+     "aiCastVolumetricShadows",
+     "aiRadius",
+     "aiCamera",
+     "aiTransmission"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiCastShadows": [
+      "bool",
+      true
+     ],
+     "aiShadowDensity": [
+      "float",
+      1.0
+     ],
+     "aiExposure": [
+      "float",
+      0.0
+     ],
+     "aiSamples": [
+      "long",
+      1
+     ],
+     "aiNormalize": [
+      "bool",
+      true
+     ],
+     "aiFilters": "error",
+     "aiDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiSpecular": [
+      "float",
+      1.0
+     ],
+     "aiSss": [
+      "float",
+      1.0
+     ],
+     "aiIndirect": [
+      "float",
+      1.0
+     ],
+     "aiVolume": [
+      "float",
+      1.0
+     ],
+     "aiMaxBounces": [
+      "long",
+      999
+     ],
+     "aiVolumeSamples": [
+      "long",
+      2
+     ],
+     "aiSamplingMode": [
+      "enum",
+      0
+     ],
+     "aiAov": [
+      "string",
+      "default"
+     ],
+     "aiUseColorTemperature": [
+      "bool",
+      false
+     ],
+     "aiColorTemperature": [
+      "float",
+      6500.0
+     ],
+     "aiCastVolumetricShadows": [
+      "bool",
+      true
+     ],
+     "aiRadius": [
+      "float",
+      0.0
+     ],
+     "aiCamera": [
+      "float",
+      0.0
+     ],
+     "aiTransmission": [
+      "float",
+      0.0
+     ]
+    },
+    [
+     "aiFilters"
+    ]
+   ],
+   "ambientLight": [
+    [],
+    {},
+    []
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

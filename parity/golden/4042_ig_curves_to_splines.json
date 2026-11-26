@@ -1,0 +1,616 @@
+{
+ "transforms": {
+  "curve1": {
+   "path": "|curve1",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "curve2": {
+   "path": "|curve2",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "groom": {
+   "path": "|groom",
+   "parent": null,
+   "type": "transform",
+   "shape": "groom_Shape",
+   "shape_type": "xgmSplineDescription",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pPlane1": {
+   "path": "|pPlane1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pPlaneShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pPlaneShape1": {
+   "transform": "pPlane1",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     0.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pPlaneShape1": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "xgmCurveToSpline1"
+ ],
+ "selection_objects": [
+  "xgmCurveToSpline1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {
+  "groom_Shape": {
+   "transform": "groom",
+   "count": 2,
+   "history": [
+    [
+     "xgmCurveToSpline1",
+     "xgmCurveToSpline"
+    ],
+    [
+     "time1",
+     "time"
+    ],
+    [
+     "groom_base",
+     "xgmSplineBase"
+    ],
+    [
+     "polyPlane1",
+     "polyPlane"
+    ],
+    [
+     "sculpt",
+     "xgmModifierSculpt"
+    ],
+    [
+     "scale",
+     "xgmModifierScale"
+    ]
+   ],
+   "nodes": {
+    "xgmCurveToSpline1": {
+     "useMayaCurve": true,
+     "mute": false,
+     "useAlembicCurve": false,
+     "time": 1.0,
+     "speed": 1.0,
+     "offset": 0.0,
+     "cycleType": 0,
+     "alignToNormal": true
+    },
+    "groom_base": {
+     "resolution": [
+      3.0
+     ],
+     "densityMultiplier": 1.0,
+     "densityMask": 1.0,
+     "generatorSeed": 0,
+     "interpolate": true,
+     "interpFrom": 0,
+     "interpSmoothness": 0.0,
+     "initLength": 1.0,
+     "initWidth": 1.0,
+     "cvCount": 5,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    },
+    "sculpt": {
+     "mute": false,
+     "activeTweak": 1,
+     "mask": 1.0,
+     "transferMode": false,
+     "transferModeAlignToNormal": false,
+     "transferModeMappingType": 0
+    },
+    "scale": {
+     "mute": false,
+     "mask": 1.0,
+     "scale": 1.0
+    }
+   },
+   "shape_attrs": {
+    "width": 0.10000000149011612,
+    "widthTaper": 0.0,
+    "widthTaperStart": 0.0
+   },
+   "bound": [
+    "pPlaneShape1"
+   ],
+   "splines": [
+    [
+     [
+      -1.9966249465942383,
+      4.433398503895386e-16,
+      -1.9966251850128174
+     ],
+     [
+      -1.9966249465942383,
+      0.6666666865348816,
+      -2.32995867729187
+     ],
+     [
+      -1.9966249465942383,
+      1.3333333730697632,
+      -2.6632916927337646
+     ],
+     [
+      -1.9966249465942383,
+      2.0,
+      -2.9966251850128174
+     ]
+    ],
+    [
+     [
+      0.9999290108680725,
+      -2.220288024666091e-16,
+      0.9999288320541382
+     ],
+     [
+      0.9999290108680725,
+      1.0,
+      0.9999288320541382
+     ],
+     [
+      1.4999289512634277,
+      2.0,
+      0.9999288320541382
+     ],
+     [
+      1.9999289512634277,
+      3.0,
+      0.9999288320541382
+     ]
+    ]
+   ]
+  }
+ },
+ "scenario": "4042_ig_curves_to_splines",
+ "description": "Interactive Groom Editor > Curve to Spline modifier (xgmCurveToSpline) fed by a cubic and a linear NURBS curve: the description's splines become the curves.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Interactive Groom Editor"
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "todo": "root snapping of Curve to Spline (Maya moves a root 0.0034 cm towards the plane's centre)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:36",
+ "outputs": {
+  "out_count": 2,
+  "out_desc": "|groom|groom_Shape"
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

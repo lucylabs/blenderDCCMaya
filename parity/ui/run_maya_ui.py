@@ -40,6 +40,8 @@ def main():
     ap.add_argument("--out", default=str(HERE / "out"))
     ap.add_argument("--script", default=str(HERE / "maya_ui_record.py"))
     ap.add_argument("--stall", type=float, default=45.0)
+    ap.add_argument("--result", default="maya_ui.jsonl",
+                    help="the recorder's JSONL in --out (hangs / exits are appended there so it resumes after them)")
     ap.add_argument("--start-timeout", type=float, default=240.0)
     ap.add_argument("--app-dir", default=os.environ.get("UIREC_APP_DIR", str(HERE / "out" / "maya_app_dir")))
     a = ap.parse_args()
@@ -49,7 +51,7 @@ def main():
     env = dict(os.environ, DISPLAY=":0", __GLX_VENDOR_LIBRARY_NAME="nvidia", TMPDIR="/tmp",
                MAYA_APP_DIR=a.app_dir, UIREC_OUT=str(out), UIREC_TARGETS=a.targets, **NO_REPORTS)
     prog = out / "progress.txt"
-    res = out / "maya_ui.jsonl"
+    res = out / a.result
     for attempt in range(60):
         if prog.exists() and prog.read_text().startswith("DONE"):
             break

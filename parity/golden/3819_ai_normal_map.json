@@ -1,0 +1,251 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiNormalMap1"
+ ],
+ "selection_objects": [
+  "aiNormalMap1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3819_ai_normal_map",
+ "description": "Arnold aiNormalMap: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiNormalMap": {
+   "name": "aiNormalMap1",
+   "type": "aiNormalMap",
+   "inherited": [
+    "THdependNode",
+    "aiNormalMap"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputX",
+    "inputY",
+    "inputZ",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "order",
+    "invertX",
+    "invertY",
+    "invertZ",
+    "colorToSigned",
+    "tangentSpace",
+    "strength",
+    "tangentSpaceType"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputX": [
+     "float",
+     0.0
+    ],
+    "inputY": [
+     "float",
+     0.0
+    ],
+    "inputZ": [
+     "float",
+     0.0
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "order": [
+     "enum",
+     0
+    ],
+    "invertX": [
+     "bool",
+     false
+    ],
+    "invertY": [
+     "bool",
+     false
+    ],
+    "invertZ": [
+     "bool",
+     false
+    ],
+    "colorToSigned": [
+     "bool",
+     true
+    ],
+    "tangentSpace": [
+     "bool",
+     true
+    ],
+    "strength": [
+     "float",
+     1.0
+    ],
+    "tangentSpaceType": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiNormalMap1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiNormalMap1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

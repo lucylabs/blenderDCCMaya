@@ -1,0 +1,649 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiClamp1"
+ ],
+ "selection_objects": [
+  "aiClamp1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3822_ai_color_correct_range",
+ "description": "Arnold aiColorCorrect, aiRange, aiClamp: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiClamp": {
+   "name": "aiClamp1",
+   "type": "aiClamp",
+   "inherited": [
+    "THdependNode",
+    "aiClamp"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/clamp:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "mode",
+    "min",
+    "max",
+    "minColor",
+    "minColorR",
+    "minColorG",
+    "minColorB",
+    "maxColor",
+    "maxColorR",
+    "maxColorG",
+    "maxColorB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ],
+    "mode": [
+     "enum",
+     0
+    ],
+    "min": [
+     "float",
+     0.0
+    ],
+    "max": [
+     "float",
+     1.0
+    ],
+    "minColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "minColorR": [
+     "float",
+     0.0
+    ],
+    "minColorG": [
+     "float",
+     0.0
+    ],
+    "minColorB": [
+     "float",
+     0.0
+    ],
+    "maxColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "maxColorR": [
+     "float",
+     1.0
+    ],
+    "maxColorG": [
+     "float",
+     1.0
+    ],
+    "maxColorB": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiClamp1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiClamp1"
+   ]
+  },
+  "out_aiColorCorrect": {
+   "name": "aiColorCorrect1",
+   "type": "aiColorCorrect",
+   "inherited": [
+    "THdependNode",
+    "aiColorCorrect"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "inputA",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "alphaIsLuminance",
+    "alphaMultiply",
+    "alphaAdd",
+    "invert",
+    "invertAlpha",
+    "gamma",
+    "hueShift",
+    "saturation",
+    "contrast",
+    "contrastPivot",
+    "exposure",
+    "multiply",
+    "multiplyR",
+    "multiplyG",
+    "multiplyB",
+    "add",
+    "addR",
+    "addG",
+    "addB",
+    "mask"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "inputA": [
+     "float",
+     1.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ],
+    "alphaIsLuminance": [
+     "bool",
+     false
+    ],
+    "alphaMultiply": [
+     "float",
+     1.0
+    ],
+    "alphaAdd": [
+     "float",
+     0.0
+    ],
+    "invert": [
+     "bool",
+     false
+    ],
+    "invertAlpha": [
+     "bool",
+     false
+    ],
+    "gamma": [
+     "float",
+     1.0
+    ],
+    "hueShift": [
+     "float",
+     0.0
+    ],
+    "saturation": [
+     "float",
+     1.0
+    ],
+    "contrast": [
+     "float",
+     1.0
+    ],
+    "contrastPivot": [
+     "float",
+     0.18000000715255737
+    ],
+    "exposure": [
+     "float",
+     0.0
+    ],
+    "multiply": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "multiplyR": [
+     "float",
+     1.0
+    ],
+    "multiplyG": [
+     "float",
+     1.0
+    ],
+    "multiplyB": [
+     "float",
+     1.0
+    ],
+    "add": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "addR": [
+     "float",
+     0.0
+    ],
+    "addG": [
+     "float",
+     0.0
+    ],
+    "addB": [
+     "float",
+     0.0
+    ],
+    "mask": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiColorCorrect1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiColorCorrect1"
+   ]
+  },
+  "out_aiRange": {
+   "name": "aiRange1",
+   "type": "aiRange",
+   "inherited": [
+    "THdependNode",
+    "aiRange"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "inputMin",
+    "inputMax",
+    "outputMin",
+    "outputMax",
+    "smoothstep",
+    "contrast",
+    "contrastPivot",
+    "bias",
+    "gain"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ],
+    "inputMin": [
+     "float",
+     0.0
+    ],
+    "inputMax": [
+     "float",
+     1.0
+    ],
+    "outputMin": [
+     "float",
+     0.0
+    ],
+    "outputMax": [
+     "float",
+     1.0
+    ],
+    "smoothstep": [
+     "bool",
+     false
+    ],
+    "contrast": [
+     "float",
+     1.0
+    ],
+    "contrastPivot": [
+     "float",
+     0.5
+    ],
+    "bias": [
+     "float",
+     0.5
+    ],
+    "gain": [
+     "float",
+     0.5
+    ]
+   },
+   "connections": [
+    "aiRange1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiRange1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

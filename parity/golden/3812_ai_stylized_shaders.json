@@ -1,0 +1,1572 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiToneZones1"
+ ],
+ "selection_objects": [
+  "aiToneZones1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3812_ai_stylized_shaders",
+ "description": "Arnold aiDiffuse, aiFuzz, aiRimLight, aiSpecular, aiToneZones: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiDiffuse": {
+   "name": "aiDiffuse1",
+   "type": "aiDiffuse",
+   "inherited": [
+    "THdependNode",
+    "aiDiffuse"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/bsdf/diffuse:rendernode/arnold/shader/stylized:shader/stylized:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "weight",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "opacity",
+    "opacityR",
+    "opacityG",
+    "opacityB",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "roughness",
+    "transmission",
+    "model",
+    "label"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "weight": [
+     "float",
+     1.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     1.0
+    ],
+    "colorG": [
+     "float",
+     1.0
+    ],
+    "colorB": [
+     "float",
+     1.0
+    ],
+    "opacity": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "opacityR": [
+     "float",
+     1.0
+    ],
+    "opacityG": [
+     "float",
+     1.0
+    ],
+    "opacityB": [
+     "float",
+     1.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "roughness": [
+     "float",
+     0.0
+    ],
+    "transmission": [
+     "bool",
+     false
+    ],
+    "model": [
+     "enum",
+     1
+    ],
+    "label": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiDiffuse1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiDiffuse1"
+   ]
+  },
+  "out_aiFuzz": {
+   "name": "aiFuzz1",
+   "type": "aiFuzz",
+   "inherited": [
+    "THdependNode",
+    "aiFuzz"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/bsdf/fuzz:rendernode/arnold/shader/stylized:shader/stylized:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "weight",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "opacity",
+    "opacityR",
+    "opacityG",
+    "opacityB",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "roughness",
+    "label"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "weight": [
+     "float",
+     1.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     1.0
+    ],
+    "colorG": [
+     "float",
+     1.0
+    ],
+    "colorB": [
+     "float",
+     1.0
+    ],
+    "opacity": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "opacityR": [
+     "float",
+     1.0
+    ],
+    "opacityG": [
+     "float",
+     1.0
+    ],
+    "opacityB": [
+     "float",
+     1.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "roughness": [
+     "float",
+     0.5
+    ],
+    "label": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiFuzz1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiFuzz1"
+   ]
+  },
+  "out_aiRimLight": {
+   "name": "aiRimLight1",
+   "type": "aiRimLight",
+   "inherited": [
+    "THdependNode",
+    "aiRimLight"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/stylized:shader/stylized:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "rimLight",
+    "rimLightColor",
+    "rimLightColorR",
+    "rimLightColorG",
+    "rimLightColorB",
+    "rimLightWidth",
+    "aovRimLight"
+   ],
+   "keyable": [
+    "rimLight"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "rimLight": "error",
+    "rimLightColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "rimLightColorR": [
+     "float",
+     1.0
+    ],
+    "rimLightColorG": [
+     "float",
+     1.0
+    ],
+    "rimLightColorB": [
+     "float",
+     1.0
+    ],
+    "rimLightWidth": [
+     "float",
+     1.0
+    ],
+    "aovRimLight": [
+     "string",
+     "rim_light"
+    ]
+   },
+   "connections": [
+    "aiRimLight1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiRimLight1"
+   ]
+  },
+  "out_aiSpecular": {
+   "name": "aiSpecular1",
+   "type": "aiSpecular",
+   "inherited": [
+    "THdependNode",
+    "aiSpecular"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/bsdf/specular:rendernode/arnold/shader/stylized:shader/stylized:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "weight",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "opacity",
+    "opacityR",
+    "opacityG",
+    "opacityB",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "ior",
+    "roughness",
+    "roughnessAnisotropy",
+    "roughnessRotation",
+    "hazeWeight",
+    "hazeSpread",
+    "specular_weight",
+    "retroReflectivity",
+    "dielectricPriority",
+    "label",
+    "attributeAliasList"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "weight": [
+     "float",
+     1.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     1.0
+    ],
+    "colorG": [
+     "float",
+     1.0
+    ],
+    "colorB": [
+     "float",
+     1.0
+    ],
+    "opacity": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "opacityR": [
+     "float",
+     1.0
+    ],
+    "opacityG": [
+     "float",
+     1.0
+    ],
+    "opacityB": [
+     "float",
+     1.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "ior": [
+     "float",
+     1.5
+    ],
+    "roughness": [
+     "float",
+     0.30000001192092896
+    ],
+    "roughnessAnisotropy": [
+     "float",
+     0.0
+    ],
+    "roughnessRotation": [
+     "float",
+     0.0
+    ],
+    "hazeWeight": [
+     "float",
+     0.0
+    ],
+    "hazeSpread": [
+     "float",
+     0.30000001192092896
+    ],
+    "specular_weight": [
+     "float",
+     1.0
+    ],
+    "retroReflectivity": [
+     "float",
+     0.0
+    ],
+    "dielectricPriority": [
+     "long",
+     0
+    ],
+    "label": [
+     "string",
+     ""
+    ],
+    "attributeAliasList": [
+     "attributeAlias",
+     null
+    ]
+   },
+   "connections": [
+    "aiSpecular1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiSpecular1"
+   ]
+  },
+  "out_aiToneZones": {
+   "name": "aiToneZones1",
+   "type": "aiToneZones",
+   "inherited": [
+    "THdependNode",
+    "aiToneZones"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/stylized:shader/stylized:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "out_1",
+    "out_1R",
+    "out_1G",
+    "out_1B",
+    "out_2",
+    "out_2R",
+    "out_2G",
+    "out_2B",
+    "out_3",
+    "out_3R",
+    "out_3G",
+    "out_3B",
+    "out_4",
+    "out_4R",
+    "out_4G",
+    "out_4B",
+    "out_5",
+    "out_5R",
+    "out_5G",
+    "out_5B",
+    "out_6",
+    "out_6R",
+    "out_6G",
+    "out_6B",
+    "out_7",
+    "out_7R",
+    "out_7G",
+    "out_7B",
+    "out_8",
+    "out_8R",
+    "out_8G",
+    "out_8B",
+    "out_1_a",
+    "out_2_a",
+    "out_3_a",
+    "out_4_a",
+    "out_5_a",
+    "out_6_a",
+    "out_7_a",
+    "out_8_a",
+    "out_1_n",
+    "out_2_n",
+    "out_3_n",
+    "out_4_n",
+    "out_5_n",
+    "out_6_n",
+    "out_7_n",
+    "out_8_n",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "luminanceRange",
+    "weight1",
+    "weight2",
+    "weight3",
+    "weight4",
+    "weight5",
+    "weight6",
+    "weight7",
+    "weight8",
+    "tint1",
+    "tint1R",
+    "tint1G",
+    "tint1B",
+    "tint2",
+    "tint2R",
+    "tint2G",
+    "tint2B",
+    "tint3",
+    "tint3R",
+    "tint3G",
+    "tint3B",
+    "tint4",
+    "tint4R",
+    "tint4G",
+    "tint4B",
+    "tint5",
+    "tint5R",
+    "tint5G",
+    "tint5B",
+    "tint6",
+    "tint6R",
+    "tint6G",
+    "tint6B",
+    "tint7",
+    "tint7R",
+    "tint7G",
+    "tint7B",
+    "tint8",
+    "tint8R",
+    "tint8G",
+    "tint8B",
+    "edgeSoftness1",
+    "edgeSoftness2",
+    "edgeSoftness3",
+    "edgeSoftness4",
+    "edgeSoftness5",
+    "edgeSoftness6",
+    "edgeSoftness7",
+    "aov1",
+    "aov2",
+    "aov3",
+    "aov4",
+    "aov5",
+    "aov6",
+    "aov7",
+    "aov8"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "out_1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_1R": [
+     "float",
+     0.0
+    ],
+    "out_1G": [
+     "float",
+     0.0
+    ],
+    "out_1B": [
+     "float",
+     0.0
+    ],
+    "out_2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_2R": [
+     "float",
+     0.0
+    ],
+    "out_2G": [
+     "float",
+     0.0
+    ],
+    "out_2B": [
+     "float",
+     0.0
+    ],
+    "out_3": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_3R": [
+     "float",
+     0.0
+    ],
+    "out_3G": [
+     "float",
+     0.0
+    ],
+    "out_3B": [
+     "float",
+     0.0
+    ],
+    "out_4": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_4R": [
+     "float",
+     0.0
+    ],
+    "out_4G": [
+     "float",
+     0.0
+    ],
+    "out_4B": [
+     "float",
+     0.0
+    ],
+    "out_5": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_5R": [
+     "float",
+     0.0
+    ],
+    "out_5G": [
+     "float",
+     0.0
+    ],
+    "out_5B": [
+     "float",
+     0.0
+    ],
+    "out_6": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_6R": [
+     "float",
+     0.0
+    ],
+    "out_6G": [
+     "float",
+     0.0
+    ],
+    "out_6B": [
+     "float",
+     0.0
+    ],
+    "out_7": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_7R": [
+     "float",
+     0.0
+    ],
+    "out_7G": [
+     "float",
+     0.0
+    ],
+    "out_7B": [
+     "float",
+     0.0
+    ],
+    "out_8": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "out_8R": [
+     "float",
+     0.0
+    ],
+    "out_8G": [
+     "float",
+     0.0
+    ],
+    "out_8B": [
+     "float",
+     0.0
+    ],
+    "out_1_a": [
+     "float",
+     0.0
+    ],
+    "out_2_a": [
+     "float",
+     0.0
+    ],
+    "out_3_a": [
+     "float",
+     0.0
+    ],
+    "out_4_a": [
+     "float",
+     0.0
+    ],
+    "out_5_a": [
+     "float",
+     0.0
+    ],
+    "out_6_a": [
+     "float",
+     0.0
+    ],
+    "out_7_a": [
+     "float",
+     0.0
+    ],
+    "out_8_a": [
+     "float",
+     0.0
+    ],
+    "out_1_n": [
+     "float",
+     0.0
+    ],
+    "out_2_n": [
+     "float",
+     0.0
+    ],
+    "out_3_n": [
+     "float",
+     0.0
+    ],
+    "out_4_n": [
+     "float",
+     0.0
+    ],
+    "out_5_n": [
+     "float",
+     0.0
+    ],
+    "out_6_n": [
+     "float",
+     0.0
+    ],
+    "out_7_n": [
+     "float",
+     0.0
+    ],
+    "out_8_n": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ],
+    "luminanceRange": [
+     "float",
+     1.0
+    ],
+    "weight1": [
+     "float",
+     0.25
+    ],
+    "weight2": [
+     "float",
+     0.25
+    ],
+    "weight3": [
+     "float",
+     0.25
+    ],
+    "weight4": [
+     "float",
+     0.25
+    ],
+    "weight5": [
+     "float",
+     0.0
+    ],
+    "weight6": [
+     "float",
+     0.0
+    ],
+    "weight7": [
+     "float",
+     0.0
+    ],
+    "weight8": [
+     "float",
+     0.0
+    ],
+    "tint1": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "tint1R": [
+     "float",
+     1.0
+    ],
+    "tint1G": [
+     "float",
+     1.0
+    ],
+    "tint1B": [
+     "float",
+     1.0
+    ],
+    "tint2": [
+     "float3",
+     [
+      [
+       0.75,
+       0.75,
+       0.75
+      ]
+     ]
+    ],
+    "tint2R": [
+     "float",
+     0.75
+    ],
+    "tint2G": [
+     "float",
+     0.75
+    ],
+    "tint2B": [
+     "float",
+     0.75
+    ],
+    "tint3": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "tint3R": [
+     "float",
+     0.5
+    ],
+    "tint3G": [
+     "float",
+     0.5
+    ],
+    "tint3B": [
+     "float",
+     0.5
+    ],
+    "tint4": [
+     "float3",
+     [
+      [
+       0.25,
+       0.25,
+       0.25
+      ]
+     ]
+    ],
+    "tint4R": [
+     "float",
+     0.25
+    ],
+    "tint4G": [
+     "float",
+     0.25
+    ],
+    "tint4B": [
+     "float",
+     0.25
+    ],
+    "tint5": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tint5R": [
+     "float",
+     0.0
+    ],
+    "tint5G": [
+     "float",
+     0.0
+    ],
+    "tint5B": [
+     "float",
+     0.0
+    ],
+    "tint6": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tint6R": [
+     "float",
+     0.0
+    ],
+    "tint6G": [
+     "float",
+     0.0
+    ],
+    "tint6B": [
+     "float",
+     0.0
+    ],
+    "tint7": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tint7R": [
+     "float",
+     0.0
+    ],
+    "tint7G": [
+     "float",
+     0.0
+    ],
+    "tint7B": [
+     "float",
+     0.0
+    ],
+    "tint8": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tint8R": [
+     "float",
+     0.0
+    ],
+    "tint8G": [
+     "float",
+     0.0
+    ],
+    "tint8B": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness1": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness2": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness3": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness4": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness5": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness6": [
+     "float",
+     0.0
+    ],
+    "edgeSoftness7": [
+     "float",
+     0.0
+    ],
+    "aov1": [
+     "string",
+     ""
+    ],
+    "aov2": [
+     "string",
+     ""
+    ],
+    "aov3": [
+     "string",
+     ""
+    ],
+    "aov4": [
+     "string",
+     ""
+    ],
+    "aov5": [
+     "string",
+     ""
+    ],
+    "aov6": [
+     "string",
+     ""
+    ],
+    "aov7": [
+     "string",
+     ""
+    ],
+    "aov8": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiToneZones1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiToneZones1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

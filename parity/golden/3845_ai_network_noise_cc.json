@@ -1,0 +1,106 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiRampRgb1"
+ ],
+ "selection_objects": [
+  "aiRampRgb1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3845_ai_network_noise_cc",
+ "description": "aiNoise -> aiColorCorrect -> aiStandardSurface.baseColor, aiRange -> coatRoughness, aiBump2d (bumpMap from aiCellNoise) -> normalCamera, aiCurvature -> aiRampRgb.input.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:46",
+ "outputs": {
+  "out_all": {
+   "aiNoise1": [
+    "aiNoise1.message",
+    "defaultTextureList1.textures[0]",
+    "aiNoise1.outColor",
+    "aiRange1.input",
+    "aiNoise1.outColor",
+    "aiColorCorrect1.input"
+   ],
+   "aiColorCorrect1": [
+    "aiColorCorrect1.message",
+    "defaultRenderUtilityList1.utilities[0]",
+    "aiColorCorrect1.input",
+    "aiNoise1.outColor",
+    "aiColorCorrect1.outColor",
+    "aiStandardSurface1.baseColor"
+   ],
+   "aiRange1": [
+    "aiRange1.message",
+    "defaultRenderUtilityList1.utilities[1]",
+    "aiRange1.input",
+    "aiNoise1.outColor",
+    "aiRange1.outColorR",
+    "aiStandardSurface1.coatRoughness"
+   ],
+   "aiCellNoise1": [
+    "aiCellNoise1.message",
+    "defaultTextureList1.textures[1]",
+    "aiCellNoise1.outColorR",
+    "aiBump2d1.bumpMap"
+   ],
+   "aiBump2d1": [
+    "aiBump2d1.message",
+    "defaultRenderUtilityList1.utilities[2]",
+    "aiBump2d1.bumpMap",
+    "aiCellNoise1.outColorR",
+    "aiBump2d1.outValue",
+    "aiStandardSurface1.normalCamera"
+   ],
+   "aiCurvature1": [
+    "aiCurvature1.message",
+    "defaultTextureList1.textures[2]",
+    "aiCurvature1.outColorR",
+    "aiRampRgb1.input"
+   ],
+   "aiRampRgb1": [
+    "aiRampRgb1.message",
+    "defaultRenderUtilityList1.utilities[3]",
+    "aiRampRgb1.input",
+    "aiCurvature1.outColorR",
+    "aiRampRgb1.outColor",
+    "aiStandardSurface1.sheenColor"
+   ]
+  },
+  "out_conns": [
+   "aiBump2d1.outValue",
+   "aiColorCorrect1.outColor",
+   "aiRampRgb1.outColor",
+   "aiRange1.outColorR",
+   "aiStandardSurface1.baseColor",
+   "aiStandardSurface1.coatRoughness",
+   "aiStandardSurface1.normalCamera",
+   "aiStandardSurface1.sheenColor"
+  ],
+  "out_textures": [
+   "aiNoise1",
+   "aiCellNoise1",
+   "aiCurvature1"
+  ],
+  "out_utils": [
+   "aiBump2d1",
+   "aiColorCorrect1",
+   "aiRampRgb1",
+   "aiRange1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

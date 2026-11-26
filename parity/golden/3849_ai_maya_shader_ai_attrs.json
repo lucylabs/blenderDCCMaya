@@ -1,0 +1,968 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "displacementShader1"
+ ],
+ "selection_objects": [
+  "displacementShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3849_ai_maya_shader_ai_attrs",
+ "description": "Arnold attributes MtoA adds to Maya's own shaders and shading group (standardSurface, openPBRSurface, lambert, blinn, shadingEngine aiCustomAOVs, file, displacementShader); set aiSubsurfaceType / aiEnableMatte.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_set": [
+   0,
+   true
+  ],
+  "out_tables": {
+   "standardSurface": [
+    [
+     "aiUserOptions",
+     "aiSubsurfaceType",
+     "aiTransmitAovs",
+     "aiTransmissionShadowDensity",
+     "aiDielectricPriority",
+     "aiEnableMatte",
+     "aiMatteColor",
+     "aiMatteColorR",
+     "aiMatteColorG",
+     "aiMatteColorB",
+     "aiMatteColorA",
+     "aiAovId1",
+     "aiId1",
+     "aiId1R",
+     "aiId1G",
+     "aiId1B",
+     "aiAovId2",
+     "aiId2",
+     "aiId2R",
+     "aiId2G",
+     "aiId2B",
+     "aiAovId3",
+     "aiId3",
+     "aiId3R",
+     "aiId3G",
+     "aiId3B",
+     "aiAovId4",
+     "aiId4",
+     "aiId4R",
+     "aiId4G",
+     "aiId4B",
+     "aiAovId5",
+     "aiId5",
+     "aiId5R",
+     "aiId5G",
+     "aiId5B",
+     "aiAovId6",
+     "aiId6",
+     "aiId6R",
+     "aiId6G",
+     "aiId6B",
+     "aiAovId7",
+     "aiId7",
+     "aiId7R",
+     "aiId7G",
+     "aiId7B",
+     "aiAovId8",
+     "aiId8",
+     "aiId8R",
+     "aiId8G",
+     "aiId8B",
+     "aiCaustics",
+     "aiExitToBackground",
+     "aiInternalReflections",
+     "aiIndirectDiffuse",
+     "aiIndirectSpecular"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiSubsurfaceType": [
+      "enum",
+      1
+     ],
+     "aiTransmitAovs": [
+      "bool",
+      true
+     ],
+     "aiTransmissionShadowDensity": [
+      "float",
+      0.5
+     ],
+     "aiDielectricPriority": [
+      "long",
+      0
+     ],
+     "aiEnableMatte": [
+      "bool",
+      false
+     ],
+     "aiMatteColor": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiMatteColorR": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorG": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorB": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorA": [
+      "float",
+      0.0
+     ],
+     "aiAovId1": [
+      "string",
+      ""
+     ],
+     "aiId1": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId1R": [
+      "float",
+      0.0
+     ],
+     "aiId1G": [
+      "float",
+      0.0
+     ],
+     "aiId1B": [
+      "float",
+      0.0
+     ],
+     "aiAovId2": [
+      "string",
+      ""
+     ],
+     "aiId2": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId2R": [
+      "float",
+      0.0
+     ],
+     "aiId2G": [
+      "float",
+      0.0
+     ],
+     "aiId2B": [
+      "float",
+      0.0
+     ],
+     "aiAovId3": [
+      "string",
+      ""
+     ],
+     "aiId3": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId3R": [
+      "float",
+      0.0
+     ],
+     "aiId3G": [
+      "float",
+      0.0
+     ],
+     "aiId3B": [
+      "float",
+      0.0
+     ],
+     "aiAovId4": [
+      "string",
+      ""
+     ],
+     "aiId4": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId4R": [
+      "float",
+      0.0
+     ],
+     "aiId4G": [
+      "float",
+      0.0
+     ],
+     "aiId4B": [
+      "float",
+      0.0
+     ],
+     "aiAovId5": [
+      "string",
+      ""
+     ],
+     "aiId5": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId5R": [
+      "float",
+      0.0
+     ],
+     "aiId5G": [
+      "float",
+      0.0
+     ],
+     "aiId5B": [
+      "float",
+      0.0
+     ],
+     "aiAovId6": [
+      "string",
+      ""
+     ],
+     "aiId6": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId6R": [
+      "float",
+      0.0
+     ],
+     "aiId6G": [
+      "float",
+      0.0
+     ],
+     "aiId6B": [
+      "float",
+      0.0
+     ],
+     "aiAovId7": [
+      "string",
+      ""
+     ],
+     "aiId7": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId7R": [
+      "float",
+      0.0
+     ],
+     "aiId7G": [
+      "float",
+      0.0
+     ],
+     "aiId7B": [
+      "float",
+      0.0
+     ],
+     "aiAovId8": [
+      "string",
+      ""
+     ],
+     "aiId8": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId8R": [
+      "float",
+      0.0
+     ],
+     "aiId8G": [
+      "float",
+      0.0
+     ],
+     "aiId8B": [
+      "float",
+      0.0
+     ],
+     "aiCaustics": [
+      "bool",
+      false
+     ],
+     "aiExitToBackground": [
+      "bool",
+      false
+     ],
+     "aiInternalReflections": [
+      "bool",
+      true
+     ],
+     "aiIndirectDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiIndirectSpecular": [
+      "float",
+      1.0
+     ]
+    },
+    [
+     "aiSubsurfaceType",
+     "aiTransmitAovs",
+     "aiDielectricPriority",
+     "aiEnableMatte",
+     "aiMatteColor",
+     "aiMatteColorR",
+     "aiMatteColorG",
+     "aiMatteColorB",
+     "aiMatteColorA",
+     "aiAovId1",
+     "aiId1",
+     "aiId1R",
+     "aiId1G",
+     "aiId1B",
+     "aiAovId2",
+     "aiId2",
+     "aiId2R",
+     "aiId2G",
+     "aiId2B",
+     "aiAovId3",
+     "aiId3",
+     "aiId3R",
+     "aiId3G",
+     "aiId3B",
+     "aiAovId4",
+     "aiId4",
+     "aiId4R",
+     "aiId4G",
+     "aiId4B",
+     "aiAovId5",
+     "aiId5",
+     "aiId5R",
+     "aiId5G",
+     "aiId5B",
+     "aiAovId6",
+     "aiId6",
+     "aiId6R",
+     "aiId6G",
+     "aiId6B",
+     "aiAovId7",
+     "aiId7",
+     "aiId7R",
+     "aiId7G",
+     "aiId7B",
+     "aiAovId8",
+     "aiId8",
+     "aiId8R",
+     "aiId8G",
+     "aiId8B",
+     "aiCaustics",
+     "aiExitToBackground",
+     "aiInternalReflections",
+     "aiIndirectDiffuse",
+     "aiIndirectSpecular"
+    ]
+   ],
+   "openPBRSurface": [
+    [
+     "aiUserOptions",
+     "aiTransmitAovs",
+     "aiTransmissionShadowDensity",
+     "aiDielectricPriority",
+     "aiEnableMatte",
+     "aiMatteColor",
+     "aiMatteColorR",
+     "aiMatteColorG",
+     "aiMatteColorB",
+     "aiMatteColorA",
+     "aiAovId1",
+     "aiId1",
+     "aiId1R",
+     "aiId1G",
+     "aiId1B",
+     "aiAovId2",
+     "aiId2",
+     "aiId2R",
+     "aiId2G",
+     "aiId2B",
+     "aiAovId3",
+     "aiId3",
+     "aiId3R",
+     "aiId3G",
+     "aiId3B",
+     "aiAovId4",
+     "aiId4",
+     "aiId4R",
+     "aiId4G",
+     "aiId4B",
+     "aiAovId5",
+     "aiId5",
+     "aiId5R",
+     "aiId5G",
+     "aiId5B",
+     "aiAovId6",
+     "aiId6",
+     "aiId6R",
+     "aiId6G",
+     "aiId6B",
+     "aiAovId7",
+     "aiId7",
+     "aiId7R",
+     "aiId7G",
+     "aiId7B",
+     "aiAovId8",
+     "aiId8",
+     "aiId8R",
+     "aiId8G",
+     "aiId8B",
+     "aiCaustics",
+     "aiExitToBackground",
+     "aiInternalReflections",
+     "aiIndirectDiffuse",
+     "aiIndirectSpecular"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiTransmitAovs": [
+      "bool",
+      false
+     ],
+     "aiTransmissionShadowDensity": [
+      "float",
+      0.5
+     ],
+     "aiDielectricPriority": [
+      "long",
+      0
+     ],
+     "aiEnableMatte": [
+      "bool",
+      false
+     ],
+     "aiMatteColor": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiMatteColorR": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorG": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorB": [
+      "float",
+      0.0
+     ],
+     "aiMatteColorA": [
+      "float",
+      0.0
+     ],
+     "aiAovId1": [
+      "string",
+      ""
+     ],
+     "aiId1": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId1R": [
+      "float",
+      0.0
+     ],
+     "aiId1G": [
+      "float",
+      0.0
+     ],
+     "aiId1B": [
+      "float",
+      0.0
+     ],
+     "aiAovId2": [
+      "string",
+      ""
+     ],
+     "aiId2": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId2R": [
+      "float",
+      0.0
+     ],
+     "aiId2G": [
+      "float",
+      0.0
+     ],
+     "aiId2B": [
+      "float",
+      0.0
+     ],
+     "aiAovId3": [
+      "string",
+      ""
+     ],
+     "aiId3": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId3R": [
+      "float",
+      0.0
+     ],
+     "aiId3G": [
+      "float",
+      0.0
+     ],
+     "aiId3B": [
+      "float",
+      0.0
+     ],
+     "aiAovId4": [
+      "string",
+      ""
+     ],
+     "aiId4": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId4R": [
+      "float",
+      0.0
+     ],
+     "aiId4G": [
+      "float",
+      0.0
+     ],
+     "aiId4B": [
+      "float",
+      0.0
+     ],
+     "aiAovId5": [
+      "string",
+      ""
+     ],
+     "aiId5": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId5R": [
+      "float",
+      0.0
+     ],
+     "aiId5G": [
+      "float",
+      0.0
+     ],
+     "aiId5B": [
+      "float",
+      0.0
+     ],
+     "aiAovId6": [
+      "string",
+      ""
+     ],
+     "aiId6": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId6R": [
+      "float",
+      0.0
+     ],
+     "aiId6G": [
+      "float",
+      0.0
+     ],
+     "aiId6B": [
+      "float",
+      0.0
+     ],
+     "aiAovId7": [
+      "string",
+      ""
+     ],
+     "aiId7": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId7R": [
+      "float",
+      0.0
+     ],
+     "aiId7G": [
+      "float",
+      0.0
+     ],
+     "aiId7B": [
+      "float",
+      0.0
+     ],
+     "aiAovId8": [
+      "string",
+      ""
+     ],
+     "aiId8": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiId8R": [
+      "float",
+      0.0
+     ],
+     "aiId8G": [
+      "float",
+      0.0
+     ],
+     "aiId8B": [
+      "float",
+      0.0
+     ],
+     "aiCaustics": [
+      "bool",
+      false
+     ],
+     "aiExitToBackground": [
+      "bool",
+      false
+     ],
+     "aiInternalReflections": [
+      "bool",
+      true
+     ],
+     "aiIndirectDiffuse": [
+      "float",
+      1.0
+     ],
+     "aiIndirectSpecular": [
+      "float",
+      1.0
+     ]
+    },
+    [
+     "aiTransmitAovs",
+     "aiDielectricPriority",
+     "aiEnableMatte",
+     "aiMatteColor",
+     "aiMatteColorR",
+     "aiMatteColorG",
+     "aiMatteColorB",
+     "aiMatteColorA",
+     "aiAovId1",
+     "aiId1",
+     "aiId1R",
+     "aiId1G",
+     "aiId1B",
+     "aiAovId2",
+     "aiId2",
+     "aiId2R",
+     "aiId2G",
+     "aiId2B",
+     "aiAovId3",
+     "aiId3",
+     "aiId3R",
+     "aiId3G",
+     "aiId3B",
+     "aiAovId4",
+     "aiId4",
+     "aiId4R",
+     "aiId4G",
+     "aiId4B",
+     "aiAovId5",
+     "aiId5",
+     "aiId5R",
+     "aiId5G",
+     "aiId5B",
+     "aiAovId6",
+     "aiId6",
+     "aiId6R",
+     "aiId6G",
+     "aiId6B",
+     "aiAovId7",
+     "aiId7",
+     "aiId7R",
+     "aiId7G",
+     "aiId7B",
+     "aiAovId8",
+     "aiId8",
+     "aiId8R",
+     "aiId8G",
+     "aiId8B",
+     "aiCaustics",
+     "aiExitToBackground",
+     "aiInternalReflections",
+     "aiIndirectDiffuse",
+     "aiIndirectSpecular"
+    ]
+   ],
+   "lambert": [
+    [],
+    {},
+    []
+   ],
+   "blinn": [
+    [],
+    {},
+    []
+   ],
+   "file": [
+    [
+     "aiUserOptions",
+     "aiFilter",
+     "aiAutoTx",
+     "aiMipBias",
+     "aiUseDefaultColor"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiFilter": [
+      "enum",
+      3
+     ],
+     "aiAutoTx": [
+      "bool",
+      true
+     ],
+     "aiMipBias": [
+      "long",
+      0
+     ],
+     "aiUseDefaultColor": [
+      "bool",
+      true
+     ]
+    },
+    []
+   ],
+   "displacementShader": [
+    [
+     "aiUserOptions",
+     "aiDisplacementPadding",
+     "aiDisplacementZeroValue",
+     "aiDisplacementAutoBump"
+    ],
+    {
+     "aiUserOptions": [
+      "string",
+      ""
+     ],
+     "aiDisplacementPadding": [
+      "float",
+      0.0
+     ],
+     "aiDisplacementZeroValue": [
+      "float",
+      0.0
+     ],
+     "aiDisplacementAutoBump": [
+      "bool",
+      true
+     ]
+    },
+    []
+   ],
+   "shadingEngine": [
+    [
+     "aiOverride",
+     "aiCustomAOVs",
+     "aiCustomAOVs.aovName",
+     "aiCustomAOVs.aovInput",
+     "aiSurfaceShader",
+     "aiSurfaceShaderR",
+     "aiSurfaceShaderG",
+     "aiSurfaceShaderB",
+     "aiVolumeShader",
+     "aiVolumeShaderR",
+     "aiVolumeShaderG",
+     "aiVolumeShaderB"
+    ],
+    {
+     "aiOverride": [
+      "bool",
+      true
+     ],
+     "aiCustomAOVs": [
+      "TdataCompound",
+      [
+       []
+      ]
+     ],
+     "aiSurfaceShader": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiSurfaceShaderR": [
+      "float",
+      0.0
+     ],
+     "aiSurfaceShaderG": [
+      "float",
+      0.0
+     ],
+     "aiSurfaceShaderB": [
+      "float",
+      0.0
+     ],
+     "aiVolumeShader": [
+      "float3",
+      [
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     "aiVolumeShaderR": [
+      "float",
+      0.0
+     ],
+     "aiVolumeShaderG": [
+      "float",
+      0.0
+     ],
+     "aiVolumeShaderB": [
+      "float",
+      0.0
+     ]
+    },
+    [
+     "aiCustomAOVs.aovName",
+     "aiCustomAOVs.aovInput"
+    ]
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

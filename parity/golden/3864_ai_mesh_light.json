@@ -1,0 +1,1838 @@
+{
+ "transforms": {
+  "light_pCube1": {
+   "path": "|pCube1|light_pCube1",
+   "parent": "pCube1",
+   "type": "transform",
+   "shape": "light_pCube1Shape",
+   "shape_type": "aiMeshLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "pCube1": {
+   "path": "|pCube1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pCubeShape1",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "pCubeShape1": {
+   "transform": "pCube1",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 14,
+   "uvs": [
+    [
+     0.33000001311302185,
+     0.0
+    ],
+    [
+     0.6633333563804626,
+     0.0
+    ],
+    [
+     0.33000001311302185,
+     0.25
+    ],
+    [
+     0.6633333563804626,
+     0.25
+    ],
+    [
+     0.33000001311302185,
+     0.5
+    ],
+    [
+     0.6633333563804626,
+     0.5
+    ],
+    [
+     0.33000001311302185,
+     0.75
+    ],
+    [
+     0.6633333563804626,
+     0.75
+    ],
+    [
+     0.33000001311302185,
+     1.0
+    ],
+    [
+     0.6633333563804626,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.33000001311302185,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.33000001311302185,
+      0.75
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      1.0
+     ],
+     [
+      0.33000001311302185,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "pCubeShape1": [
+   [
+    "polyCube1",
+    "polyCube"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "light_pCube1"
+ ],
+ "selection_objects": [
+  "light_pCube1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3864_ai_mesh_light",
+ "description": "Arnold > Lights > Mesh Light on a selected cube (mtoa.utils.createMeshLight): light_pCube1 / its shape, inMesh connection, original mesh visibility, attributes.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_children": [
+   "pCubeShape1",
+   "light_pCube1"
+  ],
+  "out_made": null,
+  "out_mesh_vis": false,
+  "out_sel": [
+   "light_pCube1"
+  ],
+  "out_table": {
+   "name": "light_pCube1Shape",
+   "type": "aiMeshLight",
+   "inherited": [
+    "containerBase",
+    "entity",
+    "dagNode",
+    "shape",
+    "geometryShape",
+    "locator",
+    "THlocatorShape",
+    "aiMeshLight"
+   ],
+   "classification": [
+    "drawdb/geometry/light/arnold/meshLight:drawdb/light/pointLight:light:rendernode/arnold/light:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "hyperLayout",
+    "isCollapsed",
+    "blackBox",
+    "borderConnections",
+    "isHierarchicalConnection",
+    "publishedNodeInfo",
+    "publishedNodeInfo.publishedNode",
+    "publishedNodeInfo.isHierarchicalNode",
+    "publishedNodeInfo.publishedNodeType",
+    "rmbCommand",
+    "templateName",
+    "templatePath",
+    "viewName",
+    "iconName",
+    "viewMode",
+    "templateVersion",
+    "uiTreatment",
+    "customTreatment",
+    "creator",
+    "creationDate",
+    "containerType",
+    "boundingBox",
+    "boundingBoxMin",
+    "boundingBoxMinX",
+    "boundingBoxMinY",
+    "boundingBoxMinZ",
+    "boundingBoxMax",
+    "boundingBoxMaxX",
+    "boundingBoxMaxY",
+    "boundingBoxMaxZ",
+    "boundingBoxSize",
+    "boundingBoxSizeX",
+    "boundingBoxSizeY",
+    "boundingBoxSizeZ",
+    "center",
+    "boundingBoxCenterX",
+    "boundingBoxCenterY",
+    "boundingBoxCenterZ",
+    "matrix",
+    "inverseMatrix",
+    "worldMatrix",
+    "worldInverseMatrix",
+    "parentMatrix",
+    "parentInverseMatrix",
+    "visibility",
+    "intermediateObject",
+    "template",
+    "instObjGroups",
+    "instObjGroups.objectGroups",
+    "instObjGroups.objectGroups.objectGrpCompList",
+    "instObjGroups.objectGroups.objectGroupId",
+    "instObjGroups.objectGroups.objectGrpColor",
+    "objectColorRGB",
+    "objectColorR",
+    "objectColorG",
+    "objectColorB",
+    "wireColorRGB",
+    "wireColorR",
+    "wireColorG",
+    "wireColorB",
+    "useObjectColor",
+    "objectColor",
+    "drawOverride",
+    "overrideDisplayType",
+    "overrideLevelOfDetail",
+    "overrideShading",
+    "overrideTexturing",
+    "overridePlayback",
+    "overrideEnabled",
+    "overrideVisibility",
+    "hideOnPlayback",
+    "overrideRGBColors",
+    "overrideColor",
+    "overrideColorRGB",
+    "overrideColorR",
+    "overrideColorG",
+    "overrideColorB",
+    "overrideColorA",
+    "lodVisibility",
+    "selectionChildHighlighting",
+    "renderInfo",
+    "identification",
+    "layerRenderable",
+    "layerOverrideColor",
+    "renderLayerInfo",
+    "renderLayerInfo.renderLayerId",
+    "renderLayerInfo.renderLayerRenderable",
+    "renderLayerInfo.renderLayerColor",
+    "ghosting",
+    "ghostingMode",
+    "ghostCustomSteps",
+    "ghostPreFrames",
+    "ghostPostFrames",
+    "ghostsStep",
+    "ghostFrames",
+    "ghostOpacityRange",
+    "ghostFarOpacity",
+    "ghostNearOpacity",
+    "ghostColorPre",
+    "ghostColorPreR",
+    "ghostColorPreG",
+    "ghostColorPreB",
+    "ghostColorPost",
+    "ghostColorPostR",
+    "ghostColorPostG",
+    "ghostColorPostB",
+    "ghostDriver",
+    "ghostUseDriver",
+    "hiddenInOutliner",
+    "useOutlinerColor",
+    "outlinerColor",
+    "outlinerColorR",
+    "outlinerColorG",
+    "outlinerColorB",
+    "renderType",
+    "renderVolume",
+    "visibleFraction",
+    "hardwareFogMultiplier",
+    "motionBlur",
+    "visibleInReflections",
+    "visibleInRefractions",
+    "castsShadows",
+    "receiveShadows",
+    "asBackground",
+    "maxVisibilitySamplesOverride",
+    "maxVisibilitySamples",
+    "geometryAntialiasingOverride",
+    "antialiasingLevel",
+    "shadingSamplesOverride",
+    "shadingSamples",
+    "maxShadingSamples",
+    "volumeSamplesOverride",
+    "volumeSamples",
+    "depthJitter",
+    "ignoreSelfShadowing",
+    "primaryVisibility",
+    "referenceObject",
+    "compInstObjGroups",
+    "compInstObjGroups.compObjectGroups",
+    "compInstObjGroups.compObjectGroups.compObjectGrpCompList",
+    "compInstObjGroups.compObjectGroups.compObjectGroupId",
+    "componentTags",
+    "componentTags.componentTagName",
+    "componentTags.componentTagContents",
+    "instMaterialAssign",
+    "pickTexture",
+    "underWorldObject",
+    "localPosition",
+    "localPositionX",
+    "localPositionY",
+    "localPositionZ",
+    "worldPosition",
+    "worldPosition.worldPositionX",
+    "worldPosition.worldPositionY",
+    "worldPosition.worldPositionZ",
+    "localScale",
+    "localScaleX",
+    "localScaleY",
+    "localScaleZ",
+    "inMesh",
+    "showOriginalMesh",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "intensity",
+    "lightVisible",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "pointCamera",
+    "pointCameraX",
+    "pointCameraY",
+    "pointCameraZ",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "lightData",
+    "lightDirection",
+    "lightDirectionX",
+    "lightDirectionY",
+    "lightDirectionZ",
+    "lightIntensity",
+    "lightIntensityR",
+    "lightIntensityG",
+    "lightIntensityB",
+    "lightAmbient",
+    "lightDiffuse",
+    "lightSpecular",
+    "lightShadowFraction",
+    "preShadowIntensity",
+    "lightBlindData",
+    "dropoff",
+    "decayRate",
+    "useRayTraceShadows",
+    "dmapResolution",
+    "shadowColor",
+    "shadowColorR",
+    "shadowColorG",
+    "shadowColorB",
+    "aiUserOptions",
+    "aiCastShadows",
+    "aiShadowDensity",
+    "aiExposure",
+    "aiSamples",
+    "aiNormalize",
+    "aiFilters",
+    "aiDiffuse",
+    "aiSpecular",
+    "aiSss",
+    "aiIndirect",
+    "aiVolume",
+    "aiMaxBounces",
+    "aiVolumeSamples",
+    "aiSamplingMode",
+    "aiAov",
+    "aiUseColorTemperature",
+    "aiColorTemperature",
+    "aiShadowColor",
+    "aiShadowColorR",
+    "aiShadowColorG",
+    "aiShadowColorB",
+    "aiCastVolumetricShadows"
+   ],
+   "keyable": [
+    "showOriginalMesh",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "intensity",
+    "lightVisible",
+    "pointCamera",
+    "pointCameraX",
+    "pointCameraY",
+    "pointCameraZ",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "aiFilters"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "hyperLayout": "error",
+    "isCollapsed": [
+     "bool",
+     false
+    ],
+    "blackBox": [
+     "bool",
+     false
+    ],
+    "borderConnections": "error",
+    "isHierarchicalConnection": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "publishedNodeInfo": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "rmbCommand": [
+     "string",
+     null
+    ],
+    "templateName": [
+     "string",
+     null
+    ],
+    "templatePath": [
+     "string",
+     null
+    ],
+    "viewName": [
+     "string",
+     null
+    ],
+    "iconName": [
+     "string",
+     ""
+    ],
+    "viewMode": [
+     "enum",
+     2
+    ],
+    "templateVersion": [
+     "long",
+     0
+    ],
+    "uiTreatment": [
+     "enum",
+     0
+    ],
+    "customTreatment": [
+     "string",
+     null
+    ],
+    "creator": [
+     "string",
+     null
+    ],
+    "creationDate": [
+     "string",
+     null
+    ],
+    "containerType": [
+     "string",
+     null
+    ],
+    "boundingBox": "error",
+    "boundingBoxMin": [
+     "double3",
+     [
+      [
+       -0.5,
+       -0.5,
+       -0.5
+      ]
+     ]
+    ],
+    "boundingBoxMinX": [
+     "doubleLinear",
+     -0.5
+    ],
+    "boundingBoxMinY": [
+     "doubleLinear",
+     -0.5
+    ],
+    "boundingBoxMinZ": [
+     "doubleLinear",
+     -0.5
+    ],
+    "boundingBoxMax": [
+     "double3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "boundingBoxMaxX": [
+     "doubleLinear",
+     0.5
+    ],
+    "boundingBoxMaxY": [
+     "doubleLinear",
+     0.5
+    ],
+    "boundingBoxMaxZ": [
+     "doubleLinear",
+     0.5
+    ],
+    "boundingBoxSize": [
+     "double3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "boundingBoxSizeX": [
+     "doubleLinear",
+     1.0
+    ],
+    "boundingBoxSizeY": [
+     "doubleLinear",
+     1.0
+    ],
+    "boundingBoxSizeZ": [
+     "doubleLinear",
+     1.0
+    ],
+    "center": [
+     "double3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "boundingBoxCenterX": [
+     "doubleLinear",
+     0.0
+    ],
+    "boundingBoxCenterY": [
+     "doubleLinear",
+     0.0
+    ],
+    "boundingBoxCenterZ": [
+     "doubleLinear",
+     0.0
+    ],
+    "matrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "inverseMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "worldMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "worldInverseMatrix": [
+     "matrix",
+     [
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    "parentMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "parentInverseMatrix": [
+     "matrix",
+     [
+      1.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    "visibility": [
+     "bool",
+     true
+    ],
+    "intermediateObject": [
+     "bool",
+     false
+    ],
+    "template": [
+     "bool",
+     false
+    ],
+    "instObjGroups": [
+     "TdataCompound",
+     [
+      [
+       0.0
+      ]
+     ]
+    ],
+    "objectColorRGB": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "objectColorR": [
+     "float",
+     0.0
+    ],
+    "objectColorG": [
+     "float",
+     0.0
+    ],
+    "objectColorB": [
+     "float",
+     0.0
+    ],
+    "wireColorRGB": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "wireColorR": [
+     "float",
+     0.0
+    ],
+    "wireColorG": [
+     "float",
+     0.0
+    ],
+    "wireColorB": [
+     "float",
+     0.0
+    ],
+    "useObjectColor": [
+     "enum",
+     0
+    ],
+    "objectColor": [
+     "short",
+     0
+    ],
+    "drawOverride": "error",
+    "overrideDisplayType": [
+     "enum",
+     0
+    ],
+    "overrideLevelOfDetail": [
+     "enum",
+     0
+    ],
+    "overrideShading": [
+     "bool",
+     true
+    ],
+    "overrideTexturing": [
+     "bool",
+     true
+    ],
+    "overridePlayback": [
+     "bool",
+     true
+    ],
+    "overrideEnabled": [
+     "bool",
+     false
+    ],
+    "overrideVisibility": [
+     "bool",
+     true
+    ],
+    "hideOnPlayback": [
+     "bool",
+     false
+    ],
+    "overrideRGBColors": [
+     "bool",
+     false
+    ],
+    "overrideColor": [
+     "byte",
+     0
+    ],
+    "overrideColorRGB": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "overrideColorR": [
+     "float",
+     0.0
+    ],
+    "overrideColorG": [
+     "float",
+     0.0
+    ],
+    "overrideColorB": [
+     "float",
+     0.0
+    ],
+    "overrideColorA": [
+     "float",
+     1.0
+    ],
+    "lodVisibility": [
+     "bool",
+     true
+    ],
+    "selectionChildHighlighting": [
+     "bool",
+     true
+    ],
+    "renderInfo": [
+     "TdataCompound",
+     [
+      [
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    ],
+    "identification": [
+     "short",
+     0
+    ],
+    "layerRenderable": [
+     "bool",
+     true
+    ],
+    "layerOverrideColor": [
+     "byte",
+     0
+    ],
+    "renderLayerInfo": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "ghosting": [
+     "bool",
+     false
+    ],
+    "ghostingMode": [
+     "enum",
+     0
+    ],
+    "ghostCustomSteps": [
+     "TdataCompound",
+     [
+      [
+       3,
+       3,
+       1
+      ]
+     ]
+    ],
+    "ghostPreFrames": [
+     "long",
+     3
+    ],
+    "ghostPostFrames": [
+     "long",
+     3
+    ],
+    "ghostsStep": [
+     "long",
+     1
+    ],
+    "ghostFrames": [
+     "Int32Array",
+     null
+    ],
+    "ghostOpacityRange": [
+     "float2",
+     [
+      [
+       0.15000000596046448,
+       0.5
+      ]
+     ]
+    ],
+    "ghostFarOpacity": [
+     "float",
+     0.15000000596046448
+    ],
+    "ghostNearOpacity": [
+     "float",
+     0.5
+    ],
+    "ghostColorPre": [
+     "float3",
+     [
+      [
+       0.44699999690055847,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "ghostColorPreR": [
+     "float",
+     0.44699999690055847
+    ],
+    "ghostColorPreG": [
+     "float",
+     1.0
+    ],
+    "ghostColorPreB": [
+     "float",
+     1.0
+    ],
+    "ghostColorPost": [
+     "float3",
+     [
+      [
+       0.878000020980835,
+       0.6779999732971191,
+       0.6629999876022339
+      ]
+     ]
+    ],
+    "ghostColorPostR": [
+     "float",
+     0.878000020980835
+    ],
+    "ghostColorPostG": [
+     "float",
+     0.6779999732971191
+    ],
+    "ghostColorPostB": [
+     "float",
+     0.6629999876022339
+    ],
+    "ghostDriver": "error",
+    "ghostUseDriver": [
+     "bool",
+     false
+    ],
+    "hiddenInOutliner": [
+     "bool",
+     false
+    ],
+    "useOutlinerColor": [
+     "bool",
+     false
+    ],
+    "outlinerColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outlinerColorR": [
+     "float",
+     0.0
+    ],
+    "outlinerColorG": [
+     "float",
+     0.0
+    ],
+    "outlinerColorB": [
+     "float",
+     0.0
+    ],
+    "renderType": [
+     "short",
+     0
+    ],
+    "renderVolume": [
+     "bool",
+     false
+    ],
+    "visibleFraction": [
+     "float",
+     1.0
+    ],
+    "hardwareFogMultiplier": [
+     "float",
+     1.0
+    ],
+    "motionBlur": [
+     "bool",
+     true
+    ],
+    "visibleInReflections": [
+     "bool",
+     false
+    ],
+    "visibleInRefractions": [
+     "bool",
+     false
+    ],
+    "castsShadows": [
+     "bool",
+     false
+    ],
+    "receiveShadows": [
+     "bool",
+     false
+    ],
+    "asBackground": [
+     "bool",
+     false
+    ],
+    "maxVisibilitySamplesOverride": [
+     "bool",
+     false
+    ],
+    "maxVisibilitySamples": [
+     "long",
+     1
+    ],
+    "geometryAntialiasingOverride": [
+     "bool",
+     false
+    ],
+    "antialiasingLevel": [
+     "long",
+     1
+    ],
+    "shadingSamplesOverride": [
+     "bool",
+     false
+    ],
+    "shadingSamples": [
+     "long",
+     1
+    ],
+    "maxShadingSamples": [
+     "long",
+     1
+    ],
+    "volumeSamplesOverride": [
+     "bool",
+     false
+    ],
+    "volumeSamples": [
+     "long",
+     1
+    ],
+    "depthJitter": [
+     "bool",
+     false
+    ],
+    "ignoreSelfShadowing": [
+     "bool",
+     false
+    ],
+    "primaryVisibility": [
+     "bool",
+     true
+    ],
+    "referenceObject": "error",
+    "compInstObjGroups": [
+     "TdataCompound",
+     [
+      [
+       0.0
+      ]
+     ]
+    ],
+    "componentTags": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "instMaterialAssign": "error",
+    "pickTexture": "error",
+    "underWorldObject": [
+     "bool",
+     false
+    ],
+    "localPosition": [
+     "double3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "localPositionX": [
+     "doubleLinear",
+     0.0
+    ],
+    "localPositionY": [
+     "doubleLinear",
+     0.0
+    ],
+    "localPositionZ": [
+     "doubleLinear",
+     0.0
+    ],
+    "worldPosition": [
+     "double3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "localScale": [
+     "double3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "localScaleX": [
+     "doubleLinear",
+     1.0
+    ],
+    "localScaleY": [
+     "doubleLinear",
+     1.0
+    ],
+    "localScaleZ": [
+     "doubleLinear",
+     1.0
+    ],
+    "inMesh": "error",
+    "showOriginalMesh": [
+     "bool",
+     false
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     1.0
+    ],
+    "colorG": [
+     "float",
+     1.0
+    ],
+    "colorB": [
+     "float",
+     1.0
+    ],
+    "intensity": [
+     "float",
+     1.0
+    ],
+    "lightVisible": [
+     "bool",
+     false
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "pointCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "pointCameraX": [
+     "float",
+     0.0
+    ],
+    "pointCameraY": [
+     "float",
+     0.0
+    ],
+    "pointCameraZ": [
+     "float",
+     0.0
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "lightData": "error",
+    "lightDirection": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     ]
+    ],
+    "lightDirectionX": [
+     "float",
+     0.0
+    ],
+    "lightDirectionY": [
+     "float",
+     0.0
+    ],
+    "lightDirectionZ": [
+     "float",
+     -1.0
+    ],
+    "lightIntensity": [
+     "float3",
+     [
+      [
+       1.0,
+       0.5,
+       0.20000000298023224
+      ]
+     ]
+    ],
+    "lightIntensityR": [
+     "float",
+     1.0
+    ],
+    "lightIntensityG": [
+     "float",
+     0.5
+    ],
+    "lightIntensityB": [
+     "float",
+     0.20000000298023224
+    ],
+    "lightAmbient": [
+     "bool",
+     true
+    ],
+    "lightDiffuse": [
+     "bool",
+     true
+    ],
+    "lightSpecular": [
+     "bool",
+     true
+    ],
+    "lightShadowFraction": [
+     "float",
+     0.0
+    ],
+    "preShadowIntensity": [
+     "float",
+     1.0
+    ],
+    "lightBlindData": [
+     "addr",
+     0.0
+    ],
+    "dropoff": [
+     "double",
+     2.0
+    ],
+    "decayRate": [
+     "short",
+     2
+    ],
+    "useRayTraceShadows": [
+     "bool",
+     true
+    ],
+    "dmapResolution": [
+     "short",
+     1024
+    ],
+    "shadowColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "shadowColorR": [
+     "float",
+     0.0
+    ],
+    "shadowColorG": [
+     "float",
+     0.0
+    ],
+    "shadowColorB": [
+     "float",
+     0.0
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiCastShadows": [
+     "bool",
+     true
+    ],
+    "aiShadowDensity": [
+     "float",
+     1.0
+    ],
+    "aiExposure": [
+     "float",
+     0.0
+    ],
+    "aiSamples": [
+     "long",
+     1
+    ],
+    "aiNormalize": [
+     "bool",
+     true
+    ],
+    "aiFilters": "error",
+    "aiDiffuse": [
+     "float",
+     1.0
+    ],
+    "aiSpecular": [
+     "float",
+     1.0
+    ],
+    "aiSss": [
+     "float",
+     1.0
+    ],
+    "aiIndirect": [
+     "float",
+     1.0
+    ],
+    "aiVolume": [
+     "float",
+     1.0
+    ],
+    "aiMaxBounces": [
+     "long",
+     999
+    ],
+    "aiVolumeSamples": [
+     "long",
+     2
+    ],
+    "aiSamplingMode": [
+     "enum",
+     0
+    ],
+    "aiAov": [
+     "string",
+     "default"
+    ],
+    "aiUseColorTemperature": [
+     "bool",
+     false
+    ],
+    "aiColorTemperature": [
+     "float",
+     6500.0
+    ],
+    "aiShadowColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiShadowColorR": [
+     "float",
+     0.0
+    ],
+    "aiShadowColorG": [
+     "float",
+     0.0
+    ],
+    "aiShadowColorB": [
+     "float",
+     0.0
+    ],
+    "aiCastVolumetricShadows": [
+     "bool",
+     true
+    ]
+   },
+   "connections": [
+    "light_pCube1Shape.lightData",
+    "lightList1.lights[0]",
+    "light_pCube1Shape.inMesh",
+    "pCubeShape1.outMesh",
+    "light_pCube1Shape.showOriginalMesh",
+    "pCubeShape1.visibility"
+   ],
+   "transform": "light_pCube1",
+   "light_sets": [
+    "defaultLightSet"
+   ],
+   "lights": []
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

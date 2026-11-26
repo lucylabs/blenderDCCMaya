@@ -1,0 +1,70 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiNormalMap1"
+ ],
+ "selection_objects": [
+  "aiNormalMap1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3844_ai_network_image_normal",
+ "description": "aiImage -> aiStandardSurface.baseColor, aiImage -> aiNormalMap -> normalCamera, aiImage.outColorR -> specularRoughness; listConnections and listHistory of the shading group.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_after": [
+   null,
+   0.0
+  ],
+  "out_conn": [
+   true,
+   false
+  ],
+  "out_conns": [
+   "aiNormalMap1.outValue",
+   "aiStandardSurface1.baseColor",
+   "aiStandardSurface1.normalCamera",
+   "aiStandardSurface1.specularRoughness",
+   "diffuse_tex.outColor",
+   "rough_tex.outColorR"
+  ],
+  "out_dst": [
+   "defaultTextureList1.textures[0]",
+   "aiStandardSurface1.baseColor"
+  ],
+  "out_hist": [
+   "aiNormalMap1",
+   "aiStandardSurface1",
+   "aiStandardSurface1SG",
+   "diffuse_tex",
+   "normal_tex",
+   "rough_tex"
+  ],
+  "out_nm": [
+   "aiNormalMap1.message",
+   "defaultRenderUtilityList1.utilities[0]",
+   "aiNormalMap1.input",
+   "normal_tex.outColor",
+   "aiNormalMap1.outValue",
+   "aiStandardSurface1.normalCamera"
+  ],
+  "out_src": [
+   "diffuse_tex"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,214 @@
+{
+ "transforms": {
+  "transform1": {
+   "path": "|transform1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLight1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform2": {
+   "path": "|transform2",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiSkyDomeLight1",
+   "shape_type": "aiSkyDomeLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "transform3": {
+   "path": "|transform3",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiPhotometricLight1",
+   "shape_type": "aiPhotometricLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiPhotometricLight1"
+ ],
+ "selection_objects": [
+  "transform3"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3865_ai_lights_shading_node",
+ "description": "aiAreaLight / aiSkyDomeLight / aiPhotometricLight made with shadingNode -asLight (a script's way): names (transform1 ...), selection, defaultLightSet.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_lightset": [
+   "transform1",
+   "transform2",
+   "transform3"
+  ],
+  "out_made": [
+   [
+    "transform1",
+    [
+     "aiAreaLight1"
+    ]
+   ],
+   [
+    "transform2",
+    [
+     "aiSkyDomeLight1"
+    ]
+   ],
+   [
+    "transform3",
+    [
+     "aiPhotometricLight1"
+    ]
+   ]
+  ],
+  "out_parents": [
+   [
+    "transform1"
+   ],
+   [
+    "transform3"
+   ],
+   [
+    "transform2"
+   ]
+  ],
+  "out_types": [
+   "aiAreaLight1",
+   "aiPhotometricLight1",
+   "aiSkyDomeLight1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

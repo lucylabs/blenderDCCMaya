@@ -1,0 +1,55 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiCollection1"
+ ],
+ "selection_objects": [
+  "aiCollection1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3878_ai_operators",
+ "description": "Arnold operators: aiSetParameter (selection, assignment) and aiMerge chained into defaultArnoldRenderOptions.operator, aiCollection / aiSwitchOperator inputs.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_conns": {
+   "aiSetParameter1": [
+    "aiSetParameter1.out",
+    "aiMerge1.inputs[0]"
+   ],
+   "aiMerge1": [
+    "aiMerge1.inputs[0]",
+    "aiSetParameter1.out",
+    "aiMerge1.out",
+    "defaultArnoldRenderOptions.operator"
+   ],
+   "aiCollection1": null
+  },
+  "out_opts": [
+   "aiMerge1.out"
+  ],
+  "out_values": [
+   "*pCube*",
+   "visibility=0",
+   [
+    0
+   ],
+   "heroes"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

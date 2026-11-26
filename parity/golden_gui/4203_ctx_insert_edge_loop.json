@@ -1,0 +1,68 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4203_ctx_insert_edge_loop",
+ "description": "Tool context: Insert Edge Loop settings through polySelectEditCtx on Maya's context \"polySelectEditContext\".\n\nThe context Mesh Tools/Insert Edge Loop starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then divisions, fixQuads, insertWithEdgeFlow, smoothingAngle, splitType set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Mesh Tools/Insert Edge Loop"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "absoluteOffset": false,
+   "autoComplete": true,
+   "adjustEdgeFlow": 1.0,
+   "divisions": 2,
+   "fixQuads": true,
+   "insertWithEdgeFlow": false,
+   "mode": 1,
+   "smoothingAngle": 30.0,
+   "splitType": 1,
+   "useEqualMultiplier": true
+  },
+  "out_edited": {
+   "absoluteOffset": false,
+   "autoComplete": true,
+   "adjustEdgeFlow": 1.0,
+   "divisions": 4,
+   "fixQuads": false,
+   "insertWithEdgeFlow": true,
+   "mode": 1,
+   "smoothingAngle": 60.0,
+   "splitType": 2,
+   "useEqualMultiplier": true
+  },
+  "out_restored": {
+   "absoluteOffset": false,
+   "autoComplete": true,
+   "adjustEdgeFlow": 1.0,
+   "divisions": 2,
+   "fixQuads": true,
+   "insertWithEdgeFlow": false,
+   "mode": 1,
+   "smoothingAngle": 30.0,
+   "splitType": 1,
+   "useEqualMultiplier": true
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

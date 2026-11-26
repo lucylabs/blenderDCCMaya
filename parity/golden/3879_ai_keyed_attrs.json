@@ -1,0 +1,120 @@
+{
+ "transforms": {
+  "aiAreaLight1": {
+   "path": "|aiAreaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiStandardSurface1"
+ ],
+ "selection_objects": [
+  "aiStandardSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3879_ai_keyed_attrs",
+ "description": "Keys on Arnold attributes: setKeyframe of aiAreaLightShape1.intensity / exposure and aiStandardSurface1.baseColor / specularRoughness (animCurve nodes), values at frames, keyframe -q.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_at5": [
+   2.668,
+   0.2668,
+   [
+    0.583,
+    0.0,
+    0.417
+   ]
+  ],
+  "out_conns": [
+   "aiStandardSurface1.specularRoughness",
+   "aiStandardSurface1_specularRoughness.output",
+   "aiStandardSurface1.baseColorR",
+   "aiStandardSurface1_baseColorR.output",
+   "aiStandardSurface1.baseColorG",
+   "aiStandardSurface1_baseColorG.output",
+   "aiStandardSurface1.baseColorB",
+   "aiStandardSurface1_baseColorB.output"
+  ],
+  "out_curves": [
+   "aiAreaLightShape1_exposure",
+   "aiAreaLightShape1_intensity",
+   "aiStandardSurface1_baseColorB",
+   "aiStandardSurface1_baseColorG",
+   "aiStandardSurface1_baseColorR",
+   "aiStandardSurface1_specularRoughness"
+  ],
+  "out_keys": [
+   [
+    1.0,
+    10.0
+   ],
+   [
+    1.0,
+    5.0
+   ],
+   [
+    0.1,
+    0.5
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "place2dTexture1"
+ ],
+ "selection_objects": [
+  "place2dTexture1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3853_ai_maya_file_texture",
+ "description": "A Maya file texture (with its place2dTexture, the Hypershade way) on aiStandardSurface.baseColor and its outAlpha on opacity: connections both ways, getAttr of the connected plugs.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_file": [
+   "aiStandardSurface1.baseColor",
+   "aiStandardSurface1.specularRoughness",
+   "defaultTextureList1.textures[0]",
+   "file1.message",
+   "file1.outAlpha",
+   "file1.outColor"
+  ],
+  "out_sh": [
+   "aiStandardSurface1.baseColor",
+   "aiStandardSurface1.specularRoughness",
+   "file1.outAlpha",
+   "file1.outColor"
+  ],
+  "out_src": [
+   [
+    "file1.outColor"
+   ],
+   [
+    "file1"
+   ]
+  ],
+  "out_types": [
+   "file1",
+   "file1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

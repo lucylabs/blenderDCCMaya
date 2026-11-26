@@ -1,0 +1,878 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiUserDataVector1"
+ ],
+ "selection_objects": [
+  "aiUserDataVector1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3824_ai_facing_ratio_user_data",
+ "description": "Arnold aiFacingRatio, aiUserDataBool, aiUserDataColor, aiUserDataFloat, aiUserDataInt, aiUserDataString, aiUserDataVec2, aiUserDataVector: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiFacingRatio": {
+   "name": "aiFacingRatio1",
+   "type": "aiFacingRatio",
+   "inherited": [
+    "THdependNode",
+    "aiFacingRatio"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "bias",
+    "gain",
+    "linear",
+    "invert"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "bias": [
+     "float",
+     0.5
+    ],
+    "gain": [
+     "float",
+     0.5
+    ],
+    "linear": [
+     "bool",
+     false
+    ],
+    "invert": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiFacingRatio1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiFacingRatio1"
+   ]
+  },
+  "out_aiUserDataBool": {
+   "name": "aiUserDataBool1",
+   "type": "aiUserDataBool",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataBool"
+   ],
+   "classification": [
+    "rendernode/arnold/utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "defaultValue",
+    "boolAttrName"
+   ],
+   "keyable": [
+    "defaultValue"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "bool",
+     false
+    ],
+    "defaultValue": [
+     "bool",
+     false
+    ],
+    "boolAttrName": [
+     "string",
+     null
+    ]
+   },
+   "connections": [
+    "aiUserDataBool1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataBool1"
+   ]
+  },
+  "out_aiUserDataColor": {
+   "name": "aiUserDataColor1",
+   "type": "aiUserDataColor",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataColor"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/user data:swatch/ArnoldRenderSwatch:utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "attribute",
+    "defaultA",
+    "default",
+    "defaultR",
+    "defaultG",
+    "defaultB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "attribute": [
+     "string",
+     ""
+    ],
+    "defaultA": [
+     "float",
+     1.0
+    ],
+    "default": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "defaultR": [
+     "float",
+     0.0
+    ],
+    "defaultG": [
+     "float",
+     0.0
+    ],
+    "defaultB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiUserDataColor1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataColor1"
+   ]
+  },
+  "out_aiUserDataFloat": {
+   "name": "aiUserDataFloat1",
+   "type": "aiUserDataFloat",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataFloat"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/user data:swatch/ArnoldRenderSwatch:utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "attribute",
+    "default"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "attribute": [
+     "string",
+     ""
+    ],
+    "default": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiUserDataFloat1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataFloat1"
+   ]
+  },
+  "out_aiUserDataInt": {
+   "name": "aiUserDataInt1",
+   "type": "aiUserDataInt",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataInt"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/user data:swatch/ArnoldRenderSwatch:utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "attribute",
+    "default"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "long",
+     0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "attribute": [
+     "string",
+     ""
+    ],
+    "default": [
+     "long",
+     0
+    ]
+   },
+   "connections": [
+    "aiUserDataInt1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataInt1"
+   ]
+  },
+  "out_aiUserDataString": {
+   "name": "aiUserDataString1",
+   "type": "aiUserDataString",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataString"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/user data:swatch/ArnoldRenderSwatch:utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "attribute",
+    "default"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "string",
+     ""
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "attribute": [
+     "string",
+     ""
+    ],
+    "default": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiUserDataString1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataString1"
+   ]
+  },
+  "out_aiUserDataVec2": {
+   "name": "aiUserDataVec21",
+   "type": "aiUserDataVec2",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataVec2"
+   ],
+   "classification": [
+    "rendernode/arnold/utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "defaultValue",
+    "defaultValueX",
+    "defaultValueY",
+    "vec2AttrName"
+   ],
+   "keyable": [
+    "defaultValue",
+    "defaultValueX",
+    "defaultValueY"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "defaultValue": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "defaultValueX": [
+     "float",
+     0.0
+    ],
+    "defaultValueY": [
+     "float",
+     0.0
+    ],
+    "vec2AttrName": [
+     "string",
+     null
+    ]
+   },
+   "connections": [
+    "aiUserDataVec21.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataVec21"
+   ]
+  },
+  "out_aiUserDataVector": {
+   "name": "aiUserDataVector1",
+   "type": "aiUserDataVector",
+   "inherited": [
+    "THdependNode",
+    "aiUserDataVector"
+   ],
+   "classification": [
+    "rendernode/arnold/utility/user data"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "defaultValue",
+    "defaultValueX",
+    "defaultValueY",
+    "defaultValueZ",
+    "vectorAttrName"
+   ],
+   "keyable": [
+    "defaultValue",
+    "defaultValueX",
+    "defaultValueY",
+    "defaultValueZ"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "defaultValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "defaultValueX": [
+     "float",
+     0.0
+    ],
+    "defaultValueY": [
+     "float",
+     0.0
+    ],
+    "defaultValueZ": [
+     "float",
+     0.0
+    ],
+    "vectorAttrName": [
+     "string",
+     null
+    ]
+   },
+   "connections": [
+    "aiUserDataVector1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUserDataVector1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

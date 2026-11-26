@@ -1,0 +1,529 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiFlakes1"
+ ],
+ "selection_objects": [
+  "aiFlakes1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3817_ai_textures_a",
+ "description": "Arnold aiCheckerboard, aiCurvature, aiFlakes: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiCheckerboard": {
+   "name": "aiCheckerboard1",
+   "type": "aiCheckerboard",
+   "inherited": [
+    "THdependNode",
+    "aiCheckerboard"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "color1",
+    "color1R",
+    "color1G",
+    "color1B",
+    "color2",
+    "color2R",
+    "color2G",
+    "color2B",
+    "uFrequency",
+    "vFrequency",
+    "uOffset",
+    "vOffset",
+    "contrast",
+    "filterStrength",
+    "filterOffset",
+    "uvset"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "color1": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "color1R": [
+     "float",
+     1.0
+    ],
+    "color1G": [
+     "float",
+     1.0
+    ],
+    "color1B": [
+     "float",
+     1.0
+    ],
+    "color2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "color2R": [
+     "float",
+     0.0
+    ],
+    "color2G": [
+     "float",
+     0.0
+    ],
+    "color2B": [
+     "float",
+     0.0
+    ],
+    "uFrequency": [
+     "float",
+     1.0
+    ],
+    "vFrequency": [
+     "float",
+     1.0
+    ],
+    "uOffset": [
+     "float",
+     0.0
+    ],
+    "vOffset": [
+     "float",
+     0.0
+    ],
+    "contrast": [
+     "float",
+     1.0
+    ],
+    "filterStrength": [
+     "float",
+     1.0
+    ],
+    "filterOffset": [
+     "float",
+     0.0
+    ],
+    "uvset": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiCheckerboard1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiCheckerboard1"
+   ]
+  },
+  "out_aiCurvature": {
+   "name": "aiCurvature1",
+   "type": "aiCurvature",
+   "inherited": [
+    "THdependNode",
+    "aiCurvature"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "output",
+    "samples",
+    "radius",
+    "spread",
+    "threshold",
+    "bias",
+    "multiply",
+    "traceSet",
+    "inclusive",
+    "selfOnly"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "output": [
+     "enum",
+     0
+    ],
+    "samples": [
+     "long",
+     3
+    ],
+    "radius": [
+     "doubleLinear",
+     0.10000000149011612
+    ],
+    "spread": [
+     "float",
+     1.0
+    ],
+    "threshold": [
+     "float",
+     0.0
+    ],
+    "bias": [
+     "float",
+     0.5
+    ],
+    "multiply": [
+     "float",
+     1.0
+    ],
+    "traceSet": [
+     "string",
+     ""
+    ],
+    "inclusive": [
+     "bool",
+     true
+    ],
+    "selfOnly": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiCurvature1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiCurvature1"
+   ]
+  },
+  "out_aiFlakes": {
+   "name": "aiFlakes1",
+   "type": "aiFlakes",
+   "inherited": [
+    "THdependNode",
+    "aiFlakes"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "scale",
+    "density",
+    "step",
+    "depth",
+    "IOR",
+    "normalRandomize",
+    "coordSpace",
+    "prefName",
+    "outputSpace"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "scale": [
+     "float",
+     0.10000000149011612
+    ],
+    "density": [
+     "float",
+     0.5
+    ],
+    "step": [
+     "float",
+     0.0
+    ],
+    "depth": [
+     "doubleLinear",
+     0.0
+    ],
+    "IOR": [
+     "float",
+     1.5199999809265137
+    ],
+    "normalRandomize": [
+     "float",
+     0.5
+    ],
+    "coordSpace": [
+     "enum",
+     2
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "outputSpace": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiFlakes1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiFlakes1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

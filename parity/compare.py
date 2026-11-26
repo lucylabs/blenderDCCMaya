@@ -649,6 +649,12 @@ def compare(name, m, b, parity=None, sections_skip=()):
     if "meshes" not in hs:
         cmp_meshes(r, m, b, tol, skip)
     cmp_nurbs(r, m, b, tol)
+    if "mash" in m:                 # opt-in MASH per-point output (mash_dump.py)
+        import mash_dump
+        mash_dump.compare(r, m, b, tol, f4, close, angle_close)
+    if "xgen" in m:                 # opt-in interactive groom descriptions (xgen_dump.py, compare_xgen.py)
+        import compare_xgen
+        compare_xgen.compare(r, m, b, tol, f4)
     if "history" not in sk | hs:
         cmp_history(r, m, b)
     if "constraints" not in sk:
@@ -740,8 +746,24 @@ def main():
             cp = os.path.join(common.OUT_REIMPORT, "%s@ctl-%s.json" % (name, fmt))
             if os.path.exists(cp):
                 with open(cp) as fh:
-                    ctl = compare(row, m, json.load(fh), common.header(path)[1], sk)
+                    cd = json.load(fh)
+                ctl = compare(row, m, cd, common.header(path)[1], sk)
                 same = set(ctl.lines)
+                # also an item Maya's round trip gets wrong the same way, within tolerance (float noise makes the
+                # lines differ): it differs from the golden in both, and ours matches the control there
+                if b is not None:
+                    vs = compare(row, cd, b, common.header(path)[1], sk)
+
+                    def keys(lines):
+                        return {ln.split(":")[0] for ln in lines if not ln.startswith("  ")}
+                    ck, vk = keys(ctl.lines), keys(vs.lines)
+                    block = None
+                    for ln in r.lines:
+                        if not ln.startswith("  "):
+                            k = ln.split(":")[0]
+                            block = k if k in ck and k not in vk else None
+                        if block is not None:
+                            same.add(ln)
                 kept = [ln for ln in r.lines if ln not in same]
                 gone = [ln for ln in r.lines if ln in same]
                 r.lines = kept
@@ -759,6 +781,10 @@ def main():
             # no valid Maya recording for this row yet: never counted as PASS
             status = "UNVERIFIED"
             r.note("unverified: %s" % hdr["unverified"])
+        elif not ok and hdr.get("todo"):
+            # Maya recorded ahead (trial window); the kit side is not built yet: counted apart, never PASS
+            status = "TODO"
+            r.note("todo: %s" % hdr["todo"])
         elif not ok and limit:
             # a documented Blender limit (CLAUDE.md "Known Blender limits"): still a difference, counted apart
             status = "LIMIT"
@@ -792,8 +818,10 @@ def main():
     npass = sum(1 for r in rows if r[1] == "PASS")
     nlimit = sum(1 for r in rows if r[1] == "LIMIT")
     nunv = sum(1 for r in rows if r[1] == "UNVERIFIED")
+    ntodo = sum(1 for r in rows if r[1] == "TODO")
     extra = ", ".join(t for t in ("%d LIMIT: documented Blender limits" % nlimit if nlimit else "",
-                                  "%d UNVERIFIED: no valid Maya recording" % nunv if nunv else "") if t)
+                                  "%d UNVERIFIED: no valid Maya recording" % nunv if nunv else "",
+                                  "%d TODO: Maya recorded ahead, kit not built yet" % ntodo if ntodo else "") if t)
     print("\n%d / %d PASS%s; report: %s" % (npass, len(rows), " (%s)" % extra if extra else "", args.report))
 
 

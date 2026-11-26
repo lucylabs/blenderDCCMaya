@@ -1,0 +1,312 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiBump3d1"
+ ],
+ "selection_objects": [
+  "aiBump3d1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3820_ai_bump",
+ "description": "Arnold aiBump2d, aiBump3d: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiBump2d": {
+   "name": "aiBump2d1",
+   "type": "aiBump2d",
+   "inherited": [
+    "THdependNode",
+    "aiBump2d"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "bumpMap",
+    "bumpHeight",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "bumpMap": [
+     "float",
+     0.0
+    ],
+    "bumpHeight": [
+     "float",
+     0.009999999776482582
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiBump2d1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiBump2d1"
+   ]
+  },
+  "out_aiBump3d": {
+   "name": "aiBump3d1",
+   "type": "aiBump3d",
+   "inherited": [
+    "THdependNode",
+    "aiBump3d"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "bumpMap",
+    "bumpHeight",
+    "epsilon",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "bumpMap": [
+     "float",
+     0.0
+    ],
+    "bumpHeight": [
+     "float",
+     0.009999999776482582
+    ],
+    "epsilon": [
+     "float",
+     0.0010000000474974513
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiBump3d1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiBump3d1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

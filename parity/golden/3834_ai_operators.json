@@ -1,0 +1,802 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiSwitchOperator1"
+ ],
+ "selection_objects": [
+  "aiSwitchOperator1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3834_ai_operators",
+ "description": "Arnold aiCollection, aiDisable, aiIncludeGraph, aiMaterialx, aiMerge, aiSetParameter, aiSetTransform, aiStringReplace, aiSwitchOperator: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiCollection": {
+   "name": "aiCollection1",
+   "type": "aiCollection",
+   "inherited": [
+    "THdependNode",
+    "aiCollection"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "collection"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "collection": [
+     "string",
+     ""
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiCollection1"
+   ]
+  },
+  "out_aiDisable": {
+   "name": "aiDisable1",
+   "type": "aiDisable",
+   "inherited": [
+    "THdependNode",
+    "aiDisable"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "mode",
+    "shapes",
+    "lights",
+    "shaders",
+    "operators"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "mode": [
+     "enum",
+     0
+    ],
+    "shapes": [
+     "bool",
+     true
+    ],
+    "lights": [
+     "bool",
+     true
+    ],
+    "shaders": [
+     "bool",
+     true
+    ],
+    "operators": [
+     "bool",
+     true
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiDisable1"
+   ]
+  },
+  "out_aiIncludeGraph": {
+   "name": "aiIncludeGraph1",
+   "type": "aiIncludeGraph",
+   "inherited": [
+    "THdependNode",
+    "aiIncludeGraph"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "filename",
+    "target"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "filename": [
+     "string",
+     ""
+    ],
+    "target": [
+     "string",
+     ""
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiIncludeGraph1"
+   ]
+  },
+  "out_aiMaterialx": {
+   "name": "aiMaterialx1",
+   "type": "aiMaterialx",
+   "inherited": [
+    "THdependNode",
+    "aiMaterialx"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "filename",
+    "look",
+    "assignType",
+    "assignMaterials",
+    "assignProperties",
+    "assignVisibilities"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "filename": [
+     "string",
+     ""
+    ],
+    "look": [
+     "string",
+     ""
+    ],
+    "assignType": [
+     "enum",
+     0
+    ],
+    "assignMaterials": [
+     "bool",
+     true
+    ],
+    "assignProperties": [
+     "bool",
+     true
+    ],
+    "assignVisibilities": [
+     "bool",
+     true
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiMaterialx1"
+   ]
+  },
+  "out_aiMerge": {
+   "name": "aiMerge1",
+   "type": "aiMerge",
+   "inherited": [
+    "THdependNode",
+    "aiMerge"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error"
+   },
+   "connections": null,
+   "selection": [
+    "aiMerge1"
+   ]
+  },
+  "out_aiSetParameter": {
+   "name": "aiSetParameter1",
+   "type": "aiSetParameter",
+   "inherited": [
+    "THdependNode",
+    "aiSetParameter"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "assignment",
+    "enableAssignment"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "assignment": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "enableAssignment": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiSetParameter1"
+   ]
+  },
+  "out_aiSetTransform": {
+   "name": "aiSetTransform1",
+   "type": "aiSetTransform",
+   "inherited": [
+    "THdependNode",
+    "aiSetTransform"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "translate",
+    "translateX",
+    "translateY",
+    "translateZ",
+    "rotate",
+    "rotateX",
+    "rotateY",
+    "rotateZ",
+    "scale",
+    "scaleX",
+    "scaleY",
+    "scaleZ",
+    "matrix",
+    "transformOrder",
+    "rotateOrder",
+    "mode"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "translate": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "translateX": [
+     "float",
+     0.0
+    ],
+    "translateY": [
+     "float",
+     0.0
+    ],
+    "translateZ": [
+     "float",
+     0.0
+    ],
+    "rotate": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "rotateX": [
+     "float",
+     0.0
+    ],
+    "rotateY": [
+     "float",
+     0.0
+    ],
+    "rotateZ": [
+     "float",
+     0.0
+    ],
+    "scale": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "scaleX": [
+     "float",
+     1.0
+    ],
+    "scaleY": [
+     "float",
+     1.0
+    ],
+    "scaleZ": [
+     "float",
+     1.0
+    ],
+    "matrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "transformOrder": [
+     "enum",
+     0
+    ],
+    "rotateOrder": [
+     "enum",
+     0
+    ],
+    "mode": [
+     "enum",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiSetTransform1"
+   ]
+  },
+  "out_aiStringReplace": {
+   "name": "aiStringReplace1",
+   "type": "aiStringReplace",
+   "inherited": [
+    "THdependNode",
+    "aiStringReplace"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "selection",
+    "match",
+    "replace",
+    "os"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "selection": [
+     "string",
+     ""
+    ],
+    "match": [
+     "string",
+     ""
+    ],
+    "replace": [
+     "string",
+     ""
+    ],
+    "os": [
+     "enum",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiStringReplace1"
+   ]
+  },
+  "out_aiSwitchOperator": {
+   "name": "aiSwitchOperator1",
+   "type": "aiSwitchOperator",
+   "inherited": [
+    "THdependNode",
+    "aiSwitchOperator"
+   ],
+   "classification": [
+    "operator:rendernode/arnold/operator:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "out",
+    "enable",
+    "inputs",
+    "index"
+   ],
+   "keyable": [
+    "inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "out": "error",
+    "enable": [
+     "bool",
+     true
+    ],
+    "inputs": "error",
+    "index": [
+     "long",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiSwitchOperator1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

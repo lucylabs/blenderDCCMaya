@@ -1,0 +1,80 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4201_ctx_rotate",
+ "description": "Tool context: Rotate Tool settings through manipRotateContext on Maya's context \"Rotate\".\n\nThe context Modify/Transformation Tools/Rotate Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then mode, snap, snapValue, preserveChildPosition set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Modify/Transformation Tools/Rotate Tool"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "mode": 0,
+   "snap": false,
+   "snapValue": 15.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "centerTrackball": true,
+   "modifyTranslation": false,
+   "useCenterPivot": false,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none",
+   "pinPivot": false
+  },
+  "out_edited": {
+   "mode": 1,
+   "snap": true,
+   "snapValue": 45.0,
+   "snapRelative": false,
+   "preserveChildPosition": true,
+   "preserveUV": false,
+   "tweakMode": false,
+   "centerTrackball": true,
+   "modifyTranslation": false,
+   "useCenterPivot": false,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none",
+   "pinPivot": false
+  },
+  "out_restored": {
+   "mode": 0,
+   "snap": false,
+   "snapValue": 15.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "centerTrackball": true,
+   "modifyTranslation": false,
+   "useCenterPivot": false,
+   "useManipPivot": false,
+   "useObjectPivot": false,
+   "xformConstraint": "none",
+   "pinPivot": false
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

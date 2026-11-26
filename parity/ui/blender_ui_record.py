@@ -111,15 +111,21 @@ def record(t, ow, mob, mmap):
         rec["operator"] = o if o else {"op": s[1], "missing": True}
     if s[0] == "tool":
         rec["tool"] = {"id": s[1], "props": _js(s[2]), **tool_info(s[1])}
+    elif s[0] == "op" and s[1] == "wm.tool_set_by_id" and s[2].get("name"):
+        # a menu item that picks an editor's tool (UV Editor Tools menu): the tool it starts, by its label
+        space = s[2].get("space_type", "VIEW_3D")
+        info = tool_info(s[2]["name"], space)
+        if info.get("label"):
+            rec["tool"] = {"id": s[2]["name"], "props": {}, "space_type": space, **info}
     return rec
 
 
-def tool_info(idname):
+def tool_info(idname, space_type='VIEW_3D'):
     """The kit / Blender tool's label and its settings (the tool's keymap operator properties shown in Tool
-    Settings), from the 3D View tool system."""
+    Settings), from the tool system of ``space_type`` (the 3D View's by default)."""
     try:
         from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
-        cls = ToolSelectPanelHelper._tool_class_from_space_type('VIEW_3D')
+        cls = ToolSelectPanelHelper._tool_class_from_space_type(space_type)
         for mode, tools in cls._tools.items():
             for item in cls._tools_flatten(tools):
                 if item is not None and not callable(item) and getattr(item, "idname", None) == idname:
@@ -146,8 +152,9 @@ def main():
         json.dump(out, f, indent=0)
 
 
-try:
-    main()
-except Exception:
-    traceback.print_exc()
-    sys.exit(1)
+if __name__ == "__main__":       # blender_tool_record.py imports the helpers above
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)

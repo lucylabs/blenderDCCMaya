@@ -1,0 +1,1624 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiStateVector1"
+ ],
+ "selection_objects": [
+  "aiStateVector1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3826_ai_utilities_b",
+ "description": "Arnold aiMotionVector, aiOslShader, aiRoundCorners, aiShuffle, aiSpaceTransform, aiStateFloat, aiStateInt, aiStateVector: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiMotionVector": {
+   "name": "aiMotionVector1",
+   "type": "aiMotionVector",
+   "inherited": [
+    "THdependNode",
+    "aiMotionVector"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "raw",
+    "time0",
+    "time1",
+    "maxDisplace"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "raw": [
+     "bool",
+     false
+    ],
+    "time0": [
+     "float",
+     0.0
+    ],
+    "time1": [
+     "float",
+     1.0
+    ],
+    "maxDisplace": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiMotionVector1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiMotionVector1"
+   ]
+  },
+  "out_aiOslShader": {
+   "name": "aiOslShader1",
+   "type": "aiOslShader",
+   "inherited": [
+    "THdependNode",
+    "aiOslShader"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "shadername",
+    "code",
+    "aiUserOptions",
+    "codeCache"
+   ],
+   "keyable": [
+    "codeCache"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": "error",
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "shadername": [
+     "string",
+     ""
+    ],
+    "code": [
+     "string",
+     ""
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "codeCache": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiOslShader1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiOslShader1"
+   ]
+  },
+  "out_aiRoundCorners": {
+   "name": "aiRoundCorners1",
+   "type": "aiRoundCorners",
+   "inherited": [
+    "THdependNode",
+    "aiRoundCorners"
+   ],
+   "classification": [
+    "drawdb/shader/surface/round_corners:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "samples",
+    "radius",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "traceSet",
+    "inclusive",
+    "selfOnly",
+    "objectSpace",
+    "aiUserOptions",
+    "outAlpha"
+   ],
+   "keyable": [
+    "outAlpha"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "samples": [
+     "long",
+     6
+    ],
+    "radius": [
+     "doubleLinear",
+     0.10000000149011612
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "traceSet": [
+     "string",
+     ""
+    ],
+    "inclusive": [
+     "bool",
+     true
+    ],
+    "selfOnly": [
+     "bool",
+     false
+    ],
+    "objectSpace": [
+     "bool",
+     true
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiRoundCorners1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiRoundCorners1"
+   ]
+  },
+  "out_aiShuffle": {
+   "name": "aiShuffle1",
+   "type": "aiShuffle",
+   "inherited": [
+    "THdependNode",
+    "aiShuffle"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "alpha",
+    "channelR",
+    "channelG",
+    "channelB",
+    "channelA",
+    "negateR",
+    "negateG",
+    "negateB",
+    "negateA"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     0.0
+    ],
+    "colorG": [
+     "float",
+     0.0
+    ],
+    "colorB": [
+     "float",
+     0.0
+    ],
+    "alpha": [
+     "float",
+     1.0
+    ],
+    "channelR": [
+     "enum",
+     0
+    ],
+    "channelG": [
+     "enum",
+     1
+    ],
+    "channelB": [
+     "enum",
+     2
+    ],
+    "channelA": [
+     "enum",
+     3
+    ],
+    "negateR": [
+     "bool",
+     false
+    ],
+    "negateG": [
+     "bool",
+     false
+    ],
+    "negateB": [
+     "bool",
+     false
+    ],
+    "negateA": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiShuffle1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiShuffle1"
+   ]
+  },
+  "out_aiSpaceTransform": {
+   "name": "aiSpaceTransform1",
+   "type": "aiSpaceTransform",
+   "inherited": [
+    "THdependNode",
+    "aiSpaceTransform"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputX",
+    "inputY",
+    "inputZ",
+    "type",
+    "from",
+    "to",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "normalize",
+    "scale"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputX": [
+     "float",
+     0.0
+    ],
+    "inputY": [
+     "float",
+     0.0
+    ],
+    "inputZ": [
+     "float",
+     0.0
+    ],
+    "type": [
+     "enum",
+     0
+    ],
+    "from": [
+     "enum",
+     0
+    ],
+    "to": [
+     "enum",
+     0
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "normalize": [
+     "bool",
+     false
+    ],
+    "scale": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiSpaceTransform1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiSpaceTransform1"
+   ]
+  },
+  "out_aiStateFloat": {
+   "name": "aiStateFloat1",
+   "type": "aiStateFloat",
+   "inherited": [
+    "THdependNode",
+    "aiStateFloat"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "sx",
+    "sy",
+    "px",
+    "py",
+    "time",
+    "Rl",
+    "bu",
+    "bv",
+    "u",
+    "v",
+    "area",
+    "dudx",
+    "dudy",
+    "dvdx",
+    "dvdy",
+    "shutter_start",
+    "shutter_end",
+    "variable"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "sx": [
+     "float",
+     0.0
+    ],
+    "sy": [
+     "float",
+     0.0
+    ],
+    "px": [
+     "float",
+     0.0
+    ],
+    "py": [
+     "float",
+     0.0
+    ],
+    "time": [
+     "float",
+     0.0
+    ],
+    "Rl": [
+     "float",
+     0.0
+    ],
+    "bu": [
+     "float",
+     0.0
+    ],
+    "bv": [
+     "float",
+     0.0
+    ],
+    "u": [
+     "float",
+     0.0
+    ],
+    "v": [
+     "float",
+     0.0
+    ],
+    "area": [
+     "float",
+     0.0
+    ],
+    "dudx": [
+     "float",
+     0.0
+    ],
+    "dudy": [
+     "float",
+     0.0
+    ],
+    "dvdx": [
+     "float",
+     0.0
+    ],
+    "dvdy": [
+     "float",
+     0.0
+    ],
+    "shutter_start": [
+     "float",
+     0.0
+    ],
+    "shutter_end": [
+     "float",
+     0.0
+    ],
+    "variable": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiStateFloat1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiStateFloat1"
+   ]
+  },
+  "out_aiStateInt": {
+   "name": "aiStateInt1",
+   "type": "aiStateInt",
+   "inherited": [
+    "THdependNode",
+    "aiStateInt"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "x",
+    "y",
+    "si",
+    "Rt",
+    "transp_index",
+    "tid",
+    "bounces",
+    "bounces_diffuse",
+    "bounces_specular",
+    "bounces_reflect",
+    "bounces_transmit",
+    "bounces_volume",
+    "fhemi",
+    "fi",
+    "nlights",
+    "inclusive_traceset",
+    "skip_shadow",
+    "sc",
+    "variable"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "long",
+     0
+    ],
+    "x": [
+     "long",
+     0
+    ],
+    "y": [
+     "long",
+     0
+    ],
+    "si": [
+     "long",
+     0
+    ],
+    "Rt": [
+     "long",
+     0
+    ],
+    "transp_index": [
+     "long",
+     0
+    ],
+    "tid": [
+     "long",
+     0
+    ],
+    "bounces": [
+     "long",
+     0
+    ],
+    "bounces_diffuse": [
+     "long",
+     0
+    ],
+    "bounces_specular": [
+     "long",
+     0
+    ],
+    "bounces_reflect": [
+     "long",
+     0
+    ],
+    "bounces_transmit": [
+     "long",
+     0
+    ],
+    "bounces_volume": [
+     "long",
+     0
+    ],
+    "fhemi": [
+     "long",
+     0
+    ],
+    "fi": [
+     "long",
+     0
+    ],
+    "nlights": [
+     "long",
+     0
+    ],
+    "inclusive_traceset": [
+     "long",
+     0
+    ],
+    "skip_shadow": [
+     "long",
+     0
+    ],
+    "sc": [
+     "long",
+     0
+    ],
+    "variable": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiStateInt1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiStateInt1"
+   ]
+  },
+  "out_aiStateVector": {
+   "name": "aiStateVector1",
+   "type": "aiStateVector",
+   "inherited": [
+    "THdependNode",
+    "aiStateVector"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "Ro",
+    "RoX",
+    "RoY",
+    "RoZ",
+    "Rd",
+    "RdX",
+    "RdY",
+    "RdZ",
+    "Po",
+    "PoX",
+    "PoY",
+    "PoZ",
+    "P",
+    "PX",
+    "PY",
+    "PZ",
+    "dPdx",
+    "dPdxX",
+    "dPdxY",
+    "dPdxZ",
+    "dPdy",
+    "dPdyX",
+    "dPdyY",
+    "dPdyZ",
+    "N",
+    "NX",
+    "NY",
+    "NZ",
+    "Nf",
+    "NfX",
+    "NfY",
+    "NfZ",
+    "Ng",
+    "NgX",
+    "NgY",
+    "NgZ",
+    "Ngf",
+    "NgfX",
+    "NgfY",
+    "NgfZ",
+    "Ns",
+    "NsX",
+    "NsY",
+    "NsZ",
+    "dPdu",
+    "dPduX",
+    "dPduY",
+    "dPduZ",
+    "dPdv",
+    "dPdvX",
+    "dPdvY",
+    "dPdvZ",
+    "dDdx",
+    "dDdxX",
+    "dDdxY",
+    "dDdxZ",
+    "dDdy",
+    "dDdyX",
+    "dDdyY",
+    "dDdyZ",
+    "dNdx",
+    "dNdxX",
+    "dNdxY",
+    "dNdxZ",
+    "dNdy",
+    "dNdyX",
+    "dNdyY",
+    "dNdyZ",
+    "variable"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "Ro": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "RoX": [
+     "float",
+     0.0
+    ],
+    "RoY": [
+     "float",
+     0.0
+    ],
+    "RoZ": [
+     "float",
+     0.0
+    ],
+    "Rd": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "RdX": [
+     "float",
+     0.0
+    ],
+    "RdY": [
+     "float",
+     0.0
+    ],
+    "RdZ": [
+     "float",
+     0.0
+    ],
+    "Po": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "PoX": [
+     "float",
+     0.0
+    ],
+    "PoY": [
+     "float",
+     0.0
+    ],
+    "PoZ": [
+     "float",
+     0.0
+    ],
+    "P": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "PX": [
+     "float",
+     0.0
+    ],
+    "PY": [
+     "float",
+     0.0
+    ],
+    "PZ": [
+     "float",
+     0.0
+    ],
+    "dPdx": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dPdxX": [
+     "float",
+     0.0
+    ],
+    "dPdxY": [
+     "float",
+     0.0
+    ],
+    "dPdxZ": [
+     "float",
+     0.0
+    ],
+    "dPdy": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dPdyX": [
+     "float",
+     0.0
+    ],
+    "dPdyY": [
+     "float",
+     0.0
+    ],
+    "dPdyZ": [
+     "float",
+     0.0
+    ],
+    "N": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "NX": [
+     "float",
+     0.0
+    ],
+    "NY": [
+     "float",
+     0.0
+    ],
+    "NZ": [
+     "float",
+     0.0
+    ],
+    "Nf": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "NfX": [
+     "float",
+     0.0
+    ],
+    "NfY": [
+     "float",
+     0.0
+    ],
+    "NfZ": [
+     "float",
+     0.0
+    ],
+    "Ng": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "NgX": [
+     "float",
+     0.0
+    ],
+    "NgY": [
+     "float",
+     0.0
+    ],
+    "NgZ": [
+     "float",
+     0.0
+    ],
+    "Ngf": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "NgfX": [
+     "float",
+     0.0
+    ],
+    "NgfY": [
+     "float",
+     0.0
+    ],
+    "NgfZ": [
+     "float",
+     0.0
+    ],
+    "Ns": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "NsX": [
+     "float",
+     0.0
+    ],
+    "NsY": [
+     "float",
+     0.0
+    ],
+    "NsZ": [
+     "float",
+     0.0
+    ],
+    "dPdu": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dPduX": [
+     "float",
+     0.0
+    ],
+    "dPduY": [
+     "float",
+     0.0
+    ],
+    "dPduZ": [
+     "float",
+     0.0
+    ],
+    "dPdv": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dPdvX": [
+     "float",
+     0.0
+    ],
+    "dPdvY": [
+     "float",
+     0.0
+    ],
+    "dPdvZ": [
+     "float",
+     0.0
+    ],
+    "dDdx": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dDdxX": [
+     "float",
+     0.0
+    ],
+    "dDdxY": [
+     "float",
+     0.0
+    ],
+    "dDdxZ": [
+     "float",
+     0.0
+    ],
+    "dDdy": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dDdyX": [
+     "float",
+     0.0
+    ],
+    "dDdyY": [
+     "float",
+     0.0
+    ],
+    "dDdyZ": [
+     "float",
+     0.0
+    ],
+    "dNdx": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dNdxX": [
+     "float",
+     0.0
+    ],
+    "dNdxY": [
+     "float",
+     0.0
+    ],
+    "dNdxZ": [
+     "float",
+     0.0
+    ],
+    "dNdy": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "dNdyX": [
+     "float",
+     0.0
+    ],
+    "dNdyY": [
+     "float",
+     0.0
+    ],
+    "dNdyZ": [
+     "float",
+     0.0
+    ],
+    "variable": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiStateVector1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiStateVector1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

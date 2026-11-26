@@ -1,0 +1,17 @@
+{
+ "version": "2027",
+ "base_windows": [
+  "MayaWindow"
+ ],
+ "base_wcs": [
+  "CommandLine",
+  "HelpLine",
+  "MainPane",
+  "RangeSlider",
+  "Shelf",
+  "StatusLine",
+  "TimeSlider",
+  "ToolBox"
+ ],
+ "commands": 2531
+}

@@ -1,0 +1,5358 @@
+[
+{
+"path": "Graph Editor/List/Auto Load Selected Objects",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Load Selected Objects",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Add Selected Objects",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Current Objects",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Current Objects",
+"kind": "option"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Selected Curves",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Selected Curves",
+"kind": "option"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Remove All Bookmarks",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Show Upstream Curves",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/All",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/One",
+"kind": "item"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/None",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Cut",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Cut",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Copy",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Paste",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Delete",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Delete",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Scale",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Scale",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Move Keys Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Move Keys Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Scale Keys Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Scale Keys Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Lattice Deform Keys Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Lattice Deform Keys Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Region Keys Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Retime Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Retime Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Grab Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Grab Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smooth Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smooth Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smear Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smear Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Key Reducer Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Key Reducer Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Snap",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Snap",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Select Unsnapped",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Select Curve Nodes",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Change Curve Color",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Change Curve Color",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Edit/Remove Curve Color",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Set Curve Colors...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Scene Time Warp/Add Scene Time Warp",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Scene Time Warp/Select Scene Time Warp",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Scene Time Warp/Delete Scene Time Warp",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Edit/Preferences",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Auto/Auto Span",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Auto/Auto Ease",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Auto/Auto Mix",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Auto/Auto Custom",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Auto/Auto Custom",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Tangents/Spline",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Linear",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Clamped",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Flat",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Fixed",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Plateau",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Auto/Auto Span",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Auto/Auto Ease",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Auto/Auto Mix",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Auto/Auto Custom",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Auto/Auto Custom",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Spline",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Linear",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Clamped",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Flat",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Fixed",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/In Tangent/Plateau",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Auto/Auto Span",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Auto/Auto Ease",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Auto/Auto Mix",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Auto/Auto Custom",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Auto/Auto Custom",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Spline",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Linear",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Clamped",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Flat",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Fixed",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Out Tangent/Plateau",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Break Tangents",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Unify Tangents",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Lock Tangent Length",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Tangents/Free Tangent Length",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pre Infinity/Cycle",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pre Infinity/Cycle with Offset",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pre Infinity/Oscillate",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pre Infinity/Linear",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pre Infinity/Constant",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Post Infinity/Cycle",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Post Infinity/Cycle with Offset",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Post Infinity/Oscillate",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Post Infinity/Linear",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Post Infinity/Constant",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Bake Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Bake Channel",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Mute Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Unmute Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Lock Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Unlock Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Pin Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Unpin Channel",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Smooth Filter (Butterworth)",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Smooth Filter (Butterworth)",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Euler Filter",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Key Reducer Filter",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Key Reducer Filter",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Smooth Filter (Gaussian)",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Smooth Filter (Gaussian)",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Peak Removal Filter",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Peak Removal Filter",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Key Sync Filter",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Key Sync Filter",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Resample Curve",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Resample Curve",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Simplify Curve",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Simplify Curve",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Clamp Curves",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Clamp Curves",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Offset Curves",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Offset Curves",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Curves/Reorder Rotation...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Change Rotation Interp/Independent Euler",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Change Rotation Interp/Synchronized Euler",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Change Rotation Interp/Quaternion Slerp",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Change Rotation Interp/Quaternion Cubic",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Change Rotation Interp/Quaternion Tangent Dependent",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Spreadsheet...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Buffer Curve/Snapshot",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Swap Buffer Curve",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Non-weighted Tangents",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Curves/Weighted Tangents",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Objects/Clear Below",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Attributes/Clear Below",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Show/Auxiliary Nodes...",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Undo View Change",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Redo View Change",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Frame/Frame All",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Frame/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Frame/Frame Playback Range",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Center Current Time",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Show Results",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Show Results",
+"kind": "option"
+},
+{
+"path": "Graph Editor/View/Show Buffer Curves",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Show Buffer Curves",
+"kind": "option"
+},
+{
+"path": "Graph Editor/View/Theme/Dark",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/Light",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/TRS Distinct",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/Colorblind Compatible",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/Classic",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/Color Preferences",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Theme/Export Current Theme",
+"kind": "item"
+},
+{
+"path": "Graph Editor/View/Renormalize",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Select/All",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Select/Only Curve",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Insert Key Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Insert Key Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Add Key Tool",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Add Key Tool",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Convert to Key",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Convert to Breakdown",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Add Inbetween",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Inbetween",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Mute Key",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Unmute Key",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Unsnapped",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Unsnapped",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Before Current Frame",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Before Current Frame",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/After Current Frame",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/After Current Frame",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Outside Selected Range",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Outside Selected Range",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Ripple Delete",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Ripple Delete",
+"kind": "option"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Redundant Keys",
+"kind": "item"
+},
+{
+"path": "Graph Editor/Keys/Remove Key/Redundant Keys",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Channels/Mute Channel",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Unmute Channel",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Lock Channel",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Unlock Channel",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Bake Channel",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Bake Channel",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Channels/Offset Keys",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Channels/Offset Keys",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Channels/Spreadsheet...",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Convert to Key",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Convert to Breakdown",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Add Inbetween",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Inbetween",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Mute Key",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Unmute Key",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Unsnapped",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Unsnapped",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Before Current Frame",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Before Current Frame",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/After Current Frame",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/After Current Frame",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Outside Selected Range",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Outside Selected Range",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Ripple Delete",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Ripple Delete",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Redundant Keys",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Keys/Remove Key/Redundant Keys",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Show/Objects/Clear Below",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Clear Below",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Show/Auxiliary Nodes...",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/List/Load Selected Objects",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/List/Add Selected Objects",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Cut",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Cut",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Copy",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Paste",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Delete",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Delete",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Scale",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Scale",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Select Tool",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Select Keys",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Insert Keys",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Insert Keys",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Move Nearest Picked Key",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Move Nearest Picked Key",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Move Keys Tool",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Move Keys Tool",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Scale Keys Tool",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Scale Keys Tool",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Snap",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/Edit/Snap",
+"kind": "option"
+},
+{
+"path": "Dope Sheet/Edit/Select Unsnapped",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/View/Frame Playback Range",
+"kind": "item"
+},
+{
+"path": "Dope Sheet/View/Center Current Time",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Import Animation Clip...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Import Animation Clip to Characters...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Import Animation Clip to Characters...",
+"kind": "option"
+},
+{
+"path": "Trax Editor/File/Import Audio...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Import Audio...",
+"kind": "option"
+},
+{
+"path": "Trax Editor/File/Import Cache...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Export Animation Clip...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Character Mapper...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Export Character Map...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/File/Export Character Map...",
+"kind": "option"
+},
+{
+"path": "Trax Editor/File/Visor...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Frame Playback Range",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Center Current Time",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Frame All Scene Clips",
+"kind": "item"
+},
+{
+"path": "Trax Editor/View/Graph Anim Curves...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Library/Insert Clip/No clips on characters loaded in Trax",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Library/Insert Pose/No poses on characters loaded in Trax",
+"kind": "item"
+},
+{
+"path": "Trax Editor/List/Load Selected Characters",
+"kind": "item"
+},
+{
+"path": "Trax Editor/List/Add Selected Characters",
+"kind": "item"
+},
+{
+"path": "Trax Editor/List/Bookmarks/Bookmark Current Characters",
+"kind": "item"
+},
+{
+"path": "Trax Editor/List/Bookmarks/Bookmark Current Characters",
+"kind": "option"
+},
+{
+"path": "Trax Editor/List/Bookmarks/Remove All Bookmarks",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Animation Clip",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Animation Clip",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Constraint Clip",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Constraint Clip",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Expression Clip",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Expression Clip",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Pose",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Pose",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Blend",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Blend",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Character Set",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Character Set",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Time Warp",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Time Warp",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Create/Quick Select Set...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Geometry Cache",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Create/Geometry Cache",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Cut",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Paste",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Split",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Split",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Merge",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Merge",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Merge Cache Clips",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Merge Cache Clips",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Trim Before",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Trim After",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Duplicate",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Duplicate",
+"kind": "option"
+},
+{
+"path": "Trax Editor/Edit/Copy Channel Offsets",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Quick Select Sets/No Quick Select Sets Defined",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Group",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Ungroup",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Edit/Set Clip Ghost Root",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Attribute Editor...",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Enable/Disable",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Activate/Deactivate Keys",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Remove Empty Tracks",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Match Clips",
+"kind": "item"
+},
+{
+"path": "Trax Editor/Modify/Match Clips",
+"kind": "option"
+},
+{
+"path": "Time Editor/Relocate/Create Relocator",
+"kind": "item"
+},
+{
+"path": "Time Editor/Relocate/Create Relocator",
+"kind": "option"
+},
+{
+"path": "Time Editor/Relocate/Edit Relocator",
+"kind": "item"
+},
+{
+"path": "Time Editor/Relocate/Select Relocator",
+"kind": "item"
+},
+{
+"path": "Time Editor/Relocate/Reset Relocator",
+"kind": "item"
+},
+{
+"path": "Time Editor/Relocate/Remove Relocator",
+"kind": "item"
+},
+{
+"path": "Time Editor/Relocate/Match Relocators...",
+"kind": "item"
+},
+{
+"path": "Time Editor/Bake/Bake to New Clip",
+"kind": "item"
+},
+{
+"path": "Time Editor/Bake/Bake to New Clip and Delete",
+"kind": "item"
+},
+{
+"path": "Time Editor/Bake/Bake to Scene",
+"kind": "item"
+},
+{
+"path": "Time Editor/Bake/Bake to Scene and Delete",
+"kind": "item"
+},
+{
+"path": "Time Editor/Bake/Flatten Layers",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Animation Track",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Audio Track",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Delete Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Mute Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Unmute Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Unmute All Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Solo Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Add to Soloed Tracks",
+"kind": "item"
+},
+{
+"path": "Time Editor/Tracks/Undo Soloing",
+"kind": "item"
+},
+{
+"path": "Time Editor/Sources/Create Clip/No Animation Sources",
+"kind": "item"
+},
+{
+"path": "Time Editor/Sources/Remap and Create Clip from Namespace/No Animation Sources",
+"kind": "item"
+},
+{
+"path": "Time Editor/Sources/Apply to Scene/No Animation Sources",
+"kind": "item"
+},
+{
+"path": "Time Editor/Sources/Export.../No Animation Sources",
+"kind": "item"
+},
+{
+"path": "Time Editor/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Time Editor/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Time Editor/View/Frame Playback Range",
+"kind": "item"
+},
+{
+"path": "Time Editor/View/Center Current Time",
+"kind": "item"
+},
+{
+"path": "Time Editor/View/Open in Local Time Tab",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Add Animation from Scene Selection",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Add Animation from Scene Selection",
+"kind": "option"
+},
+{
+"path": "Time Editor/File/Add Pose from Scene Selection",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Add Pose from Scene Selection",
+"kind": "option"
+},
+{
+"path": "Time Editor/File/Import Animation Clip...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Import Audio Clip...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Import Animation Source Only...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Export Selected...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Export Selected...",
+"kind": "option"
+},
+{
+"path": "Time Editor/File/All Clips to FBX...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Open Content Browser...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Time Editor Preferences...",
+"kind": "item"
+},
+{
+"path": "Time Editor/File/Time Editor Hotkeys...",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Delete",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Cut",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Split Clip at Current Frame",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Trim Before",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Trim After",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Scale Start to Current Frame",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Scale End to Current Frame",
+"kind": "item"
+},
+{
+"path": "Time Editor/Edit/Reset Timing",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Create and Edit Time Warp",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Create and Edit Speed Curve",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Edit",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Reset",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Delete",
+"kind": "item"
+},
+{
+"path": "Time Editor/Retime/Convert to Speed Curve",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Group",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Ungroup",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Create Override",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Create Additive",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Create Transition",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Remove Transition",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Graph Weight Curve",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Remap and Create Clip from Namespace/No Clip Selected",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Ghost/No Clip Selected",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Rename Clip...",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Select Driven Objects",
+"kind": "item"
+},
+{
+"path": "Time Editor/Clip/Make Animation Source Unique",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Select All Shots with Label/No labels found",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Snap to Previous",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Snap to Previous (Current Track)",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Snap to Next",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Snap to Next (Current Track)",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Gaps/Selected Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Gaps/All Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Overlaps/Selected Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Overlaps/All Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Gaps and Overlaps/Selected Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Remove Shot Gaps and Overlaps/All Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Trim Before",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Trim After",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Split Clip",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Split Clip",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Edit/Swap Shot Before",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Edit/Swap Shot After",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Frame Playback Range",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Center Current Time",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Playlist...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Playback Range/Range from Selection",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/View/Playback Range/Range from View",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast Selected Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast Selected Shots",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast All Shots",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast All Shots",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast Sequence",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Playblast/Playblast Sequence",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Playblast/Re-Playblast Selected Shot",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Playblast/Re-Playblast Selected Shot",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Create/Shot",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Create/Shot",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Create/Shot from Time Slider",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Create/Ubercam",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Modify/Attribute Editor...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Modify/Image Plane Attribute Editor...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/File/Import Shot Audio...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/File/Import Sequencer Audio...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/File/Import Editorial...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/File/Import Editorial...",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/File/Export Editorial...",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/File/Export Editorial...",
+"kind": "option"
+},
+{
+"path": "Camera Sequencer/Group/Create Group",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Group/Ungroup",
+"kind": "item"
+},
+{
+"path": "Camera Sequencer/Group/Delete Group and Contents",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Create New Tab...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Move Tab Left",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Move Tab Right",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Rename Tab...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Remove Tab",
+"kind": "item"
+},
+{
+"path": "Hypershade/Tabs/Current Tab/No options available",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete Unused Nodes",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete Duplicate Shading Networks",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Shading Groups and Materials",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Textures",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Lights",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Utilities",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Cameras and Image Planes",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Delete All by Type/Bake Sets",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Revert Selected Swatches",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Shading Groups and Materials",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Textures",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Lights",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Utilities",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Cameras and Image Planes",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select All by Type/Bake Sets",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select Objects with Materials",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Select Materials from Objects",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Duplicate/Shading Network",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Duplicate/Without Network",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Duplicate/With Connections to Network",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Convert to File Texture (Maya Software)",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Convert to File Texture (Maya Software)",
+"kind": "option"
+},
+{
+"path": "Hypershade/Edit/Convert PSD to Layered Texture",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Convert PSD to File Texture",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Create PSD Network...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Edit PSD Network...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Update PSD Networks",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Edit Texture",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Test Texture",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Test Texture",
+"kind": "option"
+},
+{
+"path": "Hypershade/Edit/Render Texture Range",
+"kind": "item"
+},
+{
+"path": "Hypershade/Edit/Render Texture Range",
+"kind": "option"
+},
+{
+"path": "Hypershade/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Hypershade/View/Frame Selected",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Anisotropic",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Blinn",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Hair Physical Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Hair Tube Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Lambert",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Layered Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Ocean Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/OpenPBR Surface",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Phong",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Phong E",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Ramp Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Shading Map",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Standard Surface",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Surface Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Materials/Use Background",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Env Fog",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Fluid Shape",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Light Fog",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Particle Cloud",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Volume Fog",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Volumetric Materials/Volume Shader",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Bulge",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Checker",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Cloth",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/File",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Fluid Texture 2D",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Fractal",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Grid",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Mandelbrot",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Mountain",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Movie",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Noise",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Ocean",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Point Values",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/PSD File",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Ramp",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Simplex Noise",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/2D Textures/Water",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Brownian",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Cloud",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Crater",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Fluid Texture 3D",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Granite",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Leather",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Mandelbrot 3D",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Marble",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Rock",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Snow",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Solid Fractal",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Stucco",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Volume Noise",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/3D Textures/Wood",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Environment Textures/Env Ball",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Environment Textures/Env Chrome",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Environment Textures/Env Cube",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Environment Textures/Env Sky",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Environment Textures/Env Sphere",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Layered Texture",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Array Mapper",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Blend Device",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Bump 2d",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Bump 3d",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Condition",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Height Field",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Light Info",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/2d Placement",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/3d Placement",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Projection",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Reverse",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Sampler Info",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Set Range",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Stencil",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Uv Chooser",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Xgm Hair Mapping",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/General Utilities/Xgm Se Expr",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/And",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Equal",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Greater Than",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Less Than",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Max",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Min",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Not",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Comparison/Or",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Axis Angle To Quat",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Euler To Quat",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Quat To Axis Angle",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Quat To Euler",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Time Function",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Time To Unit Conversion",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Conversion/Unit To Time Conversion",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Absolute",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Angle Between",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Average",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Blend Weighted",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Divide",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Inverse Lerp",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Lerp",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Log",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Modulo",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Multiply",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Multiply Divide",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Negate",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Plus Minus Average",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Power",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Add",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Conjugate",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Invert",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Negate",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Normalize",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Prod",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Slerp",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Quat Sub",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Subtract",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Operation/Sum",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Ceil",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Clamp Range",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Floor",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Round",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Sampler",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Smooth Step",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Rounding/Truncate",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Add Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Axis From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Column From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Cross Product",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Determinant",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Distance Between",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Dot Product",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Four By Four Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Hold Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Inverse Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Length",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Mult Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Multiply Point By Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Multiply Vector By Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Normalize",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Rotate Vector",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Rotation From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Row From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Scale From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Translation From Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Transpose Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Vector Product",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Transformation/Weighted Add Matrix",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Acos",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Asin",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Atan",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Atan 2",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Cos",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Pi",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Sin",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Utilities/Trigonometry/Tan",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Comparison/Equal Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Comparison/Greater Than Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Comparison/Less Than Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Comparison/Max Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Comparison/Min Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Absolute Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Add Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Angle Between Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Average Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Divide Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Inverse Lerp Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Lerp Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Log Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Modulo Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Mult Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Multiply Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Negate Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Power Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Subtract Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Operation/Sum Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Ceil Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Clamp Range Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Floor Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Round Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Smooth Step Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Rounding/Truncate Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Axis From Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Column From Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Cross Product Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Determinant Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Distance Between Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Dot Product Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Length Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Multiply Point By Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Multiply Vector By Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Normalize Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Point Matrix Multiply Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Rotate Vector Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Row From Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Scale From Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Transformation/Translation From Matrix Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Acos Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Asin Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Atan 2 Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Atan Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Cos Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Sin Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Math Linear Utilities/Trigonometry/Tan Double Linear",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Blend Two Attr",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Choice",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Chooser",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Color Logic",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Curve Info",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Composite",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Condition",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Constant",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Correct",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Mask",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Float Math",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Frame Cache",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Surface Info",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Scalar Utilities/Unit Conversion",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Switch Utilities/Double Switch",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Switch Utilities/Quad Switch",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Switch Utilities/Single Switch",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Switch Utilities/Triple Switch",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Blend Colors",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Channels",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Clamp",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Composite",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Condition",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Constant",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Correct",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Mask",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Math",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Color Profile",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Contrast",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Float Logic",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Gamma Correct",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Hsv To Rgb",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Luminance",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Premultiply",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Remap Color",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Remap Hsv",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Remap Value",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Rgb To Hsv",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Surf. Luminance",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Color Utilities/Unpremultiply",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Particle Utilities/Particle Sampler",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Glow/Optical FX",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Ambient Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Area Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Directional Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Point Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Spot Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Lights/Volume Light",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Camera",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Image Plane",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Rendering/Render Layer",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Rendering/Render Pass",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Rendering/Render Target",
+"kind": "item"
+},
+{
+"path": "Hypershade/Create/Create Render Node...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Graph Materials on Selected Objects",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Clear Graph",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Input and Output Connections",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Input Connections",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Output Connections",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Add Selected to Graph",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Remove Selected from Graph",
+"kind": "item"
+},
+{
+"path": "Hypershade/Graph/Rearrange Graph",
+"kind": "item"
+},
+{
+"path": "Hypershade/Options/Swatch Camera",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Browser...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Property Editor...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Material Viewer...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Create...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Bins...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Viewport...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Render View...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Outliner...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/UV Editor...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Graph Editor...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Attribute Spread Sheet...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Connection Editor...",
+"kind": "item"
+},
+{
+"path": "Hypershade/Window/Connect Selected...",
+"kind": "item"
+},
+{
+"path": "Hypershade/File/Import...",
+"kind": "item"
+},
+{
+"path": "Hypershade/File/Export Selected Network",
+"kind": "item"
+},
+{
+"path": "Node Editor/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Node Editor/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Node Editor/View/Zoom In",
+"kind": "item"
+},
+{
+"path": "Node Editor/View/Zoom Out",
+"kind": "item"
+},
+{
+"path": "Node Editor/Bookmarks/Create Bookmark",
+"kind": "item"
+},
+{
+"path": "Node Editor/Bookmarks/Bookmark Editor...",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Create Tab",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Rename Active Tab",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Close Active Tab",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Close All Tabs",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Restore last closed tab",
+"kind": "item"
+},
+{
+"path": "Node Editor/Tabs/Re-dock this tab",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Simple Mode",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Connected Mode",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Full Mode",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Custom Mode",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Pin",
+"kind": "item"
+},
+{
+"path": "Node Editor/Edit/Unpin",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Objects/Clear Below",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Node Editor/Show/Auxiliary Nodes...",
+"kind": "item"
+},
+{
+"path": "Outliner/Display/UFE start",
+"kind": "item"
+},
+{
+"path": "Outliner/Display/UFE end",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Objects/Clear Below",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Attributes/Clear Below",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Outliner/Show/Auxiliary Nodes...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Open Image...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Save Image...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Save Image...",
+"kind": "option"
+},
+{
+"path": "Render View/File/Open IPR File...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Save IPR File...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Close IPR File...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Render Diagnostics...",
+"kind": "item"
+},
+{
+"path": "Render View/File/Keep Image in Render View",
+"kind": "item"
+},
+{
+"path": "Render View/File/Remove Image from Render View",
+"kind": "item"
+},
+{
+"path": "Render View/File/Remove All Images from Render View",
+"kind": "item"
+},
+{
+"path": "Render View/Options/Render Settings ...",
+"kind": "item"
+},
+{
+"path": "Render View/IPR/Redo Previous IPR Render",
+"kind": "item"
+},
+{
+"path": "Render View/IPR/Update Shadow Maps",
+"kind": "item"
+},
+{
+"path": "Render View/IPR/Update Image Planes/Background",
+"kind": "item"
+},
+{
+"path": "Render View/IPR/Refresh IPR Image",
+"kind": "item"
+},
+{
+"path": "Render View/Display/Render Info/Custom Comment...",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Redo Previous Render",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render Region",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render/Current (perspShape)",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render/persp",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render/front",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render/side",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render/top",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Snapshot/Current (perspShape)",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Snapshot/persp",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Snapshot/front",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Snapshot/side",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Snapshot/top",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render Sequence",
+"kind": "item"
+},
+{
+"path": "Render View/Render/Render Sequence",
+"kind": "option"
+},
+{
+"path": "Render View/View/Frame Image",
+"kind": "item"
+},
+{
+"path": "Render View/View/Frame Region",
+"kind": "item"
+},
+{
+"path": "Render View/View/Real Size",
+"kind": "item"
+},
+{
+"path": "Render View/View/Show Region Marquee",
+"kind": "item"
+},
+{
+"path": "Render View/View/Reset Region Marquee",
+"kind": "item"
+},
+{
+"path": "Render View/View/Grab swatch to Hypershade",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Scene Hierarchy",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Input and Output Connections",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Input Connections",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Output Connections",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Layout",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Rebuild",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Increase Depth Traversal",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Graph/Decrease Depth Traversal",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Rendering/Show Shading Groups",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Rendering/Show Materials",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Rendering/Show Textures",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Rendering/Show Lights",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Rendering/Create Render Node...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Previous View",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Next View",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Frame All",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Frame Hierarchy",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Frame Branch",
+"kind": "item"
+},
+{
+"path": "Hypergraph/View/Set Background Image...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Bookmarks/Create Bookmark",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Bookmarks/Create Bookmark",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Bookmarks/Bookmark Editor...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Options/Heat Map Display",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Options/Heat Map Display",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Rename",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Collapse",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Expand",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Expand All",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Show Selected",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Create Asset with Transform",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Create Asset with Transform",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Create",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Create",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Publish Parent Anchor",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Publish Parent Anchor",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Publish Child Anchor",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Publish Child Anchor",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Unpublish Parent Anchor",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Advanced Assets/Unpublish Child Anchor",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Transfer Attribute Values",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Transfer Attribute Values",
+"kind": "option"
+},
+{
+"path": "Hypergraph/Edit/Asset/Publish Connections",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Remove Asset",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Collapse Asset",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Asset/Expand Asset",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Reset Freeform Layout",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Clear View",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Edit/Attributes...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Objects/Clear Below",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Hypergraph/Show/Auxiliary Nodes...",
+"kind": "item"
+},
+{
+"path": "Script Editor/File/Open Script...",
+"kind": "item"
+},
+{
+"path": "Script Editor/File/Source Script...",
+"kind": "item"
+},
+{
+"path": "Script Editor/File/Save Script...",
+"kind": "item"
+},
+{
+"path": "Script Editor/File/Save All Script Tabs",
+"kind": "item"
+},
+{
+"path": "Script Editor/File/Save Script to Shelf...",
+"kind": "item"
+},
+{
+"path": "Script Editor/Command/Execute",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/New Tab...",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/Rename Tab...",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/Go to Previous Tab",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/Go to Next Tab",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/Delete Tab",
+"kind": "item"
+},
+{
+"path": "Script Editor/Tabs/Delete All Other Tabs",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Undo",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Redo",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Cut",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Select All",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Goto line...",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Indent Selection",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Unindent Selection",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Clear History",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Clear Input",
+"kind": "item"
+},
+{
+"path": "Script Editor/Edit/Clear All",
+"kind": "item"
+},
+{
+"path": "Component Editor/Options/Change Precision...",
+"kind": "item"
+},
+{
+"path": "Component Editor/Options/Remember This Layout...",
+"kind": "item"
+},
+{
+"path": "Component Editor/Options/Delete Current Layout",
+"kind": "item"
+},
+{
+"path": "Component Editor/Layout/Load Selected Components",
+"kind": "item"
+},
+{
+"path": "Component Editor/Layout/Show Selected Columns",
+"kind": "item"
+},
+{
+"path": "Component Editor/Layout/Show Selected Objects",
+"kind": "item"
+},
+{
+"path": "Component Editor/Layout/Show All Columns",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Cameras/persp",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Cameras/New Perspective",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Proxy/Add Proxy",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Proxy/Add Proxy",
+"kind": "option"
+},
+{
+"path": "Reference Editor/Proxy/Export Proxy Asset...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Proxy/Export Proxy Asset...",
+"kind": "option"
+},
+{
+"path": "Reference Editor/View/View Selected References",
+"kind": "item"
+},
+{
+"path": "Reference Editor/View/View All References",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Create Reference...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Create Reference...",
+"kind": "option"
+},
+{
+"path": "Reference Editor/File/Export Selection ...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Export Selection ...",
+"kind": "option"
+},
+{
+"path": "Reference Editor/File/Save Reference Edits",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Export to Offline File...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Export to Offline File...",
+"kind": "option"
+},
+{
+"path": "Reference Editor/File/Assign Offline File...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Assign Offline File...",
+"kind": "option"
+},
+{
+"path": "Reference Editor/File/List Reference Edits...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/List Unknown Edits...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/File/Select File Contents",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Reference/Load Related References",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Reference/Unload Related References",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Isolate Select/Load Selected Objects",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Isolate Select/Add Selected Objects",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Isolate Select/Remove Selected Objects",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Isolate Select/Bookmarks/Bookmark Current Objects",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Isolate Select/Bookmarks/Bookmark Current Objects",
+"kind": "option"
+},
+{
+"path": "Reference Editor/Show/Viewport/Grid",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Viewport/Grid",
+"kind": "option"
+},
+{
+"path": "Reference Editor/Show/Reset Current Preset",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Delete Current Preset",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Show/Save Current Selection...",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Shading/Cycle rig display mode",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Shading/Hardware Fog",
+"kind": "item"
+},
+{
+"path": "Reference Editor/Shading/Hardware Fog",
+"kind": "option"
+},
+{
+"path": "Reference Editor/Shading/Apply Current to All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Floating Window...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Expressions...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Set Driven Key...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Graph Editor",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Channel Control",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Connection Editor",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Attribute Editor",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Material Attributes",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Add Attribute",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Edit Attribute",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Duplicate Attribute",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Delete Attributes",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Publish to Asset",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Publish to Asset",
+"kind": "option"
+},
+{
+"path": "Channel Box/Edit/Unpublish from Asset",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Lock Unpublished Attributes",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Unlock Unpublished Attributes",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Select Node",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Delete Node",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Delete History",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Settings/Change Precision...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Edit/Settings/Reset to Default",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Create Empty Layer",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Create Layer from Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Create Override Layer",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Create Override Layer from Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Add Selected Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Add Selected Objects",
+"kind": "option"
+},
+{
+"path": "Channel Box/Layers/Remove Selected Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Remove Selected Objects",
+"kind": "option"
+},
+{
+"path": "Channel Box/Layers/Extract Selected Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Select Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Duplicate Layer",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Duplicate Layer (No Animation)",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Merge Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Merge Layers",
+"kind": "option"
+},
+{
+"path": "Channel Box/Layers/Extract Non-Layered Animation for Selected Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Extract Non-Layered Animation for All Objects",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Select All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Select Branch",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Select Layer Node",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Export Layer...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Export Branch...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Membership",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Attribute Editor",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Delete",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Empty",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Delete Empty Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Package into Assets",
+"kind": "item"
+},
+{
+"path": "Channel Box/Object/probeSphere",
+"kind": "item"
+},
+{
+"path": "Channel Box/Object/probeSphere",
+"kind": "option"
+},
+{
+"path": "Channel Box/Channels/Key Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Key All Keyable",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Breakdown Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Breakdown All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Mute Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Mute All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Unmute Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Unmute All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Cut Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Copy Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Paste Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Delete Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Copy Selected Attribute Values",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Paste Selected Attribute Values",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Duplicate Values",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Freeze/Translate",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Freeze/Rotate",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Freeze/Scale",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Freeze/All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Break Connections",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Select Connection",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Lock Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Unlock Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Hide Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Lock and Hide Selected",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Make Selected Nonkeyable",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Make Selected Keyable",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Add to Selected Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Channels/Remove From Selected Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Attributes/Clear Below",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Show All",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Show Selected Type(s)",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Select Attributes...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Create Entry...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Show/Delete Entry...",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Select Objects in Selected Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Remove Selected Objects from Selected Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Attributes",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Delete Selected Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Delete Unused Layers",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Visible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Invisible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Visible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Invisible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Normal",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Template",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Full Detail",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Bounding Box",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Shaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Unshaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Textured",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set All Layers/Untextured",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Visible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Invisible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Visible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Invisible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Normal",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Template",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Full Detail",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Bounding Box",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Shaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Unshaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Textured",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Selected Layers/Untextured",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Visible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Invisible",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Visible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Invisible Playback",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Normal",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Template",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Full Detail",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Bounding Box",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Shaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Unshaded",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Textured",
+"kind": "item"
+},
+{
+"path": "Channel Box/Layers/Set Only Selected Layers/Untextured",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Focus/|probeSphere",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/List/Load Selected Attributes",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Selected/probeSphere",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/By Node Type/Enable All",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/By Node Type/Toggle All",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/By Node Type/Disable All",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Add New Filter Type...",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Add Filter Types for Selected",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Add Filter Types for Related",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Remove Filter Type/typeAdjust",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Remove Filter Type/All",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Show/Save Show Preset",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Attributes/Add Attributes...",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Attributes/Delete Attributes...",
+"kind": "item"
+},
+{
+"path": "Attribute Editor/Attributes/Edit Attributes...",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Dim",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Dim",
+"kind": "option"
+},
+{
+"path": "UV Editor/Textures/Checker Map",
+"kind": "item"
+},
+{
+"path": "UV Editor/Textures/Checker Map",
+"kind": "option"
+},
+{
+"path": "UV Editor/Image/Image Range",
+"kind": "option"
+},
+{
+"path": "UV Editor/Cut/Sew/Auto Seams",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Auto Seams",
+"kind": "option"
+},
+{
+"path": "UV Editor/Cut/Sew/Create UV Shell",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Create Shell (Grid)",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Cut",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Sew",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Split",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Merge",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Merge",
+"kind": "option"
+},
+{
+"path": "UV Editor/Cut/Sew/Move and Sew",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Move and Sew",
+"kind": "option"
+},
+{
+"path": "UV Editor/Cut/Sew/Stitch Together",
+"kind": "item"
+},
+{
+"path": "UV Editor/Cut/Sew/Stitch Together",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Wireframe",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Wireframe",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Shaded",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Shaded",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/UV Distortion",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/UV Distortion",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Toggle Shell Borders",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Texture Borders",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Texture Borders",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Grid",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Grid",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Heads-Up Display/UV Statistics",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Heads-Up Display/UV Statistics",
+"kind": "option"
+},
+{
+"path": "UV Editor/View/Isolate Select/Load Set",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Isolate Select/Add Selected",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Isolate Select/Remove Selected",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Isolate Select/Remove All",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Frame All",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Frame Selection",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Undo View Change",
+"kind": "item"
+},
+{
+"path": "UV Editor/View/Redo View Change",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Automatic",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Automatic",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Camera-based",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Camera-based",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Normal-based",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Normal-based",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Cylindrical",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Cylindrical",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Planar",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Planar",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Spherical",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Spherical",
+"kind": "option"
+},
+{
+"path": "UV Editor/Create/Best Plane",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Contour Stretch",
+"kind": "item"
+},
+{
+"path": "UV Editor/Create/Contour Stretch",
+"kind": "option"
+},
+{
+"path": "UV Editor/Image/Pixel Snap",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Hide UV Toolkit",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Select",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Select",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Move",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Move",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Rotate",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Rotate",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Scale",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Scale",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Lattice",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Lattice",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Move UV Shell",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Move UV Shell",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Smooth",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Smooth",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Smudge",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Smudge",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Tweak",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Tweak",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Cut",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Cut",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Grab",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Grab",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Pin",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Pin",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Pinch",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Pinch",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Sew",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Sew",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Smear",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Smear",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Symmetrize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Symmetrize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Select/All",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Clear",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Inverse",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Components/Vertex",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Components/Edge",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Components/Face",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Components/UV",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Components/UV Shell",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Back-Facing",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Front-Facing",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Overlapping",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Non-Overlapping",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Texture Borders",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Unmapped Faces",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Shortest Edge Path Tool",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Grow",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Grow Along Loop",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Shrink",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Shrink Along Loop",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Vertices",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Vertex Perimeter",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Edges",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Edge Loop",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Edge Ring",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Contained Edges",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Edge Perimeter",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Faces",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Face Path",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Connected Faces",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Contained Faces",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To Face Perimeter",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To UVs",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To UV Shell",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To UV Shell Border",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To UV Perimeter",
+"kind": "item"
+},
+{
+"path": "UV Editor/Select/Convert Selection/To UV Edge Loop",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Copy",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Paste",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Delete",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Pin Selection",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Pin Selection",
+"kind": "option"
+},
+{
+"path": "UV Editor/Edit/Invert Pinning",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Unpin Selection",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Unpin All",
+"kind": "item"
+},
+{
+"path": "UV Editor/Edit/Reset UV Editor UI",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Pixel Snap",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Align",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Align",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Cycle",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Distribute UVs",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Distribute UVs",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Flip",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Flip",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Linear Align",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Match Grid",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Match Grid",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Match UVs",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Match UVs",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Normalize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Normalize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Rotate",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Rotate",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Symmetrize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Symmetrize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Unitize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Unitize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Distribute Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Distribute Shells",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Gather Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Layout",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Layout",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Layout Along",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Layout Along",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Orient Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Orient Shells to Edges",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Randomize Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Randomize Shells",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Snap and Stack",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Snap Together",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Snap Together",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Stack Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Stack and Orient Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Stack Similar Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Stack Similar Shells",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Unstack Shells",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Unstack Shells",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Map Border",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Map Border",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Optimize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Optimize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Straighten Border",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Straighten Border",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Straighten Shell",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Straighten UVs",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Straighten UVs",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Unfold",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Unfold",
+"kind": "option"
+},
+{
+"path": "UV Editor/Modify/Warp Image",
+"kind": "item"
+},
+{
+"path": "UV Editor/Modify/Warp Image",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Optimize",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Optimize",
+"kind": "option"
+},
+{
+"path": "UV Editor/Tools/Unfold",
+"kind": "item"
+},
+{
+"path": "UV Editor/Tools/Unfold",
+"kind": "option"
+},
+{
+"path": "UV Editor/Image/UV Editor Baking",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Image Range",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/UV Editor Baking",
+"kind": "option"
+},
+{
+"path": "UV Editor/Image/Measure Pixel Distance",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Create PSD Network...",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/Update PSD Networks",
+"kind": "item"
+},
+{
+"path": "UV Editor/Image/UV Snapshot...",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/UV Set Editor",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Copy UVs to UV Set/map1",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Copy UVs to UV Set/Copy into New UV Set",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Copy UVs to UV Set/Copy into New UV Set",
+"kind": "option"
+},
+{
+"path": "UV Editor/UV Sets/Create Empty UV Set",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Create Empty UV Set",
+"kind": "option"
+},
+{
+"path": "UV Editor/UV Sets/Delete Current UV Set",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Rename Current UV Set...",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Per Instance Sharing/Select Shared Instances",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Per Instance Sharing/Share Instances",
+"kind": "item"
+},
+{
+"path": "UV Editor/UV Sets/Per Instance Sharing/Make Selected Instance Current",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Blend Shape Deformer",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Blend Shape Deformer",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add Selection as Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add Selection as Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add In-Between Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add In-Between Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add Selection as In-Between Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add Selection as In-Between Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add Combination Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add Combination Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Create/Add Selection as Combination Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Create/Add Selection as Combination Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Shapes/Set as Combination Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Set as Combination Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Shapes/Duplicate Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Merge Targets",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Flip Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Flip Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Shapes/Mirror Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Mirror Target",
+"kind": "option"
+},
+{
+"path": "Shape Editor/Shapes/Rebuild Target",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Key",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Shapes/Reset",
+"kind": "item"
+},
+{
+"path": "Shape Editor/File/Export Shapes",
+"kind": "item"
+},
+{
+"path": "Shape Editor/File/Import Shapes",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Edit/Group",
+"kind": "item"
+},
+{
+"path": "Shape Editor/Edit/Deselect All",
+"kind": "item"
+}
+]

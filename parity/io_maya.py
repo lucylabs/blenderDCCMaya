@@ -53,6 +53,8 @@ def export(fmt, path):
     if fmt == "fbx":
         # File > Export All, FBX with the exporter's defaults (FBXResetExport) plus smoothing groups
         mel.eval("FBXResetExport")
+        # no FBX log file: Maya writes it under ~/maya/FBX/Logs, which the harness must not touch
+        mel.eval("catchQuiet(`FBXExportGenerateLog -v false`)")
         mel.eval("FBXExportSmoothingGroups -v true")
         mel.eval("FBXExportSkins -v true")
         mel.eval("FBXExportShapes -v true")
@@ -81,6 +83,7 @@ def import_file(fmt, path):
     if fmt == "fbx":
         # FBXImport (the translator's own command): ``file -i -type FBX`` in mayapy brought no animation curves
         mel.eval("FBXResetImport")
+        mel.eval("catchQuiet(`FBXImportGenerateLog -v false`)")
         mel.eval('FBXImport -f "%s"' % path.replace("\\", "/"))
     elif fmt == "obj":
         cmds.file(path, i=True, type="OBJ", ignoreVersion=True, options="mo=1")

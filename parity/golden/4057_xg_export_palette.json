@@ -1,0 +1,574 @@
+{
+ "transforms": {
+  "collection1": {
+   "path": "|collection1",
+   "parent": null,
+   "type": "xgmPalette",
+   "shape": null,
+   "shape_type": null,
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "description1": {
+   "path": "|collection1|description1",
+   "parent": "collection1",
+   "type": "transform",
+   "shape": "description1Shape",
+   "shape_type": "xgmDescription",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "skin": {
+   "path": "|skin",
+   "parent": null,
+   "type": "transform",
+   "shape": "skinShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "skinShape": {
+   "transform": "skin",
+   "vertices": 9,
+   "edges": 12,
+   "faces": 4,
+   "points": [
+    [
+     -5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     0.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     5.0,
+     -1.1102230246251565e-15,
+     5.0
+    ],
+    [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.0,
+     0.0
+    ],
+    [
+     -5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     0.0,
+     1.1102230246251565e-15,
+     -5.0
+    ],
+    [
+     5.0,
+     1.1102230246251565e-15,
+     -5.0
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     4,
+     3
+    ],
+    [
+     1,
+     2,
+     5,
+     4
+    ],
+    [
+     3,
+     4,
+     7,
+     6
+    ],
+    [
+     4,
+     5,
+     8,
+     7
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 9,
+   "uvs": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.5
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5
+    ],
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.5
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "skinShape": [
+   [
+    "polyPlane1",
+    "polyPlane"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "skin"
+ ],
+ "selection_objects": [
+  "skin"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {},
+ "scenario": "4057_xg_export_palette",
+ "description": "Generate > Export Collections (xgenm.exportPalette): the .xgen file's sections and attributes (header, dates and paths left out).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Generate/Export Collections or Descriptions..."
+  ],
+  "dump": [
+   "xgen"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:12:44",
+ "outputs": {
+  "out_keys": [
+   "Active",
+   "CVFrequency",
+   "N_XS",
+   "Ng_XS",
+   "Nref_XS",
+   "Nrefg_XS",
+   "P_XS",
+   "Pg_XS",
+   "Pref_XS",
+   "Prefg_XS",
+   "Preview",
+   "TEXCOORD3",
+   "TEXCOORD4",
+   "TEXCOORD5",
+   "TEXCOORD6",
+   "TEXCOORD7",
+   "T_XP",
+   "_patchNames",
+   "_wireNames",
+   "aboutN",
+   "attrCVCount",
+   "averageWidth",
+   "bendParam[0]",
+   "bendU[0]",
+   "bendV[0]",
+   "bump",
+   "cacheFileName",
+   "color",
+   "cullAngleBF",
+   "cullAngleF",
+   "cullBackface",
+   "cullExpr",
+   "cullFade",
+   "cullFlag",
+   "cullFrustrum",
+   "cullWidthRatio",
+   "culled",
+   "cutParam",
+   "dPdu_XS",
+   "dPdug_XS",
+   "dPduref_XS",
+   "dPdurefg_XS",
+   "dPdv_XS",
+   "dPdvg_XS",
+   "dPdvref_XS",
+   "dPdvrefg_XS",
+   "dcFlag",
+   "density",
+   "depth",
+   "descid_XP",
+   "descriptionId",
+   "displacement",
+   "displayWidth",
+   "draMode",
+   "endAttrs",
+   "faceCamera",
+   "faceIds",
+   "faceid_XS",
+   "flipNormals",
+   "fxCVCount",
+   "geomName_XS",
+   "geomid_XS",
+   "groom",
+   "guideColor",
+   "guideMask",
+   "guideSpacing",
+   "iMethod",
+   "id_XP",
+   "inCameraMargin",
+   "inCameraOnly",
+   "length",
+   "length_XP",
+   "liveMode",
+   "lodFlag",
+   "mask",
+   "maxWidthRatio",
+   "minDensity",
+   "name",
+   "offN",
+   "offU",
+   "offV",
+   "offset",
+   "parent",
+   "patchNames",
+   "percent",
+   "pixelCullSize",
+   "pixelFadeSize",
+   "pointDir",
+   "poly",
+   "primIDs",
+   "primIDsAt",
+   "primNumLimit",
+   "primitiveBound",
+   "ptLength",
+   "regionMap",
+   "regionMask",
+   "renderMethod",
+   "renderer",
+   "rf_XP",
+   "ri_XP",
+   "scFlag",
+   "splineSegments",
+   "startPercent",
+   "strayPercentage",
+   "stray_XP",
+   "taper",
+   "taperStart",
+   "texelsPerUnit",
+   "tubeShade",
+   "tubes",
+   "u_XS",
+   "uniformCVs",
+   "unitCube",
+   "useCache",
+   "usePoints",
+   "v_XS",
+   "vectorDisplacement",
+   "vertices",
+   "width",
+   "widthRamp",
+   "width_XP",
+   "xgDogTag"
+  ],
+  "out_sections": [
+   "FileVersion",
+   "Palette",
+   "Description",
+   "RendermanRenderer",
+   "SplinePrimitive",
+   "RandomGenerator",
+   "GLRenderer",
+   "Patches",
+   "endPatches"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,89 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4200_ctx_move",
+ "description": "Tool context: Move Tool settings through manipMoveContext on Maya's context \"Move\".\n\nThe context Modify/Transformation Tools/Move Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then mode, snap, snapValue, preserveChildPosition, tweakMode, preserveUV set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Modify/Transformation Tools/Move Tool"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "mode": 2,
+   "snap": false,
+   "snapValue": 1.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "xformConstraint": "none",
+   "constrainAlongNormal": true,
+   "snapComponentsRelative": true,
+   "snapLiveFaceCenter": false,
+   "snapLivePoint": false,
+   "pinPivot": false,
+   "bakePivotOri": false,
+   "pivotOriHandle": true,
+   "orientJointEnabled": false,
+   "interactiveUpdate": true
+  },
+  "out_edited": {
+   "mode": 0,
+   "snap": true,
+   "snapValue": 0.5,
+   "snapRelative": false,
+   "preserveChildPosition": true,
+   "preserveUV": true,
+   "tweakMode": true,
+   "xformConstraint": "none",
+   "constrainAlongNormal": true,
+   "snapComponentsRelative": true,
+   "snapLiveFaceCenter": false,
+   "snapLivePoint": false,
+   "pinPivot": false,
+   "bakePivotOri": false,
+   "pivotOriHandle": true,
+   "orientJointEnabled": false,
+   "interactiveUpdate": true
+  },
+  "out_restored": {
+   "mode": 2,
+   "snap": false,
+   "snapValue": 1.0,
+   "snapRelative": false,
+   "preserveChildPosition": false,
+   "preserveUV": false,
+   "tweakMode": false,
+   "xformConstraint": "none",
+   "constrainAlongNormal": true,
+   "snapComponentsRelative": true,
+   "snapLiveFaceCenter": false,
+   "snapLivePoint": false,
+   "pinPivot": false,
+   "bakePivotOri": false,
+   "pivotOriHandle": true,
+   "orientJointEnabled": false,
+   "interactiveUpdate": true
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,168 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiStandardSurface1"
+ ],
+ "selection_objects": [
+  "aiStandardSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3840_ai_standard_surface_set",
+ "description": "aiStandardSurface: setAttr of every parameter group (base, specular, transmission, subsurface, coat, sheen, emission, thin film, geometry / opacity, AOV ids), read back with getAttr.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_child_set": [
+   [
+    0.25,
+    0.8999999761581421,
+    0.800000011920929
+   ]
+  ],
+  "out_children": [
+   0.4000000059604645,
+   0.20000000298023224,
+   0.0
+  ],
+  "out_values": {
+   "base": 0.6000000238418579,
+   "baseColor": [
+    [
+     0.20000000298023224,
+     0.4000000059604645,
+     0.6000000238418579
+    ]
+   ],
+   "diffuseRoughness": 0.30000001192092896,
+   "metalness": 0.8999999761581421,
+   "specular": 0.699999988079071,
+   "specularColor": [
+    [
+     1.0,
+     0.8999999761581421,
+     0.800000011920929
+    ]
+   ],
+   "specularRoughness": 0.44999998807907104,
+   "specularIOR": 1.3300000429153442,
+   "specularAnisotropy": 0.5,
+   "specularRotation": 0.25,
+   "transmission": 0.4000000059604645,
+   "transmissionColor": [
+    [
+     0.8999999761581421,
+     1.0,
+     0.8999999761581421
+    ]
+   ],
+   "transmissionDepth": 2.0,
+   "transmissionScatter": [
+    [
+     0.10000000149011612,
+     0.20000000298023224,
+     0.30000001192092896
+    ]
+   ],
+   "transmissionScatterAnisotropy": -0.20000000298023224,
+   "transmissionDispersion": 20.0,
+   "transmissionExtraRoughness": 0.10000000149011612,
+   "subsurface": 0.5,
+   "subsurfaceColor": [
+    [
+     1.0,
+     0.5,
+     0.4000000059604645
+    ]
+   ],
+   "subsurfaceRadius": [
+    [
+     1.0,
+     0.3499999940395355,
+     0.20000000298023224
+    ]
+   ],
+   "subsurfaceScale": 0.25,
+   "subsurfaceAnisotropy": 0.30000001192092896,
+   "subsurfaceType": 2,
+   "sheen": 0.30000001192092896,
+   "sheenColor": [
+    [
+     0.800000011920929,
+     0.800000011920929,
+     1.0
+    ]
+   ],
+   "sheenRoughness": 0.6000000238418579,
+   "thinWalled": true,
+   "coat": 1.0,
+   "coatColor": [
+    [
+     0.8999999761581421,
+     0.8999999761581421,
+     0.699999988079071
+    ]
+   ],
+   "coatRoughness": 0.05000000074505806,
+   "coatIOR": 1.600000023841858,
+   "coatAnisotropy": 0.20000000298023224,
+   "coatRotation": 0.10000000149011612,
+   "coatAffectColor": 0.5,
+   "coatAffectRoughness": 0.4000000059604645,
+   "thinFilmThickness": 350.0,
+   "thinFilmIOR": 1.399999976158142,
+   "emission": 0.800000011920929,
+   "emissionColor": [
+    [
+     1.0,
+     0.6000000238418579,
+     0.20000000298023224
+    ]
+   ],
+   "opacity": [
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "caustics": true,
+   "internalReflections": false,
+   "exitToBackground": true,
+   "indirectDiffuse": 0.5,
+   "indirectSpecular": 0.25,
+   "dielectricPriority": 2,
+   "transmitAovs": true,
+   "aovId1": "id_one",
+   "id1": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "aiEnableMatte": true,
+   "aiMatteColor": [
+    [
+     0.10000000149011612,
+     0.20000000298023224,
+     0.30000001192092896
+    ]
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

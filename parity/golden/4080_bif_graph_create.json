@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {},
+ "scenario": "4080_bif_graph_create",
+ "description": "Create > Bifrost Graph: an empty bifrostGraphShape under bifrostGraph1.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Create/Bifrost Graph"
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "unverified": "Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed",
+  "todo": "Bifrost graph evaluation (no Blender equivalent; Geometry Nodes stand-in not built)"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:36",
+ "outputs": {},
+ "status": "error",
+ "error": "RuntimeError: Plug-in, \"bifrostGraph\", was not found on MAYA_PLUG_IN_PATH.",
+ "unsupported": [],
+ "traceback": "Traceback (most recent call last):\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/common.py\", line 99, in run_scenario\n    exec(compile(src, path, \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/scenarios/4080_bif_graph_create.py\", line 6, in <module>\n    cmds.loadPlugin(\"bifrostGraph\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nRuntimeError: Plug-in, \"bifrostGraph\", was not found on MAYA_PLUG_IN_PATH.\n\n"
+}

@@ -1,0 +1,585 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiCellNoise1"
+ ],
+ "selection_objects": [
+  "aiCellNoise1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3816_ai_noise",
+ "description": "Arnold aiNoise, aiCellNoise: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiCellNoise": {
+   "name": "aiCellNoise1",
+   "type": "aiCellNoise",
+   "inherited": [
+    "THdependNode",
+    "aiCellNoise"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "pattern",
+    "additive",
+    "octaves",
+    "randomness",
+    "lacunarity",
+    "amplitude",
+    "scale",
+    "scaleX",
+    "scaleY",
+    "scaleZ",
+    "offset",
+    "offsetX",
+    "offsetY",
+    "offsetZ",
+    "coordSpace",
+    "prefName",
+    "P",
+    "PX",
+    "PY",
+    "PZ",
+    "time",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "palette",
+    "paletteR",
+    "paletteG",
+    "paletteB",
+    "density"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "pattern": [
+     "enum",
+     0
+    ],
+    "additive": [
+     "bool",
+     true
+    ],
+    "octaves": [
+     "long",
+     1
+    ],
+    "randomness": [
+     "float",
+     1.0
+    ],
+    "lacunarity": [
+     "float",
+     1.9199999570846558
+    ],
+    "amplitude": [
+     "float",
+     1.0
+    ],
+    "scale": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "scaleX": [
+     "float",
+     1.0
+    ],
+    "scaleY": [
+     "float",
+     1.0
+    ],
+    "scaleZ": [
+     "float",
+     1.0
+    ],
+    "offset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "offsetX": [
+     "float",
+     0.0
+    ],
+    "offsetY": [
+     "float",
+     0.0
+    ],
+    "offsetZ": [
+     "float",
+     0.0
+    ],
+    "coordSpace": [
+     "enum",
+     1
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "P": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "PX": [
+     "float",
+     0.0
+    ],
+    "PY": [
+     "float",
+     0.0
+    ],
+    "PZ": [
+     "float",
+     0.0
+    ],
+    "time": [
+     "float",
+     0.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     1.0
+    ],
+    "colorG": [
+     "float",
+     1.0
+    ],
+    "colorB": [
+     "float",
+     1.0
+    ],
+    "palette": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "paletteR": [
+     "float",
+     1.0
+    ],
+    "paletteG": [
+     "float",
+     1.0
+    ],
+    "paletteB": [
+     "float",
+     1.0
+    ],
+    "density": [
+     "float",
+     0.5
+    ]
+   },
+   "connections": [
+    "aiCellNoise1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiCellNoise1"
+   ]
+  },
+  "out_aiNoise": {
+   "name": "aiNoise1",
+   "type": "aiNoise",
+   "inherited": [
+    "THdependNode",
+    "aiNoise"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "octaves",
+    "distortion",
+    "lacunarity",
+    "amplitude",
+    "scale",
+    "scaleX",
+    "scaleY",
+    "scaleZ",
+    "offset",
+    "offsetX",
+    "offsetY",
+    "offsetZ",
+    "coordSpace",
+    "prefName",
+    "P",
+    "PX",
+    "PY",
+    "PZ",
+    "time",
+    "color1",
+    "color1R",
+    "color1G",
+    "color1B",
+    "color2",
+    "color2R",
+    "color2G",
+    "color2B",
+    "mode"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "octaves": [
+     "long",
+     1
+    ],
+    "distortion": [
+     "float",
+     0.0
+    ],
+    "lacunarity": [
+     "float",
+     1.9199999570846558
+    ],
+    "amplitude": [
+     "float",
+     1.0
+    ],
+    "scale": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "scaleX": [
+     "float",
+     1.0
+    ],
+    "scaleY": [
+     "float",
+     1.0
+    ],
+    "scaleZ": [
+     "float",
+     1.0
+    ],
+    "offset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "offsetX": [
+     "float",
+     0.0
+    ],
+    "offsetY": [
+     "float",
+     0.0
+    ],
+    "offsetZ": [
+     "float",
+     0.0
+    ],
+    "coordSpace": [
+     "enum",
+     1
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "P": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "PX": [
+     "float",
+     0.0
+    ],
+    "PY": [
+     "float",
+     0.0
+    ],
+    "PZ": [
+     "float",
+     0.0
+    ],
+    "time": [
+     "float",
+     0.0
+    ],
+    "color1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "color1R": [
+     "float",
+     0.0
+    ],
+    "color1G": [
+     "float",
+     0.0
+    ],
+    "color1B": [
+     "float",
+     0.0
+    ],
+    "color2": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "color2R": [
+     "float",
+     1.0
+    ],
+    "color2G": [
+     "float",
+     1.0
+    ],
+    "color2B": [
+     "float",
+     1.0
+    ],
+    "mode": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiNoise1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiNoise1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

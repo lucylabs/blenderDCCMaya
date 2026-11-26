@@ -1,0 +1,44 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4208_ctx_arc3",
+ "description": "Tool context: Three Point Circular Arc settings through threePointArcCtx on Maya's context \"threePointArcContext\".\n\nThe context Create/Curve Tools/Three Point Circular Arc starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then degree, spans set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Create/Curve Tools/Three Point Circular Arc"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:36",
+ "outputs": {
+  "out_default": {
+   "degree": 3,
+   "spans": 8
+  },
+  "out_edited": {
+   "degree": 1,
+   "spans": 4
+  },
+  "out_restored": {
+   "degree": 3,
+   "spans": 8
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,200 @@
+{
+ "transforms": {
+  "aiAreaLight1": {
+   "path": "|aiAreaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    1.0,
+    4.0,
+    2.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    4.0,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    1.0,
+    4.0,
+    2.0
+   ]
+  },
+  "aiSkyDomeLight1": {
+   "path": "|aiSkyDomeLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiSkyDomeLightShape1",
+   "shape_type": "aiSkyDomeLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 1.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 40.0,
+    "penumbraAngle": 0.0,
+    "dropoff": 0.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "spotLight1"
+ ],
+ "selection_objects": [
+  "spotLight1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3891_ai_ma_lights",
+ "description": "Maya ASCII: aiAreaLight and aiSkyDomeLight (with values) and a spotLight with Arnold attributes, saved and read back.",
+ "parity": {
+  "import": [
+   "ma"
+  ],
+  "reexport": [
+   "ma"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_lights": [
+   "aiAreaLightShape1",
+   "aiSkyDomeLightShape1",
+   "spotLightShape1"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": [],
+ "exported": {
+  "ma": "ok"
+ }
+}

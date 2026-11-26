@@ -303,6 +303,35 @@ python3 gallery.py                 # out/gallery.html: Maya | kit screenshots si
 - `gui_probe.py`: plain-click checks of option defaults the layer flagged (does the menu click use the window value).
 - Screenshots of Maya show Autodesk UI: `out/` is git-ignored; never commit or share them.
 
+### One persistent GUI Maya session, tools field by field, editor menus (uirest lane, 2026-11-26)
+
+- `run_maya_session.py` (use it instead of `run_maya_ui.py`; the user asked that Maya stop reopening on their screen):
+  launches GUI Maya ONCE (scratch MAYA_APP_DIR, no-Autodesk variables) with `maya_session_boot.py`: a local command port
+  (Unix socket `/tmp/claude-1000/maya_uirest.sock`) and a Qt timer that records each modal dialog (title, texts,
+  buttons) and cancels it, so a dialog never blocks Maya. The runner execs a recorder in that session (`prepare()`) and
+  sends one target at a time (`next_target()` / `one(target)`); the recorder resets with `file -new -force` and closes
+  what the target opened. Maya is restarted only after a crash or a target that got no answer for 120 s (logged in
+  `<out>/session.log`, the target recorded as "maya exited" / "modal / hang"). `--quit` closes the port and Maya.
+  The command port can hand the same code over twice: `one()` ignores a target it already ran.
+- Tools: `tool_settings_record.py` (GUI Maya) records every tool a menu item / option box starts: context name / class
+  / title, the context command's flags queried on it (`help <cmd>` -> `<cmd> -q -<flag>`; only commands named after
+  the class are probed: probing an unrelated context command crashed Maya), and the Tool Settings with every frame
+  open -> `out/tools/maya_tools.jsonl`. Kit side: `run_blender_tools.sh` (`blender_tool_record.py`: runs the kit's
+  item, draws the kit dock and Blender's Tool-category panels into a recording layout) -> `out/kit_tools.json`;
+  `compare_tools.py` -> `out/tools_section.md`, which `compare_ui.py` appends to report_ui.md.
+- Tool contexts from scripts: scenarios 4200-4216 (`tools/gen_uirest_ctx.py`) read a tool's settings through its
+  context command on Maya's own context ("Move", "jointContext", ...), edit some and read back. Contexts exist only
+  in GUI Maya (mayapy's context commands return False): goldens from `gui_record.py`, copied to golden/.
+- Editor menus: `editor_menu_record.py` opens each editor (Graph Editor, Dope Sheet, Trax, Time Editor, Camera
+  Sequencer, UV Editor, Shape Editor, Hypershade, Node Editor, Outliner, Render View, Hypergraph, Script Editor,
+  Connection / Component / Reference Editor, Channel Box, Attribute Editor) on a small keyed scene, walks its menus
+  (maya.cmds menus; Qt menus as a fallback) and runs every item and option box except check / radio toggles, Help and
+  online items -> `out/editors/maya_editor_menus.json` (all paths) and `out/editors/maya_editors.jsonl`. Several UV
+  Editor Image items (Image Range, Pixel Snap, UV Editor Baking) crash Maya 2027.3 with no image loaded (logged).
+  Compare: `python3 compare_ui.py --maya out/editors/maya_editors.jsonl --kit <kit json of targets_editors_rec.json>
+  --targets targets_editors_rec.json --section "Editor menus" --report out/editors_section.md --no-summary`.
+- Workers: `compare_ui.py --json <own> --no-summary` keeps the shared out/ui_compare.json and ui_summary.json.
+
 ## Trax clip evaluation and Smooth Proxy (scenarios 2923-2930)
 
 - 2923-2928 pin Maya's Trax clip scheduler rules (measured in mayapy through `getAttr -time`): relative translate /
@@ -315,13 +344,34 @@ python3 gallery.py                 # out/gallery.html: Maya | kit screenshots si
 - `blender_child.mel_eval` runs several plain `;`-separated statements in turn (`performSetOffsetObject;
   performSetHierarchyRoot;`, 2915).
 
+## Trax Match Clips (scenarios 2931-2935)
+
+`clipMatching` (Trax Editor > Modify > Match Clips) needs the character's clip ghost root (Set Clip Ghost Root). It
+writes the source clip's `offsetXform` as Maya does: Full rotation = R_s^-1 R_d; Projected = a turn about Y by the
+difference of the two poses' quaternion twists about Y; Full translation = T_d - T_s Rm; Projected translation without
+Y. The clip plays the offset by adding its translation to the ghost root's translate (not rotated); for a turn about Y
+only it plays rx, ry + yaw, atan2(sin rz, cos rz cos yaw); any other offset uses the rigid product (open: Maya's rule
+for Full matches between tilted poses, and for yaws beyond 90 degrees on tilted poses). `getAttr <clip>.offsetXform`
+reads it; the current time ends at the destination's match time. Kit: `operators/trax_eval.py` with
+`operators/trax_match.py`, command in `command_line/cmds_gaps_trax_ops.py`. Rows: 2931 full on a yaw-only clip, 2932
+projected on a tilted clip at 20 % / 90 %, 2933 translation only, 2934 rotation only, 2935 projected translation only.
+
 ## Separate pivots (scenarios 3300-3304)
 
 The kit keeps Maya's rotatePivot / scalePivot / their translates / rotateAxis / shear (`kit/src/allset/maya_pivots.py`,
 design: `docs/pivots_design.md`). `dump_blender.py` treats the transform's own Pivot constraint `allset_pivot` as a
 kit part (no Maya constraint node) and reports a keyed `["allset_rotatePivot"]` (etc.) curve as Maya's rotatePivotX /
 ... / shearYZ curve. Rows 3300-3304 cover xform -ws -piv on a scaled object, rotateAxis + shear + Freeze with a child,
-scale / rotate -p with a partial Freeze and Reset, keyed pivots, and spaceLocator -p.
+scale / rotate -p with a partial Freeze and Reset, keyed pivots, and spaceLocator -p. 3305: Group under World with
+Center pivot (also the Group option window's path). 3306: Rebuild Surface to degree 7 (Blender draws order 6 at most;
+the kit's surface record keeps Maya's degree-7 surface; the fit space of a degree change is the union of the knots at
+their degree-elevated multiplicities). 3307: separate pivots through FBX and Alembic both ways: `xform -os -rp` sets the
+rotate pivot to the object-space point's place in the rotate pivot's space (`-q -os -rp` reads it back), parenting a
+turned child under a non-uniformly scaled parent gives Maya's shear split, the kit's FBX / Alembic import reads
+RotationPivot / RotationOffset / ScalingPivot / ScalingOffset and Alembic's pivot and shear ops into the pivot model,
+and its exports write them (Alembic: Maya's whole op stack with the mesh in Maya's object space). FBX has no shear:
+Maya's own FBX round trip loses it the same way (control). `compare.py` now also moves a difference into the control
+note when ours matches Maya's own round trip on that item within tolerance (float noise made the lines differ).
 
 ## MEL (scenarios 3400-3429) and Maya ASCII (scenarios 3500-3553)
 
@@ -342,6 +392,18 @@ their own (history chain with a per-face material, primitives with creation flag
 attributes and connections). The kit writes its .ma files of paths under `files/` (`file -save` / `-exportAll` of a
 .ma) to `<PARITY_OUT>/kit_files/` (`cmds_mel_ops.MA_PATH_HOOK`), never over Maya's files.
 .mb (Maya Binary) is a closed format: not read; convert in Maya with `file -type "mayaAscii"` (Save As .ma).
+Rows 3554-3559 (`tools/gen_ma.py`): deformer stacks (Orig -> blendShape -> skinCluster: the writer chains
+`bs.og[0] -> sk.ip[0].ig`, the reader follows a deformer's output through the next ones; the kit binds a skin to the
+blend-shaped mesh like Maya), constraints (`mel/ma_constraints.py`: point / orient / scale / parent / aim as Maya nodes
+under their owners, weights, `.o` offsets, parent `tg[i].tot` in the target's scaled space and `.tor` against its
+rotation only, aim vectors / world up), NURBS surfaces (`mel/ma_surfaces.py`: makeNurb* history replayed, else `.cc`
+data with V fastest and periodic CVs repeated; written as `.cc`), references (`mel/ma_refs.py`: `file -r` loads the kit
+reference when a .blend twin exists, else reads the .ma into the namespace; the reference node's `.ed` edits applied;
+written as `file -rdi` / `file -r` plus a reference node with transform edits; 3557 is LIMIT for the creation node name
+like 2200), replay flags (`polyExtrudeFacet -lsx/-lsy/-lsz/-lt`, `move -ls` on objects; `command_line/cmds_gaps_ma_ops.py`)
+and Slow / Fast tangents (Maya: tan 30 / 60 degrees per second whatever the keys; codes 6 / 7). File > Open Scene lists
+and opens .blend and .ma. Not written yet: cluster / nonLinear / lattice / wire deformers (skipped with a warning).
+
 The command flag table of the MEL parser comes from Maya's public `help` output:
 `mayapy ../master/maya_dump_cmd_syntax.py` -> `master/maya2027_cmd_syntax.json` -> `kit/tools/gen_mel_syntax.py`.
 
@@ -357,6 +419,97 @@ Editor first for `_al_merge` names; copies in golden_gui/). Layered curves are r
 GUI probe of the option windows and dialogs: `ui/alayer_gui_probe.py` (out/alayer*, screenshots; Maya shows no
 dialog while merging or baking layered objects). The Blender dump lists a BaseAnimation curve of an attribute no
 layer blends any more as the attribute's animation (Maya connects it directly).
-Open: Maya turns some smart-bake keys of layered / constrained channels Fixed (numerical tangents) by a rule not
-identified yet (3612, 3615, 3626, 3627; key times and values match), Increase Fidelity's key choice (3605, 3630),
-an Override layer's static value for attributes it has no curve for (3628).
+Smart bake of layered channels: Maya turns some keys Fixed (both sides, numerical slope over 1/30 frame) by a rule
+not fully identified; the kit fixes a key when, on a side, |numerical - Auto slope| > 0.5 |Auto| and > 0.12 |secant to
+that neighbour| (`anim_bake_smart.layered_fixed`; 87 of 132 probe curve sets exact, 3612 / 3615 / 3626 exact;
+constraint-driven channels stay Auto). Increase Fidelity: one pass, a segment straying more than tol % of its value
+change gets one key at its middle sample (3605, 3630); Maya's deeper splits at low tolerances (0.5 %, 0.2 %) are not
+identified. An Override layer holds a static value (the attribute's value at the current time when the object joined
+the layer, Maya's animBlendNode inputB) for member attributes it has no curve for: a one-key F-curve listed in the
+action's `allset_static` that the kit's curve readers skip and a key replaces (3628). Open: 3627 (Maya labels a
+constant merged curve's key 8 out side Fixed; same slope and values).
+
+## TODO rows (recorded ahead)
+A scenario header key `todo: <what is missing>` marks a row whose Maya golden was recorded ahead (while the Maya
+trial runs) for a feature the kit does not have yet. A failing TODO row reports as TODO (counted apart, never PASS);
+once the kit matches, it reports PASS and the key should be removed.
+
+## XGen / Interactive Groom / Bifrost (scenarios 4000-4099, tag groom)
+
+Generated by `tools/gen_groom.py`. `run_maya.py` loads `xgenToolkit` (autoloaded in GUI Maya, pluginPrefs). Opt-in dump
+`"xgen"` (`xgen_dump.py`, compared by `compare_xgen.py`): per `xgmSplineDescription` shape the spline count, every
+spline's CVs (Maya: Generate > Cache > Export Cache, `xgmSplineCache -export`, read back with AbcImport into a namespace
+that is deleted again; the dump runs last), history, the xgm nodes' attribute values, the shape's width attributes
+and bound meshes.
+
+- 4000-4044 Interactive Groom: `xgmCreateSplineDescription` (`-name` required, count = world area x density, CVs
+  evenly along the root normal, base baked at creation), `xgmSplineQuery`, Rebuild (`-cvMode global`; Maya refuses
+  < 4 CVs and says "unitLength" is not supported yet), density scale, the modifiers inserted the Node Editor way
+  (`createNode xgmModifier<Type>` between `sculpt.outSplineData` and `<shape>.inSplineData`): Scale (length x scale x
+  mask), Cut, Displacement, Noise, Clump / Collision / Linear Wire / Guide (no change headless), mute; Convert to
+  Polygons (`xgmSplineGeometryConvert`), Curve to Spline (`xgmCurveToSpline`: the curves replace the splines, every
+  spline gets the largest CV count), Export Cache -> NURBS curves. Kit: `kit/src/allset/command_line/cmds_groom_ops.py`
+  (hair Curves object + data nodes), menu items `operators/groom.py`.
+  LIMIT: root placement is XGen's own seeded generator (it also drops a few roots: 49 of 50 at density 0.5, 96 for
+  99.4 on the sphere); Noise is XGen's noise function. TODO: Displacement `base` rule (4028), Convert to Polygons
+  guide / strip joints (4041), Curve to Spline root snapping (4042, 4043: Maya moves a root up to 0.03 cm towards
+  the plane centre), `xgmSplineCache` export / import (4044).
+- 4050-4058 legacy XGen through the public `xgenm` API (createDescription, objects, get/setAttr, addFXModule,
+  exportPalette, deleteDescription). Each sets `xgenm.setProjectPath` to `files/b40/xgproj/` first: XGen makes
+  folders under the project (the default project would be the user's ~/maya). Kit: `command_line/xgenm_api.py`
+  (injected as `xgenm` by `blender_child.py`), defaults in `command_line/xgen_legacy_data.py` (read from the goldens).
+  Primitive generation itself is not built.
+- 4080-4083 Bifrost Graph / BOSS: Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in, no
+  bifrost module): rows written ahead (`unverified` + `todo`), to record once Bifrost is installed.
+
+## MASH (scenarios 3900-3999, tag mash)
+
+Generated by `tools/gen_mash.py`; report `report_mash.md` (in `EXTRA_REPORTS`). Rows build networks with Maya's public
+MASH Python API (`MASH.api.Network` / `Node`; `blender_child.py` injects the kit's `command_line/mash_api.py` as
+`MASH.api`) and dump every network's per-point output with the opt-in `"mash"` / `"mash@<frames>"` dump
+(`mash_dump.py`: mayapy reads the waiter's `outputPoints` array data through the API 1 `MFnArrayAttrsData`, since
+the plug-in rebinds `maya.api.OpenMaya`; Blender reads the waiter points the Geometry Nodes output instances; compared
+per point: position, rotation, scale, id, visibility, objectIndex, frame, colour and the Color node's `cs_<set>`).
+Kit: `operators/mash_nodes.py` (engine + Geometry Nodes output), `mash_ops.py` (menu items, MASH Editor, sidebar
+MASH tab), `command_line/cmds_mash_ops.py`. Record with `MAYA_APP_DIR` pointing at a scratch folder.
+- Maya rules measured here: Linear `amp * i / (n - 1)` (+ ramped Rotate / Scale amounts, Linear only); Radial
+  `R (sin a, cos a, 0)`, `a = angle * i / n`, rotate Z `-a`; Grid X / Z centred, Y from 0, X fastest then Z then Y;
+  mesh Vertex / Face / Edge frames: Y = normal (angle-weighted vertex normals; face centre = outline centroid),
+  Z = minus the summed per-corner gradient of U made perpendicular, X = Y x Z (edges: Y = from the second vertex
+  to the first, Z = surface normal); Voxel cells of voxelDensity over the bounding box; Signal Trigonometry phase
+  `stepAmount / 10 * (1, 0.7, 0.3)[axis] * (id + 1) * signalScale + 0.1 * timeScale * frame`; falloff weight
+  sphere `1 - (d^2/r^2 - inner) / (1 - inner)`, cube linear in the largest local coordinate; Visibility weight > 0.5;
+  Delay re-evaluates the chain `timeStep * id + offset` frames earlier; Replicator copy k turns / scales the points
+  about the origin by `k / replicants` of its amounts; Repro meshes list copies object by object, edges in face
+  corner order.
+- `limit` rows: Maya's random streams (Random node, Spherical / Volume / Scatter / random mesh modes, ID Cycle,
+  Signal / Noise noise types). `todo` rows: Curve, Influence, Python, Breakout, Spring, World, Explode, Points,
+  Flight, Trails, radial offset, deformers, dynamics, nParticles, Rename, Instancer Pivot. `unverified`: Switch
+  MASH Geometry Type (a no-op in mayapy), Trig / Blend / Inherit / Maths (`addNode` fails in mayapy: the waiter's
+  Attribute Editor template refresh raises) - record in GUI Maya. Maya 2027 has no MASH_Merge node type.
+
+## Arnold / MtoA (scenarios 3800-3892, tag arnold)
+
+Generated by `tools/gen_arnold.py`. Maya 2027.3's bundle ships MtoA 5.6.4 (Arnold 7.5.4) but the Ubuntu install
+skipped it: the bundle's package (`~/Downloads/maya2027/Packages/package.tgz`, the installer's "extract" mode) is
+unpacked to `~/apps/mtoa2027` (no root, no system change). `run_maya.py` adds it to `MAYA_MODULE_PATH` when the
+folder exists (and sets `ARNOLD_ADP_DISABLE=1`); every scenario runs `loadPlugin mtoa` itself, so only the 38xx rows
+load Arnold (record them alone: `run_maya.py -k _ai_`). `master/maya_dump_arnold.py` (mayapy) dumps every MtoA node
+type's attributes (listAttr / attributeQuery / getAttr / aliasAttr, plus the ai* attributes on Maya's node types and
+the createOptions nodes) to `master/mtoa2027_nodes.json`; `kit/tools/gen_arnold_data.py` turns it into the kit's
+`command_line/arnold_nodes.json`.
+
+- 3800-3837: node tables (listAttr, -k, getAttr type and value of every attribute, nodeType -inherited,
+  getClassification, connections, selection) of all 175 MtoA node types, by family.
+- 3838-3855: attributeQuery ranges / short names / enums, setAttr of every aiStandardSurface group, range errors,
+  shading-group assignment (object / faces), networks (aiImage / aiNormalMap / aiNoise / aiColorCorrect / aiRange /
+  aiBump2d / aiRampRgb), aiMixShader, aiLayerShader, ramps, ai* attributes on Maya shaders / meshes / curves /
+  cameras, displacement, a Maya file texture on an Arnold shader, rename / delete, duplicate -upstreamNodes.
+- 3860-3868: Arnold lights (mtoa.utils.createLocator / createMeshLight, shadingNode -asLight), light values, ai*
+  attributes on Maya lights, light filters. 3870-3879: createOptions, render options, AOVs (mtoa.aovs), drivers,
+  flush caches, atmosphere / imagers, light-group and Cryptomatte AOVs, operators, keys (todo).
+- 3890-3892: Maya ASCII import / re-export of Arnold networks, lights and render settings.
+- `mtoa.core` / `mtoa.utils` / `mtoa.aovs` are injected on the Blender side from the kit's `command_line/mtoa_api.py`.
+- Pixels are not compared: the kit renders Arnold shaders / lights / settings with Cycles through documented
+  equivalents (`kit/src/allset/operators/arnold_build.py`).
+- 3870 `accepted_skip` out_renderer: headless mayapy keeps mayaSoftware (accepted difference, as before).

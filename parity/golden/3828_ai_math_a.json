@@ -1,0 +1,2016 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiMax1"
+ ],
+ "selection_objects": [
+  "aiMax1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3828_ai_math_a",
+ "description": "Arnold aiAbs, aiAdd, aiAtan, aiCompare, aiCompareString, aiComplement, aiCross, aiDivide, aiDot, aiExp, aiFraction, aiIsFinite, aiLength, aiLog, aiMax: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiAbs": {
+   "name": "aiAbs1",
+   "type": "aiAbs",
+   "inherited": [
+    "THdependNode",
+    "aiAbs"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/abs:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiAbs1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiAbs1"
+   ]
+  },
+  "out_aiAdd": {
+   "name": "aiAdd1",
+   "type": "aiAdd",
+   "inherited": [
+    "THdependNode",
+    "aiAdd"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/add:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input1",
+    "input1R",
+    "input1G",
+    "input1B",
+    "input2",
+    "input2R",
+    "input2G",
+    "input2B"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input1R": [
+     "float",
+     0.0
+    ],
+    "input1G": [
+     "float",
+     0.0
+    ],
+    "input1B": [
+     "float",
+     0.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input2R": [
+     "float",
+     0.0
+    ],
+    "input2G": [
+     "float",
+     0.0
+    ],
+    "input2B": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiAdd1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiAdd1"
+   ]
+  },
+  "out_aiAtan": {
+   "name": "aiAtan1",
+   "type": "aiAtan",
+   "inherited": [
+    "THdependNode",
+    "aiAtan"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/atan:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "y",
+    "yR",
+    "yG",
+    "yB",
+    "x",
+    "xR",
+    "xG",
+    "xB",
+    "units"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "y": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "yR": [
+     "float",
+     0.0
+    ],
+    "yG": [
+     "float",
+     0.0
+    ],
+    "yB": [
+     "float",
+     0.0
+    ],
+    "x": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "xR": [
+     "float",
+     0.0
+    ],
+    "xG": [
+     "float",
+     0.0
+    ],
+    "xB": [
+     "float",
+     0.0
+    ],
+    "units": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiAtan1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiAtan1"
+   ]
+  },
+  "out_aiCompare": {
+   "name": "aiCompare1",
+   "type": "aiCompare",
+   "inherited": [
+    "THdependNode",
+    "aiCompare"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "test",
+    "input1",
+    "input2"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "bool",
+     false
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "test": [
+     "enum",
+     0
+    ],
+    "input1": [
+     "float",
+     0.0
+    ],
+    "input2": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiCompare1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiCompare1"
+   ]
+  },
+  "out_aiCompareString": {
+   "name": "aiCompareString1",
+   "type": "aiCompareString",
+   "inherited": [
+    "THdependNode",
+    "aiCompareString"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "test",
+    "input1",
+    "input2"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "bool",
+     false
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "test": [
+     "enum",
+     0
+    ],
+    "input1": [
+     "string",
+     ""
+    ],
+    "input2": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiCompareString1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiCompareString1"
+   ]
+  },
+  "out_aiComplement": {
+   "name": "aiComplement1",
+   "type": "aiComplement",
+   "inherited": [
+    "THdependNode",
+    "aiComplement"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     1.0
+    ],
+    "inputG": [
+     "float",
+     1.0
+    ],
+    "inputB": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiComplement1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiComplement1"
+   ]
+  },
+  "out_aiCross": {
+   "name": "aiCross1",
+   "type": "aiCross",
+   "inherited": [
+    "THdependNode",
+    "aiCross"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/cross:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input1",
+    "input1X",
+    "input1Y",
+    "input1Z",
+    "input2",
+    "input2X",
+    "input2Y",
+    "input2Z"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input1X": [
+     "float",
+     1.0
+    ],
+    "input1Y": [
+     "float",
+     1.0
+    ],
+    "input1Z": [
+     "float",
+     1.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input2X": [
+     "float",
+     1.0
+    ],
+    "input2Y": [
+     "float",
+     1.0
+    ],
+    "input2Z": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiCross1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiCross1"
+   ]
+  },
+  "out_aiDivide": {
+   "name": "aiDivide1",
+   "type": "aiDivide",
+   "inherited": [
+    "THdependNode",
+    "aiDivide"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/divide:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input1",
+    "input1R",
+    "input1G",
+    "input1B",
+    "input2",
+    "input2R",
+    "input2G",
+    "input2B"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input1R": [
+     "float",
+     1.0
+    ],
+    "input1G": [
+     "float",
+     1.0
+    ],
+    "input1B": [
+     "float",
+     1.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input2R": [
+     "float",
+     1.0
+    ],
+    "input2G": [
+     "float",
+     1.0
+    ],
+    "input2B": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiDivide1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiDivide1"
+   ]
+  },
+  "out_aiDot": {
+   "name": "aiDot1",
+   "type": "aiDot",
+   "inherited": [
+    "THdependNode",
+    "aiDot"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/dot:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input1",
+    "input1X",
+    "input1Y",
+    "input1Z",
+    "input2",
+    "input2X",
+    "input2Y",
+    "input2Z"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input1X": [
+     "float",
+     1.0
+    ],
+    "input1Y": [
+     "float",
+     1.0
+    ],
+    "input1Z": [
+     "float",
+     1.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "input2X": [
+     "float",
+     1.0
+    ],
+    "input2Y": [
+     "float",
+     1.0
+    ],
+    "input2Z": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiDot1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiDot1"
+   ]
+  },
+  "out_aiExp": {
+   "name": "aiExp1",
+   "type": "aiExp",
+   "inherited": [
+    "THdependNode",
+    "aiExp"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/exp:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiExp1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiExp1"
+   ]
+  },
+  "out_aiFraction": {
+   "name": "aiFraction1",
+   "type": "aiFraction",
+   "inherited": [
+    "THdependNode",
+    "aiFraction"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/fraction:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiFraction1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiFraction1"
+   ]
+  },
+  "out_aiIsFinite": {
+   "name": "aiIsFinite1",
+   "type": "aiIsFinite",
+   "inherited": [
+    "THdependNode",
+    "aiIsFinite"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "bool",
+     false
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiIsFinite1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiIsFinite1"
+   ]
+  },
+  "out_aiLength": {
+   "name": "aiLength1",
+   "type": "aiLength",
+   "inherited": [
+    "THdependNode",
+    "aiLength"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/length:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputX",
+    "inputY",
+    "inputZ",
+    "mode"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputX": [
+     "float",
+     0.0
+    ],
+    "inputY": [
+     "float",
+     0.0
+    ],
+    "inputZ": [
+     "float",
+     0.0
+    ],
+    "mode": [
+     "enum",
+     1
+    ]
+   },
+   "connections": [
+    "aiLength1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiLength1"
+   ]
+  },
+  "out_aiLog": {
+   "name": "aiLog1",
+   "type": "aiLog",
+   "inherited": [
+    "THdependNode",
+    "aiLog"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/log:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputR",
+    "inputG",
+    "inputB",
+    "base",
+    "baseR",
+    "baseG",
+    "baseB"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputR": [
+     "float",
+     0.0
+    ],
+    "inputG": [
+     "float",
+     0.0
+    ],
+    "inputB": [
+     "float",
+     0.0
+    ],
+    "base": [
+     "float3",
+     [
+      [
+       2.7182817459106445,
+       2.7182817459106445,
+       2.7182817459106445
+      ]
+     ]
+    ],
+    "baseR": [
+     "float",
+     2.7182817459106445
+    ],
+    "baseG": [
+     "float",
+     2.7182817459106445
+    ],
+    "baseB": [
+     "float",
+     2.7182817459106445
+    ]
+   },
+   "connections": [
+    "aiLog1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiLog1"
+   ]
+  },
+  "out_aiMax": {
+   "name": "aiMax1",
+   "type": "aiMax",
+   "inherited": [
+    "THdependNode",
+    "aiMax"
+   ],
+   "classification": [
+    "drawdb/shader/utility/math/arnold/max:rendernode/arnold/utility/math:swatch/ArnoldRenderSwatch:utility/math"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input1",
+    "input1R",
+    "input1G",
+    "input1B",
+    "input2",
+    "input2R",
+    "input2G",
+    "input2B"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input1R": [
+     "float",
+     0.0
+    ],
+    "input1G": [
+     "float",
+     0.0
+    ],
+    "input1B": [
+     "float",
+     0.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input2R": [
+     "float",
+     0.0
+    ],
+    "input2G": [
+     "float",
+     0.0
+    ],
+    "input2B": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiMax1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiMax1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

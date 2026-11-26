@@ -1,0 +1,515 @@
+{
+ "maya": "2027",
+ "mtoa": "5.6.4",
+ "menu": "Arnold",
+ "items": [
+  {
+   "path": "Arnold/Render",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldRender",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Open Arnold RenderView",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldMtoARenderView",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Open RenderView Logs",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldMtoALogWindow",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Scene Export/Export All to .ASS..",
+   "section": "",
+   "option_box": true,
+   "checkbox": false,
+   "command": "cmdArnoldExportAllStandIn",
+   "source_type": "mel",
+   "box_command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.doExportOptionsStandIn(selected=False)"
+  },
+  {
+   "path": "Arnold/Scene Export/Export All to Alembic ..",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldAlembicExportAll",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Scene Export/Export All to USD ..",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldUsdExportAll",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Scene Export/Export Selection to .ASS..",
+   "section": "",
+   "option_box": true,
+   "checkbox": false,
+   "command": "cmdArnoldExportSelectedStandIn",
+   "source_type": "mel",
+   "box_command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.doExportOptionsStandIn(selected=True)"
+  },
+  {
+   "path": "Arnold/Scene Export/Export Selection to Alembic ..",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldAlembicExportSelection",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Scene Export/Export Selection to USD ..",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldUsdExportSelection",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Area Light",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldAreaLights",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Skydome Light",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdSkydomeLight",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Mesh Light",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldMeshLight",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Photometric Light",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdPhotometricLights",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Light Portal",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdLightPortal",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Lights/Physical Sky",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdPhysicalSky",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Shaders/Export Selected Shaders",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldExportShaders",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Shaders/Import Arnold Shaders",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldImportShaders",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Shaders/Reload Shaders",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldReloadShaders",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertDeprecated()",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertOpenPBR(False)",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertOpenPBR(True)",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Operators/Export Operator Graph",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldExportOperators",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/Import Operator Graph",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldImportOperators",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiSetParameter",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiSetParameter",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiMaterialx",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiMaterialx",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiSwitchOperator",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiSwitchOperator",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiCollection",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiCollection",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiSetTransform",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiSetTransform",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiDisable",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiDisable",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiMerge",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiMerge",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiIncludeGraph",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiIncludeGraph",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiStringReplace",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiStringReplace",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Operators/aiLookSwitch",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdaiLookSwitch",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/StandIn",
+   "section": "",
+   "option_box": true,
+   "checkbox": false,
+   "command": "cmdArnoldCreateStandIn",
+   "source_type": "mel",
+   "box_command": "cmdArnoldCreateStandInFile"
+  },
+  {
+   "path": "Arnold/Curve Collector",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdCurveCollector",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Volume",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldVolume",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Gaussian Splat",
+   "section": "",
+   "option_box": true,
+   "checkbox": false,
+   "command": "cmdArnoldGaussianSplat",
+   "source_type": "mel",
+   "box_command": "cmdArnoldGaussianSplatFile"
+  },
+  {
+   "path": "Arnold/Flush Caches/Textures",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldFlushTexture",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Flush Caches/Selected Textures",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldFlushSelectedTextures",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Flush Caches/Skydome Lights",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldFlushBackground",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Flush Caches/Quad Lights",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldFlushQuads",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Flush Caches/All",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldFlushAll",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Arnold Denoiser (noice)",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldDenoise",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Bake Selected Geometry",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldBakeGeo",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Render Selection To Texture",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldRenderToTexture",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/TX Manager",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldTxManager",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Update TX Files",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldUpdateTx",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Generate VDB LODs...",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldVolumeMakeLODs",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Utilities/Light Editor",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldLightManager()",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Utilities/Export Selection to MaterialX",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "cmdArnoldExportSelectedToMaterialx",
+   "source_type": "mel"
+  },
+  {
+   "path": "Arnold/Licensing/License Manager",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Licensing/Licensing Help",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Licensing/Purchase Subscription",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/User Guide",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Tutorials",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Arnold Community",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Arnold for Maya Forum",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Learning Scenes",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Arnold Renderer Website",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Support Blog",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Developer Guide",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/Help/Release Notes",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  },
+  {
+   "path": "Arnold/About",
+   "section": "",
+   "option_box": false,
+   "checkbox": false,
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "source_type": "python"
+  }
+ ]
+}

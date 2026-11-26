@@ -1,0 +1,1054 @@
+[
+{
+"path": "Create/Curve Tools/CV Curve Tool",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/EP Curve Tool",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/Bezier Curve Tool",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/Three Point Circular Arc",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/Two Point Circular Arc",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "option"
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "option"
+},
+{
+"path": "Mesh/Smooth Proxy/Crease Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Append to Polygon",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Connect",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Crease Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Create Polygon",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Insert Edge Loop",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Make Hole",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Multi-Cut",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Paint Reduce Weights",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Slide Edge",
+"kind": "option"
+},
+{
+"path": "Mesh Tools/Target Weld",
+"kind": "option"
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "option"
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "option"
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "option"
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "option"
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "option"
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "option"
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "option"
+},
+{
+"path": "Deform/Wire",
+"kind": "option"
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "option"
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "option"
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "option"
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Density Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Place Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Length Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Cut Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Width Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Comb Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Grab Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Twist Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Smooth Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Noise Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Clump Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Part Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Freeze Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Select Brush",
+"kind": "option"
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "option"
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "option"
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "option"
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "option"
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bounce",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Collide Strength",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Field Magnitude",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Friction",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stickiness",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Thickness",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Tangential Drag",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Compression",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Damp",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Deformability",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Drag",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Input Attract",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Lift",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Mass",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rest Length Scale",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Restitution Angle",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rigidity",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stretch",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Texture Properties/Wrinkle",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "option"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "option"
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Strength",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Glue Strength",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Weight",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Strength",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Glue Strength",
+"kind": "option"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Weight",
+"kind": "option"
+},
+{
+"path": "nCache/Append to Cache",
+"kind": "option"
+},
+{
+"path": "nCache/Replace Cache Frame",
+"kind": "option"
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "option"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/lambert1",
+"kind": "option"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/openPBR_shader1",
+"kind": "option"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/standardSurface1",
+"kind": "option"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/particleCloud1",
+"kind": "option"
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "option"
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "option"
+},
+{
+"path": "Skeleton/Create Joints",
+"kind": "option"
+},
+{
+"path": "Skeleton/Create IK Handle",
+"kind": "option"
+},
+{
+"path": "Skeleton/Create IK Spline Handle",
+"kind": "option"
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "option"
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "option"
+},
+{
+"path": "Skin/Move Skinned Joints",
+"kind": "option"
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "option"
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "item"
+},
+{
+"path": "Create/Measure Tools/Parameter Tool",
+"kind": "item"
+},
+{
+"path": "Create/Measure Tools/Arc Length Tool",
+"kind": "item"
+},
+{
+"path": "Select/Shortest Edge Path Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Type Manipulator",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Move/Rotate/Scale Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Show Manipulator Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Align Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "item"
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "item"
+},
+{
+"path": "Windows/Modeling Editors/Paint Effects",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Pinch Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "item"
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "item"
+},
+{
+"path": "Curves/Add Points Tool",
+"kind": "item"
+},
+{
+"path": "Curves/Edit Curve Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Birail/Birail 3+ Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Surface Fillet/Fillet Blend Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Booleans/Union Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Booleans/Difference Tool",
+"kind": "item"
+},
+{
+"path": "Surfaces/Booleans/Intersection Tool",
+"kind": "item"
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "item"
+},
+{
+"path": "Deform/Edit Membership Tool",
+"kind": "item"
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "item"
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "item"
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "item"
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "item"
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "item"
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "item"
+},
+{
+"path": "Visualize/Blue Pencil",
+"kind": "item"
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "item"
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "item"
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "item"
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "item"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "item"
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "item"
+},
+{
+"path": "nHair/Scale Hair Tool",
+"kind": "item"
+},
+{
+"path": "nConstraint/nConstraint Membership Tool",
+"kind": "item"
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "item"
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "item"
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "item"
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "item"
+}
+]

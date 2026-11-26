@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4207_ctx_pencil_curve",
+ "description": "Tool context: Pencil Curve Tool settings through curveSketchCtx on Maya's context \"pencilContext\".\n\nThe context Create/Curve Tools/Pencil Curve Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then degree set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Create/Curve Tools/Pencil Curve Tool"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:35",
+ "outputs": {
+  "out_default": {
+   "degree": 3
+  },
+  "out_edited": {
+   "degree": 1
+  },
+  "out_restored": {
+   "degree": 3
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

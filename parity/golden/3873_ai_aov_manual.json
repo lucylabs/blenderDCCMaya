@@ -1,0 +1,52 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiWriteColor1"
+ ],
+ "selection_objects": [
+  "aiWriteColor1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3873_ai_aov_manual",
+ "description": "An AOV made by script: createNode aiAOV -n aiAOV_emission, name / type / enabled, outputs[0].driver / filter and aovList connections by hand, light-group and denoise flags, custom shader AOV via aiWriteColor.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_conns": [
+   "aiAOV_emission.outputs[0].driver",
+   "defaultArnoldDriver.message",
+   "aiAOV_emission.outputs[0].filter",
+   "defaultArnoldFilter.message",
+   "aiAOV_emission.message",
+   "defaultArnoldRenderOptions.aovList[0]"
+  ],
+  "out_values": {
+   "name": "emission",
+   "type": 5,
+   "enabled": true,
+   "lightGroups": true,
+   "denoise": true,
+   "globalAov": true,
+   "lightPathExpression": ""
+  },
+  "out_write": [
+   "my_color",
+   true
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

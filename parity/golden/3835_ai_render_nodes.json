@@ -1,0 +1,1507 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiOptions1"
+ ],
+ "selection_objects": [
+  "aiOptions1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3835_ai_render_nodes",
+ "description": "Arnold aiAOV, aiAOVDriver, aiAOVFilter, aiLookSwitch, aiOptions: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiAOV": {
+   "name": "aiAOV1",
+   "type": "aiAOV",
+   "inherited": [
+    "THdependNode",
+    "aiAOV"
+   ],
+   "classification": [
+    ""
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "enabled",
+    "name",
+    "type",
+    "defaultValue",
+    "prefix",
+    "layerName",
+    "outputs",
+    "outputs.driver",
+    "outputs.filter",
+    "outputs.compression",
+    "lightPathExpression",
+    "lightGroups",
+    "globalAov",
+    "lightGroupsList",
+    "camera",
+    "denoise"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "enabled": [
+     "bool",
+     true
+    ],
+    "name": [
+     "string",
+     ""
+    ],
+    "type": [
+     "enum",
+     6
+    ],
+    "defaultValue": "error",
+    "prefix": [
+     "string",
+     ""
+    ],
+    "layerName": [
+     "string",
+     ""
+    ],
+    "outputs": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "lightPathExpression": [
+     "string",
+     ""
+    ],
+    "lightGroups": [
+     "bool",
+     false
+    ],
+    "globalAov": [
+     "bool",
+     true
+    ],
+    "lightGroupsList": [
+     "string",
+     ""
+    ],
+    "camera": [
+     "string",
+     ""
+    ],
+    "denoise": [
+     "bool",
+     false
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiAOV1"
+   ]
+  },
+  "out_aiAOVDriver": {
+   "name": "aiAOVDriver1",
+   "type": "aiAOVDriver",
+   "inherited": [
+    "THdependNode",
+    "aiAOVDriver"
+   ],
+   "classification": [
+    ""
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "mergeAOVs",
+    "aiTranslator",
+    "prefix",
+    "outputMode",
+    "colorManagement",
+    "aiUserOptions",
+    "exrCompression",
+    "halfPrecision",
+    "exrTiled",
+    "multipart",
+    "preserveLayerName",
+    "autocrop",
+    "append",
+    "customAttributes",
+    "deepexrTiled",
+    "subpixelMerge",
+    "useRGBOpacity",
+    "alphaTolerance",
+    "depthTolerance",
+    "alphaHalfPrecision",
+    "depthHalfPrecision",
+    "layerTolerance",
+    "layerEnableFiltering",
+    "layerHalfPrecision",
+    "tiffCompression",
+    "tiffFormat",
+    "tiffTiled",
+    "outputPadded",
+    "dither",
+    "unpremultAlpha",
+    "skipAlpha",
+    "pngFormat",
+    "pngUnpremultAlpha",
+    "pngSkipAlpha",
+    "quality"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "mergeAOVs": [
+     "bool",
+     false
+    ],
+    "aiTranslator": [
+     "string",
+     ""
+    ],
+    "prefix": [
+     "string",
+     ""
+    ],
+    "outputMode": [
+     "enum",
+     2
+    ],
+    "colorManagement": [
+     "enum",
+     2
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "exrCompression": [
+     "enum",
+     3
+    ],
+    "halfPrecision": [
+     "bool",
+     false
+    ],
+    "exrTiled": [
+     "bool",
+     true
+    ],
+    "multipart": [
+     "bool",
+     false
+    ],
+    "preserveLayerName": [
+     "bool",
+     false
+    ],
+    "autocrop": [
+     "bool",
+     false
+    ],
+    "append": [
+     "bool",
+     false
+    ],
+    "customAttributes": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "deepexrTiled": [
+     "bool",
+     false
+    ],
+    "subpixelMerge": [
+     "bool",
+     true
+    ],
+    "useRGBOpacity": [
+     "bool",
+     false
+    ],
+    "alphaTolerance": [
+     "float",
+     0.009999999776482582
+    ],
+    "depthTolerance": [
+     "float",
+     0.009999999776482582
+    ],
+    "alphaHalfPrecision": [
+     "bool",
+     false
+    ],
+    "depthHalfPrecision": [
+     "bool",
+     false
+    ],
+    "layerTolerance": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerEnableFiltering": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "layerHalfPrecision": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "tiffCompression": [
+     "enum",
+     1
+    ],
+    "tiffFormat": [
+     "enum",
+     0
+    ],
+    "tiffTiled": [
+     "bool",
+     false
+    ],
+    "outputPadded": [
+     "bool",
+     false
+    ],
+    "dither": [
+     "bool",
+     true
+    ],
+    "unpremultAlpha": [
+     "bool",
+     false
+    ],
+    "skipAlpha": [
+     "bool",
+     false
+    ],
+    "pngFormat": [
+     "enum",
+     0
+    ],
+    "pngUnpremultAlpha": [
+     "bool",
+     false
+    ],
+    "pngSkipAlpha": [
+     "bool",
+     true
+    ],
+    "quality": [
+     "long",
+     100
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiAOVDriver1"
+   ]
+  },
+  "out_aiAOVFilter": {
+   "name": "aiAOVFilter1",
+   "type": "aiAOVFilter",
+   "inherited": [
+    "THdependNode",
+    "aiAOVFilter"
+   ],
+   "classification": [
+    ""
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "aiTranslator",
+    "aiUserOptions",
+    "width",
+    "aiWidth",
+    "aiFilterWeights",
+    "minimum",
+    "maximum",
+    "domain",
+    "scalarMode",
+    "filterWeights"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "aiTranslator": [
+     "string",
+     ""
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "width": [
+     "float",
+     2.0
+    ],
+    "aiWidth": [
+     "float",
+     2.0
+    ],
+    "aiFilterWeights": [
+     "enum",
+     1
+    ],
+    "minimum": [
+     "float",
+     0.0
+    ],
+    "maximum": [
+     "float",
+     1.0
+    ],
+    "domain": [
+     "enum",
+     0
+    ],
+    "scalarMode": [
+     "bool",
+     false
+    ],
+    "filterWeights": [
+     "enum",
+     1
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiAOVFilter1"
+   ]
+  },
+  "out_aiLookSwitch": {
+   "name": "aiLookSwitch1",
+   "type": "aiLookSwitch",
+   "inherited": [
+    "THdependNode",
+    "aiLookSwitch"
+   ],
+   "classification": [
+    ""
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "enable",
+    "index",
+    "looks",
+    "looks.variantName",
+    "looks.inputs",
+    "out"
+   ],
+   "keyable": [
+    "looks.inputs"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "enable": [
+     "bool",
+     true
+    ],
+    "index": [
+     "long",
+     0
+    ],
+    "looks": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "out": "error"
+   },
+   "connections": null,
+   "selection": [
+    "aiLookSwitch1"
+   ]
+  },
+  "out_aiOptions": {
+   "name": "aiOptions1",
+   "type": "aiOptions",
+   "inherited": [
+    "THdependNode",
+    "aiOptions"
+   ],
+   "classification": [
+    ""
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "renderGlobals",
+    "imageFormat",
+    "aovList",
+    "aovMode",
+    "denoiseBeauty",
+    "outputVarianceAOVs",
+    "renderType",
+    "outputAssBoundingBox",
+    "preserve_scene_data",
+    "progressive_rendering",
+    "progressive_initial_level",
+    "threads_autodetect",
+    "threads",
+    "bucketScanning",
+    "bucketSize",
+    "clear_before_render",
+    "force_scene_update_before_IPR_refresh",
+    "force_texture_cache_flush_after_render",
+    "abortOnError",
+    "errorColorBadTexture",
+    "errorColorBadTextureR",
+    "errorColorBadTextureG",
+    "errorColorBadTextureB",
+    "errorColorBadPixel",
+    "errorColorBadPixelR",
+    "errorColorBadPixelG",
+    "errorColorBadPixelB",
+    "abortOnLicenseFail",
+    "skipLicenseCheck",
+    "plugins_path",
+    "AASamples",
+    "GIDiffuseSamples",
+    "GISpecularSamples",
+    "GITransmissionSamples",
+    "GISssSamples",
+    "GIVolumeSamples",
+    "enableAdaptiveSampling",
+    "AASamplesMax",
+    "AAAdaptiveThreshold",
+    "enableProgressiveRender",
+    "max_render_seconds",
+    "maxRenderTimeUnit",
+    "regionMinX",
+    "regionMaxX",
+    "regionMinY",
+    "regionMaxY",
+    "use_sample_clamp",
+    "use_sample_clamp_AOVs",
+    "AASampleClamp",
+    "indirectSampleClamp",
+    "lock_sampling_noise",
+    "indirectSpecularBlur",
+    "dielectricPriorities",
+    "stochasticVolumeInterpolation",
+    "AA_seed",
+    "filterType",
+    "GIDiffuseDepth",
+    "GISpecularDepth",
+    "GITransmissionDepth",
+    "GIVolumeDepth",
+    "GITotalDepth",
+    "autoTransparencyDepth",
+    "nitsPerUnit",
+    "lightLinking",
+    "shadowLinking",
+    "globalLightSamplesEnabled",
+    "lightSamples",
+    "lightSamplesIndirect",
+    "lowLightThreshold",
+    "proceduralInstancingOptimization",
+    "motion_blur_enable",
+    "mb_lights_enable",
+    "mb_camera_enable",
+    "mb_objects_enable",
+    "mb_object_deform_enable",
+    "mb_shader_enable",
+    "motion_steps",
+    "range_type",
+    "motion_frames",
+    "motion_start",
+    "motion_end",
+    "maxSubdivisions",
+    "subdivFrustumCulling",
+    "subdivFrustumPadding",
+    "subdivDicingCamera",
+    "textureAutotile",
+    "textureMaxMemoryMB",
+    "textureMaxOpenFiles",
+    "textureAcceptUntiled",
+    "textureAcceptUnmipped",
+    "textureConservativeLookups",
+    "textureAutoTxPath",
+    "autotile",
+    "use_existing_tiled_textures",
+    "autotx",
+    "renderDevice",
+    "render_device_fallback",
+    "manual_gpu_devices",
+    "render_devices",
+    "gpu_max_texture_resolution",
+    "gpuDefaultNames",
+    "gpuDefaultMinMemoryMB",
+    "ignoreTextures",
+    "ignoreShaders",
+    "ignoreAtmosphere",
+    "ignoreLights",
+    "ignoreShadows",
+    "ignoreSubdivision",
+    "ignoreDisplacement",
+    "ignoreBump",
+    "ignoreSmoothing",
+    "ignoreMotionBlur",
+    "ignoreMotion",
+    "ignoreMotionTransform",
+    "ignoreMotionDeform",
+    "ignoreSss",
+    "ignoreDof",
+    "ignoreOperators",
+    "ignoreImagers",
+    "imagerOverheadTargetPercent",
+    "ignore_list",
+    "output_ass_filename",
+    "output_ass_compressed",
+    "output_ass_mask",
+    "log_to_file",
+    "log_to_console",
+    "log_filename",
+    "log_max_warnings",
+    "log_verbosity",
+    "stats_enable",
+    "stats_file",
+    "stats_mode",
+    "report_enable",
+    "report_file",
+    "profile_enable",
+    "profile_file",
+    "mtoa_translation_info",
+    "background",
+    "atmosphere",
+    "operator",
+    "imagers",
+    "displayAOV",
+    "binaryAss",
+    "referenceTime",
+    "enable_swatch_render",
+    "asset_searchpath",
+    "procedural_searchpath",
+    "plugin_searchpath",
+    "texture_searchpath",
+    "driver",
+    "filter",
+    "aiUserOptions",
+    "drivers",
+    "expandProcedurals",
+    "kickRenderFlags",
+    "absoluteAssetPaths",
+    "absoluteTexturePaths",
+    "absoluteProceduralPaths",
+    "forceTranslateShadingEngines",
+    "exportAllShadingGroups",
+    "exportFullPaths",
+    "exportSeparator",
+    "exportNamespace",
+    "exportDagName",
+    "exportPrefix",
+    "exportRelativeOutputPaths",
+    "exportShadingEngine",
+    "version",
+    "standinDrawOverride",
+    "PostTranslation",
+    "IPRRefinementStarted",
+    "IPRRefinementFinished",
+    "IPRStepStarted",
+    "IPRStepFinished",
+    "outputOverscan",
+    "offsetOrigin",
+    "origin",
+    "aovShaders",
+    "GI_glossy_samples",
+    "GI_refraction_samples",
+    "textureDiffuseBlur",
+    "textureSpecularBlur",
+    "exportMayaUsd",
+    "avpRegionLeft",
+    "avpRegionRight",
+    "avpRegionBottom",
+    "avpRegionTop"
+   ],
+   "keyable": [
+    "subdivDicingCamera"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "renderGlobals": [
+     "string",
+     "defaultRenderGlobals"
+    ],
+    "imageFormat": [
+     "string",
+     null
+    ],
+    "aovList": "error",
+    "aovMode": [
+     "enum",
+     1
+    ],
+    "denoiseBeauty": [
+     "bool",
+     false
+    ],
+    "outputVarianceAOVs": [
+     "bool",
+     false
+    ],
+    "renderType": [
+     "enum",
+     0
+    ],
+    "outputAssBoundingBox": [
+     "bool",
+     false
+    ],
+    "preserve_scene_data": [
+     "bool",
+     true
+    ],
+    "progressive_rendering": [
+     "bool",
+     true
+    ],
+    "progressive_initial_level": [
+     "long",
+     -3
+    ],
+    "threads_autodetect": [
+     "bool",
+     true
+    ],
+    "threads": [
+     "long",
+     1
+    ],
+    "bucketScanning": [
+     "enum",
+     3
+    ],
+    "bucketSize": [
+     "long",
+     64
+    ],
+    "clear_before_render": [
+     "bool",
+     true
+    ],
+    "force_scene_update_before_IPR_refresh": [
+     "bool",
+     false
+    ],
+    "force_texture_cache_flush_after_render": [
+     "bool",
+     false
+    ],
+    "abortOnError": [
+     "bool",
+     true
+    ],
+    "errorColorBadTexture": [
+     "float3",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "errorColorBadTextureR": [
+     "float",
+     1.0
+    ],
+    "errorColorBadTextureG": [
+     "float",
+     0.0
+    ],
+    "errorColorBadTextureB": [
+     "float",
+     0.0
+    ],
+    "errorColorBadPixel": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    ],
+    "errorColorBadPixelR": [
+     "float",
+     0.0
+    ],
+    "errorColorBadPixelG": [
+     "float",
+     0.0
+    ],
+    "errorColorBadPixelB": [
+     "float",
+     1.0
+    ],
+    "abortOnLicenseFail": [
+     "bool",
+     true
+    ],
+    "skipLicenseCheck": [
+     "bool",
+     false
+    ],
+    "plugins_path": [
+     "string",
+     "$ARNOLD_PLUGIN_PATH"
+    ],
+    "AASamples": [
+     "long",
+     3
+    ],
+    "GIDiffuseSamples": [
+     "long",
+     2
+    ],
+    "GISpecularSamples": [
+     "long",
+     2
+    ],
+    "GITransmissionSamples": [
+     "long",
+     2
+    ],
+    "GISssSamples": [
+     "long",
+     2
+    ],
+    "GIVolumeSamples": [
+     "long",
+     2
+    ],
+    "enableAdaptiveSampling": [
+     "bool",
+     false
+    ],
+    "AASamplesMax": [
+     "long",
+     20
+    ],
+    "AAAdaptiveThreshold": [
+     "float",
+     0.014999999664723873
+    ],
+    "enableProgressiveRender": [
+     "bool",
+     false
+    ],
+    "max_render_seconds": [
+     "long",
+     0
+    ],
+    "maxRenderTimeUnit": [
+     "enum",
+     1
+    ],
+    "regionMinX": [
+     "long",
+     -2147483648
+    ],
+    "regionMaxX": [
+     "long",
+     -2147483648
+    ],
+    "regionMinY": [
+     "long",
+     -2147483648
+    ],
+    "regionMaxY": [
+     "long",
+     -2147483648
+    ],
+    "use_sample_clamp": [
+     "bool",
+     false
+    ],
+    "use_sample_clamp_AOVs": [
+     "bool",
+     false
+    ],
+    "AASampleClamp": [
+     "float",
+     10.0
+    ],
+    "indirectSampleClamp": [
+     "float",
+     10.0
+    ],
+    "lock_sampling_noise": [
+     "bool",
+     false
+    ],
+    "indirectSpecularBlur": [
+     "float",
+     1.0
+    ],
+    "dielectricPriorities": [
+     "bool",
+     true
+    ],
+    "stochasticVolumeInterpolation": [
+     "bool",
+     true
+    ],
+    "AA_seed": [
+     "time",
+     0.0
+    ],
+    "filterType": [
+     "string",
+     null
+    ],
+    "GIDiffuseDepth": [
+     "long",
+     1
+    ],
+    "GISpecularDepth": [
+     "long",
+     1
+    ],
+    "GITransmissionDepth": [
+     "long",
+     8
+    ],
+    "GIVolumeDepth": [
+     "long",
+     0
+    ],
+    "GITotalDepth": [
+     "long",
+     10
+    ],
+    "autoTransparencyDepth": [
+     "long",
+     10
+    ],
+    "nitsPerUnit": [
+     "float",
+     1000.0
+    ],
+    "lightLinking": [
+     "enum",
+     1
+    ],
+    "shadowLinking": [
+     "enum",
+     1
+    ],
+    "globalLightSamplesEnabled": [
+     "bool",
+     false
+    ],
+    "lightSamples": [
+     "long",
+     4
+    ],
+    "lightSamplesIndirect": [
+     "long",
+     1
+    ],
+    "lowLightThreshold": [
+     "float",
+     0.0010000000474974513
+    ],
+    "proceduralInstancingOptimization": [
+     "enum",
+     1
+    ],
+    "motion_blur_enable": [
+     "bool",
+     false
+    ],
+    "mb_lights_enable": [
+     "bool",
+     true
+    ],
+    "mb_camera_enable": [
+     "bool",
+     true
+    ],
+    "mb_objects_enable": [
+     "bool",
+     true
+    ],
+    "mb_object_deform_enable": [
+     "bool",
+     true
+    ],
+    "mb_shader_enable": [
+     "bool",
+     false
+    ],
+    "motion_steps": [
+     "long",
+     2
+    ],
+    "range_type": [
+     "enum",
+     1
+    ],
+    "motion_frames": [
+     "float",
+     0.5
+    ],
+    "motion_start": [
+     "float",
+     -0.25
+    ],
+    "motion_end": [
+     "float",
+     0.25
+    ],
+    "maxSubdivisions": [
+     "byte",
+     255
+    ],
+    "subdivFrustumCulling": [
+     "bool",
+     false
+    ],
+    "subdivFrustumPadding": [
+     "float",
+     0.0
+    ],
+    "subdivDicingCamera": "error",
+    "textureAutotile": [
+     "long",
+     0
+    ],
+    "textureMaxMemoryMB": [
+     "float",
+     4096.0
+    ],
+    "textureMaxOpenFiles": [
+     "long",
+     0
+    ],
+    "textureAcceptUntiled": [
+     "bool",
+     true
+    ],
+    "textureAcceptUnmipped": [
+     "bool",
+     true
+    ],
+    "textureConservativeLookups": [
+     "bool",
+     true
+    ],
+    "textureAutoTxPath": [
+     "string",
+     ""
+    ],
+    "autotile": [
+     "bool",
+     true
+    ],
+    "use_existing_tiled_textures": [
+     "bool",
+     true
+    ],
+    "autotx": [
+     "bool",
+     true
+    ],
+    "renderDevice": [
+     "enum",
+     0
+    ],
+    "render_device_fallback": [
+     "enum",
+     0
+    ],
+    "manual_gpu_devices": [
+     "bool",
+     false
+    ],
+    "render_devices": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "gpu_max_texture_resolution": [
+     "long",
+     0
+    ],
+    "gpuDefaultNames": [
+     "string",
+     "*"
+    ],
+    "gpuDefaultMinMemoryMB": [
+     "long",
+     512
+    ],
+    "ignoreTextures": [
+     "bool",
+     false
+    ],
+    "ignoreShaders": [
+     "bool",
+     false
+    ],
+    "ignoreAtmosphere": [
+     "bool",
+     false
+    ],
+    "ignoreLights": [
+     "bool",
+     false
+    ],
+    "ignoreShadows": [
+     "bool",
+     false
+    ],
+    "ignoreSubdivision": [
+     "bool",
+     false
+    ],
+    "ignoreDisplacement": [
+     "bool",
+     false
+    ],
+    "ignoreBump": [
+     "bool",
+     false
+    ],
+    "ignoreSmoothing": [
+     "bool",
+     false
+    ],
+    "ignoreMotionBlur": [
+     "bool",
+     false
+    ],
+    "ignoreMotion": [
+     "bool",
+     false
+    ],
+    "ignoreMotionTransform": [
+     "bool",
+     false
+    ],
+    "ignoreMotionDeform": [
+     "bool",
+     false
+    ],
+    "ignoreSss": [
+     "bool",
+     false
+    ],
+    "ignoreDof": [
+     "bool",
+     false
+    ],
+    "ignoreOperators": [
+     "bool",
+     false
+    ],
+    "ignoreImagers": [
+     "bool",
+     false
+    ],
+    "imagerOverheadTargetPercent": [
+     "float",
+     1.0
+    ],
+    "ignore_list": [
+     "string",
+     null
+    ],
+    "output_ass_filename": [
+     "string",
+     null
+    ],
+    "output_ass_compressed": [
+     "bool",
+     false
+    ],
+    "output_ass_mask": [
+     "long",
+     65535
+    ],
+    "log_to_file": [
+     "bool",
+     false
+    ],
+    "log_to_console": [
+     "bool",
+     true
+    ],
+    "log_filename": [
+     "string",
+     "$MTOA_LOG_PATH/arnold.<f>.log"
+    ],
+    "log_max_warnings": [
+     "long",
+     5
+    ],
+    "log_verbosity": [
+     "enum",
+     1
+    ],
+    "stats_enable": [
+     "bool",
+     false
+    ],
+    "stats_file": [
+     "string",
+     "$MTOA_LOG_PATH/arnold_stats.<f>.json"
+    ],
+    "stats_mode": [
+     "enum",
+     0
+    ],
+    "report_enable": [
+     "bool",
+     false
+    ],
+    "report_file": [
+     "string",
+     "$MTOA_LOG_PATH/arnold_stats.<f>.html"
+    ],
+    "profile_enable": [
+     "bool",
+     false
+    ],
+    "profile_file": [
+     "string",
+     "$MTOA_LOG_PATH/arnold_profile.<f>.json"
+    ],
+    "mtoa_translation_info": [
+     "bool",
+     false
+    ],
+    "background": "error",
+    "atmosphere": "error",
+    "operator": "error",
+    "imagers": "error",
+    "displayAOV": [
+     "string",
+     "beauty"
+    ],
+    "binaryAss": [
+     "bool",
+     true
+    ],
+    "referenceTime": [
+     "float",
+     0.0
+    ],
+    "enable_swatch_render": [
+     "bool",
+     true
+    ],
+    "asset_searchpath": [
+     "string",
+     ""
+    ],
+    "procedural_searchpath": [
+     "string",
+     ""
+    ],
+    "plugin_searchpath": [
+     "string",
+     ""
+    ],
+    "texture_searchpath": [
+     "string",
+     ""
+    ],
+    "driver": "error",
+    "filter": "error",
+    "aiUserOptions": [
+     "string",
+     null
+    ],
+    "drivers": "error",
+    "expandProcedurals": [
+     "bool",
+     false
+    ],
+    "kickRenderFlags": [
+     "string",
+     null
+    ],
+    "absoluteAssetPaths": [
+     "bool",
+     true
+    ],
+    "absoluteTexturePaths": [
+     "bool",
+     true
+    ],
+    "absoluteProceduralPaths": [
+     "bool",
+     true
+    ],
+    "forceTranslateShadingEngines": [
+     "bool",
+     false
+    ],
+    "exportAllShadingGroups": [
+     "bool",
+     false
+    ],
+    "exportFullPaths": [
+     "bool",
+     true
+    ],
+    "exportSeparator": [
+     "enum",
+     1
+    ],
+    "exportNamespace": [
+     "enum",
+     1
+    ],
+    "exportDagName": [
+     "enum",
+     0
+    ],
+    "exportPrefix": [
+     "string",
+     null
+    ],
+    "exportRelativeOutputPaths": [
+     "bool",
+     false
+    ],
+    "exportShadingEngine": [
+     "bool",
+     false
+    ],
+    "version": [
+     "string",
+     null
+    ],
+    "standinDrawOverride": [
+     "enum",
+     0
+    ],
+    "PostTranslation": [
+     "string",
+     null
+    ],
+    "IPRRefinementStarted": [
+     "string",
+     null
+    ],
+    "IPRRefinementFinished": [
+     "string",
+     null
+    ],
+    "IPRStepStarted": [
+     "string",
+     null
+    ],
+    "IPRStepFinished": [
+     "string",
+     null
+    ],
+    "outputOverscan": [
+     "string",
+     null
+    ],
+    "offsetOrigin": [
+     "bool",
+     false
+    ],
+    "origin": "error",
+    "aovShaders": "error",
+    "GI_glossy_samples": [
+     "long",
+     1
+    ],
+    "GI_refraction_samples": [
+     "long",
+     1
+    ],
+    "textureDiffuseBlur": [
+     "float",
+     0.0
+    ],
+    "textureSpecularBlur": [
+     "float",
+     0.0
+    ],
+    "exportMayaUsd": [
+     "bool",
+     false
+    ],
+    "avpRegionLeft": [
+     "long",
+     0
+    ],
+    "avpRegionRight": [
+     "long",
+     0
+    ],
+    "avpRegionBottom": [
+     "long",
+     0
+    ],
+    "avpRegionTop": [
+     "long",
+     0
+    ]
+   },
+   "connections": null,
+   "selection": [
+    "aiOptions1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

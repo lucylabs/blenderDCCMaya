@@ -1,0 +1,1553 @@
+[
+{
+"path": "Arnold/Render",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_render",
+"{}"
+],
+"operator": {
+"op": "allset.arnold_render",
+"title": "Render",
+"props": []
+}
+},
+{
+"path": "Arnold/Open Arnold RenderView",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"render.view_show",
+"{}"
+],
+"operator": {
+"op": "render.view_show",
+"title": "Show/Hide Render View",
+"props": []
+}
+},
+{
+"path": "Arnold/Open RenderView Logs",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "option",
+"mapped": false
+},
+{
+"path": "Arnold/Scene Export/Export All to Alembic ..",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"wm.alembic_export",
+"{'selected': False}"
+],
+"operator": {
+"op": "wm.alembic_export",
+"title": "Export Alembic",
+"props": [
+{
+"id": "filepath",
+"label": "File Path",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "start",
+"label": "Start Frame",
+"type": "INT",
+"default": -2147483648
+},
+{
+"id": "end",
+"label": "End Frame",
+"type": "INT",
+"default": -2147483648
+},
+{
+"id": "xsamples",
+"label": "Transform Samples",
+"type": "INT",
+"default": 1
+},
+{
+"id": "gsamples",
+"label": "Geometry Samples",
+"type": "INT",
+"default": 1
+},
+{
+"id": "sh_open",
+"label": "Shutter Open",
+"type": "FLOAT",
+"default": 0.0
+},
+{
+"id": "sh_close",
+"label": "Shutter Close",
+"type": "FLOAT",
+"default": 1.0
+},
+{
+"id": "selected",
+"label": "Selected Objects Only",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "flatten",
+"label": "Flatten Hierarchy",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "uvs",
+"label": "UV Coordinates",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "packuv",
+"label": "Merge UVs",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "normals",
+"label": "Normals",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "vcolors",
+"label": "Color Attributes",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "orcos",
+"label": "Generated Coordinates",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "face_sets",
+"label": "Face Sets",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "subdiv_schema",
+"label": "Use Subdivision Schema",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "apply_subdiv",
+"label": "Apply Subdivision Surface",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "curves_as_mesh",
+"label": "Curves as Mesh",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "use_instancing",
+"label": "Use Instancing",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "global_scale",
+"label": "Scale",
+"type": "FLOAT",
+"default": 1.0
+},
+{
+"id": "triangulate",
+"label": "Triangulate",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "quad_method",
+"label": "Quad Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Fixed",
+"Fixed Alternate",
+"Shortest Diagonal",
+"Longest Diagonal"
+],
+"default": "Shortest Diagonal"
+},
+{
+"id": "ngon_method",
+"label": "N-gon Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Clip"
+],
+"default": "Beauty"
+},
+{
+"id": "export_hair",
+"label": "Export Hair",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_particles",
+"label": "Export Particles",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_custom_properties",
+"label": "Export Custom Properties",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "as_background_job",
+"label": "Run as Background Job",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "evaluation_mode",
+"label": "Settings",
+"type": "ENUM",
+"items": [
+"Render",
+"Viewport"
+],
+"default": "Render"
+},
+{
+"id": "init_scene_frame_range",
+"label": "",
+"type": "BOOLEAN",
+"default": true
+}
+]
+}
+},
+{
+"path": "Arnold/Scene Export/Export All to USD ..",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"wm.usd_export",
+"{'selected_objects_only': False}"
+],
+"operator": {
+"op": "wm.usd_export",
+"title": "Export USD",
+"props": [
+{
+"id": "filepath",
+"label": "File Path",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "selected_objects_only",
+"label": "Selection Only",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_animation",
+"label": "Animation",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "incremental_frames",
+"label": "Incremental Save",
+"type": "INT",
+"default": 0
+},
+{
+"id": "export_hair",
+"label": "Hair",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_uvmaps",
+"label": "UV Maps",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "rename_uvmaps",
+"label": "Rename UV Maps",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_mesh_colors",
+"label": "Color Attributes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_normals",
+"label": "Normals",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_materials",
+"label": "Materials",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_subdivision",
+"label": "Subdivision",
+"type": "ENUM",
+"items": [
+"Ignore",
+"Tessellate",
+"Best Match"
+],
+"default": "Best Match"
+},
+{
+"id": "export_armatures",
+"label": "Armatures",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "only_deform_bones",
+"label": "Only Deform Bones",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_shapekeys",
+"label": "Shape Keys",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "use_instancing",
+"label": "Instancing",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "evaluation_mode",
+"label": "Use Settings for",
+"type": "ENUM",
+"items": [
+"Render",
+"Viewport"
+],
+"default": "Render"
+},
+{
+"id": "generate_preview_surface",
+"label": "USD Preview Surface Network",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "generate_materialx_network",
+"label": "MaterialX Network",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "convert_orientation",
+"label": "Convert Orientation",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_global_forward_selection",
+"label": "Forward Axis",
+"type": "ENUM",
+"items": [
+"X",
+"Y",
+"Z",
+"-X",
+"-Y",
+"-Z"
+],
+"default": "-Z"
+},
+{
+"id": "export_global_up_selection",
+"label": "Up Axis",
+"type": "ENUM",
+"items": [
+"X",
+"Y",
+"Z",
+"-X",
+"-Y",
+"-Z"
+],
+"default": "Y"
+},
+{
+"id": "export_textures_mode",
+"label": "Export Textures",
+"type": "ENUM",
+"items": [
+"Keep",
+"Preserve",
+"New Path"
+],
+"default": "New Path"
+},
+{
+"id": "overwrite_textures",
+"label": "Overwrite Textures",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "relative_paths",
+"label": "Relative Paths",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "xform_op_mode",
+"label": "Xform Ops",
+"type": "ENUM",
+"items": [
+"Translate, Rotate, Scale",
+"Translate, Orient, Scale",
+"Matrix"
+],
+"default": "Translate, Rotate, Scale"
+},
+{
+"id": "root_prim_path",
+"label": "Root Prim",
+"type": "STRING",
+"default": "/root"
+},
+{
+"id": "export_custom_properties",
+"label": "Custom Properties",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "custom_properties_namespace",
+"label": "Namespace",
+"type": "STRING",
+"default": "userProperties"
+},
+{
+"id": "accessibility_label",
+"label": "Label",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "accessibility_description",
+"label": "Description",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "author_blender_name",
+"label": "Blender Names",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "convert_world_material",
+"label": "World Dome Light",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "allow_unicode",
+"label": "Allow Unicode",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_meshes",
+"label": "Meshes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_lights",
+"label": "Lights",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_cameras",
+"label": "Cameras",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_curves",
+"label": "Curves",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_points",
+"label": "Point Clouds",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_volumes",
+"label": "Volumes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "triangulate_meshes",
+"label": "Triangulate Meshes",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "quad_method",
+"label": "Quad Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Fixed",
+"Fixed Alternate",
+"Shortest Diagonal",
+"Longest Diagonal"
+],
+"default": "Shortest Diagonal"
+},
+{
+"id": "ngon_method",
+"label": "N-gon Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Clip"
+],
+"default": "Beauty"
+},
+{
+"id": "usdz_downscale_size",
+"label": "USDZ Texture Downsampling",
+"type": "ENUM",
+"items": [
+"Keep",
+"256",
+"512",
+"1024",
+"2048",
+"4096",
+"Custom"
+],
+"default": "Keep"
+},
+{
+"id": "usdz_downscale_custom_size",
+"label": "USDZ Custom Downscale Size",
+"type": "INT",
+"default": 128
+},
+{
+"id": "merge_parent_xform",
+"label": "Merge parent Xform",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "convert_scene_units",
+"label": "Units",
+"type": "ENUM",
+"items": [
+"Meters",
+"Kilometers",
+"Centimeters",
+"Millimeters",
+"Inches",
+"Feet",
+"Yards",
+"Custom"
+],
+"default": "Meters"
+},
+{
+"id": "meters_per_unit",
+"label": "Meters Per Unit",
+"type": "FLOAT",
+"default": 1.0
+}
+]
+}
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "option",
+"mapped": false
+},
+{
+"path": "Arnold/Scene Export/Export Selection to Alembic ..",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.file_export_selection",
+"{'export_type': 'ABC'}"
+],
+"operator": {
+"op": "allset.file_export_selection",
+"title": "Export Selection",
+"props": [
+{
+"id": "mode",
+"label": "Mode",
+"type": "ENUM",
+"items": [
+"Import",
+"Export All",
+"Export Selection"
+],
+"default": "Import"
+},
+{
+"id": "filepath",
+"label": "filepath",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "import_type",
+"label": "Files of type",
+"type": "ENUM",
+"items": [
+"Best Guess (by extension)",
+"Maya Scenes (.blend)",
+"Maya ASCII (.ma)",
+"FBX (.fbx)",
+"OBJ (.obj)",
+"Alembic (.abc)",
+"USD (.usd .usda .usdc .usdz)",
+"glTF 2.0 (.glb .gltf)"
+],
+"default": "Best Guess (by extension)"
+},
+{
+"id": "export_type",
+"label": "Files of type",
+"type": "ENUM",
+"items": [
+"Maya Scenes (.blend)",
+"Maya ASCII (.ma)",
+"FBX (.fbx)",
+"OBJ (.obj)",
+"Alembic (.abc)",
+"USD (.usd .usda .usdc .usdz)",
+"glTF 2.0 (.glb .gltf)"
+],
+"default": "FBX (.fbx)"
+},
+{
+"id": "maya_conversion",
+"label": "Maya Units and Axes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "animation",
+"label": "Animation",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "deform_only",
+"label": "Deforming Joints Only",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "maya_names",
+"label": "Maya-Safe Names",
+"type": "BOOLEAN",
+"default": true
+}
+]
+}
+},
+{
+"path": "Arnold/Scene Export/Export Selection to USD ..",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"wm.usd_export",
+"{'selected_objects_only': True}"
+],
+"operator": {
+"op": "wm.usd_export",
+"title": "Export USD",
+"props": [
+{
+"id": "filepath",
+"label": "File Path",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "selected_objects_only",
+"label": "Selection Only",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_animation",
+"label": "Animation",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "incremental_frames",
+"label": "Incremental Save",
+"type": "INT",
+"default": 0
+},
+{
+"id": "export_hair",
+"label": "Hair",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_uvmaps",
+"label": "UV Maps",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "rename_uvmaps",
+"label": "Rename UV Maps",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_mesh_colors",
+"label": "Color Attributes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_normals",
+"label": "Normals",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_materials",
+"label": "Materials",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_subdivision",
+"label": "Subdivision",
+"type": "ENUM",
+"items": [
+"Ignore",
+"Tessellate",
+"Best Match"
+],
+"default": "Best Match"
+},
+{
+"id": "export_armatures",
+"label": "Armatures",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "only_deform_bones",
+"label": "Only Deform Bones",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_shapekeys",
+"label": "Shape Keys",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "use_instancing",
+"label": "Instancing",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "evaluation_mode",
+"label": "Use Settings for",
+"type": "ENUM",
+"items": [
+"Render",
+"Viewport"
+],
+"default": "Render"
+},
+{
+"id": "generate_preview_surface",
+"label": "USD Preview Surface Network",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "generate_materialx_network",
+"label": "MaterialX Network",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "convert_orientation",
+"label": "Convert Orientation",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "export_global_forward_selection",
+"label": "Forward Axis",
+"type": "ENUM",
+"items": [
+"X",
+"Y",
+"Z",
+"-X",
+"-Y",
+"-Z"
+],
+"default": "-Z"
+},
+{
+"id": "export_global_up_selection",
+"label": "Up Axis",
+"type": "ENUM",
+"items": [
+"X",
+"Y",
+"Z",
+"-X",
+"-Y",
+"-Z"
+],
+"default": "Y"
+},
+{
+"id": "export_textures_mode",
+"label": "Export Textures",
+"type": "ENUM",
+"items": [
+"Keep",
+"Preserve",
+"New Path"
+],
+"default": "New Path"
+},
+{
+"id": "overwrite_textures",
+"label": "Overwrite Textures",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "relative_paths",
+"label": "Relative Paths",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "xform_op_mode",
+"label": "Xform Ops",
+"type": "ENUM",
+"items": [
+"Translate, Rotate, Scale",
+"Translate, Orient, Scale",
+"Matrix"
+],
+"default": "Translate, Rotate, Scale"
+},
+{
+"id": "root_prim_path",
+"label": "Root Prim",
+"type": "STRING",
+"default": "/root"
+},
+{
+"id": "export_custom_properties",
+"label": "Custom Properties",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "custom_properties_namespace",
+"label": "Namespace",
+"type": "STRING",
+"default": "userProperties"
+},
+{
+"id": "accessibility_label",
+"label": "Label",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "accessibility_description",
+"label": "Description",
+"type": "STRING",
+"default": ""
+},
+{
+"id": "author_blender_name",
+"label": "Blender Names",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "convert_world_material",
+"label": "World Dome Light",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "allow_unicode",
+"label": "Allow Unicode",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_meshes",
+"label": "Meshes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_lights",
+"label": "Lights",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_cameras",
+"label": "Cameras",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_curves",
+"label": "Curves",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_points",
+"label": "Point Clouds",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "export_volumes",
+"label": "Volumes",
+"type": "BOOLEAN",
+"default": true
+},
+{
+"id": "triangulate_meshes",
+"label": "Triangulate Meshes",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "quad_method",
+"label": "Quad Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Fixed",
+"Fixed Alternate",
+"Shortest Diagonal",
+"Longest Diagonal"
+],
+"default": "Shortest Diagonal"
+},
+{
+"id": "ngon_method",
+"label": "N-gon Method",
+"type": "ENUM",
+"items": [
+"Beauty",
+"Clip"
+],
+"default": "Beauty"
+},
+{
+"id": "usdz_downscale_size",
+"label": "USDZ Texture Downsampling",
+"type": "ENUM",
+"items": [
+"Keep",
+"256",
+"512",
+"1024",
+"2048",
+"4096",
+"Custom"
+],
+"default": "Keep"
+},
+{
+"id": "usdz_downscale_custom_size",
+"label": "USDZ Custom Downscale Size",
+"type": "INT",
+"default": 128
+},
+{
+"id": "merge_parent_xform",
+"label": "Merge parent Xform",
+"type": "BOOLEAN",
+"default": false
+},
+{
+"id": "convert_scene_units",
+"label": "Units",
+"type": "ENUM",
+"items": [
+"Meters",
+"Kilometers",
+"Centimeters",
+"Millimeters",
+"Inches",
+"Feet",
+"Yards",
+"Custom"
+],
+"default": "Meters"
+},
+{
+"id": "meters_per_unit",
+"label": "Meters Per Unit",
+"type": "FLOAT",
+"default": 1.0
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Area Light",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiAreaLight'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Skydome Light",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiSkyDomeLight'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Mesh Light",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiMeshLight'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Photometric Light",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiPhotometricLight'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Light Portal",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiLightPortal'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Lights/Physical Sky",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_create_node",
+"{'node_type': 'aiPhysicalSky'}"
+],
+"operator": {
+"op": "allset.arnold_create_node",
+"title": "Create Arnold Node",
+"props": [
+{
+"id": "node_type",
+"label": "Node Type",
+"type": "STRING",
+"default": "aiStandardSurface"
+}
+]
+}
+},
+{
+"path": "Arnold/Shaders/Export Selected Shaders",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Shaders/Import Arnold Shaders",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Shaders/Reload Shaders",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/Export Operator Graph",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/Import Operator Graph",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiSetParameter",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiMaterialx",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiSwitchOperator",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiCollection",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiSetTransform",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiDisable",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiMerge",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiIncludeGraph",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiStringReplace",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Operators/aiLookSwitch",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/StandIn",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/StandIn",
+"kind": "option",
+"mapped": false
+},
+{
+"path": "Arnold/Curve Collector",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Volume",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "option",
+"mapped": false
+},
+{
+"path": "Arnold/Flush Caches/Textures",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_flush_caches",
+"{'cache': 'textures'}"
+],
+"operator": {
+"op": "allset.arnold_flush_caches",
+"title": "Flush Caches",
+"props": [
+{
+"id": "cache",
+"label": "Cache",
+"type": "STRING",
+"default": "flushall"
+}
+]
+}
+},
+{
+"path": "Arnold/Flush Caches/Selected Textures",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_flush_caches",
+"{'cache': 'selected_textures'}"
+],
+"operator": {
+"op": "allset.arnold_flush_caches",
+"title": "Flush Caches",
+"props": [
+{
+"id": "cache",
+"label": "Cache",
+"type": "STRING",
+"default": "flushall"
+}
+]
+}
+},
+{
+"path": "Arnold/Flush Caches/Skydome Lights",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_flush_caches",
+"{'cache': 'skydome'}"
+],
+"operator": {
+"op": "allset.arnold_flush_caches",
+"title": "Flush Caches",
+"props": [
+{
+"id": "cache",
+"label": "Cache",
+"type": "STRING",
+"default": "flushall"
+}
+]
+}
+},
+{
+"path": "Arnold/Flush Caches/Quad Lights",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_flush_caches",
+"{'cache': 'quads'}"
+],
+"operator": {
+"op": "allset.arnold_flush_caches",
+"title": "Flush Caches",
+"props": [
+{
+"id": "cache",
+"label": "Cache",
+"type": "STRING",
+"default": "flushall"
+}
+]
+}
+},
+{
+"path": "Arnold/Flush Caches/All",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.arnold_flush_caches",
+"{'cache': 'flushall'}"
+],
+"operator": {
+"op": "allset.arnold_flush_caches",
+"title": "Flush Caches",
+"props": [
+{
+"id": "cache",
+"label": "Cache",
+"type": "STRING",
+"default": "flushall"
+}
+]
+}
+},
+{
+"path": "Arnold/Utilities/Arnold Denoiser (noice)",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/Bake Selected Geometry",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/Render Selection To Texture",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/TX Manager",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/Update TX Files",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/Generate VDB LODs...",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Utilities/Light Editor",
+"kind": "item",
+"mapped": true,
+"action": [
+"op",
+"allset.light_editor",
+"{}"
+],
+"operator": {
+"op": "allset.light_editor",
+"title": "Light Editor",
+"props": []
+}
+},
+{
+"path": "Arnold/Utilities/Export Selection to MaterialX",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Licensing/License Manager",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Licensing/Licensing Help",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Licensing/Purchase Subscription",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/User Guide",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Tutorials",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Arnold Community",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Arnold for Maya Forum",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Learning Scenes",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Arnold Renderer Website",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Support Blog",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Developer Guide",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/Help/Release Notes",
+"kind": "item",
+"mapped": false
+},
+{
+"path": "Arnold/About",
+"kind": "item",
+"mapped": false
+}
+]

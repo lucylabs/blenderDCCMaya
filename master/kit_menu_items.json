@@ -2395,9 +2395,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Select menu — Blender has no selection by this type or constraint: Select All by Type, Select Linked and Select Similar are the closest."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_selection_constraints",
+"note": ""
 },
 {
 "path": "Select/Components/Control Vertex",
@@ -3175,9 +3175,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Object > Convert — Blender converts curves, text, meshes and Grease Pencil; subdiv surfaces, Paint Effects, displacement and fluids aren't separate types."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Modify/Convert/Polygons to Subdiv",
@@ -3185,9 +3185,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Object > Convert — Blender converts curves, text, meshes and Grease Pencil; subdiv surfaces, Paint Effects, displacement and fluids aren't separate types."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Modify/Convert/Smooth Mesh Preview to Polygons",
@@ -3225,9 +3225,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Object > Convert — Blender converts curves, text, meshes and Grease Pencil; subdiv surfaces, Paint Effects, displacement and fluids aren't separate types."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Modify/Convert/Subdiv to NURBS",
@@ -3425,9 +3425,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Unpublish Attributes",
@@ -5295,9 +5295,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ik_handle_size",
+"note": ""
 },
 {
 "path": "Display/Animation/Joint Labels",
@@ -5575,9 +5575,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Blender editors — Blender has no editor by this name: any area's editor-type menu gives the closest editor."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_channel_control",
+"note": ""
 },
 {
 "path": "Windows/General Editors/Display Layer Editor",
@@ -5605,9 +5605,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "ns: name prefix — Blender has no namespaces: Maya Workflow Kit keeps them as a \"ns:\" prefix in names."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_namespace_editor",
+"note": ""
 },
 {
 "path": "Windows/General Editors/Script Editor",
@@ -7085,9 +7085,9 @@
 "menu_set": "Modeling",
 "section": "Tools",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Edit mode tools — Blender: paint reduce / transfer weights = vertex groups on Decimate / Data Transfer modifiers."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_paint_reduce_weights",
+"note": ""
 },
 {
 "path": "Mesh Tools/Paint Transfer Attributes",
@@ -7095,9 +7095,9 @@
 "menu_set": "Modeling",
 "section": "Tools",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Edit mode tools — Blender: paint reduce / transfer weights = vertex groups on Decimate / Data Transfer modifiers."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_paint_transfer_weights",
+"note": ""
 },
 {
 "path": "Mesh Tools/Quad Draw",
@@ -8215,9 +8215,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Surfaces/Attach",
@@ -8355,9 +8355,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Surfaces/Stitch/Stitch Edges Tool",
@@ -8395,9 +8395,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "Surfaces/Surface Fillet/Fillet Blend Tool",
@@ -10256,7 +10256,7 @@
 "section": "",
 "option_box": true,
 "kit_status": "runs",
-"kit_action": "op:object.curves_empty_hair_add",
+"kit_action": "op:allset.xgen_create_groom_splines",
 "note": ""
 },
 {
@@ -10495,9 +10495,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Hair curves — Blender has no XGen: hair is a Curves object groomed in Sculpt mode with Geometry Nodes hair modifiers."
+"kit_status": "runs",
+"kit_action": "op:allset.xgen_groom_to_polygons",
+"note": ""
 },
 {
 "path": "Generate/Display HUD",
@@ -13135,9 +13135,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Particle system — Blender particles are a particle system on a mesh: instancing = Render As Object / Collection; there are no goals, sprite wizard or collision events."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_paint_soft_body_weights",
+"note": ""
 },
 {
 "path": "nParticles/Create Springs",
@@ -13725,9 +13725,9 @@
 "menu_set": "FX",
 "section": "Physical Properties",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ncloth_paint_texture",
+"note": ""
 },
 {
 "path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
@@ -13745,9 +13745,9 @@
 "menu_set": "FX",
 "section": "Physical Properties",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ncloth_paint_texture",
+"note": ""
 },
 {
 "path": "nCloth/Paint Texture Properties/Damp",
@@ -13785,9 +13785,9 @@
 "menu_set": "FX",
 "section": "Physical Properties",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ncloth_paint_texture",
+"note": ""
 },
 {
 "path": "nCloth/Paint Texture Properties/Lift",
@@ -13815,9 +13815,9 @@
 "menu_set": "FX",
 "section": "Physical Properties",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ncloth_paint_texture",
+"note": ""
 },
 {
 "path": "nCloth/Paint Texture Properties/Restitution Angle",
@@ -13845,9 +13845,9 @@
 "menu_set": "FX",
 "section": "Physical Properties",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_ncloth_paint_texture",
+"note": ""
 },
 {
 "path": "nCloth/Paint Texture Properties/Wrinkle",
@@ -14915,9 +14915,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Component to Component",
@@ -14925,9 +14925,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Force Field",
@@ -14935,9 +14935,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Point to Surface",
@@ -14945,9 +14945,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Slide on Surface",
@@ -14955,9 +14955,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Tearable Surface",
@@ -14985,9 +14985,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Disable Collision",
@@ -14995,9 +14995,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Collision vertex group — Blender: put the vertices in a vertex group and pick it in Physics > Cloth > Collisions > Vertex Group."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Exclude Collide Pairs",
@@ -15005,9 +15005,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/Remove Dynamic Constraint",
@@ -15025,9 +15025,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_b_run",
+"note": ""
 },
 {
 "path": "nConstraint/nConstraint Membership Tool",
@@ -16575,9 +16575,9 @@
 "menu_set": "Animation/FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"kit_status": "runs",
+"kit_action": "op:allset.mash_create_network",
+"note": ""
 },
 {
 "path": "MASH/MASH Editor",
@@ -16585,9 +16585,9 @@
 "menu_set": "Animation/FX",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"kit_status": "runs",
+"kit_action": "op:allset.mash_editor",
+"note": ""
 },
 {
 "path": "MASH/Utilities/Cache MASH network",
@@ -16597,7 +16597,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Create MASH Deformer",
@@ -16607,7 +16607,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Create MASH Blend Deformer",
@@ -16617,7 +16617,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Create Jiggle Deformer",
@@ -16627,7 +16627,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Create Mesh from MASH Points",
@@ -16635,9 +16635,9 @@
 "menu_set": "Animation/FX",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"kit_status": "runs",
+"kit_action": "op:allset.mash_mesh_from_points",
+"note": ""
 },
 {
 "path": "MASH/Utilities/Connect MASH to Type/ SVG",
@@ -16647,7 +16647,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Use nParticles to distribute MASH points",
@@ -16657,7 +16657,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Set up nParticles with an initial state from MASH",
@@ -16667,7 +16667,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Add Trails to Particles",
@@ -16677,7 +16677,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Switch MASH Geometry Type",
@@ -16685,9 +16685,9 @@
 "menu_set": "Animation/FX",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"kit_status": "runs",
+"kit_action": "op:allset.mash_switch_geometry",
+"note": ""
 },
 {
 "path": "MASH/Utilities/Bake Instancer to objects",
@@ -16697,7 +16697,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Utilities/Create Instancer Pivot",
@@ -16707,7 +16707,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Dynamics/Add Shell Dynamics",
@@ -16717,7 +16717,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Dynamics/Add Solver",
@@ -16727,7 +16727,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "MASH/Dynamics/Assign Solver",
@@ -16737,7 +16737,7 @@
 "option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Geometry Nodes — Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > Geometry Nodes; Instance on Points, Distribute Points on Faces)."
+"note": "Geometry Nodes — MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."
 },
 {
 "path": "Cache/Alembic Cache/Open Alembic...",
@@ -16975,9 +16975,639 @@
 "menu_set": "",
 "section": "",
 "option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.uirest_c_gpu_cache_refresh",
+"note": ""
+},
+{
+"path": "Arnold/Render",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_render",
+"note": ""
+},
+{
+"path": "Arnold/Open Arnold RenderView",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:render.view_show",
+"note": ""
+},
+{
+"path": "Arnold/Open RenderView Logs",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
 "kit_status": "greyed-noted",
 "kit_action": "",
-"note": "Cache File properties — Blender has no GPU cache node: reload an imported Alembic from its Cache File properties."
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": true,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Scene Export/Export All to Alembic ..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:wm.alembic_export",
+"note": ""
+},
+{
+"path": "Arnold/Scene Export/Export All to USD ..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:wm.usd_export",
+"note": ""
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": true,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Scene Export/Export Selection to Alembic ..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.file_export_selection",
+"note": ""
+},
+{
+"path": "Arnold/Scene Export/Export Selection to USD ..",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:wm.usd_export",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Area Light",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Skydome Light",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Mesh Light",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Photometric Light",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Light Portal",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Lights/Physical Sky",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_create_node",
+"note": ""
+},
+{
+"path": "Arnold/Shaders/Export Selected Shaders",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Shaders/Import Arnold Shaders",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Shaders/Reload Shaders",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/Export Operator Graph",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/Import Operator Graph",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiSetParameter",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiMaterialx",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiSwitchOperator",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiCollection",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiSetTransform",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiDisable",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiMerge",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiIncludeGraph",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiStringReplace",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Operators/aiLookSwitch",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/StandIn",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": true,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Curve Collector",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Volume",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Gaussian Splat",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": true,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Flush Caches/Textures",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_flush_caches",
+"note": ""
+},
+{
+"path": "Arnold/Flush Caches/Selected Textures",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_flush_caches",
+"note": ""
+},
+{
+"path": "Arnold/Flush Caches/Skydome Lights",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_flush_caches",
+"note": ""
+},
+{
+"path": "Arnold/Flush Caches/Quad Lights",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_flush_caches",
+"note": ""
+},
+{
+"path": "Arnold/Flush Caches/All",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.arnold_flush_caches",
+"note": ""
+},
+{
+"path": "Arnold/Utilities/Arnold Denoiser (noice)",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/Bake Selected Geometry",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/Render Selection To Texture",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/TX Manager",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/Update TX Files",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/Generate VDB LODs...",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Utilities/Light Editor",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "runs",
+"kit_action": "op:allset.light_editor",
+"note": ""
+},
+{
+"path": "Arnold/Utilities/Export Selection to MaterialX",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Cycles — Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."
+},
+{
+"path": "Arnold/Licensing/License Manager",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "None — Arnold licensing goes online (Autodesk licence manager / store); Blender's Cycles needs no licence."
+},
+{
+"path": "Arnold/Licensing/Licensing Help",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "None — Arnold licensing goes online (Autodesk licence manager / store); Blender's Cycles needs no licence."
+},
+{
+"path": "Arnold/Licensing/Purchase Subscription",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "None — Arnold licensing goes online (Autodesk licence manager / store); Blender's Cycles needs no licence."
+},
+{
+"path": "Arnold/Help/User Guide",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Tutorials",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Arnold Community",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Arnold for Maya Forum",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Learning Scenes",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Arnold Renderer Website",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Support Blog",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Developer Guide",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/Help/Release Notes",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "Blender Manual — Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."
+},
+{
+"path": "Arnold/About",
+"menu": "Arnold",
+"menu_set": "",
+"section": "",
+"option_box": false,
+"kit_status": "greyed-noted",
+"kit_action": "",
+"note": "About Blender — Arnold's About shows MtoA's version: the kit renders with Blender's Cycles."
 },
 {
 "path": "Help/Search",

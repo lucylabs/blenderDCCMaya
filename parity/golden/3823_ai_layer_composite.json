@@ -1,0 +1,1011 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiComposite1"
+ ],
+ "selection_objects": [
+  "aiComposite1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3823_ai_layer_composite",
+ "description": "Arnold aiLayerRgba, aiLayerFloat, aiComposite: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiComposite": {
+   "name": "aiComposite1",
+   "type": "aiComposite",
+   "inherited": [
+    "THdependNode",
+    "aiComposite"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "AA",
+    "A",
+    "AR",
+    "AG",
+    "AB",
+    "BA",
+    "B",
+    "BR",
+    "BG",
+    "BB",
+    "operation",
+    "alphaOperation"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "AA": [
+     "float",
+     1.0
+    ],
+    "A": [
+     "float3",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "AR": [
+     "float",
+     1.0
+    ],
+    "AG": [
+     "float",
+     0.0
+    ],
+    "AB": [
+     "float",
+     0.0
+    ],
+    "BA": [
+     "float",
+     1.0
+    ],
+    "B": [
+     "float3",
+     [
+      [
+       0.0,
+       1.0,
+       0.0
+      ]
+     ]
+    ],
+    "BR": [
+     "float",
+     0.0
+    ],
+    "BG": [
+     "float",
+     1.0
+    ],
+    "BB": [
+     "float",
+     0.0
+    ],
+    "operation": [
+     "enum",
+     21
+    ],
+    "alphaOperation": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiComposite1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiComposite1"
+   ]
+  },
+  "out_aiLayerFloat": {
+   "name": "aiLayerFloat1",
+   "type": "aiLayerFloat",
+   "inherited": [
+    "THdependNode",
+    "aiLayerFloat"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "enable1",
+    "name1",
+    "input1",
+    "mix1",
+    "enable2",
+    "name2",
+    "input2",
+    "mix2",
+    "enable3",
+    "name3",
+    "input3",
+    "mix3",
+    "enable4",
+    "name4",
+    "input4",
+    "mix4",
+    "enable5",
+    "name5",
+    "input5",
+    "mix5",
+    "enable6",
+    "name6",
+    "input6",
+    "mix6",
+    "enable7",
+    "name7",
+    "input7",
+    "mix7",
+    "enable8",
+    "name8",
+    "input8",
+    "mix8"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "enable1": [
+     "bool",
+     true
+    ],
+    "name1": [
+     "string",
+     "layer1"
+    ],
+    "input1": [
+     "float",
+     0.0
+    ],
+    "mix1": [
+     "float",
+     1.0
+    ],
+    "enable2": [
+     "bool",
+     false
+    ],
+    "name2": [
+     "string",
+     "layer2"
+    ],
+    "input2": [
+     "float",
+     0.0
+    ],
+    "mix2": [
+     "float",
+     0.0
+    ],
+    "enable3": [
+     "bool",
+     false
+    ],
+    "name3": [
+     "string",
+     "layer3"
+    ],
+    "input3": [
+     "float",
+     0.0
+    ],
+    "mix3": [
+     "float",
+     0.0
+    ],
+    "enable4": [
+     "bool",
+     false
+    ],
+    "name4": [
+     "string",
+     "layer4"
+    ],
+    "input4": [
+     "float",
+     0.0
+    ],
+    "mix4": [
+     "float",
+     0.0
+    ],
+    "enable5": [
+     "bool",
+     false
+    ],
+    "name5": [
+     "string",
+     "layer5"
+    ],
+    "input5": [
+     "float",
+     0.0
+    ],
+    "mix5": [
+     "float",
+     0.0
+    ],
+    "enable6": [
+     "bool",
+     false
+    ],
+    "name6": [
+     "string",
+     "layer6"
+    ],
+    "input6": [
+     "float",
+     0.0
+    ],
+    "mix6": [
+     "float",
+     0.0
+    ],
+    "enable7": [
+     "bool",
+     false
+    ],
+    "name7": [
+     "string",
+     "layer7"
+    ],
+    "input7": [
+     "float",
+     0.0
+    ],
+    "mix7": [
+     "float",
+     0.0
+    ],
+    "enable8": [
+     "bool",
+     false
+    ],
+    "name8": [
+     "string",
+     "layer8"
+    ],
+    "input8": [
+     "float",
+     0.0
+    ],
+    "mix8": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiLayerFloat1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiLayerFloat1"
+   ]
+  },
+  "out_aiLayerRgba": {
+   "name": "aiLayerRgba1",
+   "type": "aiLayerRgba",
+   "inherited": [
+    "THdependNode",
+    "aiLayerRgba"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "enable1",
+    "name1",
+    "input1A",
+    "input1",
+    "input1R",
+    "input1G",
+    "input1B",
+    "mix1",
+    "operation1",
+    "alphaOperation1",
+    "enable2",
+    "name2",
+    "input2A",
+    "input2",
+    "input2R",
+    "input2G",
+    "input2B",
+    "mix2",
+    "operation2",
+    "alphaOperation2",
+    "enable3",
+    "name3",
+    "input3A",
+    "input3",
+    "input3R",
+    "input3G",
+    "input3B",
+    "mix3",
+    "operation3",
+    "alphaOperation3",
+    "enable4",
+    "name4",
+    "input4A",
+    "input4",
+    "input4R",
+    "input4G",
+    "input4B",
+    "mix4",
+    "operation4",
+    "alphaOperation4",
+    "enable5",
+    "name5",
+    "input5A",
+    "input5",
+    "input5R",
+    "input5G",
+    "input5B",
+    "mix5",
+    "operation5",
+    "alphaOperation5",
+    "enable6",
+    "name6",
+    "input6A",
+    "input6",
+    "input6R",
+    "input6G",
+    "input6B",
+    "mix6",
+    "operation6",
+    "alphaOperation6",
+    "enable7",
+    "name7",
+    "input7A",
+    "input7",
+    "input7R",
+    "input7G",
+    "input7B",
+    "mix7",
+    "operation7",
+    "alphaOperation7",
+    "enable8",
+    "name8",
+    "input8A",
+    "input8",
+    "input8R",
+    "input8G",
+    "input8B",
+    "mix8",
+    "operation8",
+    "alphaOperation8",
+    "clamp"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "enable1": [
+     "bool",
+     true
+    ],
+    "name1": [
+     "string",
+     "layer1"
+    ],
+    "input1A": [
+     "float",
+     1.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input1R": [
+     "float",
+     0.0
+    ],
+    "input1G": [
+     "float",
+     0.0
+    ],
+    "input1B": [
+     "float",
+     0.0
+    ],
+    "mix1": [
+     "float",
+     1.0
+    ],
+    "operation1": [
+     "enum",
+     26
+    ],
+    "alphaOperation1": [
+     "enum",
+     0
+    ],
+    "enable2": [
+     "bool",
+     false
+    ],
+    "name2": [
+     "string",
+     "layer2"
+    ],
+    "input2A": [
+     "float",
+     1.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input2R": [
+     "float",
+     0.0
+    ],
+    "input2G": [
+     "float",
+     0.0
+    ],
+    "input2B": [
+     "float",
+     0.0
+    ],
+    "mix2": [
+     "float",
+     1.0
+    ],
+    "operation2": [
+     "enum",
+     26
+    ],
+    "alphaOperation2": [
+     "enum",
+     0
+    ],
+    "enable3": [
+     "bool",
+     false
+    ],
+    "name3": [
+     "string",
+     "layer3"
+    ],
+    "input3A": [
+     "float",
+     1.0
+    ],
+    "input3": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input3R": [
+     "float",
+     0.0
+    ],
+    "input3G": [
+     "float",
+     0.0
+    ],
+    "input3B": [
+     "float",
+     0.0
+    ],
+    "mix3": [
+     "float",
+     1.0
+    ],
+    "operation3": [
+     "enum",
+     26
+    ],
+    "alphaOperation3": [
+     "enum",
+     0
+    ],
+    "enable4": [
+     "bool",
+     false
+    ],
+    "name4": [
+     "string",
+     "layer4"
+    ],
+    "input4A": [
+     "float",
+     1.0
+    ],
+    "input4": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input4R": [
+     "float",
+     0.0
+    ],
+    "input4G": [
+     "float",
+     0.0
+    ],
+    "input4B": [
+     "float",
+     0.0
+    ],
+    "mix4": [
+     "float",
+     1.0
+    ],
+    "operation4": [
+     "enum",
+     26
+    ],
+    "alphaOperation4": [
+     "enum",
+     0
+    ],
+    "enable5": [
+     "bool",
+     false
+    ],
+    "name5": [
+     "string",
+     "layer5"
+    ],
+    "input5A": [
+     "float",
+     1.0
+    ],
+    "input5": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input5R": [
+     "float",
+     0.0
+    ],
+    "input5G": [
+     "float",
+     0.0
+    ],
+    "input5B": [
+     "float",
+     0.0
+    ],
+    "mix5": [
+     "float",
+     1.0
+    ],
+    "operation5": [
+     "enum",
+     26
+    ],
+    "alphaOperation5": [
+     "enum",
+     0
+    ],
+    "enable6": [
+     "bool",
+     false
+    ],
+    "name6": [
+     "string",
+     "layer6"
+    ],
+    "input6A": [
+     "float",
+     1.0
+    ],
+    "input6": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input6R": [
+     "float",
+     0.0
+    ],
+    "input6G": [
+     "float",
+     0.0
+    ],
+    "input6B": [
+     "float",
+     0.0
+    ],
+    "mix6": [
+     "float",
+     1.0
+    ],
+    "operation6": [
+     "enum",
+     26
+    ],
+    "alphaOperation6": [
+     "enum",
+     0
+    ],
+    "enable7": [
+     "bool",
+     false
+    ],
+    "name7": [
+     "string",
+     "layer7"
+    ],
+    "input7A": [
+     "float",
+     1.0
+    ],
+    "input7": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input7R": [
+     "float",
+     0.0
+    ],
+    "input7G": [
+     "float",
+     0.0
+    ],
+    "input7B": [
+     "float",
+     0.0
+    ],
+    "mix7": [
+     "float",
+     1.0
+    ],
+    "operation7": [
+     "enum",
+     26
+    ],
+    "alphaOperation7": [
+     "enum",
+     0
+    ],
+    "enable8": [
+     "bool",
+     false
+    ],
+    "name8": [
+     "string",
+     "layer8"
+    ],
+    "input8A": [
+     "float",
+     1.0
+    ],
+    "input8": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input8R": [
+     "float",
+     0.0
+    ],
+    "input8G": [
+     "float",
+     0.0
+    ],
+    "input8B": [
+     "float",
+     0.0
+    ],
+    "mix8": [
+     "float",
+     1.0
+    ],
+    "operation8": [
+     "enum",
+     26
+    ],
+    "alphaOperation8": [
+     "enum",
+     0
+    ],
+    "clamp": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiLayerRgba1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiLayerRgba1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

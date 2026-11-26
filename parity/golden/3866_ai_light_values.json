@@ -1,0 +1,184 @@
+{
+ "transforms": {
+  "aiAreaLight1": {
+   "path": "|aiAreaLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiAreaLightShape1",
+   "shape_type": "aiAreaLight",
+   "translate": [
+    0.0,
+    5.0,
+    2.0
+   ],
+   "rotate": [
+    -59.99999999999999,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0000000000000002,
+    -1.7320508075688772,
+    0.0,
+    0.0,
+    1.7320508075688772,
+    1.0000000000000002,
+    0.0,
+    0.0,
+    5.0,
+    2.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    5.0,
+    2.0
+   ]
+  },
+  "aiSkyDomeLight1": {
+   "path": "|aiSkyDomeLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "aiSkyDomeLightShape1",
+   "shape_type": "aiSkyDomeLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiPhysicalSky1"
+ ],
+ "selection_objects": [
+  "aiPhysicalSky1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3866_ai_light_values",
+ "description": "aiAreaLight values: intensity / exposure / color / normalize / samples / spread / resolution / cast shadows, translate and rotate of its transform; aiSkyDomeLight with an aiPhysicalSky on color and format / resolution.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:46",
+ "outputs": {
+  "out_area": {
+   "intensity": 4.0,
+   "aiExposure": 3.0,
+   "aiNormalize": false,
+   "aiSamples": 3,
+   "aiSpread": 0.5,
+   "aiResolution": 256,
+   "aiCastShadows": false,
+   "color": [
+    [
+     1.0,
+     0.800000011920929,
+     0.6000000238418579
+    ]
+   ],
+   "aiShadowColor": [
+    [
+     0.10000000149011612,
+     0.0,
+     0.20000000298023224
+    ]
+   ],
+   "aiRoundness": 0.25,
+   "aiSoftEdge": 0.10000000149011612,
+   "aiMaxBounces": 4
+  },
+  "out_dome": [
+   2,
+   2048,
+   1.0,
+   [
+    "aiPhysicalSky1.outColor"
+   ],
+   30.0
+  ],
+  "out_xform": [
+   [
+    [
+     0.0,
+     5.0,
+     2.0
+    ]
+   ],
+   [
+    [
+     -59.99999999999999,
+     0.0,
+     0.0
+    ]
+   ],
+   [
+    [
+     2.0,
+     2.0,
+     2.0
+    ]
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

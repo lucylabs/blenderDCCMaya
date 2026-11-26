@@ -1,0 +1,779 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiTwoSided1"
+ ],
+ "selection_objects": [
+  "aiTwoSided1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3808_ai_car_paint_two_sided",
+ "description": "Arnold aiCarPaint, aiTwoSided: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiCarPaint": {
+   "name": "aiCarPaint1",
+   "type": "aiCarPaint",
+   "inherited": [
+    "THdependNode",
+    "aiCarPaint"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "base",
+    "baseColor",
+    "baseColorR",
+    "baseColorG",
+    "baseColorB",
+    "baseRoughness",
+    "specular",
+    "specularColor",
+    "specularColorR",
+    "specularColorG",
+    "specularColorB",
+    "specularFlipFlop",
+    "specularFlipFlopR",
+    "specularFlipFlopG",
+    "specularFlipFlopB",
+    "specularLightFacing",
+    "specularLightFacingR",
+    "specularLightFacingG",
+    "specularLightFacingB",
+    "specularFalloff",
+    "specularRoughness",
+    "specularIOR",
+    "transmissionColor",
+    "transmissionColorR",
+    "transmissionColorG",
+    "transmissionColorB",
+    "flakeColor",
+    "flakeColorR",
+    "flakeColorG",
+    "flakeColorB",
+    "flakeFlipFlop",
+    "flakeFlipFlopR",
+    "flakeFlipFlopG",
+    "flakeFlipFlopB",
+    "flakeLightFacing",
+    "flakeLightFacingR",
+    "flakeLightFacingG",
+    "flakeLightFacingB",
+    "flakeFalloff",
+    "flakeRoughness",
+    "flakeIOR",
+    "flakeScale",
+    "flakeDensity",
+    "flakeLayers",
+    "flakeNormalRandomize",
+    "flakeCoordSpace",
+    "prefName",
+    "coat",
+    "coatColor",
+    "coatColorR",
+    "coatColorG",
+    "coatColorB",
+    "coatRoughness",
+    "coatIOR",
+    "coatNormal",
+    "coatNormalX",
+    "coatNormalY",
+    "coatNormalZ"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "base": [
+     "float",
+     0.800000011920929
+    ],
+    "baseColor": [
+     "float3",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "baseColorR": [
+     "float",
+     1.0
+    ],
+    "baseColorG": [
+     "float",
+     0.0
+    ],
+    "baseColorB": [
+     "float",
+     0.0
+    ],
+    "baseRoughness": [
+     "float",
+     0.5
+    ],
+    "specular": [
+     "float",
+     1.0
+    ],
+    "specularColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularColorR": [
+     "float",
+     1.0
+    ],
+    "specularColorG": [
+     "float",
+     1.0
+    ],
+    "specularColorB": [
+     "float",
+     1.0
+    ],
+    "specularFlipFlop": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularFlipFlopR": [
+     "float",
+     1.0
+    ],
+    "specularFlipFlopG": [
+     "float",
+     1.0
+    ],
+    "specularFlipFlopB": [
+     "float",
+     1.0
+    ],
+    "specularLightFacing": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularLightFacingR": [
+     "float",
+     1.0
+    ],
+    "specularLightFacingG": [
+     "float",
+     1.0
+    ],
+    "specularLightFacingB": [
+     "float",
+     1.0
+    ],
+    "specularFalloff": [
+     "float",
+     1.0
+    ],
+    "specularRoughness": [
+     "float",
+     0.05000000074505806
+    ],
+    "specularIOR": [
+     "float",
+     1.5199999809265137
+    ],
+    "transmissionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "transmissionColorR": [
+     "float",
+     1.0
+    ],
+    "transmissionColorG": [
+     "float",
+     1.0
+    ],
+    "transmissionColorB": [
+     "float",
+     1.0
+    ],
+    "flakeColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "flakeColorR": [
+     "float",
+     1.0
+    ],
+    "flakeColorG": [
+     "float",
+     1.0
+    ],
+    "flakeColorB": [
+     "float",
+     1.0
+    ],
+    "flakeFlipFlop": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "flakeFlipFlopR": [
+     "float",
+     1.0
+    ],
+    "flakeFlipFlopG": [
+     "float",
+     1.0
+    ],
+    "flakeFlipFlopB": [
+     "float",
+     1.0
+    ],
+    "flakeLightFacing": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "flakeLightFacingR": [
+     "float",
+     1.0
+    ],
+    "flakeLightFacingG": [
+     "float",
+     1.0
+    ],
+    "flakeLightFacingB": [
+     "float",
+     1.0
+    ],
+    "flakeFalloff": [
+     "float",
+     1.0
+    ],
+    "flakeRoughness": [
+     "float",
+     0.4000000059604645
+    ],
+    "flakeIOR": [
+     "float",
+     100.0
+    ],
+    "flakeScale": [
+     "float",
+     0.0010000000474974513
+    ],
+    "flakeDensity": [
+     "float",
+     0.0
+    ],
+    "flakeLayers": [
+     "long",
+     1
+    ],
+    "flakeNormalRandomize": [
+     "float",
+     0.5
+    ],
+    "flakeCoordSpace": [
+     "enum",
+     2
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "coat": [
+     "float",
+     1.0
+    ],
+    "coatColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "coatColorR": [
+     "float",
+     1.0
+    ],
+    "coatColorG": [
+     "float",
+     1.0
+    ],
+    "coatColorB": [
+     "float",
+     1.0
+    ],
+    "coatRoughness": [
+     "float",
+     0.0
+    ],
+    "coatIOR": [
+     "float",
+     1.5
+    ],
+    "coatNormal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "coatNormalX": [
+     "float",
+     0.0
+    ],
+    "coatNormalY": [
+     "float",
+     0.0
+    ],
+    "coatNormalZ": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiCarPaint1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiCarPaint1"
+   ]
+  },
+  "out_aiTwoSided": {
+   "name": "aiTwoSided1",
+   "type": "aiTwoSided",
+   "inherited": [
+    "THdependNode",
+    "aiTwoSided"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "frontA",
+    "front",
+    "frontR",
+    "frontG",
+    "frontB",
+    "backA",
+    "back",
+    "backR",
+    "backG",
+    "backB"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "frontA": [
+     "float",
+     0.0
+    ],
+    "front": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "frontR": [
+     "float",
+     0.0
+    ],
+    "frontG": [
+     "float",
+     0.0
+    ],
+    "frontB": [
+     "float",
+     0.0
+    ],
+    "backA": [
+     "float",
+     0.0
+    ],
+    "back": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "backR": [
+     "float",
+     0.0
+    ],
+    "backG": [
+     "float",
+     0.0
+    ],
+    "backB": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiTwoSided1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiTwoSided1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

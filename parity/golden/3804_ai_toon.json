@@ -1,0 +1,909 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiToon1"
+ ],
+ "selection_objects": [
+  "aiToon1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3804_ai_toon",
+ "description": "Arnold aiToon: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiToon": {
+   "name": "aiToon1",
+   "type": "aiToon",
+   "inherited": [
+    "THdependNode",
+    "aiToon"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "maskColor",
+    "maskColorR",
+    "maskColorG",
+    "maskColorB",
+    "edgeColor",
+    "edgeColorR",
+    "edgeColorG",
+    "edgeColorB",
+    "edgeTonemap",
+    "edgeTonemapR",
+    "edgeTonemapG",
+    "edgeTonemapB",
+    "edgeTonemapHueSaturation",
+    "edgeTonemapHueSaturationR",
+    "edgeTonemapHueSaturationG",
+    "edgeTonemapHueSaturationB",
+    "edgeOpacity",
+    "edgeWidthScale",
+    "silhouetteColor",
+    "silhouetteColorR",
+    "silhouetteColorG",
+    "silhouetteColorB",
+    "silhouetteTonemap",
+    "silhouetteTonemapR",
+    "silhouetteTonemapG",
+    "silhouetteTonemapB",
+    "silhouetteTonemapHueSaturation",
+    "silhouetteTonemapHueSaturationR",
+    "silhouetteTonemapHueSaturationG",
+    "silhouetteTonemapHueSaturationB",
+    "silhouetteOpacity",
+    "silhouetteWidthScale",
+    "priority",
+    "enableSilhouette",
+    "ignoreThroughput",
+    "enable",
+    "idDifference",
+    "shaderDifference",
+    "uvThreshold",
+    "angleThreshold",
+    "normalType",
+    "base",
+    "baseColor",
+    "baseColorR",
+    "baseColorG",
+    "baseColorB",
+    "baseTonemap",
+    "baseTonemapR",
+    "baseTonemapG",
+    "baseTonemapB",
+    "baseTonemapHueSaturation",
+    "baseTonemapHueSaturationR",
+    "baseTonemapHueSaturationG",
+    "baseTonemapHueSaturationB",
+    "specular",
+    "specularColor",
+    "specularColorR",
+    "specularColorG",
+    "specularColorB",
+    "specularRoughness",
+    "specularAnisotropy",
+    "specularRotation",
+    "specularTonemap",
+    "specularTonemapR",
+    "specularTonemapG",
+    "specularTonemapB",
+    "specularTonemapHueSaturation",
+    "specularTonemapHueSaturationR",
+    "specularTonemapHueSaturationG",
+    "specularTonemapHueSaturationB",
+    "lights",
+    "highlightColor",
+    "highlightColorR",
+    "highlightColorG",
+    "highlightColorB",
+    "highlightSize",
+    "aovHighlight",
+    "rimLight",
+    "rimLightColor",
+    "rimLightColorR",
+    "rimLightColorG",
+    "rimLightColorB",
+    "rimLightWidth",
+    "rimLightTint",
+    "aovRimLight",
+    "transmission",
+    "transmissionColor",
+    "transmissionColorR",
+    "transmissionColorG",
+    "transmissionColorB",
+    "transmissionRoughness",
+    "transmissionAnisotropy",
+    "transmissionRotation",
+    "sheen",
+    "sheenColor",
+    "sheenColorR",
+    "sheenColorG",
+    "sheenColorB",
+    "sheenRoughness",
+    "emission",
+    "emissionColor",
+    "emissionColorR",
+    "emissionColorG",
+    "emissionColorB",
+    "IOR",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "indirectDiffuse",
+    "indirectSpecular",
+    "bumpMode",
+    "energyConserving",
+    "userId",
+    "aovPrefix"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "maskColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "maskColorR": [
+     "float",
+     0.0
+    ],
+    "maskColorG": [
+     "float",
+     0.0
+    ],
+    "maskColorB": [
+     "float",
+     0.0
+    ],
+    "edgeColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "edgeColorR": [
+     "float",
+     0.0
+    ],
+    "edgeColorG": [
+     "float",
+     0.0
+    ],
+    "edgeColorB": [
+     "float",
+     0.0
+    ],
+    "edgeTonemap": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "edgeTonemapR": [
+     "float",
+     1.0
+    ],
+    "edgeTonemapG": [
+     "float",
+     1.0
+    ],
+    "edgeTonemapB": [
+     "float",
+     1.0
+    ],
+    "edgeTonemapHueSaturation": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "edgeTonemapHueSaturationR": [
+     "float",
+     1.0
+    ],
+    "edgeTonemapHueSaturationG": [
+     "float",
+     1.0
+    ],
+    "edgeTonemapHueSaturationB": [
+     "float",
+     1.0
+    ],
+    "edgeOpacity": [
+     "float",
+     1.0
+    ],
+    "edgeWidthScale": [
+     "float",
+     1.0
+    ],
+    "silhouetteColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "silhouetteColorR": [
+     "float",
+     0.0
+    ],
+    "silhouetteColorG": [
+     "float",
+     0.0
+    ],
+    "silhouetteColorB": [
+     "float",
+     0.0
+    ],
+    "silhouetteTonemap": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "silhouetteTonemapR": [
+     "float",
+     1.0
+    ],
+    "silhouetteTonemapG": [
+     "float",
+     1.0
+    ],
+    "silhouetteTonemapB": [
+     "float",
+     1.0
+    ],
+    "silhouetteTonemapHueSaturation": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "silhouetteTonemapHueSaturationR": [
+     "float",
+     1.0
+    ],
+    "silhouetteTonemapHueSaturationG": [
+     "float",
+     1.0
+    ],
+    "silhouetteTonemapHueSaturationB": [
+     "float",
+     1.0
+    ],
+    "silhouetteOpacity": [
+     "float",
+     1.0
+    ],
+    "silhouetteWidthScale": [
+     "float",
+     1.0
+    ],
+    "priority": [
+     "long",
+     0
+    ],
+    "enableSilhouette": [
+     "bool",
+     false
+    ],
+    "ignoreThroughput": [
+     "bool",
+     false
+    ],
+    "enable": [
+     "bool",
+     true
+    ],
+    "idDifference": [
+     "bool",
+     true
+    ],
+    "shaderDifference": [
+     "bool",
+     true
+    ],
+    "uvThreshold": [
+     "float",
+     0.0
+    ],
+    "angleThreshold": [
+     "float",
+     180.0
+    ],
+    "normalType": [
+     "enum",
+     0
+    ],
+    "base": [
+     "float",
+     0.800000011920929
+    ],
+    "baseColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "baseColorR": [
+     "float",
+     1.0
+    ],
+    "baseColorG": [
+     "float",
+     1.0
+    ],
+    "baseColorB": [
+     "float",
+     1.0
+    ],
+    "baseTonemap": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "baseTonemapR": [
+     "float",
+     1.0
+    ],
+    "baseTonemapG": [
+     "float",
+     1.0
+    ],
+    "baseTonemapB": [
+     "float",
+     1.0
+    ],
+    "baseTonemapHueSaturation": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "baseTonemapHueSaturationR": [
+     "float",
+     1.0
+    ],
+    "baseTonemapHueSaturationG": [
+     "float",
+     1.0
+    ],
+    "baseTonemapHueSaturationB": [
+     "float",
+     1.0
+    ],
+    "specular": [
+     "float",
+     0.0
+    ],
+    "specularColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularColorR": [
+     "float",
+     1.0
+    ],
+    "specularColorG": [
+     "float",
+     1.0
+    ],
+    "specularColorB": [
+     "float",
+     1.0
+    ],
+    "specularRoughness": [
+     "float",
+     0.0
+    ],
+    "specularAnisotropy": [
+     "float",
+     0.0
+    ],
+    "specularRotation": [
+     "float",
+     0.0
+    ],
+    "specularTonemap": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularTonemapR": [
+     "float",
+     1.0
+    ],
+    "specularTonemapG": [
+     "float",
+     1.0
+    ],
+    "specularTonemapB": [
+     "float",
+     1.0
+    ],
+    "specularTonemapHueSaturation": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularTonemapHueSaturationR": [
+     "float",
+     1.0
+    ],
+    "specularTonemapHueSaturationG": [
+     "float",
+     1.0
+    ],
+    "specularTonemapHueSaturationB": [
+     "float",
+     1.0
+    ],
+    "lights": [
+     "string",
+     ""
+    ],
+    "highlightColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "highlightColorR": [
+     "float",
+     1.0
+    ],
+    "highlightColorG": [
+     "float",
+     1.0
+    ],
+    "highlightColorB": [
+     "float",
+     1.0
+    ],
+    "highlightSize": [
+     "float",
+     0.5
+    ],
+    "aovHighlight": [
+     "string",
+     "highlight"
+    ],
+    "rimLight": [
+     "string",
+     ""
+    ],
+    "rimLightColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "rimLightColorR": [
+     "float",
+     0.0
+    ],
+    "rimLightColorG": [
+     "float",
+     0.0
+    ],
+    "rimLightColorB": [
+     "float",
+     0.0
+    ],
+    "rimLightWidth": [
+     "float",
+     1.0
+    ],
+    "rimLightTint": [
+     "float",
+     0.0
+    ],
+    "aovRimLight": [
+     "string",
+     "rim_light"
+    ],
+    "transmission": [
+     "float",
+     0.0
+    ],
+    "transmissionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "transmissionColorR": [
+     "float",
+     1.0
+    ],
+    "transmissionColorG": [
+     "float",
+     1.0
+    ],
+    "transmissionColorB": [
+     "float",
+     1.0
+    ],
+    "transmissionRoughness": [
+     "float",
+     0.0
+    ],
+    "transmissionAnisotropy": [
+     "float",
+     0.0
+    ],
+    "transmissionRotation": [
+     "float",
+     0.0
+    ],
+    "sheen": [
+     "float",
+     0.0
+    ],
+    "sheenColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "sheenColorR": [
+     "float",
+     1.0
+    ],
+    "sheenColorG": [
+     "float",
+     1.0
+    ],
+    "sheenColorB": [
+     "float",
+     1.0
+    ],
+    "sheenRoughness": [
+     "float",
+     0.30000001192092896
+    ],
+    "emission": [
+     "float",
+     0.0
+    ],
+    "emissionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "emissionColorR": [
+     "float",
+     1.0
+    ],
+    "emissionColorG": [
+     "float",
+     1.0
+    ],
+    "emissionColorB": [
+     "float",
+     1.0
+    ],
+    "IOR": [
+     "float",
+     1.5199999809265137
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "indirectDiffuse": [
+     "float",
+     0.0
+    ],
+    "indirectSpecular": [
+     "float",
+     1.0
+    ],
+    "bumpMode": [
+     "enum",
+     0
+    ],
+    "energyConserving": [
+     "bool",
+     true
+    ],
+    "userId": [
+     "bool",
+     false
+    ],
+    "aovPrefix": [
+     "string",
+     ""
+    ]
+   },
+   "connections": [
+    "aiToon1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiToon1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

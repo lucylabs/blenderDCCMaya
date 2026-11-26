@@ -1,0 +1,56 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "4211_ctx_append_polygon",
+ "description": "Tool context: Append to Polygon settings through polyAppendFacetCtx on Maya's context \"polyAppendFacetContext\".\n\nThe context Mesh Tools/Append to Polygon starts (made with its factory settings when the tool hasn't run yet): the factory Tool\nSettings, then subdivision, planarConstraint, rotate set from a script and read back, then put back. Contexts exist only in GUI Maya: golden\nfrom gui_record.py (generator: tools/gen_uirest_ctx.py).",
+ "parity": {
+  "tol": {},
+  "skip": [],
+  "menu": [
+   "Mesh Tools/Append to Polygon"
+  ]
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T22:08:36",
+ "outputs": {
+  "out_default": {
+   "maximumNumberOfPoints": -1,
+   "planarConstraint": true,
+   "rotate": 0.0,
+   "subdivision": 1,
+   "texture": 1,
+   "append": true
+  },
+  "out_edited": {
+   "maximumNumberOfPoints": -1,
+   "planarConstraint": true,
+   "rotate": 0.0,
+   "subdivision": 2,
+   "texture": 1,
+   "append": true
+  },
+  "out_restored": {
+   "maximumNumberOfPoints": -1,
+   "planarConstraint": true,
+   "rotate": 0.0,
+   "subdivision": 1,
+   "texture": 1,
+   "append": true
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

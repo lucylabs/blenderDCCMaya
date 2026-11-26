@@ -18,56 +18,56 @@
 {
 "path": "File/Save Scene As...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 8,
-"matched": null
+"matched": 1
 },
 {
 "path": "File/Archive Scene",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "File/Optimize Scene Size",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 26,
-"matched": null
+"matched": 3
 },
 {
 "path": "File/Assign Offline File...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 8,
-"matched": null
+"matched": 1
 },
 {
 "path": "File/Create Reference...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 15,
-"matched": null
+"matched": 3
 },
 {
 "path": "Edit/Keys/Cut Keys",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 11,
 "matched": 10
 },
 {
 "path": "Edit/Keys/Copy Keys",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 9,
 "matched": 8
 },
@@ -122,18 +122,18 @@
 {
 "path": "Edit/Delete by Type/Channels",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 4
 },
 {
 "path": "Edit/Delete by Type/Static Channels",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 4
 },
 {
 "path": "Edit/Delete by Type/Non-particle Expressions",
@@ -154,10 +154,10 @@
 {
 "path": "Edit/Transfer Attribute Values",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 7,
-"matched": null
+"matched": 4
 },
 {
 "path": "Edit/Group",
@@ -178,18 +178,18 @@
 {
 "path": "Edit/LOD (Level of Detail)/Create LOD Group",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Edit/LOD (Level of Detail)/Generate LOD Meshes",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 22,
-"matched": null
+"matched": 3
 },
 {
 "path": "Edit/Parent",
@@ -482,10 +482,10 @@
 {
 "path": "Create/Sweep Mesh",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Create/Curve Tools/CV Curve Tool",
@@ -554,10 +554,10 @@
 {
 "path": "Create/Free Image Plane",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Create/Scene Assembly/Assembly Definition...",
@@ -570,10 +570,10 @@
 {
 "path": "Create/Sets/Set",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 3
 },
 {
 "path": "Create/Sets/Partition",
@@ -602,26 +602,26 @@
 {
 "path": "Select/Similar",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Select/Contiguous Edges",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 0
 },
 {
 "path": "Select/Surface Border",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 4
 },
 {
 "path": "Modify/Transformation Tools/Move Tool",
@@ -674,10 +674,10 @@
 {
 "path": "Modify/Transformation Tools/Soft Modification Tool",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 4
 },
 {
 "path": "Modify/Reset Transformations",
@@ -738,34 +738,34 @@
 {
 "path": "Modify/Bake Pivot",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Modify/Snap Align Objects/Point to Point",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Modify/Snap Align Objects/2 Points to 2 Points",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Modify/Snap Align Objects/3 Points to 3 Points",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Modify/Snap Align Objects/Align Objects",
@@ -773,7 +773,7 @@
 "verdict": "differs",
 "diffs": 1,
 "fields": 4,
-"matched": 3
+"matched": 4
 },
 {
 "path": "Modify/Snap Together Tool",
@@ -786,50 +786,50 @@
 {
 "path": "Modify/Replace Objects",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 4
 },
 {
 "path": "Modify/Convert/NURBS to Polygons",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 2
 },
 {
 "path": "Modify/Convert/NURBS to Subdiv",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 3
 },
 {
 "path": "Modify/Convert/Polygons to Subdiv",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 3
 },
 {
 "path": "Modify/Convert/Polygon Edges to Curve",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Modify/Convert/Subdiv to Polygons",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 6,
-"matched": null
+"matched": 4
 },
 {
 "path": "Modify/Convert/Subdiv to NURBS",
@@ -922,10 +922,10 @@
 {
 "path": "Modify/Asset/Publish Attributes",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Modify/Asset/Publish Connections",
@@ -978,10 +978,10 @@
 {
 "path": "Display/Heads Up Display/Poly Count",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Display/Toggle Show/Hide",
@@ -1002,10 +1002,10 @@
 {
 "path": "Display/Polygons/Custom Polygon Display",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 38,
-"matched": null
+"matched": 8
 },
 {
 "path": "Display/NURBS/Custom",
@@ -1058,18 +1058,18 @@
 {
 "path": "Windows/General Editors/Hypergraph: Hierarchy",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Windows/General Editors/Hypergraph: Connections",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Mesh/Booleans/Union",
@@ -1146,10 +1146,10 @@
 {
 "path": "Mesh/Conform",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Mesh/Reduce",
@@ -1162,18 +1162,18 @@
 {
 "path": "Mesh/Remesh",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 4
 },
 {
 "path": "Mesh/Retopologize",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 16,
-"matched": null
+"matched": 7
 },
 {
 "path": "Mesh/Smooth",
@@ -1210,42 +1210,42 @@
 {
 "path": "Mesh/Clipboard Actions/Copy Attributes",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Mesh/Clipboard Actions/Paste Attributes",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Mesh/Clipboard Actions/Clear Clipboard",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Mesh/Transfer Attributes",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 4
 },
 {
 "path": "Mesh/Transfer Shading Sets",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Mesh/Cleanup...",
@@ -1258,18 +1258,18 @@
 {
 "path": "Mesh/Smooth Proxy/Subdiv Proxy",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 20,
-"matched": null
+"matched": 3
 },
 {
 "path": "Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Mesh/Smooth Proxy/Crease Tool",
@@ -1346,10 +1346,10 @@
 {
 "path": "Edit Mesh/Transform",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Edit Mesh/Average Vertices",
@@ -1402,10 +1402,10 @@
 {
 "path": "Edit Mesh/Poke",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Edit Mesh/Wedge",
@@ -1426,10 +1426,10 @@
 {
 "path": "Edit Mesh/Split Mesh with Projected Curve",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 1
 },
 {
 "path": "Mesh Tools/Append to Polygon",
@@ -1498,7 +1498,7 @@
 {
 "path": "Mesh Tools/Paint Reduce Weights",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -1506,7 +1506,7 @@
 {
 "path": "Mesh Tools/Paint Transfer Attributes",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "tool (kit operator): same name",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -1746,10 +1746,10 @@
 {
 "path": "Mesh Display/Soften/Harden Edges",
 "kind": "option",
-"verdict": "kit: operator dialog",
-"diffs": 0,
+"verdict": "differs",
+"diffs": 1,
 "fields": 3,
-"matched": null
+"matched": 2
 },
 {
 "path": "Mesh Display/Vertex Normal Edit Tool",
@@ -1778,10 +1778,10 @@
 {
 "path": "Mesh Display/Create Empty Set",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 3
 },
 {
 "path": "Mesh Display/Prelight (Maya)",
@@ -1834,18 +1834,18 @@
 {
 "path": "Curves/Duplicate Surface Curves",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Curves/Align",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 11,
-"matched": null
+"matched": 7
 },
 {
 "path": "Curves/Attach",
@@ -1866,10 +1866,10 @@
 {
 "path": "Curves/Open/Close",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 2
 },
 {
 "path": "Curves/Fillet",
@@ -1882,18 +1882,18 @@
 {
 "path": "Curves/Cut",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 8,
 "matched": 2
 },
 {
 "path": "Curves/Intersect",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 6,
-"matched": null
+"matched": 6
 },
 {
 "path": "Curves/Extend/Extend Curve",
@@ -1938,18 +1938,18 @@
 {
 "path": "Curves/CV Hardness",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 1
 },
 {
 "path": "Curves/Fit B-spline",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "Curves/Project Tangent",
@@ -1978,18 +1978,18 @@
 {
 "path": "Surfaces/Loft",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 7,
 "matched": 6
 },
 {
 "path": "Surfaces/Planar",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 1
 },
 {
 "path": "Surfaces/Revolve",
@@ -2058,26 +2058,26 @@
 {
 "path": "Surfaces/Bevel Plus",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 12,
-"matched": null
+"matched": 7
 },
 {
 "path": "Surfaces/Duplicate NURBS Patch",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 1
 },
 {
 "path": "Surfaces/Align",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 11,
-"matched": null
+"matched": 3
 },
 {
 "path": "Surfaces/Attach",
@@ -2098,10 +2098,10 @@
 {
 "path": "Surfaces/Open/Close",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 6,
-"matched": null
+"matched": 3
 },
 {
 "path": "Surfaces/Intersect",
@@ -2170,10 +2170,10 @@
 {
 "path": "Surfaces/Stitch/Stitch Surface Points",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 1
 },
 {
 "path": "Surfaces/Stitch/Stitch Edges Tool",
@@ -2202,10 +2202,10 @@
 {
 "path": "Surfaces/Surface Fillet/Freeform Fillet",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 6,
-"matched": null
+"matched": 3
 },
 {
 "path": "Surfaces/Surface Fillet/Fillet Blend Tool",
@@ -2490,18 +2490,18 @@
 {
 "path": "Deform/Blend Shape/Remove",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 4
 },
 {
 "path": "Deform/Blend Shape/Swap",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 2
 },
 {
 "path": "Deform/Wire/Add",
@@ -2642,10 +2642,10 @@
 {
 "path": "Deform/Mirror Deformer Weights",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 1
 },
 {
 "path": "Deform/Paint Membership",
@@ -2714,10 +2714,10 @@
 {
 "path": "UV/Auto Seams",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 2
 },
 {
 "path": "UV/Merge UVs",
@@ -2738,7 +2738,7 @@
 {
 "path": "UV/3D Grab UV Tool",
 "kind": "option",
-"verdict": "tool (kit operator): name differs",
+"verdict": "tool: name differs",
 "diffs": 1,
 "fields": null,
 "matched": null
@@ -2986,16 +2986,16 @@
 {
 "path": "Key/Cut Keys",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 11,
 "matched": 10
 },
 {
 "path": "Key/Copy Keys",
 "kind": "option",
-"verdict": "differs",
-"diffs": 1,
+"verdict": "match",
+"diffs": 0,
 "fields": 9,
 "matched": 8
 },
@@ -3066,10 +3066,10 @@
 {
 "path": "Visualize/Create Turntable...",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Visualize/Create Animation Snapshot",
@@ -3226,10 +3226,10 @@
 {
 "path": "nParticles/Fill Object",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 11,
-"matched": null
+"matched": 1
 },
 {
 "path": "nParticles/Goal",
@@ -3242,10 +3242,10 @@
 {
 "path": "nParticles/Instancer",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 0
 },
 {
 "path": "nParticles/nParticle Tool",
@@ -3266,7 +3266,7 @@
 {
 "path": "nParticles/Paint Soft Body Weights Tool",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "tool (kit operator): same name",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3290,10 +3290,10 @@
 {
 "path": "nParticles/Emit from Object",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 26,
-"matched": null
+"matched": 5
 },
 {
 "path": "nParticles/Make Collide",
@@ -3314,10 +3314,10 @@
 {
 "path": "Fluids/3D Container",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 22,
-"matched": null
+"matched": 0
 },
 {
 "path": "Fluids/2D Container",
@@ -3330,18 +3330,18 @@
 {
 "path": "Fluids/Add/Edit Contents/Emitter",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 15,
-"matched": null
+"matched": 0
 },
 {
 "path": "Fluids/Add/Edit Contents/Emit from Object",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 8,
-"matched": null
+"matched": 0
 },
 {
 "path": "Fluids/Add/Edit Contents/Gradients",
@@ -3554,7 +3554,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Bend",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3570,7 +3570,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Compression",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3602,7 +3602,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Input Attract",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3626,7 +3626,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Rest Length Scale",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3650,7 +3650,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Stretch",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -3834,18 +3834,18 @@
 {
 "path": "nHair/Create Hair",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 15,
-"matched": null
+"matched": 0
 },
 {
 "path": "nHair/Paint Hair Follicles",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 8,
-"matched": null
+"matched": 0
 },
 {
 "path": "nHair/Make Selected Curves Dynamic",
@@ -3914,42 +3914,42 @@
 {
 "path": "nConstraint/Component",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 3,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Component to Component",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Force Field",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Point to Surface",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Slide on Surface",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Tearable Surface",
@@ -3962,42 +3962,42 @@
 {
 "path": "nConstraint/Transform Constraint",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Attract to Matching Mesh",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Disable Collision",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Exclude Collide Pairs",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Weld Adjacent Borders",
 "kind": "option",
-"verdict": "kit: unmapped",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nConstraint/Paint Properties by Vertex Map/Strength",
@@ -4050,18 +4050,18 @@
 {
 "path": "nCache/Create New Cache/nObject",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 10,
-"matched": null
+"matched": 0
 },
 {
 "path": "nCache/Create New Cache/Maya Fluid",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 17,
-"matched": null
+"matched": 0
 },
 {
 "path": "nCache/Merge Caches/nObject",
@@ -4106,10 +4106,10 @@
 {
 "path": "nCache/Delete Cache",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 1,
-"matched": null
+"matched": 0
 },
 {
 "path": "nCache/Replace Cache Frame",
@@ -4138,10 +4138,10 @@
 {
 "path": "nCache/Create Particle Disk Cache",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 4,
-"matched": null
+"matched": 0
 },
 {
 "path": "Fields/Solvers/Air",
@@ -4298,10 +4298,10 @@
 {
 "path": "Effects/Fire",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 14,
-"matched": null
+"matched": 0
 },
 {
 "path": "Effects/Fireworks",
@@ -4314,10 +4314,10 @@
 {
 "path": "Effects/Flow/Create Curve Flow",
 "kind": "option",
-"verdict": "kit: generic window",
+"verdict": "match",
 "diffs": 0,
 "fields": 8,
-"matched": null
+"matched": 0
 },
 {
 "path": "Effects/Flow/Create Surface Flow",
@@ -4354,10 +4354,10 @@
 {
 "path": "Effects/Smoke",
 "kind": "option",
-"verdict": "kit: settings in Adjust Last Operation",
+"verdict": "match",
 "diffs": 0,
 "fields": 21,
-"matched": null
+"matched": 0
 },
 {
 "path": "Lighting/Shading/Assign Existing Material/Hypershade/lambert1",
@@ -4459,7 +4459,7 @@
 "path": "Skeleton/Orient Joint",
 "kind": "option",
 "verdict": "differs",
-"diffs": 2,
+"diffs": 1,
 "fields": 9,
 "matched": 7
 },
@@ -4506,8 +4506,8 @@
 {
 "path": "Skin/Bind Skin",
 "kind": "option",
-"verdict": "differs",
-"diffs": 2,
+"verdict": "match",
+"diffs": 0,
 "fields": 14,
 "matched": 9
 },
@@ -4658,18 +4658,18 @@
 {
 "path": "Skin/Export Weight Maps...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 5,
-"matched": null
+"matched": 5
 },
 {
 "path": "Skin/Import Weights Maps...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 0,
-"matched": null
+"matched": 0
 },
 {
 "path": "Skin/Interactive Bind Skin Tool",
@@ -4746,50 +4746,50 @@
 {
 "path": "Cache/Alembic Cache/Reference Alembic...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 15,
-"matched": null
+"matched": 3
 },
 {
 "path": "Cache/Alembic Cache/Import Alembic...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 6,
-"matched": null
+"matched": 3
 },
 {
 "path": "Cache/Alembic Cache/Export All to Alembic...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 28,
-"matched": null
+"matched": 8
 },
 {
 "path": "Cache/Alembic Cache/Export Selection to Alembic...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 28,
-"matched": null
+"matched": 8
 },
 {
 "path": "Cache/Geometry Cache/Create New Cache",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 11,
-"matched": null
+"matched": 3
 },
 {
 "path": "Cache/Geometry Cache/Export Cache",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 12,
-"matched": null
+"matched": 4
 },
 {
 "path": "Cache/Geometry Cache/Replace Cache",
@@ -4850,26 +4850,26 @@
 {
 "path": "Cache/GPU Cache/Import...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 2,
-"matched": null
+"matched": 2
 },
 {
 "path": "Cache/GPU Cache/Export All...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 3
 },
 {
 "path": "Cache/GPU Cache/Export Selection...",
 "kind": "option",
-"verdict": "kit: operator dialog",
+"verdict": "match",
 "diffs": 0,
 "fields": 9,
-"matched": null
+"matched": 3
 },
 {
 "path": "File/Assign Offline File...",
@@ -5050,7 +5050,7 @@
 {
 "path": "Select/Use Constraints...",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -5322,7 +5322,7 @@
 {
 "path": "Display/Animation/IK Handle Size...",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -5522,7 +5522,7 @@
 {
 "path": "Windows/General Editors/Channel Control",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -5546,7 +5546,7 @@
 {
 "path": "Windows/General Editors/Namespace Editor",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -6138,7 +6138,7 @@
 {
 "path": "Mesh Tools/Paint Reduce Weights",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -6146,7 +6146,7 @@
 {
 "path": "Mesh Tools/Paint Transfer Attributes",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "tool (kit operator): same name",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -6658,7 +6658,7 @@
 {
 "path": "UV/3D Grab UV Tool",
 "kind": "item",
-"verdict": "tool (kit operator): name differs",
+"verdict": "tool: name differs",
 "diffs": 1,
 "fields": null,
 "matched": null
@@ -7114,7 +7114,7 @@
 {
 "path": "nParticles/Paint Soft Body Weights Tool",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "tool (kit operator): same name",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7282,7 +7282,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Bend",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7298,7 +7298,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Compression",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7330,7 +7330,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Input Attract",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7354,7 +7354,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Rest Length Scale",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7378,7 +7378,7 @@
 {
 "path": "nCloth/Paint Texture Properties/Stretch",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null
@@ -7978,7 +7978,7 @@
 {
 "path": "Cache/GPU Cache/Refresh All...",
 "kind": "item",
-"verdict": "kit: unmapped",
+"verdict": "kit: mapped",
 "diffs": 0,
 "fields": null,
 "matched": null

@@ -1,0 +1,394 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiImage1"
+ ],
+ "selection_objects": [
+  "aiImage1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3815_ai_image",
+ "description": "Arnold aiImage: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiImage": {
+   "name": "aiImage1",
+   "type": "aiImage",
+   "inherited": [
+    "THdependNode",
+    "aiImage"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/image:rendernode/arnold/texture:swatch/ArnoldRenderSwatch:texture"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "filename",
+    "colorSpace",
+    "filter",
+    "mipmapBias",
+    "singleChannel",
+    "startChannel",
+    "swrap",
+    "twrap",
+    "sscale",
+    "tscale",
+    "sflip",
+    "tflip",
+    "soffset",
+    "toffset",
+    "swapSt",
+    "uvcoords",
+    "uvcoordsX",
+    "uvcoordsY",
+    "uvset",
+    "multiply",
+    "multiplyR",
+    "multiplyG",
+    "multiplyB",
+    "offset",
+    "offsetR",
+    "offsetG",
+    "offsetB",
+    "ignoreMissingTextures",
+    "missingTextureColorA",
+    "missingTextureColor",
+    "missingTextureColorR",
+    "missingTextureColorG",
+    "missingTextureColorB",
+    "aiUserOptions",
+    "autoTx",
+    "colorManagementConfigFileEnabled",
+    "colorManagementConfigFilePath",
+    "colorManagementEnabled",
+    "colorProfile",
+    "workingSpace",
+    "useFrameExtension",
+    "frame",
+    "ignoreColorSpaceFileRules"
+   ],
+   "keyable": [
+    "autoTx",
+    "colorManagementConfigFileEnabled",
+    "colorManagementConfigFilePath",
+    "colorManagementEnabled",
+    "colorProfile",
+    "workingSpace",
+    "useFrameExtension",
+    "frame",
+    "ignoreColorSpaceFileRules"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "filename": [
+     "string",
+     ""
+    ],
+    "colorSpace": [
+     "string",
+     "sRGB Encoded Rec.709 (sRGB)"
+    ],
+    "filter": [
+     "enum",
+     3
+    ],
+    "mipmapBias": [
+     "long",
+     0
+    ],
+    "singleChannel": [
+     "bool",
+     false
+    ],
+    "startChannel": [
+     "byte",
+     0
+    ],
+    "swrap": [
+     "enum",
+     0
+    ],
+    "twrap": [
+     "enum",
+     0
+    ],
+    "sscale": [
+     "float",
+     1.0
+    ],
+    "tscale": [
+     "float",
+     1.0
+    ],
+    "sflip": [
+     "bool",
+     false
+    ],
+    "tflip": [
+     "bool",
+     false
+    ],
+    "soffset": [
+     "float",
+     0.0
+    ],
+    "toffset": [
+     "float",
+     0.0
+    ],
+    "swapSt": [
+     "bool",
+     false
+    ],
+    "uvcoords": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "uvcoordsX": [
+     "float",
+     0.0
+    ],
+    "uvcoordsY": [
+     "float",
+     0.0
+    ],
+    "uvset": [
+     "string",
+     ""
+    ],
+    "multiply": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "multiplyR": [
+     "float",
+     1.0
+    ],
+    "multiplyG": [
+     "float",
+     1.0
+    ],
+    "multiplyB": [
+     "float",
+     1.0
+    ],
+    "offset": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "offsetR": [
+     "float",
+     0.0
+    ],
+    "offsetG": [
+     "float",
+     0.0
+    ],
+    "offsetB": [
+     "float",
+     0.0
+    ],
+    "ignoreMissingTextures": [
+     "bool",
+     false
+    ],
+    "missingTextureColorA": [
+     "float",
+     1.0
+    ],
+    "missingTextureColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "missingTextureColorR": [
+     "float",
+     0.0
+    ],
+    "missingTextureColorG": [
+     "float",
+     0.0
+    ],
+    "missingTextureColorB": [
+     "float",
+     0.0
+    ],
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "autoTx": [
+     "bool",
+     true
+    ],
+    "colorManagementConfigFileEnabled": [
+     "bool",
+     true
+    ],
+    "colorManagementConfigFilePath": [
+     "string",
+     "<MAYA_RESOURCES>/OCIO-configs/Maya2022-default/config.ocio"
+    ],
+    "colorManagementEnabled": [
+     "bool",
+     true
+    ],
+    "colorProfile": [
+     "long",
+     0
+    ],
+    "workingSpace": [
+     "string",
+     "ACEScg"
+    ],
+    "useFrameExtension": [
+     "bool",
+     false
+    ],
+    "frame": [
+     "float",
+     0.0
+    ],
+    "ignoreColorSpaceFileRules": [
+     "bool",
+     false
+    ]
+   },
+   "connections": [
+    "aiImage1.colorManagementEnabled",
+    "defaultColorMgtGlobals.cmEnabled",
+    "aiImage1.colorManagementConfigFileEnabled",
+    "defaultColorMgtGlobals.configFileEnabled",
+    "aiImage1.colorManagementConfigFilePath",
+    "defaultColorMgtGlobals.configFilePath",
+    "aiImage1.workingSpace",
+    "defaultColorMgtGlobals.workingSpaceName",
+    "aiImage1.message",
+    "defaultTextureList1.textures[0]"
+   ],
+   "selection": [
+    "aiImage1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

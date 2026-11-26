@@ -1,0 +1,955 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiStandardSurface1"
+ ],
+ "selection_objects": [
+  "aiStandardSurface1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3800_ai_standard_surface",
+ "description": "Arnold aiStandardSurface: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiStandardSurface": {
+   "name": "aiStandardSurface1",
+   "type": "aiStandardSurface",
+   "inherited": [
+    "THdependNode",
+    "aiStandardSurface"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/standard_surface:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "aiEnableMatte",
+    "aiMatteColor",
+    "aiMatteColorR",
+    "aiMatteColorG",
+    "aiMatteColorB",
+    "aiMatteColorA",
+    "base",
+    "baseColor",
+    "baseColorR",
+    "baseColorG",
+    "baseColorB",
+    "diffuseRoughness",
+    "specular",
+    "specularColor",
+    "specularColorR",
+    "specularColorG",
+    "specularColorB",
+    "specularRoughness",
+    "specularIOR",
+    "specularAnisotropy",
+    "specularRotation",
+    "metalness",
+    "transmission",
+    "transmissionColor",
+    "transmissionColorR",
+    "transmissionColorG",
+    "transmissionColorB",
+    "transmissionDepth",
+    "transmissionScatter",
+    "transmissionScatterR",
+    "transmissionScatterG",
+    "transmissionScatterB",
+    "transmissionScatterAnisotropy",
+    "transmissionDispersion",
+    "transmissionExtraRoughness",
+    "transmissionShadowDensity",
+    "transmitAovs",
+    "subsurface",
+    "subsurfaceColor",
+    "subsurfaceColorR",
+    "subsurfaceColorG",
+    "subsurfaceColorB",
+    "subsurfaceRadius",
+    "subsurfaceRadiusR",
+    "subsurfaceRadiusG",
+    "subsurfaceRadiusB",
+    "subsurfaceScale",
+    "subsurfaceAnisotropy",
+    "subsurfaceType",
+    "sheen",
+    "sheenColor",
+    "sheenColorR",
+    "sheenColorG",
+    "sheenColorB",
+    "sheenRoughness",
+    "thinWalled",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "coat",
+    "coatColor",
+    "coatColorR",
+    "coatColorG",
+    "coatColorB",
+    "coatRoughness",
+    "coatIOR",
+    "coatAnisotropy",
+    "coatRotation",
+    "coatNormal",
+    "coatNormalX",
+    "coatNormalY",
+    "coatNormalZ",
+    "coatAffectColor",
+    "coatAffectRoughness",
+    "thinFilmThickness",
+    "thinFilmIOR",
+    "emission",
+    "emissionColor",
+    "emissionColorR",
+    "emissionColorG",
+    "emissionColorB",
+    "opacity",
+    "opacityR",
+    "opacityG",
+    "opacityB",
+    "caustics",
+    "internalReflections",
+    "exitToBackground",
+    "indirectDiffuse",
+    "indirectSpecular",
+    "dielectricPriority",
+    "aovId1",
+    "id1",
+    "id1R",
+    "id1G",
+    "id1B",
+    "aovId2",
+    "id2",
+    "id2R",
+    "id2G",
+    "id2B",
+    "aovId3",
+    "id3",
+    "id3R",
+    "id3G",
+    "id3B",
+    "aovId4",
+    "id4",
+    "id4R",
+    "id4G",
+    "id4B",
+    "aovId5",
+    "id5",
+    "id5R",
+    "id5G",
+    "id5B",
+    "aovId6",
+    "id6",
+    "id6R",
+    "id6G",
+    "id6B",
+    "aovId7",
+    "id7",
+    "id7R",
+    "id7G",
+    "id7B",
+    "aovId8",
+    "id8",
+    "id8R",
+    "id8G",
+    "id8B"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.800000011920929
+    ],
+    "outColorG": [
+     "float",
+     0.800000011920929
+    ],
+    "outColorB": [
+     "float",
+     0.800000011920929
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     1.0
+    ],
+    "normalCameraY": [
+     "float",
+     1.0
+    ],
+    "normalCameraZ": [
+     "float",
+     1.0
+    ],
+    "aiEnableMatte": [
+     "bool",
+     false
+    ],
+    "aiMatteColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiMatteColorR": [
+     "float",
+     0.0
+    ],
+    "aiMatteColorG": [
+     "float",
+     0.0
+    ],
+    "aiMatteColorB": [
+     "float",
+     0.0
+    ],
+    "aiMatteColorA": [
+     "float",
+     0.0
+    ],
+    "base": [
+     "float",
+     1.0
+    ],
+    "baseColor": [
+     "float3",
+     [
+      [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ]
+     ]
+    ],
+    "baseColorR": [
+     "float",
+     0.800000011920929
+    ],
+    "baseColorG": [
+     "float",
+     0.800000011920929
+    ],
+    "baseColorB": [
+     "float",
+     0.800000011920929
+    ],
+    "diffuseRoughness": [
+     "float",
+     0.0
+    ],
+    "specular": [
+     "float",
+     1.0
+    ],
+    "specularColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularColorR": [
+     "float",
+     1.0
+    ],
+    "specularColorG": [
+     "float",
+     1.0
+    ],
+    "specularColorB": [
+     "float",
+     1.0
+    ],
+    "specularRoughness": [
+     "float",
+     0.20000000298023224
+    ],
+    "specularIOR": [
+     "float",
+     1.5
+    ],
+    "specularAnisotropy": [
+     "float",
+     0.0
+    ],
+    "specularRotation": [
+     "float",
+     0.0
+    ],
+    "metalness": [
+     "float",
+     0.0
+    ],
+    "transmission": [
+     "float",
+     0.0
+    ],
+    "transmissionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "transmissionColorR": [
+     "float",
+     1.0
+    ],
+    "transmissionColorG": [
+     "float",
+     1.0
+    ],
+    "transmissionColorB": [
+     "float",
+     1.0
+    ],
+    "transmissionDepth": [
+     "doubleLinear",
+     0.0
+    ],
+    "transmissionScatter": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "transmissionScatterR": [
+     "float",
+     0.0
+    ],
+    "transmissionScatterG": [
+     "float",
+     0.0
+    ],
+    "transmissionScatterB": [
+     "float",
+     0.0
+    ],
+    "transmissionScatterAnisotropy": [
+     "float",
+     0.0
+    ],
+    "transmissionDispersion": [
+     "float",
+     0.0
+    ],
+    "transmissionExtraRoughness": [
+     "float",
+     0.0
+    ],
+    "transmissionShadowDensity": [
+     "float",
+     0.5
+    ],
+    "transmitAovs": [
+     "bool",
+     false
+    ],
+    "subsurface": [
+     "float",
+     0.0
+    ],
+    "subsurfaceColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "subsurfaceColorR": [
+     "float",
+     1.0
+    ],
+    "subsurfaceColorG": [
+     "float",
+     1.0
+    ],
+    "subsurfaceColorB": [
+     "float",
+     1.0
+    ],
+    "subsurfaceRadius": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "subsurfaceRadiusR": [
+     "float",
+     1.0
+    ],
+    "subsurfaceRadiusG": [
+     "float",
+     1.0
+    ],
+    "subsurfaceRadiusB": [
+     "float",
+     1.0
+    ],
+    "subsurfaceScale": [
+     "doubleLinear",
+     1.0
+    ],
+    "subsurfaceAnisotropy": [
+     "float",
+     0.0
+    ],
+    "subsurfaceType": [
+     "enum",
+     1
+    ],
+    "sheen": [
+     "float",
+     0.0
+    ],
+    "sheenColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "sheenColorR": [
+     "float",
+     1.0
+    ],
+    "sheenColorG": [
+     "float",
+     1.0
+    ],
+    "sheenColorB": [
+     "float",
+     1.0
+    ],
+    "sheenRoughness": [
+     "float",
+     0.30000001192092896
+    ],
+    "thinWalled": [
+     "bool",
+     false
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "coat": [
+     "float",
+     0.0
+    ],
+    "coatColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "coatColorR": [
+     "float",
+     1.0
+    ],
+    "coatColorG": [
+     "float",
+     1.0
+    ],
+    "coatColorB": [
+     "float",
+     1.0
+    ],
+    "coatRoughness": [
+     "float",
+     0.10000000149011612
+    ],
+    "coatIOR": [
+     "float",
+     1.5
+    ],
+    "coatAnisotropy": [
+     "float",
+     0.0
+    ],
+    "coatRotation": [
+     "float",
+     0.0
+    ],
+    "coatNormal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "coatNormalX": [
+     "float",
+     0.0
+    ],
+    "coatNormalY": [
+     "float",
+     0.0
+    ],
+    "coatNormalZ": [
+     "float",
+     0.0
+    ],
+    "coatAffectColor": [
+     "float",
+     0.0
+    ],
+    "coatAffectRoughness": [
+     "float",
+     0.0
+    ],
+    "thinFilmThickness": [
+     "float",
+     0.0
+    ],
+    "thinFilmIOR": [
+     "float",
+     1.5
+    ],
+    "emission": [
+     "float",
+     0.0
+    ],
+    "emissionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "emissionColorR": [
+     "float",
+     1.0
+    ],
+    "emissionColorG": [
+     "float",
+     1.0
+    ],
+    "emissionColorB": [
+     "float",
+     1.0
+    ],
+    "opacity": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "opacityR": [
+     "float",
+     1.0
+    ],
+    "opacityG": [
+     "float",
+     1.0
+    ],
+    "opacityB": [
+     "float",
+     1.0
+    ],
+    "caustics": [
+     "bool",
+     false
+    ],
+    "internalReflections": [
+     "bool",
+     true
+    ],
+    "exitToBackground": [
+     "bool",
+     false
+    ],
+    "indirectDiffuse": [
+     "float",
+     1.0
+    ],
+    "indirectSpecular": [
+     "float",
+     1.0
+    ],
+    "dielectricPriority": [
+     "long",
+     0
+    ],
+    "aovId1": [
+     "string",
+     ""
+    ],
+    "id1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id1R": [
+     "float",
+     0.0
+    ],
+    "id1G": [
+     "float",
+     0.0
+    ],
+    "id1B": [
+     "float",
+     0.0
+    ],
+    "aovId2": [
+     "string",
+     ""
+    ],
+    "id2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id2R": [
+     "float",
+     0.0
+    ],
+    "id2G": [
+     "float",
+     0.0
+    ],
+    "id2B": [
+     "float",
+     0.0
+    ],
+    "aovId3": [
+     "string",
+     ""
+    ],
+    "id3": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id3R": [
+     "float",
+     0.0
+    ],
+    "id3G": [
+     "float",
+     0.0
+    ],
+    "id3B": [
+     "float",
+     0.0
+    ],
+    "aovId4": [
+     "string",
+     ""
+    ],
+    "id4": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id4R": [
+     "float",
+     0.0
+    ],
+    "id4G": [
+     "float",
+     0.0
+    ],
+    "id4B": [
+     "float",
+     0.0
+    ],
+    "aovId5": [
+     "string",
+     ""
+    ],
+    "id5": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id5R": [
+     "float",
+     0.0
+    ],
+    "id5G": [
+     "float",
+     0.0
+    ],
+    "id5B": [
+     "float",
+     0.0
+    ],
+    "aovId6": [
+     "string",
+     ""
+    ],
+    "id6": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id6R": [
+     "float",
+     0.0
+    ],
+    "id6G": [
+     "float",
+     0.0
+    ],
+    "id6B": [
+     "float",
+     0.0
+    ],
+    "aovId7": [
+     "string",
+     ""
+    ],
+    "id7": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id7R": [
+     "float",
+     0.0
+    ],
+    "id7G": [
+     "float",
+     0.0
+    ],
+    "id7B": [
+     "float",
+     0.0
+    ],
+    "aovId8": [
+     "string",
+     ""
+    ],
+    "id8": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "id8R": [
+     "float",
+     0.0
+    ],
+    "id8G": [
+     "float",
+     0.0
+    ],
+    "id8B": [
+     "float",
+     0.0
+    ]
+   },
+   "connections": [
+    "aiStandardSurface1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiStandardSurface1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

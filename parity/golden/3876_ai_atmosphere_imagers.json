@@ -1,0 +1,57 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiImagerTonemap1"
+ ],
+ "selection_objects": [
+  "aiImagerTonemap1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3876_ai_atmosphere_imagers",
+ "description": "Render Settings > Environment > Atmosphere aiFog / aiAtmosphereVolume (-> defaultArnoldRenderOptions.atmosphere), aiImagerExposure / aiImagerTonemap on imagers[1] / [2].",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:46",
+ "outputs": {
+  "out_imagers": [
+   0,
+   1,
+   2
+  ],
+  "out_opts": [
+   "aiAtmosphereVolume1.message",
+   "aiImagerExposure1.message",
+   "aiImagerTonemap1.message",
+   "defaultArnoldDenoiser.message",
+   "defaultArnoldDisplayDriver.message",
+   "defaultArnoldDriver.message",
+   "defaultArnoldFilter.message",
+   "defaultArnoldRenderOptions.atmosphere",
+   "defaultArnoldRenderOptions.driver",
+   "defaultArnoldRenderOptions.drivers[0]",
+   "defaultArnoldRenderOptions.filter",
+   "defaultArnoldRenderOptions.imagers[0]",
+   "defaultArnoldRenderOptions.imagers[1]",
+   "defaultArnoldRenderOptions.imagers[2]"
+  ],
+  "out_values": [
+   0.05000000074505806,
+   1.5,
+   0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

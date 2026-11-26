@@ -1,0 +1,987 @@
+{
+ "transforms": {
+  "camera1": {
+   "path": "|camera1",
+   "parent": null,
+   "type": "transform",
+   "shape": "cameraShape1",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "focalLength": 35.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.1,
+    "farClipPlane": 10000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "camera1"
+ ],
+ "selection_objects": [
+  "camera1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3851_ai_camera_ai_attrs",
+ "description": "Arnold attributes on camera shapes (persp and a new camera): aiTranslator, aperture / shutter / filtermap attributes, defaults and setAttr.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_cam": [
+   [
+    "aiUserOptions",
+    "aiExposure",
+    "aiFiltermap",
+    "aiRollingShutter",
+    "aiRollingShutterDuration",
+    "aiShutterStart",
+    "aiShutterEnd",
+    "aiShutterType",
+    "aiShutterCurve",
+    "aiShutterCurve.aiShutterCurveX",
+    "aiShutterCurve.aiShutterCurveY",
+    "aiUseGlobalShutter",
+    "aiFocusDistance",
+    "aiApertureSize",
+    "aiApertureBlades",
+    "aiApertureBladeCurvature",
+    "aiApertureRotation",
+    "aiApertureAspectRatio",
+    "aiEnableDOF",
+    "aiFov",
+    "aiAutocrop",
+    "aiPosition",
+    "aiPosition.aiPositionX",
+    "aiPosition.aiPositionY",
+    "aiPosition.aiPositionZ",
+    "aiLookAt",
+    "aiLookAt.aiLookAtX",
+    "aiLookAt.aiLookAtY",
+    "aiLookAt.aiLookAtZ",
+    "aiUp",
+    "aiUp.aiUpX",
+    "aiUp.aiUpY",
+    "aiUp.aiUpZ",
+    "aiMatrix",
+    "aiHandedness",
+    "aiNearClip",
+    "aiFarClip",
+    "aiScreenWindowMin",
+    "aiScreenWindowMin.aiScreenWindowMinX",
+    "aiScreenWindowMin.aiScreenWindowMinY",
+    "aiScreenWindowMax",
+    "aiScreenWindowMax.aiScreenWindowMaxX",
+    "aiScreenWindowMax.aiScreenWindowMaxY",
+    "aiMotionStart",
+    "aiMotionEnd",
+    "aiMode",
+    "aiProjection",
+    "aiEyeSeparation",
+    "aiEyeToNeck",
+    "aiTopMergeMode",
+    "aiTopMergeAngle",
+    "aiBottomMergeMode",
+    "aiBottomMergeAngle",
+    "aiMergeShader",
+    "aiProjective",
+    "aiHorizontalFov",
+    "aiVerticalFov",
+    "aiMesh",
+    "aiOffset",
+    "aiGridSize",
+    "aiUOffset",
+    "aiVOffset",
+    "aiUvSet",
+    "aiUScale",
+    "aiVScale",
+    "aiExtendEdges",
+    "aiRayOrigin",
+    "aiRayOriginX",
+    "aiRayOriginY",
+    "aiRayOriginZ",
+    "aiRayDirection",
+    "aiRayDirectionX",
+    "aiRayDirectionY",
+    "aiRayDirectionZ",
+    "aiPostBake",
+    "aiUvRemapA",
+    "aiUvRemap",
+    "aiUvRemapR",
+    "aiUvRemapG",
+    "aiUvRemapB",
+    "aiRadialDistortion",
+    "aiRadialDistortionType",
+    "aiLensTiltAngle",
+    "aiLensTiltAngleX",
+    "aiLensTiltAngleY",
+    "aiLensShift",
+    "aiLensShiftX",
+    "aiLensShiftY",
+    "aiTranslator"
+   ],
+   {
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiExposure": [
+     "float",
+     0.0
+    ],
+    "aiFiltermap": "error",
+    "aiRollingShutter": [
+     "enum",
+     0
+    ],
+    "aiRollingShutterDuration": [
+     "float",
+     0.0
+    ],
+    "aiShutterStart": [
+     "float",
+     0.0
+    ],
+    "aiShutterEnd": [
+     "float",
+     1.0
+    ],
+    "aiShutterType": [
+     "enum",
+     0
+    ],
+    "aiShutterCurve": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiUseGlobalShutter": [
+     "bool",
+     true
+    ],
+    "aiFocusDistance": [
+     "float",
+     1.0
+    ],
+    "aiApertureSize": [
+     "float",
+     0.0
+    ],
+    "aiApertureBlades": [
+     "long",
+     0
+    ],
+    "aiApertureBladeCurvature": [
+     "float",
+     0.0
+    ],
+    "aiApertureRotation": [
+     "float",
+     0.0
+    ],
+    "aiApertureAspectRatio": [
+     "float",
+     1.0
+    ],
+    "aiEnableDOF": [
+     "bool",
+     false
+    ],
+    "aiFov": [
+     "float",
+     90.0
+    ],
+    "aiAutocrop": [
+     "bool",
+     false
+    ],
+    "aiPosition": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiLookAt": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiUp": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "aiHandedness": [
+     "enum",
+     0
+    ],
+    "aiNearClip": [
+     "float",
+     9.999999747378752e-05
+    ],
+    "aiFarClip": [
+     "float",
+     1.0000000150474662e+30
+    ],
+    "aiScreenWindowMin": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiScreenWindowMax": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiMotionStart": [
+     "float",
+     0.0
+    ],
+    "aiMotionEnd": [
+     "float",
+     1.0
+    ],
+    "aiMode": [
+     "enum",
+     0
+    ],
+    "aiProjection": [
+     "enum",
+     0
+    ],
+    "aiEyeSeparation": [
+     "float",
+     0.6499999761581421
+    ],
+    "aiEyeToNeck": [
+     "float",
+     0.0
+    ],
+    "aiTopMergeMode": [
+     "enum",
+     1
+    ],
+    "aiTopMergeAngle": [
+     "float",
+     90.0
+    ],
+    "aiBottomMergeMode": [
+     "enum",
+     1
+    ],
+    "aiBottomMergeAngle": [
+     "float",
+     90.0
+    ],
+    "aiMergeShader": [
+     "float",
+     0.0
+    ],
+    "aiProjective": [
+     "bool",
+     true
+    ],
+    "aiHorizontalFov": [
+     "float",
+     60.0
+    ],
+    "aiVerticalFov": [
+     "float",
+     90.0
+    ],
+    "aiMesh": "error",
+    "aiOffset": [
+     "float",
+     0.10000000149011612
+    ],
+    "aiGridSize": [
+     "long",
+     0
+    ],
+    "aiUOffset": [
+     "float",
+     0.0
+    ],
+    "aiVOffset": [
+     "float",
+     0.0
+    ],
+    "aiUvSet": [
+     "string",
+     ""
+    ],
+    "aiUScale": [
+     "float",
+     1.0
+    ],
+    "aiVScale": [
+     "float",
+     1.0
+    ],
+    "aiExtendEdges": [
+     "bool",
+     true
+    ],
+    "aiRayOrigin": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiRayOriginX": [
+     "float",
+     0.0
+    ],
+    "aiRayOriginY": [
+     "float",
+     0.0
+    ],
+    "aiRayOriginZ": [
+     "float",
+     0.0
+    ],
+    "aiRayDirection": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiRayDirectionX": [
+     "float",
+     0.0
+    ],
+    "aiRayDirectionY": [
+     "float",
+     0.0
+    ],
+    "aiRayDirectionZ": [
+     "float",
+     0.0
+    ],
+    "aiPostBake": "error",
+    "aiUvRemapA": [
+     "float",
+     1.0
+    ],
+    "aiUvRemap": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiUvRemapR": [
+     "float",
+     0.0
+    ],
+    "aiUvRemapG": [
+     "float",
+     0.0
+    ],
+    "aiUvRemapB": [
+     "float",
+     0.0
+    ],
+    "aiRadialDistortion": [
+     "float",
+     0.0
+    ],
+    "aiRadialDistortionType": [
+     "enum",
+     0
+    ],
+    "aiLensTiltAngle": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiLensTiltAngleX": [
+     "float",
+     0.0
+    ],
+    "aiLensTiltAngleY": [
+     "float",
+     0.0
+    ],
+    "aiLensShift": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiLensShiftX": [
+     "float",
+     0.0
+    ],
+    "aiLensShiftY": [
+     "float",
+     0.0
+    ],
+    "aiTranslator": [
+     "string",
+     ""
+    ]
+   },
+   [
+    "aiFiltermap",
+    "aiMesh",
+    "aiPostBake"
+   ]
+  ],
+  "out_cam_set": [
+   "orthographic",
+   0.25,
+   0.5,
+   true
+  ],
+  "out_persp": [
+   [
+    "aiUserOptions",
+    "aiExposure",
+    "aiFiltermap",
+    "aiRollingShutter",
+    "aiRollingShutterDuration",
+    "aiShutterStart",
+    "aiShutterEnd",
+    "aiShutterType",
+    "aiShutterCurve",
+    "aiShutterCurve.aiShutterCurveX",
+    "aiShutterCurve.aiShutterCurveY",
+    "aiUseGlobalShutter",
+    "aiFocusDistance",
+    "aiApertureSize",
+    "aiApertureBlades",
+    "aiApertureBladeCurvature",
+    "aiApertureRotation",
+    "aiApertureAspectRatio",
+    "aiEnableDOF",
+    "aiFov",
+    "aiAutocrop",
+    "aiPosition",
+    "aiPosition.aiPositionX",
+    "aiPosition.aiPositionY",
+    "aiPosition.aiPositionZ",
+    "aiLookAt",
+    "aiLookAt.aiLookAtX",
+    "aiLookAt.aiLookAtY",
+    "aiLookAt.aiLookAtZ",
+    "aiUp",
+    "aiUp.aiUpX",
+    "aiUp.aiUpY",
+    "aiUp.aiUpZ",
+    "aiMatrix",
+    "aiHandedness",
+    "aiNearClip",
+    "aiFarClip",
+    "aiScreenWindowMin",
+    "aiScreenWindowMin.aiScreenWindowMinX",
+    "aiScreenWindowMin.aiScreenWindowMinY",
+    "aiScreenWindowMax",
+    "aiScreenWindowMax.aiScreenWindowMaxX",
+    "aiScreenWindowMax.aiScreenWindowMaxY",
+    "aiMotionStart",
+    "aiMotionEnd",
+    "aiMode",
+    "aiProjection",
+    "aiEyeSeparation",
+    "aiEyeToNeck",
+    "aiTopMergeMode",
+    "aiTopMergeAngle",
+    "aiBottomMergeMode",
+    "aiBottomMergeAngle",
+    "aiMergeShader",
+    "aiProjective",
+    "aiHorizontalFov",
+    "aiVerticalFov",
+    "aiMesh",
+    "aiOffset",
+    "aiGridSize",
+    "aiUOffset",
+    "aiVOffset",
+    "aiUvSet",
+    "aiUScale",
+    "aiVScale",
+    "aiExtendEdges",
+    "aiRayOrigin",
+    "aiRayOriginX",
+    "aiRayOriginY",
+    "aiRayOriginZ",
+    "aiRayDirection",
+    "aiRayDirectionX",
+    "aiRayDirectionY",
+    "aiRayDirectionZ",
+    "aiPostBake",
+    "aiUvRemapA",
+    "aiUvRemap",
+    "aiUvRemapR",
+    "aiUvRemapG",
+    "aiUvRemapB",
+    "aiRadialDistortion",
+    "aiRadialDistortionType",
+    "aiLensTiltAngle",
+    "aiLensTiltAngleX",
+    "aiLensTiltAngleY",
+    "aiLensShift",
+    "aiLensShiftX",
+    "aiLensShiftY",
+    "aiTranslator"
+   ],
+   {
+    "aiUserOptions": [
+     "string",
+     ""
+    ],
+    "aiExposure": [
+     "float",
+     0.0
+    ],
+    "aiFiltermap": "error",
+    "aiRollingShutter": [
+     "enum",
+     0
+    ],
+    "aiRollingShutterDuration": [
+     "float",
+     0.0
+    ],
+    "aiShutterStart": [
+     "float",
+     0.0
+    ],
+    "aiShutterEnd": [
+     "float",
+     1.0
+    ],
+    "aiShutterType": [
+     "enum",
+     0
+    ],
+    "aiShutterCurve": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiUseGlobalShutter": [
+     "bool",
+     true
+    ],
+    "aiFocusDistance": [
+     "float",
+     1.0
+    ],
+    "aiApertureSize": [
+     "float",
+     0.0
+    ],
+    "aiApertureBlades": [
+     "long",
+     0
+    ],
+    "aiApertureBladeCurvature": [
+     "float",
+     0.0
+    ],
+    "aiApertureRotation": [
+     "float",
+     0.0
+    ],
+    "aiApertureAspectRatio": [
+     "float",
+     1.0
+    ],
+    "aiEnableDOF": [
+     "bool",
+     false
+    ],
+    "aiFov": [
+     "float",
+     90.0
+    ],
+    "aiAutocrop": [
+     "bool",
+     false
+    ],
+    "aiPosition": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiLookAt": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiUp": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "aiHandedness": [
+     "enum",
+     0
+    ],
+    "aiNearClip": [
+     "float",
+     9.999999747378752e-05
+    ],
+    "aiFarClip": [
+     "float",
+     1.0000000150474662e+30
+    ],
+    "aiScreenWindowMin": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiScreenWindowMax": [
+     "TdataCompound",
+     [
+      []
+     ]
+    ],
+    "aiMotionStart": [
+     "float",
+     0.0
+    ],
+    "aiMotionEnd": [
+     "float",
+     1.0
+    ],
+    "aiMode": [
+     "enum",
+     0
+    ],
+    "aiProjection": [
+     "enum",
+     0
+    ],
+    "aiEyeSeparation": [
+     "float",
+     0.6499999761581421
+    ],
+    "aiEyeToNeck": [
+     "float",
+     0.0
+    ],
+    "aiTopMergeMode": [
+     "enum",
+     1
+    ],
+    "aiTopMergeAngle": [
+     "float",
+     90.0
+    ],
+    "aiBottomMergeMode": [
+     "enum",
+     1
+    ],
+    "aiBottomMergeAngle": [
+     "float",
+     90.0
+    ],
+    "aiMergeShader": [
+     "float",
+     0.0
+    ],
+    "aiProjective": [
+     "bool",
+     true
+    ],
+    "aiHorizontalFov": [
+     "float",
+     60.0
+    ],
+    "aiVerticalFov": [
+     "float",
+     90.0
+    ],
+    "aiMesh": "error",
+    "aiOffset": [
+     "float",
+     0.10000000149011612
+    ],
+    "aiGridSize": [
+     "long",
+     0
+    ],
+    "aiUOffset": [
+     "float",
+     0.0
+    ],
+    "aiVOffset": [
+     "float",
+     0.0
+    ],
+    "aiUvSet": [
+     "string",
+     ""
+    ],
+    "aiUScale": [
+     "float",
+     1.0
+    ],
+    "aiVScale": [
+     "float",
+     1.0
+    ],
+    "aiExtendEdges": [
+     "bool",
+     true
+    ],
+    "aiRayOrigin": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiRayOriginX": [
+     "float",
+     0.0
+    ],
+    "aiRayOriginY": [
+     "float",
+     0.0
+    ],
+    "aiRayOriginZ": [
+     "float",
+     0.0
+    ],
+    "aiRayDirection": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiRayDirectionX": [
+     "float",
+     0.0
+    ],
+    "aiRayDirectionY": [
+     "float",
+     0.0
+    ],
+    "aiRayDirectionZ": [
+     "float",
+     0.0
+    ],
+    "aiPostBake": "error",
+    "aiUvRemapA": [
+     "float",
+     1.0
+    ],
+    "aiUvRemap": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiUvRemapR": [
+     "float",
+     0.0
+    ],
+    "aiUvRemapG": [
+     "float",
+     0.0
+    ],
+    "aiUvRemapB": [
+     "float",
+     0.0
+    ],
+    "aiRadialDistortion": [
+     "float",
+     0.0
+    ],
+    "aiRadialDistortionType": [
+     "enum",
+     0
+    ],
+    "aiLensTiltAngle": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiLensTiltAngleX": [
+     "float",
+     0.0
+    ],
+    "aiLensTiltAngleY": [
+     "float",
+     0.0
+    ],
+    "aiLensShift": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "aiLensShiftX": [
+     "float",
+     0.0
+    ],
+    "aiLensShiftY": [
+     "float",
+     0.0
+    ],
+    "aiTranslator": [
+     "string",
+     ""
+    ]
+   },
+   [
+    "aiFiltermap",
+    "aiMesh",
+    "aiPostBake"
+   ]
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,61 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiRampFloat1"
+ ],
+ "selection_objects": [
+  "aiRampFloat1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3848_ai_ramp_rgb",
+ "description": "aiRampRgb ramp multi: default points (getAttr -multiIndices), set positions / colours / interpolation, add a third point, removeMultiInstance; aiRampFloat the same.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_default": [
+   null,
+   2,
+   0.0
+  ],
+  "out_float": [
+   null
+  ],
+  "out_points": [],
+  "out_removed": [
+   0,
+   2
+  ],
+  "out_set": [
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   0.800000011920929,
+   0,
+   3
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

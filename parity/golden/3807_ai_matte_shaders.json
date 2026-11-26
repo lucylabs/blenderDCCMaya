@@ -1,0 +1,634 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiMatte1"
+ ],
+ "selection_objects": [
+  "aiMatte1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3807_ai_matte_shaders",
+ "description": "Arnold aiShadowMatte, aiMatte: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiMatte": {
+   "name": "aiMatte1",
+   "type": "aiMatte",
+   "inherited": [
+    "THdependNode",
+    "aiMatte"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "passthroughA",
+    "passthrough",
+    "passthroughR",
+    "passthroughG",
+    "passthroughB",
+    "colorA",
+    "color",
+    "colorR",
+    "colorG",
+    "colorB",
+    "opacity",
+    "opacityR",
+    "opacityG",
+    "opacityB"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "passthroughA": [
+     "float",
+     0.0
+    ],
+    "passthrough": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "passthroughR": [
+     "float",
+     0.0
+    ],
+    "passthroughG": [
+     "float",
+     0.0
+    ],
+    "passthroughB": [
+     "float",
+     0.0
+    ],
+    "colorA": [
+     "float",
+     1.0
+    ],
+    "color": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "colorR": [
+     "float",
+     0.0
+    ],
+    "colorG": [
+     "float",
+     0.0
+    ],
+    "colorB": [
+     "float",
+     0.0
+    ],
+    "opacity": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "opacityR": [
+     "float",
+     1.0
+    ],
+    "opacityG": [
+     "float",
+     1.0
+    ],
+    "opacityB": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiMatte1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiMatte1"
+   ]
+  },
+  "out_aiShadowMatte": {
+   "name": "aiShadowMatte1",
+   "type": "aiShadowMatte",
+   "inherited": [
+    "THdependNode",
+    "aiShadowMatte"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "background",
+    "shadowColor",
+    "shadowColorR",
+    "shadowColorG",
+    "shadowColorB",
+    "shadowOpacity",
+    "backgroundColor",
+    "backgroundColorR",
+    "backgroundColorG",
+    "backgroundColorB",
+    "diffuseColor",
+    "diffuseColorR",
+    "diffuseColorG",
+    "diffuseColorB",
+    "diffuseUseBackground",
+    "diffuseIntensity",
+    "backlighting",
+    "indirectDiffuseEnable",
+    "indirectSpecularEnable",
+    "specularColor",
+    "specularColorR",
+    "specularColorG",
+    "specularColorB",
+    "specularIntensity",
+    "specularRoughness",
+    "specularIOR",
+    "alphaMask",
+    "aovGroup",
+    "aovShadow",
+    "aovShadowDiff",
+    "aovShadowMask"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "background": [
+     "enum",
+     0
+    ],
+    "shadowColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "shadowColorR": [
+     "float",
+     0.0
+    ],
+    "shadowColorG": [
+     "float",
+     0.0
+    ],
+    "shadowColorB": [
+     "float",
+     0.0
+    ],
+    "shadowOpacity": [
+     "float",
+     1.0
+    ],
+    "backgroundColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "backgroundColorR": [
+     "float",
+     1.0
+    ],
+    "backgroundColorG": [
+     "float",
+     1.0
+    ],
+    "backgroundColorB": [
+     "float",
+     1.0
+    ],
+    "diffuseColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "diffuseColorR": [
+     "float",
+     1.0
+    ],
+    "diffuseColorG": [
+     "float",
+     1.0
+    ],
+    "diffuseColorB": [
+     "float",
+     1.0
+    ],
+    "diffuseUseBackground": [
+     "bool",
+     true
+    ],
+    "diffuseIntensity": [
+     "float",
+     0.699999988079071
+    ],
+    "backlighting": [
+     "float",
+     0.0
+    ],
+    "indirectDiffuseEnable": [
+     "bool",
+     false
+    ],
+    "indirectSpecularEnable": [
+     "bool",
+     false
+    ],
+    "specularColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "specularColorR": [
+     "float",
+     1.0
+    ],
+    "specularColorG": [
+     "float",
+     1.0
+    ],
+    "specularColorB": [
+     "float",
+     1.0
+    ],
+    "specularIntensity": [
+     "float",
+     1.0
+    ],
+    "specularRoughness": [
+     "float",
+     0.20000000298023224
+    ],
+    "specularIOR": [
+     "float",
+     1.5
+    ],
+    "alphaMask": [
+     "bool",
+     true
+    ],
+    "aovGroup": [
+     "string",
+     ""
+    ],
+    "aovShadow": [
+     "string",
+     "shadow"
+    ],
+    "aovShadowDiff": [
+     "string",
+     "shadow_diff"
+    ],
+    "aovShadowMask": [
+     "string",
+     "shadow_mask"
+    ]
+   },
+   "connections": [
+    "aiShadowMatte1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiShadowMatte1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -622,6 +622,16 @@ def _joint_anim(cmds, arm):
 def _material_color(mat):
     # like dump_maya: baseColor, else color, else outColor. A kit Maya type with neither colour attribute
     # (rampShader's color is a multi, useBackground, layeredShader) reads outColor: 0 unrendered, like Maya's
+    try:                    # an Arnold shader (tag arnold): its attributes through the kit's getAttr, like Maya's
+        ai = _mod("command_line.cmds_arnold_ops")
+        node = ai.find(mat.name)
+        if node is not None:
+            cmds = _mod("command_line.cmds_shim")
+            for a in ("baseColor", "color", "outColor"):
+                if ai.ref(node, a) is not None:
+                    return list(cmds.getAttr(mat.name + "." + a)[0])
+    except Exception:
+        pass
     try:
         mo = _mod("command_line.cmds_material_ops")
         table = mo._table(mat)
@@ -797,10 +807,19 @@ def dump(cmds, extras=()):
                              if ob.type == 'MESH' and ob.name not in common.STARTUP_CAMERAS}
     if "layers" in extras:
         data.update(_layers_sets(cmds))
+    import mash_dump                # opt-in MASH per-point output ("mash" / "mash@frames")
+    if mash_dump.wanted(extras):
+        data["mash"] = mash_dump.dump_blender(extras)
+    if "xgen" in extras:            # opt-in Interactive Groom descriptions (xgen_dump.py, tag groom)
+        import xgen_dump
+        try:
+            data["xgen"] = xgen_dump.blender(cmds, bpy, _pt)
+        except Exception as ex:
+            data["xgen"] = {"error": repr(ex)}
     data["selection"] = selection
     data["selection_objects"] = objs
     us = bpy.context.scene.unit_settings
-    data["scene"] = {"time": bpy.context.scene.frame_current + bpy.context.scene.frame_subframe, "linear": us.length_unit.lower(),
+    data["scene"] = {"time": round(bpy.context.scene.frame_current + bpy.context.scene.frame_subframe, 5), "linear": us.length_unit.lower(),
                      "scale_length": us.scale_length, "maya_unit_bu": _k(),
                      "angle": us.system_rotation.lower(), "up": "y" if _mod("axis_display").on() else "z"}
     return data

@@ -1,0 +1,1088 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiVectorMap1"
+ ],
+ "selection_objects": [
+  "aiVectorMap1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3827_ai_utilities_c",
+ "description": "Arnold aiTraceSet, aiUvProjection, aiUvTransform, aiVectorMap: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:04",
+ "outputs": {
+  "out_aiTraceSet": {
+   "name": "aiTraceSet1",
+   "type": "aiTraceSet",
+   "inherited": [
+    "THdependNode",
+    "aiTraceSet"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "passthroughA",
+    "passthrough",
+    "passthroughR",
+    "passthroughG",
+    "passthroughB",
+    "traceSet",
+    "inclusive"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "passthroughA": [
+     "float",
+     0.0
+    ],
+    "passthrough": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "passthroughR": [
+     "float",
+     0.0
+    ],
+    "passthroughG": [
+     "float",
+     0.0
+    ],
+    "passthroughB": [
+     "float",
+     0.0
+    ],
+    "traceSet": [
+     "string",
+     ""
+    ],
+    "inclusive": [
+     "bool",
+     true
+    ]
+   },
+   "connections": [
+    "aiTraceSet1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiTraceSet1"
+   ]
+  },
+  "out_aiUvProjection": {
+   "name": "aiUvProjection1",
+   "type": "aiUvProjection",
+   "inherited": [
+    "THdependNode",
+    "aiUvProjection"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "projectionColorA",
+    "projectionColor",
+    "projectionColorR",
+    "projectionColorG",
+    "projectionColorB",
+    "projectionType",
+    "coordSpace",
+    "prefName",
+    "P",
+    "PX",
+    "PY",
+    "PZ",
+    "uAngle",
+    "vAngle",
+    "clamp",
+    "defaultColorA",
+    "defaultColor",
+    "defaultColorR",
+    "defaultColorG",
+    "defaultColorB",
+    "placementMatrix"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "projectionColorA": [
+     "float",
+     1.0
+    ],
+    "projectionColor": [
+     "float3",
+     [
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "projectionColorR": [
+     "float",
+     1.0
+    ],
+    "projectionColorG": [
+     "float",
+     1.0
+    ],
+    "projectionColorB": [
+     "float",
+     1.0
+    ],
+    "projectionType": [
+     "enum",
+     0
+    ],
+    "coordSpace": [
+     "enum",
+     0
+    ],
+    "prefName": [
+     "string",
+     "Pref"
+    ],
+    "P": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "PX": [
+     "float",
+     0.0
+    ],
+    "PY": [
+     "float",
+     0.0
+    ],
+    "PZ": [
+     "float",
+     0.0
+    ],
+    "uAngle": [
+     "float",
+     180.0
+    ],
+    "vAngle": [
+     "float",
+     90.0
+    ],
+    "clamp": [
+     "bool",
+     false
+    ],
+    "defaultColorA": [
+     "float",
+     1.0
+    ],
+    "defaultColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "defaultColorR": [
+     "float",
+     0.0
+    ],
+    "defaultColorG": [
+     "float",
+     0.0
+    ],
+    "defaultColorB": [
+     "float",
+     0.0
+    ],
+    "placementMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "connections": [
+    "aiUvProjection1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUvProjection1"
+   ]
+  },
+  "out_aiUvTransform": {
+   "name": "aiUvTransform1",
+   "type": "aiUvTransform",
+   "inherited": [
+    "THdependNode",
+    "aiUvTransform"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "passthroughA",
+    "passthrough",
+    "passthroughR",
+    "passthroughG",
+    "passthroughB",
+    "unit",
+    "uvcoords",
+    "uvcoordsX",
+    "uvcoordsY",
+    "uvcoordsZ",
+    "uvset",
+    "coverage",
+    "coverageX",
+    "coverageY",
+    "scaleFrame",
+    "scaleFrameX",
+    "scaleFrameY",
+    "translateFrame",
+    "translateFrameX",
+    "translateFrameY",
+    "rotateFrame",
+    "pivotFrame",
+    "pivotFrameX",
+    "pivotFrameY",
+    "wrapFrameU",
+    "wrapFrameV",
+    "wrapFrameColorA",
+    "wrapFrameColor",
+    "wrapFrameColorR",
+    "wrapFrameColorG",
+    "wrapFrameColorB",
+    "repeat",
+    "repeatX",
+    "repeatY",
+    "offset",
+    "offsetX",
+    "offsetY",
+    "rotate",
+    "pivot",
+    "pivotX",
+    "pivotY",
+    "noise",
+    "noiseX",
+    "noiseY",
+    "mirrorU",
+    "mirrorV",
+    "flipU",
+    "flipV",
+    "swapUv",
+    "stagger",
+    "wset",
+    "uvwMatrix",
+    "space"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.0
+    ],
+    "outColorG": [
+     "float",
+     0.0
+    ],
+    "outColorB": [
+     "float",
+     0.0
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "passthroughA": [
+     "float",
+     1.0
+    ],
+    "passthrough": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "passthroughR": [
+     "float",
+     0.0
+    ],
+    "passthroughG": [
+     "float",
+     0.0
+    ],
+    "passthroughB": [
+     "float",
+     0.0
+    ],
+    "unit": [
+     "enum",
+     1
+    ],
+    "uvcoords": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "uvcoordsX": [
+     "float",
+     0.0
+    ],
+    "uvcoordsY": [
+     "float",
+     0.0
+    ],
+    "uvcoordsZ": [
+     "float",
+     0.0
+    ],
+    "uvset": [
+     "string",
+     ""
+    ],
+    "coverage": [
+     "float2",
+     [
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "coverageX": [
+     "float",
+     1.0
+    ],
+    "coverageY": [
+     "float",
+     1.0
+    ],
+    "scaleFrame": [
+     "float2",
+     [
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "scaleFrameX": [
+     "float",
+     1.0
+    ],
+    "scaleFrameY": [
+     "float",
+     1.0
+    ],
+    "translateFrame": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "translateFrameX": [
+     "float",
+     0.0
+    ],
+    "translateFrameY": [
+     "float",
+     0.0
+    ],
+    "rotateFrame": [
+     "float",
+     0.0
+    ],
+    "pivotFrame": [
+     "float2",
+     [
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "pivotFrameX": [
+     "float",
+     0.5
+    ],
+    "pivotFrameY": [
+     "float",
+     0.5
+    ],
+    "wrapFrameU": [
+     "enum",
+     0
+    ],
+    "wrapFrameV": [
+     "enum",
+     0
+    ],
+    "wrapFrameColorA": [
+     "float",
+     1.0
+    ],
+    "wrapFrameColor": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "wrapFrameColorR": [
+     "float",
+     0.0
+    ],
+    "wrapFrameColorG": [
+     "float",
+     0.0
+    ],
+    "wrapFrameColorB": [
+     "float",
+     0.0
+    ],
+    "repeat": [
+     "float2",
+     [
+      [
+       1.0,
+       1.0
+      ]
+     ]
+    ],
+    "repeatX": [
+     "float",
+     1.0
+    ],
+    "repeatY": [
+     "float",
+     1.0
+    ],
+    "offset": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "offsetX": [
+     "float",
+     0.0
+    ],
+    "offsetY": [
+     "float",
+     0.0
+    ],
+    "rotate": [
+     "float",
+     0.0
+    ],
+    "pivot": [
+     "float2",
+     [
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "pivotX": [
+     "float",
+     0.5
+    ],
+    "pivotY": [
+     "float",
+     0.5
+    ],
+    "noise": [
+     "float2",
+     [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "noiseX": [
+     "float",
+     0.0
+    ],
+    "noiseY": [
+     "float",
+     0.0
+    ],
+    "mirrorU": [
+     "bool",
+     false
+    ],
+    "mirrorV": [
+     "bool",
+     false
+    ],
+    "flipU": [
+     "bool",
+     false
+    ],
+    "flipV": [
+     "bool",
+     false
+    ],
+    "swapUv": [
+     "bool",
+     false
+    ],
+    "stagger": [
+     "bool",
+     false
+    ],
+    "wset": [
+     "string",
+     ""
+    ],
+    "uvwMatrix": [
+     "matrix",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "space": [
+     "enum",
+     0
+    ]
+   },
+   "connections": [
+    "aiUvTransform1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiUvTransform1"
+   ]
+  },
+  "out_aiVectorMap": {
+   "name": "aiVectorMap1",
+   "type": "aiVectorMap",
+   "inherited": [
+    "THdependNode",
+    "aiVectorMap"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/utility/shader:swatch/ArnoldRenderSwatch:utility/shader"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outValue",
+    "outValueX",
+    "outValueY",
+    "outValueZ",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "input",
+    "inputX",
+    "inputY",
+    "inputZ",
+    "tangent",
+    "tangentX",
+    "tangentY",
+    "tangentZ",
+    "normal",
+    "normalX",
+    "normalY",
+    "normalZ",
+    "order",
+    "invertX",
+    "invertY",
+    "invertZ",
+    "colorToSigned",
+    "tangentSpace",
+    "scale"
+   ],
+   "keyable": null,
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outValue": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outValueX": [
+     "float",
+     0.0
+    ],
+    "outValueY": [
+     "float",
+     0.0
+    ],
+    "outValueZ": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.0
+    ],
+    "outTransparencyG": [
+     "float",
+     0.0
+    ],
+    "outTransparencyB": [
+     "float",
+     0.0
+    ],
+    "input": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "inputX": [
+     "float",
+     0.0
+    ],
+    "inputY": [
+     "float",
+     0.0
+    ],
+    "inputZ": [
+     "float",
+     0.0
+    ],
+    "tangent": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "tangentX": [
+     "float",
+     0.0
+    ],
+    "tangentY": [
+     "float",
+     0.0
+    ],
+    "tangentZ": [
+     "float",
+     0.0
+    ],
+    "normal": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalX": [
+     "float",
+     0.0
+    ],
+    "normalY": [
+     "float",
+     0.0
+    ],
+    "normalZ": [
+     "float",
+     0.0
+    ],
+    "order": [
+     "enum",
+     0
+    ],
+    "invertX": [
+     "bool",
+     false
+    ],
+    "invertY": [
+     "bool",
+     false
+    ],
+    "invertZ": [
+     "bool",
+     false
+    ],
+    "colorToSigned": [
+     "bool",
+     false
+    ],
+    "tangentSpace": [
+     "bool",
+     true
+    ],
+    "scale": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiVectorMap1.message",
+    "defaultRenderUtilityList1.utilities[0]"
+   ],
+   "selection": [
+    "aiVectorMap1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -1,0 +1,4497 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiLayerShader1"
+ ],
+ "selection_objects": [
+  "aiLayerShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3838_ai_ranges_surface",
+ "description": "aiStandardSurface / aiStandardHair / aiToon / aiLayerShader: attributeQuery short name, type, hard and soft ranges, enum names of every attribute.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_aiLayerShader": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCamera": [
+    "n",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraX": [
+    "nx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraY": [
+    "ny",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraZ": [
+    "nz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColor": [
+    "hwc",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorR": [
+    "hwcr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorG": [
+    "hwcg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorB": [
+    "hwcb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "enable1": [
+    "enable1",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name1": [
+    "name1",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input1A": [
+    "input1a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input1": [
+    "input1",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input1R": [
+    "input1r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input1G": [
+    "input1g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input1B": [
+    "input1b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix1": [
+    "mix1",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable2": [
+    "enable2",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name2": [
+    "name2",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input2A": [
+    "input2a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input2": [
+    "input2",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input2R": [
+    "input2r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input2G": [
+    "input2g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input2B": [
+    "input2b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix2": [
+    "mix2",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable3": [
+    "enable3",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name3": [
+    "name3",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input3A": [
+    "input3a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input3": [
+    "input3",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input3R": [
+    "input3r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input3G": [
+    "input3g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input3B": [
+    "input3b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix3": [
+    "mix3",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable4": [
+    "enable4",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name4": [
+    "name4",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input4A": [
+    "input4a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input4": [
+    "input4",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input4R": [
+    "input4r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input4G": [
+    "input4g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input4B": [
+    "input4b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix4": [
+    "mix4",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable5": [
+    "enable5",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name5": [
+    "name5",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input5A": [
+    "input5a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input5": [
+    "input5",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input5R": [
+    "input5r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input5G": [
+    "input5g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input5B": [
+    "input5b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix5": [
+    "mix5",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable6": [
+    "enable6",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name6": [
+    "name6",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input6A": [
+    "input6a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input6": [
+    "input6",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input6R": [
+    "input6r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input6G": [
+    "input6g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input6B": [
+    "input6b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix6": [
+    "mix6",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable7": [
+    "enable7",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name7": [
+    "name7",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input7A": [
+    "input7a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input7": [
+    "input7",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input7R": [
+    "input7r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input7G": [
+    "input7g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input7B": [
+    "input7b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix7": [
+    "mix7",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "enable8": [
+    "enable8",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "name8": [
+    "name8",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input8A": [
+    "input8a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "input8": [
+    "input8",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input8R": [
+    "input8r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input8G": [
+    "input8g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "input8B": [
+    "input8b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "mix8": [
+    "mix8",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ]
+  },
+  "out_aiStandardHair": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCamera": [
+    "n",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraX": [
+    "nx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraY": [
+    "ny",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraZ": [
+    "nz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiTransparency": [
+    "ai_transparency",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiTransparencyR": [
+    "ai_transparencyr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiTransparencyG": [
+    "ai_transparencyg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiTransparencyB": [
+    "ai_transparencyb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "base": [
+    "base",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "baseColor": [
+    "base_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorR": [
+    "base_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorG": [
+    "base_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorB": [
+    "base_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "melanin": [
+    "melanin",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "melaninRedness": [
+    "melanin_redness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "melaninRandomize": [
+    "melanin_randomize",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "roughness": [
+    "roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "roughnessAzimuthal": [
+    "roughness_azimuthal",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "roughnessAnisotropic": [
+    "roughness_anisotropic",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "ior": [
+    "ior",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     5.0
+    ]
+   ],
+   "shift": [
+    "shift",
+    "float",
+    [
+     -90.0
+    ],
+    [
+     90.0
+    ],
+    [
+     0.0
+    ],
+    [
+     20.0
+    ]
+   ],
+   "scatteringMode": [
+    "scattering_mode",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "approximate:accurate:adaptive"
+    ]
+   ],
+   "specularTint": [
+    "specular_tint",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTintR": [
+    "specular_tintr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTintG": [
+    "specular_tintg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTintB": [
+    "specular_tintb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specular2Tint": [
+    "specular2_tint",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specular2TintR": [
+    "specular2_tintr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specular2TintG": [
+    "specular2_tintg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specular2TintB": [
+    "specular2_tintb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionTint": [
+    "transmission_tint",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionTintR": [
+    "transmission_tintr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionTintG": [
+    "transmission_tintg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionTintB": [
+    "transmission_tintb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "diffuse": [
+    "diffuse",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "diffuseColor": [
+    "diffuse_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "diffuseColorR": [
+    "diffuse_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "diffuseColorG": [
+    "diffuse_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "diffuseColorB": [
+    "diffuse_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emission": [
+    "emission",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "emissionColor": [
+    "emission_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorR": [
+    "emission_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorG": [
+    "emission_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorB": [
+    "emission_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacity": [
+    "opacity",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityR": [
+    "opacityr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityG": [
+    "opacityg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityB": [
+    "opacityb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "indirectDiffuse": [
+    "indirect_diffuse",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "indirectSpecular": [
+    "indirect_specular",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "extraDepth": [
+    "extra_depth",
+    "long",
+    [
+     0.0
+    ],
+    [
+     64.0
+    ],
+    null,
+    null
+   ],
+   "extraSamples": [
+    "extra_samples",
+    "long",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId1": [
+    "aov_id1",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1": [
+    "id1",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1R": [
+    "id1r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1G": [
+    "id1g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1B": [
+    "id1b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId2": [
+    "aov_id2",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2": [
+    "id2",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2R": [
+    "id2r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2G": [
+    "id2g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2B": [
+    "id2b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId3": [
+    "aov_id3",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3": [
+    "id3",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3R": [
+    "id3r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3G": [
+    "id3g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3B": [
+    "id3b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId4": [
+    "aov_id4",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4": [
+    "id4",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4R": [
+    "id4r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4G": [
+    "id4g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4B": [
+    "id4b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId5": [
+    "aov_id5",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5": [
+    "id5",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5R": [
+    "id5r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5G": [
+    "id5g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5B": [
+    "id5b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId6": [
+    "aov_id6",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6": [
+    "id6",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6R": [
+    "id6r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6G": [
+    "id6g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6B": [
+    "id6b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId7": [
+    "aov_id7",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7": [
+    "id7",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7R": [
+    "id7r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7G": [
+    "id7g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7B": [
+    "id7b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId8": [
+    "aov_id8",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8": [
+    "id8",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8R": [
+    "id8r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8G": [
+    "id8g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8B": [
+    "id8b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiUserOptions": [
+    "ai_user_options",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiEnableMatte": [
+    "ai_enable_matte",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "aiMatteColor": [
+    "ai_matte_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorR": [
+    "ai_matte_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorG": [
+    "ai_matte_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorB": [
+    "ai_matte_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorA": [
+    "ai_matte_color_a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ]
+  },
+  "out_aiStandardSurface": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outAlpha": [
+    "outa",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCamera": [
+    "n",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraX": [
+    "nx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraY": [
+    "ny",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraZ": [
+    "nz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiEnableMatte": [
+    "ai_enable_matte",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "aiMatteColor": [
+    "ai_matte_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorR": [
+    "ai_matte_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorG": [
+    "ai_matte_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorB": [
+    "ai_matte_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aiMatteColorA": [
+    "ai_matte_color_a",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "base": [
+    "base",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "baseColor": [
+    "base_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorR": [
+    "base_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorG": [
+    "base_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorB": [
+    "base_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "diffuseRoughness": [
+    "diffuse_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specular": [
+    "specular",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularColor": [
+    "specular_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorR": [
+    "specular_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorG": [
+    "specular_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorB": [
+    "specular_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularRoughness": [
+    "specular_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularIOR": [
+    "specular_IOR",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     10.0
+    ]
+   ],
+   "specularAnisotropy": [
+    "specular_anisotropy",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularRotation": [
+    "specular_rotation",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "metalness": [
+    "metalness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmission": [
+    "transmission",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmissionColor": [
+    "transmission_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorR": [
+    "transmission_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorG": [
+    "transmission_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorB": [
+    "transmission_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionDepth": [
+    "transmission_depth",
+    "doubleLinear",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     100.0
+    ]
+   ],
+   "transmissionScatter": [
+    "transmission_scatter",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionScatterR": [
+    "transmission_scatterr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionScatterG": [
+    "transmission_scatterg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionScatterB": [
+    "transmission_scatterb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionScatterAnisotropy": [
+    "transmission_scatter_anisotropy",
+    "float",
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmissionDispersion": [
+    "transmission_dispersion",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     100.0
+    ]
+   ],
+   "transmissionExtraRoughness": [
+    "transmission_extra_roughness",
+    "float",
+    null,
+    null,
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "transmissionShadowDensity": [
+    "transmission_shadow_density",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmitAovs": [
+    "transmit_aovs",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "subsurface": [
+    "subsurface",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "subsurfaceColor": [
+    "subsurface_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceColorR": [
+    "subsurface_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceColorG": [
+    "subsurface_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceColorB": [
+    "subsurface_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceRadius": [
+    "subsurface_radius",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceRadiusR": [
+    "subsurface_radiusr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceRadiusG": [
+    "subsurface_radiusg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceRadiusB": [
+    "subsurface_radiusb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "subsurfaceScale": [
+    "subsurface_scale",
+    "doubleLinear",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     10.0
+    ]
+   ],
+   "subsurfaceAnisotropy": [
+    "subsurface_anisotropy",
+    "float",
+    [
+     -1.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "subsurfaceType": [
+    "subsurface_type",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "diffusion:randomwalk:randomwalk_v2"
+    ]
+   ],
+   "sheen": [
+    "sheen",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "sheenColor": [
+    "sheen_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorR": [
+    "sheen_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorG": [
+    "sheen_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorB": [
+    "sheen_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenRoughness": [
+    "sheen_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "thinWalled": [
+    "thin_walled",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "tangent": [
+    "tangent",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentX": [
+    "tangentx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentY": [
+    "tangenty",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentZ": [
+    "tangentz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coat": [
+    "coat",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "coatColor": [
+    "coat_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatColorR": [
+    "coat_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatColorG": [
+    "coat_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatColorB": [
+    "coat_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatRoughness": [
+    "coat_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "coatIOR": [
+    "coat_IOR",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     5.0
+    ]
+   ],
+   "coatAnisotropy": [
+    "coat_anisotropy",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "coatRotation": [
+    "coat_rotation",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "coatNormal": [
+    "coat_normal",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatNormalX": [
+    "coat_normalx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatNormalY": [
+    "coat_normaly",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatNormalZ": [
+    "coat_normalz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "coatAffectColor": [
+    "coat_affect_color",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "coatAffectRoughness": [
+    "coat_affect_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "thinFilmThickness": [
+    "thin_film_thickness",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     2000.0
+    ]
+   ],
+   "thinFilmIOR": [
+    "thin_film_IOR",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     3.0
+    ]
+   ],
+   "emission": [
+    "emission",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "emissionColor": [
+    "emission_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorR": [
+    "emission_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorG": [
+    "emission_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorB": [
+    "emission_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacity": [
+    "opacity",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityR": [
+    "opacityr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityG": [
+    "opacityg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "opacityB": [
+    "opacityb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caustics": [
+    "caustics",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "internalReflections": [
+    "internal_reflections",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "exitToBackground": [
+    "exit_to_background",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "indirectDiffuse": [
+    "indirect_diffuse",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "indirectSpecular": [
+    "indirect_specular",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "dielectricPriority": [
+    "dielectric_priority",
+    "long",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId1": [
+    "aov_id1",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1": [
+    "id1",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1R": [
+    "id1r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1G": [
+    "id1g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id1B": [
+    "id1b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId2": [
+    "aov_id2",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2": [
+    "id2",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2R": [
+    "id2r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2G": [
+    "id2g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id2B": [
+    "id2b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId3": [
+    "aov_id3",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3": [
+    "id3",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3R": [
+    "id3r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3G": [
+    "id3g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id3B": [
+    "id3b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId4": [
+    "aov_id4",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4": [
+    "id4",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4R": [
+    "id4r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4G": [
+    "id4g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id4B": [
+    "id4b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId5": [
+    "aov_id5",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5": [
+    "id5",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5R": [
+    "id5r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5G": [
+    "id5g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id5B": [
+    "id5b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId6": [
+    "aov_id6",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6": [
+    "id6",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6R": [
+    "id6r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6G": [
+    "id6g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id6B": [
+    "id6b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId7": [
+    "aov_id7",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7": [
+    "id7",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7R": [
+    "id7r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7G": [
+    "id7g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id7B": [
+    "id7b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "aovId8": [
+    "aov_id8",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8": [
+    "id8",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8R": [
+    "id8r",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8G": [
+    "id8g",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "id8B": [
+    "id8b",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "out_aiToon": {
+   "message": [
+    "msg",
+    "message",
+    null,
+    null,
+    null,
+    null
+   ],
+   "caching": [
+    "cch",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "frozen": [
+    "fzn",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "isHistoricallyInteresting": [
+    "ihi",
+    "byte",
+    [
+     0.0
+    ],
+    [
+     255.0
+    ],
+    null,
+    null
+   ],
+   "nodeState": [
+    "nds",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     10.0
+    ],
+    null,
+    null,
+    [
+     "Normal:HasNoEffect:Blocking:Waiting-Normal=8:Waiting-HasNoEffect:Waiting-Blocking"
+    ]
+   ],
+   "binMembership": [
+    "bnm",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColor": [
+    "out",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorR": [
+    "outr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorG": [
+    "outg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outColorB": [
+    "outb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparency": [
+    "ot",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyR": [
+    "otr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyG": [
+    "otg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "outTransparencyB": [
+    "otb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCamera": [
+    "n",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraX": [
+    "nx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraY": [
+    "ny",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalCameraZ": [
+    "nz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColor": [
+    "hwc",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorR": [
+    "hwcr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorG": [
+    "hwcg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "hardwareColorB": [
+    "hwcb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "maskColor": [
+    "mask_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "maskColorR": [
+    "mask_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "maskColorG": [
+    "mask_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "maskColorB": [
+    "mask_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeColor": [
+    "edge_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeColorR": [
+    "edge_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeColorG": [
+    "edge_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeColorB": [
+    "edge_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemap": [
+    "edge_tonemap",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapR": [
+    "edge_tonemapr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapG": [
+    "edge_tonemapg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapB": [
+    "edge_tonemapb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapHueSaturation": [
+    "edge_tonemap_hue_saturation",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapHueSaturationR": [
+    "edge_tonemap_hue_saturationr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapHueSaturationG": [
+    "edge_tonemap_hue_saturationg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeTonemapHueSaturationB": [
+    "edge_tonemap_hue_saturationb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "edgeOpacity": [
+    "edge_opacity",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "edgeWidthScale": [
+    "edge_width_scale",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "silhouetteColor": [
+    "silhouette_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteColorR": [
+    "silhouette_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteColorG": [
+    "silhouette_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteColorB": [
+    "silhouette_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemap": [
+    "silhouette_tonemap",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapR": [
+    "silhouette_tonemapr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapG": [
+    "silhouette_tonemapg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapB": [
+    "silhouette_tonemapb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapHueSaturation": [
+    "silhouette_tonemap_hue_saturation",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapHueSaturationR": [
+    "silhouette_tonemap_hue_saturationr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapHueSaturationG": [
+    "silhouette_tonemap_hue_saturationg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteTonemapHueSaturationB": [
+    "silhouette_tonemap_hue_saturationb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "silhouetteOpacity": [
+    "silhouette_opacity",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "silhouetteWidthScale": [
+    "silhouette_width_scale",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "priority": [
+    "priority",
+    "long",
+    null,
+    null,
+    null,
+    null
+   ],
+   "enableSilhouette": [
+    "enable_silhouette",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "ignoreThroughput": [
+    "ignore_throughput",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "enable": [
+    "enable",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "idDifference": [
+    "id_difference",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "shaderDifference": [
+    "shader_difference",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "uvThreshold": [
+    "uv_threshold",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "angleThreshold": [
+    "angle_threshold",
+    "float",
+    [
+     0.0
+    ],
+    [
+     180.0
+    ],
+    null,
+    null
+   ],
+   "normalType": [
+    "normal_type",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "shading normal:smoothed normal:geometric normal"
+    ]
+   ],
+   "base": [
+    "base",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "baseColor": [
+    "base_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorR": [
+    "base_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorG": [
+    "base_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseColorB": [
+    "base_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemap": [
+    "base_tonemap",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapR": [
+    "base_tonemapr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapG": [
+    "base_tonemapg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapB": [
+    "base_tonemapb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapHueSaturation": [
+    "base_tonemap_hue_saturation",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapHueSaturationR": [
+    "base_tonemap_hue_saturationr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapHueSaturationG": [
+    "base_tonemap_hue_saturationg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "baseTonemapHueSaturationB": [
+    "base_tonemap_hue_saturationb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specular": [
+    "specular",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularColor": [
+    "specular_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorR": [
+    "specular_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorG": [
+    "specular_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularColorB": [
+    "specular_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularRoughness": [
+    "specular_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularAnisotropy": [
+    "specular_anisotropy",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "specularRotation": [
+    "specular_rotation",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "specularTonemap": [
+    "specular_tonemap",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapR": [
+    "specular_tonemapr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapG": [
+    "specular_tonemapg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapB": [
+    "specular_tonemapb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapHueSaturation": [
+    "specular_tonemap_hue_saturation",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapHueSaturationR": [
+    "specular_tonemap_hue_saturationr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapHueSaturationG": [
+    "specular_tonemap_hue_saturationg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "specularTonemapHueSaturationB": [
+    "specular_tonemap_hue_saturationb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "lights": [
+    "lights",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "highlightColor": [
+    "highlight_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "highlightColorR": [
+    "highlight_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "highlightColorG": [
+    "highlight_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "highlightColorB": [
+    "highlight_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "highlightSize": [
+    "highlight_size",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "aovHighlight": [
+    "aov_highlight",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLight": [
+    "rim_light",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLightColor": [
+    "rim_light_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLightColorR": [
+    "rim_light_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLightColorG": [
+    "rim_light_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLightColorB": [
+    "rim_light_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "rimLightWidth": [
+    "rim_light_width",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "rimLightTint": [
+    "rim_light_tint",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "aovRimLight": [
+    "aov_rim_light",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmission": [
+    "transmission",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmissionColor": [
+    "transmission_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorR": [
+    "transmission_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorG": [
+    "transmission_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionColorB": [
+    "transmission_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "transmissionRoughness": [
+    "transmission_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmissionAnisotropy": [
+    "transmission_anisotropy",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "transmissionRotation": [
+    "transmission_rotation",
+    "float",
+    null,
+    null,
+    [
+     0.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "sheen": [
+    "sheen",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "sheenColor": [
+    "sheen_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorR": [
+    "sheen_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorG": [
+    "sheen_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenColorB": [
+    "sheen_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "sheenRoughness": [
+    "sheen_roughness",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "emission": [
+    "emission",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     1.0
+    ]
+   ],
+   "emissionColor": [
+    "emission_color",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorR": [
+    "emission_colorr",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorG": [
+    "emission_colorg",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "emissionColorB": [
+    "emission_colorb",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "IOR": [
+    "IOR",
+    "float",
+    [
+     0.0
+    ],
+    null,
+    null,
+    [
+     3.0
+    ]
+   ],
+   "normal": [
+    "normal",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalX": [
+    "normalx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalY": [
+    "normaly",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "normalZ": [
+    "normalz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangent": [
+    "tangent",
+    "float3",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentX": [
+    "tangentx",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentY": [
+    "tangenty",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "tangentZ": [
+    "tangentz",
+    "float",
+    null,
+    null,
+    null,
+    null
+   ],
+   "indirectDiffuse": [
+    "indirect_diffuse",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "indirectSpecular": [
+    "indirect_specular",
+    "float",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "bumpMode": [
+    "bump_mode",
+    "enum",
+    [
+     0.0
+    ],
+    [
+     2.0
+    ],
+    null,
+    null,
+    [
+     "both:diffuse:specular"
+    ]
+   ],
+   "energyConserving": [
+    "energy_conserving",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "userId": [
+    "user_id",
+    "bool",
+    [
+     0.0
+    ],
+    [
+     1.0
+    ],
+    null,
+    null
+   ],
+   "aovPrefix": [
+    "aov_prefix",
+    "typed",
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

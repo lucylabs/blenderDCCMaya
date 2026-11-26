@@ -1,0 +1,555 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3872_ai_aovs",
+ "description": "Arnold > AOVs: mtoa.aovs AOVInterface addAOV diffuse / specular / N (vector) / Z, getAOVs, aiAOV_* nodes with driver / filter connections into defaultArnoldRenderOptions.aovList, removeAOV.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_after": [
+   [
+    "aiAOV_N",
+    "aiAOV_Z",
+    "aiAOV_diffuse"
+   ],
+   [
+    0,
+    1,
+    2,
+    3
+   ],
+   [
+    "N",
+    "Z",
+    "diffuse"
+   ]
+  ],
+  "out_aovs": [
+   [
+    "N",
+    "aiAOV_N"
+   ],
+   [
+    "Z",
+    "aiAOV_Z"
+   ],
+   [
+    "diffuse",
+    "aiAOV_diffuse"
+   ],
+   [
+    "specular",
+    "aiAOV_specular"
+   ]
+  ],
+  "out_list": [
+   "defaultArnoldRenderOptions.aovList[0]",
+   "aiAOV_diffuse.message",
+   "defaultArnoldRenderOptions.aovList[1]",
+   "aiAOV_specular.message",
+   "defaultArnoldRenderOptions.aovList[2]",
+   "aiAOV_N.message",
+   "defaultArnoldRenderOptions.aovList[3]",
+   "aiAOV_Z.message"
+  ],
+  "out_made": [
+   [
+    "diffuse",
+    "aiAOV_diffuse",
+    0
+   ],
+   [
+    "specular",
+    "aiAOV_specular",
+    1
+   ],
+   [
+    "N",
+    "aiAOV_N",
+    2
+   ],
+   [
+    "Z",
+    "aiAOV_Z",
+    3
+   ]
+  ],
+  "out_nodes": [
+   "aiAOV_N",
+   "aiAOV_Z",
+   "aiAOV_diffuse",
+   "aiAOV_specular"
+  ],
+  "out_tables": {
+   "aiAOV_N": {
+    "name": "aiAOV_N",
+    "type": "aiAOV",
+    "inherited": [
+     "THdependNode",
+     "aiAOV"
+    ],
+    "classification": [
+     ""
+    ],
+    "all": [
+     "message",
+     "caching",
+     "frozen",
+     "isHistoricallyInteresting",
+     "nodeState",
+     "binMembership",
+     "enabled",
+     "name",
+     "type",
+     "defaultValue",
+     "prefix",
+     "layerName",
+     "outputs",
+     "outputs.driver",
+     "outputs.filter",
+     "outputs.compression",
+     "lightPathExpression",
+     "lightGroups",
+     "globalAov",
+     "lightGroupsList",
+     "camera",
+     "denoise"
+    ],
+    "keyable": null,
+    "values": {
+     "message": "error",
+     "caching": [
+      "bool",
+      false
+     ],
+     "frozen": [
+      "bool",
+      false
+     ],
+     "isHistoricallyInteresting": [
+      "byte",
+      2
+     ],
+     "nodeState": [
+      "enum",
+      0
+     ],
+     "binMembership": [
+      "string",
+      null
+     ],
+     "enabled": [
+      "bool",
+      true
+     ],
+     "name": [
+      "string",
+      "N"
+     ],
+     "type": [
+      "enum",
+      7
+     ],
+     "defaultValue": "error",
+     "prefix": [
+      "string",
+      ""
+     ],
+     "layerName": [
+      "string",
+      ""
+     ],
+     "outputs": "error",
+     "lightPathExpression": [
+      "string",
+      ""
+     ],
+     "lightGroups": [
+      "bool",
+      false
+     ],
+     "globalAov": [
+      "bool",
+      true
+     ],
+     "lightGroupsList": [
+      "string",
+      ""
+     ],
+     "camera": [
+      "string",
+      ""
+     ],
+     "denoise": [
+      "bool",
+      false
+     ]
+    },
+    "connections": [
+     "aiAOV_N.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_N.outputs[0].filter",
+     "aiAOVFilter1.message",
+     "aiAOV_N.message",
+     "defaultArnoldRenderOptions.aovList[2]"
+    ]
+   },
+   "aiAOV_Z": {
+    "name": "aiAOV_Z",
+    "type": "aiAOV",
+    "inherited": [
+     "THdependNode",
+     "aiAOV"
+    ],
+    "classification": [
+     ""
+    ],
+    "all": [
+     "message",
+     "caching",
+     "frozen",
+     "isHistoricallyInteresting",
+     "nodeState",
+     "binMembership",
+     "enabled",
+     "name",
+     "type",
+     "defaultValue",
+     "prefix",
+     "layerName",
+     "outputs",
+     "outputs.driver",
+     "outputs.filter",
+     "outputs.compression",
+     "lightPathExpression",
+     "lightGroups",
+     "globalAov",
+     "lightGroupsList",
+     "camera",
+     "denoise"
+    ],
+    "keyable": null,
+    "values": {
+     "message": "error",
+     "caching": [
+      "bool",
+      false
+     ],
+     "frozen": [
+      "bool",
+      false
+     ],
+     "isHistoricallyInteresting": [
+      "byte",
+      2
+     ],
+     "nodeState": [
+      "enum",
+      0
+     ],
+     "binMembership": [
+      "string",
+      null
+     ],
+     "enabled": [
+      "bool",
+      true
+     ],
+     "name": [
+      "string",
+      "Z"
+     ],
+     "type": [
+      "enum",
+      4
+     ],
+     "defaultValue": "error",
+     "prefix": [
+      "string",
+      ""
+     ],
+     "layerName": [
+      "string",
+      ""
+     ],
+     "outputs": "error",
+     "lightPathExpression": [
+      "string",
+      ""
+     ],
+     "lightGroups": [
+      "bool",
+      false
+     ],
+     "globalAov": [
+      "bool",
+      true
+     ],
+     "lightGroupsList": [
+      "string",
+      ""
+     ],
+     "camera": [
+      "string",
+      ""
+     ],
+     "denoise": [
+      "bool",
+      false
+     ]
+    },
+    "connections": [
+     "aiAOV_Z.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_Z.outputs[0].filter",
+     "aiAOVFilter2.message",
+     "aiAOV_Z.message",
+     "defaultArnoldRenderOptions.aovList[3]"
+    ]
+   },
+   "aiAOV_diffuse": {
+    "name": "aiAOV_diffuse",
+    "type": "aiAOV",
+    "inherited": [
+     "THdependNode",
+     "aiAOV"
+    ],
+    "classification": [
+     ""
+    ],
+    "all": [
+     "message",
+     "caching",
+     "frozen",
+     "isHistoricallyInteresting",
+     "nodeState",
+     "binMembership",
+     "enabled",
+     "name",
+     "type",
+     "defaultValue",
+     "prefix",
+     "layerName",
+     "outputs",
+     "outputs.driver",
+     "outputs.filter",
+     "outputs.compression",
+     "lightPathExpression",
+     "lightGroups",
+     "globalAov",
+     "lightGroupsList",
+     "camera",
+     "denoise"
+    ],
+    "keyable": null,
+    "values": {
+     "message": "error",
+     "caching": [
+      "bool",
+      false
+     ],
+     "frozen": [
+      "bool",
+      false
+     ],
+     "isHistoricallyInteresting": [
+      "byte",
+      2
+     ],
+     "nodeState": [
+      "enum",
+      0
+     ],
+     "binMembership": [
+      "string",
+      null
+     ],
+     "enabled": [
+      "bool",
+      true
+     ],
+     "name": [
+      "string",
+      "diffuse"
+     ],
+     "type": [
+      "enum",
+      5
+     ],
+     "defaultValue": "error",
+     "prefix": [
+      "string",
+      ""
+     ],
+     "layerName": [
+      "string",
+      ""
+     ],
+     "outputs": "error",
+     "lightPathExpression": [
+      "string",
+      ""
+     ],
+     "lightGroups": [
+      "bool",
+      false
+     ],
+     "globalAov": [
+      "bool",
+      true
+     ],
+     "lightGroupsList": [
+      "string",
+      ""
+     ],
+     "camera": [
+      "string",
+      ""
+     ],
+     "denoise": [
+      "bool",
+      false
+     ]
+    },
+    "connections": [
+     "aiAOV_diffuse.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_diffuse.outputs[0].filter",
+     "defaultArnoldFilter.message",
+     "aiAOV_diffuse.message",
+     "defaultArnoldRenderOptions.aovList[0]"
+    ]
+   },
+   "aiAOV_specular": {
+    "name": "aiAOV_specular",
+    "type": "aiAOV",
+    "inherited": [
+     "THdependNode",
+     "aiAOV"
+    ],
+    "classification": [
+     ""
+    ],
+    "all": [
+     "message",
+     "caching",
+     "frozen",
+     "isHistoricallyInteresting",
+     "nodeState",
+     "binMembership",
+     "enabled",
+     "name",
+     "type",
+     "defaultValue",
+     "prefix",
+     "layerName",
+     "outputs",
+     "outputs.driver",
+     "outputs.filter",
+     "outputs.compression",
+     "lightPathExpression",
+     "lightGroups",
+     "globalAov",
+     "lightGroupsList",
+     "camera",
+     "denoise"
+    ],
+    "keyable": null,
+    "values": {
+     "message": "error",
+     "caching": [
+      "bool",
+      false
+     ],
+     "frozen": [
+      "bool",
+      false
+     ],
+     "isHistoricallyInteresting": [
+      "byte",
+      2
+     ],
+     "nodeState": [
+      "enum",
+      0
+     ],
+     "binMembership": [
+      "string",
+      null
+     ],
+     "enabled": [
+      "bool",
+      true
+     ],
+     "name": [
+      "string",
+      "specular"
+     ],
+     "type": [
+      "enum",
+      5
+     ],
+     "defaultValue": "error",
+     "prefix": [
+      "string",
+      ""
+     ],
+     "layerName": [
+      "string",
+      ""
+     ],
+     "outputs": "error",
+     "lightPathExpression": [
+      "string",
+      ""
+     ],
+     "lightGroups": [
+      "bool",
+      false
+     ],
+     "globalAov": [
+      "bool",
+      true
+     ],
+     "lightGroupsList": [
+      "string",
+      ""
+     ],
+     "camera": [
+      "string",
+      ""
+     ],
+     "denoise": [
+      "bool",
+      false
+     ]
+    },
+    "connections": [
+     "aiAOV_specular.outputs[0].driver",
+     "defaultArnoldDriver.message",
+     "aiAOV_specular.outputs[0].filter",
+     "defaultArnoldFilter.message",
+     "aiAOV_specular.message",
+     "defaultArnoldRenderOptions.aovList[1]"
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent.parent
-BUTTONS_END = {"close", "apply", "apply and close", "reset tool", "tool help"}
+BUTTONS_END = {"close", "apply", "apply and close", "reset tool", "tool help", "cancel"}
 
 
 def norm(s):
@@ -244,7 +244,8 @@ def compare_item(m, k):
         res["verdict"] = "kit: operator missing"
         return res
     if m.get("tool"):
-        settings = (m["tool"].get("settings") or {}).get("qt") or next(
+        st = m["tool"].get("settings")      # maya_ui_record: a dump dict; editor_menu_record: the Qt list itself
+        settings = (st if isinstance(st, list) else (st or {}).get("qt")) or next(
             (w.get("qt") for w in wins if w.get("name") == "ToolSettings"), [])
         res["maya_tool_fields"] = len(maya_fields(settings or [])[0])
         kt = k.get("tool")
@@ -274,13 +275,20 @@ def main():
     ap.add_argument("--maya", default=str(HERE / "out" / "maya_ui.jsonl"))
     ap.add_argument("--kit", default=str(HERE / "out" / "kit_ui.json"))
     ap.add_argument("--report", default=str(PROJ / "parity" / "report_ui.md"))
+    ap.add_argument("--json", default=str(HERE / "out" / "ui_compare.json"),
+                    help="per-row comparison (a worker's own copy: pass its own path)")
+    ap.add_argument("--no-summary", action="store_true", help="don't rewrite the committed ui_summary.json")
+    ap.add_argument("--targets", default=str(HERE / "targets.json"))
+    ap.add_argument("--section", default="",
+                    help="write a section of report_ui.md with this heading instead of the whole report (editor "
+                         "menus: out/editors_section.md, which the main report appends)")
     a = ap.parse_args()
     maya = {}
     for ln in open(a.maya):
         r = json.loads(ln)
         maya[(r["path"], r["kind"])] = r
     kit = {(r["path"], r["kind"]): r for r in json.load(open(a.kit))}
-    targets = json.load(open(HERE / "targets.json"))
+    targets = json.load(open(a.targets))
     rows = []
     for t in targets:
         key = (t["path"], t["kind"])
@@ -303,15 +311,16 @@ def main():
         if k:
             row["kit_box"] = k.get("box")
         rows.append(row)
-    json.dump(rows, open(HERE / "out" / "ui_compare.json", "w"), indent=0)
+    json.dump(rows, open(a.json, "w"), indent=0)
     # compact, committed summary (master/build_master.py reads it; out/ is git-ignored)
     summ = [{"path": r["path"], "kind": r["kind"], "verdict": r["verdict"], "diffs": len(r.get("diffs", [])),
              "fields": r.get("maya_fields"), "matched": r.get("matched")} for r in rows]
-    (HERE / "ui_summary.json").write_text(json.dumps(summ, indent=0))
-    write_report(rows, a.report)
+    if not a.no_summary:
+        (HERE / "ui_summary.json").write_text(json.dumps(summ, indent=0))
+    write_report(rows, a.report, a.section)
 
 
-def write_report(rows, path):
+def write_report(rows, path, section=""):
     opt = [r for r in rows if r["kind"] == "option"]
     item = [r for r in rows if r["kind"] == "item"]
     vo = Counter(r["verdict"] for r in opt)
@@ -373,6 +382,19 @@ def write_report(rows, path):
         tool = (" tool %s" % r["maya_tool"]) if r.get("maya_tool") else ""
         kit = (" -> kit %s" % r.get("kit_action")) if r.get("kit_action") else ""
         L.append("- %s: Maya %s%s; %s%s" % (r["path"], titles or r.get("maya_kind") or "", tool, r["verdict"], kit))
+    if section:
+        # one section of report_ui.md: headings one level down, the general introduction left out
+        body = L[L.index("## Summary") + 2:]
+        L = ["## " + section, ""] + [("#" + x) if x.startswith("#") else x for x in body]
+        Path(path).write_text("\n".join(L) + "\n")
+        print("option boxes:", dict(vo))
+        print("items:", dict(vi))
+        return
+    # the tools (compare_tools.py) and editor menus (compare_ui.py --section) sections, when those have been run
+    for extra in ("tools_section.md", "editors_section.md", "arnold_section.md"):
+        f = HERE / "out" / extra
+        if f.exists():
+            L += [""] + f.read_text().rstrip("\n").split("\n")
     Path(path).write_text("\n".join(L) + "\n")
     print("option boxes:", dict(vo))
     print("items:", dict(vi))

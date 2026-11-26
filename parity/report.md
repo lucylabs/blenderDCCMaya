@@ -1,6 +1,6 @@
 # Maya parity report
 
-Generated 2026-11-26T21:25:48. Maya golden: Autodesk MAYA 2027.3 (recorded 2026-11-24T15:26:00).
+Generated 2026-11-27T00:05:11. Maya golden: Autodesk MAYA 2027.3 (recorded 2026-11-26T23:06:03).
 
 Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, 'uv': 0.0001, 'out': 0.001, 'normal': 0.001, 'weight': 0.001}. "adapter" = the command is missing from the kit's cmds shim and was run through the matching kit menu operator (blender_adapters.py).
 
@@ -1571,6 +1571,11 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 2928_trax_eval_disabled_blend | PASS | 0 |  |  |
 | 2929_me_smooth_proxy_shapes | PASS | 0 |  |  |
 | 2930_me_smooth_proxy_follow | PASS | 0 |  |  |
+| 2931_trax_match_full | PASS | 0 |  |  |
+| 2932_trax_match_projected | PASS | 0 |  |  |
+| 2933_trax_match_translation | PASS | 0 |  |  |
+| 2934_trax_match_rotation | PASS | 0 |  |  |
+| 2935_trax_match_projected_translation | PASS | 0 |  |  |
 | 3000_uve_stack_and_orient_shells | PASS | 0 |  |  |
 | 3001_uve19_update_psd_networks | PASS | 0 |  |  |
 | 3002_sh19_merge_targets_into_source | PASS | 0 |  |  |
@@ -1681,6 +1686,13 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 3302_piv_scale_p_partial_freeze | PASS | 0 |  |  |
 | 3303_piv_keyed_rotate_pivot | PASS | 0 |  |  |
 | 3304_piv_locator_local_position | PASS | 0 |  |  |
+| 3305_piv_group_world_center | PASS | 0 |  |  |
+| 3306_piv_rebuild_surface_deg7 | PASS | 0 |  |  |
+| 3307_piv_io_fbx_abc | PASS | 0 |  |  |
+| 3307_piv_io_fbx_abc@fbx | PASS | 0 |  |  |
+| 3307_piv_io_fbx_abc@abc | PASS | 0 |  |  |
+| 3307_piv_io_fbx_abc@re-fbx | PASS | 0 |  |  |
+| 3307_piv_io_fbx_abc@re-abc | PASS | 0 |  |  |
 | 330_uv_edit_move_shell | PASS | 0 |  |  |
 | 331_uv_edit_rotate_shell | PASS | 0 |  |  |
 | 332_uv_edit_scale_shell | PASS | 0 |  |  |
@@ -1701,7 +1713,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 3406_mel_keyframes | PASS | 0 |  |  |
 | 3407_mel_hierarchy | PASS | 0 |  |  |
 | 3408_mel_select_ls | PASS | 0 |  |  |
-| 3409_mel_extrude_bevel | FAIL | 1 |  |  |
+| 3409_mel_extrude_bevel | PASS | 0 |  |  |
 | 340_uv_straighten_border | PASS | 0 |  |  |
 | 3410_mel_switch_while | PASS | 0 |  |  |
 | 3411_mel_catch_eval | PASS | 0 |  |  |
@@ -1819,9 +1831,9 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 352_layer_visibility | PASS | 0 |  |  |
 | 353_layer_display_type | PASS | 0 |  |  |
 | 354_layer_playback_delete | PASS | 0 |  |  |
-| 3550_ma_history_chain | FAIL | 10 |  |  |
-| 3550_ma_history_chain@ma | FAIL | 10 |  |  |
-| 3550_ma_history_chain@re-ma | FAIL | 10 |  |  |
+| 3550_ma_history_chain | PASS | 0 |  |  |
+| 3550_ma_history_chain@ma | PASS | 0 |  |  |
+| 3550_ma_history_chain@re-ma | PASS | 0 |  |  |
 | 3551_ma_primitives_history | PASS | 0 |  |  |
 | 3551_ma_primitives_history@ma | PASS | 0 |  |  |
 | 3551_ma_primitives_history@re-ma | PASS | 0 |  |  |
@@ -1831,6 +1843,24 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 3553_ma_custom_attrs_connections | PASS | 0 |  |  |
 | 3553_ma_custom_attrs_connections@ma | PASS | 0 |  |  |
 | 3553_ma_custom_attrs_connections@re-ma | PASS | 0 |  |  |
+| 3554_ma_deformer_stack | PASS | 0 |  |  |
+| 3554_ma_deformer_stack@ma | PASS | 0 |  |  |
+| 3554_ma_deformer_stack@re-ma | PASS | 0 |  |  |
+| 3555_ma_constraints | PASS | 0 |  |  |
+| 3555_ma_constraints@ma | PASS | 0 |  |  |
+| 3555_ma_constraints@re-ma | PASS | 0 |  |  |
+| 3556_ma_nurbs_surfaces | PASS | 0 |  |  |
+| 3556_ma_nurbs_surfaces@ma | PASS | 0 |  |  |
+| 3556_ma_nurbs_surfaces@re-ma | PASS | 0 |  |  |
+| 3557_ma_reference | LIMIT | 1 |  |  |
+| 3557_ma_reference@ma | LIMIT | 1 |  |  |
+| 3557_ma_reference@re-ma | PASS | 0 |  |  |
+| 3558_ma_replay_flags | PASS | 0 |  |  |
+| 3558_ma_replay_flags@ma | PASS | 0 |  |  |
+| 3558_ma_replay_flags@re-ma | PASS | 0 |  |  |
+| 3559_ma_slow_fast_tangents | PASS | 0 |  |  |
+| 3559_ma_slow_fast_tangents@ma | PASS | 0 |  |  |
+| 3559_ma_slow_fast_tangents@re-ma | PASS | 0 |  |  |
 | 355_layer_hierarchy | PASS | 0 |  |  |
 | 356_sets_create | PASS | 0 |  |  |
 | 357_sets_add_remove | PASS | 0 |  |  |
@@ -1842,7 +1872,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 3602_al_smart_direct_cut | PASS | 0 |  |  |
 | 3603_al_sparse_direct | PASS | 0 |  |  |
 | 3604_al_smart_constraint | PASS | 0 |  |  |
-| 3605_al_smart_fidelity_constraint | FAIL | 4 |  |  |
+| 3605_al_smart_fidelity_constraint | PASS | 0 |  |  |
 | 3606_al_sparse_constraint | PASS | 0 |  |  |
 | 3607_al_oversampling | PASS | 0 |  |  |
 | 3608_al_bake_layered_plain | PASS | 0 |  |  |
@@ -1850,36 +1880,274 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 360_sets_union_intersection | PASS | 0 |  |  |
 | 3610_al_bake_layered_remove_attrs | PASS | 0 |  |  |
 | 3611_al_bake_layered_clear_anim | PASS | 0 |  |  |
-| 3612_al_bake_layered_smart | FAIL | 2 |  |  |
+| 3612_al_bake_layered_smart | PASS | 0 |  |  |
 | 3613_al_bake_layered_sparse | PASS | 0 |  |  |
 | 3614_al_bake_layered_resolve | PASS | 0 |  |  |
-| 3615_al_bake_layered_two_new_layer_smart | FAIL | 2 |  |  |
+| 3615_al_bake_layered_two_new_layer_smart | PASS | 0 |  |  |
 | 3620_al_merge_base_layer | PASS | 0 |  |  |
 | 3621_al_merge_two_layers | PASS | 0 |  |  |
 | 3622_al_merge_none_selected | PASS | 0 |  |  |
 | 3623_al_merge_keep_layers | PASS | 0 |  |  |
 | 3624_al_merge_sample_by2 | PASS | 0 |  |  |
 | 3625_al_merge_result_override | PASS | 0 |  |  |
-| 3626_al_merge_smart_base | FAIL | 3 |  |  |
+| 3626_al_merge_smart_base | PASS | 0 |  |  |
 | 3627_al_merge_smart_two_layers | FAIL | 1 |  |  |
-| 3628_al_merge_override_layer_base | FAIL | 4 |  |  |
+| 3628_al_merge_override_layer_base | PASS | 0 |  |  |
 | 3629_al_merge_base_only_selected | PASS | 0 |  |  |
-| 3630_al_merge_smart_fidelity | FAIL | 5 |  |  |
+| 3630_al_merge_smart_fidelity | PASS | 0 |  |  |
 | 3631_al_merge_oversampling2 | PASS | 0 |  |  |
 | 36_append_polygon | PASS | 0 |  |  |
 | 3700_uifix_bridge_cmd_default | PASS | 0 |  |  |
 | 3701_uifix_nurbs_plane_degrees | PASS | 0 |  |  |
 | 37_split_polysplit | PASS | 0 |  | #27 |
+| 3800_ai_standard_surface | PASS | 0 |  |  |
+| 3801_ai_standard_hair | PASS | 0 |  |  |
+| 3802_ai_flat | PASS | 0 |  |  |
+| 3803_ai_lambert | PASS | 0 |  |  |
+| 3804_ai_toon | PASS | 0 |  |  |
+| 3805_ai_mix_shader | PASS | 0 |  |  |
+| 3806_ai_layer_shader | PASS | 0 |  |  |
+| 3807_ai_matte_shaders | PASS | 0 |  |  |
+| 3808_ai_car_paint_two_sided | PASS | 0 |  |  |
+| 3809_ai_utility_shaders | PASS | 0 |  |  |
+| 3810_ai_switch_shaders | PASS | 0 |  |  |
+| 3811_ai_volume_shaders | PASS | 0 |  |  |
+| 3812_ai_stylized_shaders | PASS | 0 |  |  |
+| 3813_ai_legacy_shaders | PASS | 0 |  |  |
+| 3814_ai_other_shaders | PASS | 0 |  |  |
+| 3815_ai_image | PASS | 0 |  |  |
+| 3816_ai_noise | PASS | 0 |  |  |
+| 3817_ai_textures_a | PASS | 0 |  |  |
+| 3818_ai_textures_b | PASS | 0 |  |  |
+| 3819_ai_normal_map | PASS | 0 |  |  |
+| 3820_ai_bump | PASS | 0 |  |  |
+| 3821_ai_ramps | PASS | 0 |  |  |
+| 3822_ai_color_correct_range | PASS | 0 |  |  |
+| 3823_ai_layer_composite | PASS | 0 |  |  |
+| 3824_ai_facing_ratio_user_data | PASS | 0 |  |  |
+| 3825_ai_utilities_a | PASS | 0 |  |  |
+| 3826_ai_utilities_b | PASS | 0 |  |  |
+| 3827_ai_utilities_c | PASS | 0 |  |  |
+| 3828_ai_math_a | PASS | 0 |  |  |
+| 3829_ai_math_b | PASS | 0 |  |  |
+| 3830_ai_conversion | PASS | 0 |  |  |
+| 3831_ai_aov_utilities | PASS | 0 |  |  |
+| 3832_ai_volume_utilities | PASS | 0 |  |  |
+| 3833_ai_imagers | PASS | 0 |  |  |
+| 3834_ai_operators | PASS | 0 |  |  |
+| 3835_ai_render_nodes | PASS | 0 |  |  |
+| 3836_ai_physical_sky | PASS | 0 |  |  |
+| 3837_ai_light_filters | PASS | 0 |  |  |
+| 3838_ai_ranges_surface | PASS | 0 |  |  |
+| 3839_ai_ranges_textures | PASS | 0 |  |  |
+| 3840_ai_standard_surface_set | PASS | 0 |  |  |
+| 3841_ai_range_errors | PASS | 0 |  |  |
+| 3842_ai_assign_object | PASS | 0 |  |  |
+| 3843_ai_assign_faces | PASS | 0 |  |  |
+| 3844_ai_network_image_normal | PASS | 0 |  |  |
+| 3845_ai_network_noise_cc | PASS | 0 |  |  |
+| 3846_ai_mix_shader | PASS | 0 |  |  |
+| 3847_ai_layer_shader | PASS | 0 |  |  |
+| 3848_ai_ramp_rgb | PASS | 0 |  |  |
+| 3849_ai_maya_shader_ai_attrs | PASS | 0 |  |  |
+| 3850_ai_mesh_ai_attrs | PASS | 0 |  |  |
+| 3851_ai_camera_ai_attrs | PASS | 0 |  |  |
+| 3852_ai_displacement | PASS | 0 |  |  |
+| 3853_ai_maya_file_texture | PASS | 0 |  |  |
+| 3854_ai_rename_delete | PASS | 0 |  |  |
+| 3855_ai_duplicate_network | PASS | 0 |  |  |
+| 3860_ai_area_light | PASS | 0 |  |  |
+| 3861_ai_sky_dome_light | PASS | 0 |  |  |
+| 3862_ai_photometric_light | PASS | 0 |  |  |
+| 3863_ai_light_portal | PASS | 0 |  |  |
+| 3864_ai_mesh_light | PASS | 0 |  |  |
+| 3865_ai_lights_shading_node | PASS | 0 |  |  |
+| 3866_ai_light_values | PASS | 0 |  |  |
+| 3867_ai_maya_lights_ai_attrs | PASS | 0 |  |  |
+| 3868_ai_light_filters | PASS | 0 |  |  |
+| 3870_ai_render_options | PASS | 0 |  |  |
+| 3871_ai_render_options_set | PASS | 0 |  |  |
+| 3872_ai_aovs | PASS | 0 |  |  |
+| 3873_ai_aov_manual | PASS | 0 |  |  |
+| 3874_ai_drivers | PASS | 0 |  |  |
+| 3875_ai_flush_cache | PASS | 0 |  |  |
+| 3876_ai_atmosphere_imagers | PASS | 0 |  |  |
+| 3877_ai_aov_light_groups | PASS | 0 |  |  |
+| 3878_ai_operators | PASS | 0 |  |  |
+| 3879_ai_keyed_attrs | TODO | 5 |  |  |
+| 3890_ai_ma_shading | PASS | 0 |  |  |
+| 3890_ai_ma_shading@ma | PASS | 0 |  |  |
+| 3890_ai_ma_shading@re-ma | PASS | 0 |  |  |
+| 3891_ai_ma_lights | PASS | 0 |  |  |
+| 3891_ai_ma_lights@ma | PASS | 0 |  |  |
+| 3891_ai_ma_lights@re-ma | PASS | 0 |  |  |
+| 3892_ai_ma_render_options | PASS | 0 |  |  |
+| 3892_ai_ma_render_options@ma | PASS | 0 |  |  |
+| 3892_ai_ma_render_options@re-ma | PASS | 0 |  |  |
 | 38_connect | PASS | 0 |  | #322, #421 |
+| 3900_mash_create_default | PASS | 0 |  |  |
+| 3901_mash_instancer_linear | PASS | 0 |  |  |
+| 3902_mash_repro_linear | PASS | 0 |  |  |
+| 3903_mash_linear_params | PASS | 0 |  |  |
+| 3904_mash_linear_center | PASS | 0 |  |  |
+| 3905_mash_linear_rot_scale | PASS | 0 |  |  |
+| 3906_mash_radial_default | PASS | 0 |  |  |
+| 3907_mash_radial_params | PASS | 0 |  |  |
+| 3908_mash_spherical_default | LIMIT | 20 |  |  |
+| 3909_mash_spherical_params | LIMIT | 20 |  |  |
+| 3910_mash_grid_default | PASS | 0 |  |  |
+| 3911_mash_grid_params | PASS | 0 |  |  |
+| 3912_mash_initial_state | PASS | 0 |  |  |
+| 3913_mash_mesh_scatter | LIMIT | 30 |  |  |
+| 3914_mash_mesh_vertex | PASS | 0 |  |  |
+| 3915_mash_mesh_random_vertex | LIMIT | 30 |  |  |
+| 3916_mash_mesh_face | PASS | 0 |  |  |
+| 3917_mash_mesh_random_face | LIMIT | 30 |  |  |
+| 3918_mash_mesh_voxel | PASS | 0 |  |  |
+| 3919_mash_mesh_edge | PASS | 0 |  |  |
+| 3920_mash_mesh_random_edge | LIMIT | 26 |  |  |
+| 3921_mash_mesh_uv | LIMIT | 30 |  |  |
+| 3922_mash_mesh_scatter_area | LIMIT | 30 |  |  |
+| 3923_mash_mesh_vertex_plane | PASS | 0 |  |  |
+| 3924_mash_mesh_face_plane | PASS | 0 |  |  |
+| 3925_mash_volume | LIMIT | 20 |  |  |
+| 3926_mash_set_point_count | PASS | 0 |  |  |
+| 3927_mash_rename | PASS | 0 |  |  |
+| 3928_mash_two_objects_repro | PASS | 0 |  |  |
+| 3930_mash_random_default | LIMIT | 20 |  |  |
+| 3931_mash_offset | PASS | 0 |  |  |
+| 3932_mash_offset_multiply | PASS | 0 |  |  |
+| 3933_mash_transform | PASS | 0 |  |  |
+| 3934_mash_signal_noise | LIMIT | 30 |  |  |
+| 3935_mash_signal_trig | PASS | 0 |  |  |
+| 3936_mash_curve | TODO | 70 |  |  |
+| 3937_mash_color | PASS | 0 |  |  |
+| 3938_mash_id_two_objects | PASS | 0 |  |  |
+| 3939_mash_id_cycle | LIMIT | 29 |  |  |
+| 3940_mash_time | PASS | 0 |  |  |
+| 3941_mash_visibility_falloff | PASS | 0 |  |  |
+| 3942_mash_delay | PASS | 0 |  |  |
+| 3943_mash_offset_falloff | PASS | 0 |  |  |
+| 3944_mash_strength | PASS | 0 |  |  |
+| 3945_mash_replicator | PASS | 0 |  |  |
+| 3946_mash_orient_target | PASS | 0 |  |  |
+| 3947_mash_influence | TODO | 30 |  |  |
+| 3948_mash_python | TODO | 21 |  |  |
+| 3949_mash_offset_keyed | PASS | 0 |  |  |
+| 3950_mash_signal_trig_rot | PASS | 0 |  |  |
+| 3951_mash_id_fixed | PASS | 0 |  |  |
+| 3952_mash_offset_falloff_cube | PASS | 0 |  |  |
+| 3953_mash_visibility_reverse | PASS | 0 |  |  |
+| 3954_mash_instancer_offset | PASS | 0 |  |  |
+| 3955_mash_chain | PASS | 0 |  |  |
+| 3956_mash_orient_default | PASS | 0 |  |  |
+| 3960_mash_switch_geometry | UNVERIFIED | 6 |  |  |
+| 3961_mash_mesh_from_points | PASS | 0 |  |  |
+| 3962_mash_instancer_pivot | TODO | 1 | unsupported |  |
+| 3963_mash_mash_deformer | TODO | 2 | unsupported |  |
+| 3964_mash_blend_deformer | TODO | 2 | unsupported |  |
+| 3965_mash_jiggle_deformer | TODO | 2 | unsupported |  |
+| 3966_mash_shell_dynamics | TODO | 6 |  |  |
+| 3967_mash_add_solver | TODO | 4 |  |  |
+| 3968_mash_particles_distribute | TODO | 3 | unsupported |  |
+| 3969_mash_breakout | TODO | 4 |  |  |
+| 3970_mash_noise | LIMIT | 30 |  |  |
+| 3971_mash_trig | UNVERIFIED | 3 |  |  |
+| 3972_mash_spring | TODO | 31 |  |  |
+| 3973_mash_symmetry | PASS | 0 |  |  |
+| 3974_mash_world | TODO | 6 |  |  |
+| 3975_mash_explode | TODO | 11 |  |  |
+| 3976_mash_blend | UNVERIFIED | 10 |  |  |
+| 3977_mash_inherit | UNVERIFIED | 3 |  |  |
+| 3978_mash_placer | PASS | 0 |  |  |
+| 3979_mash_points | TODO | 2 |  |  |
+| 3980_mash_flight | TODO | 18 |  |  |
+| 3981_mash_trails | TODO | 3 |  |  |
+| 3982_mash_visibility_plain | PASS | 0 |  |  |
+| 3983_mash_strength_half | PASS | 0 |  |  |
+| 3984_mash_falloff_inner_invert | PASS | 0 |  |  |
+| 3985_mash_radial_amounts | PASS | 0 |  |  |
+| 3986_mash_grid_amounts | PASS | 0 |  |  |
+| 3987_mash_delay_offset | PASS | 0 |  |  |
+| 3988_mash_replicator_points | PASS | 0 |  |  |
+| 3989_mash_transform_falloff | PASS | 0 |  |  |
+| 3990_mash_color_falloff | PASS | 0 |  |  |
+| 3991_mash_orient_velocity | PASS | 0 |  |  |
+| 3992_mash_radial_offset | TODO | 28 |  |  |
+| 3993_mash_instancer_two_objects | PASS | 0 |  |  |
+| 3994_mash_vertex_wrap | PASS | 0 |  |  |
+| 3995_mash_linear_one | PASS | 0 |  |  |
+| 3996_mash_signal_cos_scale | PASS | 0 |  |  |
+| 3997_mash_maths | UNVERIFIED | 3 |  |  |
+| 3998_mash_two_networks | PASS | 0 |  |  |
+| 3999_mash_delete_network | PASS | 0 |  |  |
 | 39_insert_edge_loop | PASS | 0 |  | #321 |
+| 4000_ig_create_default | LIMIT | 1 |  |  |
+| 4001_ig_create_params | LIMIT | 1 |  |  |
+| 4002_ig_create_seed | LIMIT | 4 |  |  |
+| 4003_ig_density_rounding | LIMIT | 1 |  |  |
+| 4004_ig_sphere | LIMIT | 4 |  |  |
+| 4005_ig_no_hair | PASS | 0 |  |  |
+| 4006_ig_cvcount10 | LIMIT | 1 |  |  |
+| 4007_ig_transformed_mesh | LIMIT | 1 |  |  |
+| 4008_ig_two_descriptions | LIMIT | 4 |  |  |
+| 4009_ig_query | LIMIT | 1 |  |  |
 | 400_wf_table | LIMIT | 10 |  |  |
+| 4010_ig_rebuild_cv8 | LIMIT | 1 |  |  |
+| 4011_ig_rebuild_global_4 | LIMIT | 1 |  |  |
+| 4012_ig_density_scale | LIMIT | 1 |  |  |
+| 4013_ig_width | LIMIT | 1 |  |  |
+| 4014_ig_delete | PASS | 0 |  |  |
+| 4015_ig_base_attrs_baked | LIMIT | 1 |  |  |
+| 4016_ig_mod_scale | LIMIT | 1 |  |  |
+| 4017_ig_mod_scale_mask | LIMIT | 1 |  |  |
+| 4018_ig_mod_scale_mask_scale | LIMIT | 1 |  |  |
+| 4019_ig_mod_cut_amount | LIMIT | 1 |  |  |
 | 401_wf_mug | LIMIT | 9 |  |  |
+| 4020_ig_mod_cut_percentage | LIMIT | 1 |  |  |
+| 4021_ig_mod_cut_default_percentage | LIMIT | 1 |  |  |
+| 4022_ig_mod_cut_no_redistribute | LIMIT | 1 |  |  |
+| 4023_ig_mod_cut_min_remain | LIMIT | 1 |  |  |
+| 4024_ig_mod_cut_all | LIMIT | 1 |  |  |
+| 4025_ig_mod_cut_default | LIMIT | 1 |  |  |
+| 4026_ig_mod_displacement | LIMIT | 1 |  |  |
+| 4027_ig_mod_displacement_offset_scale | LIMIT | 1 |  |  |
+| 4028_ig_mod_displacement_base | TODO | 1 |  |  |
+| 4029_ig_mod_noise | LIMIT | 2 |  |  |
 | 402_wf_uv_box | LIMIT | 7 |  |  |
+| 4030_ig_mod_noise_params | LIMIT | 2 |  |  |
+| 4031_ig_mod_noise_muted | LIMIT | 1 |  |  |
+| 4032_ig_mod_clump | LIMIT | 1 |  |  |
+| 4033_ig_mod_collision | LIMIT | 1 |  |  |
+| 4034_ig_mod_linear_wire | LIMIT | 1 |  |  |
+| 4035_ig_mod_guide | LIMIT | 1 |  |  |
+| 4036_ig_mod_stack | LIMIT | 1 |  |  |
+| 4037_ig_mod_scale_muted | LIMIT | 1 |  |  |
+| 4038_ig_mod_displacement_sphere | LIMIT | 1 |  |  |
+| 4039_ig_to_polygons | LIMIT | 2 |  |  |
 | 403_wf_arm_rig | PASS | 0 |  |  |
+| 4040_ig_to_polygons_separate | LIMIT | 5 |  |  |
+| 4041_ig_to_polygons_joints | TODO | 9 | unsupported |  |
+| 4042_ig_curves_to_splines | TODO | 1 |  |  |
+| 4043_ig_curves_to_splines_replace | TODO | 1 |  |  |
+| 4044_ig_cache_to_curves | TODO | 11 | unsupported |  |
 | 404_wf_bouncing_ball | PASS | 0 |  |  |
+| 4050_xg_create_spline_random | PASS | 0 |  |  |
+| 4051_xg_create_card_uniform | PASS | 0 |  |  |
+| 4052_xg_create_sphere | PASS | 0 |  |  |
+| 4053_xg_create_archive | PASS | 0 |  |  |
+| 4054_xg_set_attr | PASS | 0 |  |  |
+| 4055_xg_fx_modules | PASS | 0 |  |  |
+| 4056_xg_two_descriptions | PASS | 0 |  |  |
+| 4057_xg_export_palette | PASS | 0 |  |  |
+| 4058_xg_delete_description | PASS | 0 |  |  |
 | 405_wf_camera_move | PASS | 0 |  |  |
 | 406_wf_housekeeping | PASS | 0 |  |  |
 | 407_wf_duplicate_array | PASS | 0 |  |  |
+| 4080_bif_graph_create | UNVERIFIED | 2 |  |  |
+| 4081_bif_scatter_points | UNVERIFIED | 5 |  |  |
+| 4082_bif_volume_to_mesh | UNVERIFIED | 5 |  |  |
+| 4083_boss_ocean | UNVERIFIED | 5 |  |  |
 | 408_wf_mirror_geometry | PASS | 0 |  |  |
 | 409_wf_combine_separate | PASS | 0 |  |  |
 | 40_merge_vertex | PASS | 0 |  | #530 |
@@ -1894,7 +2162,24 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 418_wf_retime | PASS | 0 |  |  |
 | 419_wf_squash_driven | PASS | 0 |  |  |
 | 41_merge_to_center | PASS | 0 |  | #530 |
+| 4200_ctx_move | LIMIT | 1 |  |  |
+| 4201_ctx_rotate | PASS | 0 |  |  |
+| 4202_ctx_scale | LIMIT | 3 |  |  |
+| 4203_ctx_insert_edge_loop | LIMIT | 1 |  |  |
+| 4204_ctx_ik_handle | LIMIT | 1 |  |  |
+| 4205_ctx_ik_spline | LIMIT | 1 |  |  |
+| 4206_ctx_ep_curve | LIMIT | 1 |  |  |
+| 4207_ctx_pencil_curve | PASS | 0 |  |  |
+| 4208_ctx_arc3 | PASS | 0 |  |  |
+| 4209_ctx_arc2 | PASS | 0 |  |  |
 | 420_wf_turntable | PASS | 0 |  |  |
+| 4210_ctx_create_polygon | PASS | 0 |  |  |
+| 4211_ctx_append_polygon | PASS | 0 |  |  |
+| 4212_ctx_crease | LIMIT | 1 |  |  |
+| 4213_ctx_target_weld | PASS | 0 |  |  |
+| 4214_ctx_sculpt | LIMIT | 1 |  |  |
+| 4215_ctx_joint | LIMIT | 1 |  |  |
+| 4216_ctx_cv_curve | LIMIT | 1 |  |  |
 | 421_wf_cleanup_names | PASS | 0 | adapter |  |
 | 422_wf_mirror_rig | PASS | 0 | adapter |  |
 | 423_wf_lattice_bake | PASS | 0 |  |  |
@@ -7310,7 +7595,7 @@ UV Editor > Modify > Orient Shells (UVOrientShells) on all UVs of an auto-projec
 
 UV Editor > Modify > Randomize Shells (RandomizeShells) on all UVs of an auto-projected sphere.
 
-- query out_uv: Maya ((0.2587, 0.1166), (0.841, -0.0174), (0.1074, 0.3355)), ours ((0.329, 0.1863), (0.7513, -0.0716), (0.1697, 0.3712))
+- query out_uv: Maya ((0.2587, 0.1166), (0.841, -0.0174), (0.1074, 0.3355)), ours ((0.3655, 0.0724), (0.7226, -0.0752), (0.0796, 0.3461))
 
 - note: known limit: Maya's random numbers: Randomize Shells moves each shell by a random offset (history polyTweakUV1 and the untouched UV count match; the kit's generator is not Maya's)
 
@@ -12305,6 +12590,31 @@ Mesh > Smooth Proxy > Subdiv Proxy on a cube, then a cage vertex moved and the c
 
 - note: ls -sl: Maya ['boxShape', 'box1.f[0:23]'], ours ['box', 'box1']
 
+### 2931_trax_match_full: PASS
+
+Trax clipMatching -mt 1 -mr 1: clip2's start pose matched to clip1's end at the ghost root (full translation and rotation, yaw-only clip).
+
+
+### 2932_trax_match_projected: PASS
+
+Trax clipMatching -mt 2 -mr 2 at 20 % / 90 %: projected translation (no Y) and rotation (yaw = twist about Y) on a tilted clip.
+
+
+### 2933_trax_match_translation: PASS
+
+Trax clipMatching -mt 1 -mr 0 at 50 % of clip2: translation only.
+
+
+### 2934_trax_match_rotation: PASS
+
+Trax clipMatching -mt 0 -mr 1 at 50 % of clip2: rotation only (yaw-only clip).
+
+
+### 2935_trax_match_projected_translation: PASS
+
+Trax clipMatching -mt 2 -mr 0 to the middle of clip1: projected translation only.
+
+
 ### 3000_uve_stack_and_orient_shells: PASS
 
 UV Editor > Modify > Stack and Orient Shells (Orient Shells: UVOrientShells, then Stack Shells: texStackShells({})) of a cut plane's two shells, one turned 30 degrees and scaled.
@@ -13141,6 +13451,53 @@ Separate pivots: keyed rotatePivot and scalePivot with a keyed rotate (pivot ani
 Separate pivots: spaceLocator -p (shape localPosition), then the locator rotated and its pivot moved in world space.
 
 
+### 3305_piv_group_world_center: PASS
+
+Edit > Group, Group under World, Group pivot Center (group -world; the group's pivots at the children's bounding-box centre) of two children of a moved, rotated and scaled group.
+
+
+### 3306_piv_rebuild_surface_deg7: PASS
+
+Surfaces > Rebuild with Degree U / V 7 (rebuildSurface -du 7 -dv 7 -su 2 -sv 3) of a bent NURBS plane: Maya keeps degree 7 (Blender draws order 6 at most; the kit keeps Maya's surface).
+
+
+### 3307_piv_io_fbx_abc: PASS
+
+Separate rotate / scale pivots through FBX and Alembic: a rotated, scaled cube with its rotatePivot and scalePivot moved apart (and a child under it), exported by Maya and imported by the kit, and the kit's exports imported by Maya.
+
+
+### 3307_piv_io_fbx_abc@fbx: PASS
+
+Separate rotate / scale pivots through FBX and Alembic: a rotated, scaled cube with its rotatePivot and scalePivot moved apart (and a child under it), exported by Maya and imported by the kit, and the kit's exports imported by Maya.
+
+
+- note: file interop row: not compared: history, outputs, selection
+- note: 11 difference(s) also in Maya's own FBX round trip (format limits, not counted): kid world matrix axes: Maya (1, 2.776e-17, 5.551e-17, 0, 6.939e-17, 1, -1.388e-17, 0, -5.551e-17, 6.939e-17, 1), ours (1, -2.98e-08, 5.833e-08, 0, -0.1974, 1, 1.06e-08, 0, 4.32e-08, 3.54e-08, 1) | kidShape: 362 of 382 vertices differ (max 0.05923 cm)
+
+### 3307_piv_io_fbx_abc@abc: PASS
+
+Separate rotate / scale pivots through FBX and Alembic: a rotated, scaled cube with its rotatePivot and scalePivot moved apart (and a child under it), exported by Maya and imported by the kit, and the kit's exports imported by Maya.
+
+
+- note: file interop row: not compared: anim, history, outputs, selection
+
+### 3307_piv_io_fbx_abc@re-fbx: PASS
+
+Separate rotate / scale pivots through FBX and Alembic: a rotated, scaled cube with its rotatePivot and scalePivot moved apart (and a child under it), exported by Maya and imported by the kit, and the kit's exports imported by Maya.
+
+
+- note: Maya File > Import of the kit's fbx export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+- note: 11 difference(s) also in Maya's own FBX round trip (format limits, not counted): kid world matrix axes: Maya (1, 2.776e-17, 5.551e-17, 0, 6.939e-17, 1, -1.388e-17, 0, -5.551e-17, 6.939e-17, 1), ours (1, 2.263e-08, -5.736e-08, 0, -0.1974, 1, -4.347e-08, 0, 2.779e-08, 1.652e-07, 1) | kidShape: 362 of 382 vertices differ (max 0.05923 cm)
+
+### 3307_piv_io_fbx_abc@re-abc: PASS
+
+Separate rotate / scale pivots through FBX and Alembic: a rotated, scaled cube with its rotatePivot and scalePivot moved apart (and a child under it), exported by Maya and imported by the kit, and the kit's exports imported by Maya.
+
+
+- note: Maya File > Import of the kit's abc export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: anim, history, outputs, selection
+
 ### 330_uv_edit_move_shell: PASS
 
 UV Toolkit move: polyEditUV -u 0.1 -v 0.2 (relative) on the UVs of one face shell (cube top face).
@@ -13258,11 +13615,10 @@ MEL: group / parent / duplicate -rr / listRelatives -c / xform -q -ws -t
 MEL: select -r / -add / -tgl / -d, ls -sl, ls -type mesh, select -all
 
 
-### 3409_mel_extrude_bevel: FAIL
+### 3409_mel_extrude_bevel: PASS
 
 MEL: polyExtrudeFacet -ltz on a face list, polyBevel3 -f -sg -oaf on edges, polyEvaluate -v -f
 
-- chamferShape: same edges, different edge ids (6 of 24 edges)
 
 ### 340_uv_straighten_border: PASS
 
@@ -14073,52 +14429,22 @@ Display layer types: one layer Template (displayType 1), one Reference (2).
 Display layers: hideOnPlayback on one layer, then delete a second layer (its member stays).
 
 
-### 3550_ma_history_chain: FAIL
+### 3550_ma_history_chain: PASS
 
 Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
 
-- extShape UV count: Maya 55, ours 59
-- extShape: UVs differ on 8 of 40 faces
--   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
--   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
--   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
--   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
--   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
--   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
 
-### 3550_ma_history_chain@ma: FAIL
+### 3550_ma_history_chain@ma: PASS
 
 Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
 
-- extShape UV count: Maya 55, ours 59
-- extShape: UVs differ on 8 of 40 faces
--   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
--   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
--   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
--   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
--   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
--   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
 
 - note: file interop row: not compared: outputs, selection
 
-### 3550_ma_history_chain@re-ma: FAIL
+### 3550_ma_history_chain@re-ma: PASS
 
 Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
 
-- extShape UV count: Maya 55, ours 59
-- extShape: UVs differ on 8 of 40 faces
--   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
--   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
--   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
--   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
--   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
--   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
--   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
 
 - note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
 - note: file interop row: not compared: history, outputs, selection
@@ -14186,6 +14512,141 @@ Maya ASCII: custom attributes (double / long / bool / enum / string) keyed and c
 
 - note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
 - note: ctrl.power tangents: Maya auto/auto, ours auto/auto
+- note: file interop row: not compared: history, outputs, selection
+
+### 3554_ma_deformer_stack: PASS
+
+Maya ASCII: a mesh with a blendShape and a skinCluster (Maya's deformer stack Orig -> blendShape -> skinCluster), a joint turned
+
+
+### 3554_ma_deformer_stack@ma: PASS
+
+Maya ASCII: a mesh with a blendShape and a skinCluster (Maya's deformer stack Orig -> blendShape -> skinCluster), a joint turned
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3554_ma_deformer_stack@re-ma: PASS
+
+Maya ASCII: a mesh with a blendShape and a skinCluster (Maya's deformer stack Orig -> blendShape -> skinCluster), a joint turned
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3555_ma_constraints: PASS
+
+Maya ASCII: parent (maintain offset), point (offset, weight 0.5), orient, scale and aim constraints
+
+
+### 3555_ma_constraints@ma: PASS
+
+Maya ASCII: parent (maintain offset), point (offset, weight 0.5), orient, scale and aim constraints
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3555_ma_constraints@re-ma: PASS
+
+Maya ASCII: parent (maintain offset), point (offset, weight 0.5), orient, scale and aim constraints
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3556_ma_nurbs_surfaces: PASS
+
+Maya ASCII: NURBS surfaces: nurbsPlane and sphere with history, a plane and a periodic sphere without (nurbsSurface .cc data)
+
+
+### 3556_ma_nurbs_surfaces@ma: PASS
+
+Maya ASCII: NURBS surfaces: nurbsPlane and sphere with history, a plane and a periodic sphere without (nurbsSurface .cc data)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3556_ma_nurbs_surfaces@re-ma: PASS
+
+Maya ASCII: NURBS surfaces: nurbsPlane and sphere with history, a plane and a periodic sphere without (nurbsSurface .cc data)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3557_ma_reference: LIMIT
+
+Maya ASCII: a referenced .ma (namespace prop) whose cube is moved: file -r and the reference node's setAttr edit
+
+- prop:refboxShape history: Maya prop:polyCube1, ours polyCube1
+
+- note: known limit: the kit's referenced mesh is the source file's data: its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1
+
+### 3557_ma_reference@ma: LIMIT
+
+Maya ASCII: a referenced .ma (namespace prop) whose cube is moved: file -r and the reference node's setAttr edit
+
+- prop:refboxShape history: Maya prop:polyCube1, ours polyCube1
+
+- note: file interop row: not compared: outputs, selection
+- note: known limit: the kit's referenced mesh is the source file's data: its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1
+
+### 3557_ma_reference@re-ma: PASS
+
+Maya ASCII: a referenced .ma (namespace prop) whose cube is moved: file -r and the reference node's setAttr edit
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3558_ma_replay_flags: PASS
+
+Maya ASCII: polyExtrudeFacet -lsx / -lsy (local scale), move -ls on an object under a turned group, spaceLocator -p (local position) in the history replay
+
+
+### 3558_ma_replay_flags@ma: PASS
+
+Maya ASCII: polyExtrudeFacet -lsx / -lsy (local scale), move -ls on an object under a turned group, spaceLocator -p (local position) in the history replay
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3558_ma_replay_flags@re-ma: PASS
+
+Maya ASCII: polyExtrudeFacet -lsx / -lsy (local scale), move -ls on an object under a turned group, spaceLocator -p (local position) in the history replay
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3559_ma_slow_fast_tangents: PASS
+
+Maya ASCII: Slow and Fast tangents (keyTangent -itt slow / fast), and one key of each on an Auto curve
+
+
+- note: k.translateY tangents: Maya slow/slow, ours free/free
+- note: k.translateX tangents: Maya fast/fast, ours free/free
+- note: k.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3559_ma_slow_fast_tangents@ma: PASS
+
+Maya ASCII: Slow and Fast tangents (keyTangent -itt slow / fast), and one key of each on an Auto curve
+
+
+- note: k.translateY tangents: Maya slow/slow, ours free/free
+- note: k.translateX tangents: Maya fast/fast, ours free/free
+- note: k.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: file interop row: not compared: outputs, selection
+
+### 3559_ma_slow_fast_tangents@re-ma: PASS
+
+Maya ASCII: Slow and Fast tangents (keyTangent -itt slow / fast), and one key of each on an Auto curve
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: k.translateY tangents: Maya slow/slow, ours slow/slow
+- note: k.translateX tangents: Maya fast/fast, ours fast/fast
+- note: k.translateZ tangents: Maya auto/auto, ours auto/auto
 - note: file interop row: not compared: history, outputs, selection
 
 ### 355_layer_hierarchy: PASS
@@ -14304,14 +14765,10 @@ bakeResults -smart on a point-constrained cube: keys at every key time of the ta
 - note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: loc.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 
-### 3605_al_smart_fidelity_constraint: FAIL
+### 3605_al_smart_fidelity_constraint: PASS
 
 bakeResults -smart true 2 (Increase Fidelity, 2 %) on a point-constrained cube: fidelity keys added where the smart curve strays.
 
-- query out_ty: Maya ((1, 2, 3, 5, 7, 8, 9, 11, 13, 20), (0, 0.2963, 1.037, 2.963, 4, 3.7778, 3.2222, 1.7778, 1, 3), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), (0, 27.41, 41.63, 36.53, 0, -21.25, -33.69, -29.05, 0, 0), (0, 27.41, 41.63, 36.53, 0, -21.25, -33.69, -29.05, 0, 0)), ours ((1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 20), (0, 0.2963, 1.037, 2.963, 3.7037, 4, 3.7778, 3.2222, 1.7778, 1.2222, 1, 3), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), (0, 27.41, 41.63, 41.63, 27.41, 0, -21.25, -33.69, -33.69, -21.25, 0, 0), (0, 27.41, 41.63, 41.63, 27.41, 0, -21.25, -33.69, -33.69, -21.25, 0, 0))
-- box.translateY key times: Maya (1, 2, 3, 5, 7, 8, 9, 11, 13, 20), ours (1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 20)
-- box.translateY key values: Maya (0, 0.2963, 1.037, 2.963, 4, 3.7778, 3.2222, 1.7778, 1, 3), ours (0, 0.2963, 1.037, 2.963, 3.7037, 4, 3.7778, 3.2222, 1.7778, 1.2222, 1, 3)
-- box.translateY in-between values differ on 4 frames (worst frame 6: Maya 3.6667, ours 3.7037)
 
 - note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
@@ -14365,12 +14822,10 @@ bakeResults -removeBakedAttributeFromLayer (Baked layers: Remove Attributes).
 bakeResults -removeBakedAnimFromLayer (Baked layers: Clear Animation).
 
 
-### 3612_al_bake_layered_smart: FAIL
+### 3612_al_bake_layered_smart: PASS
 
 bakeResults -smart on a layered object: keys at the base and layer key times.
 
-- query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto'], [0.0, 33.34, -15.1, -21.39, 0.0], [0.0, 33.31, -15.52, -21.39, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None}, ours {'BaseAnimation box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -21.39, 0.0], [0.0, 18.91, 0.0, -21.39, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None}
-- query out_ty: Maya (2.6639, 2.8012, 3.169, 3.7013, 4.332, 4.8917, 5.2425, 5.3635, 5.2337, 4.832, 4.1944, 3.4492, 2.6896, 2.0087, 1.5, 1.0934, 0.69, 0.34, 0.0933, -0), ours (2.6639, 2.8603, 3.3266, 3.8786, 4.332, 4.6472, 4.8866, 5.0183, 5.0107, 4.832, 4.3722, 3.6492, 2.8229, 2.0532, 1.5, 1.0934, 0.69, 0.34, 0.0933, 0)
 
 ### 3613_al_bake_layered_sparse: PASS
 
@@ -14385,12 +14840,10 @@ bakeResults -destinationLayer BaseAnimation -resolveWithoutLayer layerA (merge l
 - note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 
-### 3615_al_bake_layered_two_new_layer_smart: FAIL
+### 3615_al_bake_layered_two_new_layer_smart: PASS
 
 bakeResults -bakeOnOverrideLayer -smart with two additive layers.
 
-- query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None, 'layerB box.ty': [[12.0], [1.4163], ['auto'], ['auto'], [0.0], [0.0]], 'layerB box.tx': [[8.0], [0.3856], ['auto'], ['auto'], [0.0], [0.0]], 'BakeResults box.ty': [[1.0, 5.0, 10.0, 12.0, 15.0, 20.0], [2.7483, 4.4163, 5.8323, 5.0, 3.4163, 1.9163], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], [0.0, 33.34, -15.1, -25.79, -21.08, 0.0], [0.0, 33.31, -15.52, -25.79, -21.08, 0.0]], 'BakeResults box.tx': [[1.0, 8.0, 20.0], [1.3856, 2.0, 3.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 6.01, 0.0], [0.0, 6.01, 0.0]]}, ours {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None, 'layerB box.ty': [[12.0], [1.4163], ['auto'], ['auto'], [0.0], [0.0]], 'layerB box.tx': [[8.0], [0.3856], ['auto'], ['auto'], [0.0], [0.0]], 'BakeResults box.ty': [[1.0, 5.0, 10.0, 12.0, 15.0, 20.0], [2.7483, 4.4163, 5.8323, 5.0, 3.4163, 1.9163], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -25.79, -21.08, 0.0], [0.0, 18.91, 0.0, -25.79, -21.08, 0.0]], 'BakeResults box.tx': [[1.0, 8.0, 20.0], [1.3856, 2.0, 3.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 6.01, 0.0], [0.0, 6.01, 0.0]]}
-- query out_ty: Maya (2.7483, 2.8855, 3.2533, 3.7856, 4.4163, 5.0273, 5.5174, 5.8436, 5.9629, 5.8323, 5.4675, 5, 4.4603, 3.8908, 3.4163, 3.0136, 2.6108, 2.2593, 2.0106, 1.9163), ours (2.7483, 2.9446, 3.4109, 3.9629, 4.4163, 4.7829, 5.1614, 5.4983, 5.7398, 5.8323, 5.5369, 5, 4.4603, 3.8908, 3.4163, 3.0136, 2.6108, 2.2593, 2.0106, 1.9163)
 
 - note: not compared (scenario header): selection
 
@@ -14446,13 +14899,10 @@ Merge Layers with Sample by 2: keys every other frame from the range start.
 Merge Layers with Result Layer Mode Override: Merged_Layer holds the full result.
 
 
-### 3626_al_merge_smart_base: FAIL
+### 3626_al_merge_smart_base: PASS
 
 Merge Layers with Smart Bake, BaseAnimation and layerA: keys at the base and layer key times.
 
-- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto'], [0.0, 33.34, -15.1, -21.39, 0.0], [0.0, 33.31, -15.52, -21.39, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -21.39, 0.0], [0.0, 18.91, 0.0, -21.39, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}
-- query out_ty: Maya (1.332, 1.4692, 1.837, 2.3693, 3, 3.611, 4.1011, 4.4273, 4.5466, 4.416, 4.0496, 3.5535, 2.999, 2.4574, 2, 1.5934, 1.19, 0.84, 0.5933, 0.5), ours (1.332, 1.5283, 1.9946, 2.5466, 3, 3.3666, 3.7451, 4.082, 4.3235, 4.416, 4.2274, 3.7535, 3.1324, 2.5019, 2, 1.5934, 1.19, 0.84, 0.5933, 0.5)
-- box.translateY in-between values differ on 11 frames (worst frame 7: Maya 4.1011, ours 3.7451)
 
 - note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
@@ -14471,14 +14921,10 @@ Merge Layers with Smart Bake, layerA and layerB: each attribute keyed at its own
 
 - query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'Merged_Layer box.ty': [[5.0, 12.0, 15.0], [2.7483, 1.312, 0.9163], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, -10.38, 0.0], [0.0, -10.38, 0.0]], 'Merged_Layer box.tx': [[5.0, 8.0, 15.0], [0.3856, 0.3856, 0.3856], ['auto', 'auto', 'auto'], ['auto', 'fixed', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]}, ours {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'Merged_Layer box.ty': [[5.0, 12.0, 15.0], [2.7483, 1.312, 0.9163], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, -10.38, 0.0], [0.0, -10.38, 0.0]], 'Merged_Layer box.tx': [[5.0, 8.0, 15.0], [0.3856, 0.3856, 0.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]}
 
-### 3628_al_merge_override_layer_base: FAIL
+### 3628_al_merge_override_layer_base: PASS
 
 Merge Layers of an Override layer into BaseAnimation.
 
-- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [3.0, 3.0, 3.0, 3.0, 3.0, 2.972, 2.896, 2.784, 2.648, 2.5, 2.352, 2.216, 2.104, 2.028, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], 'direct box.tx': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [3.0, 3.0, 3.0, 3.0, 3.0, 2.972, 2.896, 2.784, 2.648, 2.5, 2.352, 2.216, 2.104, 2.028, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], 'direct box.tx': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [1.0, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 1.77, 3.37, 4.77, 5.96, 6.95, 7.74, 8.33, 8.72, 8.92, 8.92, 8.72, 8.33, 7.74, 6.95, 5.96, 4.77, 3.37, 1.77, 0.0], [0.0, 1.77, 3.37, 4.77, 5.96, 6.95, 7.74, 8.33, 8.72, 8.92, 8.92, 8.72, 8.33, 7.74, 6.95, 5.96, 4.77, 3.37, 1.77, 0.0]]}
-- query out_tx: Maya (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), ours (1, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3)
-- box.translateX key values: Maya (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), ours (1, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3)
-- box.translateX in-between values differ on 19 frames (worst frame 20: Maya 1, ours 3)
 
 - note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
@@ -14496,15 +14942,10 @@ Merge Layers of an Override layer into BaseAnimation.
 Merge Layers with only BaseAnimation selected: it merges with the layer above it.
 
 
-### 3630_al_merge_smart_fidelity: FAIL
+### 3630_al_merge_smart_fidelity: PASS
 
 Merge Layers with Smart Bake + Increase Fidelity 2 %.
 
-- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 18.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.812, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], [0.0, 33.34, -15.1, -24.25, -16.7, 0.0], [0.0, 33.31, -15.52, -24.25, -16.7, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 15.0, 18.0, 20.0], [1.332, 1.4691, 1.8368, 2.369, 3.0, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2.0, 0.812, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 14.17, 24.22, 30.18, 31.87, 28.91, 22.26, 12.56, 0.0, -13.74, -22.59, -26.98, -27.83, -24.04, -16.7, 0.0], [0.0, 14.17, 24.22, 30.18, 31.87, 28.91, 22.26, 12.56, 0.0, -13.74, -22.59, -26.98, -27.83, -24.04, -16.7, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}
-- query out_ty: Maya (1.332, 1.4692, 1.837, 2.3693, 3, 3.611, 4.1011, 4.4273, 4.5466, 4.416, 4.059, 3.5818, 3.0414, 2.4951, 2, 1.5584, 1.1532, 0.812, 0.581, 0.5), ours (1.332, 1.4691, 1.8368, 2.369, 3, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2.5008, 2, 1.5604, 1.1542, 0.812, 0.581, 0.5)
-- box.translateY key times: Maya (1, 5, 10, 15, 18, 20), ours (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 20)
-- box.translateY key values: Maya (1.332, 3, 4.416, 2, 0.812, 0.5), ours (1.332, 1.4691, 1.8368, 2.369, 3, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2, 0.812, 0.5)
-- box.translateY in-between values differ on 9 frames (worst frame 14: Maya 2.4951, ours 2.5008)
 
 - note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
@@ -14559,12 +15000,1642 @@ Multi-Cut basics: polySplit across the front face of a cube, from the middle of 
 Issues: #27
 
 
+### 3800_ai_standard_surface: PASS
+
+Arnold aiStandardSurface: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3801_ai_standard_hair: PASS
+
+Arnold aiStandardHair: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3802_ai_flat: PASS
+
+Arnold aiFlat: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3803_ai_lambert: PASS
+
+Arnold aiLambert: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3804_ai_toon: PASS
+
+Arnold aiToon: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3805_ai_mix_shader: PASS
+
+Arnold aiMixShader: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3806_ai_layer_shader: PASS
+
+Arnold aiLayerShader: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3807_ai_matte_shaders: PASS
+
+Arnold aiShadowMatte, aiMatte: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3808_ai_car_paint_two_sided: PASS
+
+Arnold aiCarPaint, aiTwoSided: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3809_ai_utility_shaders: PASS
+
+Arnold aiUtility, aiWireframe, aiAmbientOcclusion: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3810_ai_switch_shaders: PASS
+
+Arnold aiRaySwitch, aiSwitch, aiPassthrough: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3811_ai_volume_shaders: PASS
+
+Arnold aiStandardVolume, aiFog, aiAtmosphereVolume: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3812_ai_stylized_shaders: PASS
+
+Arnold aiDiffuse, aiFuzz, aiRimLight, aiSpecular, aiToneZones: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3813_ai_legacy_shaders: PASS
+
+Arnold aiOpenPBRSurface, aiStandard, aiHair, aiSkin, aiSky, aiVolumeCollector: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3814_ai_other_shaders: PASS
+
+Arnold aiClipGeo, aiAxfShader, aiMaterialXShader, aiGaussianSplatShader: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3815_ai_image: PASS
+
+Arnold aiImage: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3816_ai_noise: PASS
+
+Arnold aiNoise, aiCellNoise: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3817_ai_textures_a: PASS
+
+Arnold aiCheckerboard, aiCurvature, aiFlakes: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3818_ai_textures_b: PASS
+
+Arnold aiTriplanar, aiThinFilm, aiLine, aiNearestPoints: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3819_ai_normal_map: PASS
+
+Arnold aiNormalMap: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3820_ai_bump: PASS
+
+Arnold aiBump2d, aiBump3d: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3821_ai_ramps: PASS
+
+Arnold aiRampRgb, aiRampFloat: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3822_ai_color_correct_range: PASS
+
+Arnold aiColorCorrect, aiRange, aiClamp: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3823_ai_layer_composite: PASS
+
+Arnold aiLayerRgba, aiLayerFloat, aiComposite: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3824_ai_facing_ratio_user_data: PASS
+
+Arnold aiFacingRatio, aiUserDataBool, aiUserDataColor, aiUserDataFloat, aiUserDataInt, aiUserDataString, aiUserDataVec2, aiUserDataVector: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3825_ai_utilities_a: PASS
+
+Arnold aiBlackbody, aiCameraProjection, aiColorConvert, aiColorJitter, aiComplexIor, aiDistance: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3826_ai_utilities_b: PASS
+
+Arnold aiMotionVector, aiOslShader, aiRoundCorners, aiShuffle, aiSpaceTransform, aiStateFloat, aiStateInt, aiStateVector: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3827_ai_utilities_c: PASS
+
+Arnold aiTraceSet, aiUvProjection, aiUvTransform, aiVectorMap: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3828_ai_math_a: PASS
+
+Arnold aiAbs, aiAdd, aiAtan, aiCompare, aiCompareString, aiComplement, aiCross, aiDivide, aiDot, aiExp, aiFraction, aiIsFinite, aiLength, aiLog, aiMax: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3829_ai_math_b: PASS
+
+Arnold aiMatrixInterpolate, aiMatrixMultiplyVector, aiMatrixTransform, aiMin, aiModulo, aiMultiply, aiNegate, aiNormalize, aiPow, aiRandom, aiReciprocal, aiSign, aiSqrt, aiSubtract, aiTrigo: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3830_ai_conversion: PASS
+
+Arnold aiColorToFloat, aiFloatToInt, aiFloatToMatrix, aiFloatToRgba, aiRgbToVector, aiRgbaToFloat, aiShaderToRgba, aiVectorToRgb: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3831_ai_aov_utilities: PASS
+
+Arnold aiReadFloat, aiReadInt, aiReadRGB, aiReadRGBA, aiWriteColor, aiWriteFloat, aiWriteInt, aiWriteRgba, aiWriteVector, cryptomatte: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3832_ai_volume_utilities: PASS
+
+Arnold aiCache, aiVolumeSampleFloat, aiVolumeSampleRgb: shadingNode -asUtility; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3833_ai_imagers: PASS
+
+Arnold aiImagerColorCorrect, aiImagerColorCurves, aiImagerDenoiserNoice, aiImagerDenoiserOidn, aiImagerDenoiserOptix, aiImagerExposure, aiImagerInference, aiImagerLensEffects, aiImagerLightMixer, aiImagerOverlay, aiImagerShader, aiImagerTonemap, aiImagerWhiteBalance: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3834_ai_operators: PASS
+
+Arnold aiCollection, aiDisable, aiIncludeGraph, aiMaterialx, aiMerge, aiSetParameter, aiSetTransform, aiStringReplace, aiSwitchOperator: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3835_ai_render_nodes: PASS
+
+Arnold aiAOV, aiAOVDriver, aiAOVFilter, aiLookSwitch, aiOptions: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3836_ai_physical_sky: PASS
+
+Arnold aiPhysicalSky: shadingNode -asTexture; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3837_ai_light_filters: PASS
+
+Arnold aiBarndoor, aiGobo, aiLightDecay, aiLightBlocker: createNode; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.
+
+
+### 3838_ai_ranges_surface: PASS
+
+aiStandardSurface / aiStandardHair / aiToon / aiLayerShader: attributeQuery short name, type, hard and soft ranges, enum names of every attribute.
+
+
+### 3839_ai_ranges_textures: PASS
+
+aiImage / aiNoise / aiRampRgb / aiColorCorrect / aiRange / aiNormalMap / aiBump2d / aiTriplanar / aiCellNoise / aiCurvature / aiAmbientOcclusion / aiFacingRatio / aiUserDataColor: attributeQuery ranges, short names, enums.
+
+
+### 3840_ai_standard_surface_set: PASS
+
+aiStandardSurface: setAttr of every parameter group (base, specular, transmission, subsurface, coat, sheen, emission, thin film, geometry / opacity, AOV ids), read back with getAttr.
+
+
+### 3841_ai_range_errors: PASS
+
+aiStandardSurface / aiImage: setAttr past a hard maximum / below a hard minimum (an error, value kept), past a soft maximum (allowed), an enum past its last value, short names (base_color, specular_roughness).
+
+
+### 3842_ai_assign_object: PASS
+
+aiStandardSurface with its shading group (sets -renderable -noSurfaceShader -empty, outColor -> surfaceShader), assigned to a cube (sets -forceElement); shading-group / material queries.
+
+
+### 3843_ai_assign_faces: PASS
+
+Two Arnold shaders (aiStandardSurface, aiLambert) assigned to faces of one cube, an aiFlat to a sphere; per-face materials.
+
+
+### 3844_ai_network_image_normal: PASS
+
+aiImage -> aiStandardSurface.baseColor, aiImage -> aiNormalMap -> normalCamera, aiImage.outColorR -> specularRoughness; listConnections and listHistory of the shading group.
+
+
+### 3845_ai_network_noise_cc: PASS
+
+aiNoise -> aiColorCorrect -> aiStandardSurface.baseColor, aiRange -> coatRoughness, aiBump2d (bumpMap from aiCellNoise) -> normalCamera, aiCurvature -> aiRampRgb.input.
+
+
+### 3846_ai_mix_shader: PASS
+
+aiMixShader of two aiStandardSurface (shader1 / shader2, mix 0.3, mode), assigned to a sphere.
+
+
+### 3847_ai_layer_shader: PASS
+
+aiLayerShader: two layers (input1 / input2 from aiStandardSurface, mix1 / mix2, enable flags), layer names.
+
+
+### 3848_ai_ramp_rgb: PASS
+
+aiRampRgb ramp multi: default points (getAttr -multiIndices), set positions / colours / interpolation, add a third point, removeMultiInstance; aiRampFloat the same.
+
+
+### 3849_ai_maya_shader_ai_attrs: PASS
+
+Arnold attributes MtoA adds to Maya's own shaders and shading group (standardSurface, openPBRSurface, lambert, blinn, shadingEngine aiCustomAOVs, file, displacementShader); set aiSubsurfaceType / aiEnableMatte.
+
+
+### 3850_ai_mesh_ai_attrs: PASS
+
+Arnold attributes on mesh, NURBS curve and surface shapes (aiSubdivType / Iterations, aiOpaque, visibility, aiDispHeight, curve aiRenderCurve ...), defaults and setAttr.
+
+
+### 3851_ai_camera_ai_attrs: PASS
+
+Arnold attributes on camera shapes (persp and a new camera): aiTranslator, aperture / shutter / filtermap attributes, defaults and setAttr.
+
+
+### 3852_ai_displacement: PASS
+
+aiNoise -> displacementShader -> shading group displacementShader of an aiStandardSurface; mesh aiDispHeight / aiSubdiv settings.
+
+
+### 3853_ai_maya_file_texture: PASS
+
+A Maya file texture (with its place2dTexture, the Hypershade way) on aiStandardSurface.baseColor and its outAlpha on opacity: connections both ways, getAttr of the connected plugs.
+
+
+### 3854_ai_rename_delete: PASS
+
+Rename an aiStandardSurface and its aiImage (connections follow), delete the texture (its connection goes, the shader keeps the last value), delete the shader; ls -type / -materials after each.
+
+
+- note: ls -sl: Maya [], ours ['aiImage1']
+
+### 3855_ai_duplicate_network: PASS
+
+Edit > Duplicate of an aiStandardSurface (duplicate) and of its network (duplicate -upstreamNodes): names, values and connections of the copies.
+
+
+### 3860_ai_area_light: PASS
+
+Arnold > Lights > aiAreaLight (mtoa.utils.createLocator, the menu's call): names, shape table, defaultLightSet / light list, selection.
+
+
+### 3861_ai_sky_dome_light: PASS
+
+Arnold > Lights > aiSkyDomeLight (mtoa.utils.createLocator, the menu's call): names, shape table, defaultLightSet / light list, selection.
+
+
+### 3862_ai_photometric_light: PASS
+
+Arnold > Lights > aiPhotometricLight (mtoa.utils.createLocator, the menu's call): names, shape table, defaultLightSet / light list, selection.
+
+
+### 3863_ai_light_portal: PASS
+
+Arnold > Lights > aiLightPortal (mtoa.utils.createLocator, the menu's call): names, shape table, defaultLightSet / light list, selection.
+
+
+### 3864_ai_mesh_light: PASS
+
+Arnold > Lights > Mesh Light on a selected cube (mtoa.utils.createMeshLight): light_pCube1 / its shape, inMesh connection, original mesh visibility, attributes.
+
+
+### 3865_ai_lights_shading_node: PASS
+
+aiAreaLight / aiSkyDomeLight / aiPhotometricLight made with shadingNode -asLight (a script's way): names (transform1 ...), selection, defaultLightSet.
+
+
+### 3866_ai_light_values: PASS
+
+aiAreaLight values: intensity / exposure / color / normalize / samples / spread / resolution / cast shadows, translate and rotate of its transform; aiSkyDomeLight with an aiPhysicalSky on color and format / resolution.
+
+
+### 3867_ai_maya_lights_ai_attrs: PASS
+
+Arnold attributes on Maya's lights (point, spot, directional, area, volume, ambient): ai* names, defaults (aiExposure, aiSamples, aiNormalize, aiRadius, aiAngle ...) and setAttr.
+
+
+### 3868_ai_light_filters: PASS
+
+Light filters on lights: aiLightBlocker / aiBarndoor / aiGobo / aiLightDecay connected to aiFilters[] of a spotLight and an aiAreaLight (the Attribute Editor's Light Filters add), connections.
+
+
+### 3870_ai_render_options: PASS
+
+Arnold render settings nodes (mtoa.core.createOptions, what opening Render Settings with Arnold does): defaultArnoldRenderOptions / Driver / DisplayDriver / Filter / Denoiser tables and connections.
+
+
+### 3871_ai_render_options_set: PASS
+
+Render Settings > Arnold Renderer values: AA / diffuse / specular / transmission / SSS / volume samples, ray depths, adaptive sampling, motion blur, texture options, lock sampling pattern; currentRenderer arnold.
+
+
+### 3872_ai_aovs: PASS
+
+Arnold > AOVs: mtoa.aovs AOVInterface addAOV diffuse / specular / N (vector) / Z, getAOVs, aiAOV_* nodes with driver / filter connections into defaultArnoldRenderOptions.aovList, removeAOV.
+
+
+### 3873_ai_aov_manual: PASS
+
+An AOV made by script: createNode aiAOV -n aiAOV_emission, name / type / enabled, outputs[0].driver / filter and aovList connections by hand, light-group and denoise flags, custom shader AOV via aiWriteColor.
+
+
+### 3874_ai_drivers: PASS
+
+Render Settings > Common / AOVs driver options: defaultArnoldDriver aiTranslator exr / tif / png, exrCompression, halfPrecision, mergeAOVs, tiled, multipart; defaultArnoldFilter aiTranslator / width; defaultArnoldDisplayDriver.
+
+
+### 3875_ai_flush_cache: PASS
+
+Arnold > Utilities > Flush Caches (arnoldFlushCache -textures / -skydome / -quads / -selected_textures / -flushall): no scene change, returns nothing.
+
+
+### 3876_ai_atmosphere_imagers: PASS
+
+Render Settings > Environment > Atmosphere aiFog / aiAtmosphereVolume (-> defaultArnoldRenderOptions.atmosphere), aiImagerExposure / aiImagerTonemap on imagers[1] / [2].
+
+
+### 3877_ai_aov_light_groups: PASS
+
+AOV light groups and Cryptomatte: lights' aiAov (light group names), addAOV with lightGroups / lightGroupsList, crypto_object / crypto_material AOVs (the cryptomatte shader MtoA connects), AOV defaultValue shader.
+
+
+### 3878_ai_operators: PASS
+
+Arnold operators: aiSetParameter (selection, assignment) and aiMerge chained into defaultArnoldRenderOptions.operator, aiCollection / aiSwitchOperator inputs.
+
+
+### 3879_ai_keyed_attrs: TODO
+
+Keys on Arnold attributes: setKeyframe of aiAreaLightShape1.intensity / exposure and aiStandardSurface1.baseColor / specularRoughness (animCurve nodes), values at frames, keyframe -q.
+
+- error in ours: TypeError: bpy_struct.keyframe_insert() property "energy" not found
+- query out_at5: Maya (2.668, 0.2668, (0.583, 0, 0.417)), ours not reached
+- query out_conns: Maya ('aiStandardSurface1.specularRoughness', 'aiStandardSurface1_specularRoughness.output', 'aiStandardSurface1.baseColorR', 'aiStandardSurface1_baseColorR.output', 'aiStandardSurface1.baseColorG', 'aiStandardSurface1_baseColorG.output', 'aiStandardSurface1.baseColorB', 'aiStandardSurface1_baseColorB.output'), ours not reached
+- query out_curves: Maya ('aiAreaLightShape1_exposure', 'aiAreaLightShape1_intensity', 'aiStandardSurface1_baseColorB', 'aiStandardSurface1_baseColorG', 'aiStandardSurface1_baseColorR', 'aiStandardSurface1_specularRoughness'), ours not reached
+- query out_keys: Maya ((1, 10), (1, 5), (0.1, 0.5)), ours not reached
+
+- note: todo: keys on Arnold node attributes (setKeyframe / keyframe / getAttr -t on an Arnold light's intensity / exposure and a shader's colour: animCurve nodes driving the kit's Arnold values)
+
+### 3890_ai_ma_shading: PASS
+
+Maya ASCII: an aiStandardSurface / aiImage / aiNormalMap network with its shading group on a cube, saved and read back (File > Import of Maya's .ma, the kit's .ma opened in Maya).
+
+
+### 3890_ai_ma_shading@ma: PASS
+
+Maya ASCII: an aiStandardSurface / aiImage / aiNormalMap network with its shading group on a cube, saved and read back (File > Import of Maya's .ma, the kit's .ma opened in Maya).
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3890_ai_ma_shading@re-ma: PASS
+
+Maya ASCII: an aiStandardSurface / aiImage / aiNormalMap network with its shading group on a cube, saved and read back (File > Import of Maya's .ma, the kit's .ma opened in Maya).
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3891_ai_ma_lights: PASS
+
+Maya ASCII: aiAreaLight and aiSkyDomeLight (with values) and a spotLight with Arnold attributes, saved and read back.
+
+
+### 3891_ai_ma_lights@ma: PASS
+
+Maya ASCII: aiAreaLight and aiSkyDomeLight (with values) and a spotLight with Arnold attributes, saved and read back.
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3891_ai_ma_lights@re-ma: PASS
+
+Maya ASCII: aiAreaLight and aiSkyDomeLight (with values) and a spotLight with Arnold attributes, saved and read back.
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3892_ai_ma_render_options: PASS
+
+Maya ASCII: Arnold render options with changed samples, an AOV and the exr driver, saved and read back.
+
+
+### 3892_ai_ma_render_options@ma: PASS
+
+Maya ASCII: Arnold render options with changed samples, an AOV and the exr driver, saved and read back.
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3892_ai_ma_render_options@re-ma: PASS
+
+Maya ASCII: Arnold render options with changed samples, an AOV and the exr driver, saved and read back.
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
 ### 38_connect: PASS
 
 Edit Mesh > Connect (polyConnectComponents) on two opposite edges of the front face.
 
 Issues: #322, #421
 
+
+### 3900_mash_create_default: PASS
+
+MASH: MASH > Create MASH Network (CreateMashNetwork) on a selected cube: Repro output, Linear distribution of 10 points.
+
+
+### 3901_mash_instancer_linear: PASS
+
+MASH: Create MASH Network with the Instancer output (MASH.api geometry='Instancer').
+
+
+### 3902_mash_repro_linear: PASS
+
+MASH: Create MASH Network with the Repro output: the ReproMesh holds one cube per point.
+
+
+### 3903_mash_linear_params: PASS
+
+MASH: Distribute Linear: 6 points, amplitude (12, 3, -4).
+
+
+### 3904_mash_linear_center: PASS
+
+MASH: Distribute Linear: Center Distribution on, 7 points.
+
+
+### 3905_mash_linear_rot_scale: PASS
+
+MASH: Distribute Linear with Rotate (0, 90, 45) and Scale (1, 2, 0) amounts.
+
+
+### 3906_mash_radial_default: PASS
+
+MASH: Distribute Radial (distributionStyle 2): defaults.
+
+
+### 3907_mash_radial_params: PASS
+
+MASH: Distribute Radial: 7 points, radius 6, angle 180.
+
+
+### 3908_mash_spherical_default: LIMIT
+
+MASH: Distribute Spherical (distributionStyle 3): defaults.
+
+- MASH1_ReproMeshShape: 80 of 80 vertices differ (max 19.56 cm)
+-   vertex 67: Maya (-7.5919, 2.6939, 5.9505), ours (8.4089, -4.9248, -2.3322)
+-   vertex 65: Maya (-7.5919, 1.6939, 5.9505), ours (8.4089, -5.9248, -2.3322)
+-   vertex 69: Maya (-7.5919, 2.6939, 4.9505), ours (8.4089, -4.9248, -3.3322)
+-   vertex 71: Maya (-7.5919, 1.6939, 4.9505), ours (8.4089, -5.9248, -3.3322)
+-   vertex 66: Maya (-8.5919, 2.6939, 5.9505), ours (7.4089, -4.9248, -2.3322)
+-   vertex 64: Maya (-8.5919, 1.6939, 5.9505), ours (7.4089, -5.9248, -2.3322)
+-   vertex 68: Maya (-8.5919, 2.6939, 4.9505), ours (7.4089, -4.9248, -3.3322)
+-   vertex 70: Maya (-8.5919, 1.6939, 4.9505), ours (7.4089, -5.9248, -3.3322)
+-   ... 72 more
+- MASH MASH1 frame 1 position: 10 of 10 points differ
+-   point 0: Maya (9.4212, 2.3912, 2.3501), ours (3.9197, -7.3127, -5.5821)
+-   point 1: Maya (-2.7243, -2.0547, -9.3998), ours (-0.2705, 5.2755, 8.4909)
+-   point 2: Maya (-0.7125, 9.5008, 3.0375), ours (-9.5002, -0.0913, 3.1204)
+-   point 3: Maya (6.7448, 7.1696, -1.7619), ours (2.2957, 3.0319, -9.2486)
+-   point 4: Maya (-5.2698, -4.7475, -7.0492), ours (5.7404, -8.1228, 1.0334)
+-   point 5: Maya (-9.1435, -0.0074, -4.0493), ours (-6.7584, 6.7153, 3.0379)
+-   point 6: Maya (-2.7588, -9.2982, 2.4358), ours (8.513, 5.2456, 0.1127)
+-   point 7: Maya (-0.9641, 2.3599, -9.6696), ours (-1.768, -1.0923, -9.7817)
+-   ... 2 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3909_mash_spherical_params: LIMIT
+
+MASH: Distribute Spherical: 40 points, radius 8, angles (180, 360).
+
+- MASH1_ReproMeshShape: 320 of 320 vertices differ (max 15.88 cm)
+-   vertex 72: Maya (-5.6779, -6.5218, 1.4632), ours (4.1816, 5.9228, 1.4111)
+-   vertex 78: Maya (-5.6779, -6.5218, 0.4632), ours (4.1816, 5.9228, 0.4111)
+-   vertex 73: Maya (-4.6779, -6.5218, 1.4632), ours (5.1816, 5.9228, 1.4111)
+-   vertex 79: Maya (-4.6779, -6.5218, 0.4632), ours (5.1816, 5.9228, 0.4111)
+-   vertex 74: Maya (-5.6779, -5.5218, 1.4632), ours (4.1816, 6.9228, 1.4111)
+-   vertex 76: Maya (-5.6779, -5.5218, 0.4632), ours (4.1816, 6.9228, 0.4111)
+-   vertex 75: Maya (-4.6779, -5.5218, 1.4632), ours (5.1816, 6.9228, 1.4111)
+-   vertex 77: Maya (-4.6779, -5.5218, 0.4632), ours (5.1816, 6.9228, 0.4111)
+-   ... 312 more
+- MASH MASH1 frame 1 position: 40 of 40 points differ
+-   point 0: Maya (7.716, 0.9639, 1.8801), ours (3.1358, -5.8502, -4.4657)
+-   point 1: Maya (-0.8667, 2.5886, -7.5198), ours (-0.2164, 4.2204, 6.7927)
+-   point 2: Maya (5.5875, -5.1841, 2.43), ours (-7.6002, -0.073, 2.4963)
+-   point 3: Maya (3.1242, -7.2286, -1.4095), ours (1.8366, 2.4255, -7.3989)
+-   point 4: Maya (-5.2972, -2.0342, -5.6393), ours (4.5923, -6.4982, 0.8267)
+-   point 5: Maya (-0.003, 7.3148, -3.2395), ours (-5.4067, 5.3722, 2.4303)
+-   point 6: Maya (-6.218, -4.641, 1.9486), ours (6.8104, 4.1965, 0.0901)
+-   point 7: Maya (1.1371, 1.6929, -7.7357), ours (-1.4144, -0.8738, -7.8253)
+-   ... 32 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3910_mash_grid_default: PASS
+
+MASH: Distribute Grid (distributionStyle 6): defaults 3 x 1 x 3.
+
+
+### 3911_mash_grid_params: PASS
+
+MASH: Distribute Grid: 4 x 3 x 2, amplitudes (6, 4, 2).
+
+
+### 3912_mash_initial_state: PASS
+
+MASH: Distribute Initial State (distributionStyle 7): three locators' world matrices.
+
+
+### 3913_mash_mesh_scatter: LIMIT
+
+MASH: Distribute Mesh > Scatter (meshDistribute mode 1).
+
+- MASH1_ReproMeshShape: 160 of 160 vertices differ (max 10.73 cm)
+-   vertex 45: Maya (-0.3282, 5.0575, 1.5923), ours (-0.3844, -4.5493, -3.1769)
+-   vertex 43: Maya (-1.252, 5.0575, 1.2096), ours (0.5395, -4.5493, -2.7942)
+-   vertex 93: Maya (-2.3699, -4.8292, -1.7561), ours (2.7423, 4.1165, -1.7097)
+-   vertex 44: Maya (0.0394, 5.3361, 0.705), ours (-0.1247, -3.8148, -3.8038)
+-   vertex 92: Maya (-2.6296, -4.0947, -2.3831), ours (2.1153, 4.851, -1.45)
+-   vertex 91: Maya (-1.446, -4.8292, -2.1388), ours (3.1249, 4.1165, -0.7858)
+-   vertex 90: Maya (-1.7057, -4.0947, -2.7658), ours (2.498, 4.851, -0.5261)
+-   vertex 125: Maya (4.9296, -2.5979, -0.1645), ours (-4.2248, 0.7688, -2.7203)
+-   ... 152 more
+- MASH MASH1 frame 1 position: 20 of 20 points differ
+-   point 0: Maya (2.7782, 2.9182, 2.737), ours (1.8365, -0.9287, -3.9905)
+-   point 1: Maya (3.8613, 0.5924, -2.3658), ours (-0.4411, -3.4234, 3.224)
+-   point 2: Maya (4.6571, 0.8554, -0.2746), ours (-1.1247, 4.059, 2.3053)
+-   point 3: Maya (-4.0845, -2.6266, 0.2872), ours (0.3876, -2.4291, 4.1886)
+-   point 4: Maya (3.9154, -0.5882, 2.2381), ours (1.0174, 3.9732, -2.4355)
+-   point 5: Maya (-0.553, 4.7166, 0.8287), ours (0.0669, -3.8427, -2.9597)
+-   point 6: Maya (3.9316, -2.7533, -0.3508), ours (4.256, -0.7665, 1.3003)
+-   point 7: Maya (-0.2227, 4.8989, -0.285), ours (-3.3374, 0.0636, 3.6006)
+-   ... 12 more
+- MASH MASH1 frame 1 rotation: 20 of 20 points differ
+-   point 0: Maya (16.9221, -15.0516, -49.5175), ours (-66.8912, -12.827, -95.4117)
+-   point 1: Maya (-21.9039, 5.2763, -77.1175), ours (119.4201, 38.8249, -70.5288)
+-   point 2: Maya (-21.9039, 5.2763, -77.1175), ours (119.42, -38.8249, -109.4712)
+-   point 3: Maya (163.0779, 15.0516, -49.5175), ours (66.8912, 12.827, -95.4117)
+-   point 4: Maya (21.9039, 5.2763, -102.8825), ours (-60.5799, 38.825, -70.5288)
+-   point 5: Maya (146.0802, -62.5377, -142.8424), ours (-60.58, -38.8249, -109.4712)
+-   point 6: Maya (-16.9221, -15.0516, -130.4825), ours (21.9039, 5.2763, -102.8825)
+-   point 7: Maya (33.9198, 117.4623, 37.1576), ours (113.1088, -12.827, -95.4117)
+-   ... 12 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3914_mash_mesh_vertex: PASS
+
+MASH: Distribute Mesh > Vertex (meshDistribute mode 2).
+
+
+### 3915_mash_mesh_random_vertex: LIMIT
+
+MASH: Distribute Mesh > Random Vertex (meshDistribute mode 3).
+
+- MASH1_ReproMeshShape: 96 of 96 vertices differ (max 10.56 cm)
+-   vertex 42: Maya (-2.6105, -4.4767, 1.9034), ours (4.5331, 3.1774, 0.5)
+-   vertex 44: Maya (-1.9034, -4.4767, 2.6105), ours (4.5331, 3.1774, -0.5)
+-   vertex 43: Maya (-2.0177, -5.0219, 1.3106), ours (5.0075, 2.297, 0.5)
+-   vertex 45: Maya (-1.3106, -5.0219, 2.0177), ours (5.0075, 2.297, -0.5)
+-   vertex 18: Maya (5.5, 0.5, 0.5), ours (-2.6105, -4.4767, 1.9034)
+-   vertex 52: Maya (2.6105, -4.4767, 1.9034), ours (-2.8518, 3.1774, 3.5589)
+-   vertex 20: Maya (5.5, 0.5, -0.5), ours (-1.9034, -4.4767, 2.6105)
+-   vertex 50: Maya (1.9034, -4.4767, 2.6105), ours (-3.5589, 3.1774, 2.8518)
+-   ... 88 more
+- MASH MASH1 frame 1 position: 12 of 12 points differ
+-   point 0: Maya (2.5, 4.3301, 0), ours (3.0619, -2.5, -3.0619)
+-   point 1: Maya (-3.5355, 0, 3.5355), ours (-1.7678, 4.3301, 1.7678)
+-   point 2: Maya (5, 0, 0), ours (-1.7678, -4.3301, 1.7678)
+-   point 3: Maya (0, 4.3301, -2.5), ours (3.5355, 0, -3.5355)
+-   point 4: Maya (3.0619, 2.5, -3.0619), ours (2.5, -4.3301, -0)
+-   point 5: Maya (-1.7678, -4.3301, 1.7678), ours (4.3301, 2.5, 0)
+-   point 6: Maya (1.7678, -4.3301, 1.7678), ours (-3.0619, 2.5, 3.0619)
+-   point 7: Maya (0, 5, 0), ours (3.0619, 2.5, 3.0619)
+-   ... 4 more
+- MASH MASH1 frame 1 rotation: 12 of 12 points differ
+-   point 0: Maya (-1e-06, 2.4e-05, -33.0359), ours (-41.3579, -19.5996, -110.8594)
+-   point 1: Maya (135, 0, -90), ours (151.4023, -36.3551, -137.3965)
+-   point 2: Maya (-3e-06, 0, -90), ours (151.4024, 36.3551, -42.6035)
+-   point 3: Maya (-90, 56.9641, -90), ours (-45, 6e-06, -90)
+-   point 4: Maya (-41.3579, 19.5996, -69.1406), ours (0, 3e-06, -146.9641)
+-   point 5: Maya (151.4023, 36.3551, -42.6036), ours (0, 4e-06, -61.6803)
+-   point 6: Maya (28.5976, 36.3551, -137.3965), ours (138.6421, -19.5996, -110.8594)
+-   point 7: Maya (180, -57.2648, -180), ours (41.3579, -19.5996, -69.1406)
+-   ... 4 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3916_mash_mesh_face: PASS
+
+MASH: Distribute Mesh > Face Centre (meshDistribute mode 4).
+
+
+### 3917_mash_mesh_random_face: LIMIT
+
+MASH: Distribute Mesh > Random Face Centre (meshDistribute mode 5).
+
+- MASH1_ReproMeshShape: 96 of 96 vertices differ (max 9.964 cm)
+-   vertex 43: Maya (-1.7236, -3.9984, 2.8546), ours (3.8642, 3.2639, -1.0594)
+-   vertex 44: Maya (-1.0594, -3.2639, 3.8642), ours (2.8546, 3.9984, -1.7236)
+-   vertex 45: Maya (-0.7997, -3.9984, 3.2373), ours (3.4815, 3.2639, -1.9833)
+-   vertex 42: Maya (-1.9833, -3.2639, 3.4815), ours (3.2373, 3.9984, -0.7997)
+-   vertex 18: Maya (4.5225, 1.8035, -1.3321), ours (-1.9833, -3.2639, 3.4815)
+-   vertex 20: Maya (4.1398, 1.8035, -2.256), ours (-1.0594, -3.2639, 3.8642)
+-   vertex 19: Maya (4.7445, 0.8328, -1.4241), ours (-1.7236, -3.9984, 2.8546)
+-   vertex 21: Maya (4.3618, 0.8328, -2.3479), ours (-0.7997, -3.9984, 3.2373)
+-   ... 88 more
+- MASH MASH1 frame 1 position: 12 of 12 points differ
+-   point 0: Maya (1.3549, -4.5747, -0.5612), ours (1.6543, -1.198, -3.9938)
+-   point 1: Maya (-1.6543, 1.198, 3.9938), ours (-0.5612, -4.5747, 1.3549)
+-   point 2: Maya (3.9938, 1.198, -1.6543), ours (-1.251, -3.2919, 3.0201)
+-   point 3: Maya (-0.5612, -4.5747, -1.3549), ours (1.6543, 1.198, -3.9938)
+-   point 4: Maya (1.251, 3.2919, -3.0201), ours (3.0201, -3.2919, -1.251)
+-   point 5: Maya (-1.251, -3.2919, 3.0201), ours (3.0201, 3.2919, -1.251)
+-   point 6: Maya (3.0201, -3.2919, 1.251), ours (-1.251, 3.2919, 3.0201)
+-   point 7: Maya (-0.5612, 4.5747, -1.3549), ours (3.0201, 3.2919, 1.251)
+-   ... 4 more
+- MASH MASH1 frame 1 rotation: 12 of 12 points differ
+-   point 0: Maya (-6.5816, -21.5639, -162.5718), ours (-66.8912, -12.827, -95.4117)
+-   point 1: Maya (113.1088, -12.827, -95.4117), ours (146.0802, 62.5377, -37.1576)
+-   point 2: Maya (-21.9039, 5.2763, -77.1175), ours (119.4201, 38.825, -70.5288)
+-   point 3: Maya (-146.0802, -62.5377, -37.1576), ours (-66.8912, 12.827, -84.5883)
+-   point 4: Maya (-60.58, 38.825, -70.5288), ours (-16.9221, -15.0516, -130.4825)
+-   point 5: Maya (119.42, 38.825, -70.5288), ours (-16.9221, 15.0516, -49.5175)
+-   point 6: Maya (16.9221, 15.0516, -130.4825), ours (119.42, -38.8249, -109.4712)
+-   point 7: Maya (33.9198, 117.4623, 37.1576), ours (16.9221, -15.0516, -49.5175)
+-   ... 4 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3918_mash_mesh_voxel: PASS
+
+MASH: Distribute Mesh > Voxel (meshDistribute mode 6).
+
+
+### 3919_mash_mesh_edge: PASS
+
+MASH: Distribute Mesh > Edge (meshDistribute mode 8).
+
+
+### 3920_mash_mesh_random_edge: LIMIT
+
+MASH: Distribute Mesh > Random Edge (meshDistribute mode 9).
+
+- MASH1_ReproMeshShape: 96 of 96 vertices differ (max 7.762 cm)
+-   vertex 49: Maya (-3, 0.5, -0.5), ours (4.5, 0.5, 1.5)
+-   vertex 55: Maya (-3, -0.5, -0.5), ours (4.5, -0.5, 1.5)
+-   vertex 51: Maya (-3, 0.5, 0.5), ours (4.5, 0.5, 2.5)
+-   vertex 53: Maya (-3, -0.5, 0.5), ours (4.5, -0.5, 2.5)
+-   vertex 48: Maya (-2, 0.5, -0.5), ours (5.5, 0.5, 1.5)
+-   vertex 54: Maya (-2, -0.5, -0.5), ours (5.5, -0.5, 1.5)
+-   vertex 50: Maya (-2, 0.5, 0.5), ours (5.5, 0.5, 2.5)
+-   vertex 52: Maya (-2, -0.5, 0.5), ours (5.5, -0.5, 2.5)
+-   ... 88 more
+- MASH MASH1 frame 1 position: 12 of 12 points differ
+-   point 0: Maya (1.25, 0, -1), ours (1.25, -0, 3)
+-   point 1: Maya (-1.25, -0, 1), ours (-3.75, 0, -1)
+-   point 2: Maya (-2.5, 0, -2), ours (-3.75, 0, -3)
+-   point 3: Maya (0, 0, 0), ours (2.5, 0, -2)
+-   point 4: Maya (2.5, 0, -2), ours (3.75, 0, -1)
+-   point 5: Maya (1.25, -0, 3), ours (-1.25, -0, 3)
+-   point 6: Maya (-2.5, 0, 0), ours (5, -0, 2)
+-   point 7: Maya (2.5, -0, 2), ours (-2.5, -0, 2)
+-   ... 4 more
+- MASH MASH1 frame 1 rotation: 5 of 12 points differ
+-   point 2: Maya (90, -0, 180), ours (-90, 90, 0)
+-   point 4: Maya (90, -0, 180), ours (-90, 90, 0)
+-   point 8: Maya (90, -0, 180), ours (-90, 90, 0)
+-   point 9: Maya (90, -0, 180), ours (-90, 90, 0)
+-   point 10: Maya (-90, 90, 0), ours (90, -0, 180)
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3921_mash_mesh_uv: LIMIT
+
+MASH: Distribute Mesh > UV Space (meshDistribute mode 10).
+
+- MASH1_ReproMeshShape: 96 of 96 vertices differ (max 9.553 cm)
+-   vertex 22: Maya (-4.123, -0.5, -2.6345), ours (5.1297, -0.5, -0.2592)
+-   vertex 20: Maya (-4.123, 0.5, -2.6345), ours (5.1297, 0.5, -0.2592)
+-   vertex 94: Maya (-4.9745, -0.5, -3.0922), ours (4.3821, -0.5, -1.2971)
+-   vertex 92: Maya (-4.9745, 0.5, -3.0922), ours (4.3821, 0.5, -1.2971)
+-   vertex 21: Maya (-3.123, 0.5, -2.6345), ours (5.1297, 0.5, 0.7408)
+-   vertex 23: Maya (-3.123, -0.5, -2.6345), ours (5.1297, -0.5, 0.7408)
+-   vertex 95: Maya (-3.9745, -0.5, -3.0922), ours (4.3821, -0.5, -0.2971)
+-   vertex 93: Maya (-3.9745, 0.5, -3.0922), ours (4.3821, 0.5, -0.2971)
+-   ... 88 more
+- MASH MASH1 frame 1 position: 12 of 12 points differ
+-   point 0: Maya (-1.012, -0, 0.9753), ours (1.5713, -0, 2.6045)
+-   point 1: Maya (1.352, 0, -2.1645), ours (-0.6237, -0, 2.0091)
+-   point 2: Maya (-3.623, 0, -2.1345), ours (4.6297, -0, 0.2408)
+-   point 3: Maya (-2.762, -0, 2.8537), ours (2.8055, -0, 2.9433)
+-   point 4: Maya (-0.0622, -0, 1.4922), ours (2.0124, -0, 0.5246)
+-   point 5: Maya (-3.9011, 0, -2.642), ours (-2.5946, -0, 2.4673)
+-   point 6: Maya (0.1704, 0, -0.7133), ours (3.9779, -0, 1.6132)
+-   point 7: Maya (-4.9431, -0, 1.3305), ours (-2.3599, -0, 0.9491)
+-   ... 4 more
+- MASH MASH1 frame 1 rotation: 12 of 12 points differ
+-   point 0: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 1: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 2: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 3: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 4: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 5: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 6: Maya (0, -0, 0), ours (-0, -90, 0)
+-   point 7: Maya (0, -0, 0), ours (-0, -90, 0)
+-   ... 4 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3922_mash_mesh_scatter_area: LIMIT
+
+MASH: Distribute Mesh > Scatter with Area Based Scatter (meshDistribute mode 1).
+
+- MASH1_ReproMeshShape: 160 of 160 vertices differ (max 10.99 cm)
+-   vertex 27: Maya (0.1026, 4.7071, -3.0784), ours (0.0654, -3.0346, 4.7173)
+-   vertex 61: Maya (3.6585, -0.9204, -3.9894), ours (-3.1072, -0.3016, 4.3513)
+-   vertex 60: Maya (3.8805, 0.0503, -4.0813), ours (-3.0152, 0.6691, 4.1293)
+-   vertex 58: Maya (4.2631, 0.0503, -3.1575), ours (-3.9391, 0.6691, 3.7466)
+-   vertex 59: Maya (4.0411, -0.9204, -3.0655), ours (-4.0311, -0.3016, 3.9686)
+-   vertex 132: Maya (1.3966, 4.6112, 2.3773), ours (-0.1125, -5.0582, -1.7724)
+-   vertex 29: Maya (-0.8213, 4.7071, -2.6957), ours (0.9893, -3.0346, 4.3346)
+-   vertex 130: Maya (0.4727, 4.6112, 2.7599), ours (0.8114, -5.0582, -1.3897)
+-   ... 152 more
+- MASH MASH1 frame 1 position: 20 of 20 points differ
+-   point 0: Maya (1.3708, -4.4832, -1.347), ours (1.8365, -0.9287, -3.9905)
+-   point 1: Maya (3.8613, 0.5924, -2.3658), ours (-0.4411, -3.4234, 3.224)
+-   point 2: Maya (1.0256, 4.188, -2.2173), ours (-1.1247, 4.059, 2.3053)
+-   point 3: Maya (-0.1223, 4.3662, -2.3147), ours (0.3876, -2.4291, 4.1886)
+-   point 4: Maya (3.8177, 0.3293, 2.6414), ours (1.0174, 3.9732, -2.4355)
+-   point 5: Maya (3.4751, -3.2743, -0.1949), ours (0.0669, -3.8427, -2.9597)
+-   point 6: Maya (3.2538, -2.4133, 2.6546), ours (4.256, -0.7665, 1.3003)
+-   point 7: Maya (3.5124, -0.3149, -3.3877), ours (-3.3374, 0.0636, 3.6006)
+-   ... 12 more
+- MASH MASH1 frame 1 rotation: 19 of 20 points differ
+-   point 0: Maya (-6.5816, -21.5639, -162.5718), ours (-66.8912, -12.827, -95.4117)
+-   point 1: Maya (-21.9039, 5.2763, -77.1175), ours (119.4201, 38.8249, -70.5288)
+-   point 2: Maya (-60.58, 38.825, -70.5288), ours (119.42, -38.8249, -109.4712)
+-   point 3: Maya (33.9198, 117.4623, 37.1576), ours (66.8912, 12.827, -95.4117)
+-   point 4: Maya (21.9039, -5.2763, -77.1175), ours (-60.5799, 38.825, -70.5288)
+-   point 5: Maya (-16.9221, -15.0516, -130.4825), ours (-60.58, -38.8249, -109.4712)
+-   point 7: Maya (-21.9039, -5.2763, -102.8825), ours (113.1088, -12.827, -95.4117)
+-   point 8: Maya (158.0961, 5.2763, -77.1175), ours (33.9198, 62.5377, -142.8425)
+-   ... 11 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3923_mash_mesh_vertex_plane: PASS
+
+MASH: Distribute Mesh > Vertex on a plane (normals up) (meshDistribute mode 2).
+
+
+### 3924_mash_mesh_face_plane: PASS
+
+MASH: Distribute Mesh > Face Centre on a plane (meshDistribute mode 4).
+
+
+### 3925_mash_volume: LIMIT
+
+MASH: Distribute Volume (distributionStyle 9), Sphere shape, 30 points.
+
+- MASH1_ReproMeshShape: 240 of 240 vertices differ (max 7.76 cm)
+-   vertex 34: Maya (-2.9008, 1.1972, 1.6149), ours (2.1228, -4.4789, -0.0461)
+-   vertex 32: Maya (-2.9008, 0.1972, 1.6149), ours (2.1228, -5.4789, -0.0461)
+-   vertex 36: Maya (-2.9008, 1.1972, 0.6149), ours (2.1228, -4.4789, -1.0461)
+-   vertex 35: Maya (-1.9008, 1.1972, 1.6149), ours (3.1228, -4.4789, -0.0461)
+-   vertex 33: Maya (-1.9008, 0.1972, 1.6149), ours (3.1228, -5.4789, -0.0461)
+-   vertex 37: Maya (-1.9008, 1.1972, 0.6149), ours (3.1228, -4.4789, -1.0461)
+-   vertex 38: Maya (-2.9008, 0.1972, 0.6149), ours (2.1228, -5.4789, -1.0461)
+-   vertex 39: Maya (-1.9008, 0.1972, 0.6149), ours (3.1228, -5.4789, -1.0461)
+-   ... 232 more
+- MASH MASH1 frame 1 position: 30 of 30 points differ
+-   point 0: Maya (0.476, -0.4473, 1.4944), ours (-3.6564, 3.4743, 2.6377)
+-   point 1: Maya (-2.2137, 1.3451, -2.3144), ours (-2.4493, -0.0456, -0.5051)
+-   point 2: Maya (-1.984, -0.8374, 1.3903), ours (1.5159, 2.8872, -4.0614)
+-   point 3: Maya (-1.8, -2.3094, 0.3766), ours (-4.7165, 3.3577, -0.6723)
+-   point 4: Maya (-2.4008, 0.6972, 1.1149), ours (2.6228, -4.9789, -0.5461)
+-   point 5: Maya (0.8267, -2.4635, -1.9753), ours (2.2154, -2.7124, 4.4527)
+-   point 6: Maya (2.0646, 1.5765, -1.7766), ours (4.0143, -4.6941, -4.7455)
+-   point 7: Maya (0.7135, -0.8331, 1.5905), ours (0.4141, 4.3915, -1.188)
+-   ... 22 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3926_mash_set_point_count: PASS
+
+MASH: Network.setPointCount(25) on a Linear network.
+
+
+### 3927_mash_rename: PASS
+
+MASH: Network.rename('Rows'): every node of the network renamed with the new prefix.
+
+
+### 3928_mash_two_objects_repro: PASS
+
+MASH: Repro network of two selected objects (ids alternate only with an ID node).
+
+
+### 3930_mash_random_default: LIMIT
+
+MASH: Random node (defaults: position +-1 on X/Y/Z).
+
+- MASH1_ReproMeshShape: 80 of 80 vertices differ (max 2.477 cm)
+-   vertex 16: Maya (3.1509, -0.9216, 1.3725), ours (4.7473, -1.4388, -0.4491)
+-   vertex 17: Maya (4.1509, -0.9216, 1.3725), ours (5.7473, -1.4388, -0.4491)
+-   vertex 22: Maya (3.1509, -0.9216, 0.3725), ours (4.7473, -1.4388, -1.4491)
+-   vertex 23: Maya (4.1509, -0.9216, 0.3725), ours (5.7473, -1.4388, -1.4491)
+-   vertex 18: Maya (3.1509, 0.0784, 1.3725), ours (4.7473, -0.4388, -0.4491)
+-   vertex 19: Maya (4.1509, 0.0784, 1.3725), ours (5.7473, -0.4388, -0.4491)
+-   vertex 20: Maya (3.1509, 0.0784, 0.3725), ours (4.7473, -0.4388, -1.4491)
+-   vertex 21: Maya (4.1509, 0.0784, 0.3725), ours (5.7473, -0.4388, -1.4491)
+-   ... 72 more
+- MASH MASH1 frame 1 position: 10 of 10 points differ
+-   point 0: Maya (0.1904, 0.4838, -0.7646), ours (-0.7313, 0.6949, 0.5275)
+-   point 1: Maya (1.3368, -0.9026, -0.7934), ours (1.2789, 0.6715, -0.1345)
+-   point 2: Maya (3.6509, -0.4216, 0.8725), ours (5.2473, -0.9388, -0.9491)
+-   point 3: Maya (5.9467, 0.6065, 0.0232), ours (6.1101, -0.1242, -0.0084)
+-   point 4: Maya (7.9286, 0.2488, -0.8222), ours (9.564, 0.1129, 0.2846)
+-   point 5: Maya (11.4418, 0.807, 0.4268), ours (11.5335, 0.8729, -0.1558)
+-   point 6: Maya (14.1592, -0.2425, -0.8157), ours (13.3439, 0.178, -0.9309)
+-   point 7: Maya (15.841, 0.0086, 0.0167), ours (15.9045, -0.2506, -0.1221)
+-   ... 2 more
+
+- note: known limit: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3931_mash_offset: PASS
+
+MASH: Offset node: position (1, 2, 3), rotation (10, 20, 30), scale (0.5, 0.5, 0.5).
+
+
+### 3932_mash_offset_multiply: PASS
+
+MASH: Offset node, Multiply mode: position (2, 1, 1) on a Linear network.
+
+
+### 3933_mash_transform: PASS
+
+MASH: Transform node: position (0, 3, 0), rotation (0, 45, 0), scale (2, 1, 1).
+
+
+### 3934_mash_signal_noise: LIMIT
+
+MASH: Signal node, 4D Noise (default) over frames 1, 10.
+
+- MASH1_ReproMeshShape: 80 of 80 vertices differ (max 5.232 cm)
+-   vertex 58: Maya (14.8655, 0.7803, 0.1849), ours (15.8316, -4.2671, 1.167)
+-   vertex 60: Maya (14.8655, 0.7803, -0.8151), ours (15.8316, -4.2671, 0.167)
+-   vertex 59: Maya (15.8655, 0.7803, 0.1849), ours (16.8316, -4.2671, 1.167)
+-   vertex 61: Maya (15.8655, 0.7803, -0.8151), ours (16.8316, -4.2671, 0.167)
+-   vertex 56: Maya (14.8655, -0.2197, 0.1849), ours (15.8316, -5.2671, 1.167)
+-   vertex 57: Maya (15.8655, -0.2197, 0.1849), ours (16.8316, -5.2671, 1.167)
+-   vertex 62: Maya (14.8655, -0.2197, -0.8151), ours (15.8316, -5.2671, 0.167)
+-   vertex 63: Maya (15.8655, -0.2197, -0.8151), ours (16.8316, -5.2671, 0.167)
+-   ... 72 more
+- MASH MASH1 frame 1 position: 10 of 10 points differ
+-   point 0: Maya (0.0608, -1.2091, 0.1047), ours (0.5547, 1.6983, -0.8017)
+-   point 1: Maya (2.0482, 0.2863, 0.0148), ours (1.9282, -0.3209, 0.0694)
+-   point 2: Maya (4.172, 0.3541, 0.0971), ours (5.4011, -3.6968, 0.3425)
+-   point 3: Maya (6.6004, 0.1415, -0.0481), ours (6.3951, -0.1116, -0.594)
+-   point 4: Maya (8.7753, 0.5396, 0.145), ours (9.2213, -2.7234, -0.0839)
+-   point 5: Maya (11.2005, 0.5725, -0.0594), ours (10.1926, 4.7429, -0.025)
+-   point 6: Maya (13.0887, 0.2451, -0.1606), ours (13.2566, 2.1415, -0.1685)
+-   point 7: Maya (15.3655, 0.2803, -0.3151), ours (16.3316, -4.7671, 0.667)
+-   ... 2 more
+- MASH MASH1 frame 10 position: 10 of 10 points differ
+-   point 0: Maya (0, 0.3262, 0.1096), ours (0.1558, 2.6213, 0.9302)
+-   point 1: Maya (2.1664, -0.0709, 0.0124), ours (2.6025, 2.0698, 0.3058)
+-   point 2: Maya (4.6522, -0.4589, 0.2804), ours (4.7004, -4.9729, 0.6223)
+-   point 3: Maya (6.5206, -1.1174, -0.2462), ours (6.6761, -3.2435, 0.9464)
+-   point 4: Maya (8.9388, -1.1226, -0.0601), ours (9.8317, -3.953, 0.6933)
+-   point 5: Maya (11.1059, -0.1271, -0.0512), ours (10.8618, -4.9405, -0.3868)
+-   point 6: Maya (13.2846, 1.6136, -0.0333), ours (13.4824, 3.7395, 0.863)
+-   point 7: Maya (15.8767, 1.4258, -0.0529), ours (15.2123, 0.8031, 0.6268)
+-   ... 2 more
+
+- note: known limit: MASH's 4D noise function is its own: values can't be reproduced; counts and ids compared
+
+### 3935_mash_signal_trig: PASS
+
+MASH: Signal node, Trigonometry, position Y amplitude 5, frames 1, 5, 10.
+
+
+### 3936_mash_curve: TODO
+
+MASH: Curve node: points animated along a NURBS curve, frames 1, 10, 20.
+
+- MASH1_ReproMeshShape: 80 of 80 vertices differ (max 3.144 cm)
+-   vertex 79: Maya (22.7868, -0.2969, 1.6475), ours (20.5, -0.5, -0.5)
+-   vertex 77: Maya (22.6951, 0.6959, 1.5703), ours (20.5, 0.5, -0.5)
+-   vertex 78: Maya (21.9672, -0.4161, 1.087), ours (19.5, -0.5, -0.5)
+-   vertex 71: Maya (20.3636, -0.3305, 1.5203), ours (18.2778, -0.5, -0.5)
+-   vertex 76: Maya (21.8756, 0.5767, 1.0098), ours (19.5, 0.5, -0.5)
+-   vertex 69: Maya (20.2833, 0.6639, 1.4512), ours (18.2778, 0.5, -0.5)
+-   vertex 70: Maya (19.556, -0.4361, 0.9401), ours (17.2778, -0.5, -0.5)
+-   vertex 63: Maya (17.9431, -0.3606, 1.3876), ours (16.0556, -0.5, -0.5)
+-   ... 72 more
+- MASH MASH1 frame 1 position: 10 of 10 points differ
+-   point 0: Maya (0.358, 0.0043, 0.3493), ours (0, 0, 0)
+-   point 1: Maya (2.7585, 0.0097, 0.5166), ours (2.2222, 0, 0)
+-   point 2: Maya (5.1605, 0.0174, 0.6807), ours (4.4444, 0, 0)
+-   point 3: Maya (7.5653, 0.0274, 0.8426), ours (6.6667, 0, 0)
+-   point 4: Maya (9.9726, 0.0401, 1.0015), ours (8.8889, 0, 0)
+-   point 5: Maya (12.3825, 0.0554, 1.1572), ours (11.1111, 0, 0)
+-   point 6: Maya (14.7945, 0.0734, 1.309), ours (13.3333, 0, 0)
+-   point 7: Maya (17.2096, 0.0944, 1.4573), ours (15.5556, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 1 rotation: 10 of 10 points differ
+-   point 0: Maya (-0.9791, -43.525, 1.4119), ours (0, 0, 0)
+-   point 1: Maya (-1.462, -42.7442, 2.112), ours (0, 0, 0)
+-   point 2: Maya (-1.9468, -41.9126, 2.8252), ours (0, 0, 0)
+-   point 3: Maya (-2.4339, -41.0198, 3.5563), ours (0, 0, 0)
+-   point 4: Maya (-2.9231, -40.0625, 4.3039), ours (0, 0, 0)
+-   point 5: Maya (-3.4133, -39.0345, 5.0679), ours (0, 0, 0)
+-   point 6: Maya (-3.9014, -37.9336, 5.8454), ours (0, 0, 0)
+-   point 7: Maya (-4.3884, -36.7467, 6.6404), ours (0, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 10 position: 10 of 10 points differ
+-   point 0: Maya (4.0662, 0.59, 2.7289), ours (0, 0, 0)
+-   point 1: Maya (6.5157, 0.6587, 2.7855), ours (2.2222, 0, 0)
+-   point 2: Maya (8.9667, 0.7314, 2.8302), ours (4.4444, 0, 0)
+-   point 3: Maya (11.4185, 0.8078, 2.8623), ours (6.6667, 0, 0)
+-   point 4: Maya (13.8705, 0.8877, 2.8812), ours (8.8889, 0, 0)
+-   point 5: Maya (16.3223, 0.9705, 2.8867), ours (11.1111, 0, 0)
+-   point 6: Maya (18.7731, 1.0558, 2.8785), ours (13.3333, 0, 0)
+-   point 7: Maya (21.2222, 1.143, 2.8567), ours (15.5556, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 10 rotation: 10 of 10 points differ
+-   point 0: Maya (-8.9717, -14.7532, 16.4164), ours (0, 0, 0)
+-   point 1: Maya (-9.1827, -11.9385, 17.2451), ours (0, 0, 0)
+-   point 2: Maya (-9.3475, -8.995, 18.0444), ours (0, 0, 0)
+-   point 3: Maya (-9.4649, -5.9425, 18.8058), ours (0, 0, 0)
+-   point 4: Maya (-9.5361, -2.8067, 19.5205), ours (0, 0, 0)
+-   point 5: Maya (-9.5639, 0.3837, 20.1796), ours (0, 0, 0)
+-   point 6: Maya (-9.5537, 3.5945, 20.7734), ours (0, 0, 0)
+-   point 7: Maya (-9.5132, 6.7913, 21.2931), ours (0, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 20 position: 10 of 10 points differ
+-   point 0: Maya (8.4125, 2.2189, 1.4967), ours (0, 0, 0)
+-   point 1: Maya (10.8158, 2.2741, 1.3427), ours (2.2222, 0, 0)
+-   point 2: Maya (13.2177, 2.3241, 1.1841), ours (4.4444, 0, 0)
+-   point 3: Maya (15.6172, 2.3685, 1.0226), ours (6.6667, 0, 0)
+-   point 4: Maya (18.0153, 2.407, 0.858), ours (8.8889, 0, 0)
+-   point 5: Maya (20.4123, 2.4393, 0.6908), ours (11.1111, 0, 0)
+-   point 6: Maya (22.8084, 2.4651, 0.5216), ours (13.3333, 0, 0)
+-   point 7: Maya (25.2038, 2.484, 0.3507), ours (15.5556, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 20 rotation: 10 of 10 points differ
+-   point 0: Maya (-11.8936, 38.4903, 17.5339), ours (0, 0, 0)
+-   point 1: Maya (-12.694, 39.798, 16.249), ours (0, 0, 0)
+-   point 2: Maya (-13.6251, 40.9699, 14.7957), ours (0, 0, 0)
+-   point 3: Maya (-14.6851, 41.9974, 13.1803), ours (0, 0, 0)
+-   point 4: Maya (-15.8793, 42.883, 11.3961), ours (0, 0, 0)
+-   point 5: Maya (-17.2081, 43.6226, 9.4429), ours (0, 0, 0)
+-   point 6: Maya (-18.6691, 44.2111, 7.3234), ours (0, 0, 0)
+-   point 7: Maya (-20.2565, 44.642, 5.0431), ours (0, 0, 0)
+-   ... 2 more
+
+- note: todo: Curve node (points travelling along the curve, their frames and offsets)
+
+### 3937_mash_color: PASS
+
+MASH: Color node: colour (1, 0.2, 0) on a Repro network.
+
+
+### 3938_mash_id_two_objects: PASS
+
+MASH: ID node on a network of two objects: ids 0, 1, 0, 1 ... (numObjects 2).
+
+
+### 3939_mash_id_cycle: LIMIT
+
+MASH: ID node Cycle mode, 3 ids, frames 1, 2, 5.
+
+- MASH1_ReproMeshShape vertices: Maya 1228, ours 1976
+- MASH1_ReproMeshShape edges: Maya 2480, ours 4016
+- MASH1_ReproMeshShape faces: Maya 1272, ours 2060
+- MASH1_ReproMeshShape bounding box: Maya (-0.5, -1, -1, 21, 1, 1), ours (-0.5, -1, -1, 20.5, 1, 1)
+- MASH1_ReproMeshShape UV count: Maya 1471, ours 2321
+- MASH MASH1 frame 1 objectIndex: 3 of 10 points differ
+-   point 1: Maya 0, ours 2
+-   point 5: Maya 0, ours 1
+-   point 9: Maya 2, ours 1
+- MASH MASH1 frame 2 objectIndex: 9 of 10 points differ
+-   point 0: Maya 1, ours 0
+-   point 1: Maya 1, ours 2
+-   point 2: Maya 1, ours 0
+-   point 3: Maya 2, ours 1
+-   point 4: Maya 1, ours 0
+-   point 6: Maya 2, ours 1
+-   point 7: Maya 2, ours 1
+-   point 8: Maya 0, ours 2
+-   ... 1 more
+- MASH MASH1 frame 5 objectIndex: 9 of 10 points differ
+-   point 0: Maya 1, ours 0
+-   point 1: Maya 1, ours 2
+-   point 2: Maya 1, ours 0
+-   point 3: Maya 2, ours 1
+-   point 4: Maya 1, ours 0
+-   point 6: Maya 2, ours 1
+-   point 7: Maya 2, ours 1
+-   point 8: Maya 0, ours 2
+-   ... 1 more
+
+- note: known limit: the ID node's Cycle mode picks ids from MASH's random stream: MASH's random streams (its own seeded generator) can't be reproduced: counts, ids and the deterministic channels are compared, the random values differ
+
+### 3940_mash_time: PASS
+
+MASH: Time node: Time Offset 5 on a network of an animated cube (frame per point), frames 1, 10.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3941_mash_visibility_falloff: PASS
+
+MASH: Visibility node with a Sphere falloff at x = 10 (radius 5): points inside hidden.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_VisibilityShape'], ours ['Falloff_MASH1_Visibility']
+
+### 3942_mash_delay: PASS
+
+MASH: Delay node after a keyed Offset (Y 0 -> 10, frames 1 -> 10): frames 1, 5, 10, 15.
+
+
+### 3943_mash_offset_falloff: PASS
+
+MASH: Offset node (Y 5) with a Sphere falloff at x = 10, scale 6.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_OffsetShape'], ours ['Falloff_MASH1_Offset']
+
+### 3944_mash_strength: PASS
+
+MASH: Strength node after an Offset (Y 4): strength 0.5 on position.
+
+
+### 3945_mash_replicator: PASS
+
+MASH: Replicator node: 3 replicants, offset Z -2 (default).
+
+
+### 3946_mash_orient_target: PASS
+
+MASH: Orient node, Aim at Target (0, 10, 0).
+
+
+### 3947_mash_influence: TODO
+
+MASH: Influence node with two locator guides.
+
+- MASH1_ReproMeshShape: 80 of 80 vertices differ (max 0.7108 cm)
+-   vertex 3: Maya (0.0896, 0.0896, 0.0896), ours (0.5, 0.5, 0.5)
+-   vertex 6: Maya (-0.0896, -0.0896, -0.0896), ours (-0.5, -0.5, -0.5)
+-   vertex 0: Maya (-0.0896, -0.0896, 0.0896), ours (-0.5, -0.5, 0.5)
+-   vertex 5: Maya (0.0896, 0.0896, -0.0896), ours (0.5, 0.5, -0.5)
+-   vertex 1: Maya (0.0896, -0.0896, 0.0896), ours (0.5, -0.5, 0.5)
+-   vertex 4: Maya (-0.0896, 0.0896, -0.0896), ours (-0.5, 0.5, -0.5)
+-   vertex 2: Maya (-0.0896, 0.0896, 0.0896), ours (-0.5, 0.5, 0.5)
+-   vertex 7: Maya (0.0896, -0.0896, -0.0896), ours (0.5, -0.5, -0.5)
+-   ... 72 more
+- MASH MASH1 frame 1 rotation: 10 of 10 points differ
+-   point 0: Maya (0, 0.0223, 0), ours (0, 0, 0)
+-   point 1: Maya (0, 0.148, 0), ours (0, 0, 0)
+-   point 2: Maya (0, 0.5761, 0), ours (0, 0, 0)
+-   point 3: Maya (0, 1.652, 0), ours (0, 0, 0)
+-   point 4: Maya (0, 3.852, 0), ours (0, 0, 0)
+-   point 5: Maya (0, 7.5849, 0), ours (0, 0, 0)
+-   point 6: Maya (0, 12.2397, 0), ours (0, 0, 0)
+-   point 7: Maya (0, 13.7777, 0), ours (0, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 1 scale: 10 of 10 points differ
+-   point 0: Maya (0.1792, 0.1792, 0.1792), ours (1, 1, 1)
+-   point 1: Maya (0.3236, 0.3236, 0.3236), ours (1, 1, 1)
+-   point 2: Maya (0.4563, 0.4563, 0.4563), ours (1, 1, 1)
+-   point 3: Maya (0.4452, 0.4452, 0.4452), ours (1, 1, 1)
+-   point 4: Maya (0.3728, 0.3728, 0.3728), ours (1, 1, 1)
+-   point 5: Maya (0.3777, 0.3777, 0.3777), ours (1, 1, 1)
+-   point 6: Maya (0.4617, 0.4617, 0.4617), ours (1, 1, 1)
+-   point 7: Maya (0.478, 0.478, 0.478), ours (1, 1, 1)
+-   ... 2 more
+
+- note: todo: Influence node (guide rotation / scale blend by distance)
+
+### 3948_mash_python: TODO
+
+MASH: Python node with its default script (y = point index).
+
+- MASH1_ReproMeshShape: 72 of 80 vertices differ (max 9 cm)
+-   vertex 73: Maya (20.5, 8.5, 0.5), ours (20.5, -0.5, 0.5)
+-   vertex 72: Maya (19.5, 8.5, 0.5), ours (19.5, -0.5, 0.5)
+-   vertex 75: Maya (20.5, 9.5, 0.5), ours (20.5, 0.5, 0.5)
+-   vertex 74: Maya (19.5, 9.5, 0.5), ours (19.5, 0.5, 0.5)
+-   vertex 79: Maya (20.5, 8.5, -0.5), ours (20.5, -0.5, -0.5)
+-   vertex 78: Maya (19.5, 8.5, -0.5), ours (19.5, -0.5, -0.5)
+-   vertex 76: Maya (19.5, 9.5, -0.5), ours (19.5, 0.5, -0.5)
+-   vertex 77: Maya (20.5, 9.5, -0.5), ours (20.5, 0.5, -0.5)
+-   ... 64 more
+- MASH MASH1 frame 1 position: 9 of 10 points differ
+-   point 1: Maya (2.2222, 1, 0), ours (2.2222, 0, 0)
+-   point 2: Maya (4.4444, 2, 0), ours (4.4444, 0, 0)
+-   point 3: Maya (6.6667, 3, 0), ours (6.6667, 0, 0)
+-   point 4: Maya (8.8889, 4, 0), ours (8.8889, 0, 0)
+-   point 5: Maya (11.1111, 5, 0), ours (11.1111, 0, 0)
+-   point 6: Maya (13.3333, 6, 0), ours (13.3333, 0, 0)
+-   point 7: Maya (15.5556, 7, 0), ours (15.5556, 0, 0)
+-   point 8: Maya (17.7778, 8, 0), ours (17.7778, 0, 0)
+-   ... 1 more
+- MASH MASH1 frame 1: no cs_colorSet in ours
+
+- note: todo: Python node: run the node's openMASH script (MASHData) on the point arrays
+
+### 3949_mash_offset_keyed: PASS
+
+MASH: Offset node with keyed position X (0 at frame 1, 6 at frame 10): frames 1, 5, 10.
+
+
+### 3950_mash_signal_trig_rot: PASS
+
+MASH: Signal Trigonometry on rotation Y (90) and scale, time scale 2: frames 1, 7.
+
+
+### 3951_mash_id_fixed: PASS
+
+MASH: ID node Fixed mode (fixed id 1) on two objects.
+
+
+### 3952_mash_offset_falloff_cube: PASS
+
+MASH: Offset node (scale 1) with a Cube falloff.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_OffsetShape'], ours ['Falloff_MASH1_Offset']
+
+### 3953_mash_visibility_reverse: PASS
+
+MASH: Visibility node, Reverse on, with a falloff at x = 5 (radius 4).
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_VisibilityShape'], ours ['Falloff_MASH1_Visibility']
+
+### 3954_mash_instancer_offset: PASS
+
+MASH: Instancer network with an Offset node (position Y 2, rotation Z 30).
+
+
+### 3955_mash_chain: PASS
+
+MASH: Node chain: Grid -> Offset (rotation Y 45) -> Transform (scale 1.5) -> Color (blue).
+
+
+### 3956_mash_orient_default: PASS
+
+MASH: Orient node defaults (Aim at Target, target at the origin) after a keyed Offset: frames 2, 6.
+
+
+### 3960_mash_switch_geometry: UNVERIFIED
+
+MASH: MASH > Utilities > Switch MASH Geometry Type (Repro -> Instancer) with the waiter selected.
+
+- query out_nodes: Maya ('MASH1_Repro'), ours ('MASH1_Instancer')
+- transforms missing in ours: MASH1_ReproMesh
+- transforms only in ours: MASH1_Instancer
+- mesh MASH1_ReproMeshShape missing in ours
+- MASH MASH1 output: Maya MASH_Repro, ours instancer
+- MASH MASH1 output node: Maya MASH1_Repro, ours MASH1_Instancer
+
+- note: unverified: SwitchMashGeometryType changes nothing in headless mayapy (waiter, Repro mesh, Repro node or Distribute selected), and in GUI Maya 2027.3 too when run from a script (gui_record.py, 2026-11-26: no dialog, nothing switched; the MASH > Utilities menu action triggered through Qt with the waiter selected switches nothing either; golden_gui/ kept): needs an interactive check by an artist
+
+### 3961_mash_mesh_from_points: PASS
+
+MASH: MASH > Utilities > Create Mesh from MASH Points (createMeshFromPoints -waiter MASH1).
+
+
+### 3962_mash_instancer_pivot: TODO
+
+MASH: MASH > Utilities > Create Instancer Pivot on an Instancer network.
+
+- unsupported: mel CreateInstancerPivot
+
+- note: todo: Create Instancer Pivot
+
+### 3963_mash_mash_deformer: TODO
+
+MASH: MASH > Utilities > Create MASH Deformer on a mesh.
+
+- unsupported: mel AddMashDeformer
+- query out_nodes: Maya (), ours not reached
+
+- note: todo: MASH Deformer (points of a mesh driven by a network)
+
+### 3964_mash_blend_deformer: TODO
+
+MASH: MASH > Utilities > Create MASH Blend Deformer on two meshes.
+
+- unsupported: mel AddMashBlendDeformer
+- query out_nodes: Maya (), ours not reached
+
+- note: todo: MASH Blend Deformer
+
+### 3965_mash_jiggle_deformer: TODO
+
+MASH: MASH > Utilities > Create Jiggle Deformer on a mesh.
+
+- unsupported: mel AddMashJiggleDeformer
+- query out_nodes: Maya (), ours not reached
+
+- note: todo: MASH Jiggle deformer
+
+### 3966_mash_shell_dynamics: TODO
+
+MASH: MASH > Dynamics > Add Shell Dynamics (createShellDynamics) on a cube.
+
+- error in ours: NotImplementedError: MASH Shell Dynamics (Bullet) is not in the kit yet
+- query out_nodes: Maya ('MASH_BulletShape1', 'MASH_Shell_Network', 'MASH_Shell_Network_Dynamics'), ours not reached
+- transforms missing in ours: MASH_Shell_Network_BulletSolver
+- MASH network MASH_Shell_Network missing in ours
+- boxShape history: Maya MASH_Shell_Network_ShellDeformer, polyCube1, time1, MASH_Shell_Network_Dynamics, MASH_Shell_Network, MASH_Shell_Network_DynamicsInitialState1, ours polyCube1
+- selection: Maya ['MASH_Shell_Network_BulletSolver'], ours ['box']
+
+- note: todo: MASH Bullet dynamics (no Bullet solver in Blender's GN)
+
+### 3967_mash_add_solver: TODO
+
+MASH: MASH > Dynamics > Add Solver (a Dynamics node and a Bullet solver).
+
+- query out_nodes: Maya ('MASH1_BulletSolverShape', 'MASH1_Dynamics'), ours ('MASH1_Dynamics')
+- query out_solver: Maya 'MASH1_BulletSolverShape', ours None
+- transforms missing in ours: MASH1_BulletSolver
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, time1, MASH1_Dynamics, MASH1, MASH1_Distribute, polyCube1, ours MASH1_Repro, MASH1, MASH1_Dynamics, time1, MASH1_Distribute, polyCube1
+
+- note: todo: MASH Dynamics / Bullet solver
+
+### 3968_mash_particles_distribute: TODO
+
+MASH: MASH > Utilities > Use nParticles to distribute MASH points (MASHnNetworkConnect).
+
+- unsupported: mel ConnectMashToParticles
+- query out_nodes: Maya ('MASH1'), ours not reached
+- selection: Maya [], ours ['MASH1']
+
+- note: todo: MASH <-> nParticles
+
+### 3969_mash_breakout: TODO
+
+MASH: Breakout node: the first two points drive two locators.
+
+- error in ours: ValueError: No object matches name: MASH1_Breakout
+- transforms missing in ours: out2
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Distribute, polyCube1, ours MASH1_Repro, MASH1, MASH1_Breakout, MASH1_Distribute, polyCube1
+- selection: Maya ['out2'], ours ['out1']
+
+- note: todo: Breakout node (per-point outputs to transforms)
+
+### 3970_mash_noise: LIMIT
+
+MASH: Noise node (defaults) over frames 1, 10.
+
+- MASH1_ReproMeshShape: 72 of 80 vertices differ (max 20 cm)
+-   vertex 72: Maya (-0.5, -0.5, 0.5), ours (19.5, -0.5, 0.5)
+-   vertex 74: Maya (-0.5, 0.5, 0.5), ours (19.5, 0.5, 0.5)
+-   vertex 76: Maya (-0.5, 0.5, -0.5), ours (19.5, 0.5, -0.5)
+-   vertex 78: Maya (-0.5, -0.5, -0.5), ours (19.5, -0.5, -0.5)
+-   vertex 73: Maya (0.5, -0.5, 0.5), ours (20.5, -0.5, 0.5)
+-   vertex 75: Maya (0.5, 0.5, 0.5), ours (20.5, 0.5, 0.5)
+-   vertex 77: Maya (0.5, 0.5, -0.5), ours (20.5, 0.5, -0.5)
+-   vertex 79: Maya (0.5, -0.5, -0.5), ours (20.5, -0.5, -0.5)
+-   ... 64 more
+- MASH MASH1 frame 1 position: 9 of 10 points differ
+-   point 1: Maya (0, 0, 0), ours (2.2222, 0, 0)
+-   point 2: Maya (0, 0, 0), ours (4.4444, 0, 0)
+-   point 3: Maya (0, 0, 0), ours (6.6667, 0, 0)
+-   point 4: Maya (0, 0, 0), ours (8.8889, 0, 0)
+-   point 5: Maya (0, 0, 0), ours (11.1111, 0, 0)
+-   point 6: Maya (0, 0, 0), ours (13.3333, 0, 0)
+-   point 7: Maya (0, 0, 0), ours (15.5556, 0, 0)
+-   point 8: Maya (0, 0, 0), ours (17.7778, 0, 0)
+-   ... 1 more
+- MASH MASH1 frame 10 position: 9 of 10 points differ
+-   point 1: Maya (0, 0, 0), ours (2.2222, 0, 0)
+-   point 2: Maya (0, 0, 0), ours (4.4444, 0, 0)
+-   point 3: Maya (0, 0, 0), ours (6.6667, 0, 0)
+-   point 4: Maya (0, 0, 0), ours (8.8889, 0, 0)
+-   point 5: Maya (0, 0, 0), ours (11.1111, 0, 0)
+-   point 6: Maya (0, 0, 0), ours (13.3333, 0, 0)
+-   point 7: Maya (0, 0, 0), ours (15.5556, 0, 0)
+-   point 8: Maya (0, 0, 0), ours (17.7778, 0, 0)
+-   ... 1 more
+
+- note: known limit: MASH's noise function is its own: values can't be reproduced; counts and ids compared
+
+### 3971_mash_trig: UNVERIFIED
+
+MASH: Trig node (defaults: amplitude 5, frequencies 0.1 / 0.2 / 0.3) over frames 1, 5, 12.
+
+- Maya run status error: file: /usr/autodesk/maya2027/plug-ins/MASH/scripts/AEMASH_WaiterTemplate.mel line 979: No object matches name:
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, polyCube1, ours MASH1_Repro, MASH1, MASH1_Trig, time1, MASH1_Distribute, polyCube1
+- selection: Maya [], ours ['MASH1_Trig']
+
+- note: unverified: MASH.api addNode of this node type fails in headless mayapy (the waiter's Attribute Editor template refresh raises; the node is not made): GUI Maya 2027.3 too (gui_record.py from the persistent session, 2026-11-26: same AEMASH_WaiterTemplate error, also with the waiter shown in the Attribute Editor; golden_gui/ kept): needs the MASH Editor own Add Node path
+
+### 3972_mash_spring: TODO
+
+MASH: Spring node after a keyed Offset: frames 1, 5, 10, 15.
+
+- MASH MASH1 frame 5 position: 10 of 10 points differ
+-   point 0: Maya (0, 0.834, 0), ours (0, 4.1701, 0)
+-   point 1: Maya (2.2222, 0.834, 0), ours (2.2222, 4.1701, 0)
+-   point 2: Maya (4.4444, 0.834, 0), ours (4.4444, 4.1701, 0)
+-   point 3: Maya (6.6667, 0.834, 0), ours (6.6667, 4.1701, 0)
+-   point 4: Maya (8.8889, 0.834, 0), ours (8.8889, 4.1701, 0)
+-   point 5: Maya (11.1111, 0.834, 0), ours (11.1111, 4.1701, 0)
+-   point 6: Maya (13.3333, 0.834, 0), ours (13.3333, 4.1701, 0)
+-   point 7: Maya (15.5556, 0.834, 0), ours (15.5556, 4.1701, 0)
+-   ... 2 more
+- MASH MASH1 frame 10 position: 10 of 10 points differ
+-   point 0: Maya (0, 3.201, 0), ours (0, 10, 0)
+-   point 1: Maya (2.2222, 3.201, 0), ours (2.2222, 10, 0)
+-   point 2: Maya (4.4444, 3.201, 0), ours (4.4444, 10, 0)
+-   point 3: Maya (6.6667, 3.201, 0), ours (6.6667, 10, 0)
+-   point 4: Maya (8.8889, 3.201, 0), ours (8.8889, 10, 0)
+-   point 5: Maya (11.1111, 3.201, 0), ours (11.1111, 10, 0)
+-   point 6: Maya (13.3333, 3.201, 0), ours (13.3333, 10, 0)
+-   point 7: Maya (15.5556, 3.201, 0), ours (15.5556, 10, 0)
+-   ... 2 more
+- MASH MASH1 frame 15 position: 10 of 10 points differ
+-   point 0: Maya (0, 6.0757, 0), ours (0, 10, 0)
+-   point 1: Maya (2.2222, 6.0757, 0), ours (2.2222, 10, 0)
+-   point 2: Maya (4.4444, 6.0757, 0), ours (4.4444, 10, 0)
+-   point 3: Maya (6.6667, 6.0757, 0), ours (6.6667, 10, 0)
+-   point 4: Maya (8.8889, 6.0757, 0), ours (8.8889, 10, 0)
+-   point 5: Maya (11.1111, 6.0757, 0), ours (11.1111, 10, 0)
+-   point 6: Maya (13.3333, 6.0757, 0), ours (13.3333, 10, 0)
+-   point 7: Maya (15.5556, 6.0757, 0), ours (15.5556, 10, 0)
+-   ... 2 more
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Spring, time1, MASH1_Offset, MASH1_Distribute, MASH1_Offset_positionOffsetY, polyCube1, ours MASH1_Repro, MASH1, MASH1_Spring, MASH1_Offset, time1, MASH1_Distribute, MASH1_Offset_positionOffsetY, polyCube1
+
+- note: todo: Spring node (simulated, frame by frame)
+
+### 3973_mash_symmetry: PASS
+
+MASH: Symmetry node (defaults) on a Linear network.
+
+
+### 3974_mash_world: TODO
+
+MASH: World node (defaults) on a Grid network.
+
+- MASH1_ReproMeshShape vertices: Maya 792, ours 72
+- MASH1_ReproMeshShape edges: Maya 1188, ours 108
+- MASH1_ReproMeshShape faces: Maya 594, ours 54
+- MASH1_ReproMeshShape bounding box: Maya (-12.3369, -10.3007, -12.7149, 9.455, 9.3385, 9.322), ours (-3, -0.5, -3, 3, 0.5, 3)
+- MASH1_ReproMeshShape UV count: Maya 1386, ours 126
+- MASH MASH1 frame 1: 99 points in Maya, 9 in ours
+
+- note: todo: World node (ecosystem placement)
+
+### 3975_mash_explode: TODO
+
+MASH: Explode node on a polySphere (Node.addExplodeMesh).
+
+- error in ours: NotImplementedError: MASH Explode is not in the kit yet
+- transforms missing in ours: ball1
+- ball shape: Maya None, ours 'ballShape'
+- ball shape_type: Maya None, ours 'mesh'
+- Maya's mesh ball1Shape (ball1) is ballShape (ball) in ours
+- ball1Shape vertices: Maya 176, ours 42
+- ball1Shape edges: Maya 176, ours 88
+- ball1Shape bounding box: Maya (-0.3763, -0.2604, -0.3763, 20.3622, 0.2604, 0.3763), ours (-1, -1, -1, 1, 1, 1)
+- ball1Shape UV count: Maya 176, ours 61
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Distribute, polyCube1, ours MASH1_Repro, MASH1, MASH1_Explode, MASH1_Distribute, polyCube1
+- selection: Maya ['ball1'], ours ['MASH1_Explode']
+
+- note: todo: Explode node (a mesh broken into its faces)
+
+### 3976_mash_blend: UNVERIFIED
+
+MASH: Blend node after an Offset (Y 4).
+
+- Maya run status error: file: /usr/autodesk/maya2027/plug-ins/MASH/scripts/AEMASH_WaiterTemplate.mel line 979: No object matches name:
+- MASH1_ReproMeshShape vertices: Maya 0, ours 80
+- MASH1_ReproMeshShape edges: Maya 0, ours 120
+- MASH1_ReproMeshShape faces: Maya 0, ours 60
+- MASH1_ReproMeshShape bounding box: Maya (), ours (-0.5, 3.5, -0.5, 20.5, 4.5, 0.5)
+- MASH1_ReproMeshShape UV set: Maya None, ours map1
+- MASH1_ReproMeshShape UV count: Maya 0, ours 140
+- MASH MASH1 frame 1: 0 points in Maya, 10 in ours
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Offset, time1, polyCube1, ours MASH1_Repro, MASH1, MASH1_Blend, MASH1_Offset, time1, MASH1_Distribute, polyCube1
+- selection: Maya [], ours ['MASH1_Blend']
+
+- note: unverified: MASH.api addNode of this node type fails in headless mayapy (the waiter's Attribute Editor template refresh raises; the node is not made): GUI Maya 2027.3 too (gui_record.py from the persistent session, 2026-11-26: same AEMASH_WaiterTemplate error, also with the waiter shown in the Attribute Editor; golden_gui/ kept): needs the MASH Editor own Add Node path
+
+### 3977_mash_inherit: UNVERIFIED
+
+MASH: Inherit node (defaults).
+
+- Maya run status error: file: /usr/autodesk/maya2027/plug-ins/MASH/scripts/AEMASH_WaiterTemplate.mel line 979: No object matches name:
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, polyCube1, ours MASH1_Repro, MASH1, MASH1_Inherit, MASH1_Distribute, polyCube1
+- selection: Maya [], ours ['MASH1_Inherit']
+
+- note: unverified: MASH.api addNode of this node type fails in headless mayapy (the waiter's Attribute Editor template refresh raises; the node is not made): GUI Maya 2027.3 too (gui_record.py from the persistent session, 2026-11-26: same AEMASH_WaiterTemplate error, also with the waiter shown in the Attribute Editor; golden_gui/ kept): needs the MASH Editor own Add Node path
+
+### 3978_mash_placer: PASS
+
+MASH: Placer node (defaults, no painted points).
+
+
+### 3979_mash_points: TODO
+
+MASH: Points node (defaults).
+
+- transforms missing in ours: MASH1_Points
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Distribute, polyCube1, ours MASH1_Repro, MASH1, MASH1_Points, MASH1_Distribute, polyCube1
+
+- note: ls -sl: Maya ['MASH1_PointsShape'], ours ['MASH1_Points']
+- note: todo: Points node (point display / particle-like output)
+
+### 3980_mash_flight: TODO
+
+MASH: Flight node (defaults) over frames 1, 5.
+
+- transforms missing in ours: MASH1_Flight
+- MASH MASH1 frame 5 position: 10 of 10 points differ
+-   point 0: Maya (-0.013, 0.6052, 0.5979), ours (0, 0, 0)
+-   point 1: Maya (1.1832, 0.1069, 0.1939), ours (2.2222, 0, 0)
+-   point 2: Maya (0.6438, 0.7706, 0.9106), ours (4.4444, 0, 0)
+-   point 3: Maya (0.8988, 0.1195, 0.5237), ours (6.6667, 0, 0)
+-   point 4: Maya (1.5688, 0.0914, 0.5707), ours (8.8889, 0, 0)
+-   point 5: Maya (1.4557, 1.8277, 1.6047), ours (11.1111, 0, 0)
+-   point 6: Maya (1.9246, 1.6697, 0.6318), ours (13.3333, 0, 0)
+-   point 7: Maya (0.3329, 0.2026, 1.8583), ours (15.5556, 0, 0)
+-   ... 2 more
+- MASH MASH1 frame 5 rotation: 5 of 10 points differ
+-   point 4: Maya (92.7991, -71.1992, -180), ours (0, 0, 0)
+-   point 5: Maya (129.3346, -44.0759, -180), ours (0, 0, 0)
+-   point 6: Maya (128.2711, -72.7317, -180), ours (0, 0, 0)
+-   point 7: Maya (95.9827, -13.1373, -180), ours (0, 0, 0)
+-   point 9: Maya (120.0685, -42.5363, -180), ours (0, 0, 0)
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, time1, MASH1_Distribute, polyCube1, ours MASH1_Repro, MASH1, MASH1_Flight, MASH1_Distribute, polyCube1
+
+- note: ls -sl: Maya ['MASH1_FlightShape'], ours ['MASH1_Flight']
+- note: todo: Flight node (flocking simulation)
+
+### 3981_mash_trails: TODO
+
+MASH: Trails node (defaults) after a keyed Offset: frames 1, 5, 10.
+
+- transforms missing in ours: MASH1_Trails_Mesh
+- mesh MASH1_Trails_MeshShape missing in ours
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, MASH1_Offset, time1, MASH1_Distribute, MASH1_Offset_positionOffsetY, polyCube1, ours MASH1_Repro, MASH1, MASH1_Trails, MASH1_Offset, time1, MASH1_Distribute, MASH1_Offset_positionOffsetY, polyCube1
+
+- note: todo: Trails node (trail curves / meshes)
+
+### 3982_mash_visibility_plain: PASS
+
+MASH: Visibility node without a falloff (defaults).
+
+
+### 3983_mash_strength_half: PASS
+
+MASH: Strength node (position strength 0.5) after an Offset (Y 4).
+
+
+### 3984_mash_falloff_inner_invert: PASS
+
+MASH: Offset (Y 5) with a Sphere falloff: inner radius 0, invert on, at x = 10 scale 6.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_OffsetShape'], ours ['Falloff_MASH1_Offset']
+
+### 3985_mash_radial_amounts: PASS
+
+MASH: Distribute Radial with Rotate (30, 0, 0) and Scale (1, 1, 1) amounts.
+
+
+### 3986_mash_grid_amounts: PASS
+
+MASH: Distribute Grid with Rotate (0, 90, 0) amount.
+
+
+### 3987_mash_delay_offset: PASS
+
+MASH: Delay node (time step 4, offset 2) after a keyed Offset: frames 5, 10.
+
+
+### 3988_mash_replicator_points: PASS
+
+MASH: Replicator node: 2 replicants, rotate points (0, 15, 0), scale points (0.5, 0, 0).
+
+
+### 3989_mash_transform_falloff: PASS
+
+MASH: Transform node (position Y 4) with a Sphere falloff at x = 0, scale 8.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_TransformShape'], ours ['Falloff_MASH1_Transform']
+
+### 3990_mash_color_falloff: PASS
+
+MASH: Color node (red) with a Sphere falloff at x = 20, scale 9.
+
+
+- note: ls -sl: Maya ['Falloff_MASH1_ColorShape'], ours ['Falloff_MASH1_Color']
+
+### 3991_mash_orient_velocity: PASS
+
+MASH: Orient node, Velocity mode, after a keyed Offset: frames 2, 6.
+
+
+### 3992_mash_radial_offset: TODO
+
+MASH: Distribute Radial with radial offset (0, 2, 0).
+
+- MASH1_ReproMeshShape: 64 of 80 vertices differ (max 0.006091 cm)
+-   vertex 69: Maya (-9.8319, 3.7203, -0.4939), ours (-9.8316, 3.7202, -0.5)
+-   vertex 61: Maya (-10.1409, -2.7693, -0.4939), ours (-10.1406, -2.7692, -0.5)
+-   vertex 66: Maya (-10.1403, 2.769, 0.5061), ours (-10.1406, 2.7692, 0.5)
+-   vertex 19: Maya (10.1409, 2.7693, 0.4939), ours (10.1406, 2.7691, 0.5)
+-   vertex 58: Maya (-9.8313, -3.7202, 0.5061), ours (-9.8316, -3.7202, 0.5)
+-   vertex 27: Maya (9.8319, -3.7203, 0.4939), ours (9.8316, -3.7202, 0.5)
+-   vertex 28: Maya (10.1403, -2.769, -0.5061), ours (10.1406, -2.7692, -0.5)
+-   vertex 18: Maya (9.8319, 3.7203, 0.4939), ours (9.8316, 3.7202, 0.5)
+-   ... 56 more
+- MASH MASH1 frame 1 position: 8 of 10 points differ
+-   point 1: Maya (5.8778, 8.0902, -0.0036), ours (5.8779, 8.0902, 0)
+-   point 2: Maya (9.5106, 3.0902, -0.0058), ours (9.5106, 3.0902, 0)
+-   point 3: Maya (9.5106, -3.0902, -0.0058), ours (9.5106, -3.0902, 0)
+-   point 4: Maya (5.8779, -8.0902, -0.0036), ours (5.8779, -8.0902, 0)
+-   point 6: Maya (-5.8778, -8.0902, 0.0036), ours (-5.8779, -8.0902, 0)
+-   point 7: Maya (-9.5106, -3.0902, 0.0058), ours (-9.5106, -3.0902, 0)
+-   point 8: Maya (-9.5106, 3.0901, 0.0058), ours (-9.5106, 3.0902, 0)
+-   point 9: Maya (-5.8779, 8.0901, 0.0036), ours (-5.8779, 8.0902, 0)
+- MASH MASH1 frame 1 rotation: 8 of 10 points differ
+-   point 1: Maya (-0.0205, -0, -36), ours (0, 0, -36)
+-   point 2: Maya (-0.0332, -0, -71.9999), ours (0, 0, -72)
+-   point 3: Maya (-0.0332, -0, -107.9999), ours (0, 0, -108)
+-   point 4: Maya (-0.0205, -0, -143.9999), ours (0, 0, -144)
+-   point 6: Maya (0.0205, -0, 144.0002), ours (0, 0, -216)
+-   point 7: Maya (0.0332, -0, 108.0002), ours (0, 0, -252)
+-   point 8: Maya (0.0332, 0, 72.0002), ours (0, 0, -288)
+-   point 9: Maya (0.0205, 0, 36.0003), ours (0, 0, -324)
+
+- note: todo: Distribute radial offset (a small tilt Maya applies from radialOffset)
+
+### 3993_mash_instancer_two_objects: PASS
+
+MASH: Instancer network of two objects (ID node: object index 0, 1, 0, 1 ...).
+
+
+### 3994_mash_vertex_wrap: PASS
+
+MASH: Distribute Mesh > Vertex with more points (12) than the cube's 8 vertices.
+
+
+### 3995_mash_linear_one: PASS
+
+MASH: Distribute Linear with a single point.
+
+
+### 3996_mash_signal_cos_scale: PASS
+
+MASH: Signal Trigonometry, cosine on X, signal scale 2, step 50: frames 1, 4.
+
+
+### 3997_mash_maths: UNVERIFIED
+
+MASH: Maths node (defaults).
+
+- Maya run status error: file: /usr/autodesk/maya2027/plug-ins/MASH/scripts/AEMASH_WaiterTemplate.mel line 979: No object matches name:
+- MASH1_ReproMeshShape history: Maya MASH1_Repro, MASH1, polyCube1, ours MASH1_Repro, MASH1, MASH1_Maths, MASH1_Distribute, polyCube1
+- selection: Maya [], ours ['MASH1_Maths']
+
+- note: unverified: MASH.api addNode of this node type fails in headless mayapy (the waiter's Attribute Editor template refresh raises; the node is not made): GUI Maya 2027.3 too (gui_record.py from the persistent session, 2026-11-26: same AEMASH_WaiterTemplate error, also with the waiter shown in the Attribute Editor; golden_gui/ kept): needs the MASH Editor own Add Node path
+
+### 3998_mash_two_networks: PASS
+
+MASH: Two networks on one cube (MASH1 Linear, MASH2 Grid), second network named by Maya.
+
+
+### 3999_mash_delete_network: PASS
+
+MASH: Delete a network's waiter: Maya deletes the network's nodes and its Repro mesh.
+
+
+- note: ls -sl: Maya [], ours ['MASH1_Offset']
 
 ### 39_insert_edge_loop: PASS
 
@@ -14574,6 +16645,92 @@ Issues: #321
 
 
 - note: ls -sl: Maya ['pCube1', 'pCube1.e[14]', 'pCube1.e[16]', 'pCube1.e[18:19]'], ours ['pCube1']
+
+### 4000_ig_create_default: LIMIT
+
+Generate > Create Interactive Groom Splines with the defaults (density 1 per cm2, length 1, width 1, 5 CVs) on a 10 x 10 plane: 100 splines straight along the normal.
+
+- description1_Shape: 100 of 100 spline roots placed differently (max 10.77 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4001_ig_create_params: LIMIT
+
+Create Interactive Groom Splines: density 0.04, length 2, width 0.1, 5 CVs, seed 1 (4 splines on a 100 cm2 plane).
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4002_ig_create_seed: LIMIT
+
+Create Interactive Groom Splines: density 0.5, seed 7, length 1.5, 6 CVs.
+
+- query out_count: Maya 49, ours 50
+- groom_Shape spline count: Maya 49, ours 50
+- groom_Shape CVs per spline: Maya 49 x 6 CVs, ours 50 x 6 CVs
+- groom_Shape: 49 of 49 spline roots placed differently (max 10.02 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4003_ig_density_rounding: LIMIT
+
+Spline count = world area x density, rounded: 3 x 7 plane at density 0.33 (6.93 -> 7).
+
+- groom_Shape: 7 of 7 spline roots placed differently (max 1.951 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4004_ig_sphere: LIMIT
+
+Create Interactive Groom Splines on a sphere (radius 2, density 2, length 0.5, 4 CVs): splines along the interpolated vertex normals.
+
+- query out_count: Maya 96, ours 99
+- groom_Shape spline count: Maya 96, ours 99
+- groom_Shape CVs per spline: Maya 96 x 4 CVs, ours 99 x 4 CVs
+- groom_Shape: 96 of 96 spline roots placed differently (max 3.129 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4005_ig_no_hair: PASS
+
+xgmCreateSplineDescription without -createDefaultHair: an empty description (0 splines) with its base / scale / sculpt nodes.
+
+
+### 4006_ig_cvcount10: LIMIT
+
+Create Interactive Groom Splines with 10 CVs and length 3 (one spline: density 0.01 on 100 cm2).
+
+- groom_Shape: 1 of 1 spline roots placed differently (max 5.009 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4007_ig_transformed_mesh: LIMIT
+
+Create Interactive Groom Splines on a moved, rotated (30 X) and scaled (2 X) plane: count from the world area (200 cm2), splines in world space, the description's transform stays at the origin.
+
+- groom_Shape: 8 of 8 spline roots placed differently (max 12.15 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4008_ig_two_descriptions: LIMIT
+
+Two descriptions named "groom": the second becomes groom1 (groom1_base, scale1, sculpt1, hairPhysicalShader2).
+
+- groom1_Shape spline count: Maya 1, ours 2
+- groom1_Shape CVs per spline: Maya 1 x 4 CVs, ours 2 x 4 CVs
+- groom1_Shape: 1 of 1 spline roots placed differently (max 4.692 cm)
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4009_ig_query: LIMIT
+
+xgmSplineQuery: -isSplineDescription (description / mesh), -listBoundMeshes, -listSplineDescriptions, -listSelectedSplineDescriptions, -splineCount.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
 
 ### 400_wf_table: LIMIT
 
@@ -14592,6 +16749,83 @@ move up, freeze, center pivot, rename, group.
 -   ... 176 more
 
 - note: known limit: polyBevel3 -fraction width base on subdivided / extruded meshes is not fully identified (probes/p58, p62): Maya uses half the shortest edge on a plane or a plain cube (as the kit), shortest edge x (sqrt 2 - 1) on a subdivided cube (3x1x3: 0.1381 x fraction) and 0.7 x half an edge once corner faces are extruded into legs (0.1167, whatever the leg length or object scale); the kit gives 1/6, so every point is 0.02 off
+
+### 4010_ig_rebuild_cv8: LIMIT
+
+Interactive Groom Editor > Rebuild (xgmRebuildSplineDescription -cvCount 8): every spline resampled to 8 CVs.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4011_ig_rebuild_global_4: LIMIT
+
+xgmRebuildSplineDescription -cvCount 4 -cvMode global (Maya 2027: unitLength "is not supported yet"; fewer than 4 CVs is refused).
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4012_ig_density_scale: LIMIT
+
+Base density scale (xgmSplineBaseDensityScaleChangeCmd -value 2): twice the splines.
+
+- groom_Shape: 8 of 8 spline roots placed differently (max 6.507 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4013_ig_width: LIMIT
+
+Create Interactive Groom Splines -width 0.3 -widthScale 2: the base's initWidth and the shape's width.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4014_ig_delete: PASS
+
+Delete a description: its base / scale / sculpt nodes go, the hair shader stays.
+
+
+### 4015_ig_base_attrs_baked: LIMIT
+
+setAttr of the base's initLength / cvCount / generatorSeed after creation: the splines are baked at creation and don't change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4016_ig_mod_scale: LIMIT
+
+Scale modifier (the default stack's scale node) scale 0.5: half-length splines.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4017_ig_mod_scale_mask: LIMIT
+
+Scale modifier mask 0.5 (scale 1).
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4018_ig_mod_scale_mask_scale: LIMIT
+
+Scale modifier mask 0.5, scale 0.5.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4019_ig_mod_cut_amount: LIMIT
+
+Cut modifier (xgmModifierCut, Amount mode) amount 0.5: 0.5 cm off every tip, CVs redistributed.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
 
 ### 401_wf_mug: LIMIT
 
@@ -14612,6 +16846,87 @@ block handle, bevel the rim edges, soften edges.
 - note: ls -sl: Maya ['mug', 'mug.e[*]'], ours ['mug', 'mug.f[12]', 'mug.f[24]']
 - note: known limit: polyBevel3 -segments 2 on e[48:59] (ids taken before the extrudes): 6 of the 32 new points, at the bevel chain's ends beside the extruded handle (around (0.87, -1..-0.5, -0.5)), differ by up to 0.008; probes/p61: every step before the bevel matches Maya exactly (cylinder, inset, extrudes), so it is Maya's end placement for a 2-segment chain there, not identified
 
+### 4020_ig_mod_cut_percentage: LIMIT
+
+Cut modifier Percentage mode, 50 %.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4021_ig_mod_cut_default_percentage: LIMIT
+
+Cut modifier Percentage mode with the default 10 %.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4022_ig_mod_cut_no_redistribute: LIMIT
+
+Cut modifier amount 0.5 with Redistribute CVs off: CVs past the cut sit on the cut point.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4023_ig_mod_cut_min_remain: LIMIT
+
+Cut modifier amount 1.9 with Min Remain Length 0.5.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4024_ig_mod_cut_all: LIMIT
+
+Cut modifier amount 3 on 2 cm splines: zero-length splines at the roots.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4025_ig_mod_cut_default: LIMIT
+
+Cut modifier with its defaults (Amount mode, amount 0): no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4026_ig_mod_displacement: LIMIT
+
+Displacement modifier displacement 1: splines moved 1 cm along the surface normal.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4027_ig_mod_displacement_offset_scale: LIMIT
+
+Displacement modifier displacement 0.25, offset 0.5, scale 2.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.944 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4028_ig_mod_displacement_base: TODO
+
+Displacement modifier base 1.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 6.745 cm)
+
+- note: todo: Displacement base: Maya moves the roots by (-1, -2, -1) on a +Y plane; rule not identified
+
+### 4029_ig_mod_noise: LIMIT
+
+Noise modifier with its defaults (frequency 1, magnitude 1).
+
+- groom_Shape: 4 of 4 spline lengths differ (Maya 2.0441, ours 1.9522)
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared; XGen's own noise function (the kit's Noise modifier uses Blender's noise: different offsets per CV)
+
 ### 402_wf_uv_box: LIMIT
 
 Workflow: UV a box. Automatic projection, sew the top to the front, cut one edge, unfold, layout.
@@ -14627,6 +16942,88 @@ Workflow: UV a box. Automatic projection, sew the top to the front, cut one edge
 - note: ls -sl: Maya ['box', 'box.e[5]'], ours ['box']
 - note: known limit: Maya Unfold3D algorithm
 
+### 4030_ig_mod_noise_params: LIMIT
+
+Noise modifier frequency 2, magnitude 0.3, correlation 0.5.
+
+- groom_Shape: 4 of 4 spline lengths differ (Maya 1.9448, ours 1.9808)
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared; XGen's own noise function (the kit's Noise modifier uses Blender's noise: different offsets per CV)
+
+### 4031_ig_mod_noise_muted: LIMIT
+
+Noise modifier muted: no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4032_ig_mod_clump: LIMIT
+
+Clump modifier with its defaults (no clump map generated headless: no change).
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4033_ig_mod_collision: LIMIT
+
+Collision modifier with no collider: no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4034_ig_mod_linear_wire: LIMIT
+
+Linear Wire modifier with no wires: no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4035_ig_mod_guide: LIMIT
+
+Guide modifier with no guides: no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4036_ig_mod_stack: LIMIT
+
+Cut (amount 0.5) then Scale 0.5 on top of the default stack: order matters (2 -> 1.5 -> 0.75).
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4037_ig_mod_scale_muted: LIMIT
+
+The stack's scale node at 0.5, muted: no change.
+
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4038_ig_mod_displacement_sphere: LIMIT
+
+Displacement 0.5 on a sphere groom: along each root's normal.
+
+- groom_Shape: 25 of 25 spline roots placed differently (max 4.611 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared
+
+### 4039_ig_to_polygons: LIMIT
+
+Generate > Convert Interactive Groom to Polygons (xgmSplineGeometryConvert, no joints): one combined card mesh, 2 vertices per CV.
+
+- polySurfaceShape1 bounding box: Maya (-2.7648, -7.79e-16, -3.0045, 2.7215, 2, 3.5388), ours (-4.2372, -2.345e-07, -4.4629, 4.7246, 2, 3.106)
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared; card orientation faces the current view's camera (none headless)
+
 ### 403_wf_arm_rig: PASS
 
 Workflow: rig a 3-joint arm. Joints, orient xyz/yup, IK RP + pole vector, bind a cylinder (max 2 influences), set
@@ -14636,6 +17033,68 @@ weights with skinPercent, key the IK handle at 1 and 10, sample frame 5.
 - note: arm_ik.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: arm_ik.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: arm_ik.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 4040_ig_to_polygons_separate: LIMIT
+
+Convert Interactive Groom to Polygons with Combine Mesh off: one card mesh per spline.
+
+- polySurfaceShape1 bounding box: Maya (2.6718, -3.424e-16, 1.4986, 2.7215, 2, 1.5854), ours (-4.2372, -2.345e-07, 3.006, -4.2372, 2, 3.106)
+- polySurfaceShape2 bounding box: Maya (-2.6585, 3.749e-16, -1.7307, -2.6044, 2, -1.6465), ours (4.7246, -2.116e-07, 2.7025, 4.7246, 2, 2.8025)
+- polySurfaceShape3 bounding box: Maya (-2.7648, -7.79e-16, 3.4775, -2.6858, 2, 3.5388), ours (-1.0564, 3.294e-07, -4.4629, -1.0564, 2, -4.3629)
+- polySurfaceShape4 bounding box: Maya (1.5471, 6.619e-16, -3.0045, 1.6353, 2, -2.9574), ours (-1.3427, -1.671e-07, 2.1138, -1.3427, 2, 2.2138)
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+
+- note: known limit: root placement: XGen's own seeded random generator (the kit spreads area x density splines with Blender's random generator; Maya's generator also drops a few roots: 49 of 50 at density 0.5, 1 of 2 at 0.02, 96 on a 49.7 cm2 sphere at density 2); CV counts, lengths, widths, history and node values are compared; card orientation faces the current view's camera (none headless)
+
+### 4041_ig_to_polygons_joints: TODO
+
+Convert Interactive Groom to Polygons with its defaults: card mesh plus guide / strip joints bound to it.
+
+- unsupported: xgmSplineGeometryConvert: createGuideJoints / createStripJoints
+- query out_count: Maya 4, ours not reached
+- query out_desc: Maya '|groom|groom_Shape', ours not reached
+- query out_joints: Maya 20, ours not reached
+- query out_skins: Maya (), ours not reached
+- transforms missing in ours: groom_convert, joint1, joint2, joint3, joint4, joint5, joint6, joint7, joint8, joint9, joint10, joint11, joint12, joint13, joint14, joint15, joint16, joint17, joint18, joint19, joint20, polySurface1
+- mesh polySurfaceShape1 missing in ours
+- groom_Shape: 4 of 4 spline roots placed differently (max 5.923 cm)
+- selection: Maya [], ours ['groom']
+
+- note: todo: the joints and skin binding of Convert to Polygons
+
+### 4042_ig_curves_to_splines: TODO
+
+Interactive Groom Editor > Curve to Spline modifier (xgmCurveToSpline) fed by a cubic and a linear NURBS curve: the description's splines become the curves.
+
+- groom_Shape: 1 of 2 spline roots placed differently (max 0.004773 cm)
+
+- note: todo: root snapping of Curve to Spline (Maya moves a root 0.0034 cm towards the plane's centre)
+
+### 4043_ig_curves_to_splines_replace: TODO
+
+Curve to Spline on a description that already has splines: the curves replace them; alignToNormal off.
+
+- groom_Shape: 1 of 2 spline roots placed differently (max 0.03601 cm)
+
+- note: todo: root snapping of Curve to Spline
+
+### 4044_ig_cache_to_curves: TODO
+
+Generate > Cache > Export Cache (xgmSplineCache -export, Alembic) read back with AbcImport: the splines as NURBS curves (splines-to-curves export).
+
+- unsupported: xgmSplineCache
+- query out_curves: Maya 4, ours not reached
+- transforms missing in ours: SplineGrp0
+- groom shape: Maya None, ours 'groom_Shape'
+- groom shape_type: Maya None, ours 'xgmSplineDescription'
+- NURBS SplineGrp0 (SplineGrp0) missing in ours
+- NURBS SplineGrp1 (SplineGrp0) missing in ours
+- NURBS SplineGrp2 (SplineGrp0) missing in ours
+- NURBS SplineGrp3 (SplineGrp0) missing in ours
+- groom descriptions only in ours: groom_Shape
+- selection: Maya [], ours ['groom']
+
+- note: todo: xgmSplineCache -export / AbcImport of the spline groups
 
 ### 404_wf_bouncing_ball: PASS
 
@@ -14648,6 +17107,51 @@ cycle and linear infinity, sampled frames.
 - note: ball.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: ball.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
 - note: ball.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 4050_xg_create_spline_random: PASS
+
+Generate > Create Description: Splines, Random placement, Placing and shaping guides (xgenm.createDescription collection1 / description1 / Spline / Random / Renderman / Guides).
+
+
+### 4051_xg_create_card_uniform: PASS
+
+Create Description: Cards, Uniform placement.
+
+
+### 4052_xg_create_sphere: PASS
+
+Create Description: Spheres, Random placement.
+
+
+### 4053_xg_create_archive: PASS
+
+Create Description: Archives, Uniform placement.
+
+
+### 4054_xg_set_attr: PASS
+
+XGen Editor: Primitive length 2.5, Generator density 5 (xgenm.setAttr / getAttr).
+
+
+### 4055_xg_fx_modules: PASS
+
+XGen Editor > Modifiers: add Noise, Clumping, Cut and Coil modules (xgenm.addFXModule).
+
+
+### 4056_xg_two_descriptions: PASS
+
+Two descriptions in one collection (spline + card).
+
+
+### 4057_xg_export_palette: PASS
+
+Generate > Export Collections (xgenm.exportPalette): the .xgen file's sections and attributes (header, dates and paths left out).
+
+
+### 4058_xg_delete_description: PASS
+
+XGen Editor > Delete Description (xgenm.deleteDescription): the collection stays.
+
 
 ### 405_wf_camera_move: PASS
 
@@ -14671,6 +17175,51 @@ light-weight locator, put the group in a display layer, make a set of the props.
 Workflow: Duplicate Special array. A step moved off-centre, duplicated 10 times with translate 0.5 Y and
 rotate 36 Y relative per copy (duplicate -rr + xform -r).
 
+
+### 4080_bif_graph_create: UNVERIFIED
+
+Create > Bifrost Graph: an empty bifrostGraphShape under bifrostGraph1.
+
+- error in ours: RuntimeError: createNode: the kit can't make a 'bifrostGraphShape' node
+- Maya run status error: RuntimeError: Plug-in, "bifrostGraph", was not found on MAYA_PLUG_IN_PATH.
+
+- note: unverified: Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed
+
+### 4081_bif_scatter_points: UNVERIFIED
+
+Bifrost Graph: scatter_points on a mesh with a fixed seed (point count).
+
+- error in ours: RuntimeError: createNode: the kit can't make a 'bifrostGraphShape' node
+- Maya run status error: RuntimeError: Plug-in, "bifrostGraph", was not found on MAYA_PLUG_IN_PATH.
+- transforms only in ours: pPlane1
+- mesh pPlaneShape1 only in ours
+- selection: Maya [], ours ['pPlane1']
+
+- note: unverified: Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed
+
+### 4082_bif_volume_to_mesh: UNVERIFIED
+
+Bifrost Graph: mesh_to_volume then volume_to_mesh of a cube.
+
+- error in ours: RuntimeError: createNode: the kit can't make a 'bifrostGraphShape' node
+- Maya run status error: RuntimeError: Plug-in, "bifrostGraph", was not found on MAYA_PLUG_IN_PATH.
+- transforms only in ours: pCube1
+- mesh pCubeShape1 only in ours
+- selection: Maya [], ours ['pCube1']
+
+- note: unverified: Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed
+
+### 4083_boss_ocean: UNVERIFIED
+
+Bifrost > Boss > Create Boss Ocean (BOSS spectral wave on a plane).
+
+- error in ours: RuntimeError: createNode: the kit can't make a 'BossSpectralWave' node
+- Maya run status error: RuntimeError: Plug-in, "Boss", was not found on MAYA_PLUG_IN_PATH.
+- transforms only in ours: pPlane1
+- mesh pPlaneShape1 only in ours
+- selection: Maya [], ours ['pPlane1']
+
+- note: unverified: Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed
 
 ### 408_wf_mirror_geometry: PASS
 
@@ -14803,6 +17352,116 @@ Issues: #530
 
 - note: ls -sl: Maya ['pCube1', 'pCube1.vtx[2]'], ours ['pCube1']
 
+### 4200_ctx_move: LIMIT
+
+Tool context: Move Tool settings through manipMoveContext on Maya's context "Move".
+
+The context Modify/Transformation Tools/Move Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then mode, snap, snapValue, preserveChildPosition, tweakMode, preserveUV set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'mode': 0, 'snap': True, 'snapValue': 0.5, 'snapRelative': False, 'preserveChildPosition': True, 'preserveUV': True, 'tweakMode': True, 'xformConstraint': 'none', 'constrainAlongNormal': True, 'snapComponentsRelative': True, 'snapLiveFaceCenter': False, 'snapLivePoint': False, 'pinPivot': False, 'bakePivotOri': False, 'pivotOriHandle': True, 'orientJointEnabled': False, 'interactiveUpdate': True}, ours {'mode': 0, 'snap': True, 'snapValue': 1.0, 'snapRelative': False, 'preserveChildPosition': True, 'preserveUV': True, 'tweakMode': False, 'xformConstraint': 'none', 'constrainAlongNormal': True, 'snapComponentsRelative': True, 'snapLiveFaceCenter': False, 'snapLivePoint': False, 'pinPivot': False, 'bakePivotOri': False, 'pivotOriHandle': True, 'orientJointEnabled': False, 'interactiveUpdate': True}
+
+- note: known limit: Blender has no Tweak Mode for the Move tool (tweakMode stays off: Blender's Tweak select tool drags without selecting first) and no own translate step: Step Snap moves by one grid unit (snapValue stays 1.0)
+
+### 4201_ctx_rotate: PASS
+
+Tool context: Rotate Tool settings through manipRotateContext on Maya's context "Rotate".
+
+The context Modify/Transformation Tools/Rotate Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then mode, snap, snapValue, preserveChildPosition set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4202_ctx_scale: LIMIT
+
+Tool context: Scale Tool settings through manipScaleContext on Maya's context "Scale".
+
+The context Modify/Transformation Tools/Scale Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then mode, snap, snapValue, preventNegativeScale set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_default: Maya {'mode': 0, 'snap': False, 'snapValue': 1.0, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': True, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}, ours {'mode': 0, 'snap': False, 'snapValue': 0.1, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': True, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}
+- query out_edited: Maya {'mode': 2, 'snap': True, 'snapValue': 0.25, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': False, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}, ours {'mode': 2, 'snap': True, 'snapValue': 0.1, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': False, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}
+- query out_restored: Maya {'mode': 0, 'snap': False, 'snapValue': 1.0, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': True, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}, ours {'mode': 0, 'snap': False, 'snapValue': 0.1, 'snapRelative': False, 'preserveChildPosition': False, 'preserveUV': False, 'tweakMode': False, 'preventNegativeScale': True, 'useManipPivot': False, 'useObjectPivot': False, 'xformConstraint': 'none'}
+
+- note: known limit: Blender's scale Step Snap is a fixed 0.1 (snapValue can't be set: 1.0 / 0.25 read 0.1)
+
+### 4203_ctx_insert_edge_loop: LIMIT
+
+Tool context: Insert Edge Loop settings through polySelectEditCtx on Maya's context "polySelectEditContext".
+
+The context Mesh Tools/Insert Edge Loop starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then divisions, fixQuads, insertWithEdgeFlow, smoothingAngle, splitType set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'absoluteOffset': False, 'autoComplete': True, 'adjustEdgeFlow': 1.0, 'divisions': 4, 'fixQuads': False, 'insertWithEdgeFlow': True, 'mode': 1, 'smoothingAngle': 60.0, 'splitType': 2, 'useEqualMultiplier': True}, ours {'absoluteOffset': False, 'autoComplete': True, 'adjustEdgeFlow': 1.0, 'divisions': 4, 'fixQuads': True, 'insertWithEdgeFlow': True, 'mode': 1, 'smoothingAngle': 60.0, 'splitType': 2, 'useEqualMultiplier': True}
+
+- note: known limit: fixQuads: the kit's Insert Edge Loop always stops where the ring isn't quads (Blender's loop cut), so -fixQuads off can't be honoured
+
+### 4204_ctx_ik_handle: LIMIT
+
+Tool context: Create IK Handle settings through ikHandleCtx on Maya's context "ikHandleContext".
+
+The context Skeleton/Create IK Handle starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then solverTypeH, stickyH, priorityH, weightH, poWeightH, snapHandleH set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'autoPriorityH': False, 'forceSolverH': True, 'priorityH': 2, 'poWeightH': 0.5, 'stickyH': 'sticky', 'snapHandleH': False, 'solverTypeH': 'ikSCsolver', 'weightH': 0.5}, ours {'autoPriorityH': False, 'forceSolverH': True, 'priorityH': 1, 'poWeightH': 1.0, 'stickyH': 'off', 'snapHandleH': True, 'solverTypeH': 'ikSCsolver', 'weightH': 0.5}
+
+- note: known limit: Blender's IK has no priority, position / orientation weight (poWeightH), sticky or snap-handle setting: those flags keep Maya's factory values
+
+### 4205_ctx_ik_spline: LIMIT
+
+Tool context: Create IK Spline Handle settings through ikSplineHandleCtx on Maya's context "ikSplineHandleContext".
+
+The context Skeleton/Create IK Spline Handle starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then numSpans, simplifyCurve, rootTwistMode, twistType, createCurve set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'createCurve': False, 'createRootAxis': False, 'numSpans': 3, 'parentCurve': True, 'rootOnCurve': True, 'rootTwistMode': True, 'simplifyCurve': False, 'snapCurve': False, 'twistType': 'easeIn'}, ours {'createCurve': False, 'createRootAxis': False, 'numSpans': 3, 'parentCurve': True, 'rootOnCurve': True, 'rootTwistMode': False, 'simplifyCurve': True, 'snapCurve': False, 'twistType': 'easeIn'}
+
+- note: known limit: the kit's IK spline has no root twist mode and no curve simplification (rootTwistMode, simplifyCurve keep Maya's factory values)
+
+### 4206_ctx_ep_curve: LIMIT
+
+Tool context: EP Curve Tool settings through curveEPCtx on Maya's context "curveContextEP".
+
+The context Create/Curve Tools/EP Curve Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then degree, uniform set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'degree': 1, 'uniform': False, 'bezier': False}, ours {'degree': 1, 'uniform': True, 'bezier': False}
+
+- note: known limit: Blender NURBS curves have uniform knots only: -uniform off (chord length knot spacing) can't be honoured
+
+### 4207_ctx_pencil_curve: PASS
+
+Tool context: Pencil Curve Tool settings through curveSketchCtx on Maya's context "pencilContext".
+
+The context Create/Curve Tools/Pencil Curve Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then degree set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4208_ctx_arc3: PASS
+
+Tool context: Three Point Circular Arc settings through threePointArcCtx on Maya's context "threePointArcContext".
+
+The context Create/Curve Tools/Three Point Circular Arc starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then degree, spans set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4209_ctx_arc2: PASS
+
+Tool context: Two Point Circular Arc settings through twoPointArcCtx on Maya's context "twoPointArcContext".
+
+The context Create/Curve Tools/Two Point Circular Arc starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then degree, spans set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
 ### 420_wf_turntable: PASS
 
 Workflow: turntable. A model grouped (pivot at origin), group rotateY keyed 0 -> 360 over 1-100 with linear
@@ -14810,6 +17469,81 @@ tangents, cycle infinity, camera parented to the group's opposite (counter-rotat
 
 
 - note: turntable_grp.rotateY tangents: Maya linear/linear, ours vector/vector
+
+### 4210_ctx_create_polygon: PASS
+
+Tool context: Create Polygon settings through polyCreateFacetCtx on Maya's context "polyCreateFacetContext".
+
+The context Mesh Tools/Create Polygon starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then subdivision, texture, planarConstraint, maximumNumberOfPoints set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4211_ctx_append_polygon: PASS
+
+Tool context: Append to Polygon settings through polyAppendFacetCtx on Maya's context "polyAppendFacetContext".
+
+The context Mesh Tools/Append to Polygon starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then subdivision, planarConstraint, rotate set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4212_ctx_crease: LIMIT
+
+Tool context: Crease Tool settings through polyCreaseCtx on Maya's context "polyCreaseContext".
+
+The context Mesh Tools/Crease Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then extendSelection, relative set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'extendSelection': True, 'relative': True}, ours {'extendSelection': False, 'relative': True}
+
+- note: known limit: the kit's Crease Tool has no Extend to creased components selection option (extendSelection stays off)
+
+### 4213_ctx_target_weld: PASS
+
+Tool context: Target Weld settings through targetWeldCtx on Maya's context "polyMergeVertexContext".
+
+The context Mesh Tools/Target Weld starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then mergeToCenter, preserveUV set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+
+### 4214_ctx_sculpt: LIMIT
+
+Tool context: Sculpt Tool settings through sculptMeshCacheCtx on Maya's context "sculptMeshCacheContext".
+
+The context Mesh Tools/Sculpting Tools/Sculpt Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then size, strength, inverted, mirror, useSteadyStroke set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'size': 10.0, 'strength': 50.0, 'inverted': True, 'useGlobalSize': True, 'useScreenSpace': False, 'buildUpRate': 0.5, 'falloffType': 0, 'mirror': 1, 'wholeStroke': False, 'updatePlane': False, 'useSteadyStroke': True, 'steadyStrokeDistance': 4.0, 'minSize': 0.25, 'minStrength': 0.0, 'direction': 1, 'orientToSurface': False}, ours {'size': 10.0, 'strength': 50.0, 'inverted': False, 'useGlobalSize': True, 'useScreenSpace': False, 'buildUpRate': 0.5, 'falloffType': 0, 'mirror': 1, 'wholeStroke': False, 'updatePlane': False, 'useSteadyStroke': False, 'steadyStrokeDistance': 4.0, 'minSize': 0.25, 'minStrength': 0.0, 'direction': 1, 'orientToSurface': False}
+
+- note: known limit: inverted / useSteadyStroke are settings of the active sculpt brush (Blender keeps them per brush asset); the parity scene has no sculpt brush active, so they keep Maya's factory values
+
+### 4215_ctx_joint: LIMIT
+
+Tool context: Create Joints settings through jointCtx on Maya's context "jointContext".
+
+The context Skeleton/Create Joints starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then autoJointOrient, secondaryAxisOrient, degreeOfFreedomJ, createIKHandle, symmetry set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'autoJointOrient': 'yzx', 'secondaryAxisOrient': 'zup', 'degreeOfFreedomJ': 'xz', 'createIKHandle': True, 'jointAutoLimits': False, 'largeBoneLength': 30.0, 'largeBoneRadius': 2.0, 'smallBoneLength': 1.0, 'smallBoneRadius': 0.5, 'scaleCompensateJ': True, 'autoOrientSecondaryAxis': True, 'symmetry': True, 'symmetryAxis': 'x', 'snapHandleH': True, 'solverTypeH': 'ikRPsolver', 'variableBoneSize': True}, ours {'autoJointOrient': 'xyz', 'secondaryAxisOrient': 'zup', 'degreeOfFreedomJ': 'xyz', 'createIKHandle': True, 'jointAutoLimits': False, 'largeBoneLength': 30.0, 'largeBoneRadius': 2.0, 'smallBoneLength': 1.0, 'smallBoneRadius': 0.5, 'scaleCompensateJ': True, 'autoOrientSecondaryAxis': True, 'symmetry': False, 'symmetryAxis': 'x', 'snapHandleH': True, 'solverTypeH': 'ikRPsolver', 'variableBoneSize': True}
+
+- note: known limit: the kit's Joint Tool always aims joints along X (autoJointOrient yzx keeps xyz) and has no degrees of freedom or symmetry while placing joints (degreeOfFreedomJ, symmetry keep Maya's factory values)
+
+### 4216_ctx_cv_curve: LIMIT
+
+Tool context: CV Curve Tool settings through curveCVCtx on Maya's context "curveContextCV".
+
+The context Create/Curve Tools/CV Curve Tool starts (made with its factory settings when the tool hasn't run yet): the factory Tool
+Settings, then degree, uniform set from a script and read back, then put back. Contexts exist only in GUI Maya: golden
+from gui_record.py (generator: tools/gen_uirest_ctx.py).
+
+- query out_edited: Maya {'degree': 1, 'uniform': False, 'bezier': False}, ours {'degree': 1, 'uniform': True, 'bezier': False}
+
+- note: known limit: Blender NURBS curves have uniform knots only: -uniform off (chord length knot spacing) can't be honoured
 
 ### 421_wf_cleanup_names: PASS
 

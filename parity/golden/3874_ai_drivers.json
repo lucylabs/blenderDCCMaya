@@ -1,0 +1,50 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3874_ai_drivers",
+ "description": "Render Settings > Common / AOVs driver options: defaultArnoldDriver aiTranslator exr / tif / png, exrCompression, halfPrecision, mergeAOVs, tiled, multipart; defaultArnoldFilter aiTranslator / width; defaultArnoldDisplayDriver.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:05",
+ "outputs": {
+  "out_display": [
+   "maya",
+   0
+  ],
+  "out_driver": {
+   "aiTranslator": "exr",
+   "exrCompression": 3,
+   "halfPrecision": true,
+   "mergeAOVs": true,
+   "exrTiled": false,
+   "multipart": true,
+   "outputMode": 2,
+   "colorManagement": 2,
+   "prefix": ""
+  },
+  "out_filter": [
+   "blackman_harris",
+   2.5
+  ],
+  "out_png": [
+   "png",
+   0
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

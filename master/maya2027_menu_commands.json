@@ -1,6 +1,384 @@
 {
  "debug": [],
  "items": {
+  "Arnold/About": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Curve Collector": {
+   "command": "cmdCurveCollector",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Flush Caches/All": {
+   "command": "cmdArnoldFlushAll",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Flush Caches/Quad Lights": {
+   "command": "cmdArnoldFlushQuads",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Flush Caches/Selected Textures": {
+   "command": "cmdArnoldFlushSelectedTextures",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Flush Caches/Skydome Lights": {
+   "command": "cmdArnoldFlushBackground",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Flush Caches/Textures": {
+   "command": "cmdArnoldFlushTexture",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Gaussian Splat": {
+   "command": "cmdArnoldGaussianSplat",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Help/Arnold Community": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Arnold Renderer Website": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Arnold for Maya Forum": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Developer Guide": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Learning Scenes": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Release Notes": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Support Blog": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/Tutorials": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Help/User Guide": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Licensing/License Manager": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Licensing/Licensing Help": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Licensing/Purchase Subscription": {
+   "command": "python:mtoa.ui.arnoldmenu.createArnoldMenu.<locals>.<lambda>",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Lights/Area Light": {
+   "command": "cmdArnoldAreaLights",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Lights/Light Portal": {
+   "command": "cmdLightPortal",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Lights/Mesh Light": {
+   "command": "cmdArnoldMeshLight",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Lights/Photometric Light": {
+   "command": "cmdPhotometricLights",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Lights/Physical Sky": {
+   "command": "cmdPhysicalSky",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Lights/Skydome Light": {
+   "command": "cmdSkydomeLight",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Open Arnold RenderView": {
+   "command": "cmdArnoldMtoARenderView",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Open RenderView Logs": {
+   "command": "cmdArnoldMtoALogWindow",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/Export Operator Graph": {
+   "command": "cmdArnoldExportOperators",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/Import Operator Graph": {
+   "command": "cmdArnoldImportOperators",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiCollection": {
+   "command": "cmdaiCollection",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiDisable": {
+   "command": "cmdaiDisable",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiIncludeGraph": {
+   "command": "cmdaiIncludeGraph",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiLookSwitch": {
+   "command": "cmdaiLookSwitch",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiMaterialx": {
+   "command": "cmdaiMaterialx",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiMerge": {
+   "command": "cmdaiMerge",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiSetParameter": {
+   "command": "cmdaiSetParameter",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiSetTransform": {
+   "command": "cmdaiSetTransform",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiStringReplace": {
+   "command": "cmdaiStringReplace",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Operators/aiSwitchOperator": {
+   "command": "cmdaiSwitchOperator",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Render": {
+   "command": "cmdArnoldRender",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export All to .ASS..": {
+   "command": "cmdArnoldExportAllStandIn",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export All to Alembic ..": {
+   "command": "cmdArnoldAlembicExportAll",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export All to USD ..": {
+   "command": "cmdArnoldUsdExportAll",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export Selection to .ASS..": {
+   "command": "cmdArnoldExportSelectedStandIn",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export Selection to Alembic ..": {
+   "command": "cmdArnoldAlembicExportSelection",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Scene Export/Export Selection to USD ..": {
+   "command": "cmdArnoldUsdExportSelection",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface": {
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertOpenPBR(False)",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Shaders/Convert Legacy Shaders to Arnold": {
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertDeprecated()",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface": {
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldConvertOpenPBR(True)",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Shaders/Export Selected Shaders": {
+   "command": "cmdArnoldExportShaders",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Shaders/Import Arnold Shaders": {
+   "command": "cmdArnoldImportShaders",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Shaders/Reload Shaders": {
+   "command": "cmdArnoldReloadShaders",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/StandIn": {
+   "command": "cmdArnoldCreateStandIn",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Arnold Denoiser (noice)": {
+   "command": "cmdArnoldDenoise",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Bake Selected Geometry": {
+   "command": "cmdArnoldBakeGeo",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Export Selection to MaterialX": {
+   "command": "cmdArnoldExportSelectedToMaterialx",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Generate VDB LODs...": {
+   "command": "cmdArnoldVolumeMakeLODs",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Light Editor": {
+   "command": "import mtoa.ui.arnoldmenu;mtoa.ui.arnoldmenu.arnoldLightManager()",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "python"
+  },
+  "Arnold/Utilities/Render Selection To Texture": {
+   "command": "cmdArnoldRenderToTexture",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/TX Manager": {
+   "command": "cmdArnoldTxManager",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Utilities/Update TX Files": {
+   "command": "cmdArnoldUpdateTx",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
+  "Arnold/Volume": {
+   "command": "cmdArnoldVolume",
+   "menu_set": "modelingMenuSet",
+   "plugin": "mtoa 5.6.4",
+   "source_type": "mel"
+  },
   "Audio/Adjust Volume": {
    "command": "python:maya.ge.soundMenu.SoundPopupMenu.on_adjust_volume_callback",
    "menu_set": "modelingMenuSet",

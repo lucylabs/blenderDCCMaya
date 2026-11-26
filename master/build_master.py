@@ -372,7 +372,7 @@ FLAG_PATHS += [
 # parity reports read besides report.md (rows report.md lacks): the coverage batches that don't rewrite report.md
 EXTRA_REPORTS = ["report_batch9.md", "report_batch10.md", "report_batch11.md", "report_batch12.md", "report_batch13.md",
                  "report_batch14.md", "report_batch15.md", "report_batch16.md", "report_batch17.md",
-                 "report_batch18.md", "report_batch19.md", "report_ui_rows.md"]
+                 "report_batch18.md", "report_batch19.md", "report_ui_rows.md", "report_groom.md", "report_mash.md", "report_arnold.md"]
 
 
 def scenario_paths(name):

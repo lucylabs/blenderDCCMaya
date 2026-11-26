@@ -1,0 +1,567 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "aiLayerShader1"
+ ],
+ "selection_objects": [
+  "aiLayerShader1"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3806_ai_layer_shader",
+ "description": "Arnold aiLayerShader: shadingNode -asShader; listAttr / keyable / getAttr type and value of every attribute, nodeType -inherited, getClassification, connections, selection.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:52:03",
+ "outputs": {
+  "out_aiLayerShader": {
+   "name": "aiLayerShader1",
+   "type": "aiLayerShader",
+   "inherited": [
+    "THdependNode",
+    "aiLayerShader"
+   ],
+   "classification": [
+    "drawdb/shader/surface/arnold/genericShader:rendernode/arnold/shader/surface:shader/surface:swatch/ArnoldRenderSwatch"
+   ],
+   "all": [
+    "message",
+    "caching",
+    "frozen",
+    "isHistoricallyInteresting",
+    "nodeState",
+    "binMembership",
+    "outColor",
+    "outColorR",
+    "outColorG",
+    "outColorB",
+    "outAlpha",
+    "outTransparency",
+    "outTransparencyR",
+    "outTransparencyG",
+    "outTransparencyB",
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB",
+    "enable1",
+    "name1",
+    "input1A",
+    "input1",
+    "input1R",
+    "input1G",
+    "input1B",
+    "mix1",
+    "enable2",
+    "name2",
+    "input2A",
+    "input2",
+    "input2R",
+    "input2G",
+    "input2B",
+    "mix2",
+    "enable3",
+    "name3",
+    "input3A",
+    "input3",
+    "input3R",
+    "input3G",
+    "input3B",
+    "mix3",
+    "enable4",
+    "name4",
+    "input4A",
+    "input4",
+    "input4R",
+    "input4G",
+    "input4B",
+    "mix4",
+    "enable5",
+    "name5",
+    "input5A",
+    "input5",
+    "input5R",
+    "input5G",
+    "input5B",
+    "mix5",
+    "enable6",
+    "name6",
+    "input6A",
+    "input6",
+    "input6R",
+    "input6G",
+    "input6B",
+    "mix6",
+    "enable7",
+    "name7",
+    "input7A",
+    "input7",
+    "input7R",
+    "input7G",
+    "input7B",
+    "mix7",
+    "enable8",
+    "name8",
+    "input8A",
+    "input8",
+    "input8R",
+    "input8G",
+    "input8B",
+    "mix8"
+   ],
+   "keyable": [
+    "normalCamera",
+    "normalCameraX",
+    "normalCameraY",
+    "normalCameraZ",
+    "hardwareColor",
+    "hardwareColorR",
+    "hardwareColorG",
+    "hardwareColorB"
+   ],
+   "values": {
+    "message": "error",
+    "caching": [
+     "bool",
+     false
+    ],
+    "frozen": [
+     "bool",
+     false
+    ],
+    "isHistoricallyInteresting": [
+     "byte",
+     2
+    ],
+    "nodeState": [
+     "enum",
+     0
+    ],
+    "binMembership": [
+     "string",
+     null
+    ],
+    "outColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outColorR": [
+     "float",
+     0.5
+    ],
+    "outColorG": [
+     "float",
+     0.5
+    ],
+    "outColorB": [
+     "float",
+     0.5
+    ],
+    "outAlpha": [
+     "float",
+     0.0
+    ],
+    "outTransparency": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "outTransparencyR": [
+     "float",
+     0.5
+    ],
+    "outTransparencyG": [
+     "float",
+     0.5
+    ],
+    "outTransparencyB": [
+     "float",
+     0.5
+    ],
+    "normalCamera": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "normalCameraX": [
+     "float",
+     0.0
+    ],
+    "normalCameraY": [
+     "float",
+     0.0
+    ],
+    "normalCameraZ": [
+     "float",
+     0.0
+    ],
+    "hardwareColor": [
+     "float3",
+     [
+      [
+       0.5,
+       0.5,
+       0.5
+      ]
+     ]
+    ],
+    "hardwareColorR": [
+     "float",
+     0.5
+    ],
+    "hardwareColorG": [
+     "float",
+     0.5
+    ],
+    "hardwareColorB": [
+     "float",
+     0.5
+    ],
+    "enable1": [
+     "bool",
+     true
+    ],
+    "name1": [
+     "string",
+     "layer1"
+    ],
+    "input1A": [
+     "float",
+     0.0
+    ],
+    "input1": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input1R": [
+     "float",
+     0.0
+    ],
+    "input1G": [
+     "float",
+     0.0
+    ],
+    "input1B": [
+     "float",
+     0.0
+    ],
+    "mix1": [
+     "float",
+     1.0
+    ],
+    "enable2": [
+     "bool",
+     false
+    ],
+    "name2": [
+     "string",
+     "layer2"
+    ],
+    "input2A": [
+     "float",
+     0.0
+    ],
+    "input2": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input2R": [
+     "float",
+     0.0
+    ],
+    "input2G": [
+     "float",
+     0.0
+    ],
+    "input2B": [
+     "float",
+     0.0
+    ],
+    "mix2": [
+     "float",
+     1.0
+    ],
+    "enable3": [
+     "bool",
+     false
+    ],
+    "name3": [
+     "string",
+     "layer3"
+    ],
+    "input3A": [
+     "float",
+     0.0
+    ],
+    "input3": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input3R": [
+     "float",
+     0.0
+    ],
+    "input3G": [
+     "float",
+     0.0
+    ],
+    "input3B": [
+     "float",
+     0.0
+    ],
+    "mix3": [
+     "float",
+     1.0
+    ],
+    "enable4": [
+     "bool",
+     false
+    ],
+    "name4": [
+     "string",
+     "layer4"
+    ],
+    "input4A": [
+     "float",
+     0.0
+    ],
+    "input4": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input4R": [
+     "float",
+     0.0
+    ],
+    "input4G": [
+     "float",
+     0.0
+    ],
+    "input4B": [
+     "float",
+     0.0
+    ],
+    "mix4": [
+     "float",
+     1.0
+    ],
+    "enable5": [
+     "bool",
+     false
+    ],
+    "name5": [
+     "string",
+     "layer5"
+    ],
+    "input5A": [
+     "float",
+     0.0
+    ],
+    "input5": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input5R": [
+     "float",
+     0.0
+    ],
+    "input5G": [
+     "float",
+     0.0
+    ],
+    "input5B": [
+     "float",
+     0.0
+    ],
+    "mix5": [
+     "float",
+     1.0
+    ],
+    "enable6": [
+     "bool",
+     false
+    ],
+    "name6": [
+     "string",
+     "layer6"
+    ],
+    "input6A": [
+     "float",
+     0.0
+    ],
+    "input6": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input6R": [
+     "float",
+     0.0
+    ],
+    "input6G": [
+     "float",
+     0.0
+    ],
+    "input6B": [
+     "float",
+     0.0
+    ],
+    "mix6": [
+     "float",
+     1.0
+    ],
+    "enable7": [
+     "bool",
+     false
+    ],
+    "name7": [
+     "string",
+     "layer7"
+    ],
+    "input7A": [
+     "float",
+     0.0
+    ],
+    "input7": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input7R": [
+     "float",
+     0.0
+    ],
+    "input7G": [
+     "float",
+     0.0
+    ],
+    "input7B": [
+     "float",
+     0.0
+    ],
+    "mix7": [
+     "float",
+     1.0
+    ],
+    "enable8": [
+     "bool",
+     false
+    ],
+    "name8": [
+     "string",
+     "layer8"
+    ],
+    "input8A": [
+     "float",
+     0.0
+    ],
+    "input8": [
+     "float3",
+     [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    "input8R": [
+     "float",
+     0.0
+    ],
+    "input8G": [
+     "float",
+     0.0
+    ],
+    "input8B": [
+     "float",
+     0.0
+    ],
+    "mix8": [
+     "float",
+     1.0
+    ]
+   },
+   "connections": [
+    "aiLayerShader1.message",
+    "defaultShaderList1.shaders[6]"
+   ],
+   "selection": [
+    "aiLayerShader1"
+   ]
+  }
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

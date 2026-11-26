@@ -1,0 +1,678 @@
+[
+{
+"path": "Arnold/Render",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Arnold RenderView"
+],
+"shot": "shots/maya_arnold/Arnold_Render_wc0.png",
+"kit_action": "op allset.arnold_render",
+"kit_title": "Render",
+"verdict": "kit: mapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Open Arnold RenderView",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Arnold RenderView"
+],
+"shot": "shots/maya_arnold/Arnold_Open_Arnold_RenderView_wc0.png",
+"kit_action": "op render.view_show",
+"kit_title": "Show/Hide Render View",
+"verdict": "kit: mapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Open RenderView Logs",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export All to .ASS..",
+"kind": "option",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export All to Alembic ..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op wm.alembic_export",
+"kit_title": "Export Alembic",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export All to USD ..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op wm.usd_export",
+"kit_title": "Export USD",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export Selection to .ASS..",
+"kind": "option",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export Selection to Alembic ..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.file_export_selection",
+"kit_title": "Export Selection",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Scene Export/Export Selection to USD ..",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op wm.usd_export",
+"kit_title": "Export USD",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Area Light",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Skydome Light",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Mesh Light",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Photometric Light",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Light Portal",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Lights/Physical Sky",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_create_node",
+"kit_title": "Create Arnold Node",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Export Selected Shaders",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Import Arnold Shaders",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Reload Shaders",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Convert Legacy Shaders to Arnold",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Convert All Standard Surface to OpenPBR Surface",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Shaders/Convert Selected Standard Surface to OpenPBR Surface",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/Export Operator Graph",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Export Operator Graph"
+],
+"shot": "shots/maya_arnold/Arnold_Operators_Export_Operator_Graph_0.png",
+"verdict": "kit: unmapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/Import Operator Graph",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiSetParameter",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiMaterialx",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiSwitchOperator",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiCollection",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiSetTransform",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiDisable",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiMerge",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiIncludeGraph",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiStringReplace",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Operators/aiLookSwitch",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/StandIn",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/StandIn",
+"kind": "option",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Curve Collector",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Volume",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Gaussian Splat",
+"kind": "option",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Flush Caches/Textures",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_flush_caches",
+"kit_title": "Flush Caches",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Flush Caches/Selected Textures",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_flush_caches",
+"kit_title": "Flush Caches",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Flush Caches/Skydome Lights",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_flush_caches",
+"kit_title": "Flush Caches",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Flush Caches/Quad Lights",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_flush_caches",
+"kit_title": "Flush Caches",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Flush Caches/All",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.arnold_flush_caches",
+"kit_title": "Flush Caches",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Arnold Denoiser (noice)",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Arnold Denoiser (noice)"
+],
+"shot": "shots/maya_arnold/Arnold_Utilities_Arnold_Denoiser_noice_0.png",
+"verdict": "kit: unmapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Bake Selected Geometry",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Render Selection To Texture",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/TX Manager",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Tx Manager"
+],
+"shot": "shots/maya_arnold/Arnold_Utilities_TX_Manager_wc0.png",
+"verdict": "kit: unmapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Update TX Files",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Generate VDB LODs...",
+"kind": "item",
+"diffs": [],
+"maya_titles": [
+"Generate VDB LODs"
+],
+"shot": "shots/maya_arnold/Arnold_Utilities_Generate_VDB_LODs_0.png",
+"verdict": "kit: unmapped",
+"maya_kind": "window",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Light Editor",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"kit_action": "op allset.light_editor",
+"kit_title": "Light Editor",
+"verdict": "kit: mapped",
+"maya_kind": "nothing visible",
+"kit_box": null
+},
+{
+"path": "Arnold/Utilities/Export Selection to MaterialX",
+"kind": "item",
+"diffs": [],
+"maya_titles": [],
+"shot": null,
+"verdict": "kit: unmapped",
+"maya_kind": "modal dialog",
+"kit_box": null
+},
+{
+"path": "Arnold/Licensing/License Manager",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Licensing/Licensing Help",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Licensing/Purchase Subscription",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/User Guide",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Tutorials",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Arnold Community",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Arnold for Maya Forum",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Learning Scenes",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Arnold Renderer Website",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Support Blog",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Developer Guide",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/Help/Release Notes",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+},
+{
+"path": "Arnold/About",
+"kind": "item",
+"verdict": "not recorded",
+"diffs": [],
+"kit_box": null
+}
+]

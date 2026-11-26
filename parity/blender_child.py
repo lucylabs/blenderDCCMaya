@@ -41,6 +41,14 @@ def setup():
     ow = import_module(MODULE + ".operators.option_windows")
     values, full = ow.new_scene_values()
     ow.apply_new_scene(bpy.context.scene, values, full)
+    # the Move / Rotate / Scale tool defaults the kit's startup template gives a new scene (tools/make_startup.py:
+    # axis World / Object / Object, rotate step 15 degrees); factory startup has Blender's (read by the tool-context
+    # scenarios 4200-4202)
+    ts_mod = import_module(MODULE + ".ui.tool_settings")
+    scene = bpy.context.scene
+    for kind, axis in ts_mod.MAYA_AXIS.items():
+        scene.transform_orientation_slots[ts_mod.SLOT[kind]].type = axis
+    scene.tool_settings.snap_angle_increment_3d = ts_mod.MAYA_ROTATE_STEP
     bpy.context.scene.frame_set(1)
     return prefs
 
@@ -260,6 +268,27 @@ def make_cmds(use_adapters, adapted):
         app.stereo = pkg
         sys.modules["maya.app.stereo"] = pkg
         sys.modules["maya.app.stereo.stereoCameraRig"] = stereo
+    # Maya's MASH Python API (MASH.api): the kit's command_line/mash_api.py (tag mash)
+    try:
+        mash_api = import_module(MODULE + ".command_line.mash_api")
+    except ImportError:
+        mash_api = None
+    if mash_api is not None:
+        mash_pkg = types.ModuleType("MASH")
+        mash_pkg.__path__ = []
+        mash_pkg.api = mash_api
+        sys.modules["MASH"] = mash_pkg
+        sys.modules["MASH.api"] = mash_api
+    # Maya's XGen Python API (import xgenm): the kit's command_line/xgenm_api.py (legacy collections, tag groom)
+    try:
+        sys.modules["xgenm"] = import_module(MODULE + ".command_line.xgenm_api")
+    except ImportError:
+        pass
+    # MtoA's Python package (mtoa.core / mtoa.utils / mtoa.aovs): the kit's command_line/mtoa_api.py (tag arnold)
+    try:
+        import_module(MODULE + ".command_line.mtoa_api").install_modules(sys.modules)
+    except ImportError:
+        pass
     return cmds
 
 

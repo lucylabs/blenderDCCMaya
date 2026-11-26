@@ -1,0 +1,41 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "xgen": {},
+ "scenario": "4083_boss_ocean",
+ "description": "Bifrost > Boss > Create Boss Ocean (BOSS spectral wave on a plane).",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Boss/Create Ocean"
+  ],
+  "dump": [
+   "xgen"
+  ],
+  "unverified": "Bifrost is not installed in this Maya 2027.3 (no bifrostGraph / Boss plug-in); record once it is installed",
+  "todo": "BOSS ocean: map to Blender's Ocean modifier"
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T21:56:36",
+ "outputs": {},
+ "status": "error",
+ "error": "RuntimeError: Plug-in, \"Boss\", was not found on MAYA_PLUG_IN_PATH.",
+ "unsupported": [],
+ "traceback": "Traceback (most recent call last):\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/common.py\", line 99, in run_scenario\n    exec(compile(src, path, \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/DATA/lucylabs/experiments/BlenderDCC/parity/scenarios/4083_boss_ocean.py\", line 6, in <module>\n    cmds.loadPlugin(\"Boss\")\n    ~~~~~~~~~~~~~~~^^^^^^^^\nRuntimeError: Plug-in, \"Boss\", was not found on MAYA_PLUG_IN_PATH.\n\n"
+}

@@ -1,0 +1,72 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3854_ai_rename_delete",
+ "description": "Rename an aiStandardSurface and its aiImage (connections follow), delete the texture (its connection goes, the shader keeps the last value), delete the shader; ls -type / -materials after each.",
+ "parity": {},
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T22:25:27",
+ "outputs": {
+  "out_after_sh": [
+   false,
+   [],
+   [
+    "lambert1",
+    "standardSurface1",
+    "openPBR_shader1",
+    "particleCloud1"
+   ]
+  ],
+  "out_after_tex": [
+   null,
+   [
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   false,
+   []
+  ],
+  "out_conns": [
+   "skin_mtl.baseColor",
+   "skin_tex.outColor"
+  ],
+  "out_ls": [
+   [
+    "skin_mtl"
+   ],
+   [
+    "skin_tex"
+   ],
+   [
+    "lambert1",
+    "standardSurface1",
+    "openPBR_shader1",
+    "particleCloud1",
+    "skin_mtl"
+   ]
+  ],
+  "out_names": [
+   "skin_mtl",
+   "skin_tex"
+  ]
+ },
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}
