@@ -1,0 +1,2074 @@
+[
+{
+"path": "Fields/Solvers/Initial State/Save State As Example...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Fields/Solvers/Interactive Playback",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Fields/Solvers/Rigid Body Solver Attributes",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Fields/Solvers/Current Rigid Body Solver/No rigid solvers found",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Lighting/Shading/Material Attributes",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Lighting/Shading/Assign Favorite Material",
+"reason": "submenu of the user's Hypershade favourites (preference list)"
+},
+{
+"path": "Lighting/Shading/Transfer Maps...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Lighting/Shading/Light Linking Editor/Light-Centric",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Lighting/Shading/Light Linking Editor/Object-Centric",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Undo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Redo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Scale Keys Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Lattice Deform Keys Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Region Keys Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Retime Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Grab Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smooth Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Smear Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Transformation Tools/Sculpting Tools/Key Reducer Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Edit/Preferences",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Undo View Change",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Redo View Change",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Clip Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Frame/Frame All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Frame/Frame Selection",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Frame/Frame Playback Range",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Center Current Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Auto Frame",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Auto Frame Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Show Results",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Show Buffer Curves",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Show Play Range Shades",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Lock Play Range Shades",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Highlight Affected Curves",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Show Pins",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Keys/Always",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Keys/Never",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Keys/Active Only",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Tangents/Always",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Tangents/Never",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Tangents/On Active Keys",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Infinity",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Curve Name/Always",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Curve Name/Never",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Curve Name/Active Only",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Key View/Detailed",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Key View/Simple",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Time Ruler Placement/Top",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Time Ruler Placement/Bottom",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Dark",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Light",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/TRS Distinct",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Colorblind Compatible",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Classic",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Color Preferences",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Theme/Export Current Theme",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Absolute View",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Stacked View",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Normalized View",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Renormalize",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Simple Toolbar",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/View/Channel Sets",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Select/Only Curve",
+"reason": "a selection mask (selectType -animCurve true -animKeyframe false ...): UI state, headless mayapy's selectType -q -animCurve answers nothing"
+},
+{
+"path": "Graph Editor/Select/Pre-Select Highlight",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Select/Prefer Selected Curves",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Select/Snap time to selection",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Curves/Isolate Curve",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Graph Editor/Curves/Pin Channel",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Graph Editor/Curves/Unpin Channel",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Graph Editor/Curves/Reorder Rotation...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Graph Editor/Curves/Spreadsheet...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Graph Editor/Keys/Add Key Tool",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Graph Editor/List/Auto Load Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Load Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Add Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Current Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Bookmark Selected Curves",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Bookmarks/Remove All Bookmarks",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Show Upstream Curves",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/One",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/List/Show Animated Shapes/None",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Clear Below",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Asset",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Geometry",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/NURBS Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Polygon Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Subdiv Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/GPU Cache",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Cameras",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Joints",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/IkHandles",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Clips",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/Sets",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Objects/MASH",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Clear Below",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Hidden",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Driven by Anim Curve",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Driven by Expression",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Driven by Driven Key",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Keyable",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Scale",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Rotate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Translate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Scale Rotate Translate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/User Defined",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Attributes/Published",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Invert Shown",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Show All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Show Selected Type(s)",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Select Attributes...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Create Entry...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Delete Entry...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Show Auxiliary Nodes",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Show/Auxiliary Nodes...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Help on Graph Editor",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Graph Editor/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Undo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Redo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Select Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Select Keys",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Move Nearest Picked Key",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Edit/Transformation Tools/Scale Keys Tool",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Frame All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Frame Selection",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Frame Playback Range",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Center Current Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Show Key Values",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Auto Frame",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Scene Summary",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Dope Sheet Summary",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/View/Channel Sets",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Channels/Spreadsheet...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Hierarchy Below",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Auto Load Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Load Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Add Selected Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Show Animated Shapes/All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Show Animated Shapes/One",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/List/Show Animated Shapes/None",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Clear Below",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Asset",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Geometry",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/NURBS Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Polygon Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Subdiv Objects",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/GPU Cache",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Cameras",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Joints",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/IkHandles",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Clips",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/Sets",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Objects/MASH",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Clear Below",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Hidden",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Driven by Anim Curve",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Driven by Expression",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Driven by Driven Key",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Keyable",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Scale",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Rotate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Translate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Scale Rotate Translate",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/User Defined",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Attributes/Published",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Invert Shown",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Show All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Show Selected Type(s)",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Select Attributes...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Create Entry...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Delete Entry...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Show Auxiliary Nodes",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Show/Auxiliary Nodes...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Help on Dope Sheet",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Dope Sheet/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Edit/Reset UV Editor UI",
+"reason": "resets the UV Editor's UI preferences (UVEditorResetAllToDefault: resetUVEditorUIToDefault): option variables, no scene result"
+},
+{
+"path": "UV Editor/Create/Best Plane",
+"reason": "a tool (BestPlaneTexturingTool: polyBestPlaneTexturingTool): pick faces, then points that define the plane in the viewport"
+},
+{
+"path": "UV Editor/Select/Shortest Edge Path Tool",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Select/Filter Selection/Faces of Selected Images",
+"reason": "a UV Editor display filter (shows only the faces of the selected texture image): view state"
+},
+{
+"path": "UV Editor/Select/Filter Selection/Connected Faces",
+"reason": "a UV Editor display filter (shows only the faces sharing the selected components): view state"
+},
+{
+"path": "UV Editor/Modify/Symmetrize",
+"reason": "opens the UV Symmetrize tool (SymmetrizeUV: performSymmetrizeUVOptions 0, a brush context)"
+},
+{
+"path": "UV Editor/Modify/Warp Image",
+"reason": "opens the Warp Image options window (performPolyWarpImage 1 for the item too)"
+},
+{
+"path": "UV Editor/Tools/Hide UV Toolkit",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Select",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Move",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Rotate",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Scale",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Lattice",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Move UV Shell",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Smooth",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Smudge",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Tweak",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Optimize",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Unfold",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Cut",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Grab",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Pin",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Pinch",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Sew",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Smear",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/Tools/Symmetrize",
+"reason": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV Editor/View/Wireframe",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Shaded",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/UV Distortion",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Toggle Shell Borders",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Texture Borders",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Grid",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Toolbar",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Custom Shelf",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Heads-Up Display/Isolate Select",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Heads-Up Display/UV Position",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Heads-Up Display/UV Statistics",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Isolate Select/View Selected",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Isolate Select/Load Set",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Isolate Select/Add Selected",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Isolate Select/Remove Selected",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Isolate Select/Remove All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Frame All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Frame Selection",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Undo View Change",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/View/Redo View Change",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Display",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Dim",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Unfiltered",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/RGB",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/RGBA",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Alpha",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Image Range",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Image Ratio",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Pixel Snap",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/UV Editor Baking",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Measure Pixel Distance",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/Create PSD Network...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Image/UV Snapshot...",
+"reason": "opens the UV Snapshot window (UVCreateSnapshot: performUVSnapshot); the result is an image file, not scene data"
+},
+{
+"path": "UV Editor/Textures/Checker Map",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Textures/No texture found",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/UV Sets/UV Set Editor",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "UV Editor/UV Sets/Auto-Load Textures",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "UV Editor/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Help on UV Editor",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Editor/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "UV Toolkit/Options/Reset All UV Toolkit Panel Settings",
+"reason": "UV Toolkit panel layout"
+},
+{
+"path": "UV Toolkit/Options/Reset Layout",
+"reason": "UV Toolkit panel layout"
+},
+{
+"path": "UV Toolkit/Help/Help on UV Toolkit",
+"reason": "UV Toolkit panel layout"
+},
+{
+"path": "Hypershade/File/Import...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Hypershade/Edit/Revert Selected Swatches",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Edit/Create PSD Network...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Hypershade/Edit/Edit PSD Network...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Hypershade/Edit/Edit Texture",
+"reason": "opens the image in an external editor"
+},
+{
+"path": "Hypershade/Edit/Test Texture",
+"reason": "renders a texture test into the Render View (performCompositeTest)"
+},
+{
+"path": "Hypershade/Edit/Render Texture Range",
+"reason": "renders texture frames to image files (performComposite)"
+},
+{
+"path": "Hypershade/View/Frame All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/Frame Selected",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As Icons",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As List",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As Small Swatches",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As Medium Swatches",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As Large Swatches",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/As Extra Large Swatches",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/By Name",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/By Type",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/By Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/View/Reverse Order",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Create/2D Textures/2D Normal",
+"reason": "Hypershade create mode for 2D textures (Normal / As Projection / As Stencil): UI option"
+},
+{
+"path": "Hypershade/Create/Create Render Node...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Hypershade/Create/Create Options/Include Shading Group with Materials",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Create/Create Options/Include Placement with Textures",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Create New Tab...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Move Tab Left",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Move Tab Right",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Rename Tab...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Remove Tab",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Tabs/Current Tab/No options available",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Graph Materials on Selected Objects",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Clear Graph",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Input and Output Connections",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Input Connections",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Output Connections",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Add Selected to Graph",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Remove Selected from Graph",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Rearrange Graph",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Graph/Crosshair Cursor While Connecting",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Hypershade/Window/Browser...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Property Editor...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Material Viewer...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Create...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Bins...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Viewport...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Render View...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Outliner...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/UV Editor...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Graph Editor...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Attribute Spread Sheet...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Connection Editor...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Window/Connect Selected...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Bins Sort Hypershade Nodes Only",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Keep Swatches at Current Resolution",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Swatch prefer batch images",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Swatch Camera",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Show Relationship Connections",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Options/Merge Connections",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Help on Hypershade",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Help on Shader Library",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Hypershade/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Script Editor/File/Open Script...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/File/Source Script...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/File/Save Script...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/File/Save All Script Tabs",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/File/Save Script to Shelf...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Undo",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Redo",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Cut",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Copy",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Paste",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Select All",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Goto line...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Search and Replace...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Indent Selection",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Unindent Selection",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Clear History",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Clear Input",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Edit/Clear All",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Batch Render Messages",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Echo All Commands",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Line numbers in errors",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Show Stack Trace",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/History Output/Show Both",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/History Output/Show MEL Only",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/History Output/Show Python Only",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Command Results",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Info Messages",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Warning Messages",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Error Messages",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Duplicate Variable Messages",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/History/Suppress Stack Window",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Show line numbers",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Use tabs for indent",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Show tabs and spaces",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Auto-close braces",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Command Completion",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Object Path Completion",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Show Tooltip Help",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Show quick help",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Command/Execute",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/New Tab...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/Rename Tab...",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/Go to Previous Tab",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/Go to Next Tab",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/Delete Tab",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Tabs/Delete All Other Tabs",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Search",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Find Menu",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Maya Help",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/What's New/List of What's New",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/What's New/Highlight What's New",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Help on MEL",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Help on Python",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Help on Selected Command",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Help on Script Editor",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/MEL Command Reference",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Python Command Reference",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Node and Attribute Reference",
+"reason": "Script Editor UI"
+},
+{
+"path": "Script Editor/Help/Maya Home Page",
+"reason": "Script Editor UI"
+},
+{
+"path": "Reference Editor/File/Export Selection ...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/File/Export to Offline File...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/File/Assign Offline File...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/File/List Unknown Edits...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/Reference/Recently Replaced Files",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/Proxy/Export Proxy Asset...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Reference Editor/View/View Selected References",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/View/View All References",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Help on Reference Editor",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Reference Editor/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Component Editor/Options/Auto Update",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Hide Zero Columns",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Right Justify Headers",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Show Namespaces",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Sort Alphabetically",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Show Path Name",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Change Precision...",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Remember This Layout...",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Options/Delete Current Layout",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Layout/Load Selected Components",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Layout/Show Selected Columns",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Layout/Show Selected Objects",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Layout/Show All Columns",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Search",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Find Menu",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Maya Help",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/What's New/List of What's New",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/What's New/Highlight What's New",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Help on Component Editor",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/MEL Command Reference",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Python Command Reference",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Node and Attribute Reference",
+"reason": "editor display option"
+},
+{
+"path": "Component Editor/Help/Maya Home Page",
+"reason": "editor display option"
+},
+{
+"path": "Shape Editor/Options/Show Edit HUD",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Help on Shape Authoring",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Shape Editor/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Connection Editor/Options/Auto-connect",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Channel Names/Nice",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Channel Names/Long",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Channel Names/Short",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Attribute Order/Default",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Attribute Order/Alphabetical, ascend",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Options/Attribute Order/Alphabetical, descend",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Readable",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Outputs Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Inputs Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Published Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Non-Keyable",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Connected Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Left Display/Show Hidden",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Readable",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Outputs Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Inputs Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Published Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Non-Keyable",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Connected Only",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Right Display/Show Hidden",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Search",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Find Menu",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Maya Help",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/What's New/List of What's New",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/What's New/Highlight What's New",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Help on Connection Editor",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/MEL Command Reference",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Python Command Reference",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Node and Attribute Reference",
+"reason": "editor display option"
+},
+{
+"path": "Connection Editor/Help/Maya Home Page",
+"reason": "editor display option"
+},
+{
+"path": "Trax Editor/File/Import Animation Clip...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Import Animation Clip to Characters...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Import Audio...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Import Cache...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Export Animation Clip...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Character Mapper...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Export Character Map...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/File/Visor...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/Edit/Undo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Edit/Redo",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Edit/Quick Select Sets/No Quick Select Sets Defined",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Trax Editor/View/Frame All",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/View/Frame Selection",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/View/Frame Playback Range",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/View/Center Current Time",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/View/Frame All Scene Clips",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/View/Graph Anim Curves...",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Modify/Attribute Editor...",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Trax Editor/Library/Insert Clip/No clips on characters loaded in Trax",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Trax Editor/Library/Insert Pose/No poses on characters loaded in Trax",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Trax Editor/List/Auto Load Selected Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/List/Load Selected Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/List/Add Selected Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/List/Bookmarks/Bookmark Current Characters",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/List/Bookmarks/Remove All Bookmarks",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Search",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Find Menu",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Maya Help",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/What's New/List of What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/What's New/Highlight What's New",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Help on Trax",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/MEL Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Python Command Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Node and Attribute Reference",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Trax Editor/Help/Maya Home Page",
+"reason": "editor display / view state (no scene result)"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/openPBR_shader1",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/particleCloud1",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Lighting/Shading/Assign Favorite Material/Automatic Attribute Editor",
+"reason": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Lighting/Shading/Assign New Material/Hypershade",
+"reason": "viewport / UI state or a submenu of a window (no scene result)"
+}
+]

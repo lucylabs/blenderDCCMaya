@@ -1,0 +1,262 @@
+{
+ "transforms": {
+  "directionalLight1": {
+   "path": "|directionalLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "directionalLightShape1",
+   "shape_type": "directionalLight",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 0.800000011920929,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pointLight1": {
+   "path": "|pointLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "pointLightShape1",
+   "shape_type": "pointLight",
+   "translate": [
+    3.0,
+    4.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    3.0,
+    4.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    3.0,
+    4.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 2.5,
+    "color": [
+     1.0,
+     0.5,
+     0.25
+    ],
+    "decayRate": 0,
+    "emitDiffuse": true,
+    "emitSpecular": true
+   }
+  },
+  "shotCam": {
+   "path": "|shotCam",
+   "parent": null,
+   "type": "transform",
+   "shape": "shotCamShape",
+   "shape_type": "camera",
+   "translate": [
+    0.0,
+    5.0,
+    20.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    5.0,
+    20.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    5.0,
+    20.0
+   ],
+   "shape_attrs": {
+    "focalLength": 50.0,
+    "horizontalFilmAperture": 1.4173200000000001,
+    "verticalFilmAperture": 0.94488,
+    "nearClipPlane": 0.5,
+    "farClipPlane": 2000.0,
+    "orthographic": false,
+    "orthographicWidth": 10.0,
+    "centerOfInterest": 5.0,
+    "lensSqueezeRatio": 1.0,
+    "fStop": 5.6,
+    "focusDistance": 5.0,
+    "filmFit": 1
+   }
+  },
+  "spotLight1": {
+   "path": "|spotLight1",
+   "parent": null,
+   "type": "transform",
+   "shape": "spotLightShape1",
+   "shape_type": "spotLight",
+   "translate": [
+    0.0,
+    10.0,
+    0.0
+   ],
+   "rotate": [
+    -90.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-16,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    10.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    10.0,
+    0.0
+   ],
+   "shape_attrs": {
+    "intensity": 3.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "decayRate": 0,
+    "coneAngle": 45.0,
+    "penumbraAngle": 0.0,
+    "dropoff": 0.0
+   }
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3413_mel_camera_lights",
+ "description": "MEL: camera -fl / -ncp, pointLight -i, spotLight -ca -i, directionalLight, setAttr on the shapes",
+ "parity": {
+  "mel": true
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T17:57:22",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

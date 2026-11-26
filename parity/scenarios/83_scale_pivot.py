@@ -1,5 +1,5 @@
 """scale -r 2 2 2 -p 1 0 0 on a cube, then scale -a 1 3 1."""
-PARITY = {'limit': 'one pivot per object (Maya keeps scale -p in the scale-pivot translate)', "issues": [], "tol": {}, "skip": ["uvs"]}  # UVs: see 01_poly_cube (cmds.polyCube UV layout)
+PARITY = {"issues": [], "tol": {}, "skip": ["uvs"]}  # UVs: see 01_poly_cube (cmds.polyCube UV layout)
 
 import maya.cmds as cmds
 

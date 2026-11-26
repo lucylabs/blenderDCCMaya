@@ -1,5 +1,5 @@
 """Mesh > Smooth Proxy > Both Proxy and Subdiv Display (BothProxySubdivDisplay) after Toggle Proxy Display."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'limit': 'Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)', 'menu': ['Mesh/Smooth Proxy/Both Proxy and Subdiv Display']}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Mesh/Smooth Proxy/Both Proxy and Subdiv Display']}
 
 import maya.cmds as cmds
 import maya.mel as mel

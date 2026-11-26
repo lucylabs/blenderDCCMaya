@@ -1,0 +1,324 @@
+{
+ "transforms": {
+  "arcCurve": {
+   "path": "|arcCurve",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape1",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "hoop": {
+   "path": "|hoop",
+   "parent": null,
+   "type": "transform",
+   "shape": "hoopShape",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    3.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    3.0,
+    0.0
+   ]
+  },
+  "polyline": {
+   "path": "|polyline",
+   "parent": null,
+   "type": "transform",
+   "shape": "curveShape2",
+   "shape_type": "nurbsCurve",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "nurbs": {
+  "curveShape1": {
+   "transform": "arcCurve",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    1
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    4
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     3.0,
+     2.0,
+     0.0
+    ],
+    [
+     4.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "hoopShape": {
+   "transform": "hoop",
+   "type": "nurbsCurve",
+   "degree": [
+    3
+   ],
+   "spans": [
+    12
+   ],
+   "form": [
+    "periodic"
+   ],
+   "cv_counts": [
+    12
+   ],
+   "cvs": [
+    [
+     1.046745781122059,
+     3.0,
+     -1.813016875511772
+    ],
+    [
+     -5.934555789691394e-16,
+     3.0,
+     -2.0934915622441137
+    ],
+    [
+     -1.0467457811220562,
+     3.0,
+     -1.8130168755117733
+    ],
+    [
+     -1.8130168755117737,
+     3.0,
+     -1.0467457811220573
+    ],
+    [
+     -2.093491562244113,
+     3.0,
+     -6.885050697777209e-16
+    ],
+    [
+     -1.8130168755117744,
+     3.0,
+     1.0467457811220564
+    ],
+    [
+     -1.0467457811220575,
+     3.0,
+     1.8130168755117728
+    ],
+    [
+     -1.3214351930204464e-15,
+     3.0,
+     2.0934915622441133
+    ],
+    [
+     1.0467457811220555,
+     3.0,
+     1.8130168755117742
+    ],
+    [
+     1.813016875511773,
+     3.0,
+     1.046745781122058
+    ],
+    [
+     2.0934915622441133,
+     3.0,
+     1.973920342399958e-15
+    ],
+    [
+     1.8130168755117744,
+     3.0,
+     -1.0467457811220553
+    ]
+   ]
+  },
+  "curveShape2": {
+   "transform": "polyline",
+   "type": "nurbsCurve",
+   "degree": [
+    1
+   ],
+   "spans": [
+    2
+   ],
+   "form": [
+    "open"
+   ],
+   "cv_counts": [
+    3
+   ],
+   "cvs": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     2.0
+    ],
+    [
+     2.0,
+     0.0,
+     2.0
+    ]
+   ]
+  }
+ },
+ "constraints": [],
+ "selection": [],
+ "selection_objects": [],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "3419_mel_curves",
+ "description": "MEL: curve -d 3 -p ... (multi-use flag), curve -d 1 -p, circle -nr -r -s",
+ "parity": {
+  "mel": true,
+  "dump": [
+   "nurbs"
+  ]
+ },
+ "app": "maya",
+ "version": "2027",
+ "installed": "Autodesk MAYA 2027.3",
+ "date": "2026-11-26T17:57:22",
+ "outputs": {},
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

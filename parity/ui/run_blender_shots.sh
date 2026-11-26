@@ -1,0 +1,11 @@
+#!/bin/sh
+# Kit option-window screenshots for the gallery: GUI Blender under xvfb, software GL (off GPU 0).
+HERE=$(cd "$(dirname "$0")" && pwd)
+SANDBOX=${PARITY_SANDBOX:-/tmp/claude-1000/-DATA-lucylabs-experiments-BlenderDCC/bf4d9ce2-14ef-4f0e-9645-ac5c38a9b0b6/scratchpad/ui/bl}
+EXT=$SANDBOX/userres/extensions/user_default
+mkdir -p "$EXT"
+[ -e "$EXT/allset" ] || ln -s "$HERE/../../kit/src/allset" "$EXT/allset"
+BLENDER=${BLENDER:-$HOME/apps/blender-5.2.4-linux-x64/blender}
+env BLENDER_USER_RESOURCES=$SANDBOX/userres __GLX_VENDOR_LIBRARY_NAME=mesa LIBGL_ALWAYS_SOFTWARE=1 CUDA_VISIBLE_DEVICES= \
+  xvfb-run -a -s "-screen 0 1600x1000x24" \
+  "$BLENDER" --factory-startup -noaudio --window-geometry 0 0 1600 1000 --python "$HERE/blender_ui_shots.py"

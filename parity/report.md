@@ -1,6 +1,6 @@
 # Maya parity report
 
-Generated 2026-11-25T17:51:01. Maya golden: Autodesk MAYA 2027.3 (recorded 2026-11-24T15:26:00).
+Generated 2026-11-26T21:25:48. Maya golden: Autodesk MAYA 2027.3 (recorded 2026-11-24T15:26:00).
 
 Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, 'uv': 0.0001, 'out': 0.001, 'normal': 0.001, 'weight': 0.001}. "adapter" = the command is missing from the kit's cmds shim and was run through the matching kit menu operator (blender_adapters.py).
 
@@ -764,8 +764,8 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 1948_df_bake_topology_to_targets | PASS | 0 |  |  |
 | 1949_me_assign_invisible_faces | PASS | 0 |  |  |
 | 194_nurbs_plane | PASS | 0 |  | #11, #114 |
-| 1950_me_toggle_proxy_display | LIMIT | 11 | adapter |  |
-| 1951_me_both_proxy_subdiv | LIMIT | 11 | adapter |  |
+| 1950_me_toggle_proxy_display | PASS | 0 |  |  |
+| 1951_me_both_proxy_subdiv | PASS | 0 |  |  |
 | 1952_ky_select_time_warp | PASS | 0 |  |  |
 | 1953_ky_enable_time_warp | PASS | 0 |  |  |
 | 1954_ge_add_delete_time_warp | PASS | 0 |  |  |
@@ -1346,7 +1346,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 262_material_standard_surface | PASS | 0 |  |  |
 | 2630_dp_show_all_components | PASS | 0 |  |  |
 | 2631_me_transfer_vertex_order | PASS | 0 |  |  |
-| 2632_me_remove_proxy_mirror | LIMIT | 11 | adapter |  |
+| 2632_me_remove_proxy_mirror | PASS | 0 |  |  |
 | 2633_em_reorder_vertices | PASS | 0 |  |  |
 | 2634_md_share_instances | PASS | 0 |  |  |
 | 2635_md16_select_shared_instances | PASS | 0 |  |  |
@@ -1390,7 +1390,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 266_material_phong | PASS | 0 |  | #475 |
 | 2670_pb_range_enabled_clips | PASS | 0 |  |  |
 | 2671_pb_range_selected | PASS | 0 |  |  |
-| 2672_pb_range_sound_length | UNVERIFIED | 1 |  |  |
+| 2672_pb_range_sound_length | PASS | 0 |  |  |
 | 2673_vi_ghost_selected | PASS | 0 |  |  |
 | 2674_vi_unghost_selected | PASS | 0 |  |  |
 | 2675_vi_unghost_all | PASS | 0 |  |  |
@@ -1483,7 +1483,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 2757_ref_save_reference_edits | LIMIT | 5 | unsupported |  |
 | 2758_tx_constraint_clip | PASS | 0 |  |  |
 | 2759_tx_expression_clip | PASS | 0 |  |  |
-| 2761_hs_export_selected_network | UNVERIFIED | 2 | unsupported |  |
+| 2761_hs_export_selected_network | PASS | 0 |  |  |
 | 2800_ncl_tex2vtx_bend | PASS | 0 |  |  |
 | 2801_ncl_tex2vtx_bendAngleDropoff | PASS | 0 |  |  |
 | 2802_ncl_tex2vtx_bounce | PASS | 0 |  |  |
@@ -1538,7 +1538,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 2851_hs_convert_psd_to_file | PASS | 0 |  |  |
 | 2852_ref_add_proxy | LIMIT | 1 |  |  |
 | 2853_ref_reload_proxy_as | LIMIT | 1 |  |  |
-| 2854_ref_remove_proxy | UNVERIFIED | 2 |  |  |
+| 2854_ref_remove_proxy | LIMIT | 3 |  |  |
 | 2855_se17_new_group | PASS | 0 |  |  |
 | 2900_ge_ripple_delete | LIMIT | 6 |  |  |
 | 2901_ge_redundant_keys | PASS | 0 |  |  |
@@ -1549,20 +1549,28 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 2906_ge_clamp_curves | PASS | 0 |  |  |
 | 2907_ge_buffer_curve_reference | PASS | 0 |  |  |
 | 2908_trax_split | PASS | 0 |  |  |
-| 2909_trax_merge | FAIL | 2 |  |  |
+| 2909_trax_merge | PASS | 0 |  |  |
 | 2910_trax_trim_before | PASS | 0 |  |  |
 | 2911_trax_trim_after | PASS | 0 |  |  |
-| 2912_trax_copy_channel_offsets | FAIL | 2 |  |  |
-| 2913_trax_group | FAIL | 2 |  |  |
-| 2914_trax_ungroup | FAIL | 2 |  |  |
-| 2915_trax_set_clip_ghost_root | FAIL | 8 | unsupported |  |
+| 2912_trax_copy_channel_offsets | PASS | 0 |  |  |
+| 2913_trax_group | PASS | 0 |  |  |
+| 2914_trax_ungroup | PASS | 0 |  |  |
+| 2915_trax_set_clip_ghost_root | PASS | 0 |  |  |
 | 2916_trax_activate_keys | PASS | 0 |  |  |
-| 2917_trax_match_clips | UNVERIFIED | 8 | unsupported |  |
+| 2917_trax_match_clips | PASS | 0 |  |  |
 | 2918_trax_time_warp | PASS | 0 |  |  |
 | 2919_trax_cut | PASS | 0 |  |  |
-| 2920_trax_copy_paste | FAIL | 14 |  |  |
+| 2920_trax_copy_paste | PASS | 0 |  |  |
 | 2921_trax_geometry_cache | PASS | 0 |  |  |
 | 2922_trax_merge_cache_clips | PASS | 0 |  |  |
+| 2923_trax_eval_sequence | PASS | 0 |  |  |
+| 2924_trax_eval_overlap | PASS | 0 |  |  |
+| 2925_trax_eval_weights | PASS | 0 |  |  |
+| 2926_trax_eval_hold_cycles | PASS | 0 |  |  |
+| 2927_trax_eval_offsets | PASS | 0 |  |  |
+| 2928_trax_eval_disabled_blend | PASS | 0 |  |  |
+| 2929_me_smooth_proxy_shapes | PASS | 0 |  |  |
+| 2930_me_smooth_proxy_follow | PASS | 0 |  |  |
 | 3000_uve_stack_and_orient_shells | PASS | 0 |  |  |
 | 3001_uve19_update_psd_networks | PASS | 0 |  |  |
 | 3002_sh19_merge_targets_into_source | PASS | 0 |  |  |
@@ -1624,6 +1632,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 309_io_anim_tangents@fbx | PASS | 0 |  |  |
 | 309_io_anim_tangents@re-fbx | PASS | 0 |  |  |
 | 30_extrude_edge | PASS | 0 |  | #321 |
+| 3100_mo_publish_node | PASS | 0 |  |  |
 | 310_io_anim_tangent_angles | PASS | 0 |  |  |
 | 310_io_anim_tangent_angles@fbx | PASS | 0 |  |  |
 | 310_io_anim_tangent_angles@re-fbx | PASS | 0 |  |  |
@@ -1667,6 +1676,11 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 320_io_animated_camera@abc | PASS | 0 |  |  |
 | 320_io_animated_camera@re-fbx | PASS | 0 |  |  |
 | 32_extrude_face_options | PASS | 0 |  | #378, #418 |
+| 3300_piv_ws_scaled_rotate | PASS | 0 |  |  |
+| 3301_piv_ra_shear_freeze | PASS | 0 |  |  |
+| 3302_piv_scale_p_partial_freeze | PASS | 0 |  |  |
+| 3303_piv_keyed_rotate_pivot | PASS | 0 |  |  |
+| 3304_piv_locator_local_position | PASS | 0 |  |  |
 | 330_uv_edit_move_shell | PASS | 0 |  |  |
 | 331_uv_edit_rotate_shell | PASS | 0 |  |  |
 | 332_uv_edit_scale_shell | PASS | 0 |  |  |
@@ -1678,24 +1692,183 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 338_uv_layout_stretch | PASS | 0 |  |  |
 | 339_uv_texel_density_get | PASS | 0 | adapter |  |
 | 33_extrude_vertex | PASS | 0 |  |  |
+| 3400_mel_language_values | PASS | 0 |  |  |
+| 3401_mel_primitives_flags | PASS | 0 |  |  |
+| 3402_mel_loop_grid | PASS | 0 |  |  |
+| 3403_mel_proc_ring_group | PASS | 0 |  |  |
+| 3404_mel_string_rename | PASS | 0 |  |  |
+| 3405_mel_attrs_connect | PASS | 0 |  |  |
+| 3406_mel_keyframes | PASS | 0 |  |  |
+| 3407_mel_hierarchy | PASS | 0 |  |  |
+| 3408_mel_select_ls | PASS | 0 |  |  |
+| 3409_mel_extrude_bevel | FAIL | 1 |  |  |
 | 340_uv_straighten_border | PASS | 0 |  |  |
+| 3410_mel_switch_while | PASS | 0 |  |  |
+| 3411_mel_catch_eval | PASS | 0 |  |  |
+| 3412_mel_joints_chain | PASS | 0 |  |  |
+| 3413_mel_camera_lights | PASS | 0 |  |  |
+| 3414_mel_materials | PASS | 0 |  |  |
+| 3415_mel_layers_sets | PASS | 0 |  |  |
+| 3416_mel_vectors_locators | PASS | 0 |  |  |
+| 3417_mel_xform_freeze | PASS | 0 |  |  |
+| 3418_mel_arrays_procs | PASS | 0 |  |  |
+| 3419_mel_curves | PASS | 0 |  |  |
 | 341_uv_unfold3d_pinned | LIMIT | 10 |  |  |
+| 3420_mel_constraints | PASS | 0 |  |  |
+| 3421_mel_duplicate_offsets | PASS | 0 |  |  |
+| 3422_mel_query_results | PASS | 0 |  |  |
+| 3423_mel_for_in_selection | PASS | 0 |  |  |
+| 3424_mel_smooth_delete_history | PASS | 0 |  |  |
+| 3425_mel_global_vars | PASS | 0 |  |  |
+| 3426_mel_source_file | PASS | 0 |  |  |
+| 3427_mel_python_command | PASS | 0 |  |  |
+| 3428_mel_string_builtins | PASS | 0 |  |  |
+| 3429_mel_function_syntax_cmds | PASS | 0 |  |  |
 | 342_uv_unfold_legacy_pinned | PASS | 0 |  |  |
 | 343_uv_move_uv_node | PASS | 0 |  |  |
 | 34_bridge_edge | PASS | 0 |  | #337 |
+| 3500_ma_io_cube_transform | PASS | 0 |  |  |
+| 3500_ma_io_cube_transform@ma | PASS | 0 |  |  |
+| 3500_ma_io_cube_transform@re-ma | PASS | 0 |  |  |
+| 3501_ma_io_hierarchy | PASS | 0 |  |  |
+| 3501_ma_io_hierarchy@ma | PASS | 0 |  |  |
+| 3501_ma_io_hierarchy@re-ma | PASS | 0 |  |  |
+| 3502_ma_io_primitives | PASS | 0 |  |  |
+| 3502_ma_io_primitives@ma | PASS | 0 |  |  |
+| 3502_ma_io_primitives@re-ma | PASS | 0 |  |  |
+| 3503_ma_io_bevel_uv | LIMIT | 11 |  |  |
+| 3503_ma_io_bevel_uv@ma | LIMIT | 11 |  |  |
+| 3503_ma_io_bevel_uv@re-ma | LIMIT | 10 |  |  |
+| 3504_ma_io_hard_soft_normals | PASS | 0 |  |  |
+| 3504_ma_io_hard_soft_normals@ma | PASS | 0 |  |  |
+| 3504_ma_io_hard_soft_normals@re-ma | PASS | 0 |  |  |
+| 3505_ma_io_extrude_uvs | PASS | 0 |  |  |
+| 3505_ma_io_extrude_uvs@ma | PASS | 0 |  |  |
+| 3505_ma_io_extrude_uvs@re-ma | PASS | 0 |  |  |
+| 3506_ma_io_rotate_orders | PASS | 0 |  |  |
+| 3506_ma_io_rotate_orders@ma | PASS | 0 |  |  |
+| 3506_ma_io_rotate_orders@re-ma | PASS | 0 |  |  |
+| 3507_ma_io_pivots | PASS | 0 |  |  |
+| 3507_ma_io_pivots@ma | PASS | 0 |  |  |
+| 3507_ma_io_pivots@re-ma | PASS | 0 |  |  |
+| 3508_ma_io_anim_linear | PASS | 0 |  |  |
+| 3508_ma_io_anim_linear@ma | PASS | 0 |  |  |
+| 3508_ma_io_anim_linear@re-ma | PASS | 0 |  |  |
+| 3509_ma_io_anim_tangents | PASS | 0 |  |  |
+| 3509_ma_io_anim_tangents@ma | PASS | 0 |  |  |
+| 3509_ma_io_anim_tangents@re-ma | PASS | 0 |  |  |
 | 350_layer_create_selection | PASS | 0 |  |  |
+| 3510_ma_io_anim_tangent_angles | PASS | 0 |  |  |
+| 3510_ma_io_anim_tangent_angles@ma | PASS | 0 |  |  |
+| 3510_ma_io_anim_tangent_angles@re-ma | PASS | 0 |  |  |
+| 3511_ma_io_skin_chain | PASS | 0 |  |  |
+| 3511_ma_io_skin_chain@ma | PASS | 0 |  |  |
+| 3511_ma_io_skin_chain@re-ma | PASS | 0 |  |  |
+| 3512_ma_io_joint_orient | PASS | 0 |  |  |
+| 3512_ma_io_joint_orient@ma | PASS | 0 |  |  |
+| 3512_ma_io_joint_orient@re-ma | PASS | 0 |  |  |
+| 3513_ma_io_camera | PASS | 0 |  |  |
+| 3513_ma_io_camera@ma | PASS | 0 |  |  |
+| 3513_ma_io_camera@re-ma | PASS | 0 |  |  |
+| 3514_ma_io_lights | PASS | 0 |  |  |
+| 3514_ma_io_lights@ma | PASS | 0 |  |  |
+| 3514_ma_io_lights@re-ma | PASS | 0 |  |  |
+| 3515_ma_io_materials | PASS | 0 |  |  |
+| 3515_ma_io_materials@ma | PASS | 0 |  |  |
+| 3515_ma_io_materials@re-ma | PASS | 0 |  |  |
+| 3516_ma_io_negative_scale | PASS | 0 |  |  |
+| 3516_ma_io_negative_scale@ma | PASS | 0 |  |  |
+| 3516_ma_io_negative_scale@re-ma | PASS | 0 |  |  |
+| 3517_ma_io_uv_sets | PASS | 0 |  |  |
+| 3517_ma_io_uv_sets@ma | PASS | 0 |  |  |
+| 3517_ma_io_uv_sets@re-ma | PASS | 0 |  |  |
+| 3518_ma_io_blendshape | PASS | 0 |  |  |
+| 3518_ma_io_blendshape@ma | PASS | 0 |  |  |
+| 3518_ma_io_blendshape@re-ma | PASS | 0 |  |  |
+| 3519_ma_io_locator_group | PASS | 0 |  |  |
+| 3519_ma_io_locator_group@ma | PASS | 0 |  |  |
+| 3519_ma_io_locator_group@re-ma | PASS | 0 |  |  |
 | 351_layer_members_edit | PASS | 0 |  |  |
+| 3520_ma_io_animated_camera | PASS | 0 |  |  |
+| 3520_ma_io_animated_camera@ma | PASS | 0 |  |  |
+| 3520_ma_io_animated_camera@re-ma | PASS | 0 |  |  |
+| 3521_ma_layer_create_selection | PASS | 0 |  |  |
+| 3521_ma_layer_create_selection@ma | PASS | 0 |  |  |
+| 3521_ma_layer_create_selection@re-ma | PASS | 0 |  |  |
+| 3522_ma_layer_members_edit | PASS | 0 |  |  |
+| 3522_ma_layer_members_edit@ma | PASS | 0 |  |  |
+| 3522_ma_layer_members_edit@re-ma | PASS | 0 |  |  |
+| 3523_ma_layer_visibility | PASS | 0 |  |  |
+| 3523_ma_layer_visibility@ma | PASS | 0 |  |  |
+| 3523_ma_layer_visibility@re-ma | PASS | 0 |  |  |
+| 3524_ma_layer_display_type | PASS | 0 |  |  |
+| 3524_ma_layer_display_type@ma | PASS | 0 |  |  |
+| 3524_ma_layer_display_type@re-ma | PASS | 0 |  |  |
+| 3525_ma_layer_hierarchy | PASS | 0 |  |  |
+| 3525_ma_layer_hierarchy@ma | PASS | 0 |  |  |
+| 3525_ma_layer_hierarchy@re-ma | PASS | 0 |  |  |
+| 3526_ma_sets_create | PASS | 0 |  |  |
+| 3526_ma_sets_create@ma | PASS | 0 |  |  |
+| 3526_ma_sets_create@re-ma | PASS | 0 |  |  |
+| 3527_ma_sets_add_remove | PASS | 0 |  |  |
+| 3527_ma_sets_add_remove@ma | PASS | 0 |  |  |
+| 3527_ma_sets_add_remove@re-ma | PASS | 0 |  |  |
+| 3528_ma_sets_components | PASS | 0 |  |  |
+| 3528_ma_sets_components@ma | PASS | 0 |  |  |
+| 3528_ma_sets_components@re-ma | PASS | 0 |  |  |
 | 352_layer_visibility | PASS | 0 |  |  |
 | 353_layer_display_type | PASS | 0 |  |  |
 | 354_layer_playback_delete | PASS | 0 |  |  |
+| 3550_ma_history_chain | FAIL | 10 |  |  |
+| 3550_ma_history_chain@ma | FAIL | 10 |  |  |
+| 3550_ma_history_chain@re-ma | FAIL | 10 |  |  |
+| 3551_ma_primitives_history | PASS | 0 |  |  |
+| 3551_ma_primitives_history@ma | PASS | 0 |  |  |
+| 3551_ma_primitives_history@re-ma | PASS | 0 |  |  |
+| 3552_ma_curves_locators | PASS | 0 |  |  |
+| 3552_ma_curves_locators@ma | PASS | 0 |  |  |
+| 3552_ma_curves_locators@re-ma | PASS | 0 |  |  |
+| 3553_ma_custom_attrs_connections | PASS | 0 |  |  |
+| 3553_ma_custom_attrs_connections@ma | PASS | 0 |  |  |
+| 3553_ma_custom_attrs_connections@re-ma | PASS | 0 |  |  |
 | 355_layer_hierarchy | PASS | 0 |  |  |
 | 356_sets_create | PASS | 0 |  |  |
 | 357_sets_add_remove | PASS | 0 |  |  |
 | 358_sets_components | PASS | 0 |  |  |
 | 359_partition | PASS | 0 |  |  |
 | 35_bridge_divisions | PASS | 0 |  | #337 |
+| 3600_al_smart_direct_auto | PASS | 0 |  |  |
+| 3601_al_smart_direct_types | PASS | 0 |  |  |
+| 3602_al_smart_direct_cut | PASS | 0 |  |  |
+| 3603_al_sparse_direct | PASS | 0 |  |  |
+| 3604_al_smart_constraint | PASS | 0 |  |  |
+| 3605_al_smart_fidelity_constraint | FAIL | 4 |  |  |
+| 3606_al_sparse_constraint | PASS | 0 |  |  |
+| 3607_al_oversampling | PASS | 0 |  |  |
+| 3608_al_bake_layered_plain | PASS | 0 |  |  |
+| 3609_al_bake_layered_new_layer | PASS | 0 |  |  |
 | 360_sets_union_intersection | PASS | 0 |  |  |
+| 3610_al_bake_layered_remove_attrs | PASS | 0 |  |  |
+| 3611_al_bake_layered_clear_anim | PASS | 0 |  |  |
+| 3612_al_bake_layered_smart | FAIL | 2 |  |  |
+| 3613_al_bake_layered_sparse | PASS | 0 |  |  |
+| 3614_al_bake_layered_resolve | PASS | 0 |  |  |
+| 3615_al_bake_layered_two_new_layer_smart | FAIL | 2 |  |  |
+| 3620_al_merge_base_layer | PASS | 0 |  |  |
+| 3621_al_merge_two_layers | PASS | 0 |  |  |
+| 3622_al_merge_none_selected | PASS | 0 |  |  |
+| 3623_al_merge_keep_layers | PASS | 0 |  |  |
+| 3624_al_merge_sample_by2 | PASS | 0 |  |  |
+| 3625_al_merge_result_override | PASS | 0 |  |  |
+| 3626_al_merge_smart_base | FAIL | 3 |  |  |
+| 3627_al_merge_smart_two_layers | FAIL | 1 |  |  |
+| 3628_al_merge_override_layer_base | FAIL | 4 |  |  |
+| 3629_al_merge_base_only_selected | PASS | 0 |  |  |
+| 3630_al_merge_smart_fidelity | FAIL | 5 |  |  |
+| 3631_al_merge_oversampling2 | PASS | 0 |  |  |
 | 36_append_polygon | PASS | 0 |  |  |
+| 3700_uifix_bridge_cmd_default | PASS | 0 |  |  |
+| 3701_uifix_nurbs_plane_degrees | PASS | 0 |  |  |
 | 37_split_polysplit | PASS | 0 |  | #27 |
 | 38_connect | PASS | 0 |  | #322, #421 |
 | 39_insert_edge_loop | PASS | 0 |  | #321 |
@@ -2099,14 +2272,14 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 830_me_bool_diff_ba | PASS | 0 |  |  |
 | 831_me_unsmooth | LIMIT | 2 |  |  |
 | 832_me_transfer_shading_sets | PASS | 0 |  |  |
-| 833_me_smooth_proxy | LIMIT | 10 | adapter |  |
+| 833_me_smooth_proxy | LIMIT | 1 |  |  |
 | 834_em_detach_vertex | PASS | 0 |  |  |
 | 835_em_detach_edge | LIMIT | 1 |  |  |
 | 836_em_merge_to_center | PASS | 0 |  |  |
 | 837_em_average_vertices | PASS | 0 |  |  |
 | 838_em_average_vertices_some | PASS | 0 |  |  |
 | 839_em_chamfer_vertex | PASS | 0 |  |  |
-| 83_scale_pivot | LIMIT | 1 |  |  |
+| 83_scale_pivot | PASS | 0 |  |  |
 | 840_em_spin_edge_backward | PASS | 0 |  |  |
 | 841_em_duplicate_face | PASS | 0 |  |  |
 | 842_em_extract | PASS | 0 |  |  |
@@ -2216,7 +2389,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 937_se_convert_edges | PASS | 0 | adapter |  |
 | 938_se_convert_faces | PASS | 0 | adapter |  |
 | 939_se_convert_uvs | PASS | 0 | adapter |  |
-| 93_mirror_scale_freeze | LIMIT | 1 |  |  |
+| 93_mirror_scale_freeze | PASS | 0 |  |  |
 | 940_se_convert_vertex_perimeter | PASS | 0 | adapter |  |
 | 941_se_convert_edge_perimeter | PASS | 0 | adapter |  |
 | 942_se_convert_face_perimeter | PASS | 0 | adapter |  |
@@ -2240,7 +2413,7 @@ Tolerances: {'pos': 0.0001, 'angle': 0.001, 'scale': 0.0001, 'matrix': 0.0001, '
 | 959_de_nonlinear_squash | PASS | 0 |  |  |
 | 95_uv_spherical | PASS | 0 |  | #442 |
 | 960_de_nonlinear_wave | PASS | 0 |  |  |
-| 961_de_point_on_curve | LIMIT | 1 |  |  |
+| 961_de_point_on_curve | PASS | 0 |  |  |
 | 962_sk_insert_joint | PASS | 0 |  |  |
 | 963_sk_remove_joint | PASS | 0 | adapter |  |
 | 964_sk_connect_joint | PASS | 0 |  |  |
@@ -4441,7 +4614,7 @@ UV Editor > Modify > Unstack Shells (UVUnstackShells) on two combined planes who
 
 
 - note: not compared (scenario header): history, meshes, outputs
-- note: unverified: no valid Maya recording: the runtime command changes nothing when run from a script (GUI and headless); the meshes/history/outputs it would change are skipped, so this row is not counted as PASS
+- note: unverified: no valid Maya recording: the runtime command changes nothing from a script (GUI and headless), and triggering the UV Editor's real Modify menu action (Qt QAction, parity/ui/gui_drive_record.py, 2026-11-26) changes nothing either; needs an artist's click with the UV Editor focused
 
 ### 1439_uve_orient_to_edges: PASS
 
@@ -4481,7 +4654,7 @@ UV Editor > Modify > Align (AlignUV, default options: U min) on a plane's top ro
 
 
 - note: not compared (scenario header): history, meshes, outputs
-- note: unverified: no valid Maya recording: the runtime command changes nothing when run from a script (GUI and headless); the meshes/history/outputs it would change are skipped, so this row is not counted as PASS
+- note: unverified: no valid Maya recording: the runtime command changes nothing from a script (GUI and headless), and triggering the UV Editor's real Modify menu action (Qt QAction, parity/ui/gui_drive_record.py, 2026-11-26) changes nothing either; needs an artist's click with the UV Editor focused
 
 ### 1446_uve_match_uvs: PASS
 
@@ -6939,43 +7112,19 @@ Create > NURBS Primitives > Plane (nurbsPlane, menu defaults: the command's opti
 Issues: #11, #114
 
 
-### 1950_me_toggle_proxy_display: LIMIT
+### 1950_me_toggle_proxy_display: PASS
 
 Mesh > Smooth Proxy > Toggle Proxy Display (ToggleProxyDisplay: smoothingDisplayToggle 1) on a smooth proxy.
 
-- error in ours: IndexError: list index out of range
-- query out_vis: Maya {'box1Shape': False, 'boxShape': True}, ours not reached
-- transforms missing in ours: box1, boxSmoothProxyGroup
-- box parent: Maya 'boxSmoothProxyGroup', ours None
-- mesh box1Shape missing in ours
-- boxShape vertices: Maya 8, ours 26
-- boxShape edges: Maya 12, ours 48
-- boxShape faces: Maya 6, ours 24
-- boxShape bounding box: Maya (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5), ours (-0.4198, -0.4198, -0.4198, 0.4198, 0.4198, 0.4198)
-- boxShape history: Maya polyCube1, ours polySmoothFace1, polyCube1
-- selection: Maya ['box1'], ours ['box']
 
-- note: mel:SmoothProxy is not in the kit's cmds shim: run through the harness stand-in the kit's Mesh > Smooth Proxy > Subdiv Proxy menu operator (runtime command SmoothProxy)
-- note: known limit: Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)
+- note: ls -sl: Maya ['box1', 'box1.f[0:23]'], ours ['box1']
 
-### 1951_me_both_proxy_subdiv: LIMIT
+### 1951_me_both_proxy_subdiv: PASS
 
 Mesh > Smooth Proxy > Both Proxy and Subdiv Display (BothProxySubdivDisplay) after Toggle Proxy Display.
 
-- error in ours: IndexError: list index out of range
-- query out_vis: Maya {'box1Shape': True, 'boxShape': True}, ours not reached
-- transforms missing in ours: box1, boxSmoothProxyGroup
-- box parent: Maya 'boxSmoothProxyGroup', ours None
-- mesh box1Shape missing in ours
-- boxShape vertices: Maya 8, ours 26
-- boxShape edges: Maya 12, ours 48
-- boxShape faces: Maya 6, ours 24
-- boxShape bounding box: Maya (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5), ours (-0.4198, -0.4198, -0.4198, 0.4198, 0.4198, 0.4198)
-- boxShape history: Maya polyCube1, ours polySmoothFace1, polyCube1
-- selection: Maya ['box1'], ours ['box']
 
-- note: mel:SmoothProxy is not in the kit's cmds shim: run through the harness stand-in the kit's Mesh > Smooth Proxy > Subdiv Proxy menu operator (runtime command SmoothProxy)
-- note: known limit: Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)
+- note: ls -sl: Maya ['box1', 'box1.f[0:23]'], ours ['box1']
 
 ### 1952_ky_select_time_warp: PASS
 
@@ -7161,7 +7310,7 @@ UV Editor > Modify > Orient Shells (UVOrientShells) on all UVs of an auto-projec
 
 UV Editor > Modify > Randomize Shells (RandomizeShells) on all UVs of an auto-projected sphere.
 
-- query out_uv: Maya ((0.2587, 0.1166), (0.841, -0.0174), (0.1074, 0.3355)), ours ((0.2778, 0.035), (0.8566, 0.0998), (0.2453, 0.3145))
+- query out_uv: Maya ((0.2587, 0.1166), (0.841, -0.0174), (0.1074, 0.3355)), ours ((0.329, 0.1863), (0.7513, -0.0716), (0.1697, 0.3712))
 
 - note: known limit: Maya's random numbers: Randomize Shells moves each shell by a random offset (history polyTweakUV1 and the untouched UV count match; the kit's generator is not Maya's)
 
@@ -10733,25 +10882,12 @@ Display > Show > All Components (ShowAllPolyComponents) after hiding two faces o
 Mesh > Transfer Vertex Order (TransferVertexOrder): three vertices of a reordered copy, then the source.
 
 
-### 2632_me_remove_proxy_mirror: LIMIT
+### 2632_me_remove_proxy_mirror: PASS
 
 Mesh > Smooth Proxy > Remove Subdiv Proxy Mirror (UnmirrorSmoothProxy) of a proxy made with mirror X.
 
-- unsupported: mel UnmirrorSmoothProxy
-- query out_after: Maya ('box', 'boxSmoothProxyGroup'), ours not reached
-- query out_m: Maya (('boxShape', 16, 12)), ours not reached
-- query out_t: Maya ('box', 'box1', 'boxSmoothProxyGroup'), ours ('box')
-- transforms missing in ours: boxSmoothProxyGroup
-- box parent: Maya 'boxSmoothProxyGroup', ours None
-- boxShape vertices: Maya 16, ours 26
-- boxShape edges: Maya 24, ours 48
-- boxShape faces: Maya 12, ours 24
-- boxShape bounding box: Maya (0.5, -0.5, -0.5, 2.5, 0.5, 0.5), ours (0.5802, -0.4198, -0.4198, 1.4198, 0.4198, 0.4198)
-- boxShape history: Maya (none), ours polySmoothFace1, polyCube1
 
-- note: mel:SmoothProxy is not in the kit's cmds shim: run through the harness stand-in the kit's Mesh > Smooth Proxy > Subdiv Proxy menu operator (runtime command SmoothProxy)
 - note: ls -sl: Maya ['boxShape'], ours ['box']
-- note: known limit: Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)
 
 ### 2633_em_reorder_vertices: PASS
 
@@ -10999,13 +11135,10 @@ Playback > Set Range to > Enabled Clips (PlaybackRangeEnabledClips) with one cli
 Playback > Set Range to > Selected (PlaybackRangeHighlight): the time slider highlight.
 
 
-### 2672_pb_range_sound_length: UNVERIFIED
+### 2672_pb_range_sound_length: PASS
 
 Playback > Set Range to > Sound Length (PlaybackRangeSound) with a 2 s clip at frame 1.
 
-- Maya run status error: cannot open sound file
-
-- note: unverified: the GUI golden failed at sound -file (Maya: cannot open sound file: libaudiofile missing): re-record in GUI Maya with libaudiofile on LD_LIBRARY_PATH (README, Batch 7 audio)
 
 ### 2673_vi_ghost_selected: PASS
 
@@ -11675,14 +11808,10 @@ Trax Editor > Create > Constraint Clip (CreateConstraintClip, default options) o
 Trax Editor > Create > Expression Clip (CreateExpressionClip, default options) of an expression-driven cube in a character.
 
 
-### 2761_hs_export_selected_network: UNVERIFIED
+### 2761_hs_export_selected_network: PASS
 
 Hypershade > File > Export Selected Network (HypershadeExportSelectedNetwork) of a selected material.
 
-- unsupported: mel HypershadeExportSelectedNetwork
-- query out_mat: Maya ('lambert1', 'matA', 'openPBR_shader1', 'particleCloud1', 'standardSurface1'), ours not reached
-
-- note: unverified: the runtime command acts on UI state (hyperShadePanelMenuCommand isn't in headless mayapy; it opens a file dialog): record in GUI Maya (gui_record.py)
 
 ### 2800_ncl_tex2vtx_bend: PASS
 
@@ -11964,14 +12093,15 @@ Reference Editor > Proxy > Reload Proxy as > lo (proxySwitch <proxy ref node>): 
 
 - note: known limit: the kit's referenced mesh is the source file's linked data (read-only): its creation node keeps the file's name (polySphere1), Maya's is prop:polySphere1
 
-### 2854_ref_remove_proxy: UNVERIFIED
+### 2854_ref_remove_proxy: LIMIT
 
 Reference Editor > Proxy > Remove Proxy (proxyRemove <proxy ref node>) of the inactive lo proxy.
 
-- query out_refs: Maya (('propRN', True, 'original', 'px_hi'), ('proploRN', False, 'lo', 'px_lo')), ours (('propRN', True, 'original', 'px_hi'))
+- query out_pm: Maya (), ours ('propPM')
 - prop:boxShape history: Maya prop:polyCube1, ours polyCube1
+- selection: Maya [], ours ['propPM']
 
-- note: unverified: hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI
+- note: known limit: the kit's referenced mesh is the source file's linked data (read-only): its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1
 
 ### 2855_se17_new_group: PASS
 
@@ -12059,12 +12189,10 @@ Graph Editor > Curves > Buffer Curve > Reference (makeReferenceBufferCurve graph
 Trax Editor > Edit > Split (performSplitClip 0 clipEditorPanel1ClipEditor): clip1 picked, split at the current time 12.
 
 
-### 2909_trax_merge: FAIL
+### 2909_trax_merge: PASS
 
 Trax Editor > Edit > Merge (performBakeClip 0 clipEditorPanel1ClipEditor): two instances of clip1 (frames 1 and 30) picked, merged into one clip.
 
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 12.7612, 19.0238, 20), ours (0, 2.053, 6, 8.6522, 10, 0, 2.7612, 9.0238, 10)
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5.8433, 9.3939, 10), ours (0, 0.6061, 2.3371, 4.1567, 5, 0, 0.8433, 4.3939, 5)
 
 ### 2910_trax_trim_before: PASS
 
@@ -12076,59 +12204,35 @@ Trax Editor > Edit > Trim Before (traxTrim 0 {}): clip1 picked, trimmed at the c
 Trax Editor > Edit > Trim After (traxTrim 1 {}): clip1 picked, trimmed at the current time 12.
 
 
-### 2912_trax_copy_channel_offsets: FAIL
+### 2912_trax_copy_channel_offsets: PASS
 
 Trax Editor > Edit > Copy Channel Offsets (copyClipChannelOffsets): clip1 then clip2 picked.
 
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 12.7612, 19.0238, 20), ours (0, 2.053, 6, 8.6522, 10, 0, 2.7612, 9.0238, 10)
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5.8433, 9.3939, 10), ours (0, 0.6061, 2.3371, 4.1567, 5, 0, 0.8433, 4.3939, 5)
 
-### 2913_trax_group: FAIL
+### 2913_trax_group: PASS
 
 Trax Editor > Edit > Group (createCharacterSummary {}): two clips picked.
 
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 12.7612, 19.0238, 20), ours (0, 2.053, 6, 8.6522, 10, 0, 2.7612, 9.0238, 10)
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5.8433, 9.3939, 10), ours (0, 0.6061, 2.3371, 4.1567, 5, 0, 0.8433, 4.3939, 5)
 
-### 2914_trax_ungroup: FAIL
+### 2914_trax_ungroup: PASS
 
 Trax Editor > Edit > Ungroup (removeFromCharacterSummary {}): two clips grouped (Edit > Group), then Ungroup.
 
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 12.7612, 19.0238, 20), ours (0, 2.053, 6, 8.6522, 10, 0, 2.7612, 9.0238, 10)
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5.8433, 9.3939, 10), ours (0, 0.6061, 2.3371, 4.1567, 5, 0, 0.8433, 4.3939, 5)
 
-### 2915_trax_set_clip_ghost_root: FAIL
+### 2915_trax_set_clip_ghost_root: PASS
 
 Trax Editor > Edit > Set Clip Ghost Root (performSetOffsetObject; performSetHierarchyRoot;): char1 the current character, the box picked.
 
-- unsupported: mel performSetOffsetObject
-- query out_clips: Maya ('clip1', 'clip1Source'), ours not reached
-- query out_gconn: Maya ('char1.message', 'clip1.postCycle', 'clip1.preCycle', 'clip1.sourceEnd', 'clip1.sourceStart', 'clipToGhostData1.character', 'clipToGhostData1.clipPostCycle[0]', 'clipToGhostData1.clipPreCycle[0]', 'clipToGhostData1.clipSourceEnd[0]', 'clipToGhostData1.clipSourceStart[0]'), ours not reached
-- query out_ghost: Maya ('clipToGhostData1'), ours not reached
-- query out_sched: Maya ('clip1,0,1.000000,1.000000,24.000000,1.000000,0.000000,0.000000,0.000000\n'), ours not reached
-- query out_sel: Maya ('box'), ours not reached
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 10, 10, 10), ours not reached
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5, 5, 5), ours not reached
 
 ### 2916_trax_activate_keys: PASS
 
 Trax Editor > Modify > Activate > Deactivate Keys (doActivateClipArgList 1 { "clipEditorPanel1ClipEditor","2"}): clip1 picked: its source clip's keys drive the character.
 
 
-### 2917_trax_match_clips: UNVERIFIED
+### 2917_trax_match_clips: PASS
 
 Trax Editor > Modify > Match Clips (performMatchClip 0): the box set as clip ghost root, clip1 and clip2 picked.
 
-- unsupported: mel performSetOffsetObject
-- query out_clips: Maya ('clip1', 'clip1Source', 'clip2'), ours not reached
-- query out_err: Maya True, ours not reached
-- query out_sched: Maya ('clip1,0,1.000000,1.000000,24.000000,1.000000,0.000000,0.000000,0.000000\n', 'clip2,1,30.000000,1.000000,24.000000,1.000000,0.000000,0.000000,0.000000\n'), ours not reached
-- query out_sel: Maya ('clip1', 'clip2'), ours not reached
-- query out_x: Maya (0, 2.053, 6, 8.6522, 10, 10, 12.7612, 19.0238, 20), ours not reached
-- query out_y: Maya (0, 0.6061, 2.3371, 4.1567, 5, 5, 5.8433, 9.3939, 10), ours not reached
-- selection: Maya ['clip1', 'clip2'], ours ['box']
-
-- note: unverified: hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI
 
 ### 2918_trax_time_warp: PASS
 
@@ -12140,24 +12244,10 @@ Trax Editor > Create > Time Warp (performCreateClipTimeWarp 0 clipEditorPanel1Cl
 Trax Editor > Edit > Cut (doCutClipArgList 1 { "clipEditorPanel1ClipEditor" }): clip1 of two picked.
 
 
-### 2920_trax_copy_paste: FAIL
+### 2920_trax_copy_paste: PASS
 
 Trax Editor > Edit > Paste (performPasteClip 0): Edit > Copy of clip1, then Paste with char1 picked (current time 50).
 
-- query out_x: Maya (0, 4.1061, 12, 17.3043, 20, 20, 20, 20, 20), ours (0, 2.053, 6, 8.6522, 10, 10, 10, 10, 10)
-- query out_y: Maya (0, 1.2123, 4.6741, 8.3135, 10, 10, 10, 10, 10), ours (0, 0.6061, 2.3371, 4.1567, 5, 5, 5, 5, 5)
-- box translateX: Maya 20, ours 10; translateY: Maya 10, ours 5
-- box rotate_pivot_wsX: Maya 20, ours 10; rotate_pivot_wsY: Maya 10, ours 5
-- box world position: Maya (20, 10, 0), ours (10, 5, 3.775e-07)
-- boxShape: 8 of 8 vertices differ (max 11.18 cm)
--   vertex 3: Maya (20.5, 10.5, 0.5), ours (10.5, 5.5, 0.5)
--   vertex 5: Maya (20.5, 10.5, -0.5), ours (10.5, 5.5, -0.5)
--   vertex 1: Maya (20.5, 9.5, 0.5), ours (10.5, 4.5, 0.5)
--   vertex 7: Maya (20.5, 9.5, -0.5), ours (10.5, 4.5, -0.5)
--   vertex 4: Maya (19.5, 10.5, -0.5), ours (9.5, 5.5, -0.5)
--   vertex 2: Maya (19.5, 10.5, 0.5), ours (9.5, 5.5, 0.5)
--   vertex 0: Maya (19.5, 9.5, 0.5), ours (9.5, 4.5, 0.5)
--   vertex 6: Maya (19.5, 9.5, -0.5), ours (9.5, 4.5, -0.5)
 
 ### 2921_trax_geometry_cache: PASS
 
@@ -12170,6 +12260,50 @@ Trax Editor > Create > Geometry Cache (geometryCache, default options) of a bent
 
 Trax Editor > Edit > Merge Cache Clips (performMergeCacheClip 0 clipEditorPanel1ClipEditor) of two geometry caches (Create > Geometry Cache twice) picked.
 
+
+### 2923_trax_eval_sequence: PASS
+
+Trax clip evaluation: clipA (1-24) then clipB placed at 30 on track 1: relative translate / scale / custom channels continue from clipA's end, rotation is absolute.
+
+
+### 2924_trax_eval_overlap: PASS
+
+Trax clip evaluation: clipB placed at 10 over clipA: relative channels add clipB's change, absolute rotations add both clips while both play.
+
+
+### 2925_trax_eval_weights: PASS
+
+Trax clip evaluation: clip weights (clipA 0.5, clipB at 30 0.25) scale each clip's change from its start.
+
+
+### 2926_trax_eval_hold_cycles: PASS
+
+Trax clip evaluation: clipA held 20 frames, clipB at 30 with 1 pre-cycle and 2 post-cycles, scale 0.5.
+
+
+### 2927_trax_eval_offsets: PASS
+
+Trax clip evaluation: clipA all absolute, clipB at 10 all relative (scale 3), then a second clipA instance at 60 with default offsets.
+
+
+### 2928_trax_eval_disabled_blend: PASS
+
+Trax clip evaluation: clipB at 10 blended with clipA (Create Blend), a clipB instance at 50 disabled.
+
+
+### 2929_me_smooth_proxy_shapes: PASS
+
+Mesh > Smooth Proxy > Subdiv Proxy (SmoothProxy, default options) on a moved 2x2 plane and a rotated three-sided prism: the groups, smooth meshes (Maya's vertex numbering) and history.
+
+
+- note: ls -sl: Maya ['sheetShape', 'sheet1.f[0:15]'], ours ['sheet', 'sheet1']
+
+### 2930_me_smooth_proxy_follow: PASS
+
+Mesh > Smooth Proxy > Subdiv Proxy on a cube, then a cage vertex moved and the cage scaled: the smooth mesh follows its cage.
+
+
+- note: ls -sl: Maya ['boxShape', 'box1.f[0:23]'], ours ['box', 'box1']
 
 ### 3000_uve_stack_and_orient_shells: PASS
 
@@ -12653,6 +12787,11 @@ Issues: #321
 
 - note: ls -sl: Maya ['pPlane1', 'pPlane1.e[6]'], ours ['pPlane1']
 
+### 3100_mo_publish_node: PASS
+
+Modify > Asset > Publish Node (PublishNode) of the selected box in an asset: the name prompt answered with its default.
+
+
 ### 310_io_anim_tangent_angles: PASS
 
 File interop: translate Z keys with explicit tangent angles and weights (keyTangent -ia -oa, weighted curve).
@@ -12973,6 +13112,35 @@ polyExtrudeFacet on two cube faces with keepFacesTogether off, offset 0.1, local
 Issues: #378, #418
 
 
+### 3300_piv_ws_scaled_rotate: PASS
+
+Separate pivots: xform -ws -piv on a rotated, non-uniformly scaled cube (rotate and scale pivots part), then rotate.
+
+
+### 3301_piv_ra_shear_freeze: PASS
+
+Separate pivots: rotateAxis and shear (xform -ra -sh), pivots moved, a child under it, then Freeze Transformations.
+
+
+### 3302_piv_scale_p_partial_freeze: PASS
+
+Separate pivots: scale -p and rotate -p on a cube (pivot translates), Freeze Transformations of rotate only, then Reset.
+
+
+### 3303_piv_keyed_rotate_pivot: PASS
+
+Separate pivots: keyed rotatePivot and scalePivot with a keyed rotate (pivot animation), sampled at frame 6.
+
+
+- note: box.rotatePivotX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scalePivotX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3304_piv_locator_local_position: PASS
+
+Separate pivots: spaceLocator -p (shape localPosition), then the locator rotated and its pivot moved in world space.
+
+
 ### 330_uv_edit_move_shell: PASS
 
 UV Toolkit move: polyEditUV -u 0.1 -v 0.2 (relative) on the UVs of one face shell (cube top face).
@@ -13041,12 +13209,117 @@ Edit Mesh > Extrude on one cube vertex (polyExtrudeVertex, length 1, width 0.5).
 
 - note: ls -sl: Maya ['pCube1', 'pCube1.vtx[3]', 'pCube1.vtx[8:10]'], ours ['pCube1']
 
+### 3400_mel_language_values: PASS
+
+MEL: values, conversions and operators (float printing, int division, string +, vectors, matrices, compound assignment) as one string array
+
+
+### 3401_mel_primitives_flags: PASS
+
+MEL: polyCube / polySphere / polyCylinder / polyPlane / polyTorus with flags, then move / rotate / scale in command syntax
+
+
+### 3402_mel_loop_grid: PASS
+
+MEL: nested for loops build a named 3 x 4 grid of cubes, every other one taller
+
+
+### 3403_mel_proc_ring_group: PASS
+
+MEL: a global proc places N spheres on a circle (sin / cos / deg_to_rad) and groups them; the proc's string[] return
+
+
+### 3404_mel_string_rename: PASS
+
+MEL: rename with tokenize / substitute / substring / toupper over ls -type transform
+
+
+### 3405_mel_attrs_connect: PASS
+
+MEL: addAttr (double / long / bool / enum / string), setAttr with -type, connectAttr between transforms, getAttr results
+
+
+### 3406_mel_keyframes: PASS
+
+MEL: setKeyframe -t -v -at in a loop, keyframe -q -tc / -vc, currentTime
+
+
+- note: bouncer.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: bouncer.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: bouncer.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3407_mel_hierarchy: PASS
+
+MEL: group / parent / duplicate -rr / listRelatives -c / xform -q -ws -t
+
+
+### 3408_mel_select_ls: PASS
+
+MEL: select -r / -add / -tgl / -d, ls -sl, ls -type mesh, select -all
+
+
+### 3409_mel_extrude_bevel: FAIL
+
+MEL: polyExtrudeFacet -ltz on a face list, polyBevel3 -f -sg -oaf on edges, polyEvaluate -v -f
+
+- chamferShape: same edges, different edge ids (6 of 24 edges)
+
 ### 340_uv_straighten_border: PASS
 
 UV Straighten Border: polyStraightenUVBorder -c 0 -pl 1 -bo 0 on a jittered plane's UV border.
 
 
 - note: ls -sl: Maya ['pPlane1', 'pPlane1.map[0:24]'], ours ['pPlane1']
+
+### 3410_mel_switch_while: PASS
+
+MEL: switch / case with fall-through and default, while and do-while loops pick which primitive each step makes
+
+
+### 3411_mel_catch_eval: PASS
+
+MEL: catch / catchQuiet return values, eval of built command strings, nested backquotes
+
+
+### 3412_mel_joints_chain: PASS
+
+MEL: joint -p chain from a float array, joint -e -oj xyz -sao yup -ch, joint -q -p
+
+
+### 3413_mel_camera_lights: PASS
+
+MEL: camera -fl / -ncp, pointLight -i, spotLight -ca -i, directionalLight, setAttr on the shapes
+
+
+### 3414_mel_materials: PASS
+
+MEL: shadingNode -asShader, sets -renderable -noSurfaceShader -empty, connectAttr outColor, sets -e -forceElement on objects and a face range
+
+
+### 3415_mel_layers_sets: PASS
+
+MEL: createDisplayLayer -name -nr, setAttr layer .visibility / .displayType, sets -n with members, sets -add
+
+
+### 3416_mel_vectors_locators: PASS
+
+MEL: vector math (unit, cross, mag, scalar *) places locators; xform -t -ro
+
+
+### 3417_mel_xform_freeze: PASS
+
+MEL: xform -ws -t / -ro / -piv / -cp, makeIdentity -apply true -t 1 -r 1 -s 1
+
+
+### 3418_mel_arrays_procs: PASS
+
+MEL: arrays passed to procs by reference, string[] returns, sort / stringArrayRemoveDuplicates / stringArrayRemove / appendStringArray / clear
+
+
+### 3419_mel_curves: PASS
+
+MEL: curve -d 3 -p ... (multi-use flag), curve -d 1 -p, circle -nr -r -s
+
 
 ### 341_uv_unfold3d_pinned: LIMIT
 
@@ -13064,6 +13337,56 @@ UV Unfold with pins: polyPinUV on two corner UVs of a planar-mapped bent plane, 
 -   ... 8 more
 
 - note: known limit: Maya Unfold3D algorithm
+
+### 3420_mel_constraints: PASS
+
+MEL: parentConstraint -mo, pointConstraint -w, orientConstraint driving cubes
+
+
+### 3421_mel_duplicate_offsets: PASS
+
+MEL: duplicate in a loop with -n, move -r offsets, setAttr scale from the index
+
+
+### 3422_mel_query_results: PASS
+
+MEL: query flags and return types (getAttr compound, xform -q -m, nodeType, objectType, polyEvaluate, objExists, attributeQuery -ex)
+
+
+### 3423_mel_for_in_selection: PASS
+
+MEL: for-in over ls -sl changes every selected object (string concatenation to plugs, setAttr, getAttr arithmetic)
+
+
+### 3424_mel_smooth_delete_history: PASS
+
+MEL: polySmooth -dv 1, delete -ch, polyTriangulate on another
+
+
+### 3425_mel_global_vars: PASS
+
+MEL: global variables seen by procs after `global` declarations, persisting between two mel.eval calls
+
+
+### 3426_mel_source_file: PASS
+
+MEL: source a .mel file (files/mel/lucy_ring.mel) and call its global proc
+
+
+### 3427_mel_python_command: PASS
+
+MEL: the python command returns Python values to MEL (int, string list)
+
+
+### 3428_mel_string_builtins: PASS
+
+MEL: string built-ins (match / gmatch / substitute / substituteAllString / strip / startsWith / endsWith / capitalizeString / stringToStringArray / stringArrayToString / plugAttr / basename)
+
+
+### 3429_mel_function_syntax_cmds: PASS
+
+MEL: commands in function syntax (getAttr("..."), setAttr, xform(...)) and flags given as variables
+
 
 ### 342_uv_unfold_legacy_pinned: PASS
 
@@ -13088,15 +13411,652 @@ Issues: #337
 
 - note: ls -sl: Maya ['polySurface1', 'polySurface1.e[3:4]'], ours ['polySurface1']
 
+### 3500_ma_io_cube_transform: PASS
+
+Maya ASCII: a moved / rotated / scaled cube, Maya File > Export (FBX, OBJ, Alembic) -> kit File > Import; kit File > Export -> Maya (scene of 300_io_cube_transform)
+
+
+### 3500_ma_io_cube_transform@ma: PASS
+
+Maya ASCII: a moved / rotated / scaled cube, Maya File > Export (FBX, OBJ, Alembic) -> kit File > Import; kit File > Export -> Maya (scene of 300_io_cube_transform)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3500_ma_io_cube_transform@re-ma: PASS
+
+Maya ASCII: a moved / rotated / scaled cube, Maya File > Export (FBX, OBJ, Alembic) -> kit File > Import; kit File > Export -> Maya (scene of 300_io_cube_transform)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3501_ma_io_hierarchy: PASS
+
+Maya ASCII: nested groups (group of a sphere and a group with a cylinder), each level moved and rotated (scene of 301_io_hierarchy)
+
+
+### 3501_ma_io_hierarchy@ma: PASS
+
+Maya ASCII: nested groups (group of a sphere and a group with a cylinder), each level moved and rotated (scene of 301_io_hierarchy)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3501_ma_io_hierarchy@re-ma: PASS
+
+Maya ASCII: nested groups (group of a sphere and a group with a cylinder), each level moved and rotated (scene of 301_io_hierarchy)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3502_ma_io_primitives: PASS
+
+Maya ASCII: polySphere, polyCylinder, polyCone, polyTorus and polyPlane side by side (default UVs) (scene of 302_io_primitives)
+
+
+### 3502_ma_io_primitives@ma: PASS
+
+Maya ASCII: polySphere, polyCylinder, polyCone, polyTorus and polyPlane side by side (default UVs) (scene of 302_io_primitives)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3502_ma_io_primitives@re-ma: PASS
+
+Maya ASCII: polySphere, polyCylinder, polyCone, polyTorus and polyPlane side by side (default UVs) (scene of 302_io_primitives)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3503_ma_io_bevel_uv: LIMIT
+
+Maya ASCII: a bevelled cube (polyBevel3 on all edges, 2 segments) with its UVs and normals (scene of 303_io_bevel_uv)
+
+- pCubeShape1 UV count: Maya 132, ours 60
+- pCubeShape1: UVs differ on 32 of 38 faces
+-   face 0 UVs: Maya ((0.3633, 0.975), (0.3607, 0.9549), (0.3327, 0.7451), (0.3633, 0.775)), ours ((0.3633, 0.975), (0.33, 0.975), (0.33, 0.775), (0.3633, 0.775))
+-   face 1 UVs: Maya ((0.3368, 0.002), (0.297, 0.025), (0.033, 0.025), (0.0595, 0.023)), ours ((0.297, 0), (0.297, 0.025), (0.033, 0.025), (0.033, 0))
+-   face 2 UVs: Maya ((0.3633, 0.025), (0.3847, -0), (0.6086, -0), (0.63, 0.025)), ours ((0.3633, 0.025), (0.3633, 0), (0.63, 0), (0.63, 0.025))
+-   face 3 UVs: Maya ((0.3847, 0.975), (0.3633, 0.975), (0.63, 0.975), (0.6086, 0.975)), ours ((0.3633, 1), (0.3633, 0.975), (0.63, 0.975), (0.63, 1))
+-   face 4 UVs: Maya ((0.297, 0.025), (0.3302, 0.0265), (0.3312, 0.2247), (0.297, 0.225)), ours ((0.297, 0.025), (0.33, 0.025), (0.33, 0.225), (0.297, 0.225))
+-   face 5 UVs: Maya ((0.3302, 0.0265), (0.3633, 0.025), (0.3633, 0.225), (0.3312, 0.2247)), ours ((0.33, 0.025), (0.3633, 0.025), (0.3633, 0.225), (0.33, 0.225))
+-   face 6 UVs: Maya ((0.697, 0.025), (0.657, 0.002), (0.9393, 0.023), (0.9663, 0.025)), ours ((0.697, 0.025), (0.697, 0), (0.9663, 0), (0.9663, 0.025))
+-   face 7 UVs: Maya ((0.6327, 0.9549), (0.63, 0.975), (0.63, 0.775), (0.6607, 0.7451)), ours ((0.6633, 0.975), (0.63, 0.975), (0.63, 0.775), (0.6633, 0.775))
+-   ... 24 more
+
+- note: known limit: Maya's 2-segment polyBevel3 UVs: it gives almost every bevel face its own UVs (132 UVs for 144 face corners, the kit 60) placed by an interpolation across the old face that shifts the corners off the strip lines (face 0: (0.3607, 0.9549), (0.3327, 0.7451)); the 1-segment strip-end UVs match (round 7), the multi-segment rule is not identified. Points and normals match (the @fbx / @obj / @abc rows pass)
+
+### 3503_ma_io_bevel_uv@ma: LIMIT
+
+Maya ASCII: a bevelled cube (polyBevel3 on all edges, 2 segments) with its UVs and normals (scene of 303_io_bevel_uv)
+
+- pCubeShape1 UV count: Maya 132, ours 60
+- pCubeShape1: UVs differ on 32 of 38 faces
+-   face 0 UVs: Maya ((0.3633, 0.975), (0.3607, 0.9549), (0.3327, 0.7451), (0.3633, 0.775)), ours ((0.3633, 0.975), (0.33, 0.975), (0.33, 0.775), (0.3633, 0.775))
+-   face 1 UVs: Maya ((0.3368, 0.002), (0.297, 0.025), (0.033, 0.025), (0.0595, 0.023)), ours ((0.297, 0), (0.297, 0.025), (0.033, 0.025), (0.033, 0))
+-   face 2 UVs: Maya ((0.3633, 0.025), (0.3847, -0), (0.6086, -0), (0.63, 0.025)), ours ((0.3633, 0.025), (0.3633, 0), (0.63, 0), (0.63, 0.025))
+-   face 3 UVs: Maya ((0.3847, 0.975), (0.3633, 0.975), (0.63, 0.975), (0.6086, 0.975)), ours ((0.3633, 1), (0.3633, 0.975), (0.63, 0.975), (0.63, 1))
+-   face 4 UVs: Maya ((0.297, 0.025), (0.3302, 0.0265), (0.3312, 0.2247), (0.297, 0.225)), ours ((0.297, 0.025), (0.33, 0.025), (0.33, 0.225), (0.297, 0.225))
+-   face 5 UVs: Maya ((0.3302, 0.0265), (0.3633, 0.025), (0.3633, 0.225), (0.3312, 0.2247)), ours ((0.33, 0.025), (0.3633, 0.025), (0.3633, 0.225), (0.33, 0.225))
+-   face 6 UVs: Maya ((0.697, 0.025), (0.657, 0.002), (0.9393, 0.023), (0.9663, 0.025)), ours ((0.697, 0.025), (0.697, 0), (0.9663, 0), (0.9663, 0.025))
+-   face 7 UVs: Maya ((0.6327, 0.9549), (0.63, 0.975), (0.63, 0.775), (0.6607, 0.7451)), ours ((0.6633, 0.975), (0.63, 0.975), (0.63, 0.775), (0.6633, 0.775))
+-   ... 24 more
+
+- note: file interop row: not compared: outputs, selection
+- note: known limit: Maya's 2-segment polyBevel3 UVs: it gives almost every bevel face its own UVs (132 UVs for 144 face corners, the kit 60) placed by an interpolation across the old face that shifts the corners off the strip lines (face 0: (0.3607, 0.9549), (0.3327, 0.7451)); the 1-segment strip-end UVs match (round 7), the multi-segment rule is not identified. Points and normals match (the @fbx / @obj / @abc rows pass)
+
+### 3503_ma_io_bevel_uv@re-ma: LIMIT
+
+Maya ASCII: a bevelled cube (polyBevel3 on all edges, 2 segments) with its UVs and normals (scene of 303_io_bevel_uv)
+
+- pCubeShape1: UVs differ on 32 of 38 faces
+-   face 0 UVs: Maya ((0.3633, 0.975), (0.3607, 0.9549), (0.3327, 0.7451), (0.3633, 0.775)), ours ((0.3633, 0.975), (0.33, 0.975), (0.33, 0.775), (0.3633, 0.775))
+-   face 1 UVs: Maya ((0.3368, 0.002), (0.297, 0.025), (0.033, 0.025), (0.0595, 0.023)), ours ((0.297, 0), (0.297, 0.025), (0.033, 0.025), (0.033, 0))
+-   face 2 UVs: Maya ((0.3633, 0.025), (0.3847, -0), (0.6086, -0), (0.63, 0.025)), ours ((0.3633, 0.025), (0.3633, 0), (0.63, 0), (0.63, 0.025))
+-   face 3 UVs: Maya ((0.3847, 0.975), (0.3633, 0.975), (0.63, 0.975), (0.6086, 0.975)), ours ((0.3633, 1), (0.3633, 0.975), (0.63, 0.975), (0.63, 1))
+-   face 4 UVs: Maya ((0.297, 0.025), (0.3302, 0.0265), (0.3312, 0.2247), (0.297, 0.225)), ours ((0.297, 0.025), (0.33, 0.025), (0.33, 0.225), (0.297, 0.225))
+-   face 5 UVs: Maya ((0.3302, 0.0265), (0.3633, 0.025), (0.3633, 0.225), (0.3312, 0.2247)), ours ((0.33, 0.025), (0.3633, 0.025), (0.3633, 0.225), (0.33, 0.225))
+-   face 6 UVs: Maya ((0.697, 0.025), (0.657, 0.002), (0.9393, 0.023), (0.9663, 0.025)), ours ((0.697, 0.025), (0.697, 0), (0.9663, 0), (0.9663, 0.025))
+-   face 7 UVs: Maya ((0.6327, 0.9549), (0.63, 0.975), (0.63, 0.775), (0.6607, 0.7451)), ours ((0.6633, 0.975), (0.63, 0.975), (0.63, 0.775), (0.6633, 0.775))
+-   ... 24 more
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: pCubeShape1 UV count: Maya 132 (with UVs no face uses), 66 used by faces like ours
+- note: file interop row: not compared: history, outputs, selection
+- note: known limit: Maya's 2-segment polyBevel3 UVs: it gives almost every bevel face its own UVs (132 UVs for 144 face corners, the kit 60) placed by an interpolation across the old face that shifts the corners off the strip lines (face 0: (0.3607, 0.9549), (0.3327, 0.7451)); the 1-segment strip-end UVs match (round 7), the multi-segment rule is not identified. Points and normals match (the @fbx / @obj / @abc rows pass)
+
+### 3504_ma_io_hard_soft_normals: PASS
+
+Maya ASCII: a cylinder softened at 30 deg (caps hard, sides soft) plus one hardened side edge: per-corner normals (scene of 304_io_hard_soft_normals)
+
+
+### 3504_ma_io_hard_soft_normals@ma: PASS
+
+Maya ASCII: a cylinder softened at 30 deg (caps hard, sides soft) plus one hardened side edge: per-corner normals (scene of 304_io_hard_soft_normals)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3504_ma_io_hard_soft_normals@re-ma: PASS
+
+Maya ASCII: a cylinder softened at 30 deg (caps hard, sides soft) plus one hardened side edge: per-corner normals (scene of 304_io_hard_soft_normals)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3505_ma_io_extrude_uvs: PASS
+
+Maya ASCII: a plane with two faces extruded up (polyExtrudeFacet) and a planar UV projection (scene of 305_io_extrude_uvs)
+
+
+### 3505_ma_io_extrude_uvs@ma: PASS
+
+Maya ASCII: a plane with two faces extruded up (polyExtrudeFacet) and a planar UV projection (scene of 305_io_extrude_uvs)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3505_ma_io_extrude_uvs@re-ma: PASS
+
+Maya ASCII: a plane with two faces extruded up (polyExtrudeFacet) and a planar UV projection (scene of 305_io_extrude_uvs)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3506_ma_io_rotate_orders: PASS
+
+Maya ASCII: six cubes rotated (30, 45, 60) in each rotate order (xyz ... zyx) (scene of 306_io_rotate_orders)
+
+
+### 3506_ma_io_rotate_orders@ma: PASS
+
+Maya ASCII: six cubes rotated (30, 45, 60) in each rotate order (xyz ... zyx) (scene of 306_io_rotate_orders)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3506_ma_io_rotate_orders@re-ma: PASS
+
+Maya ASCII: six cubes rotated (30, 45, 60) in each rotate order (xyz ... zyx) (scene of 306_io_rotate_orders)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3507_ma_io_pivots: PASS
+
+Maya ASCII: a cube with a moved rotate / scale pivot (xform -piv) then rotated and scaled (scene of 307_io_pivots)
+
+
+### 3507_ma_io_pivots@ma: PASS
+
+Maya ASCII: a cube with a moved rotate / scale pivot (xform -piv) then rotated and scaled (scene of 307_io_pivots)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3507_ma_io_pivots@re-ma: PASS
+
+Maya ASCII: a cube with a moved rotate / scale pivot (xform -piv) then rotated and scaled (scene of 307_io_pivots)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3508_ma_io_anim_linear: PASS
+
+Maya ASCII: translate X / rotate Y keys with linear tangents on a cube (frames 1, 12, 24) (scene of 308_io_anim_linear)
+
+
+- note: pCube1.translateX tangents: Maya linear/linear, ours vector/vector
+- note: pCube1.rotateY tangents: Maya linear/linear, ours vector/vector
+
+### 3508_ma_io_anim_linear@ma: PASS
+
+Maya ASCII: translate X / rotate Y keys with linear tangents on a cube (frames 1, 12, 24) (scene of 308_io_anim_linear)
+
+
+- note: pCube1.translateX tangents: Maya linear/linear, ours vector/vector
+- note: pCube1.rotateY tangents: Maya linear/linear, ours vector/vector
+- note: file interop row: not compared: outputs, selection
+
+### 3508_ma_io_anim_linear@re-ma: PASS
+
+Maya ASCII: translate X / rotate Y keys with linear tangents on a cube (frames 1, 12, 24) (scene of 308_io_anim_linear)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: pCube1.translateX tangents: Maya linear/linear, ours linear/linear
+- note: pCube1.rotateY tangents: Maya linear/linear, ours linear/linear
+- note: file interop row: not compared: history, outputs, selection
+
+### 3509_ma_io_anim_tangents: PASS
+
+Maya ASCII: translate Y keys with spline, flat, clamped and stepped tangents (frames 1-30) (scene of 309_io_anim_tangents)
+
+
+- note: pCube1.translateY tangents: Maya spline/spline, ours auto/auto
+
+### 3509_ma_io_anim_tangents@ma: PASS
+
+Maya ASCII: translate Y keys with spline, flat, clamped and stepped tangents (frames 1-30) (scene of 309_io_anim_tangents)
+
+
+- note: pCube1.translateY tangents: Maya spline/spline, ours auto/auto
+- note: file interop row: not compared: outputs, selection
+
+### 3509_ma_io_anim_tangents@re-ma: PASS
+
+Maya ASCII: translate Y keys with spline, flat, clamped and stepped tangents (frames 1-30) (scene of 309_io_anim_tangents)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: pCube1.translateY tangents: Maya spline/spline, ours spline/spline
+- note: file interop row: not compared: history, outputs, selection
+
 ### 350_layer_create_selection: PASS
 
 Display layer from the selection: createDisplayLayer -n propsLayer -num 1 with two cubes selected.
 
 
+### 3510_ma_io_anim_tangent_angles: PASS
+
+Maya ASCII: translate Z keys with explicit tangent angles and weights (keyTangent -ia -oa, weighted curve) (scene of 310_io_anim_tangent_angles)
+
+
+- note: pCube1.translateZ tangents: Maya fixed/fixed, ours free/free
+
+### 3510_ma_io_anim_tangent_angles@ma: PASS
+
+Maya ASCII: translate Z keys with explicit tangent angles and weights (keyTangent -ia -oa, weighted curve) (scene of 310_io_anim_tangent_angles)
+
+
+- note: pCube1.translateZ tangents: Maya fixed/fixed, ours free/free
+- note: file interop row: not compared: outputs, selection
+
+### 3510_ma_io_anim_tangent_angles@re-ma: PASS
+
+Maya ASCII: translate Z keys with explicit tangent angles and weights (keyTangent -ia -oa, weighted curve) (scene of 310_io_anim_tangent_angles)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: pCube1.translateZ tangents: Maya fixed/fixed, ours fixed/fixed
+- note: file interop row: not compared: history, outputs, selection
+
+### 3511_ma_io_skin_chain: PASS
+
+Maya ASCII: a cylinder skinned to a 3-joint chain (max 2 influences), the middle joint keyed 0 -> 45 deg (scene of 311_io_skin_chain)
+
+
+### 3511_ma_io_skin_chain@ma: PASS
+
+Maya ASCII: a cylinder skinned to a 3-joint chain (max 2 influences), the middle joint keyed 0 -> 45 deg (scene of 311_io_skin_chain)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3511_ma_io_skin_chain@re-ma: PASS
+
+Maya ASCII: a cylinder skinned to a 3-joint chain (max 2 influences), the middle joint keyed 0 -> 45 deg (scene of 311_io_skin_chain)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: joint2.rotateZ tangents: Maya auto/auto, ours auto/auto
+- note: file interop row: not compared: history, outputs, selection
+
+### 3512_ma_io_joint_orient: PASS
+
+Maya ASCII: a bent 4-joint chain (joint -p, orientJoint xyz) with no skin: positions and jointOrient (scene of 312_io_joint_orient)
+
+
+### 3512_ma_io_joint_orient@ma: PASS
+
+Maya ASCII: a bent 4-joint chain (joint -p, orientJoint xyz) with no skin: positions and jointOrient (scene of 312_io_joint_orient)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3512_ma_io_joint_orient@re-ma: PASS
+
+Maya ASCII: a bent 4-joint chain (joint -p, orientJoint xyz) with no skin: positions and jointOrient (scene of 312_io_joint_orient)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3513_ma_io_camera: PASS
+
+Maya ASCII: a camera (focal length 50, near 0.5, far 5000) moved and aimed (rotate -20, 30, 0) (scene of 313_io_camera)
+
+
+### 3513_ma_io_camera@ma: PASS
+
+Maya ASCII: a camera (focal length 50, near 0.5, far 5000) moved and aimed (rotate -20, 30, 0) (scene of 313_io_camera)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3513_ma_io_camera@re-ma: PASS
+
+Maya ASCII: a camera (focal length 50, near 0.5, far 5000) moved and aimed (rotate -20, 30, 0) (scene of 313_io_camera)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3514_ma_io_lights: PASS
+
+Maya ASCII: point, spot (cone 50) and directional lights with intensity and colour, placed and rotated (scene of 314_io_lights)
+
+
+### 3514_ma_io_lights@ma: PASS
+
+Maya ASCII: point, spot (cone 50) and directional lights with intensity and colour, placed and rotated (scene of 314_io_lights)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3514_ma_io_lights@re-ma: PASS
+
+Maya ASCII: point, spot (cone 50) and directional lights with intensity and colour, placed and rotated (scene of 314_io_lights)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3515_ma_io_materials: PASS
+
+Maya ASCII: two named materials (lambert red, blinn blue) on a cube, blinn on faces 0-1 only (scene of 315_io_materials)
+
+
+### 3515_ma_io_materials@ma: PASS
+
+Maya ASCII: two named materials (lambert red, blinn blue) on a cube, blinn on faces 0-1 only (scene of 315_io_materials)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3515_ma_io_materials@re-ma: PASS
+
+Maya ASCII: two named materials (lambert red, blinn blue) on a cube, blinn on faces 0-1 only (scene of 315_io_materials)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3516_ma_io_negative_scale: PASS
+
+Maya ASCII: a cube mirrored with scale (-1, 1, 1) and moved, next to a group scaled (1, -2, 1) (scene of 316_io_negative_scale)
+
+
+### 3516_ma_io_negative_scale@ma: PASS
+
+Maya ASCII: a cube mirrored with scale (-1, 1, 1) and moved, next to a group scaled (1, -2, 1) (scene of 316_io_negative_scale)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3516_ma_io_negative_scale@re-ma: PASS
+
+Maya ASCII: a cube mirrored with scale (-1, 1, 1) and moved, next to a group scaled (1, -2, 1) (scene of 316_io_negative_scale)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3517_ma_io_uv_sets: PASS
+
+Maya ASCII: a cube with a second UV set (polyUVSet -copy to "lightmap") then a planar projection in it (scene of 317_io_uv_sets)
+
+
+### 3517_ma_io_uv_sets@ma: PASS
+
+Maya ASCII: a cube with a second UV set (polyUVSet -copy to "lightmap") then a planar projection in it (scene of 317_io_uv_sets)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3517_ma_io_uv_sets@re-ma: PASS
+
+Maya ASCII: a cube with a second UV set (polyUVSet -copy to "lightmap") then a planar projection in it (scene of 317_io_uv_sets)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3518_ma_io_blendshape: PASS
+
+Maya ASCII: a plane with a blend shape target (middle vertices raised), weight 0.5 (scene of 318_io_blendshape)
+
+
+### 3518_ma_io_blendshape@ma: PASS
+
+Maya ASCII: a plane with a blend shape target (middle vertices raised), weight 0.5 (scene of 318_io_blendshape)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3518_ma_io_blendshape@re-ma: PASS
+
+Maya ASCII: a plane with a blend shape target (middle vertices raised), weight 0.5 (scene of 318_io_blendshape)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3519_ma_io_locator_group: PASS
+
+Maya ASCII: a locator and an empty group (moved / rotated) beside a cube: non-mesh transforms (scene of 319_io_locator_group)
+
+
+### 3519_ma_io_locator_group@ma: PASS
+
+Maya ASCII: a locator and an empty group (moved / rotated) beside a cube: non-mesh transforms (scene of 319_io_locator_group)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3519_ma_io_locator_group@re-ma: PASS
+
+Maya ASCII: a locator and an empty group (moved / rotated) beside a cube: non-mesh transforms (scene of 319_io_locator_group)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
 ### 351_layer_members_edit: PASS
 
 editDisplayLayerMembers: an empty layer gets two cubes, then one is moved back to defaultLayer.
 
+
+### 3520_ma_io_animated_camera: PASS
+
+Maya ASCII: a camera keyed along X with its focal length keyed 35 -> 85 (scene of 320_io_animated_camera)
+
+
+- note: camera1.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3520_ma_io_animated_camera@ma: PASS
+
+Maya ASCII: a camera keyed along X with its focal length keyed 35 -> 85 (scene of 320_io_animated_camera)
+
+
+- note: camera1.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: file interop row: not compared: outputs, selection
+
+### 3520_ma_io_animated_camera@re-ma: PASS
+
+Maya ASCII: a camera keyed along X with its focal length keyed 35 -> 85 (scene of 320_io_animated_camera)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: camera1.translateX tangents: Maya auto/auto, ours auto/auto
+- note: file interop row: not compared: history, outputs, selection
+
+### 3521_ma_layer_create_selection: PASS
+
+Maya ASCII: Display layer from the selection: createDisplayLayer -n propsLayer -num 1 with two cubes selected (scene of 350_layer_create_selection)
+
+
+### 3521_ma_layer_create_selection@ma: PASS
+
+Maya ASCII: Display layer from the selection: createDisplayLayer -n propsLayer -num 1 with two cubes selected (scene of 350_layer_create_selection)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3521_ma_layer_create_selection@re-ma: PASS
+
+Maya ASCII: Display layer from the selection: createDisplayLayer -n propsLayer -num 1 with two cubes selected (scene of 350_layer_create_selection)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3522_ma_layer_members_edit: PASS
+
+Maya ASCII: editDisplayLayerMembers: an empty layer gets two cubes, then one is moved back to defaultLayer (scene of 351_layer_members_edit)
+
+
+### 3522_ma_layer_members_edit@ma: PASS
+
+Maya ASCII: editDisplayLayerMembers: an empty layer gets two cubes, then one is moved back to defaultLayer (scene of 351_layer_members_edit)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3522_ma_layer_members_edit@re-ma: PASS
+
+Maya ASCII: editDisplayLayerMembers: an empty layer gets two cubes, then one is moved back to defaultLayer (scene of 351_layer_members_edit)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3523_ma_layer_visibility: PASS
+
+Maya ASCII: Display layer V off: setAttr layer.visibility 0; the members' own visibility stays on (scene of 352_layer_visibility)
+
+
+### 3523_ma_layer_visibility@ma: PASS
+
+Maya ASCII: Display layer V off: setAttr layer.visibility 0; the members' own visibility stays on (scene of 352_layer_visibility)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3523_ma_layer_visibility@re-ma: PASS
+
+Maya ASCII: Display layer V off: setAttr layer.visibility 0; the members' own visibility stays on (scene of 352_layer_visibility)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3524_ma_layer_display_type: PASS
+
+Maya ASCII: Display layer types: one layer Template (displayType 1), one Reference (2) (scene of 353_layer_display_type)
+
+
+### 3524_ma_layer_display_type@ma: PASS
+
+Maya ASCII: Display layer types: one layer Template (displayType 1), one Reference (2) (scene of 353_layer_display_type)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3524_ma_layer_display_type@re-ma: PASS
+
+Maya ASCII: Display layer types: one layer Template (displayType 1), one Reference (2) (scene of 353_layer_display_type)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3525_ma_layer_hierarchy: PASS
+
+Maya ASCII: Display layer with a group: the group joins layerA, its child is moved into layerB (noRecurse) (scene of 355_layer_hierarchy)
+
+
+### 3525_ma_layer_hierarchy@ma: PASS
+
+Maya ASCII: Display layer with a group: the group joins layerA, its child is moved into layerB (noRecurse) (scene of 355_layer_hierarchy)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3525_ma_layer_hierarchy@re-ma: PASS
+
+Maya ASCII: Display layer with a group: the group joins layerA, its child is moved into layerB (noRecurse) (scene of 355_layer_hierarchy)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3526_ma_sets_create: PASS
+
+Maya ASCII: Create > Sets > Set: sets -n mySet of two cubes; query members and isMember (scene of 356_sets_create)
+
+
+### 3526_ma_sets_create@ma: PASS
+
+Maya ASCII: Create > Sets > Set: sets -n mySet of two cubes; query members and isMember (scene of 356_sets_create)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3526_ma_sets_create@re-ma: PASS
+
+Maya ASCII: Create > Sets > Set: sets -n mySet of two cubes; query members and isMember (scene of 356_sets_create)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3527_ma_sets_add_remove: PASS
+
+Maya ASCII: Set membership: sets -addElement then -remove; an empty set (-em) filled with -add (scene of 357_sets_add_remove)
+
+
+### 3527_ma_sets_add_remove@ma: PASS
+
+Maya ASCII: Set membership: sets -addElement then -remove; an empty set (-em) filled with -add (scene of 357_sets_add_remove)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3527_ma_sets_add_remove@re-ma: PASS
+
+Maya ASCII: Set membership: sets -addElement then -remove; an empty set (-em) filled with -add (scene of 357_sets_add_remove)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3528_ma_sets_components: PASS
+
+Maya ASCII: Component set: sets -n faceSet of cube faces 0-2, then add face 5 and vertex 0 to a second set (scene of 358_sets_components)
+
+
+### 3528_ma_sets_components@ma: PASS
+
+Maya ASCII: Component set: sets -n faceSet of cube faces 0-2, then add face 5 and vertex 0 to a second set (scene of 358_sets_components)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3528_ma_sets_components@re-ma: PASS
+
+Maya ASCII: Component set: sets -n faceSet of cube faces 0-2, then add face 5 and vertex 0 to a second set (scene of 358_sets_components)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
 
 ### 352_layer_visibility: PASS
 
@@ -13112,6 +14072,121 @@ Display layer types: one layer Template (displayType 1), one Reference (2).
 
 Display layers: hideOnPlayback on one layer, then delete a second layer (its member stays).
 
+
+### 3550_ma_history_chain: FAIL
+
+Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
+
+- extShape UV count: Maya 55, ours 59
+- extShape: UVs differ on 8 of 40 faces
+-   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
+-   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
+-   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
+-   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
+-   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
+-   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
+
+### 3550_ma_history_chain@ma: FAIL
+
+Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
+
+- extShape UV count: Maya 55, ours 59
+- extShape: UVs differ on 8 of 40 faces
+-   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
+-   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
+-   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
+-   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
+-   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
+-   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
+
+- note: file interop row: not compared: outputs, selection
+
+### 3550_ma_history_chain@re-ma: FAIL
+
+Maya ASCII: polyCube -> polyExtrudeFacet -> vertex tweak -> polySmooth, a per-face blinn (history replayed from the .ma)
+
+- extShape UV count: Maya 55, ours 59
+- extShape: UVs differ on 8 of 40 faces
+-   face 28 UVs: Maya ((0.6633, 0.375), (0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375)), ours ((0.8317, 0.25), (1, 0.25), (1, 0.25), (0.8317, 0.25))
+-   face 29 UVs: Maya ((0.6633, 0.5), (0.6633, 0.5), (0.6633, 0.375), (0.6633, 0.375)), ours ((1, 0.25), (1, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 30 UVs: Maya ((0.6633, 0.375), (0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375)), ours ((0.8317, 0.25), (0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25))
+-   face 31 UVs: Maya ((0.6633, 0.25), (0.6633, 0.25), (0.6633, 0.375), (0.6633, 0.375)), ours ((0.6633, 0.25), (0.6633, 0.25), (0.8317, 0.25), (0.8317, 0.25))
+-   face 36 UVs: Maya ((0.33, 0.375), (0.33, 0.25), (0.33, 0.25), (0.33, 0.375)), ours ((0.165, 0.25), (0.33, 0.25), (0.33, 0.25), (0.165, 0.25))
+-   face 37 UVs: Maya ((0.33, 0.25), (0.33, 0.25), (0.33, 0.375), (0.33, 0.375)), ours ((0.33, 0.25), (0.33, 0.25), (0.165, 0.25), (0.165, 0.25))
+-   face 38 UVs: Maya ((0.33, 0.375), (0.33, 0.5), (0.33, 0.5), (0.33, 0.375)), ours ((0.165, 0.25), (0, 0.25), (0, 0.25), (0.165, 0.25))
+-   face 39 UVs: Maya ((0.33, 0.5), (0.33, 0.5), (0.33, 0.375), (0.33, 0.375)), ours ((0, 0.25), (0, 0.25), (0.165, 0.25), (0.165, 0.25))
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+- note: 1 difference(s) also in Maya's own MA round trip (format limits, not counted): extShape material differs on 36 of 40 faces (face 4: Maya openPBR_shader1, ours lambert1)
+
+### 3551_ma_primitives_history: PASS
+
+Maya ASCII: every polygon primitive with non-default creation flags, moved (creation nodes in the .ma)
+
+
+### 3551_ma_primitives_history@ma: PASS
+
+Maya ASCII: every polygon primitive with non-default creation flags, moved (creation nodes in the .ma)
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3551_ma_primitives_history@re-ma: PASS
+
+Maya ASCII: every polygon primitive with non-default creation flags, moved (creation nodes in the .ma)
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3552_ma_curves_locators: PASS
+
+Maya ASCII: NURBS curves (curve -d 3, circle history), a locator with a local position, a group with a pivot
+
+
+### 3552_ma_curves_locators@ma: PASS
+
+Maya ASCII: NURBS curves (curve -d 3, circle history), a locator with a local position, a group with a pivot
+
+
+- note: file interop row: not compared: outputs, selection
+
+### 3552_ma_curves_locators@re-ma: PASS
+
+Maya ASCII: NURBS curves (curve -d 3, circle history), a locator with a local position, a group with a pivot
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: file interop row: not compared: history, outputs, selection
+
+### 3553_ma_custom_attrs_connections: PASS
+
+Maya ASCII: custom attributes (double / long / bool / enum / string) keyed and connected between transforms
+
+
+- note: ctrl.power tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3553_ma_custom_attrs_connections@ma: PASS
+
+Maya ASCII: custom attributes (double / long / bool / enum / string) keyed and connected between transforms
+
+
+- note: ctrl.power tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: file interop row: not compared: outputs, selection
+
+### 3553_ma_custom_attrs_connections@re-ma: PASS
+
+Maya ASCII: custom attributes (double / long / bool / enum / string) keyed and connected between transforms
+
+
+- note: Maya File > Import of the kit's ma export; scene built by the kit's shim run of the scenario
+- note: ctrl.power tangents: Maya auto/auto, ours auto/auto
+- note: file interop row: not compared: history, outputs, selection
 
 ### 355_layer_hierarchy: PASS
 
@@ -13147,14 +14222,334 @@ Issues: #337
 
 - note: ls -sl: Maya ['polySurface1', 'polySurface1.e[3:4]'], ours ['polySurface1']
 
+### 3600_al_smart_direct_auto: PASS
+
+bakeResults -smart on a cube keyed by its own Auto curves (full range): the curves' key times plus the range ends, same values and tangents.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3601_al_smart_direct_types: PASS
+
+bakeResults -smart on curves with Linear / Spline / Clamped / Flat / Plateau / Step tangents (full range): types kept.
+
+
+- note: c_clamped.translateY tangents: Maya clamped/clamped, ours auto_clamped/auto_clamped
+- note: c_clamped.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_flat.translateY tangents: Maya flat/flat, ours free/free
+- note: c_flat.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear.translateY tangents: Maya linear/linear, ours vector/vector
+- note: c_linear.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_plateau.translateY tangents: Maya plateau/plateau, ours auto_clamped/auto_clamped
+- note: c_plateau.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline.translateY tangents: Maya spline/spline, ours auto/auto
+- note: c_spline.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step.translateY tangents: Maya linear/step, ours vector/auto_clamped
+- note: c_step.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3602_al_smart_direct_cut: PASS
+
+bakeResults -smart -t 3:15 on curves of every tangent type: end keys with an Auto outer side and a Fixed inner side, neighbour keys re-measured.
+
+
+- note: c_auto.translateY tangents: Maya auto/fixed, ours free/free
+- note: c_auto.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_flat.translateY tangents: Maya auto/fixed, ours free/free
+- note: c_flat.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear.translateY tangents: Maya auto/fixed, ours free/free
+- note: c_linear.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline.translateY tangents: Maya auto/fixed, ours free/free
+- note: c_spline.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step.translateY tangents: Maya auto/fixed, ours free/free
+- note: c_step.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3603_al_sparse_direct: PASS
+
+bakeResults -sparseAnimCurveBake on curves driven by their own keys: full range, cut range (Auto end keys added), cut range with -preserveOutsideKeys (curve untouched).
+
+
+- note: c_auto_cut.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_auto_cut.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_auto_cut_pok.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_auto_cut_pok.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_auto_full.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_auto_full.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear_cut.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear_cut.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear_cut_pok.translateY tangents: Maya linear/linear, ours vector/vector
+- note: c_linear_cut_pok.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_linear_full.translateY tangents: Maya linear/linear, ours vector/vector
+- note: c_linear_full.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline_cut.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline_cut.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline_cut_pok.translateY tangents: Maya spline/spline, ours auto/auto
+- note: c_spline_cut_pok.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_spline_full.translateY tangents: Maya spline/spline, ours auto/auto
+- note: c_spline_full.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step_cut.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step_cut.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step_cut_pok.translateY tangents: Maya linear/step, ours vector/free
+- note: c_step_cut_pok.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: c_step_full.translateY tangents: Maya linear/step, ours vector/free
+- note: c_step_full.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3604_al_smart_constraint: PASS
+
+bakeResults -smart on a point-constrained cube: keys at every key time of the target's curves (all channels) with Auto tangents.
+
+
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3605_al_smart_fidelity_constraint: FAIL
+
+bakeResults -smart true 2 (Increase Fidelity, 2 %) on a point-constrained cube: fidelity keys added where the smart curve strays.
+
+- query out_ty: Maya ((1, 2, 3, 5, 7, 8, 9, 11, 13, 20), (0, 0.2963, 1.037, 2.963, 4, 3.7778, 3.2222, 1.7778, 1, 3), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), (0, 27.41, 41.63, 36.53, 0, -21.25, -33.69, -29.05, 0, 0), (0, 27.41, 41.63, 36.53, 0, -21.25, -33.69, -29.05, 0, 0)), ours ((1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 20), (0, 0.2963, 1.037, 2.963, 3.7037, 4, 3.7778, 3.2222, 1.7778, 1.2222, 1, 3), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), ('auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'), (0, 27.41, 41.63, 41.63, 27.41, 0, -21.25, -33.69, -33.69, -21.25, 0, 0), (0, 27.41, 41.63, 41.63, 27.41, 0, -21.25, -33.69, -33.69, -21.25, 0, 0))
+- box.translateY key times: Maya (1, 2, 3, 5, 7, 8, 9, 11, 13, 20), ours (1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13, 20)
+- box.translateY key values: Maya (0, 0.2963, 1.037, 2.963, 4, 3.7778, 3.2222, 1.7778, 1, 3), ours (0, 0.2963, 1.037, 2.963, 3.7037, 4, 3.7778, 3.2222, 1.7778, 1.2222, 1, 3)
+- box.translateY in-between values differ on 4 frames (worst frame 6: Maya 3.6667, ours 3.7037)
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3606_al_sparse_constraint: PASS
+
+bakeResults -sparseAnimCurveBake on a constrained cube: not a direct curve, so every sample is keyed.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3607_al_oversampling: PASS
+
+bakeResults -oversamplingRate 2 (half-frame keys) and -oversamplingRate 2 -sampleBy 2 (whole frames) on a constrained cube.
+
+
+- note: box2.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: loc.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3608_al_bake_layered_plain: PASS
+
+bakeResults on an object in an additive layer: BaseAnimation gets the layered result, the layer stays (Maya then adds it again).
+
+
+### 3609_al_bake_layered_new_layer: PASS
+
+bakeResults -bakeOnOverrideLayer (Bake To: New Layer): an Override layer BakeResults with the baked attributes.
+
+
+- note: not compared (scenario header): selection
+
 ### 360_sets_union_intersection: PASS
 
 Set queries: sets -union / -intersection / -subtract of two overlapping sets.
 
 
+### 3610_al_bake_layered_remove_attrs: PASS
+
+bakeResults -removeBakedAttributeFromLayer (Baked layers: Remove Attributes).
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3611_al_bake_layered_clear_anim: PASS
+
+bakeResults -removeBakedAnimFromLayer (Baked layers: Clear Animation).
+
+
+### 3612_al_bake_layered_smart: FAIL
+
+bakeResults -smart on a layered object: keys at the base and layer key times.
+
+- query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto'], [0.0, 33.34, -15.1, -21.39, 0.0], [0.0, 33.31, -15.52, -21.39, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None}, ours {'BaseAnimation box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -21.39, 0.0], [0.0, 18.91, 0.0, -21.39, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None}
+- query out_ty: Maya (2.6639, 2.8012, 3.169, 3.7013, 4.332, 4.8917, 5.2425, 5.3635, 5.2337, 4.832, 4.1944, 3.4492, 2.6896, 2.0087, 1.5, 1.0934, 0.69, 0.34, 0.0933, -0), ours (2.6639, 2.8603, 3.3266, 3.8786, 4.332, 4.6472, 4.8866, 5.0183, 5.0107, 4.832, 4.3722, 3.6492, 2.8229, 2.0532, 1.5, 1.0934, 0.69, 0.34, 0.0933, 0)
+
+### 3613_al_bake_layered_sparse: PASS
+
+bakeResults -sparseAnimCurveBake on a layered object: not a direct curve, every sample keyed.
+
+
+### 3614_al_bake_layered_resolve: PASS
+
+bakeResults -destinationLayer BaseAnimation -resolveWithoutLayer layerA (merge layerA into BaseAnimation).
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3615_al_bake_layered_two_new_layer_smart: FAIL
+
+bakeResults -bakeOnOverrideLayer -smart with two additive layers.
+
+- query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None, 'layerB box.ty': [[12.0], [1.4163], ['auto'], ['auto'], [0.0], [0.0]], 'layerB box.tx': [[8.0], [0.3856], ['auto'], ['auto'], [0.0], [0.0]], 'BakeResults box.ty': [[1.0, 5.0, 10.0, 12.0, 15.0, 20.0], [2.7483, 4.4163, 5.8323, 5.0, 3.4163, 1.9163], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], [0.0, 33.34, -15.1, -25.79, -21.08, 0.0], [0.0, 33.31, -15.52, -25.79, -21.08, 0.0]], 'BakeResults box.tx': [[1.0, 8.0, 20.0], [1.3856, 2.0, 3.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 6.01, 0.0], [0.0, 6.01, 0.0]]}, ours {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.ty': [[5.0, 15.0], [1.332, -0.5], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'layerA box.tx': None, 'layerB box.ty': [[12.0], [1.4163], ['auto'], ['auto'], [0.0], [0.0]], 'layerB box.tx': [[8.0], [0.3856], ['auto'], ['auto'], [0.0], [0.0]], 'BakeResults box.ty': [[1.0, 5.0, 10.0, 12.0, 15.0, 20.0], [2.7483, 4.4163, 5.8323, 5.0, 3.4163, 1.9163], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -25.79, -21.08, 0.0], [0.0, 18.91, 0.0, -25.79, -21.08, 0.0]], 'BakeResults box.tx': [[1.0, 8.0, 20.0], [1.3856, 2.0, 3.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 6.01, 0.0], [0.0, 6.01, 0.0]]}
+- query out_ty: Maya (2.7483, 2.8855, 3.2533, 3.7856, 4.4163, 5.0273, 5.5174, 5.8436, 5.9629, 5.8323, 5.4675, 5, 4.4603, 3.8908, 3.4163, 3.0136, 2.6108, 2.2593, 2.0106, 1.9163), ours (2.7483, 2.9446, 3.4109, 3.9629, 4.4163, 4.7829, 5.1614, 5.4983, 5.7398, 5.8323, 5.5369, 5, 4.4603, 3.8908, 3.4163, 3.0136, 2.6108, 2.2593, 2.0106, 1.9163)
+
+- note: not compared (scenario header): selection
+
+### 3620_al_merge_base_layer: PASS
+
+Merge Layers (default options) with BaseAnimation and layerA selected: BaseAnimation gets the result on every frame, layerA goes.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3621_al_merge_two_layers: PASS
+
+Merge Layers with layerA and layerB selected: a new additive Merged_Layer over their key range.
+
+
+### 3622_al_merge_none_selected: PASS
+
+Merge Layers with no layer selected: every layer but BaseAnimation merges.
+
+
+### 3623_al_merge_keep_layers: PASS
+
+Merge Layers with Delete Baked Layers off: the merged layers stay, muted.
+
+
+### 3624_al_merge_sample_by2: PASS
+
+Merge Layers with Sample by 2: keys every other frame from the range start.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3625_al_merge_result_override: PASS
+
+Merge Layers with Result Layer Mode Override: Merged_Layer holds the full result.
+
+
+### 3626_al_merge_smart_base: FAIL
+
+Merge Layers with Smart Bake, BaseAnimation and layerA: keys at the base and layer key times.
+
+- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto'], [0.0, 33.34, -15.1, -21.39, 0.0], [0.0, 33.31, -15.52, -21.39, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 18.91, 0.0, -21.39, 0.0], [0.0, 18.91, 0.0, -21.39, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}
+- query out_ty: Maya (1.332, 1.4692, 1.837, 2.3693, 3, 3.611, 4.1011, 4.4273, 4.5466, 4.416, 4.0496, 3.5535, 2.999, 2.4574, 2, 1.5934, 1.19, 0.84, 0.5933, 0.5), ours (1.332, 1.5283, 1.9946, 2.5466, 3, 3.3666, 3.7451, 4.082, 4.3235, 4.416, 4.2274, 3.7535, 3.1324, 2.5019, 2, 1.5934, 1.19, 0.84, 0.5933, 0.5)
+- box.translateY in-between values differ on 11 frames (worst frame 7: Maya 4.1011, ours 3.7451)
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3627_al_merge_smart_two_layers: FAIL
+
+Merge Layers with Smart Bake, layerA and layerB: each attribute keyed at its own curves' key times and the range ends.
+
+- query out_keys: Maya {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'Merged_Layer box.ty': [[5.0, 12.0, 15.0], [2.7483, 1.312, 0.9163], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, -10.38, 0.0], [0.0, -10.38, 0.0]], 'Merged_Layer box.tx': [[5.0, 8.0, 15.0], [0.3856, 0.3856, 0.3856], ['auto', 'auto', 'auto'], ['auto', 'fixed', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]}, ours {'BaseAnimation box.ty': [[1.0, 10.0, 20.0], [0.0, 4.0, 1.0], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], 'BaseAnimation box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]], 'Merged_Layer box.ty': [[5.0, 12.0, 15.0], [2.7483, 1.312, 0.9163], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, -10.38, 0.0], [0.0, -10.38, 0.0]], 'Merged_Layer box.tx': [[5.0, 8.0, 15.0], [0.3856, 0.3856, 0.3856], ['auto', 'auto', 'auto'], ['auto', 'auto', 'auto'], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]}
+
+### 3628_al_merge_override_layer_base: FAIL
+
+Merge Layers of an Override layer into BaseAnimation.
+
+- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [3.0, 3.0, 3.0, 3.0, 3.0, 2.972, 2.896, 2.784, 2.648, 2.5, 2.352, 2.216, 2.104, 2.028, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], 'direct box.tx': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [3.0, 3.0, 3.0, 3.0, 3.0, 2.972, 2.896, 2.784, 2.648, 2.5, 2.352, 2.216, 2.104, 2.028, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, -2.98, -5.37, -7.07, -8.08, -8.42, -8.08, -7.07, -5.37, -2.98, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], 'direct box.tx': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0], [1.0, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3.0], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 1.77, 3.37, 4.77, 5.96, 6.95, 7.74, 8.33, 8.72, 8.92, 8.92, 8.72, 8.33, 7.74, 6.95, 5.96, 4.77, 3.37, 1.77, 0.0], [0.0, 1.77, 3.37, 4.77, 5.96, 6.95, 7.74, 8.33, 8.72, 8.92, 8.92, 8.72, 8.33, 7.74, 6.95, 5.96, 4.77, 3.37, 1.77, 0.0]]}
+- query out_tx: Maya (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), ours (1, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3)
+- box.translateX key values: Maya (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), ours (1, 1.016, 1.0618, 1.1338, 1.2286, 1.3426, 1.4724, 1.6144, 1.7651, 1.9211, 2.0789, 2.2349, 2.3856, 2.5276, 2.6574, 2.7714, 2.8662, 2.9382, 2.984, 3)
+- box.translateX in-between values differ on 19 frames (worst frame 20: Maya 1, ours 3)
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3629_al_merge_base_only_selected: PASS
+
+Merge Layers with only BaseAnimation selected: it merges with the layer above it.
+
+
+### 3630_al_merge_smart_fidelity: FAIL
+
+Merge Layers with Smart Bake + Increase Fidelity 2 %.
+
+- query out_keys: Maya {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 5.0, 10.0, 15.0, 18.0, 20.0], [1.332, 3.0, 4.416, 2.0, 0.812, 0.5], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], ['auto', 'fixed', 'fixed', 'auto', 'auto', 'auto'], [0.0, 33.34, -15.1, -24.25, -16.7, 0.0], [0.0, 33.31, -15.52, -24.25, -16.7, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}, ours {'BaseAnimation box.ty': None, 'BaseAnimation box.tx': None, 'direct box.ty': [[1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 15.0, 18.0, 20.0], [1.332, 1.4691, 1.8368, 2.369, 3.0, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2.0, 0.812, 0.5], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], ['auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'], [0.0, 14.17, 24.22, 30.18, 31.87, 28.91, 22.26, 12.56, 0.0, -13.74, -22.59, -26.98, -27.83, -24.04, -16.7, 0.0], [0.0, 14.17, 24.22, 30.18, 31.87, 28.91, 22.26, 12.56, 0.0, -13.74, -22.59, -26.98, -27.83, -24.04, -16.7, 0.0]], 'direct box.tx': [[1.0, 20.0], [1.0, 3.0], ['auto', 'auto'], ['auto', 'auto'], [0.0, 0.0], [0.0, 0.0]]}
+- query out_ty: Maya (1.332, 1.4692, 1.837, 2.3693, 3, 3.611, 4.1011, 4.4273, 4.5466, 4.416, 4.059, 3.5818, 3.0414, 2.4951, 2, 1.5584, 1.1532, 0.812, 0.581, 0.5), ours (1.332, 1.4691, 1.8368, 2.369, 3, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2.5008, 2, 1.5604, 1.1542, 0.812, 0.581, 0.5)
+- box.translateY key times: Maya (1, 5, 10, 15, 18, 20), ours (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 18, 20)
+- box.translateY key values: Maya (1.332, 3, 4.416, 2, 0.812, 0.5), ours (1.332, 1.4691, 1.8368, 2.369, 3, 3.6126, 4.1044, 4.4315, 4.5499, 4.416, 4.0609, 3.5837, 3.0425, 2, 0.812, 0.5)
+- box.translateY in-between values differ on 9 frames (worst frame 14: Maya 2.4951, ours 2.5008)
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
+### 3631_al_merge_oversampling2: PASS
+
+Merge Layers with Oversampling Rate 2: half-frame keys.
+
+
+- note: box.translateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.translateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.visibility tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.rotateZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleX tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleY tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+- note: box.scaleZ tangents: Maya auto/auto, ours auto_clamped/auto_clamped
+
 ### 36_append_polygon: PASS
 
 Mesh Tools > Append to Polygon: polyAppend a face between two border edges of two combined planes.
+
+
+### 3700_uifix_bridge_cmd_default: PASS
+
+polyBridgeEdge with no flags (the command's own defaults: 1 division) between two planes' facing border edges;
+the menu's plain click (Edit Mesh > Bridge, BridgeEdge) uses the option window's 0 divisions instead.
+
+
+- note: ls -sl: Maya ['polySurface1', 'polySurface1.e[3:4]'], ours ['polySurface1']
+
+### 3701_uifix_nurbs_plane_degrees: PASS
+
+Create > NURBS Primitives > Plane / Square with the option windows' degrees 2, 5 and 7 (nurbsPlane -d, nurbsSquare
+-d): CV positions (the nurbs dump) of evenly parameterised degree 2 / 5 / 7 grids and curves.
 
 
 ### 37_split_polysplit: PASS
@@ -16191,18 +17586,9 @@ Mesh > Transfer Shading Sets (default options) from a red-shaded cube to a spher
 
 Mesh > Smooth Proxy > Subdiv Proxy (default options) on a cube: proxy group and smoothed mesh.
 
-- query out_sel: Maya ('boxShape'), ours ('box')
-- transforms missing in ours: box1, boxSmoothProxyGroup
-- box parent: Maya 'boxSmoothProxyGroup', ours None
-- mesh box1Shape missing in ours
-- boxShape vertices: Maya 8, ours 26
-- boxShape edges: Maya 12, ours 48
-- boxShape faces: Maya 6, ours 24
-- boxShape bounding box: Maya (-0.5, -0.5, -0.5, 0.5, 0.5, 0.5), ours (-0.4198, -0.4198, -0.4198, 0.4198, 0.4198, 0.4198)
-- boxShape history: Maya polyCube1, ours polySmoothFace1, polyCube1
-- selection: Maya ['box', 'box1'], ours ['box']
+- query out_sel: Maya ('boxShape'), ours ('box', 'box1')
 
-- note: mel:SmoothProxy is not in the kit's cmds shim: run through the harness stand-in the kit's Mesh > Smooth Proxy > Subdiv Proxy menu operator (runtime command SmoothProxy)
+- note: ls -sl: Maya ['boxShape', 'box1.f[0:23]'], ours ['box', 'box1']
 - note: known limit: design decision pending with the user: the kit's Subdiv Proxy is one object (the cage mesh + a Subsurf modifier, operators/global_keys4.py proxy_action), Maya makes a second smoothed mesh box1 (polySmoothProxy) and groups both under boxSmoothProxyGroup; matching needs a two-object proxy redesign, not done here
 
 ### 834_em_detach_vertex: PASS
@@ -16242,13 +17628,10 @@ Edit Mesh > Average Vertices (10 iterations) on one raised vertex of a 4x4 plane
 Edit Mesh > Chamfer Vertices (width 0.25, delete face off) on a cube corner.
 
 
-### 83_scale_pivot: LIMIT
+### 83_scale_pivot: PASS
 
 scale -r 2 2 2 -p 1 0 0 on a cube, then scale -a 1 3 1.
 
-- pCube1 rotate_pivot_wsX: Maya 0, ours -1
-
-- note: known limit: one pivot per object (Maya keeps scale -p in the scale-pivot translate)
 
 ### 840_em_spin_edge_backward: PASS
 
@@ -16894,13 +18277,10 @@ Select > Convert Selection > To UVs (ConvertSelectionToUVs) from grid.f[5].
 
 - note: mel:ConvertSelectionToUVs is not in the kit's cmds shim: run through the harness stand-in the kit's Select > Convert Selection > To UVs menu operator (runtime command ConvertSelectionToUVs)
 
-### 93_mirror_scale_freeze: LIMIT
+### 93_mirror_scale_freeze: PASS
 
 Mirror by scale -1 X, then Freeze Transformations: normals and vertex order of the frozen mesh.
 
-- pCube1 rotate_pivot_wsX: Maya 2, ours -2
-
-- note: known limit: one pivot per object (Maya keeps scale -p in the scale-pivot translate)
 
 ### 940_se_convert_vertex_perimeter: PASS
 
@@ -17059,13 +18439,10 @@ Issues: #442
 Deform > Nonlinear > Wave (nonLinear -type wave, amplitude=0.2, wavelength=1) on a 4-unit cylinder: deformed points.
 
 
-### 961_de_point_on_curve: LIMIT
+### 961_de_point_on_curve: PASS
 
 Deform > Point On Curve (pointCurveConstraint, history on) on edit point 1 of a curve, locator moved.
 
-- locator1 rotate_pivot_wsX: Maya 0, ours 2
-
-- note: known limit: one pivot per object (the locator's -p position becomes the kit's pivot)
 
 ### 962_sk_insert_joint: PASS
 

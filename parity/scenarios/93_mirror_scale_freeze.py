@@ -1,5 +1,5 @@
 """Mirror by scale -1 X, then Freeze Transformations: normals and vertex order of the frozen mesh."""
-PARITY = {'limit': 'one pivot per object (Maya keeps scale -p in the scale-pivot translate)', "issues": [], "tol": {}, "skip": ["uvs"], "dump": ["normals"]}  # UVs: see 01_poly_cube (cmds.polyCube UV layout)
+PARITY = {"issues": [], "tol": {}, "skip": ["uvs"], "dump": ["normals"]}  # UVs: see 01_poly_cube (cmds.polyCube UV layout)
 
 import maya.cmds as cmds
 

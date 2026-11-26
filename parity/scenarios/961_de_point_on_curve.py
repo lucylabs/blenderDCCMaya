@@ -1,5 +1,5 @@
 """Deform > Point On Curve (pointCurveConstraint, history on) on edit point 1 of a curve, locator moved."""
-PARITY = {'limit': "one pivot per object (the locator's -p position becomes the kit's pivot)", 'tol': {}, 'skip': [], 'dump': ['nurbs'], 'menu': ['Deform/Point On Curve']}
+PARITY = {'tol': {}, 'skip': [], 'dump': ['nurbs'], 'menu': ['Deform/Point On Curve']}
 
 import maya.cmds as cmds
 

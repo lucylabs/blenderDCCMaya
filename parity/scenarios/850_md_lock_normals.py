@@ -1,9 +1,11 @@
 """Mesh Display > Lock Normals (polyNormalPerVertex -freezeNormal) then a vertex moved: normals stay."""
 PARITY = {'tol': {}, 'skip': [], 'dump': ['normals'], 'menu': ['Mesh Display/Lock Normals'],
-          'accepted': "Locked normals not compared, as in 65: Maya run from a script (mayapy and GUI Maya, golden_gui "
-                      "identical) locks a fresh polySphere's normals as flat face normals (every edge of a fresh "
-                      "primitive reads hard before it is drawn, 64's hardened result exactly); the kit builds the soft "
-                      "sphere GUI Maya shows and locks those. Points, the moved vertex and out_locked are compared",
+          'accepted': "Follows GUI Maya, not mayapy: the kit locks the soft sphere an artist sees in GUI Maya (smooth "
+                      "normals, like 65's decision 2026-11-24) and keeps those normals when a vertex moves. Run from a "
+                      "script (headless mayapy, and GUI Maya driven by the same script: golden_gui identical) Maya "
+                      "locks a fresh polySphere's normals as flat face normals, because every edge of a primitive that "
+                      "was never drawn reads hard (64's hardened result exactly). So the locked normals are not "
+                      "compared; points, the moved vertex and out_locked are",
           'accepted_skip': {'normals': ['ballShape']}}
 
 import maya.cmds as cmds

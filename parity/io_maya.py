@@ -11,11 +11,13 @@ import maya.mel as mel
 
 import common
 
-PLUGINS = {"fbx": "fbxmaya", "obj": "objExport", "abc": "AbcExport", "usd": "mayaUsdPlugin"}
-IMPORT_PLUGINS = {"fbx": "fbxmaya", "obj": "objExport", "abc": "AbcImport", "usd": "mayaUsdPlugin"}
+PLUGINS = {"fbx": "fbxmaya", "obj": "objExport", "abc": "AbcExport", "usd": "mayaUsdPlugin", "ma": None}
+IMPORT_PLUGINS = {"fbx": "fbxmaya", "obj": "objExport", "abc": "AbcImport", "usd": "mayaUsdPlugin", "ma": None}
 
 
 def _load(plug):
+    if plug is None:          # Maya ASCII: built in
+        return True
     try:
         cmds.loadPlugin(plug, quiet=True)
         return True
@@ -66,6 +68,9 @@ def export(fmt, path):
                        % (lo, hi, roots, path))
     elif fmt == "usd":
         cmds.file(path, force=True, exportAll=True, type="USD Export")
+    elif fmt == "ma":
+        # File > Save Scene As, Maya ASCII (the whole scene as Maya saves it); the scene keeps its name
+        cmds.file(path, force=True, exportAll=True, type="mayaAscii", preserveReferences=True)
     return None
 
 
@@ -83,3 +88,6 @@ def import_file(fmt, path):
         cmds.AbcImport(path, mode="import")
     elif fmt == "usd":
         cmds.file(path, i=True, type="USD Import")
+    elif fmt == "ma":
+        # File > Open Scene of the kit's .ma
+        cmds.file(path, open=True, force=True, type="mayaAscii", ignoreVersion=True)

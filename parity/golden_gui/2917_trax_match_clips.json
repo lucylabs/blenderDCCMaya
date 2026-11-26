@@ -1,0 +1,469 @@
+{
+ "transforms": {
+  "box": {
+   "path": "|box",
+   "parent": null,
+   "type": "transform",
+   "shape": "boxShape",
+   "shape_type": "mesh",
+   "translate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotate": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotateOrder": "xyz",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotate_pivot_ws": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "meshes": {
+  "boxShape": {
+   "transform": "box",
+   "vertices": 8,
+   "edges": 12,
+   "faces": 6,
+   "points": [
+    [
+     -0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "edge_vertices": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "uv_sets": [
+    "map1"
+   ],
+   "uv_set": "map1",
+   "uv_count": 14,
+   "uvs": [
+    [
+     0.33000001311302185,
+     0.0
+    ],
+    [
+     0.6633333563804626,
+     0.0
+    ],
+    [
+     0.33000001311302185,
+     0.25
+    ],
+    [
+     0.6633333563804626,
+     0.25
+    ],
+    [
+     0.33000001311302185,
+     0.5
+    ],
+    [
+     0.6633333563804626,
+     0.5
+    ],
+    [
+     0.33000001311302185,
+     0.75
+    ],
+    [
+     0.6633333563804626,
+     0.75
+    ],
+    [
+     0.33000001311302185,
+     1.0
+    ],
+    [
+     0.6633333563804626,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "face_uvs": [
+    [
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.33000001311302185,
+      0.5
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.5
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.33000001311302185,
+      0.75
+     ]
+    ],
+    [
+     [
+      0.33000001311302185,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      0.75
+     ],
+     [
+      0.6633333563804626,
+      1.0
+     ],
+     [
+      0.33000001311302185,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.6633333563804626,
+      0.0
+     ],
+     [
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.25
+     ],
+     [
+      0.6633333563804626,
+      0.25
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.0
+     ],
+     [
+      0.33000001311302185,
+      0.25
+     ],
+     [
+      0.0,
+      0.25
+     ]
+    ]
+   ]
+  }
+ },
+ "history": {
+  "boxShape": [
+   [
+    "polyCube1",
+    "polyCube"
+   ]
+  ]
+ },
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "clip1",
+  "clip2"
+ ],
+ "selection_objects": [
+  "clip1",
+  "clip2"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2917_trax_match_clips",
+ "description": "Trax Editor > Modify > Match Clips (performMatchClip 0): the box set as clip ghost root, clip1 and clip2 picked.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Trax Editor/Modify/Match Clips"
+  ],
+  "unverified": "hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T18:15:16",
+ "outputs": {
+  "out_clips": [
+   "clip1",
+   "clip1Source",
+   "clip2"
+  ],
+  "out_err": true,
+  "out_sched": [
+   "clip1,0,1.000000,1.000000,24.000000,1.000000,0.000000,0.000000,0.000000\n",
+   "clip2,1,30.000000,1.000000,24.000000,1.000000,0.000000,0.000000,0.000000\n"
+  ],
+  "out_sel": [
+   "clip1",
+   "clip2"
+  ],
+  "out_x": [
+   0.0,
+   2.053,
+   6.0,
+   8.6522,
+   10.0,
+   0.0,
+   2.7612,
+   9.0238,
+   10.0
+  ],
+  "out_y": [
+   0.0,
+   0.6061,
+   2.3371,
+   4.1567,
+   5.0,
+   0.0,
+   0.8433,
+   4.3939,
+   5.0
+  ]
+ },
+ "gui_dialogs": [
+  {
+   "class": "QMessageBox",
+   "title": "Warning",
+   "texts": [
+    "To enable clip ghost manipulation, 8 channels need to be added to the \"char1\"\n character set, including: \n\n    box.translateZ\n    box.rotateX\n    box.rotateY\n    box.rotateZ\n    box.translateZ\n    box"
+   ],
+   "buttons": [
+    "Continue",
+    "Cancel"
+   ],
+   "answer": "pressed default 'Continue'"
+  },
+  {
+   "class": "QMessageBox",
+   "title": "Convert Clips to Absolute",
+   "texts": [
+    "All clips must be in absolute mode for clip ghosting and matching to work correctly.\nDo you wish to convert clips to absolute?\nSelecting \"No\" will not set the offset object."
+   ],
+   "buttons": [
+    "Yes",
+    "No"
+   ],
+   "answer": "pressed default 'Yes'"
+  }
+ ],
+ "recorded_via": "parity/ui/gui_drive_record.py (real menus / dialogs)",
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

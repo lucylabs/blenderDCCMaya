@@ -1,0 +1,1097 @@
+# UI parity: windows, option boxes and tools (GUI Maya 2027.3 vs the kit)
+
+Second comparison layer for the menu items the scripted harness can't check (they open a window, an option box or a tool). GUI Maya on :0 (scratch MAYA_APP_DIR: factory option values) opens each item through its menu command (`menuItem -q -command`, option boxes included) and records every new window / workspace control structurally (visible Qt widgets in layout order; maya.cmds control tree; menu bar) with a screenshot; the current tool context and its Tool Settings for tools. The kit side (headless Blender, Maya mode) records what the same item's option box / action opens: its option window spec (title, command button, fields, defaults, choices, greyed 'Not in Blender' lines), the operator whose settings it shows, or the tool. Runner: `parity/ui/` (README in run order below).
+
+## Summary
+
+Targets: 1011 (609 option boxes, 402 window / editor / tool items).
+
+| Option boxes | count |
+|---|---|
+| match | 302 |
+| kit: unmapped | 128 |
+| tool (kit operator): name differs | 46 |
+| kit: settings in Adjust Last Operation | 43 |
+| kit: generic window | 25 |
+| tool (kit operator): same name | 23 |
+| kit: operator dialog | 16 |
+| differs | 13 |
+| tool: same name | 9 |
+| kit: mapped | 3 |
+| tool: name differs | 1 |
+
+Option windows compared field by field: 315; Maya fields 2110, found in the kit's window 1134 (54%), same default 1082.
+
+| Difference kind (option windows) | occurrences |
+|---|---|
+| choices | 9 |
+| kit-only field | 8 |
+| field order differs | 2 |
+| command button | 1 |
+
+| Window / editor / tool items | count |
+|---|---|
+| kit: unmapped | 200 |
+| kit: mapped | 114 |
+| tool (kit operator): name differs | 46 |
+| maya: modal / hang | 13 |
+| maya: not in menus | 11 |
+| tool (kit operator): same name | 8 |
+| maya: no command | 5 |
+| tool: same name | 4 |
+| tool: name differs | 1 |
+
+## Option windows that differ
+
+### Curves/Cut: Cut Curve Options (2/8 fields)
+- choices of 'Keep:': Maya ['Longest segments', 'All curve segments', 'Segments with curve points'], kit ['Longest segments', 'All curve segments']
+
+### Deform/Blend Shape/Add: Add Blend Shape Target Options (3/10 fields)
+- command button: Maya 'Use Selected', kit 'Apply and Close'
+
+### Display/Grid: Grid Options (7/9 fields)
+- kit-only field: 'Grid lines & numbers:'
+- kit-only field: 'Display:'
+- kit-only field: 'Subdivision lines'
+- field order differs
+
+### Edit/Keys/Copy Keys: Copy Keys Options (8/9 fields)
+- choices of 'Method:': Maya ['Keys', 'Segments', 'Range'], kit ['Keys', 'Segments']
+
+### Edit/Keys/Cut Keys: Cut Keys Options (10/11 fields)
+- choices of 'Method:': Maya ['Keys', 'Segments', 'Range'], kit ['Keys', 'Segments']
+
+### Key/Copy Keys: Copy Keys Options (8/9 fields)
+- choices of 'Method:': Maya ['Keys', 'Segments', 'Range'], kit ['Keys', 'Segments']
+
+### Key/Cut Keys: Cut Keys Options (10/11 fields)
+- choices of 'Method:': Maya ['Keys', 'Segments', 'Range'], kit ['Keys', 'Segments']
+
+### Mesh Display/Apply Color: Apply Color Options (2/3 fields)
+- kit-only field: 'Color value:'
+
+### Modify/Snap Align Objects/Align Objects: Align Objects Options (3/4 fields)
+- kit-only field: 'Align Mode:'
+
+### Skeleton/Orient Joint: Orient Joint Options (7/9 fields)
+- choices of 'Secondary Axis:': Maya ['X', 'Y', 'Z', 'None'], kit ['X', 'Y', 'Z']
+- field order differs
+
+### Skin/Bind Skin: Bind Skin Options (9/14 fields)
+- choices of 'Bind to:': Maya ['Joint hierarchy', 'Selected joints', 'Object hierarchy'], kit ['Joint hierarchy', 'Selected joints']
+- choices of 'Bind method:': Maya ['Closest distance', 'Closest in hierarchy', 'Heat Map', 'Geodesic Voxel'], kit ['Closest distance', 'Closest in hierarchy', 'Heat Map']
+
+### Surfaces/Extrude: Extrude Options (3/8 fields)
+- kit-only field: 'Extrude length:'
+- kit-only field: 'Direction:'
+- kit-only field: 'Direction vector:'
+
+### Surfaces/Loft: Loft Options (6/7 fields)
+- choices of 'Output geometry:': Maya ['NURBS', 'Polygons', 'Bezier'], kit ['NURBS', 'Polygons']
+
+## Option windows that match
+
+- Cache/Geometry Cache/Append to Cache: Append to Geometry Cache Options (5 fields)
+- Cache/Geometry Cache/Delete Cache: Delete Geometry Cache Options (1 fields)
+- Cache/Geometry Cache/Delete Cache Frame: Delete Geometry Cache Frames Options (6 fields)
+- Cache/Geometry Cache/Merge Caches: Merge Geometry Cache Options (12 fields)
+- Cache/Geometry Cache/Replace Cache: Replace Geometry Cache Options (12 fields)
+- Cache/Geometry Cache/Replace Cache Frame: Replace Geometry Cache Frames Options (12 fields)
+- Constrain/Aim: Aim Constraint Options (14 fields)
+- Constrain/Closest Point: Closest Point On  Options (2 fields)
+- Constrain/Geometry: Geometry Constraint Options (1 fields)
+- Constrain/Modify Constrained Axis...: Modify Constrained Axis Options (4 fields)
+- Constrain/Motion Paths/Attach to Motion Path: Attach to Motion Path Options (15 fields)
+- Constrain/Motion Paths/Flow Path Object: Flow Path Object Options (8 fields)
+- Constrain/Normal: Normal Constraint Options (6 fields)
+- Constrain/Orient: Orient Constraint Options (9 fields)
+- Constrain/Parent: Parent Constraint Options (13 fields)
+- Constrain/Point: Point Constraint Options (9 fields)
+- Constrain/Point On Poly: Point On Poly Constraint Options (9 fields)
+- Constrain/Pole Vector: Pole Vector Constraint Options (1 fields)
+- Constrain/Proximity Pin: Proximity Pin Options (8 fields)
+- Constrain/Remove Target: Remove Target Options (12 fields)
+- Constrain/Scale: Scale Constraint Options (9 fields)
+- Constrain/Tangent: Tangent Constraint Options (6 fields)
+- Constrain/UV Pin: UV Pin Options (7 fields)
+- Control/Create Character Set: Create Character Set Options (10 fields)
+- Control/Create Subcharacter Set: Create Subcharacter Set Options (7 fields)
+- Create/Asset/Create Asset: Create Advanced Asset Options (8 fields)
+- Create/Asset/Create Asset with Transform: Create Asset with Transform Options (9 fields)
+- Create/Cameras/Camera: Create Camera Options (20 fields)
+- Create/Cameras/Camera and Aim: Create Camera and Aim Options (20 fields)
+- Create/Cameras/Camera, Aim and Up: Create Camera, Aim, and Up Options (20 fields)
+- Create/Construction Plane: Construction Plane Options (2 fields)
+- Create/Lights/Ambient Light: Create Ambient Light Options (4 fields)
+- Create/Lights/Area Light: Create Area Light Options (4 fields)
+- Create/Lights/Directional Light: Create Directional Light Options (3 fields)
+- Create/Lights/Point Light: Create Point Light Options (3 fields)
+- Create/Lights/Spot Light: Create Spot Light Options (7 fields)
+- Create/Lights/Volume Light: Create Volume Light Options (2 fields)
+- Create/NURBS Primitives/Circle: NURBS Circle Options (9 fields)
+- Create/NURBS Primitives/Cone: NURBS Cone Options (14 fields)
+- Create/NURBS Primitives/Cube: NURBS Cube Options (10 fields)
+- Create/NURBS Primitives/Cylinder: NURBS Cylinder Options (14 fields)
+- Create/NURBS Primitives/Plane: NURBS Plane Options (9 fields)
+- Create/NURBS Primitives/Sphere: NURBS Sphere Options (11 fields)
+- Create/NURBS Primitives/Square: NURBS Square Options (7 fields)
+- Create/NURBS Primitives/Torus: NURBS Torus Options (13 fields)
+- Create/Polygon Primitives/Cone: Polygon Cone Options (10 fields)
+- Create/Polygon Primitives/Cube: Polygon Cube Options (11 fields)
+- Create/Polygon Primitives/Cylinder: Polygon Cylinder Options (10 fields)
+- Create/Polygon Primitives/Gear: Polygon Gear Options (11 fields)
+- Create/Polygon Primitives/Helix: Polygon Helix Options (13 fields)
+- Create/Polygon Primitives/Pipe: Polygon Pipe Options (9 fields)
+- Create/Polygon Primitives/Plane: Polygon Plane Options (7 fields)
+- Create/Polygon Primitives/Platonic Solid: Polygon Platonic Options (5 fields)
+- Create/Polygon Primitives/Polygon Disc: Polygon Disc Options (4 fields)
+- Create/Polygon Primitives/Prism: Polygon Prism Options (9 fields)
+- Create/Polygon Primitives/Pyramid: Polygon Pyramid Options (8 fields)
+- Create/Polygon Primitives/Soccer Ball: Polygon Soccer Ball Options (7 fields)
+- Create/Polygon Primitives/Sphere: Polygon Sphere Options (6 fields)
+- Create/Polygon Primitives/Spherical Harmonics: Polygon Super Shape Options (13 fields)
+- Create/Polygon Primitives/Super Ellipse: Polygon Super Shape Options (8 fields)
+- Create/Polygon Primitives/Torus: Polygon Torus Options (7 fields)
+- Create/Polygon Primitives/Ultra Shape: Polygon Super Shape Options (22 fields)
+- Create/Sets/Partition: Partition Options (1 fields)
+- Curves/Attach: Attach Curves Options (6 fields)
+- Curves/Bend: Bend Curves Options (2 fields)
+- Curves/Curl: Curl Curves Options (2 fields)
+- Curves/Detach: Detach Curves Options (1 fields)
+- Curves/Extend/Extend Curve: Extend Curve Options (7 fields)
+- Curves/Extend/Extend Curve On Surface: Extend Curve on Surface Options (7 fields)
+- Curves/Fillet: Fillet Curve Options (9 fields)
+- Curves/Insert Knot: Insert Knot Options (4 fields)
+- Curves/Offset/Offset Curve: Offset Curve Options (9 fields)
+- Curves/Offset/Offset Curve On Surface: Offset Curve On Surface Options (7 fields)
+- Curves/Project Tangent: Project Tangent Options (6 fields)
+- Curves/Rebuild: Rebuild Curve Options (9 fields)
+- Curves/Reverse Direction: Reverse Curve Options (1 fields)
+- Curves/Scale Curvature: Scale Curvature Options (2 fields)
+- Curves/Smooth: Smooth Curves Options (1 fields)
+- Curves/Straighten: Straighten Curves Options (2 fields)
+- Deform/Blend Shape: Blend Shape Options (6 fields)
+- Deform/Cluster: Cluster Options (2 fields)
+- Deform/Delta Mush: Delta Mush Options (7 fields)
+- Deform/Jiggle/Jiggle Deformer: Jiggle Deformer Options (5 fields)
+- Deform/Jiggle/Jiggle Disk Cache: Disk Cache Options (4 fields)
+- Deform/Lattice: Lattice Options (11 fields)
+- Deform/Morph: Morph Options (4 fields)
+- Deform/Nonlinear/Bend: Bend Options (3 fields)
+- Deform/Nonlinear/Flare: Flare Options (7 fields)
+- Deform/Nonlinear/Sine: Sine Options (6 fields)
+- Deform/Nonlinear/Squash: Squash Options (7 fields)
+- Deform/Nonlinear/Twist: Twist Options (4 fields)
+- Deform/Nonlinear/Wave: Wave Options (6 fields)
+- Deform/Point On Curve: Point On Curve Options (2 fields)
+- Deform/Pose Space Deformation/Create Pose Interpolator: Create Pose Interpolator Options (2 fields)
+- Deform/Proximity Wrap: Proximity Wrap Options (5 fields)
+- Deform/Sculpt: Sculpt Options (8 fields)
+- Deform/ShrinkWrap: ShrinkWrap Options (12 fields)
+- Deform/Soft Modification Tool: Soft Modification Options (9 fields)
+- Deform/Solidify: Solidify Options (4 fields)
+- Deform/Tension: Tension Options (10 fields)
+- Deform/Texture: Texture Options (8 fields)
+- Deform/Wire/Add: Add Wire Options (3 fields)
+- Deform/Wire/Parent Base Wire: Parent Base Wire Options (3 fields)
+- Deform/Wire/Remove: Remove Wire Options (3 fields)
+- Deform/Wire/Reset: Reset Wire Options (3 fields)
+- Deform/Wire/Wire Dropoff Locator: Wire Dropoff Locator Options (4 fields)
+- Deform/Wrap: Wrap Options (7 fields)
+- Display/NURBS/Custom Smoothness: NURBS Smoothness (Custom) Options (9 fields)
+- Display/NURBS/Fine: NURBS Smoothness (Fine) Options (1 fields)
+- Display/NURBS/Hull: NURBS Smoothness (Hull) Options (3 fields)
+- Display/NURBS/Medium: NURBS Smoothness (Medium) Options (1 fields)
+- Display/NURBS/Rough: NURBS Smoothness (Rough) Options (1 fields)
+- Display/Toggle Show/Hide: Toggle Visibility Options (1 fields)
+- Edit Mesh/Add Divisions: Add Divisions to Edge Options (3 fields)
+- Edit Mesh/Assign Invisible Faces: Assign Invisible Faces Options (1 fields)
+- Edit Mesh/Average Vertices: Average Vertices Options (1 fields)
+- Edit Mesh/Bevel: Bevel Options (14 fields)
+- Edit Mesh/Bridge: Bridge Options (8 fields)
+- Edit Mesh/Chamfer Vertices: Chamfer Vertex Options (2 fields)
+- Edit Mesh/Circularize: Polygon Circularize Options (9 fields)
+- Edit Mesh/Connect: Connect Components Options (2 fields)
+- Edit Mesh/Duplicate: Duplicate Face Options (2 fields)
+- Edit Mesh/Edit Edge Flow: Edit Edge Flow Options (1 fields)
+- Edit Mesh/Extract: Extract Options (2 fields)
+- Edit Mesh/Extrude: Extrude Face Options (7 fields)
+- Edit Mesh/Merge: Merge Vertices Options (2 fields)
+- Edit Mesh/Project Curve on Mesh: Project Curve on Mesh Options (5 fields)
+- Edit Mesh/Smart Bevel: Smart Bevel Options (12 fields)
+- Edit Mesh/Wedge: Wedge Face Options (2 fields)
+- Edit/Delete by Type/Non-Deformer History: Delete Non Deformer History Options (1 fields)
+- Edit/Delete by Type/Non-particle Expressions: Delete Expressions Options (4 fields)
+- Edit/Duplicate Special: Duplicate Special Options (11 fields)
+- Edit/Group: Group Options (3 fields)
+- Edit/Keys/Bake Simulation: Bake Simulation Options (22 fields)
+- Edit/Keys/Delete Keys: Delete Keys Options (12 fields)
+- Edit/Keys/Paste Keys: Paste Keys Options (10 fields)
+- Edit/Keys/Scale Keys: Scale Keys Options (14 fields)
+- Edit/Keys/Snap Keys: Snap Keys Options (12 fields)
+- Edit/Parent: Parent Options (2 fields)
+- Edit/Ungroup: Ungroup Options (2 fields)
+- Edit/Unparent: Unparent Options (2 fields)
+- Effects/Fireworks: Create Fireworks Effect Options (16 fields)
+- Effects/Flow/Delete Selected Flow: Delete Surface Flow Effect Options (2 fields)
+- Effects/Shatter: Create Shatter Effect Options (10 fields)
+- Fields/Solvers/Air: Air Options (21 fields)
+- Fields/Solvers/Create Active Rigid Body: Rigid Options (21 fields)
+- Fields/Solvers/Create Barrier Constraint: Constraint Options (10 fields)
+- Fields/Solvers/Create Hinge Constraint: Constraint Options (10 fields)
+- Fields/Solvers/Create Nail Constraint: Constraint Options (10 fields)
+- Fields/Solvers/Create Passive Rigid Body: Rigid Options (21 fields)
+- Fields/Solvers/Create Pin Constraint: Constraint Options (10 fields)
+- Fields/Solvers/Create Spring Constraint: Constraint Options (10 fields)
+- Fields/Solvers/Drag: Drag Options (16 fields)
+- Fields/Solvers/Gravity: Gravity Options (15 fields)
+- Fields/Solvers/Initial State/Resolve Interpenetration: Resolve Interpenetration Options (5 fields)
+- Fields/Solvers/Initial State/Set Initial State: Set Initial State Options (7 fields)
+- Fields/Solvers/Newton: Newton Options (13 fields)
+- Fields/Solvers/Radial: Radial Options (13 fields)
+- Fields/Solvers/Turbulence: Turbulence Options (18 fields)
+- Fields/Solvers/Uniform: Uniform Options (15 fields)
+- Fields/Solvers/Vortex: Vortex Options (15 fields)
+- File/New Scene: New Scene Options (11 fields)
+- File/Save Scene: Save Scene Options (6 fields)
+- Fluids/Add Dynamic Locator/Dynamic Boat: Create Dynamic Boat Locator (1 fields)
+- Fluids/Add Dynamic Locator/Dynamic Simple: Add Dynamic Simple Locator (1 fields)
+- Fluids/Add Dynamic Locator/Dynamic Surface: Create Dynamic Surface Locator (1 fields)
+- Fluids/Add/Edit Contents/Gradients: Fluid Gradients Options (8 fields)
+- Fluids/Add/Edit Contents/With Curve: Set Fluid Contents With Curve Options (16 fields)
+- Fluids/Create Boat/Float Selected Object(s): Float Selected Objects (1 fields)
+- Fluids/Create Boat/Make Boat: Make Boats (1 fields)
+- Fluids/Create Boat/Make Motor Boat: Make Motor Boats (1 fields)
+- Fluids/Create Wake: Create Wake (3 fields)
+- Fluids/Edit Fluid Resolution: Edit Fluid Resolution Options (4 fields)
+- Fluids/Extend Fluid: Extend Fluid Options (7 fields)
+- Fluids/Make Collide: Make Collide Options (1 fields)
+- Fluids/Ocean: Create Ocean (3 fields)
+- Fluids/Pond: Create Pond (1 fields)
+- Generate/Brush Animation/Bake Spring Animation: Bake Brush Spring Animations (2 fields)
+- Generate/Brush Animation/Loop Brush Animation: Brush Animation Looping Options (3 fields)
+- Generate/Brush Animation/Make Brush Spring: Make Brush Spring Options (4 fields)
+- Generate/Curve Utilities/Make Pressure Curve: Make Pressure Curve Options (2 fields)
+- Key/Bake Simulation: Bake Simulation Options (22 fields)
+- Key/Create Character Set: Create Character Set Options (10 fields)
+- Key/Create Subcharacter Set: Create Subcharacter Set Options (7 fields)
+- Key/Delete Keys: Delete Keys Options (12 fields)
+- Key/Paste Keys: Paste Keys Options (10 fields)
+- Key/Scale Keys: Scale Keys Options (14 fields)
+- Key/Set Breakdown Key: Set Breakdown Options (6 fields)
+- Key/Set Key: Set Key Options (9 fields)
+- Key/Snap Keys: Snap Keys Options (12 fields)
+- Mesh Display/Average: Average Normals Options (4 fields)
+- Mesh Display/Prelight (Maya): Prelight Options (17 fields)
+- Mesh Display/Reverse: Reverse Normals Options (2 fields)
+- Mesh Display/Set Vertex Normal: Set Vertex Normal Options (3 fields)
+- Mesh Display/Set to Face: Set To Face Normal Options (1 fields)
+- Mesh Tools/Offset Edge Loop: Offset Edge Loop Options (7 fields)
+- Mesh/Booleans/Cut Out: Cut Out Operation Options (7 fields)
+- Mesh/Booleans/Difference (A - B): Difference (A - B) Operation Options (7 fields)
+- Mesh/Booleans/Difference (B - A): Difference (B - A) Operation Options (7 fields)
+- Mesh/Booleans/Hole Punch: Hole Punch Operation Options (7 fields)
+- Mesh/Booleans/Intersection: Intersection Operation Options (7 fields)
+- Mesh/Booleans/Slice: Slice Operation Options (7 fields)
+- Mesh/Booleans/Split Edges: Split Edges Operation Options (7 fields)
+- Mesh/Booleans/Union: Union Operation Options (7 fields)
+- Mesh/Cleanup...: Cleanup Options (18 fields)
+- Mesh/Combine: Combine Options (3 fields)
+- Mesh/Mirror: Mirror Options (13 fields)
+- Mesh/Quadrangulate: Quadrangulate Face Options (5 fields)
+- Mesh/Reduce: Reduce Options (20 fields)
+- Mesh/Smooth: Smooth Options (21 fields)
+- Mesh/Unsmooth: Unsmooth Options (2 fields)
+- Modify/Asset/Add to Asset: Add to Asset Options (4 fields)
+- Modify/Asset/Advanced Assets/Node Publishing/Publish Child Anchor: Publish Node Options (1 fields)
+- Modify/Asset/Advanced Assets/Node Publishing/Publish Parent Anchor: Publish Node Options (1 fields)
+- Modify/Asset/Advanced Assets/Node Publishing/Publish as Selection Transform: Publish Selection Transform Options (1 fields)
+- Modify/Asset/Publish Connections: Publish Connections Options (1 fields)
+- Modify/Asset/Remove from Asset: Remove from Asset Options (2 fields)
+- Modify/Convert/Geometry to Bounding Box: Convert Geometry to Bounding Box Options (10 fields)
+- Modify/Freeze Transformations: Freeze Transformations Options (6 fields)
+- Modify/Match Transformations/Match All Transforms: Match All Transforms Options (4 fields)
+- Modify/Match Transformations/Match Pivots: Match Pivots Options (3 fields)
+- Modify/Match Transformations/Match Rotation: Match Rotation Options (4 fields)
+- Modify/Match Transformations/Match Scaling: Match Scaling Options (5 fields)
+- Modify/Match Transformations/Match Translation: Match Translation Options (4 fields)
+- Modify/Reset Transformations: Reset Transformations Options (3 fields)
+- Render/Set NURBS Tessellation: Set NURBS Tessellation Options (10 fields)
+- Skeleton/Assume Preferred Angle: Assume Preferred Angle Options (1 fields)
+- Skeleton/Connect Joint: Connect Joint Options (1 fields)
+- Skeleton/Mirror Joints: Mirror Joint Options (4 fields)
+- Skeleton/Set Preferred Angle: Set Preferred Angle Options (1 fields)
+- Skin/Copy Skin Weights: Copy Skin Weights Options (5 fields)
+- Skin/Copy Vertex Weights: Copy Vertex Weights Options (0 fields)
+- Skin/Delete Skin Layers: Delete Skin Layers Options (1 fields)
+- Skin/Edit Influences/Add Influence: Add Influence Options (6 fields)
+- Skin/Edit Influences/Remove Influence: Remove Influence Options (0 fields)
+- Skin/Edit Influences/Remove Unused Influences: Remove Unused Influences Options (0 fields)
+- Skin/Go to Bind Pose: Go To Bind Pose Options (0 fields)
+- Skin/Hammer Skin Weights: Hammer Skin Weights Options (0 fields)
+- Skin/Initialize Skin Layers: Initialize Skin Layers Options (1 fields)
+- Skin/Interactive Bind Skin: Interactive Bind Skin Options (9 fields)
+- Skin/Mirror Skin Weights: Mirror Skin Weights Options (6 fields)
+- Skin/Normalize Weights/Disable Weight Normalization: Disable Weight Normalization Options (0 fields)
+- Skin/Normalize Weights/Enable Weight Normalization: Enable Weight Normalization Options (0 fields)
+- Skin/Normalize Weights/Enable Weight Post Normalization: Enable Weight Post Normalization Options (0 fields)
+- Skin/Normalize Weights/Normalize Weights: Normalize Weights Options (0 fields)
+- Skin/Paste Vertex Weights: Paste Vertex Weights Options (0 fields)
+- Skin/Prune Small Weights: Prune Small Weights Options (1 fields)
+- Skin/Reset Default Weights: Reset Default Weights Options (0 fields)
+- Skin/Smooth Skin Weights: Smooth Skin Weights Options (7 fields)
+- Skin/Substitute Geometry: Substitute Geometry Options (5 fields)
+- Skin/Unbind Skin: Unbind Skin Options (3 fields)
+- Surfaces/Attach: Attach Surfaces Options (6 fields)
+- Surfaces/Bevel: Bevel Options (11 fields)
+- Surfaces/Birail/Birail 1 Tool: Birail 1 Options (8 fields)
+- Surfaces/Birail/Birail 2 Tool: Birail 2 Options (11 fields)
+- Surfaces/Boundary: Boundary Options (6 fields)
+- Surfaces/Detach: Detach Surfaces Options (1 fields)
+- Surfaces/Extend: Extend Surface Options (6 fields)
+- Surfaces/Insert Isoparms: Insert Isoparms Options (5 fields)
+- Surfaces/Intersect: Intersect Surfaces Options (4 fields)
+- Surfaces/Offset: Offset Surface Options (2 fields)
+- Surfaces/Project Curve on Surface: Project Curve on Surface Options (4 fields)
+- Surfaces/Rebuild: Rebuild Surface Options (13 fields)
+- Surfaces/Reverse Direction: Reverse Surface Direction Options (2 fields)
+- Surfaces/Revolve: Revolve Options (11 fields)
+- Surfaces/Square: Square Surface Options (9 fields)
+- Surfaces/Stitch/Global Stitch: Global Stitch Options (8 fields)
+- Surfaces/Surface Fillet/Circular Fillet: Circular Fillet Options (7 fields)
+- Surfaces/Untrim: Untrim Options (2 fields)
+- Toon/Convert Toon To Polygons: Convert Paint Effects to Polygons Options (4 fields)
+- UV/Automatic: Polygon Automatic Mapping Options (13 fields)
+- UV/Camera-based: Create UVs Based On Camera Options (2 fields)
+- UV/Contour Stretch: Contour Stretch Mapping Options (13 fields)
+- UV/Cylindrical: Cylindrical Mapping Options (3 fields)
+- UV/Merge UVs: Merge UVs Options (1 fields)
+- UV/Normal-Based: Normal Based Projection Options (4 fields)
+- UV/Planar: Planar Mapping Options (6 fields)
+- UV/Spherical: Spherical Mapping Options (3 fields)
+- Visualize/Create Animated Sweep: Animation Sweep Options (8 fields)
+- Visualize/Create Animation Snapshot: Animation Snapshot Options (5 fields)
+- nCache/Delete Cache Frame: Delete nCache Frames Options (6 fields)
+- nCache/Merge Caches/Maya Fluid: Merge Fluid nCache Options (18 fields)
+- nCache/Merge Caches/nObject: Merge nCache Options (11 fields)
+- nCache/Replace Caches/Maya Fluid: Replace Fluid nCache Options (18 fields)
+- nCache/Replace Caches/nObject: Replace nCache Options (11 fields)
+- nCloth/Create Passive Collider: Make Collide Options (1 fields)
+- nCloth/Create nCloth: Create nCloth Options (2 fields)
+- nCloth/Delete History: Delete nCloth History Options (1 fields)
+- nConstraint/Tearable Surface: Create Tearable Surface Constraint Option Box (1 fields)
+- nHair/Make Selected Curves Dynamic: Make Curves Dynamic Options (5 fields)
+- nHair/Modify Curves/Bend: Bend Curves Options (2 fields)
+- nHair/Modify Curves/Curl: Curl Curves Options (2 fields)
+- nHair/Modify Curves/Scale Curvature: Scale Curvature Options (2 fields)
+- nHair/Modify Curves/Smooth: Smooth Curves Options (1 fields)
+- nHair/Modify Curves/Straighten: Straighten Curves Options (2 fields)
+- nHair/Randomize Follicles: Randomize Follicles Options (1 fields)
+- nHair/Transplant Hair: Transplant Hair Options (3 fields)
+- nParticles/Create Emitter: Emitter Options (Create) (26 fields)
+- nParticles/Create Springs: Spring Options (16 fields)
+- nParticles/Goal: Goal Options (2 fields)
+- nParticles/Make Collide: Collision Options (3 fields)
+- nParticles/Soft Body: Soft Options (5 fields)
+
+## Option boxes without a kit option window
+
+- Create/Sweep Mesh [Sweep Mesh Options]: kit: generic window
+- Curves/Align [Align Curves Options]: kit: generic window
+- Curves/CV Hardness [CV Hardness Options]: kit: generic window
+- Curves/Duplicate Surface Curves [Duplicate Surface Curves Options]: kit: generic window
+- Curves/Fit B-spline [Fit B-Spline Options]: kit: generic window
+- Curves/Intersect [Intersect Curves Options]: kit: generic window
+- Edit Mesh/Poke [Poke Face Options]: kit: generic window
+- Edit/Transfer Attribute Values [Transfer Attributes Values Options]: kit: generic window
+- Effects/Flow/Create Curve Flow [Create Flow Effect Options]: kit: generic window
+- File/Archive Scene [Archive Scene Options]: kit: generic window
+- Fluids/Add/Edit Contents/Emitter [Emitter Options]: kit: generic window
+- Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror [Remove Subdiv Proxy Mirror Options]: kit: generic window
+- Mesh/Smooth Proxy/Subdiv Proxy [Subdiv Proxy Options]: kit: generic window
+- Modify/Bake Pivot [Bake Pivot Options]: kit: generic window
+- Modify/Replace Objects [Replace Objects Options]: kit: generic window
+- Select/Surface Border [Select Surface Border Options]: kit: generic window
+- Surfaces/Bevel Plus [Bevel Plus Options]: kit: generic window
+- Surfaces/Duplicate NURBS Patch [Duplicate NURBS Patches Options]: kit: generic window
+- Surfaces/Planar [Planar Trim Surface Options]: kit: generic window
+- UV/Auto Seams [Auto Seams Options]: kit: generic window
+- Windows/General Editors/Hypergraph: Hierarchy [Hyper Graph Options (DAG)]: kit: generic window
+- nCache/Create Particle Disk Cache [Create Particle Disk Cache Options]: kit: generic window
+- nConstraint/Transform Constraint [Create Transform Constraint Option Box]: kit: generic window
+- nHair/Paint Hair Follicles [Paint Hair Follicles Settings]: kit: generic window
+- nParticles/Instancer [Particle Instancer Options]: kit: generic window
+- Generate/Create Interactive Groom Splines []: kit: mapped
+- Mesh Tools/Sculpting Tools/Pinch Tool [Tool Settings]: kit: mapped
+- Render/Render Current Frame []: kit: mapped
+- Cache/Alembic Cache/Export All to Alembic... [Alembic Export]: kit: operator dialog (Maya 28 fields, 0 found among the operator's 29 settings)
+- Cache/Alembic Cache/Export Selection to Alembic... [Alembic Export]: kit: operator dialog (Maya 28 fields, 0 found among the operator's 8 settings)
+- Cache/Alembic Cache/Import Alembic... [Alembic Import]: kit: operator dialog (Maya 6 fields, 0 found among the operator's 9 settings)
+- Cache/Alembic Cache/Reference Alembic... [Reference Options]: kit: operator dialog (Maya 15 fields, 0 found among the operator's 9 settings)
+- Cache/GPU Cache/Export All... [GPU Cache Export Options]: kit: operator dialog (Maya 9 fields, 0 found among the operator's 29 settings)
+- Cache/GPU Cache/Export Selection... [GPU Cache Export Options]: kit: operator dialog (Maya 9 fields, 0 found among the operator's 8 settings)
+- Cache/GPU Cache/Import... [GPU Cache Import Options]: kit: operator dialog (Maya 2 fields, 0 found among the operator's 9 settings)
+- Cache/Geometry Cache/Create New Cache [Create Geometry Cache Options]: kit: operator dialog (Maya 11 fields, 0 found among the operator's 29 settings)
+- Cache/Geometry Cache/Export Cache [Export Geometry Cache Options]: kit: operator dialog (Maya 12 fields, 0 found among the operator's 29 settings)
+- Create/Sets/Set [Create Set Options]: kit: operator dialog (Maya 4 fields, 1 found among the operator's 1 settings)
+- File/Assign Offline File... [Assign Offline File Options]: kit: operator dialog (Maya 8 fields, 0 found among the operator's 3 settings)
+- File/Create Reference... [Reference Options]: kit: operator dialog (Maya 15 fields, 0 found among the operator's 3 settings)
+- File/Save Scene As... [Save Scene As Options]: kit: operator dialog (Maya 8 fields, 0 found among the operator's 0 settings)
+- Mesh Display/Soften/Harden Edges [Soften/Harden Edges Options]: kit: operator dialog (Maya 3 fields, 0 found among the operator's 1 settings)
+- Skin/Export Weight Maps... [Export Skin Weight Map Options]: kit: operator dialog (Maya 5 fields, 3 found among the operator's 4 settings)
+- Skin/Import Weights Maps... [Import Skin Weight Map Options]: kit: operator dialog (Maya 0 fields, 0 found among the operator's 1 settings)
+- Create/Free Image Plane [Create Image Plane Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 1 settings)
+- Curves/Open/Close [Open/Close Curve Options]: kit: settings in Adjust Last Operation (Maya 5 fields, 0 found among the operator's 1 settings)
+- Deform/Blend Shape/Remove [Remove Blend Shape Target Options]: kit: settings in Adjust Last Operation (Maya 5 fields, 0 found among the operator's 2 settings)
+- Deform/Mirror Deformer Weights [Mirror Deformer Weights Options]: kit: settings in Adjust Last Operation (Maya 4 fields, 0 found among the operator's 4 settings)
+- Display/Heads Up Display/Poly Count [Poly Count Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 2 settings)
+- Display/Polygons/Custom Polygon Display [Custom Polygon Display Options]: kit: settings in Adjust Last Operation (Maya 38 fields, 0 found among the operator's 2 settings)
+- Edit Mesh/Split Mesh with Projected Curve [Split mesh with projected curve options]: kit: settings in Adjust Last Operation (Maya 2 fields, 0 found among the operator's 1 settings)
+- Edit Mesh/Transform [Transform Component - Vertex Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 1 found among the operator's 1 settings)
+- Edit/Delete by Type/Channels [Delete Channels Options]: kit: settings in Adjust Last Operation (Maya 5 fields, 0 found among the operator's 2 settings)
+- Edit/Delete by Type/Static Channels [Delete Static Channels Options]: kit: settings in Adjust Last Operation (Maya 5 fields, 0 found among the operator's 2 settings)
+- Edit/LOD (Level of Detail)/Create LOD Group [Setup LOD Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 1 settings)
+- Edit/LOD (Level of Detail)/Generate LOD Meshes [Generate LOD Meshes Options]: kit: settings in Adjust Last Operation (Maya 22 fields, 0 found among the operator's 1 settings)
+- Effects/Fire [Create Fire Effect Options]: kit: settings in Adjust Last Operation (Maya 14 fields, 0 found among the operator's 1 settings)
+- Effects/Smoke [Create Smoke Effect Options]: kit: settings in Adjust Last Operation (Maya 21 fields, 0 found among the operator's 1 settings)
+- File/Optimize Scene Size [Optimize Scene Size Options]: kit: settings in Adjust Last Operation (Maya 26 fields, 0 found among the operator's 3 settings)
+- Fluids/3D Container [Create 3D Container with Emitter Options]: kit: settings in Adjust Last Operation (Maya 22 fields, 0 found among the operator's 1 settings)
+- Fluids/Add/Edit Contents/Emit from Object [Emit from Object Options]: kit: settings in Adjust Last Operation (Maya 8 fields, 0 found among the operator's 1 settings)
+- Mesh Display/Create Empty Set [Create Empty Color Set Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 4 settings)
+- Mesh/Clipboard Actions/Clear Clipboard [Clear Clipboard Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 1 settings)
+- Mesh/Clipboard Actions/Copy Attributes [Copy Attributes Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 1 settings)
+- Mesh/Clipboard Actions/Paste Attributes [Paste Attributes Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 1 settings)
+- Mesh/Conform [Conform Options]: kit: settings in Adjust Last Operation (Maya 2 fields, 0 found among the operator's 1 settings)
+- Mesh/Remesh [Remesh Options]: kit: settings in Adjust Last Operation (Maya 4 fields, 0 found among the operator's 1 settings)
+- Mesh/Retopologize [Retopologize Options]: kit: settings in Adjust Last Operation (Maya 16 fields, 0 found among the operator's 10 settings)
+- Mesh/Transfer Attributes [Transfer Attributes Options]: kit: settings in Adjust Last Operation (Maya 9 fields, 0 found among the operator's 1 settings)
+- Mesh/Transfer Shading Sets [Transfer Shading Sets Options]: kit: settings in Adjust Last Operation (Maya 2 fields, 1 found among the operator's 1 settings)
+- Modify/Convert/NURBS to Polygons [Convert NURBS to Polygons Options]: kit: settings in Adjust Last Operation (Maya 9 fields, 0 found among the operator's 6 settings)
+- Modify/Convert/Polygon Edges to Curve [Poly To Curve Options]: kit: settings in Adjust Last Operation (Maya 3 fields, 0 found among the operator's 6 settings)
+- Modify/Snap Align Objects/2 Points to 2 Points [Snap 2 Points to 2 Points Options]: kit: settings in Adjust Last Operation (Maya 2 fields, 0 found among the operator's 1 settings)
+- Modify/Snap Align Objects/3 Points to 3 Points [Snap 3 Point to 3 Point Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 1 settings)
+- Modify/Snap Align Objects/Point to Point [Snap Point to Point Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 1 settings)
+- Modify/Transformation Tools/Soft Modification Tool [Soft Modification Options]: kit: settings in Adjust Last Operation (Maya 9 fields, 0 found among the operator's 2 settings)
+- Select/Contiguous Edges [Select Contiguous Edges Options]: kit: settings in Adjust Last Operation (Maya 4 fields, 0 found among the operator's 2 settings)
+- Select/Similar [Select Similar Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 2 settings)
+- Surfaces/Open/Close [Open/Close Surface Options]: kit: settings in Adjust Last Operation (Maya 6 fields, 0 found among the operator's 1 settings)
+- Visualize/Create Turntable... [Animation Turntable Options]: kit: settings in Adjust Last Operation (Maya 2 fields, 2 found among the operator's 2 settings)
+- Windows/General Editors/Hypergraph: Connections [Hyper Graph Options (DG)]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 5 settings)
+- nCache/Create New Cache/Maya Fluid [Create Fluid nCache Options]: kit: settings in Adjust Last Operation (Maya 17 fields, 0 found among the operator's 2 settings)
+- nCache/Create New Cache/nObject [Create nCache Options]: kit: settings in Adjust Last Operation (Maya 10 fields, 0 found among the operator's 2 settings)
+- nCache/Delete Cache [Delete nCache Options]: kit: settings in Adjust Last Operation (Maya 1 fields, 0 found among the operator's 2 settings)
+- nHair/Create Hair [Create Hair Options]: kit: settings in Adjust Last Operation (Maya 15 fields, 0 found among the operator's 3 settings)
+- nParticles/Emit from Object [Emitter Options (Emit from Object)]: kit: settings in Adjust Last Operation (Maya 26 fields, 0 found among the operator's 1 settings)
+- nParticles/Fill Object [Particle Fill Options]: kit: settings in Adjust Last Operation (Maya 11 fields, 1 found among the operator's 1 settings)
+- Cache/Geometry Cache/Paint Cache Weights Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Cache Weights Tool)
+- Control/Redirect [Character Redirection Options]: kit: unmapped
+- Create/Adobe(R) Illustrator(R) Object... [Adobe(R) Illustrator(R) Object Options]: kit: unmapped
+- Create/Scene Assembly/Assembly Definition... [Assembly Definition Options]: kit: unmapped
+- Deform/Blend Shape/Swap [Swap Blend Shape Target Options]: kit: unmapped
+- Deform/ML Deformer [ML Deformer Options]: kit: unmapped
+- Deform/Wire/Add Holder [Add Wire Holder Options]: kit: unmapped
+- Deform/Wrinkle [Tool Settings]: kit: unmapped (Maya tool: Wrinkle Tool)
+- Display/NURBS/Custom [Custom NURBS Display Options]: kit: unmapped
+- Display/Polygons/Metadata/Visualize Metadata [Metadata Visualization Options]: kit: unmapped
+- Effects/Flow/Create Surface Flow [Create Surface Flow Effect Options]: kit: unmapped
+- Effects/Lightning [Create Lightning Effect Options]: kit: unmapped
+- Fields/Solvers/Initial State/Relax Initial State [Relax Initial State Options]: kit: unmapped
+- Fields/Solvers/Volume Axis [Volume Axis Options]: kit: unmapped
+- Fluids/2D Container [Create 2D Container with Emitter Options]: kit: unmapped
+- Fluids/Add/Edit Contents/Initial States... [Initial States Options]: kit: unmapped
+- Fluids/Add/Edit Contents/Paint Fluids Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Fluids Tool)
+- Generate/Auto Paint/Paint Grid [Auto Paint Grid]: kit: unmapped
+- Generate/Auto Paint/Paint Random [Auto Paint Random]: kit: unmapped
+- Generate/Cache/Create New Cache [Create Cache Options]: kit: unmapped
+- Generate/Cache/Delete Cache [Delete Cache Options]: kit: unmapped
+- Generate/Cache/Export Cache [Export Cache Options]: kit: unmapped
+- Generate/Cache/Import Cache [Import Cache Options]: kit: unmapped
+- Generate/Cache/Replace Cache [Replace Cache Options]: kit: unmapped
+- Generate/Interactive Grooming Tools/Freeze Brush [Tool Settings]: kit: unmapped (Maya tool: Freeze brush tool)
+- Generate/Interactive Grooming Tools/Noise Brush [Tool Settings]: kit: unmapped (Maya tool: Noise brush tool)
+- Generate/Interactive Grooming Tools/Part Brush [Tool Settings]: kit: unmapped (Maya tool: Part brush tool)
+- Generate/Interactive Grooming Tools/Twist Brush [Tool Settings]: kit: unmapped (Maya tool: Twist brush tool)
+- Generate/Interactive Grooming Tools/Width Brush [Tool Settings]: kit: unmapped (Maya tool: Width brush tool)
+- Generate/Paint Effects Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Effects Tool)
+- Generate/Preset Blending [Brush Preset Blend]: kit: unmapped
+- Key/Redirect [Character Redirection Options]: kit: unmapped
+- Lighting/Shading/Assign Existing Material/Hypershade/lambert1 [Attribute Editor]: kit: unmapped
+- Lighting/Shading/Assign Existing Material/Hypershade/openPBR_shader1 [Attribute Editor]: kit: unmapped
+- Lighting/Shading/Assign Existing Material/Hypershade/particleCloud1 [Attribute Editor]: kit: unmapped
+- Lighting/Shading/Assign Existing Material/Hypershade/standardSurface1 [Attribute Editor]: kit: unmapped
+- Mesh Tools/Paint Reduce Weights [Tool Settings]: kit: unmapped
+- Mesh Tools/Paint Transfer Attributes [Tool Settings]: kit: unmapped (Maya tool: Paint Attributes Tool)
+- Mesh Tools/Sculpting Tools/Clone Target Tool [Tool Settings]: kit: unmapped (Maya tool: Clone Target Tool)
+- Mesh Tools/Sculpting Tools/Erase Target Tool [Tool Settings]: kit: unmapped (Maya tool: Erase Target Tool)
+- Mesh Tools/Sculpting Tools/Imprint Tool [Tool Settings]: kit: unmapped (Maya tool: Imprint Tool)
+- Mesh Tools/Sculpting Tools/Mask Target Tool [Tool Settings]: kit: unmapped (Maya tool: Mask Target Tool)
+- Mesh Tools/Sculpting Tools/Smooth Target Tool [Tool Settings]: kit: unmapped (Maya tool: Smooth Target Tool)
+- Modify/Asset/Assign Template... [Assign Template Options]: kit: unmapped
+- Modify/Asset/Export Proxy Asset... [Export Asset Proxy Options]: kit: unmapped
+- Modify/Asset/Publish Attributes [Publish Attribute Options]: kit: unmapped
+- Modify/Convert/NURBS to Subdiv [Convert NURBS/Polygons to Subdiv Options]: kit: unmapped
+- Modify/Convert/Paint Effects to Curves [Convert Paint Effects to Curve Options]: kit: unmapped
+- Modify/Convert/Paint Effects to NURBS [Convert Paint Effects to NURBS Options]: kit: unmapped
+- Modify/Convert/Paint Effects to Polygons [Convert Paint Effects to Polygons Options]: kit: unmapped
+- Modify/Convert/Polygons to Subdiv [Convert NURBS/Polygons to Subdiv Options]: kit: unmapped
+- Modify/Convert/Subdiv to NURBS [Convert Subdiv to NURBS Options]: kit: unmapped
+- Modify/Convert/Subdiv to Polygons [Convert Subdiv to Polygons Options]: kit: unmapped
+- Modify/Convert/Texture to Geometry [Texture to Geometry Options]: kit: unmapped
+- Modify/Paint Scripts Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Scripts Tool)
+- Render/Export Pre-Compositing [Export Pre-Compositing]: kit: unmapped
+- Skin/Interactive Bind Skin Tool [Tool Settings]: kit: unmapped (Maya tool: Interactive Skin Binding Tool)
+- Surfaces/Align [Align Surfaces Options]: kit: unmapped
+- Surfaces/Birail/Birail 3+ Tool [Birail 3+ Options]: kit: unmapped
+- Surfaces/Booleans/Difference Tool [NURBS Boolean Difference Options]: kit: unmapped
+- Surfaces/Booleans/Intersection Tool [NURBS Boolean Intersection Options]: kit: unmapped
+- Surfaces/Booleans/Union Tool [NURBS Boolean Union Options]: kit: unmapped
+- Surfaces/Round Tool [Tool Settings]: kit: unmapped (Maya tool: Round Tool)
+- Surfaces/Stitch/Stitch Edges Tool [Tool Settings]: kit: unmapped (Maya tool: Stitch Tool)
+- Surfaces/Stitch/Stitch Surface Points [Stitch Surface Points Options]: kit: unmapped
+- Surfaces/Surface Editing/Surface Editing Tool [Tool Settings]: kit: unmapped (Maya tool: Surface Editing Tool)
+- Surfaces/Surface Fillet/Fillet Blend Tool [Fillet Blend Options]: kit: unmapped
+- Surfaces/Surface Fillet/Freeform Fillet [Freeform Fillet Options]: kit: unmapped
+- Surfaces/Trim Tool [Tool Settings]: kit: unmapped (Maya tool: Trim Tool)
+- Texturing/NURBS Texture Placement Tool [Tool Settings]: kit: unmapped (Maya tool: Texture Placement Tool)
+- nCache/Append to Cache []: kit: unmapped
+- nCache/Paint Cache Weights Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Cache Weights Tool)
+- nCache/Replace Cache Frame []: kit: unmapped
+- nCloth/Paint Texture Properties/Bend []: kit: unmapped
+- nCloth/Paint Texture Properties/Bend Angle Dropoff []: kit: unmapped
+- nCloth/Paint Texture Properties/Bounce []: kit: unmapped
+- nCloth/Paint Texture Properties/Collide Strength []: kit: unmapped
+- nCloth/Paint Texture Properties/Compression []: kit: unmapped
+- nCloth/Paint Texture Properties/Damp []: kit: unmapped
+- nCloth/Paint Texture Properties/Deformability []: kit: unmapped
+- nCloth/Paint Texture Properties/Drag []: kit: unmapped
+- nCloth/Paint Texture Properties/Field Magnitude []: kit: unmapped
+- nCloth/Paint Texture Properties/Friction []: kit: unmapped
+- nCloth/Paint Texture Properties/Input Attract []: kit: unmapped
+- nCloth/Paint Texture Properties/Lift []: kit: unmapped
+- nCloth/Paint Texture Properties/Mass []: kit: unmapped
+- nCloth/Paint Texture Properties/Rest Length Scale []: kit: unmapped
+- nCloth/Paint Texture Properties/Restitution Angle []: kit: unmapped
+- nCloth/Paint Texture Properties/Rigidity []: kit: unmapped
+- nCloth/Paint Texture Properties/Stickiness []: kit: unmapped
+- nCloth/Paint Texture Properties/Stretch []: kit: unmapped
+- nCloth/Paint Texture Properties/Tangential Drag []: kit: unmapped
+- nCloth/Paint Texture Properties/Thickness []: kit: unmapped
+- nCloth/Paint Texture Properties/Wrinkle []: kit: unmapped
+- nCloth/Paint Vertex Properties/Bend Angle Dropoff [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Bounce [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Collide Strength [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Damp [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Deformability [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Drag [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Field Magnitude [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Friction [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Lift [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Mass [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Restitution Angle [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Rigidity [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Stickiness [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Tangential Drag [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Thickness [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Wrinkle [Tool Settings]: kit: unmapped (Maya tool: Paint nCloth Attributes Tool)
+- nConstraint/Attract to Matching Mesh [Create Attract to Matching Mesh Constraint Option Box]: kit: unmapped
+- nConstraint/Component [Create Component nConstraint Options]: kit: unmapped
+- nConstraint/Component to Component [Create Component to Component Constraint Option Box]: kit: unmapped
+- nConstraint/Disable Collision [Create Disable Collision Constraint Option Box]: kit: unmapped
+- nConstraint/Exclude Collide Pairs [Create Exclude Collision Pair Constraint Option Box]: kit: unmapped
+- nConstraint/Force Field [Create Force Field Constraint Option Box]: kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Glue Strength []: kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Strength []: kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Weight []: kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Glue Strength []: kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Strength []: kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Weight []: kit: unmapped
+- nConstraint/Point to Surface [Create Point to Surface Constraint Option Box]: kit: unmapped
+- nConstraint/Slide on Surface [Create Slide on Surface Constraint Option Box]: kit: unmapped
+- nConstraint/Weld Adjacent Borders [Create Weld Adjacent Borders Constraint Option Box]: kit: unmapped
+- nParticles/Paint Soft Body Weights Tool [Tool Settings]: kit: unmapped (Maya tool: Paint Attributes Tool)
+- nParticles/Particle Tool [Tool Settings]: kit: unmapped (Maya tool: Particle Tool)
+- nParticles/nParticle Tool [Tool Settings]: kit: unmapped (Maya tool: Particle Tool)
+- Create/Curve Tools/Bezier Curve Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Bezier Tool)
+- Create/Curve Tools/Pencil Curve Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Pencil Curve Tool)
+- Create/Curve Tools/Three Point Circular Arc [Tool Settings]: tool (kit operator): name differs (Maya tool: Three Point Arc Tool)
+- Create/Curve Tools/Two Point Circular Arc [Tool Settings]: tool (kit operator): name differs (Maya tool: Two Point Arc Tool)
+- Deform/Paint Membership [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint Set Membership Tool)
+- Generate/Interactive Grooming Tools/Clump Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Clump brush tool)
+- Generate/Interactive Grooming Tools/Comb Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Comb brush tool)
+- Generate/Interactive Grooming Tools/Cut Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Cut brush tool)
+- Generate/Interactive Grooming Tools/Density Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Density brush tool)
+- Generate/Interactive Grooming Tools/Grab Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Grab brush tool)
+- Generate/Interactive Grooming Tools/Length Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Length brush tool)
+- Generate/Interactive Grooming Tools/Place Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Place brush tool)
+- Generate/Interactive Grooming Tools/Select Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Select brush tool)
+- Generate/Interactive Grooming Tools/Smooth Brush [Tool Settings]: tool (kit operator): name differs (Maya tool: Smooth brush tool)
+- Mesh Display/Paint Vertex Color Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint Vertex Color Tool)
+- Mesh Display/Vertex Normal Edit Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Vertex Normal Edit Tool)
+- Mesh Tools/Sculpting Tools/Amplify Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Amplify Tool)
+- Mesh Tools/Sculpting Tools/Bulge Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Bulge Tool)
+- Mesh Tools/Sculpting Tools/Fill Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Fill Tool)
+- Mesh Tools/Sculpting Tools/Flatten Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Flatten Tool)
+- Mesh Tools/Sculpting Tools/Foamy Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Foamy Tool)
+- Mesh Tools/Sculpting Tools/Freeze Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Freeze Tool)
+- Mesh Tools/Sculpting Tools/Grab Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Grab Tool)
+- Mesh Tools/Sculpting Tools/Knife Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Knife Tool)
+- Mesh Tools/Sculpting Tools/Relax Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Relax Tool)
+- Mesh Tools/Sculpting Tools/Repeat Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Repeat Tool)
+- Mesh Tools/Sculpting Tools/Scrape Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Scrape Tool)
+- Mesh Tools/Sculpting Tools/Sculpt Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Sculpt Tool)
+- Mesh Tools/Sculpting Tools/Smear Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Smear Tool)
+- Mesh Tools/Sculpting Tools/Smooth Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Smooth Tool)
+- Mesh Tools/Sculpting Tools/Spray Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Spray Tool)
+- Mesh Tools/Sculpting Tools/Wax Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Wax Tool)
+- Modify/Paint Attributes Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint Attributes Tool)
+- Modify/Transformation Tools/Move Normal Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Move Normal Tool)
+- Modify/Transformation Tools/Proportional Modification Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Proportional Modification Tool)
+- Skin/Move Skinned Joints [Tool Settings]: tool (kit operator): name differs (Maya tool: Move Tool)
+- Skin/Paint Skin Weights [Skin Tools]: tool (kit operator): name differs (Maya tool: Skin Tools Paint Weights)
+- Surfaces/Sculpt Geometry Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: Sculpt Geometry Tool)
+- Texturing/3D Paint Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: 3D Paint Tool)
+- UV/3D Cut and Sew UV Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: 3D Cut and Sew UV Tool)
+- UV/3D Grab UV Tool [Tool Settings]: tool (kit operator): name differs (Maya tool: 3D UV Grab Tool)
+- nCloth/Paint Vertex Properties/Bend [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Compression [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Input Attract [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Rest Length Scale [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint nCloth Attributes Tool)
+- nCloth/Paint Vertex Properties/Stretch [Tool Settings]: tool (kit operator): name differs (Maya tool: Paint nCloth Attributes Tool)
+- Create/Curve Tools/CV Curve Tool [Tool Settings]: tool (kit operator): same name (Maya tool: CV Curve Tool)
+- Create/Curve Tools/EP Curve Tool [Tool Settings]: tool (kit operator): same name (Maya tool: EP Curve Tool)
+- Deform/Paint Weights/Blend Shape [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Blend Shape Weights Tool)
+- Deform/Paint Weights/Cluster [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Delta Mush [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Jiggle [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Lattice [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Nonlinear [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Proximity Wrap [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/ShrinkWrap [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Tension [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Texture Deformer [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Paint Weights/Wire [Tool Settings]: tool (kit operator): same name (Maya tool: Paint Attributes Tool)
+- Deform/Wire [Tool Settings]: tool (kit operator): same name (Maya tool: Wire Tool)
+- Mesh Tools/Append to Polygon [Tool Settings]: tool (kit operator): same name (Maya tool: Append To Polygon Tool)
+- Mesh Tools/Connect [Tool Settings]: tool (kit operator): same name (Maya tool: Connect)
+- Mesh Tools/Create Polygon [Tool Settings]: tool (kit operator): same name (Maya tool: Create Polygon Tool)
+- Mesh Tools/Make Hole [Tool Settings]: tool (kit operator): same name (Maya tool: Make Hole Tool)
+- Mesh Tools/Quad Draw [Tool Settings]: tool (kit operator): same name (Maya tool: Quad Draw)
+- Modify/Snap Together Tool [Tool Settings]: tool (kit operator): same name (Maya tool: Snap Together Tool)
+- Skeleton/Create IK Handle [Tool Settings]: tool (kit operator): same name (Maya tool: IK Handle Tool)
+- Skeleton/Create IK Spline Handle [Tool Settings]: tool (kit operator): same name (Maya tool: IK Spline Handle Tool)
+- Skeleton/Create Joints [Tool Settings]: tool (kit operator): same name (Maya tool: Joint Tool)
+- Mesh Tools/Slide Edge [Tool Settings]: tool: name differs
+- Mesh Tools/Crease Tool [Tool Settings]: tool: same name (Maya tool: Crease Tool)
+- Mesh Tools/Insert Edge Loop [Tool Settings]: tool: same name (Maya tool: Insert Edge Loop Tool.)
+- Mesh Tools/Multi-Cut [Tool Settings]: tool: same name (Maya tool: Multi-Cut)
+- Mesh Tools/Target Weld [Tool Settings]: tool: same name (Maya tool: Target Weld Tool)
+- Mesh/Smooth Proxy/Crease Tool [Tool Settings]: tool: same name (Maya tool: Crease Tool)
+- Modify/Transformation Tools/Move Tool [Tool Settings]: tool: same name (Maya tool: Move Tool)
+- Modify/Transformation Tools/Rotate Tool [Tool Settings]: tool: same name (Maya tool: Rotate Tool)
+- Modify/Transformation Tools/Scale Tool [Tool Settings]: tool: same name (Maya tool: Scale Tool)
+- Modify/Transformation Tools/Universal Manipulator [Tool Settings]: tool: same name (Maya tool: Universal Manipulator)
+
+## Window / editor / tool items
+
+- Audio/Adjust Volume: Maya nothing visible; kit: mapped -> kit op allset.open_editor
+- Audio/Import Audio Clip to Time Editor...: Maya nothing visible; kit: mapped -> kit op allset.import_audio
+- Audio/Import Audio...: Maya nothing visible; kit: mapped -> kit op allset.import_audio
+- Audio/Mute: Maya nothing visible; kit: mapped -> kit op wm.context_toggle
+- Cache/Alembic Cache/About Alembic...: Maya nothing visible; kit: mapped -> kit op wm.url_open
+- Cache/Geometry Cache/Import Cache...: Maya nothing visible; kit: mapped -> kit op wm.alembic_import
+- Control/Attribute Editor: Maya nothing visible; kit: mapped -> kit op allset.character_attributes
+- Create/Polygon Primitives/Exit On Completion: Maya nothing visible; kit: mapped -> kit prop addon_prefs.exit_on_completion
+- Create/Polygon Primitives/Interactive Creation: Maya nothing visible; kit: mapped -> kit prop addon_prefs.interactive_creation
+- Deform/Dynamic Geometry Attributes...: Maya nothing visible; kit: mapped -> kit op allset.open_editor
+- Deform/Pose Space Deformation/Pose Editor: Maya Pose Editor; kit: mapped -> kit op allset.pose_editor
+- Display/Frame All in All Views: Maya nothing visible; kit: mapped -> kit op allset.frame_all_views
+- Display/Frame Selection in All Views: Maya nothing visible; kit: mapped -> kit op allset.frame_all_views
+- Display/Frame Selection with Children in All Views: Maya nothing visible; kit: mapped -> kit op allset.frame_all_views
+- Display/Hide/Camera Manipulators: Maya nothing visible; kit: mapped -> kit op allset.manipulators_display
+- Display/Hide/Light Manipulators: Maya nothing visible; kit: mapped -> kit op allset.manipulators_display
+- Display/Show/Camera Manipulators: Maya nothing visible; kit: mapped -> kit op allset.manipulators_display
+- Display/Show/Light Manipulators: Maya nothing visible; kit: mapped -> kit op allset.manipulators_display
+- Edit/Copy: Maya nothing visible; kit: mapped -> kit v3d view3d.copybuffer
+- Edit/Cut: Maya nothing visible; kit: mapped -> kit op allset.cut
+- Edit/Paste: Maya nothing visible; kit: mapped -> kit v3d allset.paste
+- Edit/Recent Commands List: Maya Recent Commands; kit: mapped -> kit menu ALLSET_MT_recent_commands
+- Edit/Repeat: Maya nothing visible; kit: mapped -> kit op allset.repeat_last
+- File/Reference Editor: Maya Reference Editor; kit: mapped -> kit op allset.reference_editor
+- Key/Attribute Editor: Maya nothing visible; kit: mapped -> kit op allset.character_attributes
+- Mesh Display/Color Set Editor: Maya Color Set Editor; kit: mapped -> kit op allset.open_editor
+- Mesh Display/Edit Assigned Set: Maya nothing visible; kit: mapped -> kit op allset.bake_set_edit
+- Mesh Display/Modify Current Set: Maya nothing visible; kit: mapped -> kit op allset.color_set_modify
+- Mesh Tools/Sculpting Tools/Smooth Tool: Maya nothing visible; kit: mapped -> kit op allset.sculpt_tool
+- Modify/Transformation Tools/Default Object Manipulator/Move: Maya nothing visible; kit: mapped -> kit op allset.default_manip
+- Modify/Transformation Tools/Default Object Manipulator/None: Maya nothing visible; kit: mapped -> kit op allset.default_manip
+- Modify/Transformation Tools/Default Object Manipulator/Rotate: Maya nothing visible; kit: mapped -> kit op allset.default_manip
+- Modify/Transformation Tools/Default Object Manipulator/Scale: Maya nothing visible; kit: mapped -> kit op allset.default_manip
+- Modify/Transformation Tools/Default Object Manipulator/Transform: Maya nothing visible; kit: mapped -> kit op allset.default_manip
+- Playback/Render Current Frame: Maya Render View; kit: mapped -> kit op allset.render
+- Playback/Render Settings: Maya Render Settings; kit: mapped -> kit op allset.render_settings
+- Playback/Set Range to/Preferences: Maya nothing visible; kit: mapped -> kit op allset.maya_preferences
+- Render/Redo Previous IPR Render: Maya Render View; kit: mapped -> kit op allset.ipr_toggle
+- Render/Redo Previous Render: Maya Render View; kit: mapped -> kit op allset.render
+- Render/Render Current Frame: Maya Render View; kit: mapped -> kit op allset.render
+- Render/Show Batch Render: Maya nothing visible; kit: mapped -> kit op render.view_show
+- Skeleton/Enable IK/FK Control: Maya nothing visible; kit: mapped -> kit prop window_manager.allset_ik_fk_control
+- Skin/Bake Deformation to Skin Weights...: Maya Bake Deformer Tool; kit: mapped -> kit op allset.bake_deformation
+- Skin/Skin Tools...: Maya Skin Tools; kit: mapped -> kit op allset.skin_tools
+- UV/Best Plane: Maya nothing visible; kit: mapped -> kit op allset.uv_planar
+- UV/UV Editor: Maya UV Toolkit, UV Editor; kit: mapped -> kit op allset.open_editor
+- UV/UV Set Editor: Maya UV Set Editor; kit: mapped -> kit op allset.open_editor
+- Visualize/Create Turntable...: Maya nothing visible; kit: mapped -> kit op allset.create_turntable
+- Visualize/Ghosting Editor: Maya Ghosting Editor; kit: mapped -> kit op allset.opt_ghosting_editor
+- Visualize/Motion Trail Editor: Maya Motion Trail Editor; kit: mapped -> kit op allset.motion_trail_editor
+- Visualize/Time Slider Bookmarks/Bookmark Manager: Maya Bookmark Manager; kit: mapped -> kit op allset.bookmark_manager
+- Visualize/Time Slider Bookmarks/Edit: Maya nothing visible; kit: mapped -> kit op allset.bookmark_edit
+- Visualize/Time Slider Bookmarks/Show Bookmarks: Maya nothing visible; kit: mapped -> kit prop addon_prefs.show_time_slider_bookmarks
+- Visualize/Time Slider Bookmarks/Unframe: Maya nothing visible; kit: mapped -> kit op allset.playback_range_anim
+- Windows/Animation Editors/Dope Sheet: Maya Dope Sheet; kit: mapped -> kit op allset.open_editor
+- Windows/Animation Editors/Expression Editor: Maya Expression Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Animation Editors/Ghosting Editor: Maya Ghosting Editor; kit: mapped -> kit op allset.opt_ghosting_editor
+- Windows/Animation Editors/Graph Editor: Maya Graph Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Animation Editors/HumanIK: Maya Human IK; kit: mapped -> kit menu ALLSET_MT_rigify
+- Windows/Animation Editors/Motion Trail Editor: Maya Motion Trail Editor; kit: mapped -> kit op allset.motion_trail_editor
+- Windows/Animation Editors/Pose Editor: Maya Pose Editor; kit: mapped -> kit op allset.pose_editor
+- Windows/Animation Editors/Quick Rig: Maya Quick Rig, MotionMaker Editor, Human IK; kit: mapped -> kit op allset.quick_rig
+- Windows/Animation Editors/Sequencer: Maya Sequencer; kit: mapped -> kit op allset.open_editor
+- Windows/Animation Editors/Shape Editor: Maya Shape Editor; kit: mapped -> kit op allset.shape_editor
+- Windows/Animation Editors/Time Editor: Maya Time Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Animation Editors/Trax Editor: Maya Trax Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Content Browser: Maya Content Browser; kit: mapped -> kit op allset.open_editor
+- Windows/General Editors/Attribute Editor: Maya Attribute Editor; kit: mapped -> kit v3d allset.dock_show
+- Windows/General Editors/Attribute Spread Sheet: Maya Attribute Spread Sheet; kit: mapped -> kit op allset.open_editor
+- Windows/General Editors/Channel Box / Layer Editor: Maya Channel Box / Layer Editor; kit: mapped -> kit v3d allset.dock_show
+- Windows/General Editors/Command Shell: Maya Command Shell; kit: mapped -> kit op allset.open_editor
+- Windows/General Editors/Component Editor: Maya Component Editor; kit: mapped -> kit op allset.component_editor
+- Windows/General Editors/Connection Editor: Maya Connection Editor ; kit: mapped -> kit op allset.connection_editor
+- Windows/General Editors/Display Layer Editor: Maya Channel Box / Layer Editor; kit: mapped -> kit v3d allset.dock_show
+- Windows/General Editors/File Path Editor: Maya File Path Editor; kit: mapped -> kit op allset.open_editor
+- Windows/General Editors/Script Editor: Maya Script Editor; kit: mapped -> kit op allset.script_editor
+- Windows/General Editors/Tool Settings: Maya Tool Settings; kit: mapped -> kit op allset.editor_toggle
+- Windows/General Editors/Viewport: Maya nothing visible; kit: mapped -> kit op allset.viewport_window
+- Windows/Home: Maya nothing visible; kit: mapped -> kit op wm.splash
+- Windows/Modeling Editors/Modeling Toolkit: Maya Modeling Toolkit; kit: mapped -> kit v3d allset.dock_show
+- Windows/Modeling Editors/UV Editor: Maya UV Toolkit, UV Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Node Editor: Maya Node Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Outliner: Maya Outliner; kit: mapped -> kit op allset.panel_show
+- Windows/Relationship Editors/Animation Layers: Maya Relationship Editor; kit: mapped -> kit v3d allset.dock_show
+- Windows/Relationship Editors/Character Sets: Maya Relationship Editor; kit: mapped -> kit v3d allset.character_editor
+- Windows/Relationship Editors/Deformer Sets: Maya Relationship Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Relationship Editors/Display Layers: Maya Relationship Editor; kit: mapped -> kit v3d allset.dock_show
+- Windows/Relationship Editors/Dynamic Relationships: Maya Dynamic Relationships Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Relationship Editors/Light Linking/Light-Centric: Maya Relationship Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Relationship Editors/Light Linking/Object-Centric: Maya Relationship Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Relationship Editors/Sets: Maya Relationship Editor; kit: mapped -> kit op allset.open_editor
+- Windows/Rendering Editors/Hypershade: Maya Hypershade; kit: mapped -> kit op allset.hypershade
+- Windows/Rendering Editors/Light Editor: Maya Light Editor, Property Editor - Light Editor; kit: mapped -> kit op allset.light_editor
+- Windows/Rendering Editors/Render Settings: Maya Render Settings; kit: mapped -> kit op allset.render_settings
+- Windows/Rendering Editors/Render Setup: Maya Property Editor - Render Setup, Render Setup; kit: mapped -> kit op allset.open_editor
+- Windows/Rendering Editors/Render View: Maya Render View; kit: mapped -> kit op render.view_show
+- Windows/Rendering Editors/Rendering Flags: Maya Rendering Flags; kit: mapped -> kit op allset.open_editor
+- Windows/Rendering Editors/Shading Group Attributes: Maya nothing visible; kit: mapped -> kit v3d allset.material_attributes
+- Windows/Settings/Preferences/Color Settings: Maya Colors; kit: mapped -> kit op allset.color_settings
+- Windows/Settings/Preferences/Hotkey Editor: Maya Hotkey Editor; kit: mapped -> kit op allset.hotkey_editor
+- Windows/Settings/Preferences/Marking Menu Editor: Maya Marking Menus; kit: mapped -> kit op allset.marking_menu_editor
+- Windows/Settings/Preferences/Plug-in Manager: Maya Plug-in Manager; kit: mapped -> kit op screen.userpref_show
+- Windows/Settings/Preferences/Preferences: Maya Preferences; kit: mapped -> kit op allset.maya_preferences
+- Windows/Settings/Preferences/Shelf Editor: Maya Shelf Editor; kit: mapped -> kit op allset.shelf_editor_open
+- Windows/UI Elements/Command Line: Maya nothing visible; kit: mapped -> kit prop addon_prefs.show_command_line
+- Windows/UI Elements/Help Line: Maya nothing visible; kit: mapped -> kit prop addon_prefs.show_help_line
+- Windows/UI Elements/Hide All UI Elements: Maya nothing visible; kit: mapped -> kit v3d screen.screen_full_area
+- Windows/UI Elements/Range Slider: Maya nothing visible; kit: mapped -> kit op allset.range_slider_toggle
+- Windows/UI Elements/Restore UI Elements: Maya nothing visible; kit: mapped -> kit op allset.ui_elements
+- Windows/UI Elements/Shelf: Maya nothing visible; kit: mapped -> kit op allset.shelf_strip_toggle
+- Windows/UI Elements/Show All UI Elements: Maya Command Line, Help Line, Range Slider, Shelf, Status Line, Time Slider, Tool Box; kit: mapped -> kit op allset.ui_elements
+- Windows/UI Elements/Status Line: Maya nothing visible; kit: mapped -> kit prop addon_prefs.show_status_line
+- Windows/UI Elements/Tool Box: Maya nothing visible; kit: mapped -> kit op allset.toolbox_toggle
+- nCache/Edit Oversampling or Cache Settings...: Maya Attribute Editor; kit: mapped -> kit op allset.open_editor
+- Audio/Waveform Display/Bottom: Maya nothing visible; kit: unmapped
+- Audio/Waveform Display/Centered: Maya nothing visible; kit: unmapped
+- Audio/Waveform Display/Top: Maya nothing visible; kit: unmapped
+- Cache/GPU Cache/Refresh All...: Maya nothing visible; kit: unmapped
+- Cache/Geometry Cache/Paint Cache Weights Tool: Maya tool tool Paint Cache Weights Tool; kit: unmapped
+- Control/Set Current Character Set/Character Set Editor: Maya Relationship Editor; kit: unmapped
+- Control/Set Current Character Set/None: Maya nothing visible; kit: unmapped
+- Create/Cameras/Multi Stereo Rig: Maya nothing visible; kit: unmapped
+- Create/Measure Tools/Arc Length Tool: Maya tool tool Arc Length Tool; kit: unmapped
+- Create/Measure Tools/Parameter Tool: Maya tool tool Parameter Tool; kit: unmapped
+- Create/NURBS Primitives/Exit On Completion: Maya nothing visible; kit: unmapped
+- Create/NURBS Primitives/Interactive Creation: Maya nothing visible; kit: unmapped
+- Curves/Edit Curve Tool: Maya tool tool Edit Curve Tool; kit: unmapped
+- Deform/Blend Shape/Edit Normalization Groups: Maya nothing visible; kit: unmapped
+- Deform/Edit Membership Tool: Maya tool tool Edit Membership Tool; kit: unmapped
+- Deform/Jiggle/Jiggle Disk Cache Attributes: Maya Attribute Editor; kit: unmapped
+- Deform/Wrinkle: Maya tool tool Wrinkle Tool; kit: unmapped
+- Display/Animation/IK Handle Size...: Maya IK Handle Display Scale; kit: unmapped
+- Display/Heads Up Display/Cache: Maya nothing visible; kit: unmapped
+- Display/Heads Up Display/Current Asset: Maya nothing visible; kit: unmapped
+- Display/Object Display/Fast Interaction: Maya nothing visible; kit: unmapped
+- Display/Polygons/Limit to Selected: Maya nothing visible; kit: unmapped
+- Display/Polygons/Metadata/Visualize Metadata: Maya nothing visible; kit: unmapped
+- Display/Rendering/Paint Effects Mesh Display: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/0%: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/100%: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/25%: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/50%: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/75%: Maya nothing visible; kit: unmapped
+- Display/Rendering/Stroke Display Quality/Custom...: Maya Stroke Display Quality; kit: unmapped
+- Effects/Get Effects Asset...: Maya Content Browser; kit: unmapped
+- File/ATOM/Create ATOM Template...: Maya Maya Atom Template Options; kit: unmapped
+- File/ATOM/Export Animation...: Maya Maya Atom Exporter Options; kit: unmapped
+- File/ATOM/Import Animation...: Maya Maya Atom Importer Options; kit: unmapped
+- Fluids/Add/Edit Contents/Initial States...: Maya Content Browser; kit: unmapped
+- Fluids/Add/Edit Contents/Paint Fluids Tool: Maya tool tool Paint Fluids Tool; kit: unmapped
+- Fluids/Get Example.../Fluid: Maya Content Browser; kit: unmapped
+- Fluids/Get Example.../Ocean/Pond: Maya Content Browser; kit: unmapped
+- Generate/Auto Paint/Paint Grid: Maya nothing visible; kit: unmapped
+- Generate/Auto Paint/Paint Random: Maya nothing visible; kit: unmapped
+- Generate/Get Brush...: Maya Content Browser; kit: unmapped
+- Generate/Get Settings from Selected Stroke: Maya nothing visible; kit: unmapped
+- Generate/Make Paintable: Maya nothing visible; kit: unmapped
+- Generate/Mesh Quality Attributes: Maya Paint Effects Mesh Quality; kit: unmapped
+- Generate/Paint Effects Globals: Maya Paint Effects Globals; kit: unmapped
+- Generate/Paint Effects Tool: Maya tool tool Paint Effects Tool; kit: unmapped
+- Generate/Paint on Paintable Objects: Maya nothing visible; kit: unmapped
+- Generate/Paint on View Plane: Maya nothing visible; kit: unmapped
+- Generate/Preset Blending: Maya nothing visible; kit: unmapped
+- Generate/Reset Template Brush: Maya nothing visible; kit: unmapped
+- Generate/Save Brush Preset...: Maya Save Brush Preset; kit: unmapped
+- Generate/Select Brush/Stroke Names Containing...: Maya Select Brush/Stroke Names Containing...; kit: unmapped
+- Generate/Share One Brush: Maya nothing visible; kit: unmapped
+- Generate/Template Brush Settings...: Maya Paint Effects Brush Settings; kit: unmapped
+- Key/Set Current Character Set/Character Set Editor: Maya Relationship Editor; kit: unmapped
+- Key/Set Current Character Set/None: Maya nothing visible; kit: unmapped
+- Mesh Tools/Paint Reduce Weights: Maya nothing visible; kit: unmapped
+- Mesh Tools/Paint Transfer Attributes: Maya tool tool Paint Attributes Tool; kit: unmapped
+- Mesh Tools/Sculpting Tools/Clone Target Tool: Maya tool tool Clone Target Tool; kit: unmapped
+- Mesh Tools/Sculpting Tools/Erase Target Tool: Maya tool tool Erase Target Tool; kit: unmapped
+- Mesh Tools/Sculpting Tools/Imprint Tool: Maya tool tool Imprint Tool; kit: unmapped
+- Mesh Tools/Sculpting Tools/Mask Target Tool: Maya tool tool Mask Target Tool; kit: unmapped
+- Mesh Tools/Sculpting Tools/Smooth Target Tool: Maya tool tool Smooth Target Tool; kit: unmapped
+- Modify/Asset/Export Proxy Asset...: Maya nothing visible; kit: unmapped
+- Modify/Convert/Paint Effects to Curves: Maya nothing visible; kit: unmapped
+- Modify/Convert/Paint Effects to NURBS: Maya nothing visible; kit: unmapped
+- Modify/Convert/Paint Effects to Polygons: Maya nothing visible; kit: unmapped
+- Modify/Paint Scripts Tool: Maya tool tool Paint Scripts Tool; kit: unmapped
+- Playback/Cached Playback/Cached Playback: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Cached Playback preferences: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Color preferences: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Evaluation Cache: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Flush cache: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Viewport Hardware Cache: Maya nothing visible; kit: unmapped
+- Playback/Cached Playback/Viewport Software Cache: Maya nothing visible; kit: unmapped
+- Render/Cancel Batch Render: Maya nothing visible; kit: unmapped
+- Render/Create Backburner Job...: Maya BackBurner for Maya; kit: unmapped
+- Render/Export Pre-Compositing: Maya nothing visible; kit: unmapped
+- Render/Run Render Diagnostics: Maya nothing visible; kit: unmapped
+- Render/Test Resolution/10% Settings (96x54): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/110% Settings (1056x594): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/125% Settings (1200x675): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/150% Settings (1440x810): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/25% Settings (240x135): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/50% Settings (480x270): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/75% Settings (720x405): Maya nothing visible; kit: unmapped
+- Render/Test Resolution/Camera Panel: Maya nothing visible; kit: unmapped
+- Render/Test Resolution/Render Settings (960x540): Maya nothing visible; kit: unmapped
+- Select/Use Constraints...: Maya Polygon Selection Constraints; kit: unmapped
+- Skin/Interactive Bind Skin Tool: Maya tool tool Interactive Skin Binding Tool; kit: unmapped
+- Stereo/Editors/Custom Multi Rig...: Maya nothing visible; kit: unmapped
+- Stereo/Editors/Custom Stereo Rig...: Maya nothing visible; kit: unmapped
+- Surfaces/Birail/Birail 3+ Tool: Maya tool tool Birail 3+ Tool; kit: unmapped
+- Surfaces/Booleans/Difference Tool: Maya tool tool NURBS Boolean Difference Tool; kit: unmapped
+- Surfaces/Booleans/Intersection Tool: Maya tool tool NURBS Boolean Intersection Tool; kit: unmapped
+- Surfaces/Booleans/Union Tool: Maya tool tool NURBS Boolean Union Tool; kit: unmapped
+- Surfaces/Round Tool: Maya tool tool Round Tool; kit: unmapped
+- Surfaces/Stitch/Stitch Edges Tool: Maya tool tool Stitch Tool; kit: unmapped
+- Surfaces/Surface Editing/Surface Editing Tool: Maya tool tool Surface Editing Tool; kit: unmapped
+- Surfaces/Surface Fillet/Fillet Blend Tool: Maya tool tool Fillet Blend Tool; kit: unmapped
+- Surfaces/Trim Tool: Maya tool tool Trim Tool; kit: unmapped
+- Texturing/Create PSD Network...: Maya nothing visible; kit: unmapped
+- Texturing/Edit PSD Network...: Maya nothing visible; kit: unmapped
+- Texturing/NURBS Texture Placement Tool: Maya tool tool Texture Placement Tool; kit: unmapped
+- Toon/Assign Paint Effects Brush to Toon Lines: Maya nothing visible; kit: unmapped
+- Toon/Get Toon Example...: Maya Content Browser; kit: unmapped
+- Toon/Paint Line Attributes/Border Color: Maya nothing visible; kit: unmapped
+- Toon/Paint Line Attributes/Crease Color: Maya nothing visible; kit: unmapped
+- Toon/Paint Line Attributes/Line Offset: Maya nothing visible; kit: unmapped
+- Toon/Paint Line Attributes/Line Opacity: Maya nothing visible; kit: unmapped
+- Toon/Paint Line Attributes/Line Width: Maya nothing visible; kit: unmapped
+- Toon/Paint Line Attributes/Profile Color: Maya nothing visible; kit: unmapped
+- Windows/Animation Editors/MotionMaker Editor: Maya nothing visible; kit: unmapped
+- Windows/Autodesk Assistant: Maya nothing visible; kit: unmapped
+- Windows/General Editors/Adobe(R) After Effects(R) Live Link: Maya AE Live Link; kit: unmapped
+- Windows/General Editors/Asset Editor: Maya Asset Editor; kit: unmapped
+- Windows/General Editors/Channel Control: Maya Channel Control; kit: unmapped
+- Windows/General Editors/Evaluation Toolkit: Maya Evaluation Toolkit; kit: unmapped
+- Windows/General Editors/Namespace Editor: Maya Namespace Editor; kit: unmapped
+- Windows/General Editors/Profiler: Maya Profiler; kit: unmapped
+- Windows/Minimize Application: Maya nothing visible; kit: unmapped
+- Windows/Modeling Editors/Crease Sets: Maya nothing visible; kit: unmapped
+- Windows/Modeling Editors/Paint Effects: Maya Paint Effects tool Paint Effects Tool; kit: unmapped
+- Windows/Raise Application Windows: Maya nothing visible; kit: unmapped
+- Windows/Raise Main Window: Maya nothing visible; kit: unmapped
+- Windows/Relationship Editors/Camera Sets: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/Partitions: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/Render Pass Sets: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/UV Linking/Hair/UV: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/UV Linking/Paint Effects/UV: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/UV Linking/Texture-Centric: Maya Relationship Editor; kit: unmapped
+- Windows/Relationship Editors/UV Linking/UV-Centric: Maya Relationship Editor; kit: unmapped
+- Windows/Rendering Editors/Custom Stereo Rig Editor: Maya Custom Stereo Rig Editor; kit: unmapped
+- Windows/Settings/Preferences/Panel Editor: Maya Panels; kit: unmapped
+- Windows/UI Elements/Cut Slider: Maya Cut Slider; kit: unmapped
+- Windows/UI Elements/Time Slider: Maya nothing visible; kit: unmapped
+- nCache/Attach Cache...: Maya nothing visible; kit: unmapped
+- nCache/Paint Cache Weights Tool: Maya tool tool Paint Cache Weights Tool; kit: unmapped
+- nCloth/Get nCloth Example...: Maya Content Browser; kit: unmapped
+- nCloth/Paint Texture Properties/Bend: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Bend Angle Dropoff: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Bounce: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Collide Strength: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Compression: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Damp: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Deformability: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Drag: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Field Magnitude: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Friction: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Input Attract: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Lift: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Mass: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Rest Length Scale: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Restitution Angle: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Rigidity: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Stickiness: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Stretch: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Tangential Drag: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Thickness: Maya nothing visible; kit: unmapped
+- nCloth/Paint Texture Properties/Wrinkle: Maya nothing visible; kit: unmapped
+- nCloth/Paint Vertex Properties/Bend Angle Dropoff: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Bounce: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Collide Strength: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Damp: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Deformability: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Drag: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Field Magnitude: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Friction: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Lift: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Mass: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Restitution Angle: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Rigidity: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Stickiness: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Tangential Drag: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Thickness: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nCloth/Paint Vertex Properties/Wrinkle: Maya tool tool Paint nCloth Attributes Tool; kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Glue Strength: Maya nothing visible; kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Strength: Maya nothing visible; kit: unmapped
+- nConstraint/Paint Properties by Texture Map/Weight: Maya nothing visible; kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Glue Strength: Maya nothing visible; kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Strength: Maya nothing visible; kit: unmapped
+- nConstraint/Paint Properties by Vertex Map/Weight: Maya nothing visible; kit: unmapped
+- nConstraint/nConstraint Membership Tool: Maya tool tool nConstraint Membership Tool; kit: unmapped
+- nHair/Add Paint Effects Output to Hair: Maya nothing visible; kit: unmapped
+- nHair/Assign Paint Effects Brush to Hair: Maya nothing visible; kit: unmapped
+- nHair/Get Hair Example...: Maya Content Browser; kit: unmapped
+- nHair/Paint Hair Textures/Baldness: Maya nothing visible; kit: unmapped
+- nHair/Paint Hair Textures/Hair Color: Maya nothing visible; kit: unmapped
+- nHair/Paint Hair Textures/Specular Color: Maya nothing visible; kit: unmapped
+- nParticles/Create Options/Balls: Maya nothing visible; kit: unmapped
+- nParticles/Create Options/Cloud: Maya nothing visible; kit: unmapped
+- nParticles/Create Options/Point: Maya nothing visible; kit: unmapped
+- nParticles/Create Options/Thick Cloud: Maya nothing visible; kit: unmapped
+- nParticles/Create Options/Water: Maya nothing visible; kit: unmapped
+- nParticles/Get nParticle Example...: Maya Content Browser; kit: unmapped
+- nParticles/Paint Soft Body Weights Tool: Maya tool tool Paint Attributes Tool; kit: unmapped
+- nParticles/Particle Collision Event Editor: Maya Particle Collision Event Editor; kit: unmapped
+- nParticles/Particle Tool: Maya tool tool Particle Tool; kit: unmapped
+- nParticles/Sprite Wizard...: Maya nothing visible; kit: unmapped
+- nParticles/nParticle Tool: Maya tool tool Particle Tool; kit: unmapped
+- Cache/Alembic Cache/Reference Alembic...: Maya ; maya: modal / hang
+- Cache/Alembic Cache/Replace Alembic...: Maya ; maya: modal / hang
+- Cache/GPU Cache/Export All...: Maya ; maya: modal / hang
+- Cache/GPU Cache/Export Selection...: Maya ; maya: modal / hang
+- Cache/GPU Cache/Import...: Maya ; maya: modal / hang
+- Create/Scene Assembly/Assembly Definition...: Maya ; maya: modal / hang
+- Create/Scene Assembly/Assembly Reference...: Maya ; maya: modal / hang
+- File/Assign Offline File...: Maya ; maya: modal / hang
+- Modify/Asset/Assign Template...: Maya ; maya: modal / hang
+- Modify/Prefix Hierarchy Names...: Maya ; maya: modal / hang
+- Skin/Export Weight Maps...: Maya ; maya: modal / hang
+- Skin/Import Weights Maps...: Maya ; maya: modal / hang
+- Windows/Settings/Preferences/ML Toolkit: Maya ; maya: modal / hang
+- Audio/Delete Sounds/No sounds available: Maya ; maya: no command
+- Audio/No sounds available: Maya ; maya: no command
+- Display/Rendering/Camera/Light Manipulator/Select Camera or Light: Maya ; maya: no command
+- Edit/Delete by Type/Sounds/No sounds available: Maya ; maya: no command
+- Mesh Display/Assign Existing Set/No bakesets defined: Maya ; maya: no command
+- Control/Set Current Character Set: Maya ; maya: not in menus
+- Key/Set Current Character Set: Maya ; maya: not in menus
+- Mesh Tools/Hide Modeling Toolkit: Maya ; maya: not in menus
+- Render/Render Using: Maya ; maya: not in menus
+- Render/Test Resolution: Maya ; maya: not in menus
+- Stereo/Create/Multi Stereo Rig: Maya ; maya: not in menus
+- Windows/General Editors/Hypergraph: Maya ; maya: not in menus
+- Windows/LookdevX Graph Editor: Maya ; maya: not in menus
+- Windows/Output Window: Maya ; maya: not in menus
+- Windows/USD Layer Editor: Maya ; maya: not in menus
+- Windows/Workspaces: Maya ; maya: not in menus
+- Deform/Paint Membership: Maya tool tool Paint Set Membership Tool; tool (kit operator): name differs -> kit op paint.weight_paint_toggle
+- Deform/Paint Weights/Blend Shape: Maya tool tool Paint Blend Shape Weights Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Cluster: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Delta Mush: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Jiggle: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Lattice: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Nonlinear: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Proximity Wrap: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/ShrinkWrap: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Tension: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Texture Deformer: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Deform/Paint Weights/Wire: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op allset.paint_deformer_weights
+- Mesh Display/Paint Vertex Color Tool: Maya tool tool Paint Vertex Color Tool; tool (kit operator): name differs -> kit op paint.vertex_paint_toggle
+- Mesh Display/Vertex Normal Edit Tool: Maya tool tool Vertex Normal Edit Tool; tool (kit operator): name differs -> kit v3d transform.rotate_normal
+- Mesh Tools/Sculpting Tools/Amplify Tool: Maya tool tool Amplify Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Bulge Tool: Maya tool tool Bulge Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Fill Tool: Maya tool tool Fill Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Flatten Tool: Maya tool tool Flatten Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Foamy Tool: Maya tool tool Foamy Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Freeze Tool: Maya tool tool Freeze Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Grab Tool: Maya tool tool Grab Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Knife Tool: Maya tool tool Knife Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Pinch Tool: Maya tool tool Pinch Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Relax Tool: Maya tool tool Relax Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Repeat Tool: Maya tool tool Repeat Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Scrape Tool: Maya tool tool Scrape Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Sculpt Tool: Maya tool tool Sculpt Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Smear Tool: Maya tool tool Smear Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Spray Tool: Maya tool tool Spray Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Mesh Tools/Sculpting Tools/Wax Tool: Maya tool tool Wax Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Modify/Paint Attributes Tool: Maya tool tool Paint Attributes Tool; tool (kit operator): name differs -> kit op paint.weight_paint_toggle
+- Modify/Transformation Tools/Move Normal Tool: Maya tool tool Move Normal Tool; tool (kit operator): name differs -> kit v3d transform.shrink_fatten
+- Modify/Transformation Tools/Proportional Modification Tool: Maya tool tool Proportional Modification Tool; tool (kit operator): name differs -> kit op wm.context_toggle
+- Select/Shortest Edge Path Tool: Maya tool tool Select Shortest Edge Path Tool; tool (kit operator): name differs -> kit op mesh.shortest_path_select
+- Skin/Paint Skin Weights: Maya Skin Tools tool Skin Tools Paint Weights; tool (kit operator): name differs -> kit op allset.paint_skin_weights
+- Surfaces/Sculpt Geometry Tool: Maya tool tool Sculpt Geometry Tool; tool (kit operator): name differs -> kit op allset.sculpt_tool
+- Texturing/3D Paint Tool: Maya tool tool 3D Paint Tool; tool (kit operator): name differs -> kit op paint.texture_paint_toggle
+- UV/3D Grab UV Tool: Maya tool tool 3D UV Grab Tool; tool (kit operator): name differs -> kit op wm.tool_set_by_id
+- Visualize/Blue Pencil: Maya Blue Pencil tool Blue Pencil; tool (kit operator): name differs -> kit v3d wm.tool_set_by_id
+- nCloth/Paint Vertex Properties/Bend: Maya tool tool Paint nCloth Attributes Tool; tool (kit operator): name differs -> kit op allset.ncloth_paint_vertex
+- nCloth/Paint Vertex Properties/Compression: Maya tool tool Paint nCloth Attributes Tool; tool (kit operator): name differs -> kit op allset.ncloth_paint_vertex
+- nCloth/Paint Vertex Properties/Input Attract: Maya tool tool Paint nCloth Attributes Tool; tool (kit operator): name differs -> kit op allset.ncloth_paint_vertex
+- nCloth/Paint Vertex Properties/Rest Length Scale: Maya tool tool Paint nCloth Attributes Tool; tool (kit operator): name differs -> kit op allset.ncloth_paint_vertex
+- nCloth/Paint Vertex Properties/Stretch: Maya tool tool Paint nCloth Attributes Tool; tool (kit operator): name differs -> kit op allset.ncloth_paint_vertex
+- nHair/Paint Hair Follicles: Maya Paint Hair Follicles Settings tool Paint Scripts Tool; tool (kit operator): name differs -> kit op allset.paint_hair_follicles
+- nHair/Scale Hair Tool: Maya tool; tool (kit operator): name differs -> kit op allset.groom_brush
+- Create/Curve Tools/Pencil Curve Tool: Maya tool tool Pencil Curve Tool; tool (kit operator): same name -> kit op allset.pencil_curve
+- Curves/Add Points Tool: Maya tool tool Add Points Tool; tool (kit operator): same name -> kit v3d allset.add_points
+- Mesh Tools/Quad Draw: Maya tool tool Quad Draw; tool (kit operator): same name -> kit op allset.quad_draw_start
+- Modify/Align Tool: Maya tool tool Align Tool; tool (kit operator): same name -> kit op allset.align_tool
+- Modify/Snap Together Tool: Maya tool tool Snap Together Tool; tool (kit operator): same name -> kit op allset.snap_together
+- Modify/Transformation Tools/Show Manipulator Tool: Maya tool tool Show Manipulator Tool; tool (kit operator): same name -> kit v3d allset.show_manipulator
+- Modify/Transformation Tools/Type Manipulator: Maya tool tool Type Manipulator; tool (kit operator): same name -> kit v3d allset.type_manipulator
+- UV/3D Cut and Sew UV Tool: Maya tool tool 3D Cut and Sew UV Tool; tool (kit operator): same name -> kit op allset.cut_sew_tool_set
+- Modify/Transformation Tools/Move/Rotate/Scale Tool: Maya tool tool Move/Rotate/Scale Tool; tool: name differs -> kit tool builtin.transform
+- Modify/Transformation Tools/Move Tool: Maya tool tool Move Tool; tool: same name -> kit tool builtin.move
+- Modify/Transformation Tools/Rotate Tool: Maya tool tool Rotate Tool; tool: same name -> kit tool builtin.rotate
+- Modify/Transformation Tools/Scale Tool: Maya tool tool Scale Tool; tool: same name -> kit tool builtin.scale
+- Modify/Transformation Tools/Universal Manipulator: Maya tool tool Universal Manipulator; tool: same name -> kit tool allset.universal_manip

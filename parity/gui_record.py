@@ -31,6 +31,17 @@ def record(pattern):
             import maya.mel as mel
             mel.eval("TextureViewWindow")
             cmds.refresh(force=True)
+        if "_al_merge" in name:
+            # Merge Layers acts on the Animation Layer Editor's selection: the Channel Box / Layer Editor Anim tab
+            # must exist (an artist merges from it)
+            import maya.mel as mel
+            for c in ('if (!`isChannelBoxVisible`) ToggleChannelsLayers;', 'ChannelBoxLayerEditor',
+                      'setChannelBoxLayerEditorTab "Anim"', 'layerEditorShowAnimationTab'):
+                try:
+                    mel.eval(c)
+                except Exception:
+                    pass
+            cmds.refresh(force=True)
         desc, parity = common.header(path)
         g, info = common.run_scenario(path)
         cmds.refresh(force=True)          # let the UI-side callbacks (snapping, evaluation) run like an artist's session

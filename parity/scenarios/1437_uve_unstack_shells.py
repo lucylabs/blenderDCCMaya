@@ -1,5 +1,5 @@
 """UV Editor > Modify > Unstack Shells (UVUnstackShells) on two combined planes whose UV shells overlap."""
-PARITY = {'unverified': 'no valid Maya recording: the runtime command changes nothing when run from a script (GUI and headless); the meshes/history/outputs it would change are skipped, so this row is not counted as PASS', 'tol': {}, 'skip': ['meshes', 'history', 'outputs'], 'accepted': 'UVUnstackShells runs performUnstackShells, which changes nothing when called from a script (GUI and headless Maya, UV Editor open); the kit runs the menu behaviour. Needs a recording driven through the UV Editor UI.', 'menu': ['UV Editor/Modify/Unstack Shells']}
+PARITY = {'unverified': "no valid Maya recording: the runtime command changes nothing from a script (GUI and headless), and triggering the UV Editor's real Modify menu action (Qt QAction, parity/ui/gui_drive_record.py, 2026-11-26) changes nothing either; needs an artist's click with the UV Editor focused", 'tol': {}, 'skip': ['meshes', 'history', 'outputs'], 'accepted': 'UVUnstackShells runs performUnstackShells, which changes nothing when called from a script (GUI and headless Maya, UV Editor open); the kit runs the menu behaviour. Needs a recording driven through the UV Editor UI.', 'menu': ['UV Editor/Modify/Unstack Shells']}
 
 import maya.cmds as cmds
 import maya.mel as mel

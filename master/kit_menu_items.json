@@ -555,9 +555,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Outliner / Purge — Blender has no node of this type: delete it in the Outliner, or File > Clean Up > Purge for unused data."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Edit/Delete by Type/Sounds/No sounds available",
@@ -1345,9 +1345,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "World colour or Point Light — Blender has no ambient light: raise the World colour (World Properties > Surface) for light from every side, or add a Point Light."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Create/Lights/Directional Light",
@@ -1395,9 +1395,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Point Light — Blender has no volume light: add a Point Light; in EEVEE its Custom Distance (Light Properties) ends the light at a radius."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Create/Cameras/Camera",
@@ -1565,9 +1565,9 @@
 "menu_set": "Common",
 "section": "Construction Aids",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Add menu (Shift+A) — Blender doesn't have this built in; Add (Shift+A) and the Extra Objects extension have the closest shapes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Create/Free Image Plane",
@@ -1705,9 +1705,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Set — Blender has no partitions (sets whose members can't be in another set of the partition): use Create > Sets > Set."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Create/Sets/Quick Select Set...",
@@ -1725,9 +1725,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser — Blender assets are data-blocks marked as assets (Asset Browser), not containers."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Create/Asset/Create Asset with Transform",
@@ -1735,9 +1735,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser — Blender assets are data-blocks marked as assets (Asset Browser), not containers."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Select/All",
@@ -3395,9 +3395,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Remove from Asset",
@@ -3405,9 +3405,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Export Proxy Asset...",
@@ -3445,9 +3445,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Lock Unpublished Attributes",
@@ -3475,9 +3475,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.publish_node",
+"note": ""
 },
 {
 "path": "Modify/Asset/Unpublish Node",
@@ -3515,9 +3515,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Parent Anchor",
@@ -3525,9 +3525,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Child Anchor",
@@ -3535,9 +3535,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Asset Browser / library overrides — Blender has no assets with published attributes: mark data-blocks as assets, expose values with library overrides or custom properties."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Modify/Asset/Advanced Assets/Node Unpublishing/Unpublish Selection Transform",
@@ -4185,9 +4185,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.manipulators_display",
+"note": ""
 },
 {
 "path": "Display/Hide/Camera Manipulators",
@@ -4195,9 +4195,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.manipulators_display",
+"note": ""
 },
 {
 "path": "Display/Show/Show Selection",
@@ -4565,9 +4565,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.manipulators_display",
+"note": ""
 },
 {
 "path": "Display/Show/Camera Manipulators",
@@ -4575,9 +4575,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.manipulators_display",
+"note": ""
 },
 {
 "path": "Display/Toggle Show/Hide",
@@ -5205,9 +5205,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Display/NURBS/Rough",
@@ -5215,9 +5215,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Display/NURBS/Medium",
@@ -5225,9 +5225,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Display/NURBS/Fine",
@@ -5235,9 +5235,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Display/NURBS/Custom Smoothness",
@@ -5245,9 +5245,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Viewport Overlays — Blender draws this through the Viewport Overlays popover or Object properties > Viewport Display; there is no per-camera visibility."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Display/Animation/Lattice Points",
@@ -5515,9 +5515,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Blender editors — Blender has no editor by this name: any area's editor-type menu gives the closest editor."
+"kit_status": "runs",
+"kit_action": "op:allset.viewport_window",
+"note": ""
 },
 {
 "path": "Windows/General Editors/Adobe(R) After Effects(R) Live Link",
@@ -5895,9 +5895,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Blender editors — Blender has no editor by this name: any area's editor-type menu gives the closest editor."
+"kit_status": "runs",
+"kit_action": "op:allset.open_editor",
+"note": ""
 },
 {
 "path": "Windows/Rendering Editors/Shading Group Attributes",
@@ -5945,9 +5945,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Blender editors — Blender has no editor by this name: any area's editor-type menu gives the closest editor."
+"kit_status": "runs",
+"kit_action": "op:allset.open_editor",
+"note": ""
 },
 {
 "path": "Windows/Relationship Editors/Display Layers",
@@ -5965,9 +5965,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Blender editors — Blender has no editor by this name: any area's editor-type menu gives the closest editor."
+"kit_status": "runs",
+"kit_action": "op:allset.open_editor",
+"note": ""
 },
 {
 "path": "Windows/Relationship Editors/Light Linking/Light-Centric",
@@ -6105,9 +6105,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Timeline header — The Range Slider is part of the Timeline header in Blender: it hides with the Timeline."
+"kit_status": "runs",
+"kit_action": "op:allset.range_slider_toggle",
+"note": ""
 },
 {
 "path": "Windows/UI Elements/Command Line",
@@ -6155,9 +6155,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Ctrl+Alt+Space — Blender keeps no list of hidden UI elements: Ctrl+Alt+Space in the full-screen view brings the layout back, the items above show or hide one part."
+"kit_status": "runs",
+"kit_action": "op:allset.ui_elements",
+"note": ""
 },
 {
 "path": "Windows/UI Elements/Restore UI Elements",
@@ -6165,9 +6165,9 @@
 "menu_set": "Common",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Ctrl+Alt+Space — Blender keeps no list of hidden UI elements: Ctrl+Alt+Space in the full-screen view brings the layout back, the items above show or hide one part."
+"kit_status": "runs",
+"kit_action": "op:allset.ui_elements",
+"note": ""
 },
 {
 "path": "Windows/Settings/Preferences/Preferences",
@@ -6655,9 +6655,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Subdivision Surface modifier — Blender's smooth proxy is the Subdivision Surface modifier: there is no mirror proxy."
+"kit_status": "runs",
+"kit_action": "op:allset.smooth_proxy",
+"note": ""
 },
 {
 "path": "Mesh/Smooth Proxy/Crease Tool",
@@ -6925,9 +6925,9 @@
 "menu_set": "Modeling",
 "section": "Face",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Edit mode — Blender: invisible faces = delete or hide faces, reorder vertices = Mesh > Sort Elements, project a curve = Knife Project."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Edit Mesh/Duplicate",
@@ -6975,9 +6975,9 @@
 "menu_set": "Modeling",
 "section": "Curve",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Edit mode — Blender: invisible faces = delete or hide faces, reorder vertices = Mesh > Sort Elements, project a curve = Knife Project."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Edit Mesh/Split Mesh with Projected Curve",
@@ -7935,9 +7935,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Curve edit mode — Blender curves don't have this command: use curve edit tools or Geometry Nodes (Resample = Rebuild, Fillet Curve, Offset, Trim)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Curves/Insert Knot",
@@ -7965,9 +7965,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Curve edit mode — Blender curves don't have this command: use curve edit tools or Geometry Nodes (Resample = Rebuild, Fillet Curve, Offset, Trim)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Curves/CV Hardness",
@@ -7995,9 +7995,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Curve edit mode — Blender curves don't have this command: use curve edit tools or Geometry Nodes (Resample = Rebuild, Fillet Curve, Offset, Trim)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Curves/Bezier Curves/Anchor Presets/Bezier",
@@ -8135,9 +8135,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Birail/Birail 3+ Tool",
@@ -8185,9 +8185,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Bevel Plus",
@@ -8275,9 +8275,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Project Curve on Surface",
@@ -8285,9 +8285,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Trim Tool",
@@ -8305,9 +8305,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Extend",
@@ -8315,9 +8315,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Insert Isoparms",
@@ -8335,9 +8335,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Round Tool",
@@ -8375,9 +8375,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Surface Fillet/Circular Fillet",
@@ -8385,9 +8385,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Surfaces/Surface Fillet/Freeform Fillet",
@@ -8415,9 +8415,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "NURBS surface edit mode — Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with polygons."
+"kit_status": "runs",
+"kit_action": "op:allset.sculpt_tool",
+"note": ""
 },
 {
 "path": "Surfaces/Surface Editing/Surface Editing Tool",
@@ -9465,9 +9465,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Modifiers — Blender deformers are modifiers (Properties > Modifiers) with vertex-group weights: no deformer sets or tweak nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Deform/Jiggle/Jiggle Disk Cache Attributes",
@@ -10705,9 +10705,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Grease Pencil / Geometry Nodes — Blender has no Paint Effects: draw strokes with Grease Pencil, scatter geometry with Geometry Nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Generate/Brush Animation/Make Brush Spring",
@@ -10715,9 +10715,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Grease Pencil / Geometry Nodes — Blender has no Paint Effects: draw strokes with Grease Pencil, scatter geometry with Geometry Nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Generate/Brush Animation/Bake Spring Animation",
@@ -10725,9 +10725,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Grease Pencil / Geometry Nodes — Blender has no Paint Effects: draw strokes with Grease Pencil, scatter geometry with Geometry Nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Generate/Curve Utilities/Simplify Stroke Path Curves",
@@ -10775,9 +10775,9 @@
 "menu_set": "Modeling",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Grease Pencil / Geometry Nodes — Blender has no Paint Effects: draw strokes with Grease Pencil, scatter geometry with Geometry Nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Generate/Auto Paint/Paint Grid",
@@ -11375,9 +11375,9 @@
 "menu_set": "Rigging",
 "section": "Bind",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Bind Skin / Paint Skin Weights — Blender has no volume capsules to drag: Bind Skin gives Maya's closest-distance weights, then paint them (Skin > Paint Skin Weights)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Skin/Unbind Skin",
@@ -12635,9 +12635,9 @@
 "menu_set": "Animation",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Timeline Playback popover — Blender's playback options are in the Timeline's Playback popover; there is no cached-playback toggle."
+"kit_status": "runs",
+"kit_action": "op:allset.maya_preferences",
+"note": ""
 },
 {
 "path": "Playback/Set Range to/Selected",
@@ -12945,9 +12945,9 @@
 "menu_set": "Animation",
 "section": "Snapshot",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Motion Paths — Blender shows motion with Motion Paths (Object properties); there is no animated sweep surface (the kit has Animation Snapshot, ghosting and Create Turntable)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Visualize/Time Slider Bookmarks/Create",
@@ -13095,9 +13095,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Particle system — Blender particles are a particle system on a mesh: instancing = Render As Object / Collection; there are no goals, sprite wizard or collision events."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nParticles/Instancer",
@@ -13145,9 +13145,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Particle system — Blender particles are a particle system on a mesh: instancing = Render As Object / Collection; there are no goals, sprite wizard or collision events."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nParticles/Create Options/Point",
@@ -13205,9 +13205,9 @@
 "menu_set": "FX",
 "section": "Emit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Emit from Object — Blender particles come from a mesh: select a mesh and use Emit from Object (a particle system on it)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nParticles/Emit from Object",
@@ -13325,9 +13325,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
@@ -13345,9 +13345,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Add/Edit Contents/Initial States...",
@@ -13395,9 +13395,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Extend Fluid",
@@ -13405,9 +13405,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Edit Fluid Resolution",
@@ -13455,9 +13455,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Add Dynamic Locator/Dynamic Simple",
@@ -13465,9 +13465,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Add Dynamic Locator/Dynamic Surface",
@@ -13475,9 +13475,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Add Preview Plane",
@@ -13495,9 +13495,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Create Boat/Make Boat",
@@ -13505,9 +13505,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Create Boat/Make Motor Boat",
@@ -13515,9 +13515,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fluids/Create Wake",
@@ -13525,9 +13525,9 @@
 "menu_set": "FX",
 "section": "Ocean/Pond",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Mantaflow fluid — Blender fluids are Mantaflow domains (Physics > Fluid): no 2D containers, contents painting, ponds or boats; Ocean is a modifier."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCloth/Create Passive Collider",
@@ -13565,9 +13565,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth modifier — Blender cloth is a Cloth modifier (Physics properties): rest shape, output space and texture maps are not separate nodes."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCloth/Display Current Mesh",
@@ -14715,9 +14715,9 @@
 "menu_set": "FX",
 "section": "Edit",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Hair curves — Blender hair = Curves objects groomed in Sculpt mode; there are no follicles or nHair dynamics (use the Hair Dynamics node group)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nHair/Modify Curves/Lock Length",
@@ -14865,9 +14865,9 @@
 "menu_set": "FX",
 "section": "Tools",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Hair curves — Blender hair = Curves objects groomed in Sculpt mode; there are no follicles or nHair dynamics (use the Hair Dynamics node group)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nHair/Scale Hair Tool",
@@ -14875,9 +14875,9 @@
 "menu_set": "FX",
 "section": "Tools",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Hair curves — Blender hair = Curves objects groomed in Sculpt mode; there are no follicles or nHair dynamics (use the Hair Dynamics node group)."
+"kit_status": "runs",
+"kit_action": "op:allset.groom_brush",
+"note": ""
 },
 {
 "path": "nHair/Transplant Hair",
@@ -14885,9 +14885,9 @@
 "menu_set": "FX",
 "section": "Tools",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Hair curves — Blender hair = Curves objects groomed in Sculpt mode; there are no follicles or nHair dynamics (use the Hair Dynamics node group)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nHair/Delete Hair",
@@ -14965,9 +14965,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Cloth pin group / Rigid Body Constraint — Blender has no nConstraints: pin cloth with a vertex group (Cloth > Shape > Pin Group), connect rigid bodies with Rigid Body Constraints."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nConstraint/Transform Constraint",
@@ -15225,9 +15225,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Physics cache (Bake) — Blender caches each simulation in its Physics properties (Bake / Free Bake): merging, replacing or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCache/Merge Caches/Maya Fluid",
@@ -15235,9 +15235,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Physics cache (Bake) — Blender caches each simulation in its Physics properties (Bake / Free Bake): merging, replacing or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCache/Replace Caches/nObject",
@@ -15245,9 +15245,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Physics cache (Bake) — Blender caches each simulation in its Physics properties (Bake / Free Bake): merging, replacing or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCache/Replace Caches/Maya Fluid",
@@ -15255,9 +15255,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Physics cache (Bake) — Blender caches each simulation in its Physics properties (Bake / Free Bake): merging, replacing or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCache/Enable All Caches on Selected",
@@ -15325,9 +15325,9 @@
 "menu_set": "FX",
 "section": "Frame",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Physics cache (Bake) — Blender caches each simulation in its Physics properties (Bake / Free Bake): merging, replacing or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "nCache/Paint Cache Weights Tool",
@@ -15585,9 +15585,9 @@
 "menu_set": "FX",
 "section": "Nucleus",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Force fields / Rigid Body World — Blender fields are Force Field objects; rigid body solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fields/Solvers/Initial State/Set Initial State",
@@ -15595,9 +15595,9 @@
 "menu_set": "FX",
 "section": "Fluids",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Force fields / Rigid Body World — Blender fields are Force Field objects; rigid body solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fields/Solvers/Initial State/Save State As Example...",
@@ -15655,9 +15655,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Force fields / Rigid Body World — Blender fields are Force Field objects; rigid body solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fields/Solvers/Create Pin Constraint",
@@ -15695,9 +15695,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Force fields / Rigid Body World — Blender fields are Force Field objects; rigid body solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Fields/Solvers/Set Active Key",
@@ -15825,9 +15825,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Quick Effects — Blender's Object > Quick Effects has Smoke, Fire, Liquid and Explode; Fireworks, Lightning, Shatter and Flow aren't built in (Cell Fracture extension for Shatter)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Effects/Flow/Create Curve Flow",
@@ -15855,9 +15855,9 @@
 "menu_set": "FX",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Force field off — Blender: set the curve's force field Type to None (Physics > Force Field)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Effects/Lightning",
@@ -15875,9 +15875,9 @@
 "menu_set": "FX",
 "section": "Create",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Quick Effects — Blender's Object > Quick Effects has Smoke, Fire, Liquid and Explode; Fireworks, Lightning, Shatter and Flow aren't built in (Cell Fracture extension for Shatter)."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Effects/Smoke",
@@ -16155,9 +16155,9 @@
 "menu_set": "Rendering",
 "section": "Render Settings",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Render properties — Blender's render settings are in Properties > Render / Output: render diagnostics, Backburner and NURBS tessellation have no counterpart."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Render/Run Render Diagnostics",
@@ -16425,9 +16425,9 @@
 "menu_set": "Rendering",
 "section": "Geometry",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Line Art / Freestyle — Blender toon lines are Line Art (Grease Pencil) or Freestyle; line attributes are Line Art modifiers, not painted maps."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Toon/Paint Line Attributes/Line Width",
@@ -16805,9 +16805,9 @@
 "menu_set": "",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic import — Blender's Alembic import already keeps the file linked (Mesh Sequence Cache); replace = import again, About = the Blender manual."
+"kit_status": "runs",
+"kit_action": "op:wm.url_open",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Create New Cache",
@@ -16865,9 +16865,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Merge Caches",
@@ -16875,9 +16875,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Delete Cache",
@@ -16885,9 +16885,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Append to Cache",
@@ -16895,9 +16895,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Replace Cache Frame",
@@ -16905,9 +16905,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Delete Cache Frame",
@@ -16915,9 +16915,9 @@
 "menu_set": "",
 "section": "",
 "option_box": true,
-"kit_status": "greyed-noted",
-"kit_action": "",
-"note": "Alembic / Mesh Sequence Cache — Blender plays geometry caches as Alembic files in a Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."
+"kit_status": "runs",
+"kit_action": "op:allset.uifix_c_run",
+"note": ""
 },
 {
 "path": "Cache/Geometry Cache/Delete History Ahead of Cache",

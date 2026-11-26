@@ -1,5 +1,5 @@
 """Playback > Set Range to > Sound Length (PlaybackRangeSound) with a 2 s clip at frame 1."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'unverified': 'the GUI golden failed at sound -file (Maya: cannot open sound file: libaudiofile missing): re-record in GUI Maya with libaudiofile on LD_LIBRARY_PATH (README, Batch 7 audio)', 'menu': ['Playback/Set Range to/Sound Length']}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Playback/Set Range to/Sound Length'], 'gui': "recorded in GUI Maya through the real menu and dialogs (parity/ui/gui_drive_record.py, 2026-11-26); libaudiofile on LD_LIBRARY_PATH; Set Range to Sound Length leaves 1-120: Maya reads the Time Slider's displayed sound and cmds.sound doesn't display it"}
 
 import maya.cmds as cmds
 import maya.mel as mel

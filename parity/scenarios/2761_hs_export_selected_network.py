@@ -1,5 +1,5 @@
 """Hypershade > File > Export Selected Network (HypershadeExportSelectedNetwork) of a selected material."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Hypershade/File/Export Selected Network'], 'unverified': "the runtime command acts on UI state (hyperShadePanelMenuCommand isn't in headless mayapy; it opens a file dialog): record in GUI Maya (gui_record.py)"}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Hypershade/File/Export Selected Network'], 'gui': 'recorded in GUI Maya through the real menu and dialogs (parity/ui/gui_drive_record.py, 2026-11-26); Export Selection file dialog answered with files/b16/hs_export_net.ma; the scene is unchanged (same as headless)'}
 
 import maya.cmds as cmds
 import maya.mel as mel

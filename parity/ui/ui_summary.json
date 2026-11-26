@@ -1,0 +1,8090 @@
+[
+{
+"path": "File/New Scene",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 6
+},
+{
+"path": "File/Save Scene",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 4
+},
+{
+"path": "File/Save Scene As...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "File/Archive Scene",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "File/Optimize Scene Size",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 26,
+"matched": null
+},
+{
+"path": "File/Assign Offline File...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "File/Create Reference...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 15,
+"matched": null
+},
+{
+"path": "Edit/Keys/Cut Keys",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 11,
+"matched": 10
+},
+{
+"path": "Edit/Keys/Copy Keys",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 9,
+"matched": 8
+},
+{
+"path": "Edit/Keys/Paste Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Edit/Keys/Delete Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 11
+},
+{
+"path": "Edit/Keys/Scale Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 13
+},
+{
+"path": "Edit/Keys/Snap Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 11
+},
+{
+"path": "Edit/Keys/Bake Simulation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 22,
+"matched": 15
+},
+{
+"path": "Edit/Delete by Type/Non-Deformer History",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Edit/Delete by Type/Channels",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "Edit/Delete by Type/Static Channels",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "Edit/Delete by Type/Non-particle Expressions",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 1
+},
+{
+"path": "Edit/Duplicate Special",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 9
+},
+{
+"path": "Edit/Transfer Attribute Values",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 7,
+"matched": null
+},
+{
+"path": "Edit/Group",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Edit/Ungroup",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit/LOD (Level of Detail)/Create LOD Group",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Edit/LOD (Level of Detail)/Generate LOD Meshes",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 22,
+"matched": null
+},
+{
+"path": "Edit/Parent",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Edit/Unparent",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Create/NURBS Primitives/Sphere",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 10
+},
+{
+"path": "Create/NURBS Primitives/Cube",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 10
+},
+{
+"path": "Create/NURBS Primitives/Cylinder",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 11
+},
+{
+"path": "Create/NURBS Primitives/Cone",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 11
+},
+{
+"path": "Create/NURBS Primitives/Plane",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 9
+},
+{
+"path": "Create/NURBS Primitives/Torus",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 12
+},
+{
+"path": "Create/NURBS Primitives/Circle",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 8
+},
+{
+"path": "Create/NURBS Primitives/Square",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 7
+},
+{
+"path": "Create/Polygon Primitives/Sphere",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 5
+},
+{
+"path": "Create/Polygon Primitives/Cube",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 8
+},
+{
+"path": "Create/Polygon Primitives/Cylinder",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Create/Polygon Primitives/Cone",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Create/Polygon Primitives/Torus",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 7
+},
+{
+"path": "Create/Polygon Primitives/Plane",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 6
+},
+{
+"path": "Create/Polygon Primitives/Polygon Disc",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Create/Polygon Primitives/Platonic Solid",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 5
+},
+{
+"path": "Create/Polygon Primitives/Pyramid",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 6
+},
+{
+"path": "Create/Polygon Primitives/Prism",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 7
+},
+{
+"path": "Create/Polygon Primitives/Pipe",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 9
+},
+{
+"path": "Create/Polygon Primitives/Helix",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 11
+},
+{
+"path": "Create/Polygon Primitives/Gear",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 11
+},
+{
+"path": "Create/Polygon Primitives/Soccer Ball",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 4
+},
+{
+"path": "Create/Polygon Primitives/Super Ellipse",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 8
+},
+{
+"path": "Create/Polygon Primitives/Spherical Harmonics",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 13
+},
+{
+"path": "Create/Polygon Primitives/Ultra Shape",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 22,
+"matched": 22
+},
+{
+"path": "Create/Lights/Ambient Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 1
+},
+{
+"path": "Create/Lights/Directional Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Create/Lights/Point Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Create/Lights/Spot Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 4
+},
+{
+"path": "Create/Lights/Area Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 2
+},
+{
+"path": "Create/Lights/Volume Light",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Create/Cameras/Camera",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 20,
+"matched": 20
+},
+{
+"path": "Create/Cameras/Camera and Aim",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 20,
+"matched": 20
+},
+{
+"path": "Create/Cameras/Camera, Aim and Up",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 20,
+"matched": 20
+},
+{
+"path": "Create/Sweep Mesh",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/CV Curve Tool",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/EP Curve Tool",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/Bezier Curve Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/Three Point Circular Arc",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/Two Point Circular Arc",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Adobe(R) Illustrator(R) Object...",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 10,
+"matched": null
+},
+{
+"path": "Create/Construction Plane",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Create/Free Image Plane",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Create/Scene Assembly/Assembly Definition...",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Create/Sets/Set",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Create/Sets/Partition",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Create/Asset/Create Asset",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 3
+},
+{
+"path": "Create/Asset/Create Asset with Transform",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 0
+},
+{
+"path": "Select/Similar",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Select/Contiguous Edges",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Select/Surface Border",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Soft Modification Tool",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "Modify/Reset Transformations",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Modify/Freeze Transformations",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 3
+},
+{
+"path": "Modify/Match Transformations/Match All Transforms",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Modify/Match Transformations/Match Translation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Modify/Match Transformations/Match Rotation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Modify/Match Transformations/Match Scaling",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 5
+},
+{
+"path": "Modify/Match Transformations/Match Pivots",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Modify/Bake Pivot",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Modify/Snap Align Objects/Point to Point",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Modify/Snap Align Objects/2 Points to 2 Points",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Modify/Snap Align Objects/3 Points to 3 Points",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Modify/Snap Align Objects/Align Objects",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Replace Objects",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Convert/NURBS to Polygons",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "Modify/Convert/NURBS to Subdiv",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Convert/Polygons to Subdiv",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Convert/Polygon Edges to Curve",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Modify/Convert/Subdiv to Polygons",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 6,
+"matched": null
+},
+{
+"path": "Modify/Convert/Subdiv to NURBS",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to Polygons",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to NURBS",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to Curves",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Modify/Convert/Texture to Geometry",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 13,
+"matched": null
+},
+{
+"path": "Modify/Convert/Geometry to Bounding Box",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 5
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Asset/Add to Asset",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 2
+},
+{
+"path": "Modify/Asset/Remove from Asset",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Modify/Asset/Export Proxy Asset...",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Modify/Asset/Publish Attributes",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Modify/Asset/Publish Connections",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Modify/Asset/Assign Template...",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish as Selection Transform",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Parent Anchor",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Child Anchor",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Display/Grid",
+"kind": "option",
+"verdict": "differs",
+"diffs": 4,
+"fields": 9,
+"matched": 7
+},
+{
+"path": "Display/Heads Up Display/Poly Count",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Display/Toggle Show/Hide",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Display/Polygons/Metadata/Visualize Metadata",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 7,
+"matched": null
+},
+{
+"path": "Display/Polygons/Custom Polygon Display",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 38,
+"matched": null
+},
+{
+"path": "Display/NURBS/Custom",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "Display/NURBS/Hull",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Display/NURBS/Rough",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Display/NURBS/Medium",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Display/NURBS/Fine",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Display/NURBS/Custom Smoothness",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 8
+},
+{
+"path": "Windows/General Editors/Hypergraph: Hierarchy",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Hypergraph: Connections",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Mesh/Booleans/Union",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Difference (A - B)",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Difference (B - A)",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Intersection",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Slice",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Hole Punch",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Cut Out",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Booleans/Split Edges",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Mesh/Combine",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 1
+},
+{
+"path": "Mesh/Conform",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Mesh/Reduce",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 20,
+"matched": 2
+},
+{
+"path": "Mesh/Remesh",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Mesh/Retopologize",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 16,
+"matched": null
+},
+{
+"path": "Mesh/Smooth",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 21,
+"matched": 5
+},
+{
+"path": "Mesh/Unsmooth",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Mesh/Quadrangulate",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 4
+},
+{
+"path": "Mesh/Mirror",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 9
+},
+{
+"path": "Mesh/Clipboard Actions/Copy Attributes",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Mesh/Clipboard Actions/Paste Attributes",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Mesh/Clipboard Actions/Clear Clipboard",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Mesh/Transfer Attributes",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "Mesh/Transfer Shading Sets",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Mesh/Cleanup...",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 18,
+"matched": 16
+},
+{
+"path": "Mesh/Smooth Proxy/Subdiv Proxy",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 20,
+"matched": null
+},
+{
+"path": "Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Mesh/Smooth Proxy/Crease Tool",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit Mesh/Add Divisions",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 1
+},
+{
+"path": "Edit Mesh/Bevel",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 10
+},
+{
+"path": "Edit Mesh/Smart Bevel",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 9
+},
+{
+"path": "Edit Mesh/Bridge",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 8
+},
+{
+"path": "Edit Mesh/Circularize",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 5
+},
+{
+"path": "Edit Mesh/Connect",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Extrude",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 6
+},
+{
+"path": "Edit Mesh/Merge",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Transform",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Edit Mesh/Average Vertices",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Edit Mesh/Chamfer Vertices",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Edit Edge Flow",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Edit Mesh/Assign Invisible Faces",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Edit Mesh/Duplicate",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Extract",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Poke",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Edit Mesh/Wedge",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Edit Mesh/Project Curve on Mesh",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 1
+},
+{
+"path": "Edit Mesh/Split Mesh with Projected Curve",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Mesh Tools/Append to Polygon",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Connect",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Crease Tool",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Create Polygon",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Insert Edge Loop",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Make Hole",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Multi-Cut",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Offset Edge Loop",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 5
+},
+{
+"path": "Mesh Tools/Paint Reduce Weights",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Pinch Tool",
+"kind": "option",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Slide Edge",
+"kind": "option",
+"verdict": "tool: name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Target Weld",
+"kind": "option",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Average",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Mesh Display/Reverse",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Mesh Display/Set to Face",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Mesh Display/Set Vertex Normal",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Mesh Display/Soften/Harden Edges",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Apply Color",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Create Empty Set",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Mesh Display/Prelight (Maya)",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 17,
+"matched": 7
+},
+{
+"path": "Curves/Bend",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Curves/Curl",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Curves/Scale Curvature",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Curves/Smooth",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Curves/Straighten",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Curves/Duplicate Surface Curves",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Curves/Align",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Curves/Attach",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 3
+},
+{
+"path": "Curves/Detach",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Curves/Open/Close",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "Curves/Fillet",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 1
+},
+{
+"path": "Curves/Cut",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 8,
+"matched": 2
+},
+{
+"path": "Curves/Intersect",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 6,
+"matched": null
+},
+{
+"path": "Curves/Extend/Extend Curve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 4
+},
+{
+"path": "Curves/Extend/Extend Curve On Surface",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 3
+},
+{
+"path": "Curves/Insert Knot",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Curves/Offset/Offset Curve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 1
+},
+{
+"path": "Curves/Offset/Offset Curve On Surface",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 1
+},
+{
+"path": "Curves/CV Hardness",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Curves/Fit B-spline",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Curves/Project Tangent",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 4
+},
+{
+"path": "Curves/Rebuild",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 2
+},
+{
+"path": "Curves/Reverse Direction",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Surfaces/Loft",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 7,
+"matched": 6
+},
+{
+"path": "Surfaces/Planar",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Surfaces/Revolve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 8
+},
+{
+"path": "Surfaces/Birail/Birail 1 Tool",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 1
+},
+{
+"path": "Surfaces/Birail/Birail 2 Tool",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 2
+},
+{
+"path": "Surfaces/Birail/Birail 3+ Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 10,
+"matched": null
+},
+{
+"path": "Surfaces/Extrude",
+"kind": "option",
+"verdict": "differs",
+"diffs": 3,
+"fields": 8,
+"matched": 3
+},
+{
+"path": "Surfaces/Boundary",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 0
+},
+{
+"path": "Surfaces/Square",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 0
+},
+{
+"path": "Surfaces/Bevel",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 3
+},
+{
+"path": "Surfaces/Bevel Plus",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 12,
+"matched": null
+},
+{
+"path": "Surfaces/Duplicate NURBS Patch",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Surfaces/Align",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Surfaces/Attach",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 3
+},
+{
+"path": "Surfaces/Detach",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Surfaces/Open/Close",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 6,
+"matched": null
+},
+{
+"path": "Surfaces/Intersect",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 1
+},
+{
+"path": "Surfaces/Project Curve on Surface",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 1
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Untrim",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "Surfaces/Extend",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 5
+},
+{
+"path": "Surfaces/Insert Isoparms",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 4
+},
+{
+"path": "Surfaces/Offset",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Stitch/Stitch Surface Points",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Stitch/Global Stitch",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 1
+},
+{
+"path": "Surfaces/Surface Fillet/Circular Fillet",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 1
+},
+{
+"path": "Surfaces/Surface Fillet/Freeform Fillet",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 6,
+"matched": null
+},
+{
+"path": "Surfaces/Surface Fillet/Fillet Blend Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 12,
+"matched": null
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Union Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Difference Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Intersection Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Surfaces/Rebuild",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 4
+},
+{
+"path": "Surfaces/Reverse Direction",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Deform/Blend Shape",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 4
+},
+{
+"path": "Deform/Cluster",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Deform/Delta Mush",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 3
+},
+{
+"path": "Deform/ML Deformer",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Deform/Tension",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 10
+},
+{
+"path": "Deform/Solidify",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Deform/Lattice",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 3
+},
+{
+"path": "Deform/Proximity Wrap",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 0
+},
+{
+"path": "Deform/Wrap",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 1
+},
+{
+"path": "Deform/ShrinkWrap",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 7
+},
+{
+"path": "Deform/Morph",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Deform/Wire",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Pose Space Deformation/Create Pose Interpolator",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "Deform/Nonlinear/Bend",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Deform/Nonlinear/Flare",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 3
+},
+{
+"path": "Deform/Nonlinear/Sine",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 2
+},
+{
+"path": "Deform/Nonlinear/Squash",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 3
+},
+{
+"path": "Deform/Nonlinear/Twist",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Deform/Nonlinear/Wave",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 3
+},
+{
+"path": "Deform/Soft Modification Tool",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 1
+},
+{
+"path": "Deform/Sculpt",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 6
+},
+{
+"path": "Deform/Texture",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 5
+},
+{
+"path": "Deform/Jiggle/Jiggle Deformer",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 5
+},
+{
+"path": "Deform/Jiggle/Jiggle Disk Cache",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 0
+},
+{
+"path": "Deform/Point On Curve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 1
+},
+{
+"path": "Deform/Blend Shape/Add",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 10,
+"matched": 3
+},
+{
+"path": "Deform/Blend Shape/Remove",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "Deform/Blend Shape/Swap",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Deform/Wire/Add",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Deform/Wire/Add Holder",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Deform/Wire/Parent Base Wire",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Deform/Wire/Remove",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Deform/Wire/Reset",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Deform/Wire/Wire Dropoff Locator",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Mirror Deformer Weights",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/Automatic",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 6
+},
+{
+"path": "UV/Camera-based",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "UV/Contour Stretch",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 2
+},
+{
+"path": "UV/Normal-Based",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "UV/Cylindrical",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "UV/Planar",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 5
+},
+{
+"path": "UV/Spherical",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "UV/Auto Seams",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "UV/Merge UVs",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Create Interactive Groom Splines",
+"kind": "option",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Density Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Place Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Length Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Cut Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Width Brush",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Comb Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Grab Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Twist Brush",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Smooth Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Noise Brush",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Clump Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Part Brush",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Freeze Brush",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Interactive Grooming Tools/Select Brush",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Cache/Create New Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Generate/Cache/Import Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Generate/Cache/Export Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Generate/Cache/Replace Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Generate/Cache/Delete Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Brush Animation/Loop Brush Animation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 0
+},
+{
+"path": "Generate/Brush Animation/Make Brush Spring",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 0
+},
+{
+"path": "Generate/Brush Animation/Bake Spring Animation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "Generate/Curve Utilities/Make Pressure Curve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "Generate/Auto Paint/Paint Grid",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 14,
+"matched": null
+},
+{
+"path": "Generate/Auto Paint/Paint Random",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 10,
+"matched": null
+},
+{
+"path": "Generate/Preset Blending",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Key/Set Key",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 3
+},
+{
+"path": "Key/Set Breakdown Key",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 3
+},
+{
+"path": "Key/Cut Keys",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 11,
+"matched": 10
+},
+{
+"path": "Key/Copy Keys",
+"kind": "option",
+"verdict": "differs",
+"diffs": 1,
+"fields": 9,
+"matched": 8
+},
+{
+"path": "Key/Paste Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Key/Delete Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 11
+},
+{
+"path": "Key/Scale Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 13
+},
+{
+"path": "Key/Snap Keys",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 11
+},
+{
+"path": "Key/Bake Simulation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 22,
+"matched": 15
+},
+{
+"path": "Key/Create Character Set",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Key/Create Subcharacter Set",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 7
+},
+{
+"path": "Key/Redirect",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Visualize/Create Turntable...",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Visualize/Create Animation Snapshot",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 5
+},
+{
+"path": "Visualize/Create Animated Sweep",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 7
+},
+{
+"path": "Constrain/Parent",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 10
+},
+{
+"path": "Constrain/Point",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 6
+},
+{
+"path": "Constrain/Orient",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 6
+},
+{
+"path": "Constrain/Scale",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 7
+},
+{
+"path": "Constrain/Aim",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 14,
+"matched": 6
+},
+{
+"path": "Constrain/Pole Vector",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Constrain/Motion Paths/Attach to Motion Path",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 15,
+"matched": 9
+},
+{
+"path": "Constrain/Motion Paths/Flow Path Object",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 3
+},
+{
+"path": "Constrain/Closest Point",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "Constrain/Point On Poly",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 1
+},
+{
+"path": "Constrain/Geometry",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Constrain/Normal",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 6
+},
+{
+"path": "Constrain/Tangent",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 6
+},
+{
+"path": "Constrain/UV Pin",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 4
+},
+{
+"path": "Constrain/Proximity Pin",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 6
+},
+{
+"path": "Constrain/Remove Target",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 10
+},
+{
+"path": "Constrain/Modify Constrained Axis...",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "nParticles/Fill Object",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "nParticles/Goal",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "nParticles/Instancer",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Soft Body",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 2
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Springs",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 16,
+"matched": 0
+},
+{
+"path": "nParticles/Create Emitter",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 26,
+"matched": 0
+},
+{
+"path": "nParticles/Emit from Object",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 26,
+"matched": null
+},
+{
+"path": "nParticles/Make Collide",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/3D Container",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 22,
+"matched": null
+},
+{
+"path": "Fluids/2D Container",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 21,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/Emitter",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 15,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/Emit from Object",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/Gradients",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 8,
+"matched": 0
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/With Curve",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 16,
+"matched": 0
+},
+{
+"path": "Fluids/Add/Edit Contents/Initial States...",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Fluids/Ocean",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 2
+},
+{
+"path": "Fluids/Pond",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Extend Fluid",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Fluids/Edit Fluid Resolution",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 3
+},
+{
+"path": "Fluids/Make Collide",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Boat",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Simple",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Surface",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Create Boat/Float Selected Object(s)",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Create Boat/Make Boat",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Create Boat/Make Motor Boat",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Fluids/Create Wake",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 0
+},
+{
+"path": "nCloth/Create Passive Collider",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "nCloth/Create nCloth",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "nCloth/Delete History",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "nCloth/Paint Texture Properties/Bounce",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Collide Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Field Magnitude",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Friction",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Stickiness",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Thickness",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Tangential Drag",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Compression",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Damp",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Deformability",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Drag",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Input Attract",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Lift",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Mass",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Rest Length Scale",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Restitution Angle",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Rigidity",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Stretch",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Wrinkle",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Create Hair",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 15,
+"matched": null
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "nHair/Make Selected Curves Dynamic",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 0
+},
+{
+"path": "nHair/Modify Curves/Straighten",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "nHair/Modify Curves/Smooth",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "nHair/Modify Curves/Curl",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "nHair/Modify Curves/Bend",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "nHair/Modify Curves/Scale Curvature",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 2
+},
+{
+"path": "nHair/Randomize Follicles",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "nHair/Transplant Hair",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 0
+},
+{
+"path": "nConstraint/Component",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "nConstraint/Component to Component",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Force Field",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Point to Surface",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Slide on Surface",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Tearable Surface",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "nConstraint/Transform Constraint",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Attract to Matching Mesh",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Disable Collision",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Exclude Collide Pairs",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Weld Adjacent Borders",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Glue Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Weight",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Glue Strength",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Weight",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Create New Cache/nObject",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 10,
+"matched": null
+},
+{
+"path": "nCache/Create New Cache/Maya Fluid",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 17,
+"matched": null
+},
+{
+"path": "nCache/Merge Caches/nObject",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 0
+},
+{
+"path": "nCache/Merge Caches/Maya Fluid",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 18,
+"matched": 0
+},
+{
+"path": "nCache/Replace Caches/nObject",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 11,
+"matched": 0
+},
+{
+"path": "nCache/Replace Caches/Maya Fluid",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 18,
+"matched": 0
+},
+{
+"path": "nCache/Append to Cache",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Delete Cache",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "nCache/Replace Cache Frame",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Delete Cache Frame",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 0
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Create Particle Disk Cache",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 4,
+"matched": null
+},
+{
+"path": "Fields/Solvers/Air",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 21,
+"matched": 8
+},
+{
+"path": "Fields/Solvers/Drag",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 16,
+"matched": 9
+},
+{
+"path": "Fields/Solvers/Gravity",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 15,
+"matched": 8
+},
+{
+"path": "Fields/Solvers/Newton",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 6
+},
+{
+"path": "Fields/Solvers/Radial",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 13,
+"matched": 5
+},
+{
+"path": "Fields/Solvers/Turbulence",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 18,
+"matched": 6
+},
+{
+"path": "Fields/Solvers/Uniform",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 15,
+"matched": 8
+},
+{
+"path": "Fields/Solvers/Vortex",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 15,
+"matched": 8
+},
+{
+"path": "Fields/Solvers/Volume Axis",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 29,
+"matched": null
+},
+{
+"path": "Fields/Solvers/Initial State/Relax Initial State",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 3,
+"matched": null
+},
+{
+"path": "Fields/Solvers/Initial State/Resolve Interpenetration",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 0
+},
+{
+"path": "Fields/Solvers/Initial State/Set Initial State",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 0
+},
+{
+"path": "Fields/Solvers/Create Active Rigid Body",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 21,
+"matched": 5
+},
+{
+"path": "Fields/Solvers/Create Passive Rigid Body",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 21,
+"matched": 5
+},
+{
+"path": "Fields/Solvers/Create Nail Constraint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 0
+},
+{
+"path": "Fields/Solvers/Create Pin Constraint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 3
+},
+{
+"path": "Fields/Solvers/Create Hinge Constraint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 3
+},
+{
+"path": "Fields/Solvers/Create Spring Constraint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 3
+},
+{
+"path": "Fields/Solvers/Create Barrier Constraint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 0
+},
+{
+"path": "Effects/Fire",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 14,
+"matched": null
+},
+{
+"path": "Effects/Fireworks",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 16,
+"matched": 0
+},
+{
+"path": "Effects/Flow/Create Curve Flow",
+"kind": "option",
+"verdict": "kit: generic window",
+"diffs": 0,
+"fields": 8,
+"matched": null
+},
+{
+"path": "Effects/Flow/Create Surface Flow",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 12,
+"matched": null
+},
+{
+"path": "Effects/Flow/Delete Selected Flow",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 2,
+"matched": 0
+},
+{
+"path": "Effects/Lightning",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "Effects/Shatter",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 0
+},
+{
+"path": "Effects/Smoke",
+"kind": "option",
+"verdict": "kit: settings in Adjust Last Operation",
+"diffs": 0,
+"fields": 21,
+"matched": null
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/lambert1",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/openPBR_shader1",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/standardSurface1",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/particleCloud1",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Set NURBS Tessellation",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 6
+},
+{
+"path": "Render/Export Pre-Compositing",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Render/Render Current Frame",
+"kind": "option",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Convert Toon To Polygons",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 0
+},
+{
+"path": "Skeleton/Create Joints",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skeleton/Mirror Joints",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 4,
+"matched": 4
+},
+{
+"path": "Skeleton/Orient Joint",
+"kind": "option",
+"verdict": "differs",
+"diffs": 2,
+"fields": 9,
+"matched": 7
+},
+{
+"path": "Skeleton/Connect Joint",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Skeleton/Create IK Handle",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skeleton/Create IK Spline Handle",
+"kind": "option",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skeleton/Set Preferred Angle",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Skeleton/Assume Preferred Angle",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Skin/Bind Skin",
+"kind": "option",
+"verdict": "differs",
+"diffs": 2,
+"fields": 14,
+"matched": 9
+},
+{
+"path": "Skin/Interactive Bind Skin",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 9,
+"matched": 5
+},
+{
+"path": "Skin/Unbind Skin",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 3,
+"matched": 3
+},
+{
+"path": "Skin/Go to Bind Pose",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Initialize Skin Layers",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Skin/Delete Skin Layers",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Mirror Skin Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 5
+},
+{
+"path": "Skin/Copy Skin Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 5
+},
+{
+"path": "Skin/Smooth Skin Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 5
+},
+{
+"path": "Skin/Hammer Skin Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Copy Vertex Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Paste Vertex Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Prune Small Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 1
+},
+{
+"path": "Skin/Reset Default Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Normalize Weights/Disable Weight Normalization",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Normalize Weights/Enable Weight Post Normalization",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Normalize Weights/Enable Weight Normalization",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Normalize Weights/Normalize Weights",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Export Weight Maps...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 5,
+"matched": null
+},
+{
+"path": "Skin/Import Weights Maps...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 0,
+"matched": null
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Move Skinned Joints",
+"kind": "option",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Edit Influences/Add Influence",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 2
+},
+{
+"path": "Skin/Edit Influences/Remove Influence",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Edit Influences/Remove Unused Influences",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 0,
+"matched": 0
+},
+{
+"path": "Skin/Substitute Geometry",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 3
+},
+{
+"path": "Control/Create Character Set",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 10,
+"matched": 8
+},
+{
+"path": "Control/Create Subcharacter Set",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 7,
+"matched": 7
+},
+{
+"path": "Control/Redirect",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": 1,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Reference Alembic...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 15,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Import Alembic...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 6,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Export All to Alembic...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 28,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Export Selection to Alembic...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 28,
+"matched": null
+},
+{
+"path": "Cache/Geometry Cache/Create New Cache",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 11,
+"matched": null
+},
+{
+"path": "Cache/Geometry Cache/Export Cache",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 12,
+"matched": null
+},
+{
+"path": "Cache/Geometry Cache/Replace Cache",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Merge Caches",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Delete Cache",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 1,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Append to Cache",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 5,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Replace Cache Frame",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 12,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Delete Cache Frame",
+"kind": "option",
+"verdict": "match",
+"diffs": 0,
+"fields": 6,
+"matched": 0
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "option",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Import...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 2,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Export All...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Export Selection...",
+"kind": "option",
+"verdict": "kit: operator dialog",
+"diffs": 0,
+"fields": 9,
+"matched": null
+},
+{
+"path": "File/Assign Offline File...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "File/ATOM/Export Animation...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "File/ATOM/Import Animation...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "File/ATOM/Create ATOM Template...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "File/Reference Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Repeat",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Recent Commands List",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Cut",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Copy",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Paste",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Edit/Delete by Type/Sounds/No sounds available",
+"kind": "item",
+"verdict": "maya: no command",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/NURBS Primitives/Interactive Creation",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/NURBS Primitives/Exit On Completion",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Polygon Primitives/Interactive Creation",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Polygon Primitives/Exit On Completion",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Cameras/Multi Stereo Rig",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Measure Tools/Parameter Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Measure Tools/Arc Length Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Scene Assembly/Assembly Definition...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Create/Scene Assembly/Assembly Reference...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Select/Shortest Edge Path Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Select/Use Constraints...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "item",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "item",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "item",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Type Manipulator",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "item",
+"verdict": "tool: same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Move/Rotate/Scale Tool",
+"kind": "item",
+"verdict": "tool: name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Show Manipulator Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/None",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Move",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Rotate",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Scale",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Transform",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Align Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Prefix Hierarchy Names...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to Polygons",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to NURBS",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Convert/Paint Effects to Curves",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Asset/Export Proxy Asset...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Modify/Asset/Assign Template...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Heads Up Display/Cache",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Heads Up Display/Current Asset",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Hide/Light Manipulators",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Hide/Camera Manipulators",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Show/Light Manipulators",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Show/Camera Manipulators",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Object Display/Fast Interaction",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Polygons/Metadata/Visualize Metadata",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Polygons/Limit to Selected",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Animation/IK Handle Size...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Camera/Light Manipulator/Select Camera or Light",
+"kind": "item",
+"verdict": "maya: no command",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Paint Effects Mesh Display",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/0%",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/25%",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/50%",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/75%",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/100%",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/Custom...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Frame All in All Views",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Frame Selection in All Views",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Display/Frame Selection with Children in All Views",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Home",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Autodesk Assistant",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Workspaces",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Attribute Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Channel Box / Layer Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Tool Settings",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Hypergraph",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Viewport",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Adobe(R) After Effects(R) Live Link",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Asset Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Attribute Spread Sheet",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Component Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Connection Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Channel Control",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Display Layer Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/File Path Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Namespace Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Script Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Command Shell",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Profiler",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/General Editors/Evaluation Toolkit",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Modeling Editors/Modeling Toolkit",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Modeling Editors/Paint Effects",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Modeling Editors/UV Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Modeling Editors/Crease Sets",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Graph Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Dope Sheet",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Time Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/MotionMaker Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Sequencer",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Trax Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Motion Trail Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Ghosting Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Quick Rig",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/HumanIK",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Shape Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Pose Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Animation Editors/Expression Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Render View",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Render Settings",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Hypershade",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Render Setup",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Light Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Custom Stereo Rig Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Rendering Flags",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Rendering Editors/Shading Group Attributes",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Animation Layers",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Camera Sets",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Character Sets",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Deformer Sets",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Display Layers",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Dynamic Relationships",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Light Linking/Light-Centric",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Light Linking/Object-Centric",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Partitions",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Render Pass Sets",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/Sets",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Texture-Centric",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/UV-Centric",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Paint Effects/UV",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Hair/UV",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Status Line",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Shelf",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Time Slider",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Cut Slider",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Range Slider",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Command Line",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Help Line",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Tool Box",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Hide All UI Elements",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Show All UI Elements",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/UI Elements/Restore UI Elements",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Preferences",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Hotkey Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Color Settings",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Marking Menu Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Shelf Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Panel Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/ML Toolkit",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Settings/Preferences/Plug-in Manager",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Outliner",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Node Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/LookdevX Graph Editor",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Content Browser",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/USD Layer Editor",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Output Window",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Minimize Application",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Raise Main Window",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Windows/Raise Application Windows",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Hide Modeling Toolkit",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Paint Reduce Weights",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Tool",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Pinch Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Modify Current Set",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Color Set Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Assign Existing Set/No bakesets defined",
+"kind": "item",
+"verdict": "maya: no command",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Mesh Display/Edit Assigned Set",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Curves/Add Points Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Curves/Edit Curve Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Birail/Birail 3+ Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Surface Fillet/Fillet Blend Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Union Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Difference Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Surfaces/Booleans/Intersection Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Pose Space Deformation/Pose Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Jiggle/Jiggle Disk Cache Attributes",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Blend Shape/Edit Normalization Groups",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Dynamic Geometry Attributes...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Edit Membership Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/UV Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/UV Set Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/Best Plane",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "item",
+"verdict": "tool (kit operator): same name",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Make Paintable",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Get Brush...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Template Brush Settings...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Reset Template Brush",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Paint on Paintable Objects",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Paint on View Plane",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Get Settings from Selected Stroke",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Share One Brush",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Select Brush/Stroke Names Containing...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Auto Paint/Paint Grid",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Auto Paint/Paint Random",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Paint Effects Globals",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Mesh Quality Attributes",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Preset Blending",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Generate/Save Brush Preset...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skeleton/Enable IK/FK Control",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Skin Tools...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Export Weight Maps...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Import Weights Maps...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Skin/Bake Deformation to Skin Weights...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Control/Attribute Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Control/Set Current Character Set",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Key/Attribute Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Key/Set Current Character Set",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Cached Playback",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Evaluation Cache",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Viewport Software Cache",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Viewport Hardware Cache",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Flush cache",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Cached Playback preferences",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Cached Playback/Color preferences",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Set Range to/Preferences",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Render Current Frame",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Playback/Render Settings",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Import Audio...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Import Audio Clip to Time Editor...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/No sounds available",
+"kind": "item",
+"verdict": "maya: no command",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Mute",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Adjust Volume",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Delete Sounds/No sounds available",
+"kind": "item",
+"verdict": "maya: no command",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Waveform Display/Top",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Waveform Display/Bottom",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Audio/Waveform Display/Centered",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Motion Trail Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Create Turntable...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Blue Pencil",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Ghosting Editor",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Edit",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Unframe",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Show Bookmarks",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Bookmark Manager",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Get nParticle Example...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Options/Point",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Options/Balls",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Options/Cloud",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Options/Thick Cloud",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Create Options/Water",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Particle Collision Event Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Sprite Wizard...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/Add/Edit Contents/Initial States...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/Get Example.../Fluid",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Fluids/Get Example.../Ocean/Pond",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Get nCloth Example...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Bounce",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Collide Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Field Magnitude",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Friction",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Stickiness",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Thickness",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Tangential Drag",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Compression",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Damp",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Deformability",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Drag",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Input Attract",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Lift",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Mass",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Rest Length Scale",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Restitution Angle",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Rigidity",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Stretch",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Texture Properties/Wrinkle",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Get Hair Example...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Paint Hair Textures/Baldness",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Paint Hair Textures/Hair Color",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Paint Hair Textures/Specular Color",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Assign Paint Effects Brush to Hair",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Add Paint Effects Output to Hair",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nHair/Scale Hair Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/nConstraint Membership Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Glue Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Weight",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Glue Strength",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Weight",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Attach Cache...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "nCache/Edit Oversampling or Cache Settings...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Effects/Get Effects Asset...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "item",
+"verdict": "tool (kit operator): name differs",
+"diffs": 1,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/Create PSD Network...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/Edit PSD Network...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Render Using",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Run Render Diagnostics",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Export Pre-Compositing",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Render Current Frame",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Redo Previous Render",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Redo Previous IPR Render",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Cancel Batch Render",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Show Batch Render",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Create Backburner Job...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Line Width",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Line Offset",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Line Opacity",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Profile Color",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Crease Color",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Paint Line Attributes/Border Color",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Assign Paint Effects Brush to Toon Lines",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Toon/Get Toon Example...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Stereo/Editors/Custom Stereo Rig...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Stereo/Editors/Custom Multi Rig...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Stereo/Create/Multi Stereo Rig",
+"kind": "item",
+"verdict": "maya: not in menus",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Reference Alembic...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/Replace Alembic...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/Alembic Cache/About Alembic...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/Geometry Cache/Import Cache...",
+"kind": "item",
+"verdict": "kit: mapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Import...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Export All...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Export Selection...",
+"kind": "item",
+"verdict": "maya: modal / hang",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Cache/GPU Cache/Refresh All...",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Control/Set Current Character Set/Character Set Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Control/Set Current Character Set/None",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Key/Set Current Character Set/Character Set Editor",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Key/Set Current Character Set/None",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/10% Settings (96x54)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/110% Settings (1056x594)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/125% Settings (1200x675)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/150% Settings (1440x810)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/25% Settings (240x135)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/50% Settings (480x270)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/75% Settings (720x405)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/Camera Panel",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+},
+{
+"path": "Render/Test Resolution/Render Settings (960x540)",
+"kind": "item",
+"verdict": "kit: unmapped",
+"diffs": 0,
+"fields": null,
+"matched": null
+}
+]

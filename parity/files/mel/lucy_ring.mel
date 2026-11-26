@@ -1,0 +1,12 @@
+// A sourced MEL file: a ring of spheres (parity 3128)
+global proc string[] lucyRing(int $count, float $radius)
+{
+    string $made[];
+    for ($i = 0; $i < $count; $i++) {
+        float $a = deg_to_rad(360.0 * $i / $count);
+        string $r[] = `polySphere -r 0.3 -sx 8 -sy 6 -n ("ringBall" + ($i + 1))`;
+        move -a ($radius * cos($a)) 0 ($radius * sin($a)) $r[0];
+        $made[size($made)] = $r[0];
+    }
+    return $made;
+}

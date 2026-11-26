@@ -2746,16 +2746,13 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 
 ## Not attempted yet
 
-Scriptable but left for a later round (43): Paint Effects strokes / toon outlines (the kit has none), nHair display / paint, nCloth / nConstraint texture-vertex map conversions, caches (geometry / nCache / GPU / Alembic reference), headless-mayapy failures (Extend Fluid / Edit Fluid Resolution script errors, isoparm picks for Attach Without Moving / Break / Smooth Tangent, Wire Add Holder, Use Selected as Source, Curve Flow, Per-Point Emission, Smoke sprites, Prelight, per-instance colour sets, Publish Node prompt), and items whose runtime command wasn't found.
+Scriptable but left for a later round (37): Paint Effects strokes / toon outlines (the kit has none), nHair display / paint, nCloth / nConstraint texture-vertex map conversions, caches (geometry / nCache / GPU / Alembic reference), headless-mayapy failures (Extend Fluid / Edit Fluid Resolution script errors, isoparm picks for Attach Without Moving / Break / Smooth Tangent, Wire Add Holder, Use Selected as Source, Curve Flow, Per-Point Emission, Smoke sprites, Prelight, per-instance colour sets, Publish Node prompt), and items whose runtime command wasn't found.
 
 - File/Save Preferences
 - Create/Cameras/Multi Stereo Rig
-- Modify/Asset/Publish Node
 - Display/Polygons/Metadata/Visualize Metadata
-- Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror
 - Mesh Display/Modify Current Set
 - Mesh Display/Edit Assigned Set
-- Deform/Curve Warp
 - Deform/Wrinkle
 - Deform/Jiggle/Jiggle Disk Cache Attributes
 - Deform/Blend Shape/Edit Normalization Groups
@@ -2765,15 +2762,12 @@ Scriptable but left for a later round (43): Paint Effects strokes / toon outline
 - Generate/Mesh Quality Attributes
 - Generate/Preset Blending
 - Skeleton/Enable IK/FK Control
-- Skin/Interactive Bind Skin
 - Control/Set Current Character Set
 - Key/Set Current Character Set
 - Audio/Mute
 - Audio/Adjust Volume
 - Effects/Apply Effect
 - Effects/Collide with Effect
-- Effects/Fireworks
-- Effects/Flow/Create Curve Flow
 - Lighting/Shading/Assign Favorite Material
 - Render/Export Pre-Compositing
 - Stereo/Create/Multi Stereo Rig

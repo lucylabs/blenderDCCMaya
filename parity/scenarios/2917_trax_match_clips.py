@@ -1,5 +1,5 @@
 """Trax Editor > Modify > Match Clips (performMatchClip 0): the box set as clip ghost root, clip1 and clip2 picked."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Trax Editor/Modify/Match Clips'], 'unverified': 'hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI'}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Trax Editor/Modify/Match Clips'], 'gui': 'recorded in GUI Maya through the real menu and dialogs (parity/ui/gui_drive_record.py, 2026-11-26); Maya warns about adding the ghost channels (Continue) and converting clips to absolute (Yes); Match Clips still raises with this selection, as headless'}
 
 import maya.cmds as cmds
 import maya.mel as mel

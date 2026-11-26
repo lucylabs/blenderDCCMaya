@@ -1,139 +1,34 @@
 {
- "transforms": {
-  "prop:box": {
-   "path": "|prop:box",
-   "parent": null,
-   "type": "transform",
-   "shape": "prop:boxShape",
-   "shape_type": "mesh",
-   "translate": [
-    1.0,
-    0.0,
-    0.0
+ "anim": {},
+ "app": "maya-gui",
+ "constraints": [],
+ "date": "2026-11-26T18:16:01",
+ "description": "Reference Editor > Proxy > Remove Proxy (proxyRemove <proxy ref node>) of the inactive lo proxy.",
+ "error": null,
+ "gui_dialogs": [
+  {
+   "answer": "pressed chosen 'Remove'",
+   "buttons": [
+    "Remove",
+    "Cancel"
    ],
-   "rotate": [
-    0.0,
-    0.0,
-    0.0
+   "class": "QMessageBox",
+   "texts": [
+    "Removing the proxy proploRN is not undoable."
    ],
-   "scale": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "rotateOrder": "xyz",
-   "visibility": true,
-   "world_matrix": [
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    1.0,
-    0.0,
-    1.0,
-    0.0,
-    0.0,
-    1.0
-   ],
-   "rotate_pivot_ws": [
-    1.0,
-    0.0,
-    0.0
-   ]
+   "title": "Remove Proxy"
   }
+ ],
+ "history": {
+  "prop:boxShape": [
+   [
+    "prop:polyCube1",
+    "polyCube"
+   ]
+  ]
  },
  "meshes": {
   "prop:boxShape": {
-   "transform": "prop:box",
-   "vertices": 8,
-   "edges": 12,
-   "faces": 6,
-   "points": [
-    [
-     0.5,
-     -0.5,
-     0.5
-    ],
-    [
-     1.5,
-     -0.5,
-     0.5
-    ],
-    [
-     0.5,
-     0.5,
-     0.5
-    ],
-    [
-     1.5,
-     0.5,
-     0.5
-    ],
-    [
-     0.5,
-     0.5,
-     -0.5
-    ],
-    [
-     1.5,
-     0.5,
-     -0.5
-    ],
-    [
-     0.5,
-     -0.5,
-     -0.5
-    ],
-    [
-     1.5,
-     -0.5,
-     -0.5
-    ]
-   ],
-   "face_vertices": [
-    [
-     0,
-     1,
-     3,
-     2
-    ],
-    [
-     2,
-     3,
-     5,
-     4
-    ],
-    [
-     4,
-     5,
-     7,
-     6
-    ],
-    [
-     6,
-     7,
-     1,
-     0
-    ],
-    [
-     1,
-     7,
-     5,
-     3
-    ],
-    [
-     6,
-     0,
-     2,
-     4
-    ]
-   ],
    "edge_vertices": [
     [
      0,
@@ -184,69 +79,7 @@
      1
     ]
    ],
-   "uv_sets": [
-    "map1"
-   ],
-   "uv_set": "map1",
-   "uv_count": 14,
-   "uvs": [
-    [
-     0.33000001311302185,
-     0.0
-    ],
-    [
-     0.6633333563804626,
-     0.0
-    ],
-    [
-     0.33000001311302185,
-     0.25
-    ],
-    [
-     0.6633333563804626,
-     0.25
-    ],
-    [
-     0.33000001311302185,
-     0.5
-    ],
-    [
-     0.6633333563804626,
-     0.5
-    ],
-    [
-     0.33000001311302185,
-     0.75
-    ],
-    [
-     0.6633333563804626,
-     0.75
-    ],
-    [
-     0.33000001311302185,
-     1.0
-    ],
-    [
-     0.6633333563804626,
-     1.0
-    ],
-    [
-     1.0,
-     0.0
-    ],
-    [
-     1.0,
-     0.25
-    ],
-    [
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.25
-    ]
-   ],
+   "edges": 12,
    "face_uvs": [
     [
      [
@@ -356,70 +189,241 @@
       0.25
      ]
     ]
-   ]
+   ],
+   "face_vertices": [
+    [
+     0,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     4
+    ],
+    [
+     4,
+     5,
+     7,
+     6
+    ],
+    [
+     6,
+     7,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     5,
+     3
+    ],
+    [
+     6,
+     0,
+     2,
+     4
+    ]
+   ],
+   "faces": 6,
+   "points": [
+    [
+     0.5,
+     -0.5,
+     0.5
+    ],
+    [
+     1.5,
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ],
+    [
+     1.5,
+     0.5,
+     0.5
+    ],
+    [
+     0.5,
+     0.5,
+     -0.5
+    ],
+    [
+     1.5,
+     0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     1.5,
+     -0.5,
+     -0.5
+    ]
+   ],
+   "transform": "prop:box",
+   "uv_count": 14,
+   "uv_set": "map1",
+   "uv_sets": [
+    "map1"
+   ],
+   "uvs": [
+    [
+     0.33000001311302185,
+     0.0
+    ],
+    [
+     0.6633333563804626,
+     0.0
+    ],
+    [
+     0.33000001311302185,
+     0.25
+    ],
+    [
+     0.6633333563804626,
+     0.25
+    ],
+    [
+     0.33000001311302185,
+     0.5
+    ],
+    [
+     0.6633333563804626,
+     0.5
+    ],
+    [
+     0.33000001311302185,
+     0.75
+    ],
+    [
+     0.6633333563804626,
+     0.75
+    ],
+    [
+     0.33000001311302185,
+     1.0
+    ],
+    [
+     0.6633333563804626,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.25
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "vertices": 8
   }
  },
- "history": {
-  "prop:boxShape": [
-   [
-    "prop:polyCube1",
-    "polyCube"
-   ]
-  ]
- },
- "anim": {},
- "constraints": [],
- "selection": [
-  "propPM"
- ],
- "selection_objects": [
-  "propPM"
- ],
- "scene": {
-  "time": 1.0,
-  "linear": "cm",
-  "angle": "deg",
-  "up": "y"
- },
- "scenario": "2854_ref_remove_proxy",
- "description": "Reference Editor > Proxy > Remove Proxy (proxyRemove <proxy ref node>) of the inactive lo proxy.",
- "parity": {
-  "tol": {},
-  "skip": [
-   "uvs"
-  ],
-  "menu": [
-   "Reference Editor/Proxy/Remove Proxy"
-  ],
-  "unverified": "the menu command acts on UI state (proxyRemove leaves the proxy in place in headless mayapy (a deferred removal)): record in GUI Maya (gui_record.py)"
- },
- "app": "maya",
- "version": "2027",
- "installed": "Autodesk MAYA 2027.3",
- "date": "2026-11-25T12:10:15",
  "outputs": {
-  "out_pm": [
-   "propPM"
-  ],
+  "out_pm": [],
   "out_refs": [
    [
     "propRN",
     true,
     "original",
     "px_hi"
-   ],
-   [
-    "proploRN",
-    false,
-    "lo",
-    "px_lo"
    ]
   ],
   "out_t": [
    "prop:box"
   ]
  },
+ "parity": {
+  "limit": "the kit's referenced mesh is the source file's linked data (read-only): its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1",
+  "menu": [
+   "Reference Editor/Proxy/Remove Proxy"
+  ],
+  "skip": [
+   "uvs"
+  ],
+  "tol": {},
+  "unverified": "hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI"
+ },
+ "recorded_in": "GUI Maya 2027.3 through the real menus and dialogs (parity/ui/gui_drive_record.py; headless copy in golden_headless/)",
+ "recorded_via": "parity/ui/gui_drive_record.py (real menus / dialogs)",
+ "scenario": "2854_ref_remove_proxy",
+ "scene": {
+  "angle": "deg",
+  "linear": "cm",
+  "time": 1.0,
+  "up": "y"
+ },
+ "selection": [],
+ "selection_objects": [],
  "status": "ok",
- "error": null,
- "unsupported": []
+ "transforms": {
+  "prop:box": {
+   "parent": null,
+   "path": "|prop:box",
+   "rotate": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotateOrder": "xyz",
+   "rotate_pivot_ws": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shape": "prop:boxShape",
+   "shape_type": "mesh",
+   "translate": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "type": "transform",
+   "visibility": true,
+   "world_matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "unsupported": [],
+ "version": "2027"
 }

@@ -142,7 +142,7 @@ def now():
 FILES = os.path.join(HERE, "files")
 REEXPORT = os.path.join(OUT, "reexport")
 OUT_REIMPORT = os.path.join(HERE, "out_reimport")
-IO_EXT = {"fbx": ".fbx", "obj": ".obj", "abc": ".abc", "usd": ".usda"}
+IO_EXT = {"fbx": ".fbx", "obj": ".obj", "abc": ".abc", "usd": ".usda", "ma": ".ma"}
 
 
 def import_formats(parity):

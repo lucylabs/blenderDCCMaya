@@ -1229,16 +1229,10 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 
 ## Not attempted yet
 
-Scriptable but still untested (12).
+Scriptable but still untested (6).
 
-- Modify/Asset/Publish Node: PublishNode (doPublishNode) prompts for the published name (a dialog; batch 15's headless run stopped there)
-- Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror
-- Deform/Curve Warp
-- Skin/Interactive Bind Skin
 - Effects/Apply Effect: not in the main-menu dump (Content Browser effects-asset items); read the command string in GUI Maya (menuItem -q -command) first
 - Effects/Collide with Effect: not in the main-menu dump (Content Browser effects-asset items); read the command string in GUI Maya (menuItem -q -command) first
-- Effects/Fireworks
-- Effects/Flow/Create Curve Flow
 - Hypershade/Edit/Convert PSD to Layered Texture: Maya 2027's PSD reader finds no layer sets in a hand-written layered PSD (layer names read as garbage without a 'luni' block, none at all with it): needs a PSD saved by Photoshop
 - Hypershade/Create/Color Utilities/Cpv Color: no cpvColor node type in this Maya (a renderer plug-in node)
 - Reference Editor/Proxy/Switch Tag for Active Proxy to: the tag-switch submenus' command strings aren't in the main-menu dump (Reference Editor); read them in GUI Maya first

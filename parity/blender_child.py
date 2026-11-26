@@ -118,6 +118,18 @@ def _redirected(name, fn):
     return fn
 
 
+_MEL = {}     # this run's kit MEL interpreter (maya.mel.eval of anything the stand-ins above don't cover)
+
+
+def _kit_ma_path(path):
+    full = os.path.abspath(str(path))
+    if full.startswith(_FILES + os.sep):
+        out = os.path.join(common.OUT, "kit_files", os.path.relpath(full, _FILES))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        return out
+    return _maya_home_path(path)
+
+
 class _MissingCommand(common.Unsupported, AttributeError):
     """A command missing from the shim: unsupported when called, and ``hasattr(cmds, name)`` is False (Maya's own
     answer for a command it doesn't have, 2630)."""
@@ -149,6 +161,13 @@ def make_cmds(use_adapters, adapted):
 
     def mel_eval(text):
         """maya.mel.eval: a stand-in keyed "mel:<first word>" in blender_adapters.ADAPTERS, else unsupported."""
+        # several plain statements ("performSetOffsetObject; performSetHierarchyRoot;"): each in turn
+        parts = [p.strip() for p in text.split(";") if p.strip()]
+        if len(parts) > 1 and not any(c in text for c in '{}"()'):
+            res = None
+            for p in parts:
+                res = mel_eval(p)
+            return res
         word = text.strip().split()[0].rstrip(";") if text.strip() else ""
         # MEL function-call syntax with an empty argument list or array: texStackShells({}) == texStackShells
         if "(" in word and text.strip().rstrip(";").strip() == word and word.endswith(")") and \
@@ -168,7 +187,38 @@ def make_cmds(use_adapters, adapted):
             if [key, how] not in adapted:
                 adapted.append([key, how])
             return fn(text)
-        raise common.Unsupported("mel " + word)
+        return kit_mel(text)
+
+    def kit_mel(text):
+        """Any other MEL: the kit's MEL interpreter (mel/), its commands = this run's maya.cmds (adapters too)."""
+        interp = _MEL.get("interp")
+        if interp is None:
+            commands_mod = import_module(MODULE + ".mel.commands")
+            interp_mod = import_module(MODULE + ".mel.interp")
+
+            class Commands(commands_mod.ShimCommands):
+                passthrough = (common.Unsupported,)
+
+                def has(self, name):
+                    return hasattr(cmds, name)
+
+                def function(self, name):
+                    return getattr(cmds, name)
+
+            def unknown(_it, name, _args):
+                raise common.Unsupported("mel " + name)
+            interp = interp_mod.Interpreter(commands=Commands(shim=cmds))
+            interp.unknown.append(unknown)
+            _MEL["interp"] = interp
+        values = import_module(MODULE + ".mel.values")
+        try:
+            return values.to_python(interp.run(text))
+        except values.MelError as ex:
+            py = getattr(ex, "python", None)
+            if isinstance(py, TypeError) and "Invalid flag" in str(py):
+                raise py from None              # the shim lacks a flag: "unsupported: <cmd>: Invalid flag" (harness)
+            where = "line %s: " % ex.line if ex.line else ""
+            raise RuntimeError("Error occurred during execution of MEL script\n" + where + ex.message) from None
     mel.eval = mel_eval
     maya = types.ModuleType("maya")
     maya.cmds = cmds
@@ -236,7 +286,7 @@ def _drop(path, why):
     return "not exported: shim run %s" % why
 
 
-_EXPORT_TYPE = {"fbx": 'FBX', "obj": 'OBJ', "abc": 'ABC', "usd": 'USD'}
+_EXPORT_TYPE = {"fbx": "FBX", "obj": "OBJ", "abc": "ABC", "usd": "USD", "ma": "MA"}
 
 
 def export_via_kit(path, fmt):
@@ -270,6 +320,10 @@ def main():
         data["setup"] = {"display_up_axis": prefs.display_up_axis, "maya_units": prefs.maya_units}
         adapted = []
         cmds = make_cmds(use_adapters, adapted)
+        # the kit's .ma writes (file -save / -exportAll of a .ma) of a path under files/ go to <out>/kit_files/:
+        # files/ holds Maya's own .ma (references, interop sources)
+        mel_ops = import_module(MODULE + ".command_line.cmds_mel_ops")
+        mel_ops.MA_PATH_HOOK = _kit_ma_path
         # the kit's default project is Maya's (~/maya/projects/default): images the kit writes there (nCloth
         # Convert Vertex to Texture Map, PSD conversion) would land beside GUI Maya's own; open the kit's copy of
         # that project under <out>/kit_files/maya_home/ (private to this scenario) instead

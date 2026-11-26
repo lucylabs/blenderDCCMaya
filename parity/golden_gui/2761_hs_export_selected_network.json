@@ -1,0 +1,66 @@
+{
+ "transforms": {},
+ "meshes": {},
+ "history": {},
+ "anim": {},
+ "constraints": [],
+ "selection": [
+  "matA"
+ ],
+ "selection_objects": [
+  "matA"
+ ],
+ "scene": {
+  "time": 1.0,
+  "linear": "cm",
+  "angle": "deg",
+  "up": "y"
+ },
+ "scenario": "2761_hs_export_selected_network",
+ "description": "Hypershade > File > Export Selected Network (HypershadeExportSelectedNetwork) of a selected material.",
+ "parity": {
+  "tol": {},
+  "skip": [
+   "uvs"
+  ],
+  "menu": [
+   "Hypershade/File/Export Selected Network"
+  ],
+  "unverified": "the runtime command acts on UI state (hyperShadePanelMenuCommand isn't in headless mayapy; it opens a file dialog): record in GUI Maya (gui_record.py)"
+ },
+ "app": "maya-gui",
+ "version": "2027",
+ "date": "2026-11-26T18:15:15",
+ "outputs": {
+  "out_mat": [
+   "lambert1",
+   "matA",
+   "openPBR_shader1",
+   "particleCloud1",
+   "standardSurface1"
+  ]
+ },
+ "gui_dialogs": [
+  {
+   "class": "QFileDialog",
+   "title": "Export Selection",
+   "texts": [
+    "Look in:",
+    "Current Project:",
+    "Folder Bookmarks:",
+    "File name:",
+    "Files of type:"
+   ],
+   "buttons": [
+    "Set Project...",
+    "Save",
+    "Cancel"
+   ],
+   "answer": "file: /DATA/lucylabs/experiments/BlenderDCC/parity/files/b16/hs_export_net.ma"
+  }
+ ],
+ "recorded_via": "parity/ui/gui_drive_record.py (real menus / dialogs)",
+ "status": "ok",
+ "error": null,
+ "unsupported": []
+}

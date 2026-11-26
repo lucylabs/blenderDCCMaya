@@ -1,5 +1,5 @@
 """Reference Editor > Proxy > Remove Proxy (proxyRemove <proxy ref node>) of the inactive lo proxy."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Reference Editor/Proxy/Remove Proxy'], 'unverified': 'hangs in headless and GUI Maya when run from a script (likely a modal dialog); needs a recording driven through the UI', 'limit': "the kit's referenced mesh is the source file's linked data (read-only): its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1"}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Reference Editor/Proxy/Remove Proxy'], 'limit': "the kit's referenced mesh is the source file's linked data (read-only): its creation node keeps the file's name (polyCube1), Maya's is prop:polyCube1", 'gui': "recorded in GUI Maya through the real menu and dialogs (parity/ui/gui_drive_record.py, 2026-11-26); Maya asks 'Removing the proxy proploRN is not undoable.' (default Cancel): answered Remove"}
 
 import maya.cmds as cmds
 import maya.mel as mel

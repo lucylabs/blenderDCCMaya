@@ -372,7 +372,7 @@ FLAG_PATHS += [
 # parity reports read besides report.md (rows report.md lacks): the coverage batches that don't rewrite report.md
 EXTRA_REPORTS = ["report_batch9.md", "report_batch10.md", "report_batch11.md", "report_batch12.md", "report_batch13.md",
                  "report_batch14.md", "report_batch15.md", "report_batch16.md", "report_batch17.md",
-                 "report_batch18.md", "report_batch19.md"]
+                 "report_batch18.md", "report_batch19.md", "report_ui_rows.md"]
 
 
 def scenario_paths(name):
@@ -390,13 +390,26 @@ def scenario_paths(name):
         for m in re.finditer(r"cmds\.%s\((.*)$" % cmd, text, re.M):
             if re.search(rx, m.group(1)):
                 paths.update(ps)
-    m = re.search(r"^PARITY = (.*)$", text, re.M)   # explicit menu paths in the header (batch 8: PARITY["menu"])
-    if m:
-        try:
-            paths.update(ast.literal_eval(m.group(1)).get("menu", []))
-        except (ValueError, SyntaxError):
-            pass
+    paths.update(_header(text).get("menu", []))   # explicit menu paths in the header (batch 8: PARITY["menu"])
     return sorted(paths)
+
+
+def _header(text):
+    """A scenario's PARITY dict (also when it spans several lines)."""
+    m = re.search(r"^PARITY = (.*)$", text, re.M)
+    if not m:
+        return {}
+    try:
+        return ast.literal_eval(m.group(1))
+    except (ValueError, SyntaxError):
+        pass
+    try:
+        for node in ast.parse(text).body:
+            if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "PARITY" for t in node.targets):
+                return ast.literal_eval(node.value)
+    except (ValueError, SyntaxError):
+        pass
+    return {}
 
 
 def parse_report(path):
@@ -492,6 +505,16 @@ def main():
     else:
         maya_version_live = ""
 
+    # UI layer (parity/ui): how each item's window / option box / tool compares with GUI Maya's
+    ui_path = PROJ / "parity" / "ui" / "ui_summary.json"
+    ui_rows = json.load(open(ui_path)) if ui_path.exists() else []
+    ui = {}
+    for r in ui_rows:
+        ui.setdefault(r["path"], {})[r["kind"]] = r["verdict"]
+    for i in items:
+        if i["kind"] == "menu" and i["id"] in ui:
+            i["ui"] = ui[i["id"]]
+
     scen = [{"name": k, **v, "menu_paths": scenario_paths(k)} for k, v in sorted(parity.items())]
 
     menu_items = [i for i in items if i["kind"] == "menu"]
@@ -506,6 +529,9 @@ def main():
         "gaps": len(gaps),
         "missing_2027": sum(i.get("maya2027") == "new" for i in items),
         "maya_live": maya_version_live,
+        "ui_compared": sum(1 for r in ui_rows if r["verdict"] in ("match", "differs")),
+        "ui_match": sum(1 for r in ui_rows if r["verdict"] == "match"),
+        "ui_targets": len(ui_rows),
     }
     (ROOT / "page").mkdir(exist_ok=True)
     data = {"summary": summary, "items": items, "gaps": gaps, "scenarios": scen,

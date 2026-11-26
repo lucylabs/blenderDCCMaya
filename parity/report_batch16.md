@@ -3837,16 +3837,10 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 
 ## Not attempted yet
 
-Scriptable but still untested (15).
+Scriptable but still untested (9).
 
-- Modify/Asset/Publish Node: doPublishNode prompts for the published name (a dialog; batch 15's headless run stopped there)
-- Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror
-- Deform/Curve Warp
-- Skin/Interactive Bind Skin
 - Effects/Apply Effect: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
 - Effects/Collide with Effect: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
-- Effects/Fireworks
-- Effects/Flow/Create Curve Flow
 - Graph Editor/Select/Only Curve: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
 - UV Editor/Select/Filter Selection/Faces of Selected Images: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first
 - UV Editor/Select/Filter Selection/Connected Faces: no runtime command: the menu item's command string must be read in GUI Maya (menuItem -q -command) first

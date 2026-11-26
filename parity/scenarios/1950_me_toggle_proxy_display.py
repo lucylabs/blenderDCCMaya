@@ -1,5 +1,5 @@
 """Mesh > Smooth Proxy > Toggle Proxy Display (ToggleProxyDisplay: smoothingDisplayToggle 1) on a smooth proxy."""
-PARITY = {'tol': {}, 'skip': ['uvs'], 'limit': 'Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)', 'menu': ['Mesh/Smooth Proxy/Toggle Proxy Display']}
+PARITY = {'tol': {}, 'skip': ['uvs'], 'menu': ['Mesh/Smooth Proxy/Toggle Proxy Display']}
 
 import maya.cmds as cmds
 import maya.mel as mel

@@ -1669,16 +1669,10 @@ Heavy or missing plug-ins (Muscle, MASH, XGen, Bifrost, mayaUsd, HumanIK, live l
 
 ## Not attempted yet
 
-Scriptable but still untested (15).
+Scriptable but still untested (9).
 
-- Modify/Asset/Publish Node: PublishNode (doPublishNode) prompts for the published name (a dialog; batch 15's headless run stopped there)
-- Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror
-- Deform/Curve Warp
-- Skin/Interactive Bind Skin
 - Effects/Apply Effect: not in the main-menu dump (Content Browser effects-asset items); read the command string in GUI Maya (menuItem -q -command) first
 - Effects/Collide with Effect: not in the main-menu dump (Content Browser effects-asset items); read the command string in GUI Maya (menuItem -q -command) first
-- Effects/Fireworks
-- Effects/Flow/Create Curve Flow
 - Graph Editor/Select/Only Curve: editor menu item: its command string isn't in master/maya2027_menu_commands.json (main menus only) and no documented runtime command matches; read it in GUI Maya (menuItem -q -command on the editor's menu) first
 - UV Editor/Select/Filter Selection/Faces of Selected Images: editor menu item: its command string isn't in master/maya2027_menu_commands.json (main menus only) and no documented runtime command matches; read it in GUI Maya (menuItem -q -command on the editor's menu) first
 - UV Editor/Select/Filter Selection/Connected Faces: editor menu item: its command string isn't in master/maya2027_menu_commands.json (main menus only) and no documented runtime command matches; read it in GUI Maya (menuItem -q -command on the editor's menu) first

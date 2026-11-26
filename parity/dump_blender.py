@@ -409,15 +409,22 @@ def _anim(cmds, ob):
         fcs = compat.id_fcurve_collection(ob)
     except Exception:
         fcs = None
-    if not fcs:
-        return out
     k = _k()
     scene = bpy.context.scene
     try:
-        if _mod("operators.anim_layers").has_layers(ob):
-            return out        # Maya: layered channels go through animBlend nodes, no curve on the attribute itself
+        al = _mod("operators.anim_layers")
+        if al.has_layers(ob):
+            # Maya: layered channels go through animBlend nodes, no curve on the attribute itself; a BaseAnimation
+            # curve of an attribute no layer blends (removed from the layers by a bake) drives it directly
+            others = [n for n in al.tracks(ob) if n != al.BASE]
+            fcs = [fc for fc in al.layer_curves(ob, al.BASE)
+                   if not any(al.is_member(ob, n, fc.data_path, fc.array_index) for n in others)]
+            if not fcs:
+                return out
     except Exception:
         pass
+    if not fcs:
+        return out
     # Maya: a character set member's curve connects to the character node, not to the attribute
     in_char = set()
     for ks in scene.keying_sets:
@@ -441,7 +448,13 @@ def _anim(cmds, ob):
             continue          # the motionPath node's uValue: Maya keys the node, not the transform
         dp = fc.data_path
         prop = dp[2:-2] if dp.startswith('["') and dp.endswith('"]') else None
-        if prop is not None and prop.isidentifier() and not prop.startswith("allset_"):
+        piv = _mod("maya_pivots")
+        if prop is not None and piv is not None and piv.attr_of_prop(prop):
+            # a keyed pivot attribute (maya_pivots: Maya axes, BU / degrees): rotatePivotX ... shearYZ
+            pa = piv.attr_of_prop(prop)
+            attr = ("shearXY", "shearXZ", "shearYZ")[fc.array_index] if pa == "shear" else pa + "XYZ"[fc.array_index]
+            base, kind = None, ("PROPLEN" if pa in piv.LENGTHS else "PROP")
+        elif prop is not None and prop.isidentifier() and not prop.startswith("allset_"):
             base, kind, attr = None, "PROP", prop        # a custom attribute (Maya: its own animCurve)
         elif dp == "hide_viewport":
             base, kind, attr = None, "HIDE", "visibility"
@@ -458,6 +471,8 @@ def _anim(cmds, ob):
                 return 0.0 if v >= 0.5 else 1.0
             if kind == "PROP":
                 return v
+            if kind == "PROPLEN":
+                return v / k
             if kind == "LOC":
                 return v * sign / k
             if kind == "ROT":
@@ -491,6 +506,8 @@ _CONSTRAINT_TYPES = {'COPY_TRANSFORMS': "parentConstraint", 'CHILD_OF': "parentC
 def _kit_part(c):
     """Blender constraints that are part of a kit node, not a Maya constraint node: a skin's follow (skin_follow),
     an Object up aim's Locked Track (rig_tools), an IK handle's IK constraint and the RP solver's rotations."""
+    if c.type == 'PIVOT' and c.name == "allset_pivot":
+        return True          # separate pivots (maya_pivots): the rotatePivot / scalePivot term of the transform
     if c.type in ('IK', 'SPLINE_IK') or c.name.startswith("Maya IK RP") or c.name == "Maya IK Spline handle":
         return True          # a Spline IK handle: its constraint and the handle's Child Of the end joint
     if c.type == 'FOLLOW_PATH' and "allset_motion_path" in c.id_data.keys():

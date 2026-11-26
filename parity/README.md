@@ -265,3 +265,98 @@ Networks (UpdatePSDTextureItem), Shape Editor > Shapes > Merge Targets (`blendSh
 Create > Add Combination Target and Edit > Deselect All (unverified: they read the Shape Editor's selection / call UI
 procedures). Every other UV Editor / Shape Editor item is a tool, view toggle, window or Help item: listed with a reason
 under "Not scriptable" by `python3 tools/gen19.py --notes`.
+
+## UI layer (parity/ui/): windows, option boxes and tools
+
+The scripted harness can't check the ~1,000 menu items that only open a window, an option box or a tool. `parity/ui/`
+compares those structurally, GUI Maya against the kit, and writes `report_ui.md` (rows are not scenarios: not in
+report.md / EXTRA_REPORTS; `master/build_master.py` reads the committed `ui/ui_summary.json` into each item's `ui` field).
+
+```sh
+cd parity/ui
+python3 targets.py                 # targets.json: every main-menu option box + the "Not scriptable" main-menu items
+python3 run_maya_ui.py             # GUI Maya on :0 (UI agent only), ~1 h: out/maya_ui.jsonl + out/shots/maya/
+./run_blender_ui.sh                # headless Blender + kit: out/kit_ui.json
+./run_blender_shots.sh             # kit option windows under xvfb (software GL): out/shots/kit/
+python3 compare_ui.py              # -> ../report_ui.md, out/ui_compare.json
+python3 gallery.py                 # out/gallery.html: Maya | kit screenshots side by side (local only)
+```
+
+- `run_maya_ui.py` launches GUI Maya with a scratch `MAYA_APP_DIR` (factory option values; `~/maya` untouched) and
+  crash reporting / analytics off, and watches `out/progress.txt`: an item that opens a modal dialog stalls Maya,
+  so after 45 s it kills Maya, records the item as "modal / hang" and restarts after it (resume from the JSONL).
+- `maya_ui_record.py` (in GUI Maya) runs each item's `menuItem -q -command` (option boxes included), then records
+  every new window / workspace control: title, menu bar, the maya.cmds control tree, the visible Qt widgets in
+  layout order (labels, field values, radio / check states, combo items, disabled state) and a screenshot (Qt
+  `grab`); for tools the context (`contextInfo -c/-t`) and its Tool Settings.
+- `blender_ui_record.py` records the kit side: the option window spec (`operators/option_windows*`: title, command
+  button, fields with the defaults the window shows, choices, greyed "Not in Blender" lines), the operator / tool the
+  item runs (tool label from the tool system).
+- `compare_ui.py`: a Maya label starts a field; values after it belong to it; a labelled check box is its own field.
+  Fields are matched by normalised label (or the kit check box text); reported: title, command button, missing /
+  kit-only fields, defaults, choices, order. Not every "missing" field is a kit gap: hidden-tab fields Maya keeps
+  visible to Qt and the kit's documented "Not in Blender" lines are listed apart.
+- `gui_drive_record.py` records scenarios through the real menus and dialogs (golden_gui/, like gui_record.py): a Qt
+  timer answers modal dialogs with their default (file dialogs get a path) and logs them in `gui_dialogs`; UV Editor
+  runtime commands listed in `MENU_ACTIONS` trigger the editor's Qt menu action. `python3 run_maya_ui.py --script
+  gui_drive_record.py --out <dir>` with `UIREC_SCENARIOS=name1,name2`.
+- `gui_probe.py`: plain-click checks of option defaults the layer flagged (does the menu click use the window value).
+- Screenshots of Maya show Autodesk UI: `out/` is git-ignored; never commit or share them.
+
+## Trax clip evaluation and Smooth Proxy (scenarios 2923-2930)
+
+- 2923-2928 pin Maya's Trax clip scheduler rules (measured in mayapy through `getAttr -time`): relative translate /
+  scale / custom channels vs absolute rotations and booleans, chains of clips, overlap, weights, hold, pre / post
+  cycles, scale, `-allAbsolute` / `-allRelative`, disabled clips and Create Blend. The kit evaluates clips itself
+  (`kit/src/allset/operators/trax_eval.py`) and keeps the result on a generated `Trax Result` NLA track; the rules
+  are listed in that module's docstring.
+- 2929-2930: Mesh > Smooth Proxy builds Maya's second mesh (`operators/smooth_proxy.py`): group, smoothed mesh with
+  Maya's vertex / edge numbering, border corners kept, first picked mesh only, live update from the cage.
+- `blender_child.mel_eval` runs several plain `;`-separated statements in turn (`performSetOffsetObject;
+  performSetHierarchyRoot;`, 2915).
+
+## Separate pivots (scenarios 3300-3304)
+
+The kit keeps Maya's rotatePivot / scalePivot / their translates / rotateAxis / shear (`kit/src/allset/maya_pivots.py`,
+design: `docs/pivots_design.md`). `dump_blender.py` treats the transform's own Pivot constraint `allset_pivot` as a
+kit part (no Maya constraint node) and reports a keyed `["allset_rotatePivot"]` (etc.) curve as Maya's rotatePivotX /
+... / shearYZ curve. Rows 3300-3304 cover xform -ws -piv on a scaled object, rotateAxis + shear + Freeze with a child,
+scale / rotate -p with a partial Freeze and Reset, keyed pivots, and spaceLocator -p.
+
+## MEL (scenarios 3400-3429) and Maya ASCII (scenarios 3500-3553)
+
+MEL rows (`tools/gen_mel.py`): each scenario runs a MEL script with `maya.mel.eval` (mayapy: real MEL; Blender: the
+kit's MEL interpreter, `kit/src/allset/mel/`, its commands = this run's `maya.cmds`, stand-ins included) and compares
+the scene and the returned values (`out_*`). `blender_child.py` keeps the old fast paths of `maya.mel.eval` (bare
+runtime commands, `MEL_PROCS`, `mel:` stand-ins) and hands everything else to the interpreter; a command the shim
+lacks is "unsupported: mel <name>", a flag it lacks "unsupported: <cmd>: Invalid flag". mayapy keeps top-level MEL
+variables for the whole session (across scenarios, and a variable declared again keeps its first type), so the
+generator wraps proc-free scripts in `{ }`. `files/mel/lucy_ring.mel` is the sourced file of 3426.
+
+Maya ASCII rows (`tools/gen_ma.py`): `PARITY["import"] = ["ma"]` and `["reexport"] = ["ma"]` (format "ma" in
+`common.IO_EXT`): mayapy saves the scene with `file -exportAll -type mayaAscii` to `files/<row>.ma`; row `<row>@ma`
+is the kit's File > Import of that file (history compared: the reader replays construction history,
+`compare.IO_KEEP_IMPORT`); row `<row>@re-ma` is the kit's File > Export All (.ma) opened in Maya (`file -open`), and
+`@ctl-ma` Maya's own .ma round trip (control). 3500-3528 reuse the scenes of rows 300-320 / 350-358, 3550-3553 are
+their own (history chain with a per-face material, primitives with creation flags, curves / locators / pivots, custom
+attributes and connections). The kit writes its .ma files of paths under `files/` (`file -save` / `-exportAll` of a
+.ma) to `<PARITY_OUT>/kit_files/` (`cmds_mel_ops.MA_PATH_HOOK`), never over Maya's files.
+.mb (Maya Binary) is a closed format: not read; convert in Maya with `file -type "mayaAscii"` (Save As .ma).
+The command flag table of the MEL parser comes from Maya's public `help` output:
+`mayapy ../master/maya_dump_cmd_syntax.py` -> `master/maya2027_cmd_syntax.json` -> `kit/tools/gen_mel_syntax.py`.
+
+## Animation-layer bakes and Merge Layers (scenarios 3600-3631, tag alayer)
+
+Generated by `tools/gen_alayer.py`. 3600-3615: `bakeResults` Smart Bake (`-smart`, `-smart true <tol>`), Sparse Curve
+Bake, `-oversamplingRate` and the animation-layer flags (`-bakeOnOverrideLayer`, `-removeBakedAttributeFromLayer`,
+`-removeBakedAnimFromLayer`, `-destinationLayer` / `-resolveWithoutLayer`), recorded in mayapy. 3620-3631: the Animation
+Layer Editor's Layers > Merge Layers (`performAnimLayerMerge 0` with Maya's `animLayerMerge*` option variables); the
+procedure needs the Layer Editor, so these goldens come from GUI Maya (`gui_record.py` opens the Channel Box / Layer
+Editor first for `_al_merge` names; copies in golden_gui/). Layered curves are read with
+`animLayer -q -findCurveForPlug` (the kit answers with a curve name its `keyframe` / `keyTangent` queries accept).
+GUI probe of the option windows and dialogs: `ui/alayer_gui_probe.py` (out/alayer*, screenshots; Maya shows no
+dialog while merging or baking layered objects). The Blender dump lists a BaseAnimation curve of an attribute no
+layer blends any more as the attribute's animation (Maya connects it directly).
+Open: Maya turns some smart-bake keys of layered / constrained channels Fixed (numerical tangents) by a rule not
+identified yet (3612, 3615, 3626, 3627; key times and values match), Increase Fidelity's key choice (3605, 3630),
+an Override layer's static value for attributes it has no curve for (3628).

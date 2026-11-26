@@ -1,0 +1,5057 @@
+[
+{
+"path": "File/New Scene",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Save Scene",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Save Scene As...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Archive Scene",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Optimize Scene Size",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Assign Offline File...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Create Reference...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Cut Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Copy Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Paste Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Delete Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Scale Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Snap Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Keys/Bake Simulation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Delete by Type/Non-Deformer History",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Delete by Type/Channels",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Delete by Type/Static Channels",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Delete by Type/Non-particle Expressions",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Duplicate Special",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Transfer Attribute Values",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Group",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Ungroup",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/LOD (Level of Detail)/Create LOD Group",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/LOD (Level of Detail)/Generate LOD Meshes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Parent",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit/Unparent",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Sphere",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Cube",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Cylinder",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Cone",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Plane",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Torus",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Circle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/NURBS Primitives/Square",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Sphere",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Cube",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Cylinder",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Cone",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Torus",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Plane",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Polygon Disc",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Platonic Solid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Pyramid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Prism",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Pipe",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Helix",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Gear",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Soccer Ball",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Super Ellipse",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Spherical Harmonics",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Polygon Primitives/Ultra Shape",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Ambient Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Directional Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Point Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Spot Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Area Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Lights/Volume Light",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Cameras/Camera",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Cameras/Camera and Aim",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Cameras/Camera, Aim and Up",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Sweep Mesh",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/CV Curve Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/EP Curve Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/Bezier Curve Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/Three Point Circular Arc",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Curve Tools/Two Point Circular Arc",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Adobe(R) Illustrator(R) Object...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Construction Plane",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Free Image Plane",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Scene Assembly/Assembly Definition...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Sets/Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Sets/Partition",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Asset/Create Asset",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Create/Asset/Create Asset with Transform",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Select/Similar",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Select/Contiguous Edges",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Select/Surface Border",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Transformation Tools/Soft Modification Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Reset Transformations",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Freeze Transformations",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Match Transformations/Match All Transforms",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Match Transformations/Match Translation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Match Transformations/Match Rotation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Match Transformations/Match Scaling",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Match Transformations/Match Pivots",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Bake Pivot",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Snap Align Objects/Point to Point",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Snap Align Objects/2 Points to 2 Points",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Snap Align Objects/3 Points to 3 Points",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Snap Align Objects/Align Objects",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Replace Objects",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/NURBS to Polygons",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/NURBS to Subdiv",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Polygons to Subdiv",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Polygon Edges to Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Subdiv to Polygons",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Subdiv to NURBS",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Paint Effects to Polygons",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Paint Effects to NURBS",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Paint Effects to Curves",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Texture to Geometry",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Convert/Geometry to Bounding Box",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Add to Asset",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Remove from Asset",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Export Proxy Asset...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Publish Attributes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Publish Connections",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Assign Template...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish as Selection Transform",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Parent Anchor",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Modify/Asset/Advanced Assets/Node Publishing/Publish Child Anchor",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/Grid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/Heads Up Display/Poly Count",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/Toggle Show/Hide",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/Polygons/Metadata/Visualize Metadata",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/Polygons/Custom Polygon Display",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Custom",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Hull",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Rough",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Medium",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Fine",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Display/NURBS/Custom Smoothness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Windows/General Editors/Hypergraph: Hierarchy",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Windows/General Editors/Hypergraph: Connections",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Union",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Difference (A - B)",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Difference (B - A)",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Intersection",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Slice",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Hole Punch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Cut Out",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Booleans/Split Edges",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Combine",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Conform",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Reduce",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Remesh",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Retopologize",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Smooth",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Unsmooth",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Quadrangulate",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Mirror",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Clipboard Actions/Copy Attributes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Clipboard Actions/Paste Attributes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Clipboard Actions/Clear Clipboard",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Transfer Attributes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Transfer Shading Sets",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Cleanup...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Smooth Proxy/Subdiv Proxy",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh/Smooth Proxy/Crease Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Add Divisions",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Bevel",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Smart Bevel",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Bridge",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Circularize",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Connect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Extrude",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Merge",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Transform",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Average Vertices",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Chamfer Vertices",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Edit Edge Flow",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Assign Invisible Faces",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Duplicate",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Extract",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Poke",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Wedge",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Project Curve on Mesh",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Edit Mesh/Split Mesh with Projected Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Append to Polygon",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Connect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Crease Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Create Polygon",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Insert Edge Loop",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Make Hole",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Multi-Cut",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Offset Edge Loop",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Paint Reduce Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Pinch Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Slide Edge",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Tools/Target Weld",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Average",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Reverse",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Set to Face",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Set Vertex Normal",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Soften/Harden Edges",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Apply Color",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Create Empty Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Mesh Display/Prelight (Maya)",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Bend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Curl",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Scale Curvature",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Smooth",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Straighten",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Duplicate Surface Curves",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Align",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Attach",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Detach",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Open/Close",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Fillet",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Cut",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Intersect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Extend/Extend Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Extend/Extend Curve On Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Insert Knot",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Offset/Offset Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Offset/Offset Curve On Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/CV Hardness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Fit B-spline",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Project Tangent",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Rebuild",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Curves/Reverse Direction",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Loft",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Planar",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Revolve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Birail/Birail 1 Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Birail/Birail 2 Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Birail/Birail 3+ Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Extrude",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Boundary",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Square",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Bevel",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Bevel Plus",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Duplicate NURBS Patch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Align",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Attach",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Detach",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Open/Close",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Intersect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Project Curve on Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Untrim",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Extend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Insert Isoparms",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Offset",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Stitch/Stitch Surface Points",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Stitch/Global Stitch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Surface Fillet/Circular Fillet",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Surface Fillet/Freeform Fillet",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Surface Fillet/Fillet Blend Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Booleans/Union Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Booleans/Difference Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Booleans/Intersection Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Rebuild",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Surfaces/Reverse Direction",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Blend Shape",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Cluster",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Delta Mush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/ML Deformer",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Tension",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Solidify",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Lattice",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Proximity Wrap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wrap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/ShrinkWrap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Morph",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Pose Space Deformation/Create Pose Interpolator",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Bend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Flare",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Sine",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Squash",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Twist",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Nonlinear/Wave",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Soft Modification Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Sculpt",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Texture",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Jiggle/Jiggle Deformer",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Jiggle/Jiggle Disk Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Point On Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Blend Shape/Add",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Blend Shape/Remove",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Blend Shape/Swap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Add",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Add Holder",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Parent Base Wire",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Remove",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Reset",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Wire/Wire Dropoff Locator",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Mirror Deformer Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Automatic",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Camera-based",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Contour Stretch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Normal-Based",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Cylindrical",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Planar",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Spherical",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Auto Seams",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/Merge UVs",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Create Interactive Groom Splines",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Density Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Place Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Length Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Cut Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Width Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Comb Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Grab Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Twist Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Smooth Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Noise Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Clump Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Part Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Freeze Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Interactive Grooming Tools/Select Brush",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Cache/Create New Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Cache/Import Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Cache/Export Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Cache/Replace Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Cache/Delete Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Brush Animation/Loop Brush Animation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Brush Animation/Make Brush Spring",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Brush Animation/Bake Spring Animation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Curve Utilities/Make Pressure Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Auto Paint/Paint Grid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Auto Paint/Paint Random",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Generate/Preset Blending",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Set Key",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Set Breakdown Key",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Cut Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Copy Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Paste Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Delete Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Scale Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Snap Keys",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Bake Simulation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Create Character Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Create Subcharacter Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Key/Redirect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Visualize/Create Turntable...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Visualize/Create Animation Snapshot",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Visualize/Create Animated Sweep",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Parent",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Point",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Orient",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Scale",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Aim",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Pole Vector",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Motion Paths/Attach to Motion Path",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Motion Paths/Flow Path Object",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Closest Point",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Point On Poly",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Geometry",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Normal",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Tangent",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/UV Pin",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Proximity Pin",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Remove Target",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Constrain/Modify Constrained Axis...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Fill Object",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Goal",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Instancer",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Soft Body",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Create Springs",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Create Emitter",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Emit from Object",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Make Collide",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/3D Container",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/2D Container",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/Emitter",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/Emit from Object",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/Gradients",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/With Curve",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add/Edit Contents/Initial States...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Ocean",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Pond",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Extend Fluid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Edit Fluid Resolution",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Make Collide",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Boat",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Simple",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Add Dynamic Locator/Dynamic Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Create Boat/Float Selected Object(s)",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Create Boat/Make Boat",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Create Boat/Make Motor Boat",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fluids/Create Wake",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Create Passive Collider",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Create nCloth",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Delete History",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bounce",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Collide Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Field Magnitude",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Friction",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stickiness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Thickness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Tangential Drag",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Compression",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Damp",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Deformability",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Drag",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Input Attract",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Lift",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Mass",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rest Length Scale",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Restitution Angle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rigidity",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stretch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Texture Properties/Wrinkle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Create Hair",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Make Selected Curves Dynamic",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Modify Curves/Straighten",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Modify Curves/Smooth",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Modify Curves/Curl",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Modify Curves/Bend",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Modify Curves/Scale Curvature",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Randomize Follicles",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nHair/Transplant Hair",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Component",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Component to Component",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Force Field",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Point to Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Slide on Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Tearable Surface",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Transform Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Attract to Matching Mesh",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Disable Collision",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Exclude Collide Pairs",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Weld Adjacent Borders",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Glue Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Weight",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Glue Strength",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Weight",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Create New Cache/nObject",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Create New Cache/Maya Fluid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Merge Caches/nObject",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Merge Caches/Maya Fluid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Replace Caches/nObject",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Replace Caches/Maya Fluid",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Append to Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Delete Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Replace Cache Frame",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Delete Cache Frame",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "nCache/Create Particle Disk Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Air",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Drag",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Gravity",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Newton",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Radial",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Turbulence",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Uniform",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Vortex",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Volume Axis",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Initial State/Relax Initial State",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Initial State/Resolve Interpenetration",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Initial State/Set Initial State",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Active Rigid Body",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Passive Rigid Body",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Nail Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Pin Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Hinge Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Spring Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Fields/Solvers/Create Barrier Constraint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Fire",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Fireworks",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Flow/Create Curve Flow",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Flow/Create Surface Flow",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Flow/Delete Selected Flow",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Lightning",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Shatter",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Effects/Smoke",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/lambert1",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/openPBR_shader1",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/standardSurface1",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Lighting/Shading/Assign Existing Material/Hypershade/particleCloud1",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Render/Set NURBS Tessellation",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Render/Export Pre-Compositing",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Render/Render Current Frame",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Toon/Convert Toon To Polygons",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Create Joints",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Mirror Joints",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Orient Joint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Connect Joint",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Create IK Handle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Create IK Spline Handle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Set Preferred Angle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skeleton/Assume Preferred Angle",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Bind Skin",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Interactive Bind Skin",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Unbind Skin",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Go to Bind Pose",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Initialize Skin Layers",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Delete Skin Layers",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Mirror Skin Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Copy Skin Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Smooth Skin Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Hammer Skin Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Copy Vertex Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Paste Vertex Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Prune Small Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Reset Default Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Normalize Weights/Disable Weight Normalization",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Normalize Weights/Enable Weight Post Normalization",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Normalize Weights/Enable Weight Normalization",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Normalize Weights/Normalize Weights",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Export Weight Maps...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Import Weights Maps...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Move Skinned Joints",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Edit Influences/Add Influence",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Edit Influences/Remove Influence",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Edit Influences/Remove Unused Influences",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Skin/Substitute Geometry",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Control/Create Character Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Control/Create Subcharacter Set",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Control/Redirect",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Alembic Cache/Reference Alembic...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Alembic Cache/Import Alembic...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Alembic Cache/Export All to Alembic...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Alembic Cache/Export Selection to Alembic...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Create New Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Export Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Replace Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Merge Caches",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Delete Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Append to Cache",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Replace Cache Frame",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Delete Cache Frame",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/GPU Cache/Import...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/GPU Cache/Export All...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "Cache/GPU Cache/Export Selection...",
+"kind": "option",
+"from": "option box"
+},
+{
+"path": "File/Assign Offline File...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "File/ATOM/Export Animation...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "File/ATOM/Import Animation...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "File/ATOM/Create ATOM Template...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "File/Reference Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Repeat",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Recent Commands List",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Cut",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Copy",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Paste",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Edit/Delete by Type/Sounds/No sounds available",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Create/NURBS Primitives/Interactive Creation",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Create/NURBS Primitives/Exit On Completion",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Create/Polygon Primitives/Interactive Creation",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Create/Polygon Primitives/Exit On Completion",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Create/Cameras/Multi Stereo Rig",
+"kind": "item",
+"from": "opens the Custom Multi Rig tool window (cameraSetTool.createIt)"
+},
+{
+"path": "Create/Curve Tools/Pencil Curve Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Create/Measure Tools/Parameter Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Create/Measure Tools/Arc Length Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Create/Scene Assembly/Assembly Definition...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Create/Scene Assembly/Assembly Reference...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Select/Shortest Edge Path Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Select/Use Constraints...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Move Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Rotate Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Scale Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Type Manipulator",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Universal Manipulator",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Move Normal Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Move/Rotate/Scale Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Show Manipulator Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/None",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Move",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Rotate",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Scale",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Default Object Manipulator/Transform",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Modify/Transformation Tools/Proportional Modification Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Align Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Snap Together Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Prefix Hierarchy Names...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Modify/Convert/Paint Effects to Polygons",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Convert/Paint Effects to NURBS",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Convert/Paint Effects to Curves",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Paint Scripts Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Paint Attributes Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Modify/Asset/Export Proxy Asset...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Modify/Asset/Assign Template...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Display/Heads Up Display/Cache",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Heads Up Display/Current Asset",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Hide/Light Manipulators",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Hide/Camera Manipulators",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Show/Light Manipulators",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Show/Camera Manipulators",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Object Display/Fast Interaction",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Polygons/Metadata/Visualize Metadata",
+"kind": "item",
+"from": "viewport display toggle (toggleMetadata)"
+},
+{
+"path": "Display/Polygons/Limit to Selected",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Animation/IK Handle Size...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Display/Rendering/Camera/Light Manipulator/Select Camera or Light",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Paint Effects Mesh Display",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/0%",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/25%",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/50%",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/75%",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/100%",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Rendering/Stroke Display Quality/Custom...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Display/Frame All in All Views",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Frame Selection in All Views",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Display/Frame Selection with Children in All Views",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Windows/Home",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Autodesk Assistant",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Workspaces",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Attribute Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Channel Box / Layer Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Tool Settings",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Hypergraph",
+"kind": "item",
+"from": "Hierarchy: opens an editor window"
+},
+{
+"path": "Windows/General Editors/Viewport",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Adobe(R) After Effects(R) Live Link",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Asset Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Attribute Spread Sheet",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Component Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Connection Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Channel Control",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Display Layer Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/File Path Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Namespace Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Script Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Command Shell",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Profiler",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/General Editors/Evaluation Toolkit",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Modeling Editors/Modeling Toolkit",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Modeling Editors/Paint Effects",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Modeling Editors/UV Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Modeling Editors/Crease Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Graph Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Dope Sheet",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Time Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/MotionMaker Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Sequencer",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Trax Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Motion Trail Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Ghosting Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Quick Rig",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/HumanIK",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Shape Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Pose Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Animation Editors/Expression Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Render View",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Render Settings",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Hypershade",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Render Setup",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Light Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Custom Stereo Rig Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Rendering Flags",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Rendering Editors/Shading Group Attributes",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Animation Layers",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Camera Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Character Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Deformer Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Display Layers",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Dynamic Relationships",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Light Linking/Light-Centric",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Light Linking/Object-Centric",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Partitions",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Render Pass Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/Sets",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Texture-Centric",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/UV-Centric",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Paint Effects/UV",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Relationship Editors/UV Linking/Hair/UV",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Status Line",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Shelf",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Time Slider",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Cut Slider",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Range Slider",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Command Line",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Help Line",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Tool Box",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Hide All UI Elements",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Show All UI Elements",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/UI Elements/Restore UI Elements",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Preferences",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Hotkey Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Color Settings",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Marking Menu Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Shelf Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Panel Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/ML Toolkit",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Settings/Preferences/Plug-in Manager",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Outliner",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Node Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/LookdevX Graph Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Content Browser",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/USD Layer Editor",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Output Window",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Minimize Application",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Raise Main Window",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Windows/Raise Application Windows",
+"kind": "item",
+"from": "opens an editor window"
+},
+{
+"path": "Mesh Tools/Hide Modeling Toolkit",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Mesh Tools/Paint Reduce Weights",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Paint Transfer Attributes",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Quad Draw",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Sculpt Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Relax Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Grab Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Pinch Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Flatten Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Foamy Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Spray Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Repeat Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Imprint Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Wax Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Scrape Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Fill Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Knife Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smear Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Bulge Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Amplify Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Freeze Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Smooth Target Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Clone Target Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Mask Target Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Tools/Sculpting Tools/Erase Target Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Display/Vertex Normal Edit Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Display/Paint Vertex Color Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Mesh Display/Modify Current Set",
+"kind": "item",
+"from": "opens the colour set modify dialog (colorSetEditCmd modify)"
+},
+{
+"path": "Mesh Display/Color Set Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Mesh Display/Assign Existing Set/No bakesets defined",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Mesh Display/Edit Assigned Set",
+"kind": "item",
+"from": "opens the bake set in the Attribute Editor (polyOpenBakeSetAE)"
+},
+{
+"path": "Curves/Add Points Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Curves/Edit Curve Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Birail/Birail 3+ Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Trim Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Round Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Stitch/Stitch Edges Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Surface Fillet/Fillet Blend Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Sculpt Geometry Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Surface Editing/Surface Editing Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Booleans/Union Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Booleans/Difference Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Surfaces/Booleans/Intersection Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Wrinkle",
+"kind": "item",
+"from": "interactive tool (setToolTo wrinkleCtx)"
+},
+{
+"path": "Deform/Pose Space Deformation/Pose Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Deform/Jiggle/Jiggle Disk Cache Attributes",
+"kind": "item",
+"from": "opens the disk cache attributes window (globalDiskCacheControl)"
+},
+{
+"path": "Deform/Blend Shape/Edit Normalization Groups",
+"kind": "item",
+"from": "opens the normalization groups window (editNormalizationGroups)"
+},
+{
+"path": "Deform/Dynamic Geometry Attributes...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Deform/Paint Weights/Blend Shape",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Cluster",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Delta Mush",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Tension",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Proximity Wrap",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Lattice",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/ShrinkWrap",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Wire",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Nonlinear",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Jiggle",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Weights/Texture Deformer",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Edit Membership Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Deform/Paint Membership",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV/UV Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "UV/UV Set Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "UV/Best Plane",
+"kind": "item",
+"from": "interactive tool (polyBestPlaneTexturingTool)"
+},
+{
+"path": "UV/3D Cut and Sew UV Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "UV/3D Grab UV Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Paint Effects Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Make Paintable",
+"kind": "item",
+"from": "sets the Paint Effects tool's paint canvas (tool state)"
+},
+{
+"path": "Generate/Get Brush...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Generate/Template Brush Settings...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Generate/Reset Template Brush",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Paint on Paintable Objects",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Paint on View Plane",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Get Settings from Selected Stroke",
+"kind": "item",
+"from": "copies a stroke's brush into the Paint Effects template brush (tool state)"
+},
+{
+"path": "Generate/Share One Brush",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Select Brush/Stroke Names Containing...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Generate/Auto Paint/Paint Grid",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Auto Paint/Paint Random",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Paint Effects Globals",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Generate/Mesh Quality Attributes",
+"kind": "item",
+"from": "opens the Paint Effects mesh quality window (paintEffectsMeshQuality)"
+},
+{
+"path": "Generate/Preset Blending",
+"kind": "item",
+"from": "Visor preset blending window / option (brushPresetBlendWin, checkPresetBlend)"
+},
+{
+"path": "Generate/Save Brush Preset...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Skeleton/Enable IK/FK Control",
+"kind": "item",
+"from": "global IK/FK manipulator toggle (UI option, no runtime command)"
+},
+{
+"path": "Skin/Skin Tools...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Skin/Paint Skin Weights",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Skin/Export Weight Maps...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Skin/Import Weights Maps...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Skin/Interactive Bind Skin Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Skin/Bake Deformation to Skin Weights...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Control/Attribute Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Control/Set Current Character Set",
+"kind": "item",
+"from": "submenu of the character sets (the current character, UI state for the key hotkeys)"
+},
+{
+"path": "Key/Attribute Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Key/Set Current Character Set",
+"kind": "item",
+"from": "submenu of the character sets (the current character, UI state for the key hotkeys)"
+},
+{
+"path": "Playback/Cached Playback/Cached Playback",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Evaluation Cache",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Viewport Software Cache",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Viewport Hardware Cache",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Flush cache",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Cached Playback preferences",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Cached Playback/Color preferences",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Set Range to/Preferences",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Playback/Render Current Frame",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Playback/Render Settings",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Audio/Import Audio...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Audio/Import Audio Clip to Time Editor...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Audio/No sounds available",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Audio/Mute",
+"kind": "item",
+"from": "Time Slider sound mute (UI state)"
+},
+{
+"path": "Audio/Adjust Volume",
+"kind": "item",
+"from": "opens a volume slider dialog"
+},
+{
+"path": "Audio/Delete Sounds/No sounds available",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Audio/Waveform Display/Top",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Audio/Waveform Display/Bottom",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Audio/Waveform Display/Centered",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Visualize/Motion Trail Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Create Turntable...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Blue Pencil",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Ghosting Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Edit",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Unframe",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Show Bookmarks",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Visualize/Time Slider Bookmarks/Bookmark Manager",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nParticles/Get nParticle Example...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nParticles/nParticle Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nParticles/Paint Soft Body Weights Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nParticles/Create Options/Point",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nParticles/Create Options/Balls",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nParticles/Create Options/Cloud",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nParticles/Create Options/Thick Cloud",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nParticles/Create Options/Water",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nParticles/Particle Collision Event Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nParticles/Sprite Wizard...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nParticles/Particle Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Fluids/Add/Edit Contents/Paint Fluids Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Fluids/Add/Edit Contents/Initial States...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Fluids/Get Example.../Fluid",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Fluids/Get Example.../Ocean/Pond",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "nCloth/Get nCloth Example...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bounce",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Collide Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Field Magnitude",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Friction",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stickiness",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Thickness",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Tangential Drag",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Bend Angle Dropoff",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Compression",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Damp",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Deformability",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Drag",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Input Attract",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Lift",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Mass",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rest Length Scale",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Restitution Angle",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Rigidity",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Stretch",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Texture Properties/Wrinkle",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bounce",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Collide Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Field Magnitude",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Friction",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stickiness",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Thickness",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Tangential Drag",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Bend Angle Dropoff",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Compression",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Damp",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Deformability",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Drag",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Input Attract",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Lift",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Mass",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rest Length Scale",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Restitution Angle",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Rigidity",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Stretch",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCloth/Paint Vertex Properties/Wrinkle",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Get Hair Example...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nHair/Paint Hair Follicles",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Paint Hair Textures/Baldness",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Paint Hair Textures/Hair Color",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Paint Hair Textures/Specular Color",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Assign Paint Effects Brush to Hair",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Add Paint Effects Output to Hair",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nHair/Scale Hair Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/nConstraint Membership Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Glue Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Vertex Map/Weight",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Glue Strength",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nConstraint/Paint Properties by Texture Map/Weight",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCache/Attach Cache...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "nCache/Paint Cache Weights Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "nCache/Edit Oversampling or Cache Settings...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Effects/Get Effects Asset...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Texturing/3D Paint Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Texturing/Create PSD Network...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Texturing/Edit PSD Network...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Texturing/NURBS Texture Placement Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Render/Render Using",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Test Resolution",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Run Render Diagnostics",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Export Pre-Compositing",
+"kind": "item",
+"from": "opens the pre-compositing export dialog (performPrecompExport)"
+},
+{
+"path": "Render/Render Current Frame",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Redo Previous Render",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Redo Previous IPR Render",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Cancel Batch Render",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Show Batch Render",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Render/Create Backburner Job...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Line Width",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Line Offset",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Line Opacity",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Profile Color",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Crease Color",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Paint Line Attributes/Border Color",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Assign Paint Effects Brush to Toon Lines",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Toon/Get Toon Example...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Stereo/Editors/Custom Stereo Rig...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Stereo/Editors/Custom Multi Rig...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Stereo/Create/Multi Stereo Rig",
+"kind": "item",
+"from": "opens the Custom Multi Rig tool window (cameraSetTool.createIt)"
+},
+{
+"path": "Cache/Alembic Cache/Reference Alembic...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/Alembic Cache/Replace Alembic...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/Alembic Cache/About Alembic...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/Geometry Cache/Import Cache...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/Geometry Cache/Paint Cache Weights Tool",
+"kind": "item",
+"from": "interactive tool (a context, no scriptable result)"
+},
+{
+"path": "Cache/GPU Cache/Import...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/GPU Cache/Export All...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/GPU Cache/Export Selection...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Cache/GPU Cache/Refresh All...",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Control/Set Current Character Set/Character Set Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Control/Set Current Character Set/None",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Key/Set Current Character Set/Character Set Editor",
+"kind": "item",
+"from": "opens a window / dialog or acts on the UI (no scene result)"
+},
+{
+"path": "Key/Set Current Character Set/None",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/10% Settings (96x54)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/110% Settings (1056x594)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/125% Settings (1200x675)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/150% Settings (1440x810)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/25% Settings (240x135)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/50% Settings (480x270)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/75% Settings (720x405)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/Camera Panel",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+},
+{
+"path": "Render/Test Resolution/Render Settings (960x540)",
+"kind": "item",
+"from": "viewport / UI state or a submenu of a window (no scene result)"
+}
+]

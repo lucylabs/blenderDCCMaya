@@ -1,0 +1,427 @@
+[
+{
+"path": "File/Open Scene...",
+"kind": "option",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Import...",
+"kind": "option",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Export All...",
+"kind": "option",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Export Selection...",
+"kind": "option",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Export to Offline File...",
+"kind": "option",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "Modify/Convert/Convert XGen Primitives to Polygons",
+"kind": "option",
+"reason": "plug-in not loaded"
+},
+{
+"path": "Windows/Workspaces/General",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Modeling - Standard",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Modeling - Expert",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Sculpting",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Pose Sculpting",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/UV Editing",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/XGen",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/XGen - Interactive Groom",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rigging",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Animation",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Sequencer",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rendering - Standard",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rendering - Expert",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/MASH",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Motion Graphics",
+"kind": "option",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Playblast",
+"kind": "option",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Playback/Playblast",
+"kind": "option",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/IPR Render Current Frame",
+"kind": "option",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/Render Sequence",
+"kind": "option",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/Batch Render",
+"kind": "option",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "MASH/Create MASH Network",
+"kind": "option",
+"reason": "plug-in not loaded"
+},
+{
+"path": "File/Save Preferences",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Export to Offline File...",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/View Image...",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/View Sequence...",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Recent Files",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Recent Increments",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Recent Projects",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "File/Exit",
+"kind": "item",
+"reason": "file dialog, another program or leaves the session"
+},
+{
+"path": "Windows/Modeling Editors/XGen Editor",
+"kind": "item",
+"reason": "plug-in not loaded"
+},
+{
+"path": "Windows/Bifrost Graph Editor",
+"kind": "item",
+"reason": "plug-in not loaded"
+},
+{
+"path": "Windows/Bifrost Browser",
+"kind": "item",
+"reason": "plug-in not loaded"
+},
+{
+"path": "Windows/Playblast",
+"kind": "item",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Playback/Playblast",
+"kind": "item",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/IPR Render Current Frame",
+"kind": "item",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/Render Sequence",
+"kind": "item",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Render/Batch Render",
+"kind": "item",
+"reason": "renders / launches a viewer"
+},
+{
+"path": "Help/Search",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Maya Help",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Quick Tour",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Interactive Tutorials/Basic Skills",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Interactive Tutorials/Intro to Modeling",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Interactive Tutorials/Intro to Animation",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Interactive Tutorials/Intro to Lighting and Shading",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Interactive Tutorials/View All Interactive Tutorials...",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/YouTube Learning Channel",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Scripting Reference/MEL Command Reference",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Scripting Reference/Python Command Reference",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Scripting Reference/Node and Attribute Reference",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Services and Support/Autodesk Account",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Services and Support/Release Notes Updates",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Services and Support/Support Center",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Feedback/Report a Problem...",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Feedback/Maya Ideas Community...",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Feedback/Join Product Research...",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Feedback/Desktop Analytics Program...",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Blender Extensions",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/About Maya",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Help/Autodesk App Store",
+"kind": "item",
+"reason": "opens help / web pages"
+},
+{
+"path": "Windows/Workspaces/Animation",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Delete Current Workspace",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Disable Docking/Undocking",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/General",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Import Workspace Files...",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/MASH",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Modeling - Expert",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Modeling - Standard",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Motion Graphics",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Pose Sculpting",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rendering - Expert",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rendering - Standard",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Reset \"General\" to Factory Default",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Rigging",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Save Current Workspace As...",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Sculpting",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/Sequencer",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/UV Editing",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/XGen",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+},
+{
+"path": "Windows/Workspaces/XGen - Interactive Groom",
+"kind": "item",
+"reason": "changes the workspace layout (saved with the preferences)"
+}
+]

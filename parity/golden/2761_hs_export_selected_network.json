@@ -1,37 +1,31 @@
 {
- "transforms": {},
- "meshes": {},
- "history": {},
  "anim": {},
+ "app": "maya-gui",
  "constraints": [],
- "selection": [
-  "matA"
- ],
- "selection_objects": [
-  "matA"
- ],
- "scene": {
-  "time": 1.0,
-  "linear": "cm",
-  "angle": "deg",
-  "up": "y"
- },
- "scenario": "2761_hs_export_selected_network",
+ "date": "2026-11-26T18:15:15",
  "description": "Hypershade > File > Export Selected Network (HypershadeExportSelectedNetwork) of a selected material.",
- "parity": {
-  "tol": {},
-  "skip": [
-   "uvs"
-  ],
-  "menu": [
-   "Hypershade/File/Export Selected Network"
-  ],
-  "unverified": "the runtime command acts on UI state (hyperShadePanelMenuCommand isn't in headless mayapy; it opens a file dialog): record in GUI Maya (gui_record.py)"
- },
- "app": "maya",
- "version": "2027",
- "installed": "Autodesk MAYA 2027.3",
- "date": "2026-11-25T08:59:27",
+ "error": null,
+ "gui_dialogs": [
+  {
+   "answer": "file: /DATA/lucylabs/experiments/BlenderDCC/parity/files/b16/hs_export_net.ma",
+   "buttons": [
+    "Set Project...",
+    "Save",
+    "Cancel"
+   ],
+   "class": "QFileDialog",
+   "texts": [
+    "Look in:",
+    "Current Project:",
+    "Folder Bookmarks:",
+    "File name:",
+    "Files of type:"
+   ],
+   "title": "Export Selection"
+  }
+ ],
+ "history": {},
+ "meshes": {},
  "outputs": {
   "out_mat": [
    "lambert1",
@@ -41,7 +35,33 @@
    "standardSurface1"
   ]
  },
+ "parity": {
+  "menu": [
+   "Hypershade/File/Export Selected Network"
+  ],
+  "skip": [
+   "uvs"
+  ],
+  "tol": {},
+  "unverified": "the runtime command acts on UI state (hyperShadePanelMenuCommand isn't in headless mayapy; it opens a file dialog): record in GUI Maya (gui_record.py)"
+ },
+ "recorded_in": "GUI Maya 2027.3 through the real menus and dialogs (parity/ui/gui_drive_record.py; headless copy in golden_headless/)",
+ "recorded_via": "parity/ui/gui_drive_record.py (real menus / dialogs)",
+ "scenario": "2761_hs_export_selected_network",
+ "scene": {
+  "angle": "deg",
+  "linear": "cm",
+  "time": 1.0,
+  "up": "y"
+ },
+ "selection": [
+  "matA"
+ ],
+ "selection_objects": [
+  "matA"
+ ],
  "status": "ok",
- "error": null,
- "unsupported": []
+ "transforms": {},
+ "unsupported": [],
+ "version": "2027"
 }

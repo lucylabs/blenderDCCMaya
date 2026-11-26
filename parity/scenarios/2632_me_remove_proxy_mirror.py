@@ -1,6 +1,5 @@
 """Mesh > Smooth Proxy > Remove Subdiv Proxy Mirror (UnmirrorSmoothProxy) of a proxy made with mirror X."""
-PARITY = {'tol': {}, 'skip': ['uvs', 'points'], 'menu': ['Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror'],
-          'limit': 'Smooth Proxy: kit uses a modifier, Maya a second mesh (design decision pending with the user)'}
+PARITY = {'tol': {}, 'skip': ['uvs', 'points'], 'menu': ['Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror']}
 
 import maya.cmds as cmds
 import maya.mel as mel

@@ -552,6 +552,10 @@ IO_SKIP = {"*": ["history", "outputs", "selection"], "obj": ["transforms", "anim
            "abc": ["anim"]}
 
 
+# a Maya ASCII file keeps construction history: the kit's .ma import replays it (history compared); its export bakes
+IO_KEEP_IMPORT = {"ma": ["history"]}
+
+
 def io_skip(fmt, parity):
     extra = (parity or {}).get("io_skip") or {}
     return set(IO_SKIP["*"]) | set(IO_SKIP.get(fmt, ())) | set(extra.get("*", ())) | set(extra.get(fmt, ()))
@@ -714,7 +718,7 @@ def main():
             jobs.append((name, name, path, os.path.join(common.OUT, name + ".json"), ()))
         for fmt in common.import_formats(parity):
             jobs.append(("%s@%s" % (name, fmt), name, path, os.path.join(common.OUT, "%s@%s.json" % (name, fmt)),
-                         io_skip(fmt, parity)))
+                         io_skip(fmt, parity) - set(IO_KEEP_IMPORT.get(fmt, ()))))
         for fmt in common.reexport_formats(parity):
             jobs.append(("%s@re-%s" % (name, fmt), name, path,
                          os.path.join(common.OUT_REIMPORT, "%s@%s.json" % (name, fmt)), io_skip(fmt, parity)))

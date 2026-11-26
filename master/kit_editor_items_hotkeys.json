@@ -5176,9 +5176,9 @@
 "menu_set": "Editor menus",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
+"kit_status": "greyed",
 "kit_action": "",
-"note": "File > Append — Blender shares shading networks by appending or linking materials from another .blend (File > Append), not by exporting a network file."
+"note": ""
 },
 {
 "path": "Hypershade/Edit/Delete",
@@ -8746,9 +8746,9 @@
 "menu_set": "Editor menus",
 "section": "",
 "option_box": false,
-"kit_status": "greyed-noted",
+"kit_status": "runs",
 "kit_action": "",
-"note": "Text Editor — Blender sources a script by opening it and running it (Text > Run Script) and saves one text at a time; shelf buttons from scripts aren't there."
+"note": ""
 },
 {
 "path": "Script Editor/File/Save Script...",
