@@ -29,7 +29,7 @@ def test_license_files():
 
 def test_package_contents():
     ver = next(line.split('"')[1] for line in _manifest().splitlines() if line.startswith("version"))
-    path = os.path.join(ROOT, "dist", f"maya-workflow-kit-{ver}.zip")
+    path = os.path.join(ROOT, "dist", f"lucymaya-{ver}.zip")
     names = zipfile.ZipFile(path).namelist()
     assert "blender_manifest.toml" in names and "LICENSE" in names and "__init__.py" in names
     assert "app_template/Maya_Workflow_Kit/startup.blend" in names

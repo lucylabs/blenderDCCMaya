@@ -26,7 +26,7 @@ def test_manifest_and_constants():
     text = open(os.path.join(SRC, "blender_manifest.toml"), encoding="utf-8").read()
     # DCC Workflows fork (LucyLabs): the manifest carries the fork's name and tagline; the extension id, package,
     # zip names and in-app product strings stay the kit's (CLAUDE.md: rename, keep the GPL credit)
-    assert re.search(r'^name = "DCC Workflows"$', text, re.M)
+    assert re.search(r'^name = "LucyMaya"$', text, re.M)
     assert re.search(r'^id = "allset"$', text, re.M), "the extension id stays allset"
     tagline = re.search(r'^tagline = "([^"]+)"$', text, re.M).group(1)
     assert tagline == "Maya and Nuke workflows in Blender (fork of Maya Workflow Kit)"
@@ -43,8 +43,8 @@ def test_zip_name():
     finally:
         sys.path.pop(0)
     version = build.manifest_value("version")
-    assert build.ext_zip().name == f"maya-workflow-kit-{version}.zip"
-    assert build.legacy_zip().name == f"maya-workflow-kit-{version}-legacy.zip"
+    assert build.ext_zip().name == f"lucymaya-{version}.zip"
+    assert build.legacy_zip().name == f"lucymaya-{version}-legacy.zip"
 
 
 def test_no_allset_in_user_visible_text():

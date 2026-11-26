@@ -60,7 +60,7 @@ def blender_exe(name):
 
 # Zip file name stem = the product name. `extension build` would name the file after the
 # manifest id; the output path is passed explicitly.
-ZIP_STEM = "maya-workflow-kit"
+ZIP_STEM = "lucymaya"
 
 EXCLUDE_DIRS = {"__pycache__", ".git", ".ruff_cache"}   # as the manifest's paths_exclude_pattern
 EXCLUDE_SUFFIXES = {".pyc", ".zip", ".blend1"}
