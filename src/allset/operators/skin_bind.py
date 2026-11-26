@@ -411,10 +411,12 @@ UNBIND_HISTORY = (("DELETE", "Delete history", "Remove the skin and the joints' 
                   ("BAKE", "Bake history", "Keep the current deformed shape as the mesh, then remove the skin"))
 
 
-def unbind(context, mesh, history="DELETE"):
-    """Detach one mesh's skin (Armature modifiers); returns the skeletons it was bound to."""
+def unbind(context, mesh, history="DELETE", every=True):
+    """Detach one mesh's skin (Armature modifiers; ``every`` False = Maya's Unbind All off: only the last skin);
+    returns the skeletons it was bound to."""
     arms = []
-    for mod in [m for m in mesh.modifiers if m.type == 'ARMATURE']:
+    mods = [m for m in mesh.modifiers if m.type == 'ARMATURE']
+    for mod in mods if every else mods[-1:]:
         arm = mod.object
         if arm is not None and arm not in arms:
             arms.append(arm)
@@ -445,6 +447,8 @@ class ALLSET_OT_unbind_skin(bpy.types.Operator):
 
     history: EnumProperty(name="History", items=UNBIND_HISTORY, default="DELETE")
     remove_colors: BoolProperty(name="Remove joint colors", default=True)
+    unbind_all: BoolProperty(name="Unbind All", default=True,
+                             description="Every skin of the mesh (off: only the last one, a mesh skinned twice)")
 
     def execute(self, context):
         meshes = [o for o in context.selected_objects if o.type == 'MESH' and armature_modifier(o)]
@@ -452,7 +456,7 @@ class ALLSET_OT_unbind_skin(bpy.types.Operator):
             bpy.ops.object.mode_set(mode='OBJECT')
         arms = []
         for mesh in meshes:
-            arms += [a for a in unbind(context, mesh, self.history) if a not in arms]
+            arms += [a for a in unbind(context, mesh, self.history, self.unbind_all) if a not in arms]
         if self.remove_colors:
             for arm in arms:
                 still = any(m.object == arm for o in bpy.data.objects if o.type == 'MESH'

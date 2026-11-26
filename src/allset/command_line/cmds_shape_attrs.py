@@ -135,6 +135,9 @@ _LOCATOR_AXES = {"localPositionX": ("localPosition", 0), "localPositionY": ("loc
 
 def _locator_get(ob, name):
     if name == "localPosition":
+        from .. import maya_pivots
+        if maya_pivots.has_model(ob):         # separate pivots: the model keeps it (0 when none was set)
+            return tuple(_shim._from_bu(x) for x in (maya_pivots.local_position(ob) or (0.0, 0.0, 0.0)))
         return tuple(_shim._from_bu(x) for x in _shim.to_maya(ob.delta_location))
     s = ob.empty_display_size / _k()
     return (s, s, s)
@@ -142,6 +145,10 @@ def _locator_get(ob, name):
 
 def _locator_set(ob, name, values):
     if name == "localPosition":
+        from .. import maya_pivots
+        if maya_pivots.has_model(ob):
+            maya_pivots.set_local_position(ob, [_shim._to_bu(float(x)) for x in values])
+            return
         ob.delta_location = _shim.from_maya([_shim._to_bu(float(x)) for x in values])
         return
     if max(values) - min(values) > 1e-9:

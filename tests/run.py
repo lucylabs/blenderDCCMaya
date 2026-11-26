@@ -7,7 +7,7 @@
 ``--blenders``: one run per Blender, each in its own sandbox ``<ALLSET_SANDBOX or test_env>_<version>``; the
 extension is built once.
 
-1. Builds dist/maya-workflow-kit-<version>.zip with tools/build.py (skip: --no-build).
+1. Builds dist/lucymaya-<version>.zip with tools/build.py (skip: --no-build).
 2. Recreates a sandbox tmp/test_env/{config,scripts,extensions} and points
    BLENDER_USER_CONFIG / BLENDER_USER_SCRIPTS / BLENDER_USER_EXTENSIONS at it,
    so the real %APPDATA%/Blender Foundation is never touched.
@@ -44,21 +44,23 @@ import blender_slots  # noqa: E402
 import build  # noqa: E402
 
 
-def make_sandbox():
-    assert SANDBOX.resolve().is_relative_to(ROOT / "tmp"), SANDBOX
-    if SANDBOX.exists():
-        shutil.rmtree(SANDBOX)
+def make_sandbox(box=None):
+    box = box or SANDBOX
+    assert box.resolve().is_relative_to(ROOT / "tmp"), box
+    if box.exists():
+        shutil.rmtree(box)
     env = os.environ.copy()
     for var, sub in (("BLENDER_USER_CONFIG", "config"),
                      ("BLENDER_USER_SCRIPTS", "scripts"),
                      ("BLENDER_USER_EXTENSIONS", "extensions")):
-        d = SANDBOX / sub
+        d = box / sub
         d.mkdir(parents=True)
         env[var] = str(d)
-    (SANDBOX / "logs").mkdir()
-    (SANDBOX / "results").mkdir()
+    (box / "logs").mkdir()
+    (box / "results").mkdir()
+    env["ALLSET_TEST_BOX"] = str(box)
     # the default Maya Workflow Kit project (operators/project.default_root) lives in the sandbox, not in Documents
-    env["ALLSET_PROJECTS_DIR"] = str(SANDBOX / "projects")
+    env["ALLSET_PROJECTS_DIR"] = str(box / "projects")
     env["ALLSET_MODULE"] = MODULE
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUNBUFFERED"] = "1"     # logs survive a timeout kill
@@ -93,8 +95,9 @@ def install(blender, zip_path, env):
 
 
 def run_test_file(blender, path, env):
-    log = SANDBOX / "logs" / f"{path.stem}.log"
-    out = SANDBOX / "results" / f"{path.stem}.json"
+    box = Path(env.get("ALLSET_TEST_BOX", SANDBOX))
+    log = box / "logs" / f"{path.stem}.log"
+    out = box / "results" / f"{path.stem}.json"
     args = ["-b", "--factory-startup", "--python-exit-code", "1",
             "--python", str(TESTS / "_bootstrap.py"), "--", str(path), str(out)]
     t0 = time.time()
@@ -165,6 +168,61 @@ def run_matrix(args, argv):
     return 1 if any(code for _n, code in summary) else 0
 
 
+DURATIONS = ROOT / "tmp" / "test_durations.json"     # seconds per test file from earlier runs (outside sandboxes)
+
+
+def run_files(args, files, env):
+    """Yield (path, results, log, seconds) per test file. ``-j 1``: in order, in the one sandbox. ``-j N``: N worker
+    sandboxes (copies of the installed one), longest files first, results as they finish."""
+    try:
+        known = json.loads(DURATIONS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        known = {}
+    jobs = max(1, min(args.jobs, len(files) or 1))
+    if jobs == 1:
+        for path in files:
+            results, log, dt = run_test_file(args.blender, path, env)
+            known[path.stem] = round(dt, 1)
+            yield path, results, log, dt
+    else:
+        import queue
+        import threading
+        blender_slots.SLOTS = max(blender_slots.SLOTS, jobs)
+        envs = []
+        for i in range(jobs):
+            box = SANDBOX / f"w{i}"
+            wenv = make_sandbox(box)
+            shutil.rmtree(box / "extensions")
+            shutil.copytree(SANDBOX / "extensions", box / "extensions", symlinks=True)
+            envs.append(wenv)
+        todo = queue.Queue()
+        for path in sorted(files, key=lambda p: -known.get(p.stem, 60.0)):
+            todo.put(path)
+        done = queue.Queue()
+
+        def worker(wenv):
+            while True:
+                try:
+                    path = todo.get_nowait()
+                except queue.Empty:
+                    return
+                done.put((path, *run_test_file(args.blender, path, wenv)))
+
+        threads = [threading.Thread(target=worker, args=(e,), daemon=True) for e in envs]
+        for t in threads:
+            t.start()
+        for _ in files:
+            path, results, log, dt = done.get()
+            known[path.stem] = round(dt, 1)
+            yield path, results, log, dt
+        for t in threads:
+            t.join()
+    try:
+        DURATIONS.write_text(json.dumps(known, indent=0, sort_keys=True), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Run Maya Workflow Kit headless tests")
     ap.add_argument("-k", default="", help="only test files whose name contains this (comma-separated: any of them)")
@@ -173,6 +231,8 @@ def main(argv=None):
                     help="blender.exe, or a version / minor of a portable build (5.3 = the newest 5.3)")
     ap.add_argument("--blenders", default="", help="comma-separated Blenders (versions or paths, e.g. 5.2,5.3): "
                                                    "run the selected files on each, one after the other")
+    ap.add_argument("-j", "--jobs", type=int, default=1,
+                    help="run the test files in N Blenders at once, each in its own sandbox (slowest files first)")
     add_order_args(ap)
     args = ap.parse_args(argv)
     if args.blenders:
@@ -195,8 +255,7 @@ def main(argv=None):
     pats = args.k.split(",")
     files = order(sorted(p for p in TESTS.glob("test_*.py") if any(k in p.name for k in pats)), args)
     passed = failed = skipped = 0
-    for path in files:
-        results, log, dt = run_test_file(args.blender, path, env)
+    for path, results, log, dt in run_files(args, files, env):
         file_failed = False
         for r in results:
             status = "SKIP" if "skipped" in r else "PASS" if r["ok"] else "FAIL"

@@ -27,6 +27,7 @@ from .file_io_export import MAYA_MPU, usd_maya_axes, write, rig_fbx_maya  # noqa
 # (id, Files of type label, extension written, file filter)
 FORMATS = (
     ('BLEND', "Maya Scenes (.blend)", ".blend", "*.blend"),
+    ('MA', "Maya ASCII (.ma)", ".ma", "*.ma"),
     ('FBX', "FBX (.fbx)", ".fbx", "*.fbx"),
     ('OBJ', "OBJ (.obj)", ".obj", "*.obj"),
     ('ABC', "Alembic (.abc)", ".abc", "*.abc"),
@@ -138,6 +139,8 @@ def preset_text(fmt, k, export):
     """One line for the Options panel: what the Maya preset does for this format."""
     if fmt == 'BLEND':
         return "Blender scene: units and axes are kept as they are"
+    if fmt == 'MA':
+        return "Maya ASCII: Maya's own axes and units (the kit's .ma translator)"
     if fmt == 'GLTF':
         return "glTF is always metres, Y up (no Maya preset)"
     if fmt == 'FBX':
@@ -283,7 +286,7 @@ class _FileDialog:
         fmt = self._fmt()
         if not fmt:
             self.report({'ERROR'}, f"No translator reads {os.path.basename(path)} "
-                                   "(Maya .ma / .mb can't be read: export FBX from Maya)")
+                                   "(Maya .mb is a closed format: save it as .ma in Maya)")
             return {'CANCELLED'}
         k = units.maya_unit(context.scene)
         try:
@@ -294,6 +297,13 @@ class _FileDialog:
                 if fmt == 'BLEND':
                     obs = import_blend(context, path)
                     results.result(self, f"Imported {len(obs)} object(s) from {os.path.basename(path)}")
+                    return {'FINISHED'}
+                if fmt == 'MA':
+                    from ..mel import ma_io
+                    b = ma_io.import_ma(path)
+                    for msg in b.skipped[:20]:
+                        self.report({'WARNING'}, msg)
+                    results.result(self, f"Imported {len(b.made)} object(s) from {os.path.basename(path)}")
                     return {'FINISHED'}
                 op, args = import_args(fmt, k, self.maya_conversion)
                 if fmt == 'FBX' and self.maya_conversion:
@@ -315,6 +325,15 @@ class _FileDialog:
                 path = bpy.path.ensure_ext(path, _BY_ID[fmt][2]) if format_of(path) != fmt else path
                 if fmt == 'BLEND':
                     export_blend(context, path, self.selection)
+                    results.result(self, f"Exported {os.path.basename(path)}")
+                    return {'FINISHED'}
+                if fmt == 'MA':
+                    from ..mel import ma_io
+                    if bpy.context.mode != 'OBJECT':
+                        bpy.ops.object.mode_set(mode='OBJECT')
+                    w = ma_io.export_ma(path, selection=self.selection)
+                    for msg in w.skipped[:20]:
+                        self.report({'WARNING'}, msg)
                     results.result(self, f"Exported {os.path.basename(path)}")
                     return {'FINISHED'}
                 op, args = export_args(fmt, k, self.selection, self.maya_conversion)

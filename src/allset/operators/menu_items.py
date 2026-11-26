@@ -411,6 +411,9 @@ class ALLSET_OT_import_audio(bpy.types.Operator, ImportHelper):
         except RuntimeError as ex:
             self.report({'ERROR'}, str(ex).strip())
             return {'CANCELLED'}
+        from ..command_line import cmds_shim  # noqa: F401  (loads the shim first: cmds_uifix_ops imports from it)
+        from ..command_line import cmds_uifix_ops
+        cmds_uifix_ops.display_sound(scene, strip.name)     # Maya shows an imported sound in the Time Slider
         results.result(self, f"Imported {strip.name}")
         return {'FINISHED'}
 

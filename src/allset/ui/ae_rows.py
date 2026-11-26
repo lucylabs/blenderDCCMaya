@@ -143,9 +143,40 @@ _YUP_LIMIT = {
 }
 
 
+def _pivot_attr(attr, kind):
+    """Get / set of a Maya pivot attribute (maya_pivots) in Maya axes: lengths in BU, rotateAxis in radians; an edit
+    is Maya's setAttr (no compensation)."""
+    import math
+
+    def get(self):
+        from .. import maya_pivots
+        v = maya_pivots.get(self, attr)
+        return [math.radians(x) for x in v] if kind == "ROT" else list(v)
+
+    def set_(self, value):
+        from .. import maya_pivots
+        v = [math.degrees(x) for x in value] if kind == "ROT" else list(value)
+        maya_pivots.set(self, **{attr: v})
+    return get, set_
+
+
+# Object property -> (Maya attribute, label, subtype, unit, kind): the Attribute Editor's Shear / Rotate Axis and the
+# Pivots > Local Space rows
+PIVOT_FIELDS = {
+    "allset_ae_shear": ("shear", "Shear", 'XYZ', 'NONE', "NUM"),
+    "allset_ae_rotate_axis": ("rotateAxis", "Rotate Axis", 'EULER', 'ROTATION', "ROT"),
+    "allset_ae_rotate_pivot": ("rotatePivot", "Local Rotate Pivot", 'TRANSLATION', 'LENGTH', "LOC"),
+    "allset_ae_scale_pivot": ("scalePivot", "Local Scale Pivot", 'TRANSLATION', 'LENGTH', "LOC"),
+}
+
+
 def register():
     from bpy.props import BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty
     ob = bpy.types.Object
+    for name, (attr, label, subtype, unit, kind) in PIVOT_FIELDS.items():
+        get, set_ = _pivot_attr(attr, kind)
+        setattr(ob, name, FloatVectorProperty(name=label, size=3, subtype=subtype, unit=unit, get=get, set=set_,
+                                              options=set()))
     for attr, name, label, subtype, unit, kind in (
             ("location", "allset_yup_translate", "Translate", 'TRANSLATION', 'LENGTH', "LOC"),
             ("rotation_euler", "allset_yup_rotate", "Rotate", 'EULER', 'ROTATION', "ROT"),
@@ -171,7 +202,7 @@ def register():
 
 
 def unregister():
-    for name in (*_YUP_OBJECT.values(), *(v[0] for v in _YUP_LIMIT.values())):
+    for name in (*_YUP_OBJECT.values(), *(v[0] for v in _YUP_LIMIT.values()), *PIVOT_FIELDS):
         if hasattr(bpy.types.Object, name):
             delattr(bpy.types.Object, name)
 
@@ -202,10 +233,16 @@ def draw_transform_channels(layout, context, ob):
 
 
 def draw_world_pivot(layout, context, ob):
-    from .. import axis_display
+    from .. import axis_display, maya_pivots
     col = layout.column(align=True)
-    for axis, value in zip("XYZ", axis_display.to_maya(ob.matrix_world.translation)):
+    try:
+        rp, sp = maya_pivots.world_rotate_pivot(ob), maya_pivots.world_scale_pivot(ob)
+    except (AttributeError, TypeError, ValueError):
+        rp = sp = ob.matrix_world.translation
+    for axis, value in zip("XYZ", axis_display.to_maya(rp)):
         col.label(text=f"World Rotate Pivot {axis}: {_length(context, value)}")
+    for axis, value in zip("XYZ", axis_display.to_maya(sp)):
+        col.label(text=f"World Scale Pivot {axis}: {_length(context, value)}")
 
 
 LIMIT_PROPS = {

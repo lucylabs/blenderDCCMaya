@@ -97,9 +97,13 @@ def draw_anim_layer_items(layout, context=None):
         if grey and text in GREY_WITH_BASE:
             line = layout.row()
             line.enabled = False
+        if idname == "allset.anim_layer_merge":
+            line = line.row(align=True)          # Maya's option box on the item's row (Merge Layers Options)
         op = line.operator(idname, text=text)
         for k, v in props.items():
             setattr(op, k, v)
+        if idname == "allset.anim_layer_merge":
+            line.operator("allset.opt_anim_layer_merge", text="", icon='WINDOW')
 
 
 def draw_anim_layer_mode(layout, context):

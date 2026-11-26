@@ -15,7 +15,7 @@ import bpy
 from bpy.props import StringProperty
 from mathutils import Vector
 
-from . import scene_axes
+from . import scene_axes, uifix_b_axes
 from .option_windows import F, Window, _constraint, _last_constraint  # noqa: F401  (imported by option_windows)
 from .option_windows_modify import FString
 
@@ -109,13 +109,14 @@ def _run_bind(context, v):
 
 def _run_unbind(context, v):
     history = {"Delete history": "DELETE", "Keep history": "KEEP", "Bake history": "BAKE"}[v["history"]]
-    return bpy.ops.allset.unbind_skin('EXEC_DEFAULT', history=history, remove_colors=v["remove_colors"])
+    return bpy.ops.allset.unbind_skin('EXEC_DEFAULT', history=history, remove_colors=v["remove_colors"],
+                                      unbind_all=v["unbind_all"])
 
 
 _SURFACE = {"Closest point on surface": "CLOSEST_POINT", "Ray cast": "RAY_CAST",
-            "Closest component": "CLOSEST_COMPONENT"}
+            "Closest component": "CLOSEST_COMPONENT", "UV space": "UV_SPACE"}
 _INFLUENCE = {"Closest joint": "CLOSEST_JOINT", "Closest bone": "CLOSEST_BONE", "One to one": "ONE_TO_ONE",
-              "Name": "NAME", "None": "NONE"}
+              "Label": "LABEL", "Name": "NAME", "None": "NONE"}
 
 
 def _run_copy_weights(context, v):
@@ -125,7 +126,7 @@ def _run_copy_weights(context, v):
                                             influence3=_INFLUENCE[v["influence3"]], normalize=v["normalize"])
 
 
-_MIRROR_INFLUENCE = {"Closest joint": "CLOSEST_JOINT", "Label": "LABEL", "None": "NONE"}
+_MIRROR_INFLUENCE = {"Closest joint": "CLOSEST_JOINT", "One to one": "ONE_TO_ONE", "Label": "LABEL", "None": "NONE"}
 
 
 def _run_mirror_weights(context, v):
@@ -165,6 +166,9 @@ def _run_aim(context, v):
             if up_object is None:
                 raise RuntimeError(f"World up object: no object named {name}")
     # check the vectors before anything is added (rig_tools.aim raises on vectors Blender can't take)
+    if bone:        # a joint's vectors are its own (Maya) numbers in both displays
+        v = dict(v, aim_vector=uifix_b_axes.joint_numbers(v["aim_vector"]),
+                 up_vector=uifix_b_axes.joint_numbers(v["up_vector"]))
     a = rig_tools.axis_of(rig_tools.local_axis(v["aim_vector"], bone))
     if a is None:
         raise RuntimeError("Blender aims along an axis: the aim vector must be +-X, +-Y or +-Z")
@@ -273,38 +277,41 @@ WINDOWS = [
         F("max_influences", "Max influences:", "int", 5, lo=1, hi=30),
         # defaults like Maya: Maintain max influences on, Dropoff rate 4.0
         F("maintain_max", "", "bool", True, text="Maintain max influences"),
-        F("dropoff", "Dropoff rate:", "float", 4.0, lo=0.1, hi=100.0),
         F("remove_unused", "", "bool", True, text="Remove unused influences"),
-        F("colorize", "", "bool", True, text="Colorize skeleton")], _run_bind, paths=("Skin/Bind Skin",),
-        missing=("Bind to: Object hierarchy", "Bind method: Geodesic Voxel", "Weight distribution", "Allow multiple bind poses", "Include hidden selections on creation",
-                 "Deformer node")),
-    # Skin > Unbind Skin: "Detach Skin Options"
-    Window("unbind_skin", "Detach Skin Options", "Detach", ("allset.unbind_skin", {}), [
+        F("colorize", "", "bool", True, text="Colorize skeleton"),
+        F("dropoff", "Dropoff rate:", "float", 4.0, lo=0.1, hi=100.0)], _run_bind, paths=("Skin/Bind Skin",),
+        missing=("Bind to: Object hierarchy (Blender skins to bones)", "Bind method: Geodesic Voxel",
+                 "Weight distribution", "Initialize skin layers", "Allow multiple bind poses",
+                 "Include hidden selections on creation", "Deformer node: Proximity Wrap")),
+    # Skin > Unbind Skin: "Unbind Skin Options" / Unbind (GUI Maya 2027.3)
+    Window("unbind_skin", "Unbind Skin Options", "Unbind", ("allset.unbind_skin", {}), [
         F("history", "History:", "enum", "Delete history", items=("Delete history", "Keep history", "Bake history")),
-        F("remove_colors", "Coloring:", "bool", True, text="Remove joint colors")], _run_unbind,
+        F("remove_colors", "Coloring:", "bool", True, text="Remove joint colors"),
+        F("unbind_all", "Skin Clusters:", "bool", True, text="Unbind All")], _run_unbind,
         paths=("Skin/Unbind Skin",)),
     # Skin > Copy Skin Weights
     Window("copy_skin_weights", "Copy Skin Weights Options", "Copy", ("allset.copy_skin_weights", {}), [
         F("surface", "Surface Association:", "enum", "Closest point on surface",
-          items=("Closest point on surface", "Ray cast", "Closest component")),
+          items=("Closest point on surface", "Ray cast", "Closest component", "UV space")),
         F("influence1", "Influence Association 1:", "enum", "Closest joint",
-          items=("Closest joint", "Closest bone", "One to one", "Name")),
+          items=("Closest joint", "Closest bone", "One to one", "Label", "Name")),
         F("influence2", "Influence Association 2:", "enum", "None",
-          items=("None", "Closest joint", "Closest bone", "One to one", "Name")),
+          items=("None", "Closest joint", "Closest bone", "One to one", "Label", "Name")),
         F("influence3", "Influence Association 3:", "enum", "None",
-          items=("None", "Closest joint", "Closest bone", "One to one", "Name")),
-        F("normalize", "", "bool", False, text="Normalize")], _run_copy_weights, paths=("Skin/Copy Skin Weights",),
-        missing=("Surface Association: UV space", "Influence Association: Label")),
+          items=("None", "Closest joint", "Closest bone", "One to one", "Label", "Name")),
+        F("normalize", "", "bool", False, text="Normalize")], _run_copy_weights, paths=("Skin/Copy Skin Weights",)),
     # Skin > Mirror Skin Weights: Mirror across, Direction (Positive to negative: +X to -X across YZ), Influence
     # Association
     Window("mirror_skin_weights", "Mirror Skin Weights Options", "Mirror", ("allset.mirror_skin_weights", {}), [
         F("mirror_across", "Mirror across:", "enum", "YZ", items=("XY", "YZ", "XZ"), old=scene_axes.old_plane),
         F("positive_to_negative", "Direction:", "bool", True, text="Positive to negative (+ to -)"),
-        F("influence1", "Influence Association 1:", "enum", "Closest joint", items=("Closest joint", "Label")),
-        F("influence2", "Influence Association 2:", "enum", "None", items=("None", "Closest joint", "Label")),
+        F("influence1", "Influence Association 1:", "enum", "Closest joint",
+          items=("Closest joint", "One to one", "Label")),
+        F("influence2", "Influence Association 2:", "enum", "None",
+          items=("None", "Closest joint", "One to one", "Label")),
         F("normalize", "", "bool", False, text="Normalize")], _run_mirror_weights,
         paths=("Skin/Mirror Skin Weights",),
-        missing=("Surface Association: Ray cast / Closest component", "Influence Association: One to one")),
+        missing=("Surface Association: Closest point on surface only (Ray cast / Closest component)",)),
     # Skin > Paint Skin Weights: Tool Settings "Paint Skin Weights Tool"
     Window("paint_skin_weights", "Paint Skin Weights Tool", "Paint Skin Weights", None, [
         F("operation", "Paint operation:", "enum", "Replace", items=("Replace", "Add", "Scale", "Smooth")),
@@ -334,8 +341,10 @@ WINDOWS = [
         F("world_up_vector", "World up vector:", "vec3", (0.0, 0.0, 1.0), old=scene_axes.old_vector),   # scene axes
         FString("world_up_object", "World up object:"),
         F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)], _run_aim, paths=("Constrain/Aim",),
-        missing=("Maintain offset / Offset (Blender's Track To has none)",) + _ANIM_LAYER +
-        ("Constraint axes (always All)",)),
+        missing=("Maintain offset", "Offset (Blender's Track To has none)") + _ANIM_LAYER +
+        ("Constraint axes: All / X / Y / Z (always All)",),
+        # Y-up display: Maya's numbers (Up vector 0 1 0 = the object's up), uifix_b_axes
+        yup_axes=uifix_b_axes.local_vectors("aim_vector", "up_vector")),
     # Constrain > Pole Vector: only Weight
     Window("pole_vector", "Pole Vector Constraint Options", "Add", ("allset.pole_vector", {}), [
         F("weight", "Weight:", "float", 1.0, lo=0.0, hi=1.0)], _run_pole_vector, paths=("Constrain/Pole Vector",)),

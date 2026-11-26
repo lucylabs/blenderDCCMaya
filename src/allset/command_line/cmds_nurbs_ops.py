@@ -85,7 +85,16 @@ def _nurbs_command(kind, cmd):
         _shim.new_rotation_mode(ob)
         node = prim_history.node_dict(prim_history.owner_of(ob))["name"]
         if name:
+            old = ob.name
             _shim.set_name(ob, str(name))
+            if kind == 'NURBS_SQUARE':
+                # Maya names the four side curves after the square: nurbsSquare -n sq = topsq / leftsq ...
+                for child in list(ob.children):
+                    side = next((s for s in ("top", "left", "bottom", "right") if child.name == s + old), None)
+                    if side is not None:
+                        _shim.set_name(child, side + ob.name)
+                        if child.data is not None and child.data.users == 1:
+                            child.data.name = side + ob.name + "Shape"
             if ob.data is not None and ob.data.users == 1:
                 # Maya names the new shape <name>Shape (circle -n c0: c0Shape, not a rename's cShape0)
                 taken = {d.name for d in bpy.data.curves if d is not ob.data}

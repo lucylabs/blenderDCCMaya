@@ -118,7 +118,9 @@ def test_menu_mapping():
     assert menu_map.MAP["Create/Sets/Set"] == "allset.create_set"
     assert menu_map.MAP["Create/Sets/Quick Select Set..."] == "allset.create_quick_select_set"
     assert "Create/Sets/Quick Select Set..." not in notices.NOTICES and "Select/Quick Select Sets" not in notices.NOTICES
-    assert "Create/Sets/Partition" in notices.NOTICES
+    # Create > Sets > Partition runs the look-alike's partition with its Partition Options (uifix lane)
+    assert "Create/Sets/Partition" not in notices.NOTICES
+    assert menu_map.MAP["Create/Sets/Partition"] == ("allset.uifix_c_run", {"item": "Create/Sets/Partition"})
     assert "option_box" in bpy.ops.allset.create_set.get_rna_type().properties
 
 

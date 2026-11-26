@@ -36,9 +36,14 @@ def _redraw_tools(_self, context):
             area.tag_redraw()
 
 
-# The Time choices of Maya's New Scene Options (playback speed of a new scene).
-NEW_SCENE_TIMES = ("12 fps", "15 fps", "23.976 fps", "24 fps", "25 fps", "29.97 fps", "30 fps", "48 fps", "50 fps",
-                   "60 fps")
+# The Time choices of Maya's New Scene Options (playback speed of a new scene), in Maya's order; Maya's 1200 fps and
+# faster are left out (Blender plays 1000 fps at most); 29.97 df (drop frame) plays at 29.97 fps (no drop-frame
+# timecode in Blender).
+NEW_SCENE_TIMES = ("2 fps", "3 fps", "4 fps", "5 fps", "6 fps", "8 fps", "10 fps", "12 fps", "15 fps", "16 fps", "20 fps",
+                   "23.976 fps", "24 fps", "25 fps", "29.97 fps", "29.97 df", "30 fps", "40 fps", "47.952 fps", "48 fps",
+                   "50 fps", "59.94 fps", "60 fps", "75 fps", "80 fps", "90 fps", "100 fps", "120 fps", "125 fps",
+                   "150 fps", "200 fps", "240 fps", "250 fps", "300 fps", "375 fps", "400 fps", "500 fps", "600 fps",
+                   "750 fps")
 
 
 def _joints_changed():

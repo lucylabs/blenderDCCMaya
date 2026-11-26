@@ -10,8 +10,11 @@ duplicate, trim, scale, cycle and blend them, reuse a source many times. Blender
   (``Clip Track N``) of its object; scale / cycle (repeat) / hold = the strip's own settings;
 - every new clip or instance goes on a new track (like Maya). The first strip of the bottom clip track holds before
   and after, the others hold forward only: a clip keeps its last value until a later clip takes over;
-- blend = the upper strip's blend in / out over the part where the two clips overlap (linear), added to the lower
-  clip like Maya's animBlendInOut (lower + weight * upper, parity 1673).
+- blend = the upper strip's blend in / out over the part where the two clips overlap (linear), like Maya's
+  animBlendInOut;
+- evaluation: Maya adds clips with relative / absolute channel offsets, which the NLA can't do: operators/trax_eval
+  evaluates the clips Maya's way and keeps the result on a generated ``Trax Result`` track right above the clip
+  tracks (the strips below stay the editable clips).
 
 Animation layers (operators/anim_layers.py) are NLA tracks too: clip tracks always stay below the layer tracks, so
 the layer stack applies on top of the clips (BaseAnimation only replaces the channels it has keys on). Objects whose
@@ -139,60 +142,12 @@ def channels_of(act, slot):
 
 # --- the clips' value of a channel (what the animation layers above start from) ---------------------------------
 
-def _action_time(st, frame):
-    """Action time the strip plays at scene ``frame`` (held at its ends), like Blender's NLA strip time."""
-    a0, a1 = st.action_frame_start, st.action_frame_end
-    if frame <= st.frame_start:
-        return a0
-    if frame >= st.frame_end:
-        return a1
-    t = (frame - st.frame_start) / max(st.scale, 1e-6)
-    span = a1 - a0
-    if span <= 0:
-        return a0
-    k = math.fmod(t, span)
-    return a1 if (k < 1e-6 and t > 0) else a0 + k
-
-
-def _blend_weight(st, frame):
-    w = st.influence if st.use_animated_influence else 1.0
-    if st.blend_in > 0 and frame < st.frame_start + st.blend_in:
-        w *= max(0.0, (frame - st.frame_start) / st.blend_in)
-    if st.blend_out > 0 and frame > st.frame_end - st.blend_out:
-        w *= max(0.0, (st.frame_end - frame) / st.blend_out)
-    return w
-
-
 def stack_value(ob, path, index, frame, start, ev=None):
-    """The value ``ob``'s clip tracks give one channel at ``frame`` (from ``start``), None when no clip animates it;
-    ``ev(fc, action time)`` evaluates a curve (default: its own value)."""
-    acc, hit = start, False
-    for tr in clip_tracks(ob):
-        if tr.mute:
-            continue
-        pick = None
-        for st in tr.strips:
-            if st.mute or st.action is None:
-                continue
-            inside = st.frame_start <= frame <= st.frame_end
-            held = (st.extrapolation == 'HOLD' and frame < st.frame_start) or \
-                (st.extrapolation in ('HOLD', 'HOLD_FORWARD') and frame > st.frame_end)
-            if inside or held:
-                pick = st
-                if inside:
-                    break
-        if pick is None:
-            continue
-        fc = next((f for f in compat.action_fcurves(pick.action, pick.action_slot)
-                   if f.data_path == path and f.array_index == index), None)
-        if fc is None:
-            continue
-        hit = True
-        t = _action_time(pick, frame)
-        x = ev(fc, t) if ev is not None else fc.evaluate(t)
-        w = _blend_weight(pick, frame) if pick.frame_start <= frame <= pick.frame_end else 1.0
-        acc = (1.0 - w) * acc + w * x if pick.blend_type == 'REPLACE' else acc + w * x
-    return acc if hit else None
+    """The value ``ob``'s clips give one channel at ``frame`` (Maya's clip scheduler, operators/trax_eval), None when
+    no enabled clip animates it; ``ev(fc, action time)`` evaluates a curve (default: its own value). ``start`` (the
+    value below the clips) is not used: Maya's clips drive the whole channel."""
+    from . import trax_eval
+    return trax_eval.evaluate(ob, path, index, frame, ev)
 
 
 # --- tracks -----------------------------------------------------------------------------------------------------
@@ -429,8 +384,11 @@ def selected_instances(scene):
 
 
 def insert_instance(scene, act, frame, like=None):
-    """A new instance of the source ``act`` at ``frame`` for every object it animates (Library > Insert Clip)."""
-    name = clip_name(scene, "clip1")
+    """A new instance of the source ``act`` at ``frame`` for every object it animates (Library > Insert Clip); Maya
+    names it after the source (``clipBSource`` -> ``clipB``, ``clipB1`` when taken)."""
+    base = act.name[:-len(SOURCE_SUFFIX)] if act.name.endswith(SOURCE_SUFFIX) and len(act.name) > len(SOURCE_SUFFIX) \
+        else "clip1"
+    name = base if base not in taken_names(scene) else clip_name(scene, base)
     made = []
     for ob, slot in source_objects(act):
         ref = like.get(ob) if like else None
@@ -525,7 +483,9 @@ def blend(scene, a, b):
             if s1 <= s0:
                 raise RuntimeError(MSG_NO_OVERLAP)
             hi.use_auto_blend = False
-            hi.blend_type = 'ADD'           # Maya: the lower clip plus the blend weight times the upper (parity 1673)
+            hi.blend_type = 'ADD'
+            from . import trax_eval
+            trax_eval.set_attr(scene, hi.name, "blendWith", lo.name)    # the clip it fades over (trax_eval)
             if hi.frame_start >= lo.frame_start:
                 hi.blend_in = s1 - s0
             else:

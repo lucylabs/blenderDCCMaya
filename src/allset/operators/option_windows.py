@@ -58,6 +58,14 @@ def new_scene_values():
     return {**window.defaults(), "fps": time or window.defaults()["fps"], **(stored or {})}, stored is not None
 
 
+def _range(values, name, default):
+    """A New Scene start/end pair: Maya's one-row field (``play`` / ``anim``) or the separate start / end values
+    saved by older kit versions (``play_start`` ...)."""
+    pair = values.get(name)
+    pair = tuple(pair) if pair is not None and len(pair) == 2 else default
+    return (int(values.get(name + "_start", pair[0])), int(values.get(name + "_end", pair[1])))
+
+
 def apply_new_scene(scene, values, full, before=None):
     """Give a new Maya scene its New Scene Options: the working units (or ``before``, the previous scene's, when Do
     not reset working units is on; the linear / angular units when ``full``: options applied or saved) and the time
@@ -77,10 +85,11 @@ def apply_new_scene(scene, values, full, before=None):
                 us.system = 'IMPERIAL'
             us.system_rotation = 'DEGREES' if values["angular"] == "degrees" else 'RADIANS'
         set_time(scene, values["fps"])
-    scene.frame_start, scene.frame_end = int(values["anim_start"]), int(values["anim_end"])
+    anim, play = _range(values, "anim", (1, 200)), _range(values, "play", (1, 120))
+    scene.frame_start, scene.frame_end = anim
     scene.use_preview_range = True
-    scene.frame_preview_start, scene.frame_preview_end = int(values["play_start"]), int(values["play_end"])
-    scene.frame_current = int(values["play_start"])
+    scene.frame_preview_start, scene.frame_preview_end = play
+    scene.frame_current = play[0]
     from ..command_line import cmds_render_globals
     cmds_render_globals.new_scene(scene)       # Maya's Render Settings: 960 x 540, frames 1-10, PNG
 
@@ -122,6 +131,11 @@ def _extend():
     WINDOWS.extend(option_windows_trax.WINDOWS)    # Trax Editor Create Clip
     from . import option_windows_match
     WINDOWS.extend(option_windows_match.WINDOWS)    # Modify > Match Transformations
+    from . import option_windows_uifix_a, option_windows_uifix_b, option_windows_uifix_c, option_windows_uifix_d
+    for _m in (option_windows_uifix_a, option_windows_uifix_b, option_windows_uifix_c, option_windows_uifix_d):
+        WINDOWS.extend(_m.WINDOWS)      # uifix lane: windows matched to GUI Maya 2027.3 (parity/ui)
+    from . import anim_layer_merge
+    WINDOWS.extend(anim_layer_merge.windows())    # alayer lane: Animation Layer Editor Merge Layers Options
 
 
 _extend()
@@ -287,7 +301,7 @@ def values_of(window, holder):
     out = {}
     for f in window.fields:
         val = getattr(holder, f.name)
-        out[f.name] = tuple(val) if f.kind.startswith("vec") or f.kind == 'angle3' else val
+        out[f.name] = tuple(val) if f.kind.startswith("vec") or f.kind in ('angle3', 'int2', 'float2', 'float4') else val
     return out
 
 

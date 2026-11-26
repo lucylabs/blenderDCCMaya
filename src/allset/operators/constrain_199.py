@@ -30,7 +30,7 @@ Tangent constraint setup, its handlers, the classes tuple and re-exports.
 import math
 
 import bpy
-from bpy.props import EnumProperty, FloatProperty, FloatVectorProperty
+from bpy.props import EnumProperty, FloatProperty, FloatVectorProperty, StringProperty
 from mathutils import Vector
 
 from .. import results
@@ -209,7 +209,7 @@ def add_curve_point(context, owner, curve):
 
 def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.AIM_VECTOR,
                            up_vector=rig_tools.UP_VECTOR, world_up=rig_tools.WORLD_UP, weight=1.0,
-                           world_up_vector=(0.0, 1.0, 0.0)):
+                           world_up_vector=(0.0, 1.0, 0.0), up_object=None):
     """Kit normal / tangent constraint on ``owner`` from ``surface``: helper empty + Track To. Returns the constraint.
     ``world_up_vector`` (Y-up frame, world up type Vector) like rig_tools.aim."""
     n = 1 + sum(1 for c in owner.constraints if helper_of(c) is not None and helper_of(c).get(KIND) == kind)
@@ -222,7 +222,8 @@ def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.A
     cons = owner.constraints
     con = cons.new('TRACK_TO')
     con.target = helper
-    con = rig_tools.aim(cons, con, aim_vector, up_vector, world_up, world_up_vector=tuple(world_up_vector))
+    con = rig_tools.aim(cons, con, aim_vector, up_vector, world_up, up_object=up_object,
+                        world_up_vector=tuple(world_up_vector))
     con.name = f"{LABEL[kind]} {surface.name}"
     from . import constrain_multi
     constrain_multi.set_weight(con, weight, owner)      # Maya: any weight above 0 = fully on the surface's normal
@@ -232,8 +233,12 @@ def add_surface_constraint(context, kind, owner, surface, aim_vector=rig_tools.A
     return con
 
 
-WORLD_UP_ITEMS = (("Vector", "Vector", "World up vector 0 0 1: the scene's Z, up (default)"),
-                  ("Scene up", "Scene up", "The scene's up axis (Z)"),
+# Maya's World up type menu order (default Vector)
+WORLD_UP_ITEMS = (("Scene up", "Scene up", "The scene's up axis (Z)"),
+                  ("Object up", "Object up", "The up vector points at the World up object (none: the world origin)"),
+                  ("Object rotation up", "Object rotation up",
+                   "The World up vector turned by the World up object's rotation"),
+                  ("Vector", "Vector", "World up vector (default 0 0 1: the scene's Z, up)"),
                   ("None", "None", "No up vector: the shortest turn (Blender Damped Track)"))
 
 
@@ -245,6 +250,9 @@ class _SurfaceConstraint:
     aim_vector: FloatVectorProperty(name="Aim vector", default=(1.0, 0.0, 0.0), size=3)
     up_vector: FloatVectorProperty(name="Up vector", default=(0.0, 0.0, 1.0), size=3)
     world_up_type: EnumProperty(name="World up type", items=WORLD_UP_ITEMS, default="Vector")
+    # in the Y-up frame like rig_tools.aim (0 1 0 = the scene's up)
+    world_up_vector: FloatVectorProperty(name="World up vector", default=(0.0, 1.0, 0.0), size=3)
+    world_up_object: StringProperty(name="World up object", description="Object up / Object rotation up: its name")
 
     @classmethod
     def poll(cls, context):
@@ -260,10 +268,16 @@ class _SurfaceConstraint:
         if not targets:
             self.report({'WARNING'}, SURFACE_HINT if self.kind == "normal" else CURVE_HINT)
             return {'CANCELLED'}
+        up_object = None
+        if self.world_up_type in ("Object up", "Object rotation up") and self.world_up_object.strip():
+            up_object = bpy.data.objects.get(self.world_up_object.strip())
+            if up_object is None:
+                self.report({'ERROR'}, f"World up object: no object named {self.world_up_object.strip()}")
+                return {'CANCELLED'}
         try:
             for t in targets:
                 add_surface_constraint(context, self.kind, owner, t, tuple(self.aim_vector), tuple(self.up_vector),
-                                       self.world_up_type, self.weight)
+                                       self.world_up_type, self.weight, tuple(self.world_up_vector), up_object)
         except RuntimeError as ex:
             self.report({'ERROR'}, str(ex))
             return {'CANCELLED'}

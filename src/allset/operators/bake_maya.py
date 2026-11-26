@@ -23,7 +23,7 @@ Visibility (rule 1) is not baked: Maya visibility = ``hide_viewport``, which no 
 """
 
 import bpy
-from bpy.props import BoolProperty, IntProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
 
 from .. import compat, results
 
@@ -153,8 +153,8 @@ def bake(context, objects=None, bones=None, start=1, end=10, step=1, keep_unbake
     muted = drivers = iks = 0
     for o in owners:
         for con in o.constraints:
-            if con.type == 'IK' or con.type.startswith("LIMIT_"):
-                continue
+            if con.type == 'IK' or con.type.startswith("LIMIT_") or (con.type == 'PIVOT' and con.name == "allset_pivot"):
+                continue            # the last: separate pivots (maya_pivots), part of the transform
             if not con.mute:
                 con.mute = True
                 muted += 1
@@ -205,6 +205,24 @@ class ALLSET_OT_bake_simulation(bpy.types.Operator):
     sample_by: IntProperty(name="Sample by", default=1, min=1, options={'SKIP_SAVE'})
     keep_unbaked: BoolProperty(name="Keep unbaked keys", default=True, options={'SKIP_SAVE'})
     disable_implicit: BoolProperty(name="Disable implicit control", default=True, options={'SKIP_SAVE'})
+    # alayer lane: Maya's Bake To / Baked layers / Oversampling / Smart Bake / Sparse curve bake / Unroll Rotation
+    bake_to: EnumProperty(name="Bake To", items=[("BaseAnimation", "BaseAnimation", ""),
+                                                 ("New Layer", "New Layer", "")], default="BaseAnimation",
+                          options={'SKIP_SAVE'})
+    baked_layers: EnumProperty(name="Baked layers", items=[(x, x, "") for x in ("Keep", "Remove Attributes",
+                                                                                "Clear Animation")],
+                               default="Keep", options={'SKIP_SAVE'})
+    oversampling: IntProperty(name="Oversampling Rate", default=1, min=1, options={'SKIP_SAVE'})
+    smart: BoolProperty(name="Smart Bake", default=False, options={'SKIP_SAVE'})
+    fidelity: BoolProperty(name="Increase Fidelity", default=False, options={'SKIP_SAVE'})
+    tolerance: FloatProperty(name="Fidelity Keys Tolerance", default=5.0, min=0.0, options={'SKIP_SAVE'})
+    sparse: BoolProperty(name="Sparse curve bake", default=False, options={'SKIP_SAVE'})
+    unroll: BoolProperty(name="Unroll Rotation", default=True, options={'SKIP_SAVE'})
+
+    def _maya_flags(self):
+        """The Maya options the kit bakes through ``bakeResults`` (command_line/cmds_alayer_ops.py)."""
+        return (self.smart or self.sparse or self.oversampling != 1 or self.bake_to != "BaseAnimation"
+                or self.baked_layers != "Keep")
 
     @classmethod
     def poll(cls, context):
@@ -236,6 +254,8 @@ class ALLSET_OT_bake_simulation(bpy.types.Operator):
                     return {'CANCELLED'}
                 out = bake(context, bones=bones, start=start, end=end, step=self.sample_by,
                            keep_unbaked=self.keep_unbaked, disable_implicit=self.disable_implicit)
+            elif self._maya_flags():
+                return self._bake_results(context, start, end)
             else:
                 objects = list(context.selected_editable_objects)
                 if self.hierarchy_below:
@@ -266,6 +286,29 @@ class ALLSET_OT_bake_simulation(bpy.types.Operator):
         if out["ik"]:
             text += "; IK handles disabled: %d" % out["ik"]
         results.result(self, text)
+        return {'FINISHED'}
+
+
+    def _bake_results(self, context, start, end):
+        """Bake Simulation with Smart Bake / Sparse curve bake / Oversampling / Bake To New Layer / Baked layers:
+        Maya's ``bakeResults`` with the window's flags (Maya: the same command the menu runs)."""
+        from ..command_line import cmds_alayer_ops
+        from .freeze import hierarchy
+        objects = list(context.selected_editable_objects)
+        if self.hierarchy_below:
+            objects = [o for o in hierarchy(objects)]
+        if not objects:
+            self.report({'ERROR'}, "Select objects to bake.")
+            return {'CANCELLED'}
+        smart = [True, float(self.tolerance)] if (self.smart and self.fidelity) else bool(self.smart)
+        n = cmds_alayer_ops.bakeResults(
+            [o.name for o in objects], time=(start, end), sampleBy=float(self.sample_by), simulation=True,
+            preserveOutsideKeys=self.keep_unbaked, disableImplicitControl=self.disable_implicit,
+            sparseAnimCurveBake=self.sparse, minimizeRotation=self.unroll, oversamplingRate=self.oversampling,
+            smart=smart, bakeOnOverrideLayer=self.bake_to == "New Layer",
+            removeBakedAttributeFromLayer=self.baked_layers == "Remove Attributes",
+            removeBakedAnimFromLayer=self.baked_layers == "Clear Animation")
+        results.result(self, "Baked %d channel(s), frames %d–%d" % (n or 0, start, end))
         return {'FINISHED'}
 
 

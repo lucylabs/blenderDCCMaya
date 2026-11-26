@@ -222,9 +222,8 @@ def test_nothing_selected_or_object_mode():
 
 
 def test_curve_option_boxes():
-    """Insert Knot ❒ runs it with its settings in Adjust Last Operation; degree / spans of new and existing curves
-    are in the CV / EP Curve Tool and Rebuild option windows."""
+    """Insert Knot ❒ opens Maya's Insert Knot Options window (option_windows_uifix_a); degree / spans of new and
+    existing curves are in the CV / EP Curve Tool and Rebuild option windows."""
     menu_sets = import_module(kit.MODULE + ".ui.menu_sets")
-    assert menu_sets.option_kind("Curves/Insert Knot") == "redo"
-    for path in ("Create/Curve Tools/CV Curve Tool", "Create/Curve Tools/EP Curve Tool", "Curves/Rebuild"):
+    for path in ("Curves/Insert Knot", "Create/Curve Tools/CV Curve Tool", "Create/Curve Tools/EP Curve Tool", "Curves/Rebuild"):
         assert menu_sets.option_kind(path) == "window", path

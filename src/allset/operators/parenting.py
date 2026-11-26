@@ -35,6 +35,13 @@ def set_parent_maya(child, parent):
     channels hold the closest translate/rotate/scale.
     """
     from .freeze import frame_inverse
+    from .. import maya_pivots
+    if maya_pivots.has_model(child):        # separate pivots (maya_pivots): channels from Maya's world matrix
+        world_m = maya_pivots.maya_world(child)
+        child.parent = parent
+        child.matrix_parent_inverse = frame_inverse(parent)
+        maya_pivots.set_maya_world(child, world_m)
+        return
     world = child.matrix_world.copy()
     frame = frame_inverse(parent)           # a frozen group's frame, like Maya (its pivot offset taken out)
     local = (parent.matrix_world @ frame).inverted_safe() @ world
@@ -93,6 +100,14 @@ def unparent(objects, preserve=True):
             continue
         if not preserve:
             set_parent_relative(ob, None)
+            done += 1
+            continue
+        from .. import maya_pivots
+        if maya_pivots.has_model(ob):       # separate pivots (maya_pivots)
+            world_m = maya_pivots.maya_world(ob)
+            ob.parent = None
+            ob.matrix_parent_inverse = Matrix.Identity(4)
+            maya_pivots.set_maya_world(ob, world_m)
             done += 1
             continue
         world = ob.matrix_world.copy()

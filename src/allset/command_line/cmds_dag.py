@@ -95,9 +95,14 @@ def _delete_by_type(names, channels, static, constraints, motion_paths=False):
     if constraints:
         context.view_layer.update()
         held = {ob: ob.matrix_world.copy() for ob in obs if ob.constraints}
+        from .. import maya_pivots
+        gs = {ob: maya_pivots._g(ob) for ob in held if maya_pivots.has_model(ob)}
         history.delete_by_type(context, 'CONSTRAINTS', obs)
         for ob, mw in held.items():
-            ob.matrix_world = mw
+            if ob in gs:                          # separate pivots: Maya's world matrix through the model
+                maya_pivots.set_maya_world(ob, mw @ gs[ob])
+            else:
+                ob.matrix_world = mw
         _view_layer()
     if channels:
         history.delete_by_type(context, 'CHANNELS', obs)
@@ -463,8 +468,8 @@ def _remove_data(data):
 
 def spaceLocator(*args, **kwargs):
     """``spaceLocator`` = Create > Locator (``locatorN`` / ``locatorShapeN``, selected). ``-p`` is the shape's
-    local position: the kit puts it into the pivot offset (``delta_location``), so translate stays 0 and the
-    locator draws there (Maya rotates it about the transform's origin, the kit about the locator)."""
+    local position (``maya_pivots.set_local_position``): translate and the pivots stay 0 and the locator draws there,
+    turning about the transform's origin like Maya's."""
     f = _Flags("spaceLocator", kwargs)
     name = f.get("name", "n")
     pos = f.get("position", "p")
@@ -480,7 +485,9 @@ def spaceLocator(*args, **kwargs):
         from .cmds_shim import PLAIN_SHAPE
         ob[create.LOCATOR_PROP] = PLAIN_SHAPE
     if pos is not None:
-        ob.delta_location = from_maya([_to_bu(float(x)) for x in pos])
+        # separate pivots (maya_pivots): the shape's localPosition, the pivots stay at the transform's origin
+        from .. import maya_pivots
+        maya_pivots.set_local_position(ob, [_to_bu(float(x)) for x in pos])
     _view_layer()
     _select_only([ob])
     return [ob.name]

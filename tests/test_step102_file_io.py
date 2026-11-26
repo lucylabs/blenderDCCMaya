@@ -82,7 +82,7 @@ def test_presets_cm_y_up():
     # presets off: Blender's own defaults, selection still honoured
     assert file_io.export_args('OBJ', k, True, maya=False) == ("wm.obj_export", {"export_selected_objects": True})
     for fmt, *_ in file_io.FORMATS:
-        if fmt == 'BLEND':
+        if fmt in ('BLEND', 'MA'):          # the kit's own readers / writers (no Blender operator)
             continue
         for op, args in (file_io.import_args(fmt, k), file_io.export_args(fmt, k, True)):
             mod, name = op.split(".")
@@ -93,7 +93,8 @@ def test_presets_cm_y_up():
 
 def test_format_by_extension_and_files_of_type():
     assert file_io.format_of("a/b.FBX") == 'FBX' and file_io.format_of("x.usdz") == 'USD'
-    assert file_io.format_of("scene.blend") == 'BLEND' and file_io.format_of("scene.ma") == ""
+    assert file_io.format_of("scene.blend") == 'BLEND' and file_io.format_of("scene.ma") == 'MA'
+    assert file_io.format_of("scene.mb") == ""            # Maya Binary: closed format, not read
     labels = [f[1] for f in file_io.FORMATS]
     assert labels[0].startswith("Maya Scenes") and any("Alembic" in l for l in labels)
     assert file_io.IMPORT_TYPES[0][0] == 'AUTO'

@@ -258,7 +258,7 @@ def skinCluster(*args, **kwargs):
         m[INFLUENCES_PROP] = list(order)
         m[BIND_METHOD_PROP] = bind            # skinPercent -resetToDefault weighs again this way
         md = armature_modifier(m)
-        if name:
+        if name and md.name != str(name):       # already the asked name (skinCluster1): keep it
             md.name = _unique_modifier_name(str(name))
         out.append(md.name)
     # Maya leaves the first joint selected

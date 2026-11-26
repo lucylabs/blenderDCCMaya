@@ -294,6 +294,9 @@ def polyBridgeEdge(*args, **kwargs):
         v = f.get(long, short)
         if v is not None:
             props[prop] = conv(v)
+    # the command's own default is 1 division (Maya 2027.3, mayapy); the menu's plain click is 0 (the option
+    # window's default, allset.bridge)
+    props.setdefault("divisions", 1)
     ch = f.get("constructionHistory", "ch", True)
     _ignored(f, "polyBridgeEdge", (("worldSpace", "ws", None), ("inputCurve", "inc", None),
                                    ("reverse", "rev", None), ("startVert1", "sv1", None),

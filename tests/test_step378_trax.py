@@ -96,7 +96,8 @@ def test_instances_duplicate_trim_split_enable():
     assert tc.instance_names(sc) == ["clip1", "clip2"], "instances count on like Maya's clip nodes"
     st = tc.instances(sc, "clip2")[0][2]
     assert st.action == act and (st.frame_start, st.frame_end) == (60.0, 83.0)
-    assert x_at(sc, ob, 70) == x_at(sc, ob, 11), "the instance plays the same source"
+    # Maya: translate is relative: the instance plays the same source on from where clip1 ended (10)
+    assert abs(x_at(sc, ob, 70) - (10.0 + x_at(sc, ob, 11))) < 1e-3, "the instance plays the same source"
     assert x_at(sc, ob, 40) == 10.0, "clip1 holds until clip2 starts"
     # duplicate: right after the clip, same timing
     st.scale = 2.0

@@ -55,6 +55,9 @@ NORMAL = [_a("normalX", "Normal X", 0.0, "float"), _a("normalY", "Normal Y", 1.0
 CENTER = [_a("centerX", "Center X", 0.0, "length"), _a("centerY", "Center Y", 0.0, "length"),
           _a("centerZ", "Center Z", 0.0, "length")]
 DEGREE = ("enum", ("Linear", "Cubic"))   # Maya degree 1 / 3 (stored as 1 / 3)
+# makeNurbPlane / makeNurbCube / makeNurbsSquare also take degree 2, 5 and 7 (their option windows' Surface / Curve
+# degree)
+DEGREE_ALL = ("enum3", (1, 2, 3, 5, 7))
 # Create UVs: 0 = no UVs; the kit lays out every other choice like the Create menu does (each node's default).
 # polyCylinder / polyCone choices; polyCube, polySphere and polyPlane have their own, polyTorus has an on / off.
 CREATE_UVS = ("None", "Normalization Off", "Normalize", "Normalize and Preserve Aspect Ratio")
@@ -121,7 +124,7 @@ NODES = {
                        _a("sweep", "Sweep", 360.0, "angle", -360.0, 360.0), _a("degree", "Degree", 3, DEGREE),
                        _a("sections", "Sections", 8, "int", 1)],
     "makeNurbsSquare": [*NORMAL, *CENTER, _a("sideLength1", "Side Length 1", 1.0, "length", 0.0),
-                        _a("sideLength2", "Side Length 2", 1.0, "length", 0.0), _a("degree", "Degree", 3, DEGREE),
+                        _a("sideLength2", "Side Length 2", 1.0, "length", 0.0), _a("degree", "Degree", 3, DEGREE_ALL),
                         _a("spansPerSide", "Spans Per Side", 1, "int", 1)],
     "makeNurbSphere": [*PIVOT, *AXIS, _a("radius", "Radius", 1.0, "length", 0.0), *SWEEPS,
                        _a("degree", "Degree", 3, DEGREE), _a("sections", "Sections", 8, "int", 2),
@@ -139,12 +142,12 @@ NODES = {
     "makeNurbPlane": [*PIVOT, *AXIS, _a("width", "Width", 1.0, "length", 0.0),
                       _a("lengthRatio", "Length Ratio", 1.0, "float", 0.0),
                       _a("patchesU", "Patches U", 1, "int", 1), _a("patchesV", "Patches V", 1, "int", 1),
-                      _a("degree", "Degree", 3, DEGREE)],
+                      _a("degree", "Degree", 3, DEGREE_ALL)],
     "makeNurbCube": [*PIVOT, *AXIS, _a("width", "Width", 1.0, "length", 0.0),
                      _a("lengthRatio", "Length Ratio", 1.0, "float", 0.0),
                      _a("heightRatio", "Height Ratio", 1.0, "float", 0.0),
                      _a("patchesU", "Patches U", 1, "int", 1), _a("patchesV", "Patches V", 1, "int", 1),
-                     _a("degree", "Degree", 3, DEGREE)],
+                     _a("degree", "Degree", 3, DEGREE_ALL)],
 }
 NURBS = {t for t in NODES if t.startswith("make")}
 

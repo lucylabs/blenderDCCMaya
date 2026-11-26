@@ -88,6 +88,7 @@ class ALLSET_MT_time_slider(bpy.types.Menu):
         lay.menu("ALLSET_MT_time_slider_speed", text="Playback Speed")
         lay.menu("ALLSET_MT_time_slider_looping", text="Playback Looping")
         lay.menu("ALLSET_MT_time_slider_range", text="Set Range to")
+        lay.menu("ALLSET_MT_time_slider_audio", text="Audio")     # operators/uifix_z_ops.py
         lay.separator()
         op = lay.operator("allset.menu_run", text="Playblast...")
         op.op, op.props = "render.opengl", '{"animation": true}'

@@ -340,10 +340,11 @@ def test_hook_after_multires_keeps_where_it_put_the_points():
 # --- Subdiv Proxy ------------------------------------------------------------------------------------------
 
 def test_subdiv_proxy_copy_is_the_cage():
+    # a Subsurf proxy of an older kit file (Subdiv Proxy now builds Maya's second mesh, operators/smooth_proxy)
     _fresh()
     ob = _cube()
     _only(ob)
-    assert bpy.ops.allset.smooth_proxy(action='CREATE') == {'FINISHED'}
+    assert gk.proxy_action(ob, 'CREATE')
     assert gk.subdiv_proxy(ob) is not None
     copy = _copy(ob)
     assert not [m for m in copy.modifiers if m.type == 'SUBSURF'], _names(copy)
@@ -365,15 +366,20 @@ def test_subdiv_proxy_copy_is_the_cage():
 
 
 def test_subdiv_proxy_menu_item_makes_the_same_proxy():
+    # Maya: Subdiv Proxy adds a second, smoothed mesh; the cage keeps no Subdivision, so a copy is the cage
+    from importlib import import_module
+    sp = import_module(kit.MODULE + ".operators.smooth_proxy")
     _fresh()
     assert menu_map.MAP["Mesh/Smooth Proxy/Subdiv Proxy"] == ("allset.smooth_proxy", {"action": 'CREATE'})
     ob = _cube()
     display.set_smooth_preview(ob, 3)
     _only(ob)
     assert bpy.ops.allset.menu_item(item="Mesh/Smooth Proxy/Subdiv Proxy") == {'FINISHED'}
-    proxy = gk.subdiv_proxy(ob)
-    assert proxy is not None
+    smooth = sp.smooth_of(ob)
+    assert smooth is not None and len(smooth.data.vertices) == 26
+    assert gk.subdiv_proxy(ob) is None
     assert [m.name for m in ob.modifiers][-1] in display.PREVIEW_NAMES, "the smooth preview stays last"
+    _only(ob)
     copy = _copy(ob)
     assert not [m for m in copy.modifiers if m.type == 'SUBSURF' and not display.is_preview(m)], _names(copy)
     assert len(copy.data.vertices) == 8
@@ -383,7 +389,7 @@ def test_input_graph_copy_keeps_the_proxy():
     _fresh()
     ob = _cube()
     _only(ob)
-    assert bpy.ops.allset.smooth_proxy(action='CREATE') == {'FINISHED'}
+    assert gk.proxy_action(ob, 'CREATE')          # an older kit file's Subsurf proxy
     assert bpy.ops.allset.duplicate_special(input_graph=True) == {'FINISHED'}
     copy = bpy.context.active_object
     assert copy is not ob and gk.subdiv_proxy(copy) is not None

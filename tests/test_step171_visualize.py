@@ -431,8 +431,9 @@ def test_visualize_menu_at_least_sixty_percent():
     working = sum(1 for p in paths if p in menu_map.MAP)
     print(f"Visualize: {working} / {len(paths)} working ({100 * working / len(paths):.0f} %)")
     assert working / len(paths) >= 0.60, (working, len(paths))
-    assert "Visualize/Create Animated Sweep" not in menu_map.MAP
-    assert notices.greyed_notice("Visualize/Create Animated Sweep")
+    # Create Animated Sweep: the look-alike's sweep with its Animation Sweep Options (uifix lane)
+    assert menu_map.MAP["Visualize/Create Animated Sweep"] == ("allset.uifix_c_run",
+                                                               {"item": "Visualize/Create Animated Sweep"})
     assert menu_map.spec("Visualize/Create Turntable...")[1] == "allset.create_turntable"     # #108
     kind, target, _p = menu_map.normalize(menu_map.MAP["Modify/Evaluate Nodes/Snapshots"])
     assert (kind, target) == ("prop", "scene.allset_eval.snapshot")

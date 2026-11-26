@@ -6,7 +6,8 @@ Create UVs fields (``AXIS``, ``UVS``). ``option_windows`` re-exports all of it a
 """
 
 import bpy
-from bpy.props import BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty, StringProperty
+from bpy.props import (BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty,
+                       IntVectorProperty, StringProperty)
 from mathutils import Matrix
 
 from . import scene_axes, units
@@ -15,7 +16,8 @@ from . import scene_axes, units
 
 
 class F:
-    """One Maya field: ``kind`` float / length (× maya_unit) / int / bool / enum / vec3 / vec3len / angle3."""
+    """One Maya field: ``kind`` float / length (× maya_unit) / int / bool / enum / vec3 / vec3len / angle3 / int2 /
+    float2 (two fields on one row) / string (a text field)."""
 
     def __init__(self, name, label, kind, default, items=None, lo=None, hi=None, text=None, heading=None, old=None):
         self.items, self.lo, self.hi, self.text, self.heading = items, lo, hi, text, heading
@@ -45,8 +47,12 @@ class F:
             return BoolProperty(**kw)
         if self.kind == "enum":
             return EnumProperty(items=[(i, i, "") for i in self.items], **kw)
-        if self.kind in {"curve", "ramp"}:
+        if self.kind in {"curve", "ramp", "string"}:
             return StringProperty(**kw)
+        if self.kind == "int2":     # Maya's two fields on one row ("Playback start/end:")
+            return IntVectorProperty(size=2, min=self.lo if self.lo is not None else -1000000, **kw)
+        if self.kind in ("float2", "float4"):
+            return FloatVectorProperty(size=int(self.kind[-1]), precision=4, **kw)
         return FloatVectorProperty(size=3, precision=4, **kw)
 
 

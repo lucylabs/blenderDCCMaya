@@ -39,5 +39,5 @@ WINDOWS = [
         FColor("colour", "Color", default=(0.5, 0.5, 0.5)),
         F("keep_original", "", "bool", False, text="Keep original")], _run_bbox,
         paths=("Modify/Convert/Geometry to Bounding Box",),
-        missing=("Combine resulting bounding boxes (per shape)", "Bake Animation: Time range, Sample by")),
+        missing=("Combine resulting bounding boxes (per shape)", "Bake Animation: Time range / Start time / End time / Sample by")),
 ]

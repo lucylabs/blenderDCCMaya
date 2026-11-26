@@ -67,7 +67,7 @@ def test_insert_isoparms_window_and_rules():
     w = option_windows.find_path("Surfaces/Insert Isoparms")
     assert w is not None and w.title == "Insert Isoparms Options" and w.key == "surface_insert_isoparms"
     names = {f.name: f.default for f in w.fields}
-    assert names == {"location": "At selection", "multiplicity": "Increase", "count": 1, "keep_original": False}
+    assert names == {"location": "At selection", "multiplicity": "Increase by", "count": 1, "keep_original": False}
     assert surfaces_maya.between_params([0.0, 1.0], 3) == [0.25, 0.5, 0.75]
     assert surfaces_maya.between_params([0.0, 1.0, 3.0], 1) == [0.5, 2.0]
 

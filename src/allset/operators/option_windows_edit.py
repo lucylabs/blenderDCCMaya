@@ -111,7 +111,33 @@ def _run_paste(context, v):
     return _done(context)
 
 
+def _scale_values(v):
+    """Maya's paired rows (Time scale/pivot, Value scale/pivot, New start/end times) -> the six numbers; values saved
+    before the rows were paired keep their single names."""
+    out = dict(v)
+    for pair, (a, b) in (("time_scale_pivot", ("time_scale", "time_pivot")),
+                         ("value_scale_pivot", ("value_scale", "value_pivot")),
+                         ("new_start_end", ("new_start", "new_end"))):
+        if pair in v:
+            pa, pb = v[pair]
+            out.setdefault(a, pa)
+            out.setdefault(b, pb)
+    return out
+
+
+def _scale_enabled(values, name):
+    # Maya greys Start / End time unless Time range is Start/End, and the rows of the other Method
+    if name in ("start", "end"):
+        return values["time_range"] == "Start/End"
+    if name == "new_start_end":
+        return values["method"] == "Start/End"
+    if name in ("time_scale_pivot", "value_scale_pivot"):
+        return values["method"] == "Scale/Pivot"
+    return True
+
+
 def _run_scale(context, v):
+    v = _scale_values(v)
     if _gkm().in_key_editor(context) and _gkm().has_selected_keys(context):
         _gkm().scale_selected(context, v["method"], v["time_scale"], v["time_pivot"], v["value_scale"],
                               v["value_pivot"], v["new_start"], v["new_end"])
@@ -162,14 +188,12 @@ KEY_WINDOWS = [
                  "Connect")),
     Window("scale_keys", "Scale Keys Options", "Scale Keys", None, _scope_fields() + [
         F("method", "Method:", "enum", "Scale/Pivot", items=("Scale/Pivot", "Start/End")),
-        F("only_specified", "", "bool", True, text="Only scale specified keys"),
-        F("time_scale", "Time scale:", "float", 1.0, lo=-1e6, hi=1e6),
-        F("time_pivot", "Time pivot:", "float", 0.0, lo=-1e6, hi=1e6),
-        F("value_scale", "Value scale:", "float", 1.0, lo=-1e6, hi=1e6),
-        F("value_pivot", "Value pivot:", "float", 0.0, lo=-1e6, hi=1e6),
-        F("new_start", "New start time:", "float", 1.0, lo=-1e6, hi=1e6),
-        F("new_end", "New end time:", "float", 10.0, lo=-1e6, hi=1e6)], _run_scale,
-        paths=_paths("Scale Keys", "Scale"), missing=(_CONTROL_POINTS,)),
+        F("only_specified", "Only scale specified keys:", "bool", True),
+        # Maya's two fields on one row: scale, pivot / start, end
+        F("time_scale_pivot", "Time scale/pivot:", "float2", (1.0, 0.0)),
+        F("value_scale_pivot", "Value scale/pivot:", "float2", (1.0, 0.0)),
+        F("new_start_end", "New start/end times:", "float2", (1.0, 10.0))], _run_scale,
+        paths=_paths("Scale Keys", "Scale"), missing=(_CONTROL_POINTS,), enabled=_scale_enabled),
     Window("snap_keys", "Snap Keys Options", "Snap Keys", None, _scope_fields() + [
         F("snap", "Snap:", "enum", "Times", items=("Times", "Values", "Both")),
         F("time_multiple", "Snap times to multiple of:", "float", 1.0, lo=0.0, hi=1000.0),

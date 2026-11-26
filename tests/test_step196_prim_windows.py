@@ -2,6 +2,7 @@
 Maya's option windows (default values) and fill the kit's Maya
 creation node (operators/option_windows_prims.py)."""
 
+import json
 from importlib import import_module
 
 import bpy
@@ -62,7 +63,11 @@ def test_windows_wired_to_the_create_menu():
 def test_default_window_builds_the_plain_menu_object():
     for w in prims.WINDOWS:
         _clear()
-        plain = create.create(bpy.context, KINDS[w.key])
+        # the plain menu click: the menu action's creation values (Platonic Solid: Subdivisions 1, like Maya's)
+        spec = next(s for s in map(menu_map.spec, menu_map.MAP) if s and s[1] == "allset.create"
+                    and s[2].get("kind") == KINDS[w.key])
+        over = spec[2].get("overrides")
+        plain = create.create(bpy.context, KINDS[w.key], overrides=json.loads(over) if over else None)
         n_plain, attrs_plain = _points(plain), _attrs(plain)
         ob = _run(w.key)
         assert ob is not plain and ob.type == plain.type, (w.key, ob.type, plain.type)

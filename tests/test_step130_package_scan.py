@@ -4,7 +4,7 @@ The extensions.blender.org moderator asked for: no ``exec`` / ``eval``; no manua
 changes (and no import hooks); nothing related to themes; nothing that outlives the add-on (no ``user_disabling``,
 no template copied outside the extension, no preference / active-keyconfig changes); tags = User Interface only.
 
-Scanned: every ``.py`` file of ``src/allset`` and of the built extension zip (``dist/maya-workflow-kit-<ver>.zip``,
+Scanned: every ``.py`` file of ``src/allset`` and of the built extension zip (``dist/lucymaya-<ver>.zip``,
 so the scan also covers what is uploaded). Python files are tokenized, so comments and docstrings that *mention*
 a call never count — only code does. ``save_userpref`` is allowed only as the operator id string of Maya's
 explicit File > Save Preferences menu item (``ui/menu_map.py``), never as a call.
@@ -59,7 +59,7 @@ def _sources():
 def _zip_path():
     with open(os.path.join(PKG, "blender_manifest.toml"), "rb") as fh:
         version = tomllib.load(fh)["version"]
-    path = os.path.join(ROOT, "dist", f"maya-workflow-kit-{version}.zip")
+    path = os.path.join(ROOT, "dist", f"lucymaya-{version}.zip")
     assert os.path.exists(path), f"{path} missing: run tests/run.py (it builds) or tools/build.py"
     return path
 

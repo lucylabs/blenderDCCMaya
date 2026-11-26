@@ -396,8 +396,10 @@ class ALLSET_OT_revolve(_SurfOp, bpy.types.Operator):
     bl_idname = "allset.revolve"
     bl_label = "Revolve"
 
-    axis: EnumProperty(name="Axis preset", items=[(a, a, f"The scene's {a} axis") for a in "XYZ"], default='Z',
-                       options={'SKIP_SAVE'})
+    axis: EnumProperty(name="Axis preset", items=[(a, a, f"The scene's {a} axis") for a in "XYZ"]
+                       + [('FREE', "Free", "The Axis vector")], default='Z', options={'SKIP_SAVE'})
+    axis_vector: FloatVectorProperty(name="Axis", size=3, default=(0.0, 0.0, 1.0), options={'SKIP_SAVE'},
+                                     description="Axis preset Free: the axis direction (scene axes)")
     pivot: EnumProperty(name="Pivot", items=[('OBJECT', "Object", "The curve's pivot"),
                                              ('PRESET', "Preset", "The pivot point below")],
                         default='OBJECT', options={'SKIP_SAVE'})
@@ -422,7 +424,11 @@ class ALLSET_OT_revolve(_SurfOp, bpy.types.Operator):
         made = []
         for ob in obs:
             pivot = ob.matrix_world.translation if self.pivot == 'OBJECT' else preset
-            s = sm.revolve(_crv(ob), AXES[self.axis], tuple(pivot), self.start_sweep, self.end_sweep,
+            axis = tuple(self.axis_vector) if self.axis == 'FREE' else AXES[self.axis]
+            if self.axis == 'FREE' and Vector(axis).length < 1e-9:
+                self.report({'WARNING'}, "The axis must not be zero.")
+                return {'CANCELLED'}
+            s = sm.revolve(_crv(ob), axis, tuple(pivot), self.start_sweep, self.end_sweep,
                            self.segments, int(self.degree))
             made.append(new_surface(context, "revolvedSurface", s, select=False))
         return _done(self, context, made)
@@ -790,7 +796,8 @@ class ALLSET_OT_surface_reverse(_ObjectSurfOp, bpy.types.Operator):
         return _done(self, context, obs)
 
 
-REBUILD_DEGREES = [('1', "1 Linear", ""), ('2', "2", ""), ('3', "3 Cubic", ""), ('5', "5", ""), ('7', "7", "")]
+REBUILD_DEGREES = [('1', "1 Linear", ""), ('2', "2", ""), ('3', "3 Cubic", ""), ('5', "5", ""), ('7', "7", ""),
+                   ('0', "Original", "The surface's own degree")]
 
 
 @undo_steps.no_redo_panel
@@ -809,10 +816,11 @@ class ALLSET_OT_surface_rebuild(_ObjectSurfOp, bpy.types.Operator):
         if not obs:
             self.report({'WARNING'}, "Select surfaces to rebuild.")
             return {'CANCELLED'}
-        du = min(int(self.degree_u), MAX_ORDER - 1)
-        dv = min(int(self.degree_v), MAX_ORDER - 1)
         for ob in obs:
-            replace_surface(context, ob, sm.rebuild(read_surface(ob), self.spans_u, self.spans_v, du, dv))
+            s = read_surface(ob)
+            du = min(int(self.degree_u) or s.degree_u, MAX_ORDER - 1)     # Original (0): the surface's own
+            dv = min(int(self.degree_v) or s.degree_v, MAX_ORDER - 1)
+            replace_surface(context, ob, sm.rebuild(s, self.spans_u, self.spans_v, du, dv))
         return _done(self, context, obs)
 
 

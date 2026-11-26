@@ -28,7 +28,8 @@ def _run_loft(context, v):
 
 
 def _run_revolve(context, v):
-    return bpy.ops.allset.revolve('EXEC_DEFAULT', axis=v["axis"], pivot=v["pivot"].upper(),
+    return bpy.ops.allset.revolve('EXEC_DEFAULT', axis=v["axis"].upper(), axis_vector=tuple(v["axis_vector"]),
+                                  pivot=v["pivot"].upper(),
                                   pivot_point=tuple(v["pivot_point"]), start_sweep=v["start_sweep"],
                                   end_sweep=v["end_sweep"], degree=_degree(v["degree"]), segments=v["segments"])
 
@@ -72,16 +73,20 @@ def _run_reverse(context, v):
 
 def _run_rebuild(context, v):
     return bpy.ops.allset.surface_rebuild('EXEC_DEFAULT', spans_u=v["spans_u"], spans_v=v["spans_v"],
-                                          degree_u=_degree(v["degree_u"]), degree_v=_degree(v["degree_v"]))
+                                          degree_u=_rebuild_degree(v["degree_u"]), degree_v=_rebuild_degree(v["degree_v"]))
+
+
+def _rebuild_degree(label):
+    return '0' if label == "Original" else _degree(label)
 
 
 def _run_insert_isoparms(context, v):
     return bpy.ops.allset.surface_insert_isoparm(
-        'EXEC_DEFAULT', between=v["location"] == "Between selections", increase=v["multiplicity"] == "Increase",
+        'EXEC_DEFAULT', between=v["location"] == "Between selections", increase=v["multiplicity"] in ("Increase by", "Increase"),
         count=v["count"], keep_original=v["keep_original"])
 
 
-REBUILD_DEGREES = ("1 Linear", "2", "3 Cubic", "5", "7")    # Rebuild Surface Options degrees (Original: missing)
+REBUILD_DEGREES = ("1 Linear", "2", "3 Cubic", "5", "7", "Original")    # Original = the surface's own degree
 
 WINDOWS = [
     # Surfaces > Loft (default: Uniform, auto reverse, cubic, 1 span)
@@ -99,7 +104,8 @@ WINDOWS = [
     # Surfaces > Revolve (default: axis Z = the scene's up, Object
     # pivot, 0 - 360, cubic, segments 8)
     Window("revolve", "Revolve Options", "Revolve", ("allset.revolve", {}), [
-        F("axis", "Axis preset:", "enum", "Z", items=("X", "Y", "Z"), old=scene_axes.old_axis),
+        F("axis", "Axis preset:", "enum", "Z", items=("X", "Y", "Z", "Free"), old=scene_axes.old_axis),
+        F("axis_vector", "Axis:", "vec3", (0.0, 0.0, 1.0), old=scene_axes.old_vector),
         F("pivot", "Pivot:", "enum", "Object", items=("Object", "Preset")),
         F("pivot_point", "Pivot point:", "vec3", (0.0, 0.0, 0.0), old=scene_axes.old_vector),
         F("degree", "Surface degree:", "enum", "Cubic", items=("Linear", "Cubic")),
@@ -107,7 +113,8 @@ WINDOWS = [
         F("end_sweep", "End sweep angle:", "float", 360.0, lo=0.0, hi=360.0),
         F("segments", "Segments:", "int", 8, lo=1, hi=1000),
     ], _run_revolve, paths=("Surfaces/Revolve",),
-        missing=("Axis preset: Free / Axis (X, Y, Z only)", "Use tolerance: Local / Global (None = Segments only)",
+        enabled=lambda values, name: name != "axis_vector" or values["axis"] == "Free",
+        missing=("Use tolerance: Local / Global (None = Segments only)",
                  _RANGE, _OUTPUT)),
     # Surfaces > Extrude (default: Tube, At profile,
     # Closest end point, Profile normal, X axis, length 1)
@@ -130,7 +137,8 @@ WINDOWS = [
           items=("Non proportional", "Proportional")),
     ], _run_birail1, paths=("Surfaces/Birail/Birail 1 Tool",),
         missing=("Continuity: Profile (off)", "Rebuild: Profile / First rail / Second rail (off)", _OUTPUT,
-                 "Tool behavior: picks from the selection (profile = the curve touching both rails)")),
+                 "Tool behavior: Exit on completion / Auto completion (the kit picks the curves from the "
+                 "selection: profile = the curve touching both rails)")),
     # Surfaces > Boundary (default: Automatic, Optional)
     Window("surface_boundary", "Boundary Options", "Boundary", ("allset.surface_boundary", {"kind": 'BOUNDARY'}), [],
            _boundary('BOUNDARY'), paths=("Surfaces/Boundary",),
@@ -140,7 +148,7 @@ WINDOWS = [
     Window("surface_square", "Square Surface Options", "Square Surface",
            ("allset.surface_boundary", {"kind": 'SQUARE'}), [], _boundary('SQUARE'), paths=("Surfaces/Square",),
            missing=("Continuity type: Fixed boundary / Tangent / Implied tangent (no neighbour surfaces: one patch)",
-                    "Curve fit checkpoints (5)", "End point tolerance: Global", "Rebuild: Curve 1 - 4 (off)",
+                    "Curve fit checkpoints (5)", "End point tolerance: Global", "Rebuild: Curve 1 / Curve 2 / Curve 3 / Curve 4 (off)",
                     _OUTPUT)),
     # Surfaces > Attach (default: Blend, bias 0.5, keep originals)
     Window("surface_attach", "Attach Surfaces Options", "Attach", ("allset.surface_attach", {}), [
@@ -161,10 +169,11 @@ WINDOWS = [
     # At selection, Increase, 1, Keep original off)
     Window("surface_insert_isoparms", "Insert Isoparms Options", "Insert", ("allset.surface_insert_isoparm", {}), [
         F("location", "Insert location:", "enum", "At selection", items=("At selection", "Between selections")),
-        F("multiplicity", "Multiplicity:", "enum", "Increase", items=("Set", "Increase")),
-        F("count", "Multiplicity / # isoparms to insert:", "int", 1, lo=1, hi=7),
+        F("multiplicity", "Multiplicity:", "enum", "Increase by", items=("Set to", "Increase by")),
+        F("count", "Multiplicity:", "int", 1, lo=1, hi=7),     # Maya: the field beside the radio (or # isoparms)
         F("keep_original", "", "bool", False, text="Keep original"),
-    ], _run_insert_isoparms, paths=("Surfaces/Insert Isoparms",), missing=("Use surface isoparm: U / V axis",)),
+    ], _run_insert_isoparms, paths=("Surfaces/Insert Isoparms",),
+        missing=("Use all surface isoparms: U / V (the kit inserts at the picked isoparms)",)),
     # Surfaces > Rebuild (default:
     # Uniform, 4 x 4 spans, cubic both ways, U and V)
     Window("surface_rebuild", "Rebuild Surface Options", "Rebuild", ("allset.surface_rebuild", {}), [
@@ -175,7 +184,7 @@ WINDOWS = [
     ], _run_rebuild, paths=("Surfaces/Rebuild",),
         missing=("Rebuild type: Reduce / Match knots / No multiple knots / Non-rational / End conditions / Trim convert "
                  "/ Bezier (Uniform only)", "Parameter range: Keep / 0 to #spans (0 to 1 only)",
-                 "Direction: U / V (U and V only)", "Keep: Corners / CVs / NumSpans", "Degree: Original",
+                 "Direction: U / V (U and V only)", "Keep: Corners / CVs / NumSpans", "Rebuild method: Classic / Match",
                  "Keep original (off)", "Use tolerance", _OUTPUT)),
 ]
 

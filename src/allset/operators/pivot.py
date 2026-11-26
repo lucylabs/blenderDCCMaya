@@ -122,6 +122,28 @@ def rewrite(ob, snap):
         b0.to_3x3().normalized().to_quaternion()).angle > 1e-5)
     world_axes = (frame @ b1).to_3x3().normalized() if turned else None
 
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob) or any(abs(v - 1.0) > EPS for v in snap["scale"]):
+        # separate pivots (maya_pivots): channels, data and children back as they were, then both pivots onto the
+        # new origin's world point with Maya's preserve (rotatePivot / scalePivot part on a scaled object)
+        target = w_old[ob].translation
+        frame = maya_pivots._frame(ob)
+        _restore_channels(ob, snap)
+        ob.delta_location = snap["delta_location"]
+        b_back = ob.matrix_basis.copy()
+        d = b_back.inverted_safe() @ b1
+        if ob.type in freeze.BAKE_TYPES and ob.data is not None and not _close(d, Matrix.Identity(4)):
+            from . import prim_history
+            listed = prim_history.listed_node(ob)[1] is not None
+            freeze.bake_into_data(ob, d)
+            prim_history.keep_listed(ob, listed)
+        if snap.get("children"):
+            _keep_children(ob, w_old, frame @ b_back, snap.get("children"))
+        maya_pivots.set_pivots(ob, target, "both", world=True)
+        if world_axes is not None:
+            obj_rot = ob.matrix_world.to_3x3().normalized().to_quaternion()
+            ob[PROP] = tuple(obj_rot.inverted() @ world_axes.to_quaternion())
+        return world_axes
     _restore_channels(ob, snap)
     ob.delta_location = snap["delta_location"] + (b1.translation - b0.translation)
     b_final = ob.matrix_basis.copy()
@@ -142,6 +164,10 @@ def rewrite(ob, snap):
 def reset_pivot(ob, position=True, orientation=True):
     """Maya Reset Pivot (P6): pivot back to the object's own origin (delta_location 0)."""
     done = False
+    from .. import maya_pivots
+    if position and maya_pivots.has_model(ob):
+        maya_pivots.set(ob, preserve=True, rotatePivot=(0.0, 0.0, 0.0), scalePivot=(0.0, 0.0, 0.0))
+        position, done = False, True
     if position and Vector(ob.delta_location).length > EPS:
         lin = ob.matrix_basis.to_3x3()
         c = lin.inverted_safe() @ -Vector(ob.delta_location)

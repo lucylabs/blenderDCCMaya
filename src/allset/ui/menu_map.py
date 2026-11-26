@@ -398,6 +398,7 @@ MAP = {
     "Mesh/Mirror": "allset.mirror",                       # applied, world plane; □ = Mirror Options
     "Mesh/Transfer Attributes": _mod('DATA_TRANSFER'),
     "Mesh/Smooth Proxy/Subdiv Proxy": ("allset.smooth_proxy", {"action": 'CREATE'}),   # same as Ctrl+Shift+~
+    "Mesh/Smooth Proxy/Remove Subdiv Proxy Mirror": ("allset.smooth_proxy", {"action": 'UNMIRROR'}),
     # --- Edit Mesh ---
     "Edit Mesh/Add Divisions": "allset.subdivide",
     "Edit Mesh/Bevel": ("v3d", "allset.bevel", {}),           # polyBevel3 at once, editable (#16)
@@ -1281,6 +1282,11 @@ from .editor_menu_map import MAP as _EDITOR_MAP  # noqa: E402
 from .editor_menu_map import GREY_ON_POLL  # noqa: E402,F401  (menu_item_draw.draw_item)
 
 MAP.update(_EDITOR_MAP)
+
+# uifix lane (parity/ui option boxes and window items): each worker's additions live in its own module
+from . import menu_map_uifix_a, menu_map_uifix_b, menu_map_uifix_c, menu_map_uifix_d, menu_map_uifix_z  # noqa: E402
+for _m in (menu_map_uifix_a, menu_map_uifix_b, menu_map_uifix_c, menu_map_uifix_d, menu_map_uifix_z):
+    MAP.update(_m.MAP)
 
 # the same Maya command greyed in one menu while it works in another
 # (same label and runTimeCommand / annotation) gets the working item's action.

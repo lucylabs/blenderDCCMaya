@@ -264,7 +264,7 @@ def test_hidden_subdiv_proxy_copy_is_the_cage():
     _fresh()
     ob = _cube()
     _only(ob)
-    assert bpy.ops.allset.smooth_proxy(action='CREATE') == {'FINISHED'}
+    assert gk.proxy_action(ob, 'CREATE')          # an older kit file's Subsurf proxy
     root = _group(ob)
     _hide(ob, "hide", None)
     copy = _child_copy(_dup(root))

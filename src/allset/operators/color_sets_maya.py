@@ -128,6 +128,8 @@ def blend(old, new, mode):
         return old / new if abs(new) > 1e-12 else old
     if mode == 5:
         return (old + new) / 2.0
+    if mode == 6:         # Prelight Options "Don't overwrite": the old value stays
+        return old
     return new
 
 
@@ -521,9 +523,14 @@ class ALLSET_OT_prelight(bpy.types.Operator):
     use_options: BoolProperty(default=False, options={'SKIP_SAVE'})
     bake_color: BoolProperty(name="Bake shading group lighting", default=True, options={'SKIP_SAVE'})
     bake_alpha: BoolProperty(name="Bake alpha", default=False, options={'SKIP_SAVE'})
-    color_blending: IntProperty(name="Color blending", default=0, min=0, max=5, options={'SKIP_SAVE'})
-    alpha_blending: IntProperty(name="Alpha blending", default=0, min=0, max=5, options={'SKIP_SAVE'})
+    color_blending: IntProperty(name="Color blending", default=0, min=0, max=6, options={'SKIP_SAVE'})
+    alpha_blending: IntProperty(name="Alpha blending", default=0, min=0, max=6, options={'SKIP_SAVE'})
     scale_rgba: FloatProperty(name="Scale RGBA", default=1.0, options={'SKIP_SAVE'})
+    # Prelight Options Clamp minimum / maximum RGBA value (polyGeoSampler -clampRGBMin / -clampRGBMax)
+    clamp_min: BoolProperty(name="Clamp minimum RGBA value", default=False, options={'SKIP_SAVE'})
+    min_rgba: FloatVectorProperty(name="Minimum", size=4, default=(0.0, 0.0, 0.0, 0.0), options={'SKIP_SAVE'})
+    clamp_max: BoolProperty(name="Clamp maximum RGBA value", default=False, options={'SKIP_SAVE'})
+    max_rgba: FloatVectorProperty(name="Maximum", size=4, default=(1.0, 1.0, 1.0, 1.0), options={'SKIP_SAVE'})
 
     def execute(self, context):
         obs = [o for o in context.selected_objects if o.type == 'MESH']
@@ -561,7 +568,12 @@ class ALLSET_OT_prelight(bpy.types.Operator):
                 rgb = [blend(old[i], baked[i] * s["scaleRgba"], int(s["colorBlending"])) if s["bakeColor"]
                        else old[i] for i in range(3)]
                 a = blend(old[3], baked[3] * s["scaleRgba"], int(s["alphaBlending"])) if s["bakeAlpha"] else old[3]
-                d.color = (*rgb, a)
+                value = [*rgb, a]
+                if self.clamp_min:
+                    value = [max(x, lo) for x, lo in zip(value, self.min_rgba)]
+                if self.clamp_max:
+                    value = [min(x, hi) for x, hi in zip(value, self.max_rgba)]
+                d.color = value
             ob.data.update()
         results.result(self, "polyGeoSampler")
         return {'FINISHED'}

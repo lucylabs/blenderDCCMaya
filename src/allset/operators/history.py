@@ -406,10 +406,13 @@ def delete_by_type(context, kind, objects):
             if h.name in bpy.data.objects and not _used(h, context.scene):
                 bpy.data.objects.remove(h)
     elif kind == 'CHANNELS':
+        from .. import maya_pivots
         for ob in objects:
             if ob.animation_data is not None:
                 ob.animation_data_clear()
                 n += 1
+                if maya_pivots.has_model(ob):       # separate pivots: their drivers back (static now)
+                    maya_pivots.sync(ob, rebake=False)
     elif kind == 'STATIC_CHANNELS':
         n = sum(delete_static_channels(ob) for ob in objects)
     elif kind == 'CONSTRAINTS':
@@ -418,9 +421,12 @@ def delete_by_type(context, kind, objects):
         for ob in objects:
             # a kit Normal / Tangent constraint's hidden helper empty is part of the constraint node (#109)
             helpers += [h for h in (constrain_199.helper_of(c) for c in ob.constraints) if h is not None]
-            n += len(ob.constraints)
+            from .. import maya_pivots
+            n += len([c for c in ob.constraints if not maya_pivots.is_pivot_constraint(c)])
             ob.constraints.clear()
             _drop_constraint_nodes(ob)
+            if maya_pivots.has_model(ob):           # separate pivots: the transform's own constraint comes back
+                maya_pivots.sync(ob, rebake=False)
         constrain_199.remove_helpers(helpers)
     elif kind == 'MOTION_PATHS':
         names = [ob.name for ob in objects]

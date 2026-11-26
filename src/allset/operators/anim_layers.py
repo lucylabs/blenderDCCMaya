@@ -341,8 +341,8 @@ class ALLSET_OT_anim_layer_zero_key(bpy.types.Operator):
 
 
 class ALLSET_OT_anim_layer_merge(bpy.types.Operator):
-    """Merge the selected layer into BaseAnimation, baking every frame (Maya Merge Layers with BaseAnimation and
-    the layer selected)"""
+    """Merge the selected layers with the Merge Layers Options (Maya Layers > Merge Layers: one selected layer
+    merges with the layer above it, none = every layer; operators/anim_layer_merge.py)"""
     bl_idname = "allset.anim_layer_merge"
     bl_label = "Merge Layers"
     bl_options = {'UNDO'}
@@ -350,12 +350,13 @@ class ALLSET_OT_anim_layer_merge(bpy.types.Operator):
     layer: StringProperty(**ROW_LAYER)
 
     def execute(self, context):
-        e = _layer_entry(context.scene, self.layer)
-        if e is None or e.name == BASE:
-            self.report({'WARNING'}, "Select an animation layer to merge into BaseAnimation")
-            return {'CANCELLED'}
-        merge_down(context.scene, e.name)
-        return {'FINISHED'}
+        from . import anim_layer_merge, option_windows
+        v = option_windows.current("anim_layer_merge")
+        return bpy.ops.allset.anim_layer_merge_layers(
+            'EXEC_DEFAULT', layer=self.layer, merge_to=v["merge_to"], hierarchy=v["hierarchy"],
+            result_mode=v["result_mode"], delete=bool(v["delete"]), sample_by=float(v["sample_by"]),
+            oversampling=int(v["oversampling"]), smart=bool(v["smart"]), fidelity=bool(v["fidelity"]),
+            tolerance=float(v["tolerance"])) if anim_layer_merge else {'CANCELLED'}
 
 
 class ALLSET_OT_anim_layer_select(bpy.types.Operator):

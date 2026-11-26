@@ -124,7 +124,8 @@ def _run_merge_uvs(context, v):
 
 
 def _run_contour(context, v):
-    return bpy.ops.allset.uv_contour('EXEC_DEFAULT')
+    from .option_windows_basic import uv_set_name
+    return bpy.ops.allset.uv_contour('EXEC_DEFAULT', new_uv_set=uv_set_name(v))
 
 
 def _preferred(op_name):
@@ -210,11 +211,15 @@ WINDOWS = [
         F("threshold", "Threshold:", "float", 0.01, lo=0.0, hi=1.0),
     ], _run_merge_uvs, paths=("UV/Merge UVs",)),
     # Contour Stretch Mapping Options
-    Window("contour_stretch", "Contour Stretch Mapping Options", "Project", None, [], _run_contour,
+    Window("contour_stretch", "Contour Stretch Mapping Options", "Project", None, [
+        F("new_uv_set", "", "bool", False, text="Create new UV Set"),
+        F("uv_set_name", "UV Set name:", "string", "uvSet1")], _run_contour,
            paths=("UV/Contour Stretch",),
+           enabled=lambda values, name: name != "uv_set_name" or values["new_uv_set"],
            missing=("Method: Walk Contours / NURBS Projection (the kit follows the quad grid)",
-                    "Smoothness 0-3, Offset 0-3", "User defined corner vertices",
-                    "Insert projection before deformers", "Create new UV Set")),
+                    "Smoothness 0 / Smoothness 1 / Smoothness 2 / Smoothness 3",
+                    "Offset 0 / Offset 1 / Offset 2 / Offset 3", "User defined corner vertices",
+                    "Insert projection before deformers")),
     # Set Preferred Angle Options (default Hierarchy)
     Window("set_preferred_angle", "Set Preferred Angle Options", "Set", None, [
         F("options", "Options:", "enum", "Hierarchy", items=("Selected joint", "Hierarchy")),

@@ -492,6 +492,7 @@ def _run(context, v):
 
 def windows():
     if not WINDOWS:
+        from . import uifix_b_axes
         from .option_windows import F, Window
         WINDOWS.append(Window(
             "motion_path_attach", "Attach to Motion Path Options", "Attach", ("allset.motion_path_attach", {}), [
@@ -505,8 +506,11 @@ def windows():
                 F("inverse_up", "", "bool", False, text="Inverse up"),
                 F("inverse_front", "", "bool", False, text="Inverse front"),
             ], _run, paths=("Constrain/Motion Paths/Attach to Motion Path",),
-            missing=("World up type Object up / Object rotation up / Normal (Blender keeps the up axis toward world Z "
-                     "= Scene up / Vector 0 0 1)", "World up vector / object", "Bank / Bank scale / Bank limit")))
+            missing=("World up type: Scene up only (Blender's Follow Path keeps the up axis toward the scene up; "
+                     "Object up / Object rotation up / Vector / Normal)", "World up vector (the scene up)",
+                     "World up object", "Bank / Bank scale / Bank limit"),
+            # Y-up display: Maya's Up axis Y = the object's up (Blender's local Z), uifix_b_axes
+            yup_axes=uifix_b_axes.local_axes(("front_axis", "inverse_front"), ("up_axis", "inverse_up"))))
     return WINDOWS
 
 

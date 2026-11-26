@@ -31,6 +31,7 @@ TEXT_NAME = ".allset_command_line"      # hidden Text the Command Line / Script 
 RESULT = "_allset_result"
 RUNNER = "_allset_runner"
 _PKG = __package__                      # "<extension package>.command_line"
+_TOP = _PKG.rpartition(".")[0]          # "<extension package>"
 
 _namespace = {}
 history = []
@@ -103,7 +104,7 @@ STEREO = "maya.app.stereo.stereoCameraRig"      # Maya's stereo camera rig API (
 def _maya_import(node):
     """Replacement text of an import statement that names ``maya`` / ``maya.cmds``, else None."""
     if isinstance(node, ast.Import):
-        if not any(a.name in ("maya", "maya.cmds") or (a.name in (RENDER_SETUP, STEREO) and a.asname)
+        if not any(a.name in ("maya", "maya.cmds", "maya.mel") or (a.name in (RENDER_SETUP, STEREO) and a.asname)
                    for a in node.names):
             return None
         parts = []
@@ -114,7 +115,9 @@ def _maya_import(node):
                 parts.append(f"from {_PKG} import stereo_camera_rig as {a.asname}")
             elif a.name == "maya.cmds" and a.asname:
                 parts.append(f"from {_PKG} import cmds_shim as {a.asname}")
-            elif a.name in ("maya", "maya.cmds"):              # binds ``maya`` (with .cmds)
+            elif a.name == "maya.mel" and a.asname:            # Maya's maya.mel (the kit's MEL interpreter)
+                parts.append(f"from {_TOP}.mel import maya_mel as {a.asname}")
+            elif a.name in ("maya", "maya.cmds", "maya.mel"):  # binds ``maya`` (with .cmds, .mel)
                 parts.append(f"from {_PKG} import maya_stub as {a.asname or 'maya'}")
             else:
                 parts.append(f"import {a.name}" + (f" as {a.asname}" if a.asname else ""))
@@ -125,7 +128,11 @@ def _maya_import(node):
         if node.module == "maya.cmds":
             names = ", ".join(a.name + (f" as {a.asname}" if a.asname else "") for a in node.names)
             return f"from {_PKG}.cmds_shim import {names}"
-        if node.module == "maya" and any(a.name == "cmds" for a in node.names):
+        if node.module == "maya.mel":
+            names = ", ".join(("mel_eval as " + (a.asname or "eval")) if a.name == "eval"
+                              else (a.name + (f" as {a.asname}" if a.asname else "")) for a in node.names)
+            return f"from {_TOP}.mel.maya_mel import {names}"
+        if node.module == "maya" and any(a.name in ("cmds", "mel") for a in node.names):
             names = ", ".join(("cmds_shim as " + (a.asname or "cmds")) if a.name == "cmds"
                               else (a.name + (f" as {a.asname}" if a.asname else "")) for a in node.names)
             return f"from {_PKG}.maya_stub import {names}"
@@ -278,6 +285,37 @@ def run(source, name=TEXT_NAME, persist=True, remember=True):
         text = f"# Result: {_format(value)} #"
         return Result(text, False, lines + [("RESULT", text)])
     out = printed.strip().splitlines()
+    return Result(out[-1] if out else "", False, lines)
+
+
+def run_mel(source, remember=True):
+    """Run MEL (Command Line in MEL mode, the Script Editor's MEL tab): the session's MEL interpreter
+    (``mel/``); Maya's "// Result: ... //" / "// Error: ... //" lines."""
+    source = source.strip()
+    if not source:
+        return Result()
+    if remember:
+        _remember(source)
+    from .. import mel
+    from ..mel.values import to_str
+    value, error, printed = mel.run(source)
+    lines = []
+    for kind, text in printed:
+        for ln in text.rstrip("\n").split("\n") if text.strip("\n") else ():
+            lines.append((kind if kind != "OUTPUT" else
+                          next((k for p, k in _PREFIXES if ln.startswith(p)), "OUTPUT"), ln))
+    if error is not None:
+        text = f"// Error: {error} //"
+        lines.append(("ERROR", text))
+        return Result(text, True, lines)
+    if value is not None:
+        try:
+            shown_value = to_str(value) if not isinstance(value, list) else " ".join(to_str(v) for v in value)
+        except Exception:
+            shown_value = repr(value)
+        text = f"// Result: {shown_value} //"
+        return Result(text, False, lines + [("RESULT", text)])
+    out = [t for _k, t in lines]
     return Result(out[-1] if out else "", False, lines)
 
 

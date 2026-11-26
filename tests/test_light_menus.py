@@ -37,12 +37,18 @@ def test_ambient_and_volume_lights_are_greyed_with_a_notice():
     for menu in ("Create", "Hypershade/Create"):
         for label in ("Ambient Light", "Volume Light"):
             path = f"{menu}/Lights/{label}"
+            if menu == "Create":
+                # uifix lane: the Create menu items run the kit's ambientLight / volumeLight (cmds shim) with Maya's
+                # option window
+                assert path in menu_map.MAP, path
+                continue
             assert path not in menu_map.MAP, path
             note = notices.greyed_notice(path)
             assert note is not None and "Blender has no" in note[1], (path, note)
         assert f"{menu}/Lights/Point Light" in menu_map.MAP
     for label, command in (("Ambient Light", "CreateAmbientLight"), ("Volume Light", "CreateVolumeLight")):
-        assert shelf_map.lookup("Rendering", label, command) is None, label
+        # the Rendering shelf buttons run the Create menu items, mapped now (uifix lane)
+        assert shelf_map.lookup("Rendering", label, command) is not None, label
     assert "AMBIENT_LIGHT" not in create.KINDS and "VOLUME_LIGHT" not in create.KINDS
     assert not hasattr(bpy.types.Light, "allset_ambient_shade")
 

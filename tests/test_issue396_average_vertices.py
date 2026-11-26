@@ -123,8 +123,11 @@ def test_in_view_editor_and_channel_box_show_and_change_it():
 
 
 def test_option_box_runs_then_shows_iterations():
-    # the menu's option box runs the command, then Adjust Last Operation shows its settings: Iterations
-    assert _mod(".ui.menu_option_box").option_kind(ITEM) == "redo"
+    # the menu's option box opens Maya's Average Vertices Options window (uifix lane); its Smoothing step is the
+    # operator's Iterations, still shown in Adjust Last Operation after a plain click
+    assert _mod(".ui.menu_option_box").option_kind(ITEM) == "window"
+    w = _mod(".operators.option_windows").find_path(ITEM)
+    assert w is not None and w.title == "Average Vertices Options"
     rna = bpy.ops.allset.average_vertices.get_rna_type()
     shown = [p.identifier for p in rna.properties if p.identifier != "rna_type" and not p.is_hidden]
     assert shown == ["iterations"] and rna.properties["iterations"].default == 10, shown

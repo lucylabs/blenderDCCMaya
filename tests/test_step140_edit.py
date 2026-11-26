@@ -59,9 +59,9 @@ FIELDS = {
         ("method", "Paste method:", "Merge"), ("replace_region", "Replace region:", "Time range")]),
     # :115-118
     "scale_keys": ("Scale Keys Options", "Scale Keys", _SCOPE + [
-        ("method", "Method:", "Scale/Pivot"), ("only_specified", "", True), ("time_scale", "Time scale:", 1.0),
-        ("time_pivot", "Time pivot:", 0.0), ("value_scale", "Value scale:", 1.0), ("value_pivot", "Value pivot:", 0.0),
-        ("new_start", "New start time:", 1.0), ("new_end", "New end time:", 10.0)]),
+        ("method", "Method:", "Scale/Pivot"), ("only_specified", "Only scale specified keys:", True),
+        ("time_scale_pivot", "Time scale/pivot:", (1.0, 0.0)), ("value_scale_pivot", "Value scale/pivot:", (1.0, 0.0)),
+        ("new_start_end", "New start/end times:", (1.0, 10.0))]),
     # :120-123
     "snap_keys": ("Snap Keys Options", "Snap Keys", _SCOPE + [
         ("snap", "Snap:", "Times"), ("time_multiple", "Snap times to multiple of:", 1.0),
@@ -145,11 +145,12 @@ def test_fields_labels_defaults_are_maya():
         assert got == fields, (key, got)
         rna = getattr(bpy.ops.allset, "opt_" + key).get_rna_type()
         for f in w.fields:
-            d = rna.properties[f.name].default_array if f.kind.startswith("vec") else rna.properties[f.name].default
+            arr = f.kind.startswith("vec") or f.kind in ("float2", "int2")
+            d = rna.properties[f.name].default_array if arr else rna.properties[f.name].default
             want = f.default
             if f.kind == "enum":
                 assert d == want and want in f.items, (key, f.name, d)
-            elif f.kind.startswith("vec"):
+            elif arr:
                 assert tuple(d) == tuple(want), (key, f.name)
             else:
                 assert abs(float(d) - float(want)) < 1e-6, (key, f.name, d)

@@ -107,6 +107,8 @@ from . import character_sets  # noqa: E402  Maya Character Sets on Keying Sets
 classes += character_sets.classes
 
 from . import trax_clips  # noqa: E402  Maya Trax clips on the NLA (#287)
+from . import trax_eval  # noqa: E402  Maya's clip scheduler evaluation (relative / absolute offsets)
+from . import smooth_proxy  # noqa: E402  Maya Smooth Proxy: a second, smoothed mesh driven by the cage
 
 classes += trax_clips.classes
 
@@ -272,6 +274,11 @@ from . import rig_pins  # noqa: E402  Constrain > Rivet (2027 uvPin locator) / C
 classes += rig_pins.classes
 from . import hypershade_more  # noqa: E402  Delete All by Type > Shading Groups and Materials, Replace Objects
 classes += hypershade_more.classes
+from . import uifix_a_ops, uifix_b_ops, uifix_c_ops, uifix_d_ops, uifix_z_ops  # noqa: E402  uifix lane (parity/ui)
+classes += (uifix_a_ops.classes + uifix_b_ops.classes + uifix_c_ops.classes + uifix_d_ops.classes
+            + uifix_z_ops.classes)
+from . import anim_layer_merge  # noqa: E402  alayer lane: Merge Layers options, smart / sparse bake
+classes += anim_layer_merge.classes
 
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(classes)
 
@@ -376,9 +383,13 @@ def register():
     playback_maya.register_handlers()
     graph_sculpt.register_props()
     bookmarks.register_props()         # Time Slider bookmark end / colour on timeline markers
+    trax_eval.register_handlers()      # Maya's Trax clip result kept current (operators/trax_eval)
+    smooth_proxy.register_handlers()   # Smooth Proxy: the smooth mesh follows its cage
 
 
 def unregister():
+    trax_eval.unregister_handlers()
+    smooth_proxy.unregister_handlers()
     bookmarks.unregister_props()
     connect_tool.unregister_handlers()
     graph_sculpt.unregister()

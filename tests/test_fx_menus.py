@@ -30,12 +30,12 @@ DIRECT = {
     "Fields/Solvers/Vortex": ("object.effector_add", {"type": 'VORTEX'}),
 }
 GREYED = (
-    "nParticles/Create Emitter", "nParticles/Create Emitter#2",
+    "nParticles/Create Emitter#2",     # nParticles > Create Emitter runs the look-alike's NCreateEmitter (uifix)
     *(f"nParticles/Create Options/{s}" for s in ("Point", "Balls", "Cloud", "Thick Cloud", "Water")),
     "nCache/Transfer Cache To Input Mesh",
     *(f"Fields/Solvers/Initial State/{s}" for s in ("Set for Selected", "Set for All Dynamic", "Clear Initial State",
                                                      "Set From Mesh")),
-    "Fields/Solvers/Set Rigid Body Collision", "Fields/Solvers/Assign to Selected", "Effects/Flow/Delete Selected Flow",
+    "Fields/Solvers/Set Rigid Body Collision", "Fields/Solvers/Assign to Selected",
 )
 GONE_OPS = ("fx_emitter", "fx_emit_from_object", "fx_ncloth", "fx_passive", "fx_rigid", "fluid_container_emitter",
             "quick_smoke", "nconstraint", "fx_initial_state", "fx_delete_flow", "fx_clear_initial_state",
@@ -62,7 +62,8 @@ def test_greyed_items_have_a_notice():
         assert path not in menu_map.MAP, path
         note = notices.greyed_notice(path)
         assert note is not None and "Blender" in note[1], (path, note)
-    assert shelf_map.lookup("FX", "Emitter", "NCreateEmitter") is None
+    action, _icon = shelf_map.lookup("FX", "Emitter", "NCreateEmitter")
+    assert action == ("allset.uifix_c_run", {"item": "nParticles/Create Emitter"}), action
     assert shelf_map.lookup("FXCaching", "Clear Initial State", None) is None
     action, _icon = shelf_map.lookup("FX", "Add Emitter", "NEmitFromObject")
     assert action == DIRECT["nParticles/Emit from Object"], action

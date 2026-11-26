@@ -141,13 +141,14 @@ def test_titles_buttons_fields_defaults_are_maya():
         ("skinning", "Skinning method:", "Classic linear"),
         ("normalize", "Normalize weights:", "Interactive"), ("max_influences", "Max influences:", 5),
         # Maintain max influences on, Dropoff rate 4.0
-        ("maintain_max", "", True), ("dropoff", "Dropoff rate:", 4.0),
-        ("remove_unused", "", True), ("colorize", "", True)]
-    # Detach Skin
+        # Maya's order: Dropoff rate after Colorize skeleton (GUI Maya 2027.3, parity/ui)
+        ("maintain_max", "", True), ("remove_unused", "", True), ("colorize", "", True),
+        ("dropoff", "Dropoff rate:", 4.0)]
+    # Unbind Skin (GUI Maya 2027.3 window title / button, parity/ui)
     w = _w("unbind_skin")
-    assert (w.title, w.action) == ("Detach Skin Options", "Detach")
+    assert (w.title, w.action) == ("Unbind Skin Options", "Unbind")
     assert _fields("unbind_skin") == [("history", "History:", "Delete history"),
-                                      ("remove_colors", "Coloring:", True)]
+                                      ("remove_colors", "Coloring:", True), ("unbind_all", "Skin Clusters:", True)]
     # Copy Skin Weights
     assert (_w("copy_skin_weights").title, _w("copy_skin_weights").action) == ("Copy Skin Weights Options", "Copy")
     assert [d for _n, _l, d in _fields("copy_skin_weights")] == ["Closest point on surface", "Closest joint", "None",

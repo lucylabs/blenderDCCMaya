@@ -127,7 +127,7 @@ def test_components_make_the_membership():
 
 def test_option_windows_have_maya_factory_values():
     ws = {w.key: w for w in dfa.windows()}
-    assert ws["deform_tension"].defaults() == {"iterations": 10, "step": 1.0, "pin_border": True, "relative": 0.0,
+    assert ws["deform_tension"].defaults() == {"iterations": 10, "step": 0.5, "pin_border": True, "relative": 0.0,
                                                "inward": 0.0, "outward": 0.0, "squash": 1.0, "stretch": 1.0,
                                                "shear": 0.0, "bend": 0.0}
     assert ws["deform_solidify"].defaults() == {"attachment": "Borders", "stabilization": 0, "border_falloff": True,

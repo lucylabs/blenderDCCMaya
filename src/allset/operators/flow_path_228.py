@@ -159,12 +159,13 @@ def windows():
         return bpy.ops.allset.flow_path('EXEC_DEFAULT', front=v["front"], up=v["up"], side=v["side"])
 
     return [Window("flow_path", "Flow Path Object Options", "Flow", ("allset.flow_path", {}), [
-        F("front", "Front:", "int", 5, lo=2, hi=100, heading="Divisions"),
-        F("up", "Up:", "int", 2, lo=2, hi=100),
-        F("side", "Side:", "int", 2, lo=2, hi=100),
+        # Maya's labels: "Divisions: Front", "Up", "Side" on one row
+        F("front", "Divisions: Front", "int", 5, lo=2, hi=100),
+        F("up", "Up", "int", 2, lo=2, hi=100),
+        F("side", "Side", "int", 2, lo=2, hi=100),
     ], run, paths=("Constrain/Motion Paths/Flow Path Object",),
         missing=("Lattice around: Object only (Curve not made)",
-                 "Local effect: off only (Front / Up / Side 2 / 2 / 2)"))]
+                 "Local effect: Front / Up / Side: off only (2 / 2 / 2)"))]
 
 
 classes = (ALLSET_OT_flow_path,)

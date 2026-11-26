@@ -80,8 +80,11 @@ def test_windows_registered_with_maya_titles_and_buttons():
         # Maya option windows end in "Options"; boxes that open Maya Tool Settings carry the tool name;
         # two Render windows carry Maya's own titles; the arc tools'
         # boxes open Maya's Tool Settings "Three / Two Point Arc Settings"
-        assert (w.title.endswith(("Options", "Tool", "Arc Settings"))
-                or w.title in ("Render Sequence (Current Frame)", "Batch Render Frame")) and w.action, w.key
+        # the uifix lane's windows (key c_...) carry the title GUI Maya 2027.3 shows (parity/ui): "Create Pond",
+        # "Emitter Options (Create)" ...
+        assert (w.title.endswith(("Options", "Tool", "Arc Settings")) or w.key.startswith("c_")
+                or w.title in ("Render Sequence (Current Frame)", "Batch Render Frame", "Create Ocean")) \
+            and w.action, w.key     # Fluids > Ocean: GUI Maya 2027.3's window is titled "Create Ocean" (parity/ui)
         rna = getattr(bpy.ops.allset, "opt_" + w.key).get_rna_type()
         for f in w.fields:
             assert f.name in rna.properties, (w.key, f.name)
@@ -236,7 +239,8 @@ def test_uv_and_keys():
     bpy.context.scene.collection.objects.link(child)
     child.parent = ob
     _select(ob)
-    _run("set_key", hierarchy="Below")
+    # Maya: Hierarchy applies to "All keyable attributes" (greyed for the other Set keys on choices)
+    _run("set_key", keys_on="All keyable attributes", hierarchy="Below")
     assert child.animation_data is not None and child.animation_data.action is not None
     _select(ob)
     ob.location = (0.0, 0.0, 0.0)

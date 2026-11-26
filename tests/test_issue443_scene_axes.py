@@ -228,9 +228,15 @@ def test_world_up_vector_is_a_scene_direction():
     assert con.type == 'TRACK_TO' and con.use_target_z and con.target is not tgt   # a helper whose Z = scene +Y
     bpy.context.view_layer.update()
     assert (con.target.matrix_world.to_3x3().col[2] - Vector((0.0, 1.0, 0.0))).length < 1e-5
-    # Normal / Tangent constraints turn towards the scene's up only: 0 0 1
+    # Normal / Tangent constraints take any world up vector too (uifix: Maya's every World up type)
+    drv.constraints.clear()
+    bpy.ops.mesh.primitive_plane_add(location=(3.0, 2.0, 1.0))
+    plane = bpy.context.active_object
+    _select(plane, drv)
     res = ow.run(ow._BY_KEY["normal_constraint"], bpy.context, {"world_up_vector": (0.0, 1.0, 0.0)})
-    assert isinstance(res, str) and "0 0 1" in res, res
+    assert not isinstance(res, str) and 'FINISHED' in res, res
+    con = next(c for c in drv.constraints if c.type == 'TRACK_TO')
+    assert con.use_target_z, "the world up vector is a helper's Z, not the scene up"
 
 
 # --- option values saved with the Y-up reading -----------------------------------------------------------------------

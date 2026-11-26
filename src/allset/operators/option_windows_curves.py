@@ -39,7 +39,7 @@ WINDOWS = [
     ], _run_rebuild, paths=("Curves/Rebuild",),
         missing=("Rebuild type: Reduce / Match knots / No multiple knots / Curvature / End conditions / Clean "
                  "(Uniform only)", "Parameter range: Keep / 0 to #spans (0 to 1 only)",
-                 "Keep: CVs / Tangents / NumSpans (Ends always kept)", "Keep original (off)")),
+                 "Keep: CVs / Tangents / NumSpans; Ends off (the kit always keeps the ends)", "Keep original (off)")),
     # Curves > Attach (default: Blend, bias 0.5, keep multiple knots, keep originals)
     Window("attach_curves", "Attach Curves Options", "Attach", ("allset.curve_attach", {}), [
         F("method", "Attach method:", "enum", "Blend", items=("Connect", "Blend")),
@@ -51,7 +51,8 @@ WINDOWS = [
     Window("fillet_curve", "Fillet Curve Options", "Fillet", ("allset.curve_fillet", {}), [
         F("radius", "Radius:", "float", 1.0, lo=0.0001, hi=1000.0),
     ], _run_fillet, paths=("Curves/Fillet",),
-        missing=("Trim / Join (off)", "Construction: Freeform (Circular only)", "Keep originals (off)")),
+        missing=("Trim / Join (off)", "Construction: Freeform (Circular only)", "Keep originals (off)",
+                 "Freeform type: Tangent / Blend, Blend control, Depth, Bias (Freeform only)")),
     # Create > Curve Tools (Tool Settings: degree 3, knot spacing Uniform, multiple end knots)
     Window("cv_curve_tool", "CV Curve Tool", "Create Curve", None, [
         F("degree", "Curve degree:", "enum", "3 Cubic", items=DEGREES),

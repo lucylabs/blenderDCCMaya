@@ -547,7 +547,15 @@ def scale(*args, **kwargs):
 # --- Maya matrices (no pivot offset: the kit's delta_location is Maya's pivot) ---------------------------
 
 def _frame(ob):
-    """Matrix taking ``ob.matrix_basis`` to world (parent, parent inverse, bone / vertex parents)."""
+    """Matrix taking ``ob.matrix_basis`` to world (parent, parent inverse, bone / vertex parents); an object with
+    separate pivots (``maya_pivots``): its parent frame (its Pivot constraint isn't in ``matrix_basis``)."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        return maya_pivots._frame(ob)
+    return _frame_blender(ob)
+
+
+def _frame_blender(ob):
     return ob.matrix_world @ ob.matrix_basis.inverted_safe()
 
 
@@ -571,6 +579,9 @@ def note_pivot(ob):
 
 def pivot_vector(ob):
     """Maya's rotatePivot of ``ob`` in object space (BU, Blender axes)."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        return maya_pivots._to_b(maya_pivots.get(ob, "rotatePivot"))
     rec = ob.get(PIVOT_PROP)
     dl = Vector(ob.delta_location)
     if rec is not None and len(rec) == 6 and (Vector(rec[3:]) - dl).length < 1e-7:
@@ -580,7 +591,10 @@ def pivot_vector(ob):
 
 def maya_local(ob):
     """Maya's local matrix of ``ob`` (translate / rotate / scale and the pivot's turn; the object's own origin is
-    the pivot, ``pivot_vector``)."""
+    the pivot, ``pivot_vector``); with separate pivots (``maya_pivots``) the full Maya matrix."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        return maya_pivots.xf(ob).matrix()
     m = ob.matrix_basis @ Matrix.Translation(-pivot_vector(ob))
     off = _axes.rest_offset(ob)          # a level camera / light: Blender's rest turn is Maya's rotate 0
     return m @ Matrix.Rotation(-off, 4, 'X') if off else m
@@ -608,12 +622,20 @@ def _with_shown_euler(ob, change):
 
 
 def maya_world(ob):
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):            # separate pivots: Blender's world matrix through G
+        return maya_pivots.maya_world(ob)
     return _frame(ob) @ maya_local(ob)
 
 
 def set_maya_world(ob, m):
     """Give ``ob`` the Maya world matrix ``m`` (BU). A local matrix with shear (rotated child of a non-uniformly
-    scaled parent) keeps the residual in the parent inverse like ``parenting.set_parent_maya``."""
+    scaled parent) keeps the residual in the parent inverse like ``parenting.set_parent_maya``. Separate pivots
+    (``maya_pivots``): Maya's decomposition with the pivots kept."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        maya_pivots.set_maya_world(ob, m)
+        return
     off = _axes.rest_offset(ob)
     if off:
         m = m @ Matrix.Rotation(off, 4, 'X')
@@ -625,12 +647,16 @@ def set_maya_world(ob, m):
         # the recorded pivot turns with the object (Maya: rotatePivot fixed, the world pivot follows)
         return local @ Matrix.Translation(pv) if pv is not None else Matrix.Translation(dl) @ local
     if ob.parent is not None and ob.parent_type == 'OBJECT':
-        local = ob.parent.matrix_world.inverted_safe() @ m
+        # the parent's Maya frame (freeze.frame_inverse: its G with separate pivots, a plain group's pivot offset
+        # taken out), as parenting.set_parent_maya gives it
+        from ..operators.freeze import frame_inverse
+        pg = frame_inverse(ob.parent)
+        local = (ob.parent.matrix_world @ pg).inverted_safe() @ m
         t, q, s = local.decompose()
         trs = Matrix.LocRotScale(t, q, s)
         residual = local @ trs.inverted_safe()
         exact = all(abs(residual[i][j] - (1.0 if i == j else 0.0)) < 1e-6 for i in range(4) for j in range(4))
-        ob.matrix_parent_inverse = Matrix.Identity(4) if exact else residual
+        ob.matrix_parent_inverse = pg if exact else pg @ residual
         ob.matrix_basis = with_pivot(trs)
     else:
         ob.matrix_basis = with_pivot(_frame(ob).inverted_safe() @ m)
@@ -856,6 +882,16 @@ def from_internal(key, value, ob=None):
 
 
 def _get_key(ob, key, time=None):
+    if time is not None and isinstance(ob, bpy.types.Object):
+        from ..operators import anim_layers as _al
+        if _al.has_layers(ob):           # a layered channel: the layers' result, not the shown layer's curve
+            try:
+                path, idx, kind = _cb().channel_path(key, ob)
+                v = _al.result(ob, path, max(idx, 0), float(time)) if kind not in ("VIS", "CUSTOM") else None
+            except Exception:
+                v = None
+            if v is not None:
+                return from_internal(key, v, ob)
     if time is not None:
         fc = _cb().fcurve(ob, key)
         if fc is not None:
@@ -1657,6 +1693,53 @@ _cov19_ops._extend_shim()
 globals().update({_n: getattr(_cov19_ops, _n) for _n in _cov19_ops.__all__})
 __all__ += [_n for _n in _cov19_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _cov19_ops.MEL_PROCS
+
+# Trax clip weight / hold / cycles / offsets on clipSchedule, Set Clip Ghost Root (clipToGhostData), the Maya clip
+# result refresh after each command (cmds_trax_ops.py, operators/trax_eval.py)
+from . import cmds_trax_ops as _trax_ops  # noqa: E402
+_trax_ops._extend_shim()
+globals().update({_n: getattr(_trax_ops, _n) for _n in _trax_ops.__all__})
+__all__ += [_n for _n in _trax_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _trax_ops.MEL_PROCS
+
+# Mesh > Smooth Proxy as Maya builds it: a second, smoothed mesh, shape visibility, Remove Subdiv Proxy Mirror
+# (cmds_trax_b_ops.py, operators/smooth_proxy.py)
+from . import cmds_trax_b_ops as _trax_b_ops  # noqa: E402
+_trax_b_ops._extend_shim()
+globals().update({_n: getattr(_trax_b_ops, _n) for _n in _trax_b_ops.__all__})
+__all__ += [_n for _n in _trax_b_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _trax_b_ops.MEL_PROCS
+
+# separate Maya pivots (tag pivot): xform / move / rotate / scale pivot flags, getAttr / setAttr / setKeyframe of
+# rotatePivot, scalePivot, their translates, rotateAxis and shear (cmds_pivot_ops.py over maya_pivots.py)
+from . import cmds_pivot_ops as _pivot_ops  # noqa: E402
+_pivot_ops._extend_shim()
+globals().update({_n: getattr(_pivot_ops, _n) for _n in _pivot_ops.__all__})
+__all__ += [_n for _n in _pivot_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _pivot_ops.MEL_PROCS
+
+
+# MEL / Maya ASCII lane: ``file`` reads and writes real .ma (mel/ma_io), the MEL interpreter is mel/ (cmds_mel_ops.py)
+from . import cmds_mel_ops as _mel_ops  # noqa: E402
+_mel_ops._extend_shim()
+globals().update({_n: getattr(_mel_ops, _n) for _n in _mel_ops.__all__})
+__all__ += [_n for _n in _mel_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _mel_ops.MEL_PROCS
+
+# uifix lane: timeControl sound, Set Range to Sound Length, Export Selected Network, Publish Node, Match Clips
+# (cmds_uifix_ops.py)
+from . import cmds_uifix_ops as _uifix_ops  # noqa: E402
+_uifix_ops._extend_shim()
+globals().update({_n: getattr(_uifix_ops, _n) for _n in _uifix_ops.__all__})
+__all__ += [_n for _n in _uifix_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _uifix_ops.MEL_PROCS
+
+# alayer lane: bakeResults smart / sparse / oversampling / animation-layer flags, performAnimLayerMerge
+# (cmds_alayer_ops.py; replaces cmds_anim_ops.bakeResults, which it calls for the sampling)
+from . import cmds_alayer_ops as _alayer_ops  # noqa: E402
+globals().update({_n: getattr(_alayer_ops, _n) for _n in _alayer_ops.__all__})
+__all__ += [_n for _n in _alayer_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _alayer_ops.MEL_PROCS
 
 
 def _guarded(fn):

@@ -429,6 +429,16 @@ def set_mode(on, layout=True):
     they registered."""
     prefs = _prefs_addon()
     stop_playback()
+    from . import switch_time
+    time_before = switch_time.snapshot()       # the scenes' frame range / fps / current frame never change
+    try:
+        return _set_mode(on, layout, prefs)
+    finally:
+        switch_time.restore(time_before)
+        switch_time.restore_later(time_before)
+
+
+def _set_mode(on, layout, prefs):
     if on and prefs.maya_mode and _registered[0]:
         # already on (a start with Maya mode saved on keeps the user's workspace): the Maya button puts the Maya
         # keys back in place and opens the Maya layout
@@ -632,7 +642,8 @@ def unregister():
     _keymaps.clear()
     bpy.types.TOPBAR_MT_edit.remove(draw_edit_menu)
     bpy.types.TOPBAR_HT_upper_bar.remove(draw_topbar_switch)
-    for fn in (_apply_pending, *_timers):
+    from . import switch_time
+    for fn in (_apply_pending, switch_time._later, *_timers):
         if bpy.app.timers.is_registered(fn):
             bpy.app.timers.unregister(fn)
     _timers.clear()

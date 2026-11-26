@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Maya Command Line and Help Line in Blender's status bar.
 
-Maya's Command Line (language toggle, input/result field, Script Editor button) and Help Line.
-Python only: MEL is not supported. ``maya.cmds`` is a
+Maya's Command Line (language toggle MEL / Python, input/result field, Script Editor button) and Help Line.
+MEL runs in the kit's MEL interpreter (``mel/``: its commands are the ``maya.cmds`` look-alike). ``maya.cmds`` is a
 small look-alike (``cmds_shim``), importable as ``import maya.cmds as cmds`` in code run from the Command Line,
 shelf buttons and the Script Editor only: those imports are rewritten to the kit's module before Blender's Run Script
 runs the entry (``runner.prepare``).
@@ -36,9 +36,15 @@ def show_result(text, error=False):
         pass
 
 
+def language(context=None):
+    """The Command Line's language: 'MEL' or 'PYTHON' (Maya's language button)."""
+    wm = (context or bpy.context).window_manager
+    return getattr(wm, "allset_cmd_lang", 'PYTHON') if wm is not None else 'PYTHON'
+
+
 def submit(text):
     """Run a command and keep its result for the result field."""
-    res = runner.run(text)
+    res = runner.run_mel(text) if language() == 'MEL' else runner.run(text)
     _result["text"], _result["error"] = res.text, res.error
     return res
 
@@ -56,7 +62,7 @@ def _on_command(self, context):
 
 
 class ALLSET_OT_command_line_exec(bpy.types.Operator):
-    """Run a Python command (one undo step), like Maya's command line"""
+    """Run a command (one undo step) in the Command Line's language, like Maya's command line"""
     bl_idname = "allset.command_line_exec"
     bl_label = "Run Command"
     bl_options = {'REGISTER', 'UNDO', 'INTERNAL'}
@@ -73,14 +79,14 @@ class ALLSET_OT_command_line_exec(bpy.types.Operator):
 
 
 class ALLSET_OT_command_line_language(bpy.types.Operator):
-    """Command language: Python. MEL is not supported in Blender"""
+    """Command language: click to switch between MEL and Python, like Maya's language button"""
     bl_idname = "allset.command_line_language"
-    bl_label = "Python"
+    bl_label = "Command Language"
     bl_options = {'INTERNAL'}
 
     def execute(self, context):
-        self.report({'WARNING'}, "MEL is not supported: the command line runs Python "
-                                 "(cmds = a small maya.cmds subset; bpy, C, D as in the Python Console)")
+        wm = context.window_manager
+        wm.allset_cmd_lang = 'PYTHON' if wm.allset_cmd_lang == 'MEL' else 'MEL'
         return {'FINISHED'}
 
 
@@ -236,10 +242,12 @@ def draw_command_line(layout, context):
     row = layout.row(align=True)
     sub = row.row(align=True)
     sub.ui_units_x = LANG_UNITS
-    sub.operator(ALLSET_OT_command_line_language.bl_idname, text="Python")
+    mel = getattr(wm, "allset_cmd_lang", 'PYTHON') == 'MEL'
+    sub.operator(ALLSET_OT_command_line_language.bl_idname, text="MEL" if mel else "Python")
     sub = row.row(align=True)
     sub.ui_units_x = input_units
-    sub.prop(wm, "allset_cmd", text="", placeholder="Python  (cmds.polyCube(), C.object ...)")
+    sub.prop(wm, "allset_cmd", text="", placeholder=("MEL  (polyCube -w 2; select -cl ...)" if mel else
+                                                     "Python  (cmds.polyCube(), C.object ...)"))
     # a fixed result field: its text must not push the other buttons around
     sub = row.box().row()
     sub.ui_units_x = max(2.0, command - input_units - LANG_UNITS - 2.5)
@@ -332,17 +340,26 @@ classes = (ALLSET_OT_command_line_exec, ALLSET_OT_command_line_language,
 def register():
     for cls in classes:
         bpy.utils.register_class(cls)
+    from ..mel import ops as mel_ops
+    mel_ops.register()
     bpy.types.WindowManager.allset_cmd = StringProperty(
-        name="Command Line", description="Python command (Enter to run). MEL is not supported",
+        name="Command Line", description="MEL or Python command (Enter to run)",
         options={'SKIP_SAVE'}, update=_on_command)
+    bpy.types.WindowManager.allset_cmd_lang = bpy.props.EnumProperty(
+        name="Command Language", items=(('MEL', "MEL", "Maya Embedded Language"), ('PYTHON', "Python", "Python")),
+        default='PYTHON', options={'SKIP_SAVE'})
     # Only Blender's own status bar draw is swapped: other add-ons' appended items keep drawing.
     own_draw.swap("STATUSBAR_HT_header", draw_status_bar)
     undo_text.register()
+    from .. import maya_pivots          # separate pivots: re-sync objects no Pivot constraint can follow
+    maya_pivots.register()
     bpy.app.handlers.load_post.append(_on_load)
     _on_load()
 
 
 def unregister():
+    from .. import maya_pivots
+    maya_pivots.unregister()
     if _on_load in bpy.app.handlers.load_post:
         bpy.app.handlers.load_post.remove(_on_load)
     if bpy.app.timers.is_registered(_sync_later):
@@ -351,6 +368,9 @@ def unregister():
     undo_text.unregister()
     own_draw.restore("STATUSBAR_HT_header", draw_status_bar)
     del bpy.types.WindowManager.allset_cmd
+    del bpy.types.WindowManager.allset_cmd_lang
+    from ..mel import ops as mel_ops
+    mel_ops.unregister()
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)
     runner.reset()

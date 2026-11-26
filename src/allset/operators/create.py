@@ -16,7 +16,7 @@ the "Maya Units" preference (1 BU). Lengths below are in Maya units.
 import math
 
 import bpy
-from bpy.props import EnumProperty
+from bpy.props import EnumProperty, StringProperty
 
 from .. import compat, results
 from . import film_fit, naming, prim_history, scene_axes, units
@@ -223,6 +223,9 @@ class ALLSET_OT_create(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     kind: EnumProperty(name="Kind", items=[(k, v[0], "") for k, v in KINDS.items()])
+    # creation node values of a menu's plain click (JSON {attribute: value}): Maya's option-box defaults where they
+    # differ from the command's own (Platonic Solid: Subdivisions 1)
+    overrides: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     @i18n.translated
@@ -232,9 +235,13 @@ class ALLSET_OT_create(bpy.types.Operator):
     def execute(self, context):
         from . import interactive_create
         # Create > Polygon Primitives > Interactive Creation: the creation tool draws it in a view
-        if interactive_create.wanted(context, self.kind) and interactive_create.start(context, self.kind):
+        over = None
+        if self.overrides:
+            import json
+            over = json.loads(self.overrides)
+        if interactive_create.wanted(context, self.kind) and interactive_create.start(context, self.kind, over):
             return {'FINISHED'}
-        ob = create(context, self.kind, _maya_naming(context))
+        ob = create(context, self.kind, _maya_naming(context), overrides=over)
         mark_rest(ob, self.kind)
         results.result(self, f"Created {ob.name}")
         return {'FINISHED'}

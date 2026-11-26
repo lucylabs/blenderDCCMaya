@@ -622,6 +622,7 @@ MAP.update({
     f"{HS}/Help/Help on Shader Library": _url(_MANUAL + "render/materials/index.html"),
 
     f"{SE}/File/Open Script...": "text.open",
+    f"{SE}/File/Source Script...": "allset.mel_source_file",
     f"{SE}/File/Save Script...": "text.save_as",
     f"{SE}/Edit/Undo": "ed.undo",
     f"{SE}/Edit/Redo": "ed.redo",

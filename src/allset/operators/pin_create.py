@@ -323,18 +323,35 @@ class ALLSET_OT_proximity_pin(bpy.types.Operator):
 def _windows():
     from .option_windows import F, Window
     axes = list(AXIS_ITEMS)
-    outputs = ("Existing Transform", "New Transform", "New Locator")
+    outputs = ("Existing Transform", "New Transform", "New Locator", "Matrix")
     out_key = {"Existing Transform": 'CURRENT', "New Transform": 'NULL', "New Locator": 'LOCATOR', "Matrix": 'MATRIX'}
 
+    def output(v):
+        if v["output"] == "Matrix":
+            # Maya leaves the pin's matrix unconnected: Blender pins through a transform's constraint only
+            raise RuntimeError("Output Matrix: Blender pins a transform; choose Existing Transform, New Transform or "
+                               "New Locator.")
+        return out_key[v["output"]]
+
     def run_uv(context, v):
-        return bpy.ops.allset.uv_pin('EXEC_DEFAULT', setup=v["setup"].upper(), output=out_key[v["output"]],
+        return bpy.ops.allset.uv_pin('EXEC_DEFAULT', setup=v["setup"].upper(), output=output(v),
                                      normal_axis=v["normal_axis"], tangent_axis=v["tangent_axis"])
 
     def run_prox(context, v):
+        tangent = v["tangent_axis"]
+        if tangent == "None":
+            if v["mode"] == "UV":
+                raise RuntimeError("Tangent axis None: the UV mode turns the pin by its tangent; choose an axis.")
+            # Edge mode turns the input by its normal axis only (pin_update._orientation_base): any other axis
+            tangent = next(a for a in axes if axes.index(a) % 3 != axes.index(v["normal_axis"]) % 3)
         return bpy.ops.allset.proximity_pin(
-            'EXEC_DEFAULT', setup=v["setup"].upper(), output=out_key[v["output"]], input=out_key[v["input"]],
+            'EXEC_DEFAULT', setup='TRANSFORMS', output=output(v), input=out_key[v["input"]],
             maintain_offset=v["maintain_offset"], mode=v["mode"].upper(), normal_axis=v["normal_axis"],
-            tangent_axis=v["tangent_axis"])
+            tangent_axis=tangent)
+
+    def prox_enabled(values, name):
+        return name != "tangent_axis" or values["mode"] == "UV"     # Maya greys it in Edge mode
+    relative = "Relative space mode: World only (the pin follows the geometry in world space)"
     return [
         # Maya's UV Pin Options: default values and labels
         Window("uv_pin", "UV Pin Options", "Add", ("allset.uv_pin", {}),
@@ -344,19 +361,17 @@ def _windows():
                 F("normal_axis", "Normal axis", "enum", "X", items=axes, heading="Coordinate System"),
                 F("tangent_axis", "Tangent axis", "enum", "Y", items=axes)],
                run_uv, paths=("Constrain/UV Pin",),
-               missing=("Output: Matrix", "UV set name (the active UV map)", "Normalize isoparms (NURBS)")),
-        # Maya's Proximity Pin Options
+               missing=("UV set name (the active UV map)", "Normalize isoparms (NURBS)", relative)),
+        # Maya's Proximity Pin Options (Maya order: Input, Output, Mode, UV set, axes, Maintain offset)
         Window("proximity_pin", "Proximity Pin Options", "Add", ("allset.proximity_pin", {}),
-               [F("setup", "Setup mode", "enum", "Transforms", items=("Components", "Transforms"),
-                  heading="Connections"),
+               [F("input", "Input", "enum", "New Locator", items=outputs, heading="Connections"),
                 F("output", "Output", "enum", "Existing Transform", items=outputs),
-                F("input", "Input", "enum", "New Locator", items=outputs + ("Matrix",)),
-                F("maintain_offset", "", "bool", True, text="Maintain offset"),
                 F("mode", "Mode", "enum", "Edge", items=("Edge", "UV"), heading="Coordinate System"),
                 F("normal_axis", "Normal axis", "enum", "X", items=axes),
-                F("tangent_axis", "Tangent axis", "enum", "Y", items=axes)],
-               run_prox, paths=("Constrain/Proximity Pin",),
-               missing=("Output: Matrix", "UV set name (the active UV map)")),
+                F("tangent_axis", "Tangent axis", "enum", "Y", items=axes + ["None"]),
+                F("maintain_offset", "", "bool", True, text="Maintain offset")],
+               run_prox, paths=("Constrain/Proximity Pin",), enabled=prox_enabled,
+               missing=("UV set name (the active UV map)", relative)),
     ]
 
 

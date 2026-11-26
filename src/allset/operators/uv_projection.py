@@ -10,7 +10,7 @@ import math
 
 import bmesh
 import bpy
-from bpy.props import EnumProperty, FloatProperty, IntProperty
+from bpy.props import EnumProperty, FloatProperty, IntProperty, StringProperty
 from mathutils import Vector
 
 from .. import undo_steps
@@ -153,6 +153,35 @@ def _mesh_poll(context):
 PLANE_ITEMS = [(n, n, f"{n} projection planes") for n in ("3", "4", "5", "6", "8", "12")]
 
 
+def new_uv_set(context, name):
+    """Maya's Create new UV set of the projection windows: every mesh the projection works on (the meshes in edit
+    mode, else the selected meshes) gets a new UV map called ``name`` (a free name: Blender's .001 suffix when
+    taken), which becomes the current one, so the projection writes into it. Returns the new maps' names."""
+    if not name:
+        return []
+    edit = context.mode == 'EDIT_MESH'
+    obs = [o for o in (context.objects_in_mode_unique_data if edit else context.selected_objects) if o.type == 'MESH']
+    if not obs:
+        return []
+    if edit:
+        bpy.ops.object.mode_set(mode='OBJECT')
+    made = []
+    try:
+        done = set()
+        for ob in obs:
+            if ob.data in done:
+                continue
+            done.add(ob.data)
+            layer = ob.data.uv_layers.new(name=name, do_init=False)
+            if layer is not None:
+                ob.data.uv_layers.active = layer
+                made.append(layer.name)
+    finally:
+        if edit:
+            bpy.ops.object.mode_set(mode='EDIT')
+    return made
+
+
 class ALLSET_OT_uv_automatic(bpy.types.Operator):
     """Project UVs from several planes at once (Maya UV > Automatic): the selected faces, or every face of the
     selected meshes in object mode"""
@@ -162,6 +191,11 @@ class ALLSET_OT_uv_automatic(bpy.types.Operator):
 
     planes: EnumProperty(name="Planes", items=PLANE_ITEMS, default="6")
     spacing: FloatProperty(name="Percentage Space", default=0.2, min=0.0, max=5.0)
+    optimize: EnumProperty(name="Optimize For", items=(('FEWER', "Fewer pieces", "Fewer, larger shells"),
+                                                       ('LESS', "Less distortion", "Every face on its best plane")),
+                           default='FEWER', options={'SKIP_SAVE'})
+    new_uv_set: StringProperty(name="New UV Set", options={'SKIP_SAVE'},
+                               description="Project into a new UV map of this name (Maya: Create new UV set)")
 
     poll = classmethod(lambda cls, context: _mesh_poll(context))
 
@@ -169,7 +203,9 @@ class ALLSET_OT_uv_automatic(bpy.types.Operator):
         n = 0
         from . import extrude
         unit = units.maya_unit(context.scene)
-        params = dict(AUTOPROJ.defaults, planes=int(self.planes), percentage_space=self.spacing)
+        params = dict(AUTOPROJ.defaults, planes=int(self.planes), percentage_space=self.spacing,
+                      optimize=1.0 if self.optimize == 'FEWER' else 0.0)
+        new_uv_set(context, self.new_uv_set)
         made = []
         object_mode = context.mode == 'OBJECT'
         with _ObjectFaces(context) as obs:
@@ -329,11 +365,13 @@ def _planar_normal(axis_code):
     return AXIS_NORMALS.get(axis)
 
 
-def planar_params(ob, faces, axis, unit):
-    """The new polyPlanarProj node's values for ``faces`` of ``ob`` projected along ``axis`` (PLANAR_AXES)."""
+def planar_params(ob, faces, axis, unit, keep_ratio=None):
+    """The new polyPlanarProj node's values for ``faces`` of ``ob`` projected along ``axis`` (PLANAR_AXES);
+    ``keep_ratio`` (Maya Keep image width/height ratio): an equal projection width and height (None: only for the
+    faces' own plane)."""
     from .menu_extras import faces_extent
     code = PLANAR_AXES.index(axis) if axis in PLANAR_AXES else 0
-    w, h = faces_extent(ob, faces, _planar_normal(code))
+    w, h = faces_extent(ob, faces, _planar_normal(code), keep_ratio)
     k = 1.0 / (unit or 1.0)
     return dict(PLANARPROJ.defaults, projection_width=w * k, projection_height=h * k, axis=code)
 
@@ -443,10 +481,14 @@ class _RoundProjection:
     bl_options = {'REGISTER', 'UNDO'}
     spherical = False
 
+    new_uv_set: StringProperty(name="New UV Set", options={'SKIP_SAVE'},
+                               description="Project into a new UV map of this name (Maya: Create new UV set)")
+
     poll = classmethod(lambda cls, context: _mesh_poll(context))
 
     def execute(self, context):
         done = 0
+        new_uv_set(context, self.new_uv_set)
         with _ObjectFaces(context) as obs:
             for ob in obs:
                 bm = bmesh.from_edit_mesh(ob.data)
@@ -579,10 +621,14 @@ class ALLSET_OT_uv_contour(bpy.types.Operator):
     bl_label = "Contour Stretch"
     bl_options = {'REGISTER', 'UNDO'}
 
+    new_uv_set: StringProperty(name="New UV Set", options={'SKIP_SAVE'},
+                               description="Project into a new UV map of this name (Maya: Create new UV set)")
+
     poll = classmethod(lambda cls, context: _mesh_poll(context))
 
     def execute(self, context):
         done = 0
+        new_uv_set(context, self.new_uv_set)
         with _ObjectFaces(context) as obs:
             for ob in obs:
                 bm = bmesh.from_edit_mesh(ob.data)

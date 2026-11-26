@@ -148,7 +148,10 @@ def test_smooth_proxy_operator_reports_without_proxy():
     bpy.context.view_layer.objects.active = ob
     assert bpy.ops.allset.smooth_proxy(action='TOGGLE') == {'CANCELLED'}
     assert bpy.ops.allset.smooth_proxy(action='CREATE') == {'FINISHED'}
-    assert gk.proxy_modifier(ob) is not None
+    from importlib import import_module
+    sp = import_module(kit.MODULE + ".operators.smooth_proxy")
+    assert sp.smooth_of(ob) is not None, "Maya's second, smoothed mesh"
+    assert gk.proxy_modifier(ob) is None
 
 
 def test_edit_cut_menu_item():

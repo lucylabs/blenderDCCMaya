@@ -355,18 +355,12 @@ class ALLSET_OT_time_keys(bpy.types.Operator):
 
 
 def sound_span(scene):
-    """(start, end) of the Time Slider sound: from the sound's offset to the whole frame its end falls in, like Maya.
-    Blender has no "displayed" sound: the active sound strip, else the first one."""
-    from .. import compat
-    if scene.sequence_editor is None:
-        return None
-    sounds = sorted((s for s in compat.strips(scene.sequence_editor) if s.type == 'SOUND'),
-                    key=lambda s: s.frame_final_start)
-    if not sounds:
-        return None
-    act = scene.sequence_editor.active_strip
-    s = act if act in sounds else sounds[0]
-    return int(s.frame_final_start), int(s.frame_final_end)
+    """(start, end) of the sound the Time Slider displays (Maya reads only that one; ``timeControl -sound``, Audio >
+    Import Audio): from the sound's offset to the frame its end falls on. None when no sound is displayed."""
+    from ..command_line import cmds_shim  # noqa: F401  (loads the shim first: cmds_uifix_ops imports from it)
+    from ..command_line import cmds_uifix_ops
+    span = cmds_uifix_ops.sound_range(scene)
+    return None if span is None else (int(span[0]), int(span[1]))
 
 
 class ALLSET_OT_time_set_range(bpy.types.Operator):
@@ -394,8 +388,8 @@ class ALLSET_OT_time_set_range(bpy.types.Operator):
         elif self.mode == "SOUND":
             span = sound_span(scene)
             if span is None:
-                self.report({'ERROR'}, "No sound to take the range from: import a sound first (Audio > Import "
-                                       "Audio...)")
+                self.report({'ERROR'}, "No sound is displayed in the Time Slider: import one (Audio > Import "
+                                       "Audio...) or pick it in the Time Slider menu's Audio list")
                 return {'CANCELLED'}
             a, b = span
         else:

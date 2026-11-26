@@ -394,7 +394,7 @@ def test_option_window_specs_have_maya_factory_values():
     uv = ws["uv_pin"].defaults()
     assert uv == {"setup": "Transforms", "output": "Existing Transform", "normal_axis": "X", "tangent_axis": "Y"}
     px = ws["proximity_pin"].defaults()
-    assert px == {"setup": "Transforms", "output": "Existing Transform", "input": "New Locator",
+    assert px == {"output": "Existing Transform", "input": "New Locator",
                   "maintain_offset": True, "mode": "Edge", "normal_axis": "X", "tangent_axis": "Y"}
 
 

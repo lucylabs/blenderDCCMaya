@@ -111,6 +111,11 @@ def test_set_range_to_sound_length():
     from importlib import import_module as im
     strips = im(kit.MODULE + ".compat").strips(scene.sequence_editor)
     strips.new_sound("beep", path, 1, 10)
+    scene.frame_preview_start, scene.frame_preview_end = 1, 120
+    assert _run("Playback/Set Range to/Sound Length") == {'CANCELLED'}     # not displayed in the Time Slider
+    assert (scene.frame_preview_start, scene.frame_preview_end) == (1, 120)
+    im(kit.MODULE + ".command_line.cmds_shim")
+    im(kit.MODULE + ".command_line.cmds_uifix_ops").display_sound(scene, "beep")
     _run("Playback/Set Range to/Sound Length")
     assert scene.use_preview_range
     assert (scene.frame_preview_start, scene.frame_preview_end) == (10, 58)   # offset .. offset + 48 frames

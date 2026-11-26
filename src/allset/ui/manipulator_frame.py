@@ -63,12 +63,21 @@ def _edit_points(context):
     return pts, active
 
 
+def _pivot_of(ob):
+    """Where an object's manipulator sits: its Blender origin, or Maya's world rotate pivot for an object with
+    separate pivots (``maya_pivots``: the origin is then the scale pivot)."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        return maya_pivots.world_rotate_pivot(ob)
+    return ob.matrix_world.translation.copy()
+
+
 def _object_points(context):
     from ..operators import group           # groups whose locator axes are hidden keep their handles
     obs = group.selected_objects(context)
     active = context.view_layer.objects.active
-    act = active.matrix_world.translation.copy() if active is not None and active in obs else None
-    return [ob.matrix_world.translation.copy() for ob in obs], act
+    act = _pivot_of(active) if active is not None and active in obs else None
+    return [_pivot_of(ob) for ob in obs], act
 
 
 def center_of(points, active, pivot_point, cursor):

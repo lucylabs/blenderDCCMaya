@@ -134,10 +134,19 @@ def _add(p, c):
     return (p[0] + c[0], p[1] + c[1], p[2] + c[2])
 
 
+def greville(spans, degree):
+    """The CV parameters (0..spans) of a straight degree-``degree`` NURBS line on Maya's clamped uniform knots: the
+    Greville abscissae, so the line is evenly parameterised like Maya's planes and squares."""
+    knots = [0.0] * (degree + 1) + [float(i) for i in range(1, spans)] + [float(spans)] * (degree + 1)
+    return [sum(knots[i + 1:i + degree + 1]) / degree for i in range(spans + degree)]
+
+
 def _line(p, q, spans, degree):
     pts = [_lerp(p, q, i / spans) for i in range(spans + 1)]
     if degree == 1:
         return pts
+    if degree != 3:      # degree 2 / 5 / 7 (Maya's plane, cube and square windows)
+        return [_lerp(p, q, g / spans) for g in greville(spans, degree)]
     d = tuple(b - a for a, b in zip(p, q))
     n = math.sqrt(sum(x * x for x in d)) or 1.0
     t = tuple(x / n for x in d)
@@ -157,7 +166,7 @@ def nurbs_square(a):
         pts = [(u, 0.0, v) for u, v in _line(p, q, sps, deg)]
         if rot is not None:
             pts = [_apply(rot, p3) for p3 in pts]
-        out.append(Patch(name, [[_add(p3, c) for p3 in pts]], 2 if deg == 1 else 4))
+        out.append(Patch(name, [[_add(p3, c) for p3 in pts]], int(deg) + 1))
     return out
 
 
@@ -190,7 +199,7 @@ def _finish(rows, a, cyclic_u, cyclic_v, name=""):
     flat = _orient(flat, a, pivot)
     w = len(rows[0])
     rows = [flat[i * w:(i + 1) * w] for i in range(len(rows))]
-    order = 2 if a.get("degree", 3) == 1 else 4
+    order = int(a.get("degree", 3)) + 1
     # built as rows = Maya U (profile / spans), each row along Maya V (around / sections); the Blender surface's u
     # (along a row) is Maya's U (surfaces_maya.py): transposed
     rows = [list(col) for col in zip(*rows)]

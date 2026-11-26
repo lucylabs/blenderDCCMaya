@@ -387,6 +387,8 @@ def _move_to_track(ob, tr, st, number):
     dest = tc.clip_tracks(ob)[number - 1]
     if dest == tr:
         return st
+    if any(o.frame_start < st.frame_end and st.frame_start < o.frame_end for o in dest.strips):
+        return st                   # Maya puts an overlapping clip on a track of its own: it stays on its new track
     props = {k: getattr(st, k) for k in ("action_frame_start", "action_frame_end", "scale", "repeat", "blend_type",
                                          "influence", "mute", "blend_in", "blend_out", "use_auto_blend",
                                          "extrapolation", "frame_start")}

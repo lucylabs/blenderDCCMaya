@@ -42,7 +42,7 @@ WINDOWS = {
     "Surfaces/Loft": ("loft", "Loft Options", "Loft", "loft", dict(
         uniform=True, auto_reverse=True, close=False, degree='3', section_spans=1)),
     "Surfaces/Revolve": ("revolve", "Revolve Options", "Revolve", "revolve", dict(
-        axis='Z', pivot='OBJECT', pivot_point=(0.0, 0.0, 0.0), start_sweep=0.0, end_sweep=360.0, degree='3',
+        axis='Z', axis_vector=(0.0, 0.0, 1.0), pivot='OBJECT', pivot_point=(0.0, 0.0, 0.0), start_sweep=0.0, end_sweep=360.0, degree='3',
         segments=8)),
     "Surfaces/Extrude": ("surface_extrude", "Extrude Options", "Extrude", "surface_extrude", dict(
         style='TUBE', length=1.0, direction='NORMAL', result_position='PROFILE', pivot='CLOSEST')),
@@ -162,7 +162,7 @@ def test_window_fields_follow_maya():
                                                              section_spans=3)
     kw = _call(d["revolve"], {"axis": "X", "pivot": "Preset", "pivot_point": (1.0, 2.0, 3.0), "end_sweep": 180.0,
                               "segments": 4, "degree": "Linear"})[2]
-    assert kw == dict(axis='X', pivot='PRESET', pivot_point=(1.0, 2.0, 3.0), start_sweep=0.0, end_sweep=180.0,
+    assert kw == dict(axis='X', axis_vector=(0.0, 0.0, 1.0), pivot='PRESET', pivot_point=(1.0, 2.0, 3.0), start_sweep=0.0, end_sweep=180.0,
                       degree='1', segments=4), kw
     kw = _call(d["surface_extrude"], {"style": "Distance", "direction": "Specify", "direction_vector": "Z axis",
                                       "length": 2.5})[2]

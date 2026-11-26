@@ -5,7 +5,7 @@ Section names and open/closed state follow Maya's Attribute Editor templates
 (``collapse`` flag of each Attribute Editor section; Maya sections
 without a flag start collapsed); rows are the Blender properties that play
 the part of the Maya attributes. Maya
-attributes with no Blender counterpart (shear, rotateAxis, tessellation, depth
+attributes with no Blender counterpart (tessellation, depth
 map shadows, Node Behavior, UUID, ...) are left out.
 
 Row forms:
@@ -51,9 +51,13 @@ _DRAWING_OVERRIDES = (
 TRANSFORM = [
     S("Transform Attributes", True,                                          # collapse=0
       ("draw", "transform_channels"),
-      ("prop", "ob", "rotation_mode", "Rotate Order")),
+      ("prop", "ob", "allset_ae_shear", "Shear"),
+      ("prop", "ob", "rotation_mode", "Rotate Order"),
+      ("prop", "ob", "allset_ae_rotate_axis", "Rotate Axis")),
     S("Pivots", False, subs=[
-        S("Local Space", False, ("prop", "ob", "delta_location", "Pivot Offset")),
+        S("Local Space", False, ("prop", "ob", "allset_ae_rotate_pivot", "Local Rotate Pivot"),
+          ("prop", "ob", "allset_ae_scale_pivot", "Local Scale Pivot"),
+          ("prop", "ob", "delta_location", "Pivot Offset")),
         S("World Space", True, ("draw", "world_pivot")),                    # collapse=0
     ]),
     S("Limit Information", False, subs=[

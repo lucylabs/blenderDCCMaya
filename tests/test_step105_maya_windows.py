@@ -108,8 +108,8 @@ def test_script_editor_runs_python_and_refuses_mel():
     _echo, res = se.run_text(py, py.as_string())
     assert not res.error and "42" in res.text, res
     mel = next(t for t in se.script_texts() if t.get(se.LANG_PROP) == "MEL")
-    _echo, res = se.run_text(mel, "polyCube;")
-    assert res.error and "MEL" in res.text
+    _echo, res = se.run_text(mel, "polyCube;")              # the MEL tab runs MEL (kit mel/ interpreter)
+    assert not res.error and res.text.startswith("// Result: pCube"), res
     py.clear()
     py.write("abc def")
     py.current_line_index, py.current_character = 0, 0

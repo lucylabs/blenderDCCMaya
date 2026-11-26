@@ -437,6 +437,13 @@ class ALLSET_OT_uv_planar(bpy.types.Operator):
     axis: EnumProperty(items=(('NORMAL', "Faces", "Plane of the faces' average normal"),
                               ('X', "X", "Along the X axis"), ('Y', "Y", "Along the Y axis"),
                               ('Z', "Z", "Along the Z axis")), name="Project Along", options={'SKIP_SAVE'})
+    # Maya Keep image width/height ratio (Planar off, Normal-Based on: AUTO = on only for the faces' own plane)
+    keep_ratio: EnumProperty(items=(('AUTO', "Auto", "Only when projecting on the faces' own plane"),
+                                    ('ON', "On", "Equal projection width and height"),
+                                    ('OFF', "Off", "The projection fills 0-1 in U and V")),
+                             name="Keep Image Ratio", options={'SKIP_SAVE'})
+    new_uv_set: StringProperty(name="New UV Set", options={'SKIP_SAVE'},
+                               description="Project into a new UV map of this name (Maya: Create new UV set)")
 
     @classmethod
     def poll(cls, context):
@@ -446,17 +453,19 @@ class ALLSET_OT_uv_planar(bpy.types.Operator):
     def execute(self, context):
         # the polyPlanarProj history node (operators/uv_projection.py PLANARPROJ): Channel Box INPUTS, editable
         from . import extrude, units
-        from .uv_projection import PLANARPROJ, _ObjectFaces, note_object_state, planar_params
+        from .uv_projection import PLANARPROJ, _ObjectFaces, new_uv_set, note_object_state, planar_params
         unit = units.maya_unit(context.scene)
         object_mode = context.mode == 'OBJECT'
         made = []
+        keep = {'AUTO': None, 'ON': True, 'OFF': False}[self.keep_ratio]
+        new_uv_set(context, self.new_uv_set)
         with _ObjectFaces(context) as obs:
             for ob in obs:
                 bm = bmesh.from_edit_mesh(ob.data)
                 faces = [f for f in bm.faces if f.select and not f.hide]
                 if not faces:
                     continue
-                params = planar_params(ob, faces, self.axis, unit)
+                params = planar_params(ob, faces, self.axis, unit, keep)
                 if extrude.record_new(context, ob, bm, PLANARPROJ, params, unit) is not None:
                     made.append(ob)
         if object_mode:

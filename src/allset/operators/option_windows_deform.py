@@ -117,6 +117,7 @@ WINDOWS = [
         missing=("Use local mode / Local divisions (B-spline over all points)",
                  "Group base and lattice (ffd1Base is a Hook modifier)",
                  "Freeze geometry", "Bind original geometry",
+                 "Minimum Size (a flat side gets 1/1000 of the largest)",
                  "Outside lattice / Falloff distance (all group points move)") + ADVANCED),
     # Delta Mush Options: Smoothing iterations 10, Smoothing Step = 0.5, Pin border vertices on
     Window("deform_delta_mush", "Delta Mush Options", "Create", _match('DELTA_MUSH'), [
@@ -171,7 +172,7 @@ WINDOWS = [
     Window("deform_flare", "Flare Options", "Create", _match('FLARE'), _bounds() + [
         F("end_flare", "End flare X:", "float", 1.0, lo=0.0, hi=10.0)], _create('FLARE'),
         paths=("Deform/Nonlinear/Flare",),
-        missing=("Start flare X / Z (Blender tapers from 1 at the low end)",
+        missing=("Start flare X / Start flare Z (Blender tapers from 1 at the low end)",
                  "End flare Z (Blender tapers X and Z together: End flare X)", "Curve", _BOUNDS_NOTE, ENVELOPE)
         + ADVANCED),
     Window("deform_sine", "Sine Options", "Create", _match('SINE'), [

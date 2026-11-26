@@ -255,6 +255,7 @@ PROXY_ACTIONS = (
     ('TOGGLE', "Toggle Proxy Display", "Maya Ctrl+`: cage <-> smooth"),
     ('BOTH', "Both Proxy and Subdiv Display", "Maya Shift+~: cage wire and smooth surface"),
     ('CREATE', "Subdiv Proxy", "Maya Ctrl+Shift+~: add the subdivision"),
+    ('UNMIRROR', "Remove Subdiv Proxy Mirror", "Maya Remove Subdiv Proxy Mirror"),
 )
 _BOTH_FLAG = "allset_proxy_wire"   # object custom prop: show_wire turned on by "both"
 PROXY_KEY = "allset_subdiv_proxy"  # object custom prop: persistent_uid of the Subsurf Subdiv Proxy made or took over
@@ -337,7 +338,22 @@ class ALLSET_OT_smooth_proxy(bpy.types.Operator):
         return list(context.selected_objects)
 
     def execute(self, context):
-        done = [proxy_action(ob, self.action) for ob in self._targets(context) if ob.type == 'MESH']
+        # Maya's Subdiv Proxy is a second, smoothed mesh (operators/smooth_proxy); a proxy made by an earlier kit
+        # version (a Subsurf modifier) still toggles the old way
+        from . import smooth_proxy as sp
+        targets = [ob for ob in self._targets(context) if ob.type == 'MESH']
+        if self.action in ('CREATE', 'UNMIRROR') and context.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        done = []
+        for ob in targets:
+            if self.action == 'CREATE':
+                done.append(sp.create(context, ob) is not None)
+            elif self.action == 'UNMIRROR':
+                done.append(sp.unmirror(context, ob) is not None)
+            elif sp.pair(ob) is not None:
+                done.append(sp.toggle(ob) if self.action == 'TOGGLE' else sp.show_both(ob))
+            else:
+                done.append(proxy_action(ob, self.action))
         if not any(done):
             self.report({'WARNING'}, "No subdiv proxy on the selection (Mesh > Smooth Proxy > Subdiv Proxy, Ctrl+Shift+~)")
             return {'CANCELLED'}

@@ -338,7 +338,8 @@ def test_volume_curve_and_curve_flow():
     assert _run("Effects/Flow/Create Curve Flow") == {'FINISHED'}
     assert cu.field.type == 'GUIDE' and set(bpy.data.objects) == before, "a Curve Guide field, no emitter"
     path = "Effects/Flow/Delete Selected Flow"
-    assert path not in menu_map.MAP and notices.greyed_notice(path) is not None
+    # the look-alike's DeleteSurfaceFlow with its option window (operators/option_windows_uifix_c.py)
+    assert menu_map.MAP[path] == ("allset.uifix_c_run", {"item": path}) and path not in notices.NOTICES
 
 
 def test_collide_with_effect_is_a_fluid_effector():

@@ -144,7 +144,7 @@ def test_container_publish_and_unpublish_node():
     ct = cmds.container(n="asset1", addNode=[a, c])
     cmds.containerPublish(ct, publishNode=("pub", ""))
     cmds.containerPublish(ct, bindNode=("pub", a))
-    assert cmds.containerPublish(ct, q=True, publishNode=True) == ["pub", ""]
+    assert cmds.containerPublish(ct, q=True, publishNode=True) == ["pub"]     # names only (Maya 2027.3, mayapy)
     assert cmds.containerPublish(ct, q=True, bindNode=True) == ["pub", "box"]
     cmds.select(a)
     cmds.UnpublishNode()

@@ -622,6 +622,10 @@ def _idle_writer(key, scene, count):
         # evaluates again only when an object's driven key reads its own transform
         from ..operators import driven_key
         return not driven_key.self_driven()
+    if key == "maya_pivots:_on_frame":
+        # separate pivots: re-syncs only the objects no Pivot constraint follows
+        from .. import maya_pivots
+        return not maya_pivots.follow_names()
     if key == "operators.constrain_interp:_on_update":
         from ..operators import constrain_interp
         return not constrain_interp._state["armed"]

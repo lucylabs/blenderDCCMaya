@@ -81,7 +81,7 @@ def test_every_asset_is_kit_made_and_cc0():
     assets = _assets()
     assert assets == ["app_template/Maya_Workflow_Kit/splash.png", "app_template/Maya_Workflow_Kit/splash_2x.png",
                       "app_template/Maya_Workflow_Kit/startup.blend", "i18n/template_en.json",
-                      "icons/blender_icons.zip", "welcome.png"], assets   # no theme
+                      "icons/blender_icons.zip", "mel/syntax.json", "welcome.png"], assets   # no theme
     for rel in assets:
         assert rel in listed, f"{rel} missing from ASSETS_LICENSE.txt"
     assert "CC0" in listed
@@ -103,7 +103,7 @@ def test_extension_zip_has_no_bl_info():
     finally:
         sys.path.pop(0)
     version = build.manifest_value("version")
-    ext = os.path.join(ROOT, "dist", f"maya-workflow-kit-{version}.zip")
+    ext = os.path.join(ROOT, "dist", f"lucymaya-{version}.zip")
     assert os.path.exists(ext), ext
     with zipfile.ZipFile(ext) as zf:
         text = zf.read("__init__.py").decode("utf-8")
@@ -113,5 +113,5 @@ def test_extension_zip_has_no_bl_info():
     ns = {}
     exec(tail, ns)
     # the legacy bl_info name follows the manifest (the DCC Workflows fork renamed it; the id stays allset)
-    assert ns["bl_info"]["name"] == build.manifest_value("name") == "DCC Workflows" and ns["bl_info"]["version"] == tuple(
+    assert ns["bl_info"]["name"] == build.manifest_value("name") == "LucyMaya" and ns["bl_info"]["version"] == tuple(
         int(p) for p in version.split("."))

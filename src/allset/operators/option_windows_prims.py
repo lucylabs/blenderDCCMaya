@@ -8,13 +8,33 @@ Each window fills the kit's Maya creation node (operators/prim_history.py, prim_
 ``create.create(context, kind, overrides)``: values are Maya values, lengths in Maya units (create() scales them).
 Fields Blender / the kit can't follow are listed as ``missing``."""
 
+import bpy
+
 from . import scene_axes
 from .option_windows import AXIS, UVS, F, Window
 from .option_windows_spec import _AXES     # scene axis -> the creation node's (Y-up) axis
 
 _NORM = ("Normalize", "Preserve aspect ratio")
 _TOL = "Use tolerance: Local / Global, Positional tolerance (None only: sections and spans are used)"
-_VIEW = "Axis: Active view"
+
+
+def active_view_axis(context=None):
+    """Axis: Active view: the viewing direction of the active (else the largest) 3D View, towards the viewer, in
+    the Y-up frame the creation node keeps (scene Z when no 3D View is open)."""
+    from mathutils import Vector
+    context = context or bpy.context
+    rv3d = getattr(context, "region_data", None)
+    if rv3d is None or not hasattr(rv3d, "view_rotation"):
+        best = None
+        for window in context.window_manager.windows:
+            for area in window.screen.areas:
+                if area.type == 'VIEW_3D' and (best is None or area.width * area.height > best.width * best.height):
+                    best = area
+        rv3d = best.spaces.active.region_3d if best is not None else None
+    if rv3d is None:
+        return _AXES["Z"]
+    n = rv3d.view_rotation @ Vector((0.0, 0.0, 1.0))
+    return scene_axes.to_yup(tuple(round(c, 6) for c in n))
 
 
 def _create(context, kind, over):
@@ -85,48 +105,42 @@ _SUPER_ATTRS = (["radius", "horizontalDivisions", "verticalDivisions", "mergeVer
 
 def _run_super(context, v):
     # the window's Shape field picks the shape (shape 1 / 2 / 3 -> SuperEllipse /
-    # SphericalHarmonics / UltraShape), whichever menu item opened it
-    over = {a: v[a] for a in _SUPER_ATTRS}
+    # SphericalHarmonics / UltraShape), whichever menu item opened it; values the window doesn't show keep the
+    # node's defaults (Channel Box / Attribute Editor)
+    over = {a: v[a] for a in _SUPER_ATTRS if a in v}
     over["createUVs"] = int(v["create_uvs"] != "None")
     return _create(context, _SUPER_KINDS[v["shape"]], over)
 
 
 _HARMONICS_LABELS = ("V Multiplier 1:", "V Exponent 1:", "V Multiplier 2:", "V Exponent 2:", "H Multiplier 1:",
                      "H Exponent 1:", "H Multiplier 2:", "H Exponent 2:")
-_ULTRA_LABELS = ("Horizontal Multiplier 1:", "Horizontal Exponent 1:", "Horizontal Exponent 2:", "Horizontal Mixer:",
-                 "Horizontal Multiplier 2:", "Horizontal Exponent 3:", "Horizontal Exponent 4:",
-                 "Horizontal Exponent 5:", "Vertical Multiplier 1:", "Vertical Exponent 1:", "Vertical Exponent 2:",
-                 "Vertical Mixer:", "Vertical Multiplier 2:", "Vertical Exponent 3:", "Vertical Exponent 4:",
-                 "Vertical Exponent 5:")
+# Maya's Ultra frame: the same eight labels in its Horizontal and its Vertical section
+_ULTRA_LABELS = ("Multiplier 1:", "Exponent 1:", "Exponent 2:", "Mixer:", "Multiplier 2:", "Exponent 3:",
+                 "Exponent 4:", "Exponent 5:") * 2
 
 
 def _super_fields(shape):
-    """Polygon Super Shape Options: General / Helix / Super Ellipse / Spherical Harmonics / Ultra
-    frames (default values like Maya; the menu item sets the Shape)."""
-    sh = [F(f"harmonics{i}", _HARMONICS_LABELS[i], "float", d, lo=-20.0 if i % 2 == 0 else 0.0,
-            hi=20.0 if i % 2 == 0 else 5.0)
-          for i, d in enumerate((0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0))]
-    ultra = [F(f"ultra{i}", _ULTRA_LABELS[i], "float", d,
-               lo=-30.0 if i % 4 == 0 else 0.0, hi=30.0 if i % 4 == 0 else (1.0 if i % 8 == 3 else 4.0))
-             for i, d in enumerate((0.0, 1.0, 1.0, 0.5, 0.0, 1.0, 1.0, 1.0) * 2)]
-    return [
+    """Polygon Super Shape Options as Maya shows them for ``shape``: the General frame (Shape, Radius, divisions,
+    Create UVs) and that shape's own frame (default values like Maya's)."""
+    general = [
         F("shape", "Shape:", "enum", shape, items=tuple(_SUPER_KINDS)),
         F("radius", "Radius:", "length", 1.0, lo=0.001, hi=100),
         F("horizontalDivisions", "Horizontal Divisions:", "int", 16, lo=1, hi=100),
         F("verticalDivisions", "Vertical Divisions:", "int", 16, lo=1, hi=100),
         F("create_uvs", "Create UVs:", "enum", "Sawtooth at pole", items=("None", "Pinched at pole", "Sawtooth at pole")),
-        F("mergeVertices", "Merge Vertices:", "bool", True),
-        F("horizontalRevolutions", "Horizontal Revolutions:", "float", 1.0, lo=0.0),
-        F("verticalRevolutions", "Vertical Revolutions:", "float", 1.0, lo=0.0),
-        F("verticalOffset", "Vertical Offset:", "float", 0.0, lo=0.0),
-        F("internalRadius", "Internal Radius:", "float", 0.0, lo=0.0),
-        F("xOffset", "X Offset:", "float", 0.0, lo=0.0), F("zOffset", "Z Offset:", "float", 0.0, lo=0.0),
-        F("ellipse0", "V Exponent:", "float", 1.0, lo=0.0, hi=5.0),
-        F("ellipse1", "H Exponent:", "float", 1.0, lo=0.0, hi=5.0),
-        F("ellipseMirror", "Mirror:", "bool", True),
-        *sh, *ultra,
-        F("ultraMirror", "Ultra Mirror:", "bool", False),
     ]
+    if shape == "Super Ellipse":
+        return general + [F("ellipse0", "V Exponent:", "float", 1.0, lo=0.0, hi=5.0),
+                          F("ellipse1", "H Exponent:", "float", 1.0, lo=0.0, hi=5.0),
+                          F("ellipseMirror", "Mirror:", "bool", True)]
+    if shape == "Spherical Harmonics":
+        return general + [F(f"harmonics{i}", _HARMONICS_LABELS[i], "float", d, lo=-20.0 if i % 2 == 0 else 0.0,
+                            hi=20.0 if i % 2 == 0 else 5.0)
+                          for i, d in enumerate((0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0))]
+    return general + [F(f"ultra{i}", _ULTRA_LABELS[i], "float", d,
+                        lo=-30.0 if i % 4 == 0 else 0.0, hi=30.0 if i % 4 == 0 else (1.0 if i % 8 == 3 else 4.0))
+                      for i, d in enumerate((0.0, 1.0, 1.0, 0.5, 0.0, 1.0, 1.0, 1.0) * 2)] + [
+        F("ultraMirror", "Mirror:", "bool", False)]
 
 
 def _super(key, shape):
@@ -137,7 +151,7 @@ def _super(key, shape):
 
 # --- NURBS primitives -------------------------------------------------------------------------------
 
-_AXIS_N = ("X", "Y", "Z", "Free")
+_AXIS_N = ("X", "Y", "Z", "Free", "Active view")
 LINEAR_CUBIC = ("Linear", "Cubic")
 
 
@@ -154,6 +168,8 @@ def _axis_fields(label="Axis:", definition="Axis definition:"):
 # Axis, Axis definition, Pivot point and Center are scene axes; the creation node keeps them in the Y-up frame
 
 def _axis_of(v):
+    if v["axis"] == "Active view":
+        return active_view_axis()
     return scene_axes.to_yup(v["axis_definition"]) if v["axis"] == "Free" else _AXES[v["axis"]]
 
 
@@ -162,7 +178,13 @@ def _pivot_of(v):
 
 
 def _degree(label):
-    return 1 if label.strip().startswith(("1", "Linear")) else 3
+    """A degree choice ("1 Linear", "2", "3 Cubic", "5", "7", "Linear", "Cubic") -> the degree."""
+    label = label.strip()
+    if label.startswith("Linear"):
+        return 1
+    if label.startswith("Cubic"):
+        return 3
+    return int(label.split()[0])
 
 
 def _nurbs(kind, build):
@@ -226,7 +248,8 @@ def _sweep_fields():
 
 
 def _degree_field(label="Surface degree:", items=LINEAR_CUBIC):
-    return F("degree", label, "enum", items[-1], items=items)
+    # the cubic choice ("Cubic", "3 Cubic", "3") is Maya's default
+    return F("degree", label, "enum", next(i for i in items if i.split()[0] in ("3", "Cubic")), items=items)
 
 
 def _sections(spans_default=None, spans_lo=1):
@@ -237,7 +260,7 @@ def _sections(spans_default=None, spans_lo=1):
 
 
 _CAPS = "Caps: None only, Extra transform on caps (no cap surfaces)"
-_DEG_MORE = "Surface degree: 2 / 5 / 7 (1 Linear and 3 Cubic only)"
+_DEGREES = ("1 Linear", "2", "3 Cubic", "5", "7")
 
 WINDOWS = [
     # Polygon Disc Options: Sides 3, Subdivision Mode Circle, Subdivisions 3, Radius 1 (no axis, no UV option)
@@ -247,11 +270,12 @@ WINDOWS = [
         F("subdivisions", "Subdivisions:", "int", 3, lo=0, hi=40),
         F("radius", "Radius:", "length", 1.0, lo=0.001, hi=100)],
         _poly('DISC', ("sides", "subdivisions", "radius"), axis=False, uvs=False, extra=_disc_extra)),
-    # Polygon Platonic Options: Icosahedron, Quads, 0 subdivisions, radius 1, spherical inflation 1
+    # Polygon Platonic Options: Icosahedron, Quads, 1 subdivision (GUI Maya 2027.3's window; the plain menu click
+    # uses it too: ui/menu_map_uifix_a), radius 1, spherical inflation 1
     Window("poly_platonic", "Polygon Platonic Options", "Create", ("allset.create", {"kind": 'PLATONIC'}), [
         F("primitive", "Primitive:", "enum", "Icosahedron", items=_PLATONIC),
         F("subdivision_mode", "Subdivision Mode:", "enum", "Quads", items=_PLATONIC_MODES),
-        F("subdivisions", "Subdivisions:", "int", 0, lo=0, hi=40),
+        F("subdivisions", "Subdivisions:", "int", 1, lo=0, hi=40),
         F("radius", "Radius:", "length", 1.0, lo=0.001, hi=100),
         F("sphericalInflation", "Spherical Inflation:", "float", 1.0, lo=0.0, hi=1.0)],
         _poly('PLATONIC', ("subdivisions", "radius", "sphericalInflation"), axis=False, uvs=False,
@@ -321,48 +345,48 @@ WINDOWS = [
     Window("nurbs_sphere", "NURBS Sphere Options", "Create", ("allset.create", {"kind": 'NURBS_SPHERE'}), [
         *_pivot_fields(), *_axis_fields(), *_sweep_fields(),
         F("radius", "Radius:", "length", 1.0, lo=0.0001, hi=1000), _degree_field(), *_sections(4, 2)],
-        _nurbs('NURBS_SPHERE', _sphere_build), missing=(_VIEW, _TOL)),
+        _nurbs('NURBS_SPHERE', _sphere_build), missing=(_TOL,)),
     Window("nurbs_cube", "NURBS Cube Options", "Create", ("allset.create", {"kind": 'NURBS_CUBE'}), [
         *_pivot_fields(), *_axis_fields(),
         F("width", "Width:", "length", 1.0, lo=0.0001, hi=1000), F("length", "Length:", "length", 1.0, lo=0.0, hi=1000),
-        F("height", "Height:", "length", 1.0, lo=0.0, hi=1000), _degree_field(items=("1 Linear", "3 Cubic")),
+        F("height", "Height:", "length", 1.0, lo=0.0, hi=1000), _degree_field(items=_DEGREES),
         F("patches_u", "U patches:", "int", 1, lo=1, hi=500), F("patches_v", "V patches:", "int", 1, lo=1, hi=500)],
-        _nurbs('NURBS_CUBE', _plane_build), missing=(_VIEW, _DEG_MORE)),
+        _nurbs('NURBS_CUBE', _plane_build)),
     Window("nurbs_cylinder", "NURBS Cylinder Options", "Create", ("allset.create", {"kind": 'NURBS_CYLINDER'}), [
         *_pivot_fields(), *_axis_fields(), *_sweep_fields(),
         F("radius", "Radius:", "length", 1.0, lo=0.0001, hi=1000), F("height", "Height:", "length", 2.0, lo=0.0, hi=1000),
         _degree_field(), *_sections(1, 1)],
-        _nurbs('NURBS_CYLINDER', _cyl_build), missing=(_VIEW, _CAPS, _TOL)),
+        _nurbs('NURBS_CYLINDER', _cyl_build), missing=(_CAPS, _TOL)),
     Window("nurbs_cone", "NURBS Cone Options", "Create", ("allset.create", {"kind": 'NURBS_CONE'}), [
         *_pivot_fields(), *_axis_fields(), *_sweep_fields(),
         F("radius", "Radius:", "length", 1.0, lo=0.0001, hi=1000), F("height", "Height:", "length", 2.0, lo=0.0, hi=1000),
         _degree_field(), *_sections(1, 1)],
-        _nurbs('NURBS_CONE', _cyl_build), missing=(_VIEW, "Caps: None only, Extra transform on caps (no cap surface)",
+        _nurbs('NURBS_CONE', _cyl_build), missing=("Caps: None only, Extra transform on caps (no cap surface)",
                                                    _TOL)),
     Window("nurbs_plane", "NURBS Plane Options", "Create", ("allset.create", {"kind": 'NURBS_PLANE'}), [
         *_pivot_fields(), *_axis_fields(),
         F("width", "Width:", "length", 1.0, lo=0.0001, hi=1000), F("length", "Length:", "length", 1.0, lo=0.0, hi=1000),
-        _degree_field(items=("1 Linear", "3 Cubic")),
+        _degree_field(items=_DEGREES),
         F("patches_u", "U patches:", "int", 1, lo=1, hi=500), F("patches_v", "V patches:", "int", 1, lo=1, hi=500)],
-        _nurbs('NURBS_PLANE', _plane_build), missing=(_VIEW, _DEG_MORE)),
+        _nurbs('NURBS_PLANE', _plane_build)),
     Window("nurbs_torus", "NURBS Torus Options", "Create", ("allset.create", {"kind": 'NURBS_TORUS'}), [
         *_pivot_fields(), *_axis_fields(), *_sweep_fields(),
         F("minor_sweep", "Minor sweep angle:", "float", 360.0, lo=-3600.0, hi=3600.0),
         F("radius", "Radius:", "length", 1.0, lo=0.0001, hi=1000),
         F("minor_radius", "Minor radius:", "length", 0.5, lo=0.0, hi=1000), _degree_field(), *_sections(4, 4)],
-        _nurbs('NURBS_TORUS', _torus_build), missing=(_VIEW, _TOL)),
+        _nurbs('NURBS_TORUS', _torus_build), missing=(_TOL,)),
     # Circle: the pivot point is the circle's centre (circle -c), the normal axis its normal (-nr)
     Window("nurbs_circle", "NURBS Circle Options", "Create", ("allset.create", {"kind": 'NURBS_CIRCLE'}), [
         *_pivot_fields(), *_axis_fields("Normal axis:", "Normal definition:"),
         F("sweep", "Sweep angle:", "float", 360.0, lo=-3600.0, hi=3600.0),
         F("radius", "Radius:", "length", 1.0, lo=0.0001, hi=1000), _degree_field("Degree:"), *_sections()],
-        _run_circle, missing=("Normal axis: Active view", _TOL)),
+        _run_circle, missing=(_TOL,)),
     # Square (defaults like Maya): centre, normal Y, sides 1 x 1, 1 span per side, degree 3
     Window("nurbs_square", "NURBS Square Options", "Create", ("allset.create", {"kind": 'NURBS_SQUARE'}), [
         F("center", "Center:", "vec3", (0.0, 0.0, 0.0), old=scene_axes.old_vector), *_axis_fields("Normal axis:", "Normal definition:"),
         F("side1", "Length of Side 1:", "length", 1.0, lo=0.1, hi=1000),
         F("side2", "Length of Side 2:", "length", 1.0, lo=0.1, hi=1000),
         F("spans_per_side", "Spans per side:", "int", 1, lo=1, hi=200),
-        _degree_field("Curve degree:", items=("1", "3"))],
-        _run_square, missing=("Normal axis: Active view", "Curve degree: 2 / 5 / 7 (1 and 3 only)")),
+        _degree_field("Curve degree:", items=("1", "2", "3", "5", "7"))],
+        _run_square),
 ]

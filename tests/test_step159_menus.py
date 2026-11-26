@@ -31,7 +31,7 @@ def test_menu_paths_mapped():
     assert m["Deform/Import Weights..."] == "allset.import_deformer_weights"
     assert m["Skin/Reset Default Weights"] == "allset.reset_skin_weights"
     path = "Skin/Interactive Bind Skin"
-    assert path not in m and notices.greyed_notice(path)[0] == "Bind Skin / Paint Skin Weights"
+    assert m[path] == ("allset.uifix_c_run", {"item": path})      # Interactive Bind Skin Options (uifix lane)
     assert m["Skin/Export Weight Maps..."] == "allset.export_weight_maps"
 
 

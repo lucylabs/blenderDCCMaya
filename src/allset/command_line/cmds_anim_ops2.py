@@ -213,7 +213,7 @@ def animLayer(*args, **kwargs):
     affected = f.get("affectedLayers", "afl", False)
     f.get("passthrough", "pth", True)
     f.get("preferred", "prf")
-    f.get("selected", "sel")
+    sel = f.get("selected", "sel")
     f.done()
     al = _al()
     scene = _scene()
@@ -251,6 +251,8 @@ def animLayer(*args, **kwargs):
             return bool(e.lock)
         if override is not None:
             return bool(e.override)
+        if sel is not None:
+            return bool(e.picked)
         if attribute is not None:
             out = []
             for ob in al.members(scene, e.name):
@@ -283,6 +285,13 @@ def animLayer(*args, **kwargs):
         e.solo = bool(solo)
     if lock is not None:
         e.lock = bool(lock)
+    if sel is not None and edit:
+        # Layer Editor selection (Merge Layers acts on it): the kit's picked flags, the last selected is the current
+        e.picked = bool(sel)
+        if sel:
+            i = next(i for i, x in enumerate(al.layers(scene)) if x.name == e.name)
+            if scene.allset_anim_layer_index != i:
+                scene.allset_anim_layer_index = i
     if aso or rso:
         for ob in _shim._selection():
             if aso:

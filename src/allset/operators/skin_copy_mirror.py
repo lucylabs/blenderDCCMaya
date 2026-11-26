@@ -21,11 +21,14 @@ from .skin_cluster import armature_modifier, influences, skinned_mesh
 # different skeletons (tried in order; one skeleton = every joint is itself).
 SURFACE_ASSOCIATION = (("CLOSEST_POINT", "Closest point on surface", "Interpolated from the nearest face"),
                        ("RAY_CAST", "Ray cast", "Along the vertex normal onto the source"),
-                       ("CLOSEST_COMPONENT", "Closest component", "The nearest source vertex"))
+                       ("CLOSEST_COMPONENT", "Closest component", "The nearest source vertex"),
+                       ("UV_SPACE", "UV space", "The source point at the same UV (the active UV maps)"))
 VERT_MAPPING = {"CLOSEST_POINT": 'POLYINTERP_NEAREST', "RAY_CAST": 'POLYINTERP_VNORPROJ', "CLOSEST_COMPONENT": 'NEAREST'}
 INFLUENCE_ASSOCIATION = (("CLOSEST_JOINT", "Closest joint", "The destination joint nearest the source joint"),
                          ("CLOSEST_BONE", "Closest bone", "The destination bone nearest the source joint's bone"),
                          ("ONE_TO_ONE", "One to one", "The joint at the same place in the hierarchy"),
+                         ("LABEL", "Label", "The joint with the same joint label (Skeleton > Joint Labelling: side, "
+                          "type)"),
                          ("NAME", "Name", "The joint with the same name"),
                          ("NONE", "None", "No further association"))
 
@@ -65,11 +68,71 @@ def associate(src_arm, dst_arm, name, modes=("CLOSEST_JOINT",)):
             i = order.index(name)
             if i < len(other):
                 return other[i]
+        if mode == "LABEL":
+            hit = _label_match(bone, dst_arm)
+            if hit is not None:
+                return hit
         if mode == "CLOSEST_JOINT" and len(dst):
             return min(dst, key=lambda b: (dst_arm.matrix_world @ b.head_local - head).length).name
         if mode == "CLOSEST_BONE" and len(dst):
             return _closest_bone(src_arm, bone, dst_arm)
     return None
+
+
+def _label_match(bone, dst_arm):
+    """Label association: the destination joint with the same label (side, type; Other: the same other type), or
+    None (the source joint has no type label, or no joint matches). Several: the first in the hierarchy."""
+    from . import joint_labels as labels
+    side, typ, other, _d = labels.get_label(bone)
+    if typ == labels.T_NONE:
+        return None
+    for name in _hierarchy_order(dst_arm):
+        b = dst_arm.data.bones[name]
+        s, ty, o, _d = labels.get_label(b)
+        if (s, ty) == (side, typ) and (typ != labels.T_OTHER or o == other):
+            return name
+    return None
+
+
+def uv_space_weights(src, dst, names):
+    """Surface Association UV space: each destination vertex takes the source weights at its UV (its first corner's
+    UV on the active UV map), mixed from the source UV triangle nearest that UV. Writes the groups ``names`` on
+    ``dst`` (their weights there are replaced). False when a mesh has no UVs."""
+    from mathutils import geometry
+    from mathutils.bvhtree import BVHTree
+    sme, dme = src.data, dst.data
+    if sme.uv_layers.active is None or dme.uv_layers.active is None:
+        return False
+    suv, duv = sme.uv_layers.active.data, dme.uv_layers.active.data
+    sme.calc_loop_triangles()
+    tris = [tuple(t.loops) for t in sme.loop_triangles]
+    pts = [Vector((d.uv[0], d.uv[1], 0.0)) for d in suv]
+    tree = BVHTree.FromPolygons(pts, tris, all_triangles=True)
+    loop_vert = [lp.vertex_index for lp in sme.loops]
+    sgroups = {vg.index: vg.name for vg in src.vertex_groups if vg.name in names}
+    sw = [{sgroups[g.group]: g.weight for g in v.groups if g.group in sgroups} for v in sme.vertices]
+    first = {}
+    for lp in dme.loops:
+        first.setdefault(lp.vertex_index, lp.index)
+    every = [v.index for v in dme.vertices]
+    for name in names:
+        vg = dst.vertex_groups.get(name) or dst.vertex_groups.new(name=name)
+        vg.remove(every)
+    for vi, li in first.items():
+        p = Vector((duv[li].uv[0], duv[li].uv[1], 0.0))
+        hit, _n, ti, _d = tree.find_nearest(p)
+        if hit is None:
+            continue
+        a, b, c = tris[ti]
+        bary = geometry.barycentric_transform(hit, pts[a], pts[b], pts[c], (1, 0, 0), (0, 1, 0), (0, 0, 1))
+        mix = {}
+        for w, lp in zip(bary, (a, b, c)):
+            for name, x in sw[loop_vert[lp]].items():
+                mix[name] = mix.get(name, 0.0) + w * x
+        for name, x in mix.items():
+            if x > 1e-9:
+                dst.vertex_groups[name].add([vi], x, 'REPLACE')
+    return True
 
 
 def _bones_of(arm):
@@ -160,10 +223,15 @@ class ALLSET_OT_copy_skin_weights(bpy.types.Operator):
             mod.object = src_arm
         dst_arm = armature_modifier(dst).object
         src_names = [vg.name for vg in influences(srcs[0])]
-        bpy.ops.object.data_transfer(use_reverse_transfer=True, data_type='VGROUP_WEIGHTS', use_create=True,
-                                     vert_mapping=VERT_MAPPING[self.surface],
-                                     # reverse transfer swaps the two layer enums
-                                     layers_select_src='NAME', layers_select_dst='ALL')
+        if self.surface == "UV_SPACE":
+            if not uv_space_weights(srcs[0], dst, src_names):
+                self.report({'WARNING'}, "UV space: both meshes need UVs")
+                return {'CANCELLED'}
+        else:
+            bpy.ops.object.data_transfer(use_reverse_transfer=True, data_type='VGROUP_WEIGHTS', use_create=True,
+                                         vert_mapping=VERT_MAPPING[self.surface],
+                                         # reverse transfer swaps the two layer enums
+                                         layers_select_src='NAME', layers_select_dst='ALL')
         if dst_arm != src_arm:
             modes = [m for m in (self.influence1, self.influence2, self.influence3) if m != "NONE"]
             # the transfer wrote the weights under the source joints' names: move them to the associated joints
@@ -198,8 +266,10 @@ def _reflect(v, axis):
 
 # Maya Mirror Skin Weights Options: Influence Association 1 = Closest joint / One to one /
 # Label (default Closest joint), 2 = None / the same (default None). One to one pairs a joint with itself inside one
-# skeleton, so the kit offers Closest joint and Label.
+# skeleton (the mirrored weights stay on the same joint).
 MIRROR_INFLUENCE = (("CLOSEST_JOINT", "Closest joint", "The joint nearest the mirrored place of the joint"),
+                    ("ONE_TO_ONE", "One to one", "The joint itself (one skeleton: the weights stay on the same "
+                     "joint)"),
                     ("LABEL", "Label", "The joint with the same type label on the other side (Skeleton > Joint "
                      "Labelling): Left <-> Right"))
 MIRROR_INFLUENCE_2 = (("NONE", "None", "No further association"),) + MIRROR_INFLUENCE
@@ -244,6 +314,8 @@ def mirror_group_names(arm, axis, tol=1e-3, modes=("CLOSEST_JOINT",), unmatched=
                 partner = closest
             elif mode == "LABEL":
                 partner = _mirror_label_partner(arm, b, rh, labels)
+            elif mode == "ONE_TO_ONE":
+                partner = b.name
             if partner is not None:
                 break
         if partner is None:

@@ -10,7 +10,7 @@ Blender: one window split into history = Info editor (Blender's report log: ever
 kit's command echo and results as reports) over input = Text Editor showing the text "Python" or "MEL". The window is
 marked (window pointer); in it the Info header draws the Maya menu bar + icon row and the Text header the tabs. The
 Python tab runs through the command line runner (``command_line/runner.py``: ``cmds`` subset, ``bpy``, C, D; the
-value of a last expression is the result); the MEL tab gives Maya's warning (no MEL).
+value of a last expression is the result); the MEL tab runs the kit's MEL interpreter (``mel/``, ``runner.run_mel``).
 
 History menu: Maya's scriptEditorInfo options are add-on preferences (``se_*``) drawn as check / radio
 items; ``runner.history_lines`` applies them to what a run writes into the history, ``runner.echo_command`` writes
@@ -99,8 +99,7 @@ def run_text(text, code):
     """(echo lines, result Result) of running ``code`` from a script tab."""
     from ..command_line import runner
     if text.get(LANG_PROP) == "MEL":
-        return code, runner.Result("// Error: MEL is not supported in Blender: use the Python tab (cmds = a maya.cmds "
-                                   "subset, bpy, C, D).", True)
+        return code, runner.run_mel(code)
     return code, runner.run(code)
 
 

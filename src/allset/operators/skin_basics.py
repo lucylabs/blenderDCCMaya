@@ -320,8 +320,21 @@ class ALLSET_OT_go_to_bind_pose(bpy.types.Operator):
 SMOOTH_AMOUNT = 0.3
 
 
-def smooth_weights(mesh, ids=None, amount=SMOOTH_AMOUNT):
-    """Smooth the skin weights of vertices ``ids`` (None = all) of skinned ``mesh``; returns how many changed."""
+def smooth_weights(mesh, ids=None, amount=SMOOTH_AMOUNT, iterations=1, limit=0, existing_only=False, isolate=False):
+    """Smooth the skin weights of vertices ``ids`` (None = all) of skinned ``mesh``; returns how many changed.
+    Maya's Smooth Skin Weights Options: ``amount`` = Intensity, ``iterations`` passes, ``limit`` = Influences Limit
+    (0 = none: the largest ``limit`` influences stay, renormalised), ``existing_only`` = Weight Bleeding "Only adjust
+    existing vertex influences", ``isolate`` = Isolation "Limit to component selection" (only selected neighbours
+    count)."""
+    n = 0
+    for _i in range(max(1, int(iterations))):
+        n = _smooth_pass(mesh, ids, amount, limit, existing_only, isolate)
+        if not n:
+            break
+    return n
+
+
+def _smooth_pass(mesh, ids, amount, limit, existing_only, isolate):
     groups = _influence_groups(mesh)
     if not groups:
         return 0
@@ -334,6 +347,10 @@ def smooth_weights(mesh, ids=None, amount=SMOOTH_AMOUNT):
     ev = np.empty(len(me.edges) * 2, dtype=np.int64)
     me.edges.foreach_get("vertices", ev)
     ev = ev.reshape(-1, 2)
+    if isolate and ids is not None:
+        sel = np.zeros(len(me.vertices), dtype=bool)
+        sel[np.asarray(list(ids), dtype=np.int64)] = True
+        ev = ev[sel[ev[:, 0]] & sel[ev[:, 1]]]
     length = np.linalg.norm(pts[ev[:, 0]] - pts[ev[:, 1]], axis=1)
     inv = np.where(length > 1e-12, 1.0 / np.maximum(length, 1e-12), 0.0)
     acc = np.zeros_like(w)
@@ -350,6 +367,13 @@ def smooth_weights(mesh, ids=None, amount=SMOOTH_AMOUNT):
     new = w.copy()
     avg = acc[rows] / tot[rows][:, None]
     new[rows] = w[rows] + amount * (avg - w[rows])
+    if existing_only:
+        new[rows] = np.where(w[rows] > 0.0, new[rows], 0.0)          # no weight bleeds onto a new influence
+    if limit and limit > 0 and new.shape[1] > limit:
+        sub = new[rows]
+        cut = np.argsort(-sub, axis=1)[:, int(limit):]
+        np.put_along_axis(sub, cut, 0.0, axis=1)
+        new[rows] = sub
     new[np.ix_(rows, locked)] = w[np.ix_(rows, locked)]
     free = ~locked
     keep = new[np.ix_(rows, locked)].sum(axis=1)
@@ -368,6 +392,12 @@ class ALLSET_OT_smooth_skin_weights(bpy.types.Operator):
     bl_label = "Smooth Skin Weights"
     bl_options = {'REGISTER', 'UNDO'}
 
+    intensity: FloatProperty(name="Intensity", default=SMOOTH_AMOUNT, min=0.0, max=1.0)
+    iterations: IntProperty(name="Iterations", default=1, min=1, soft_max=100)
+    limit: IntProperty(name="Influences Limit", default=0, min=0, soft_max=30, description="0 = no limit")
+    existing_only: BoolProperty(name="Only adjust existing vertex influences", default=False)
+    isolate: BoolProperty(name="Limit to component selection", default=False)
+
     @classmethod
     def poll(cls, context):
         return bool(_skinned_meshes(context))
@@ -378,7 +408,8 @@ class ALLSET_OT_smooth_skin_weights(bpy.types.Operator):
         edit = context.mode == 'EDIT_MESH'
         if edit:
             bpy.ops.object.mode_set(mode='OBJECT')               # vertex groups can't be written in edit mode
-        n = sum(smooth_weights(m, rows[m.name].tolist()) for m in meshes)
+        n = sum(smooth_weights(m, rows[m.name].tolist(), self.intensity, self.iterations, self.limit,
+                               self.existing_only, self.isolate) for m in meshes)
         if edit:
             bpy.ops.object.mode_set(mode='EDIT')
         if not n:

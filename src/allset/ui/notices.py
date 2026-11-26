@@ -62,17 +62,41 @@ NOTICES = {
         "Timeline area", "Blender's Time Slider is the Timeline area: drag its edge to hide it, or maximize the view "
         "(Ctrl+Space) for more room."),
     "Windows/UI Elements/Range Slider": (
-        "Timeline header", "The Range Slider is part of the Timeline header in Blender: it hides with the Timeline."),
+        "Timeline header", "The Range Slider is the Timeline header in Blender: this item shows or hides that "
+        "header."),
     "Windows/UI Elements/Cut Slider": (
         "Video Sequencer", "Blender has no camera sequencer shots: cut camera strips in the Video Sequencer or bind "
         "cameras to timeline markers."),
     "Windows/UI Elements/Hide All UI Elements": (
         "Full-screen area (Ctrl+Alt+Space)", "Blender shows the view alone, without its panels and headers; "
         "Ctrl+Alt+Space brings the layout back."),
-    **{f"Windows/UI Elements/{item}": (
-        "Ctrl+Alt+Space", "Blender keeps no list of hidden UI elements: Ctrl+Alt+Space in the full-screen view "
-        "brings the layout back, the items above show or hide one part.")
-       for item in ("Show All UI Elements", "Restore UI Elements")},
+    "Windows/UI Elements/Show All UI Elements": (
+        "Ctrl+Alt+Space", "Leaves Hide All UI Elements and shows the Status Line, Shelf, Range Slider, Command "
+        "Line, Help Line and Tool Box; the Time Slider is the Timeline area, which Blender can't hide."),
+    "Windows/UI Elements/Restore UI Elements": (
+        "Ctrl+Alt+Space", "Brings back the layout Hide All UI Elements hid (Blender's full-screen view without "
+        "panels, Ctrl+Alt+Space)."),
+    # uifix lane: window items on the Blender part with the same job (ui/menu_map_uifix_d.py)
+    **{f"Display/{verb}/{kind} Manipulators": (
+        f"{kind} gizmos", f"Blender draws the {kind.lower()} manipulators as gizmos on the active "
+        f"{kind.lower()}: this item turns them on or off in every 3D View.")
+       for verb in ("Show", "Hide") for kind in ("Camera", "Light")},
+    "Windows/General Editors/Viewport": (
+        "New window", "Blender opens a floating window with a copy of the main 3D View."),
+    "Windows/Relationship Editors/Dynamic Relationships": (
+        "Physics properties", "Blender links objects to fields and colliders in each object's Physics properties: "
+        "Field Weights (by effector collection) and Collision."),
+    "Windows/Relationship Editors/Deformer Sets": (
+        "Vertex Groups", "Blender's deformer sets are vertex groups (Object Data properties): a modifier's vertex "
+        "group sets which points it deforms; Assign / Remove / Select edit the membership."),
+    "Windows/Rendering Editors/Rendering Flags": (
+        "Object > Visibility", "Blender keeps the render flags per object (Object properties > Visibility): "
+        "renderable, shadows, reflections and the other ray visibilities."),
+    "nHair/Scale Hair Tool": (
+        "Grow/Shrink brush", "Blender scales hair length with the hair Sculpt mode's Grow/Shrink brush."),
+    "Surfaces/Sculpt Geometry Tool": (
+        "Sculpt mode (Draw)", "Blender sculpts meshes in Sculpt mode; NURBS surfaces are edited by their CVs in Edit "
+        "Mode."),
     # Windows > Settings/Preferences
     "Windows/Settings/Preferences/ML Toolkit": (
         "Shape keys", "Blender has no machine-learning deformer training (Maya's ML Deformer): bake corrective "
@@ -91,8 +115,6 @@ NOTICES = {
     "Windows/Animation Editors/Time Editor": (
         "NLA Editor", "Blender has no Time Editor: clips are actions laid out as NLA strips."),
     # Sets: kit sets are collections outside the scene; Blender has no exclusive sets
-    "Create/Sets/Partition": (
-        "Set", "Blender has no partitions (sets whose members can't be in another set of the partition): use Create > Sets > Set."),
     # Dependency graph editors (Node Editor -> none, Hypergraph: Connections -> Drivers)
     "Windows/Node Editor": (
         "Shader Editor", "Blender has no node graph of attribute connections: attribute links are drivers "
@@ -187,7 +209,7 @@ NOTICES = {
         "where the main view looks; IPR again closes it (Render Region: Ctrl+B)."),
     # FX
     **{path: ("Emit from Object", "Blender particles come from a mesh: select a mesh and use Emit from Object (a "
-              "particle system on it).") for path in ("nParticles/Create Emitter", "nParticles/Create Emitter#2")},
+              "particle system on it).") for path in ("nParticles/Create Emitter#2",)},
     # creating items run Blender's own operators at real size
     "nParticles/Emit from Object": ("Particle system", METRE_SCENES),
     "nParticles/Emit from Object#2": ("Particle system", METRE_SCENES),
@@ -471,8 +493,6 @@ NOTICES.update({
         "set its type there."),
     "Effects/Flow/Create Curve Flow": (
         "Curve Guide field", "Blender makes the curve a Curve Guide force field: add a particle emitter at its start."),
-    "Effects/Flow/Delete Selected Flow": (
-        "Force field off", "Blender: set the curve's force field Type to None (Physics > Force Field)."),
     "Effects/Collide with Effect": (
         "Fluid effector", "Blender's fire and smoke are Mantaflow fluids: the selected meshes become Fluid "
         "effectors."),
@@ -622,8 +642,6 @@ CATEGORIES = {
                             "strip's Scale / Repeat or a Time Offset modifier."),
     "Deform": ("Modifiers", "Blender deformers are modifiers (Properties > Modifiers) with vertex-group weights: no "
                "deformer sets or tweak nodes."),
-    "Visualize": ("Motion Paths", "Blender shows motion with Motion Paths (Object properties); there is no animated "
-                  "sweep surface (the kit has Animation Snapshot, ghosting and Create Turntable)."),
     "Playback": ("Timeline Playback popover", "Blender's playback options are in the Timeline's Playback popover; "
                  "there is no cached-playback toggle."),
     # rendering
@@ -643,8 +661,6 @@ CATEGORIES = {
                                    "targets: use a textured Draw brush, or sculpt on a shape key."),
     "Mesh": ("Object > Link/Transfer Data", "Blender has no attribute clipboard or vertex-order transfer: Object > "
              "Link/Transfer Data copies data between objects."),
-    "Mesh/Smooth Proxy": ("Subdivision Surface modifier", "Blender's smooth proxy is the Subdivision Surface "
-                          "modifier: there is no mirror proxy."),
     "Edit Mesh": ("Edit mode", "Blender: invisible faces = delete or hide faces, reorder vertices = Mesh > Sort "
                   "Elements, project a curve = Knife Project."),
     "Curves": ("Curve edit mode", "Blender curves don't have this command: use curve edit tools or Geometry Nodes "
@@ -659,8 +675,6 @@ CATEGORIES = {
                                  "Mesh to Volume modifier."),
     "Create/Measure Tools": ("Measure tool", "Blender's Measure tool measures distances and angles; parameter and "
                              "arc length tools aren't built in."),
-    "Create/Asset": ("Asset Browser", "Blender assets are data-blocks marked as assets (Asset Browser), not "
-                     "containers."),
     "Create/Scene Assembly": ("Collection instance", "Blender's scene assemblies are collection instances (Add > "
                               "Collection Instance)."),
     "Select": ("Select menu", "Blender has no selection by this type or constraint: Select All by Type, Select "
@@ -1045,9 +1059,6 @@ NOTICES.update({
 
 # Greyed items of the Hypershade / Script Editor menu bars
 CATEGORIES.update({
-    "Hypershade/File": (
-        "File > Append", "Blender shares shading networks by appending or linking materials from another .blend "
-        "(File > Append), not by exporting a network file."),
     "Hypershade/Edit": (
         "Shader Editor", "Blender has no such Hypershade command: PSD networks, texture conversion and swatch "
         "rendering aren't there; edit the network in the Shader Editor."),

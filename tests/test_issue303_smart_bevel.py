@@ -220,7 +220,7 @@ def test_menu_places():
     assert menu_map.MAP["Edit Mesh/Smart Bevel"] == ("v3d", "allset.smart_bevel", {})
     w = ow.find_path("Edit Mesh/Smart Bevel")
     assert w is not None and w.key == "smart_bevel" and w.title == "Smart Bevel Options"
-    assert w.defaults()["width"] == 0.2 and w.defaults()["filter"] == "Selected Edges"
+    assert w.defaults()["width"] == 0.2 and w.defaults()["selected_edges"] is True
     assert ("Smart Bevel", "Edit Mesh/Smart Bevel", 'MOD_BEVEL') in toolkit.COMPONENTS
     assert any(it[0] == "Smart Bevel" for it in mm.SHIFT_EDGE.items if it != mm.DIVIDER)
     assert any(it[0] == "Smart Bevel" for it in mm.SHIFT_FACE.items if it != mm.DIVIDER)
@@ -237,13 +237,14 @@ def test_option_window_runs_from_object_mode_on_the_whole_mesh():
     assert bpy.context.mode == 'OBJECT' and len(ob.data.vertices) == 48, len(ob.data.vertices)
     rec = in_view.cb_record(bpy.context, ob)
     assert rec is not None and rec.name == "polySmartBevel1" and rec.params["segments"] == 2
-    # the window's filter radio reaches the operator as its keyword
+    # the window's filter check boxes reach the operator (Edges By Angle alone = its Filter keyword)
     _fresh()
     ob = _cube()
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
     res = ow.run(ow._BY_KEY["smart_bevel"], bpy.context,
-                 dict(ow._BY_KEY["smart_bevel"].defaults(), width=0.1, filter="Edges by Angle", filter_angle=100.0))
+                 dict(ow._BY_KEY["smart_bevel"].defaults(), width=0.1, selected_edges=False, angle_edges=True,
+                      filter_angle=100.0))
     assert isinstance(res, str) or len(ob.data.vertices) == 8, (res, len(ob.data.vertices))
 
 

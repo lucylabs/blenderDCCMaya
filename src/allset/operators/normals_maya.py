@@ -18,7 +18,7 @@ Which corners: Object Mode = every corner of the selected meshes; Edit Mode = th
 
 import bmesh
 import bpy
-from bpy.props import BoolProperty, FloatProperty
+from bpy.props import BoolProperty, FloatProperty, FloatVectorProperty
 from mathutils import Vector
 
 from .. import results, undo_steps
@@ -42,11 +42,18 @@ def set_vertex_normal(normals, locked, corners, xyz):
         locked[c] = True
 
 
-def average(normals, locked, groups):
+def average(normals, locked, groups, replace=None):
     """Maya Average (polyAverageNormal, prenormalize): every corner of a group of vertices (a selected vertex and the
-    selected vertices within the distance) gets the normalised sum of the group's unit corner normals, locked."""
+    selected vertices within the distance) gets the normalised sum of the group's unit corner normals, locked.
+    A sum of zero length (opposite normals): ``replace`` (Maya Replace zero normals by, the default (1, 0, 0)) or,
+    with None (Allow zero normals), the group keeps its normals (Blender stores no zero-length normal)."""
     for corners in groups:
-        n = unit(sum((Vector(unit(normals[c])) for c in corners), Vector()))
+        total = sum((Vector(unit(normals[c])) for c in corners), Vector())
+        if total.length < 1e-9:
+            if replace is None:
+                continue
+            total = Vector(replace)
+        n = unit(total)
         for c in corners:
             normals[c] = n
             locked[c] = True
@@ -287,6 +294,10 @@ class ALLSET_OT_average_normals(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     distance: FloatProperty(name="Distance", default=AVERAGE_DISTANCE, min=0.0, options={'SKIP_SAVE'})
+    # Maya Zero length handling: Replace zero normals by (default, this vector) / Allow zero normals
+    allow_zero: BoolProperty(name="Allow zero normals", default=False, options={'SKIP_SAVE'})
+    replace: FloatVectorProperty(name="Replace zero normals by", size=3, default=(1.0, 0.0, 0.0),
+                                 options={'SKIP_SAVE'})
 
     def execute(self, context):
         sel = _Selection(context)
@@ -299,7 +310,7 @@ class ALLSET_OT_average_normals(bpy.types.Operator):
                 normals, locked = current(me)
                 positions = [tuple(v.co) for v in me.vertices]
                 groups = distance_groups(positions, verts, corners_of_verts(me), self.distance)
-                average(normals, locked, groups)
+                average(normals, locked, groups, None if self.allow_zero else tuple(self.replace))
                 write(me, normals, locked)
                 done += 1
         finally:

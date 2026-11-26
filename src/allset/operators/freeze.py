@@ -65,7 +65,11 @@ def plain_empty(ob):
 def frame_inverse(ob):
     """Parent inverse that makes children's values relative to ``ob``'s Maya frame: its pivot offset
     (``delta_location``) taken out, so a frozen group's children read like Maya's (a pivot moved away from the
-    frame doesn't move them). Identity when ``ob`` keeps a rotation or scale (the offset is only exact without)."""
+    frame doesn't move them). Identity when ``ob`` keeps a rotation or scale (the offset is only exact without).
+    An object with separate pivots (``maya_pivots``): its G, exact in every case."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob):
+        return maya_pivots._g(ob)
     m = ob.matrix_basis.to_3x3()
     if any(abs(m[i][j] - (1.0 if i == j else 0.0)) > EPS for i in range(3) for j in range(3)):
         return Matrix.Identity(4)
@@ -193,6 +197,24 @@ def freeze(objects, translate=True, rotate=True, scale=True, refuse=(), preserve
             ob.matrix_parent_inverse = reframe
         bake = ob.type in BAKE_TYPES and ob.data is not None
         full = bake or (ob.type in FREEZE_TYPES and plain_empty(ob))
+        from .. import maya_pivots
+        if maya_pivots.has_model(ob):
+            # separate pivots (maya_pivots): Maya's freeze of the matrix with rotatePivot / scalePivot / rotateAxis /
+            # shear; the frame from the parent (the Pivot constraint isn't in matrix_basis)
+            if reframe is None:
+                frame = maya_pivots._frame(ob)
+                if p in w_new:
+                    frame = w_new[p] @ w_old[p].inverted_safe() @ frame
+            untouched = not moved and _is_identity(maya_pivots.maya_local(ob))
+            g_new = maya_pivots.freeze(ob, frame, w_old[ob], translate, rotate and full, scale and full,
+                                       preserve_normals)
+            w_new[ob] = frame @ maya_pivots.maya_local(ob) @ g_new.inverted_safe()
+            if bake and (translate or rotate or scale) and not untouched:
+                from . import prim_history
+                prim_history.note_node(ob, prim_history.next_node_name("transformGeometry"), "transformGeometry")
+            if full and translate and rotate and scale:
+                framed[ob] = g_new
+            continue
         t, q, s = b_eff.decompose()
         # the Channel Box values (the pivot, delta_location, left out) are identity: nothing for Maya to freeze
         untouched = not moved and _is_identity(Matrix.Translation(-Vector(ob.delta_location)) @ ob.matrix_basis)
@@ -249,7 +271,11 @@ def reset(objects, translate=True, rotate=True, scale=True):
     """Maya Reset Transformations: translate / rotate / scale back to 0 / 0 / 1; with translate the pivot goes back
     to the frame origin too (the geometry and the children stay; the geometry is then where the last freeze left
     it)."""
+    from .. import maya_pivots
     for ob in parents_first(objects):
+        if maya_pivots.has_model(ob):            # separate pivots: Maya zeroes them too
+            maya_pivots.reset(ob, translate, rotate, scale)
+            continue
         d = Vector(ob.delta_location)
         if translate and d.length > EPS:
             # the pivot offset goes into the data (its place in the frame, as the last freeze left it) and out of
@@ -316,7 +342,12 @@ def local_center(ob):
 
 def shift_pivot(ob, c):
     """Move ``ob``'s origin by the local offset ``c``: data, translate and children stay (like Maya, the children
-    keep their values too: the parent inverse takes the move)."""
+    keep their values too: the parent inverse takes the move). An object with separate pivots or a scale (where Maya's
+    rotate and scale pivots part) goes through ``maya_pivots`` (both pivots onto the point, Maya's world-space way)."""
+    from .. import maya_pivots
+    if maya_pivots.has_model(ob) or any(abs(v - 1.0) > EPS for v in ob.scale):
+        maya_pivots.shift(ob, c)
+        return
     w_old = {ob: ob.matrix_world.copy()}
     for ch in ob.children:
         w_old[ch] = ch.matrix_world.copy()

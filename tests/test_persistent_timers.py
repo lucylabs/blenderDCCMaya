@@ -43,6 +43,7 @@ ONE_SHOT = {
     "operators.driven_key._first_sync",
     "operators.soft_select._push_later",
     "operators.type_manip._on_load_later",
+    "maya_pivots._on_load_deferred",
 }
 
 
