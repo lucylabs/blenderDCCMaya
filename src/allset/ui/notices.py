@@ -579,14 +579,14 @@ NOTICES.update({
 # Greyed items (no Blender action in Maya Workflow Kit) by Maya menu path prefix: (closest Blender feature, one line).
 # notices.category picks the longest matching prefix; tests/test_step101_menu_honesty.py checks that every
 # greyed menu item has a notice and that every rule here matches at least one greyed item.
-# (Create Description... / Create Interactive Groom Splines are mapped to a new hair Curves object, the Interactive
-# Grooming Tools brushes to the hair sculpt brushes or their own notice.)
+# (Create Description... is mapped to a new hair Curves object, Create Interactive Groom Splines / Convert Interactive
+# Groom to Polygons to the kit's xgmCreateSplineDescription / xgmSplineGeometryConvert (operators/groom.py), the
+# Interactive Grooming Tools brushes to the hair sculpt brushes or their own notice.)
 _XGEN_ITEMS = ("XGen Editor", "XGen Library", "Import Collections or Descriptions...",
                "Export Collections or Descriptions...", "Export Selection as Archive(s)...",
                "Batch Convert Scenes to Archives...", "Convert XGen Primitives to Polygons...",
                "Convert to Interactive Groom...", "Import Preset...", "Export as Preset...",
-               "Interactive Groom Editor", "Cache",
-               "Convert Interactive Groom to Polygons...", "Display HUD")
+               "Interactive Groom Editor", "Cache", "Display HUD")
 CATEGORIES = {
     # whole Maya-only systems
     "Surfaces": ("NURBS surface edit mode", "Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch "
@@ -615,8 +615,8 @@ CATEGORIES = {
                        "solvers, keys and initial states are in Scene > Rigid Body World and each Physics tab."),
     "Effects": ("Quick Effects", "Blender's Object > Quick Effects has Smoke, Fire, Liquid and Explode; Fireworks, "
                 "Lightning, Shatter and Flow aren't built in (Cell Fracture extension for Shatter)."),
-    "MASH": ("Geometry Nodes", "Blender has no MASH: instancing networks are Geometry Nodes (Add Modifier > "
-             "Geometry Nodes; Instance on Points, Distribute Points on Faces)."),
+    "MASH": ("Geometry Nodes", "MASH networks are built on Blender Geometry Nodes (MASH > Create MASH Network, MASH "
+             "Editor); MASH deformers, dynamics, caching, nParticles, trails and Type are not in the kit yet."),
     "Toon": ("Line Art / Freestyle", "Blender toon lines are Line Art (Grease Pencil) or Freestyle; line attributes "
              "are Line Art modifiers, not painted maps."),
     "Stereo": ("Stereoscopy (Views)", "Blender stereo = Render > Stereoscopy with the camera's Stereoscopy "
@@ -625,10 +625,14 @@ CATEGORIES = {
               "No sounds available is greyed in Maya too."),
     "Cache/Geometry Cache": ("Alembic / Mesh Sequence Cache", "Blender plays geometry caches as Alembic files in a "
                              "Mesh Sequence Cache modifier: replacing, merging or editing cache frames isn't available."),
+    # Arnold (MtoA) menu: the kit renders Arnold scenes with Cycles (operators/arnold_menu.py)
+    "Arnold": ("Cycles", "Blender has no Arnold renderer: the kit maps Arnold lights, shaders and render settings onto "
+               "Cycles; .ass / StandIn / operator graphs / TX / MaterialX files have no Blender equivalent."),
+    "Arnold/Licensing": ("None", "Arnold licensing goes online (Autodesk licence manager / store); Blender's Cycles needs no licence."),
+    "Arnold/Help": ("Blender Manual", "Arnold's help pages are online: not opened by the kit (Blender's manual covers Cycles)."),
+    "Arnold/About": ("About Blender", "Arnold's About shows MtoA's version: the kit renders with Blender's Cycles."),
     "Cache/Alembic Cache": ("Alembic import", "Blender's Alembic import already keeps the file linked (Mesh Sequence "
                             "Cache); replace = import again, About = the Blender manual."),
-    "Cache/GPU Cache": ("Cache File properties", "Blender has no GPU cache node: reload an imported Alembic from its "
-                        "Cache File properties."),
     "Help": ("Blender Help menu", "Blender has no Autodesk account, product research or analytics services; "
              "Blender's Help menu has the manual and bug reports."),
     # character sets are real (operators/character_sets.py); controller tags too
@@ -655,8 +659,6 @@ CATEGORIES = {
        for sub in ("Color Material Channel", "Material Blend Setting")},
     "Mesh Display/Per Instance Sharing": ("Linked data", "Blender instances share mesh data (Alt+D, Object > "
                                           "Link/Transfer Data); per-instance attributes aren't available."),
-    "Mesh Tools": ("Edit mode tools", "Blender: paint reduce / transfer weights = vertex groups on Decimate / "
-                   "Data Transfer modifiers."),
     "Mesh Tools/Sculpting Tools": ("Sculpt mode", "Blender has no Spray / Repeat / Imprint stamps or Maya sculpt "
                                    "targets: use a textured Draw brush, or sculpt on a shape key."),
     "Mesh": ("Object > Link/Transfer Data", "Blender has no attribute clipboard or vertex-order transfer: Object > "

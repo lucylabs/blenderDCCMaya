@@ -285,7 +285,7 @@ class ALLSET_OT_add_key_tool(bpy.types.Operator):
     """Add Key tool: middle-click in the Graph Editor adds a key at that frame and value on the selected curves
     (Maya Add Keys Tool); Esc ends it"""
     bl_idname = "allset.add_key_tool"
-    bl_label = "Add Key Tool"
+    bl_label = "Add Keys Tool"        # Maya 2027.3 tool title
     bl_options = {'UNDO'}
 
     @classmethod

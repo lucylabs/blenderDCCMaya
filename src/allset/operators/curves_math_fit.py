@@ -20,8 +20,9 @@ Smoothness s <= 1 is a fraction s of one pass; s > 1 gives ceil(s) - 1 passes. D
 
 ``rebuild_lines`` is Maya's rebuildSurface -rt 0 along one open direction (parity/probes/p09-p13_rsurf*.py, exact):
 every CV line (knots mapped onto 0..1) is fitted by least squares on CONTROL POINTS in a common spline space that holds
-both the old and the new curve (same degree: the union of the knots, refinement; other degree: the union of the knots
-at full multiplicity of the higher degree, i.e. piecewise Bezier); no end is kept. Both directions (-dir 2): V first,
+both the old and the new curve: the union of the knots, each at the multiplicity it has once its curve is
+degree-elevated to the higher degree (multiplicity + higher degree - own degree; same degree: plain refinement;
+degree 1 -> 3: piecewise Bezier; 3 -> 5 and 3 -> 7 checked in parity 3306); no end is kept. Both directions (-dir 2): V first,
 then U, where the two U lines on the V boundaries keep their end CVs at the original surface corners.
 """
 
@@ -289,7 +290,9 @@ def line_fit_operator(knots, p, spans, d):
     m_in, m_out = _distinct_inner(knots, p), _distinct_inner(new, d)
     both = _merge(m_in, m_out)
     ks = sorted(both)
-    mult = {k: (max(both[k]) if p == d else P) for k in ks}
+    # each knot at the multiplicity it has once its curve is degree-elevated to P (m + P - degree): the smallest
+    # space holding both curves (probe: 3 -> 7 and 3 -> 5 exact; 1 -> 3 gives P, the same as before)
+    mult = {k: max(a + P - p if a else 0, b + P - d if b else 0) for k, (a, b) in both.items()}
     cknots = [0.0] * P + [k for k in ks for _ in range(mult[k])] + [1.0] * P
     Ti = _in_space(cknots, P, knots, p)
     To = _in_space(cknots, P, new, d)

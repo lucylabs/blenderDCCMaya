@@ -387,6 +387,18 @@ def _run_offset_curve(context, v):
 
 
 def _run_align_objects(context, v):
+    # Maya performAlignObjects: align -x/-y/-z <mode> [-atl] (the look-alike: World X / Y / Z are Maya's axes, Dist /
+    # Stack spread / stack the boxes, Align to Last selected object lines the others up on the last one)
+    if v.get("mode") in ("Min", "Mid", "Max", "Dist", "Stack") and v.get("align_to") is not None:
+        from ..command_line import cmds_shim
+        if context.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        if len(context.selected_objects) < 2:
+            raise RuntimeError("Select two or more objects")
+        kw = {ax: v["mode"].lower() for ax in "xyz" if v[ax]}
+        if kw:
+            cmds_shim.align(alignToLead=v["align_to"] == "Last selected object", **kw)
+        return {'FINISHED'}
     # World X / Y / Z are Maya's axes: with the Y-up display Maya's Y is the scene's Z (up)
     from .. import axis_display
     y, z = (v["z"], v["y"]) if axis_display.on() else (v["y"], v["z"])
@@ -510,9 +522,9 @@ WINDOWS = [
                  "Loop cutting / Cutting radius", "Max subdivision density", "Use tolerance / Tolerance",
                  "Curve range: Partial")),
     Window("align_objects", "Align Objects Options", "Align", None, [
-        F("mode", "Align Mode:", "enum", "Mid", items=("Min", "Mid", "Max")),
-        F("x", "", "bool", True, text="World X"), F("y", "", "bool", False, text="World Y"),
-        F("z", "", "bool", False, text="World Z")], _run_align_objects,
-        paths=("Modify/Snap Align Objects/Align Objects",),
-        missing=("Align to: Last selected object (Selection average only)",)),
+        F("mode", "Align mode:", "enum", "Mid", items=("Min", "Mid", "Max", "Dist", "Stack")),
+        F("x", "Align in:", "bool", True, text="World X"), F("y", "", "bool", False, text="World Y"),
+        F("z", "", "bool", False, text="World Z"),
+        F("align_to", "Align to:", "enum", "Selection average", items=("Selection average", "Last selected object"))],
+        _run_align_objects, paths=("Modify/Snap Align Objects/Align Objects",)),
 ]

@@ -1194,8 +1194,11 @@ def rebuildSurface(*args, **kwargs):
             s = back(w)
         s = _surf_range(sm, s, kr, old)
         target = ob if rpo else _copy_object(ob, f"{ob.name}rebuiltSurface")
+        no_history = ob.data.get("allset_history") is None
         _set_surface(target, s)
         out.append(target)
+        if rpo and not ch and no_history:
+            target.select_set(False)    # Maya: a history-free surface rebuilt in place leaves the selection (3306)
     return [o.name for o in out] + ([_node("rebuildSurface")] if ch and not rpo else [])
 
 

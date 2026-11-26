@@ -172,7 +172,7 @@ def channels(ops, vals):
     when the stack is not Maya's (a matrix op: a baked world-space export)."""
     from mathutils import Matrix
     out = {"t": [0.0] * 3, "r": [0.0] * 3, "s": [1.0] * 3, "rp": [0.0] * 3, "rpt": [0.0] * 3,
-           "sp": [0.0] * 3, "spt": [0.0] * 3, "ra": None}
+           "sp": [0.0] * 3, "spt": [0.0] * 3, "ra": None, "sh": [0.0] * 3}
     rot_seq, seen, i = [], set(), 0
     for op in ops:
         typ, hint = op >> 4, op & 0xf
@@ -202,8 +202,9 @@ def channels(ops, vals):
             m = Matrix.Rotation(math.radians(v[3]), 3, v[:3])
             out["ra"] = m if out["ra"] is None else out["ra"] @ m
         else:
-            if hint == 1:
-                continue                    # Maya shear: not kept (the kit has no shear)
+            if hint == 1 and typ == 3:      # Maya shear (a matrix op, row vectors): xy, xz, yz below the diagonal
+                out["sh"] = [v[4], v[8], v[9]]
+                continue
             return None
     out["ro"] = _order(rot_seq)
     return out
@@ -276,7 +277,25 @@ def _decompose(vals, order, prev):
     return list(loc), eul, list(scl)
 
 
-def maya_xform_ops(path, orders, pivots=None):
+_SPT_OP, _SHEAR_OP = 0x12, 0x31                         # scalePivotTranslate; matrix op with the mayaShear hint
+
+
+def stack_values(st):
+    """Ops and values of Maya's full transform stack (AbcExport's order) for ``st`` = dict t, r (degrees, Maya
+    order ``ro``), s, rp, rpt, sp, spt, sh (file axes and units)."""
+    order = st.get("ro", "xyz")
+    rot = [st["r"]["xyz".index(c)] for c in reversed(order)]
+    xy, xz, yz = st.get("sh", (0.0, 0.0, 0.0))
+    shear = [1.0, 0.0, 0.0, 0.0, xy, 1.0, 0.0, 0.0, xz, yz, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    rp, sp = list(st["rp"]), list(st["sp"])
+    ops = ([_TRANSLATE_OP, _RPT_OP, _RP_OP] + [_ROT_OP[c] for c in reversed(order)]
+           + [_RP_OP, _SPT_OP, _SP_OP, _SHEAR_OP, _SCALE_OP, _SP_OP])
+    vals = (list(st["t"]) + list(st["rpt"]) + rp + rot + [-x for x in rp] + list(st["spt"]) + sp + shear
+            + list(st["s"]) + [-x for x in sp])
+    return bytes(ops), vals
+
+
+def maya_xform_ops(path, orders, pivots=None, stacks=None):
     """Blender's Alembic writer stores every transform as one matrix op, so Maya's AbcImport reads rotate order xyz
     and the rotate values of that decomposition. Rewrite, in place, the Xforms named in ``orders`` {name: Maya rotate
     order} whose order isn't xyz as Maya's AbcExport writes them: translate, rotate<outer> .. rotate<inner>, scale
@@ -288,8 +307,13 @@ def maya_xform_ops(path, orders, pivots=None):
     rotate pivot ``pv``, offset ``dl`` = rotatePivot + rotatePivotTranslate) the writer folded into the matrix
     (T(dl + t) R S, the children carrying T(-pv)). They get Maya's stack translate, rotatePivotTranslate, rotatePivot,
     rotates, rotatePivot inverse, scalePivot, scale, scalePivot inverse (rotate pivot = scale pivot = pv), and their
-    child Xforms' matrices take T(pv) back, so AbcImport reads Maya's pivots and the children's own translate."""
+    child Xforms' matrices take T(pv) back, so AbcImport reads Maya's pivots and the children's own translate.
+
+    ``stacks`` {name: channel dict (``stack_values``)}: static pivot-model transforms (maya_pivots) the export wrote
+    with Maya's own matrix and object-space points (file_io_export ``_AbcMayaPivots``): their single matrix op becomes
+    Maya's whole stack with its separate pivots and shear."""
     pivots = pivots or {}
+    stacks = stacks or {}
     import hashlib
     try:
         a = Archive(path)
@@ -379,11 +403,32 @@ def maya_xform_ops(path, orders, pivots=None):
         set_extent(vals_p, len(new_vals[0]))
         return 2 if pivot is not None else 1
 
+    def write_stack(ob, st):
+        """``stacks``: a static transform written as Maya's whole stack (the writer's matrix = the same M)."""
+        props = plain(ob)
+        if props is None:
+            return 0
+        ops_p, vals_p, anim = props[".ops"], props[".vals"], props.get(".animChans")
+        ops, vals = stack_values(st)
+        for i in range(len(a.group(ops_p["pos"]))):
+            struct.pack_into("<Q", buf, ops_p["pos"] + 8 + 8 * i, sample(ops))
+        for i in range(len(a.group(vals_p["pos"]))):
+            struct.pack_into("<Q", buf, vals_p["pos"] + 8 + 8 * i, sample(struct.pack("<%dd" % len(vals), *vals)))
+        if anim is not None:
+            struct.pack_into("<Q", buf, anim["pos"] + 8, sample(b""))
+        set_extent(ops_p, len(ops))
+        set_extent(vals_p, len(vals))
+        return 1
+
     def walk(ob, shift=None):
         nonlocal done
         for c in ob["children"]:
             if "Xform" not in c["md"]:
                 walk(c)                     # a shape: not a transform child of the pivot's transform
+                continue
+            if c["name"] in stacks and shift is None:
+                done += write_stack(c, stacks[c["name"]]) > 0
+                walk(c)
                 continue
             pivot = pivots.get(c["name"])
             if pivot is not None and not all(plain(k) is not None for k in c["children"] if "Xform" in k["md"]):

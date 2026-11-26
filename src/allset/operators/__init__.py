@@ -109,6 +109,10 @@ classes += character_sets.classes
 from . import trax_clips  # noqa: E402  Maya Trax clips on the NLA (#287)
 from . import trax_eval  # noqa: E402  Maya's clip scheduler evaluation (relative / absolute offsets)
 from . import smooth_proxy  # noqa: E402  Maya Smooth Proxy: a second, smoothed mesh driven by the cage
+from . import mash_nodes  # noqa: E402  MASH networks on Geometry Nodes
+from . import mash_ops  # noqa: E402  MASH menu items, MASH Editor, sidebar MASH tab
+
+classes += mash_ops.classes
 
 classes += trax_clips.classes
 
@@ -279,6 +283,14 @@ classes += (uifix_a_ops.classes + uifix_b_ops.classes + uifix_c_ops.classes + ui
             + uifix_z_ops.classes)
 from . import anim_layer_merge  # noqa: E402  alayer lane: Merge Layers options, smart / sparse bake
 classes += anim_layer_merge.classes
+from . import uirest_a_ops, uirest_b_ops, uirest_c_ops, uirest_d_ops, uirest_e_ops  # noqa: E402  uirest lane (parity/ui)
+classes += (uirest_a_ops.classes + uirest_b_ops.classes + uirest_c_ops.classes + uirest_d_ops.classes
+            + uirest_e_ops.classes)
+
+from . import groom  # noqa: E402  groom lane: Create Interactive Groom Splines, Convert Interactive Groom to Polygons
+classes += groom.classes
+from . import arnold_menu  # noqa: E402  arnold lane: Arnold menu (render, lights, flush caches), Create > Arnold nodes
+classes += arnold_menu.classes
 
 _register_classes, _unregister_classes = bpy.utils.register_classes_factory(classes)
 
@@ -385,11 +397,13 @@ def register():
     bookmarks.register_props()         # Time Slider bookmark end / colour on timeline markers
     trax_eval.register_handlers()      # Maya's Trax clip result kept current (operators/trax_eval)
     smooth_proxy.register_handlers()   # Smooth Proxy: the smooth mesh follows its cage
+    mash_nodes.register_handlers()     # MASH networks: points re-evaluated on frame / input changes
 
 
 def unregister():
     trax_eval.unregister_handlers()
     smooth_proxy.unregister_handlers()
+    mash_nodes.unregister_handlers()
     bookmarks.unregister_props()
     connect_tool.unregister_handlers()
     graph_sculpt.unregister()

@@ -64,7 +64,8 @@ REPORTERS = frozenset((
     "operators.deformers_205a:_on_depsgraph", "operators.curves_207:_on_depsgraph",
     "operators.type_manip:_on_depsgraph", "operators.playback_maya:_on_depsgraph", "ui.channel_box:_on_depsgraph",
     "operators.bend_deformer:_on_update", "operators.ik_fk_control:_on_update", "maya_pivots:_on_depsgraph",
-    "operators.trax_eval:_on_depsgraph", "operators.smooth_proxy:_on_depsgraph"))
+    "operators.trax_eval:_on_depsgraph", "operators.smooth_proxy:_on_depsgraph",
+    "operators.mash_nodes:_on_depsgraph"))
 
 # Kit depsgraph_update_post handlers that can write during a round without saying so: the handlers after them walk
 # the update again, as after any handler that isn't declared.

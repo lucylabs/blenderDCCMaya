@@ -201,6 +201,8 @@ def history_nodes(ob):
     # an nCloth / nRigid / emitter / soft body's modifier is no history node of the mesh; time1 is (Maya)
     out = maya_dynamics.history(ob, out)
     # keyed deformer attributes (bend1_curvature) and point caches (cacheSwitch1, boxShapeCache1, time1)
+    from ..operators import mash_nodes
+    out = mash_nodes.history(ob, out)     # a MASH Repro mesh: Repro, waiter, MASH nodes (Maya's listHistory)
     from ..command_line import cmds_r15b_ops
     return cmds_r15b_ops.history_extra(ob, out)
 

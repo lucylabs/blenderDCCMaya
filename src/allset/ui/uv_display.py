@@ -198,7 +198,9 @@ def _draw_faces(context, p0, p1):
     synced = context.scene.tool_settings.use_uv_select_sync
     shader = gpu.shader.from_builtin('UNIFORM_COLOR')
     gpu.state.blend_set('ALPHA')
-    for i, rgba in enumerate((FRONT_RGBA, FLIPPED_RGBA)):
+    from ..operators import option_windows_uirest_e     # Maya UV Map Shading Options: front / back alpha
+    alphas = option_windows_uirest_e.face_alphas()
+    for i, rgba in enumerate((FRONT_RGBA[:3] + (alphas[0],), FLIPPED_RGBA[:3] + (alphas[1],))):
         pts = [faces_of(ob, synced)[i] for ob in _edit_meshes(context)]
         pts = [t for t in pts if len(t)]
         if not pts:
@@ -244,7 +246,9 @@ def _draw():
         shader = gpu.shader.from_builtin('POLYLINE_UNIFORM_COLOR')
         gpu.state.blend_set('ALPHA')
         shader.uniform_float("viewportSize", (region.width, region.height))
-        shader.uniform_float("lineWidth", BORDER_PX * scale)
+        from ..operators import option_windows_uirest_e     # Maya Texture Borders Options: Edge Width
+        width = BORDER_PX if wm.allset_uv_shell_borders else option_windows_uirest_e.border_px()
+        shader.uniform_float("lineWidth", width * scale)
         for lines, colour in ((pts, rgb), (sel, tuple(theme.edge_select)[:3])):
             if lines:
                 shader.uniform_float("color", (*colour, 1.0))

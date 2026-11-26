@@ -12,9 +12,17 @@ Smart bake keys only the times where the curves feeding a channel have keys, plu
 - any other channel (constraint, expression, animation layers) gets keys at every key time of the curves upstream
   (the constraint targets' channels, the layer curves of the attribute) with Auto tangents, a Linear / Flat / Step
   type copied when an upstream key at that time has one;
-- Increase Fidelity (``-smart true <tolerance>``): segments whose baked curve strays more than tolerance % of the
-  segment's value change from the samples are split at their middle sample until they fit (Maya's own choice of
-  split keys is not documented; see the report for the scenarios that match).
+- a channel fed by animation layers (BaseAnimation + layer curves): the same key times, but Maya turns some keys
+  Fixed (both existing sides, the one-sided numerical slope). Maya's exact rule is not identified (probed on 130+
+  base / layer curve sets, parity/README "Animation-layer bakes"); the kit uses the best-matching rule found
+  (``layered_records``): a key goes Fixed when, on one of its sides, the numerical slope differs from the Auto
+  slope of the baked keys by more than half that Auto slope and by more than 0.12 x the secant to the neighbour
+  key on that side (87 of 132 probe curve sets exact, 55 of 1344 key sides wrong; all-Auto: 62 sets, 275 sides;
+  parity 3612 / 3615 / 3626 exact). Constraint-driven channels stay all Auto (3604, measured);
+- Increase Fidelity (``-smart true <tolerance>``): one pass over the smart keys' segments: a segment whose baked
+  curve (Auto keys, Fixed sides with their slopes) strays more than tolerance % of the segment's value change from
+  the samples gets one Auto key at its middle sample (rounded up). Matches 3605 / 3630 and a 2 % probe; at low
+  tolerances Maya splits some new segments again by a rule not identified (0.5 % / 0.2 % probes).
 
 Sparse curve bake: a channel driven by its own animation curve keeps its keys in the range as they are and only
 gets keys at the range's start / end when it has none there (Auto); every other channel is baked on every sample.
@@ -92,35 +100,50 @@ def hermite(times, values, slopes_in, slopes_out, t):
     return values[-1]
 
 
-def fidelity_times(times, samples, tolerance):
-    """Increase Fidelity: split segments (at their middle sample, rounded up) while the Auto curve through the keys
-    strays more than ``tolerance`` % of the segment's value change from ``samples`` ({frame: value}) at a sample
-    inside it. Returns the new key times."""
+def fidelity_times(times, samples, tolerance, slopes=None):
+    """Increase Fidelity: one pass over the segments between ``times``: a segment whose curve strays more than
+    ``tolerance`` % of its value change from ``samples`` ({frame: value}) at a sample inside it gets a key at its
+    middle sample (rounded up). ``slopes`` = {time: (in slope or None, out slope or None)} of Fixed sides; every other
+    side is Auto. Returns the new key times."""
     from . import maya_tangents
     keys = sorted(times)
     frames = sorted(samples)
     tol = float(tolerance)
-    changed = True
-    guard = 0
-    while changed and guard < 10000:
-        changed = False
-        guard += 1
-        vals = [samples[_near(samples, k)] for k in keys]
-        m = maya_tangents.slopes(keys, vals)
-        for i in range(len(keys) - 1):
-            a, b = keys[i], keys[i + 1]
-            inner = [f for f in frames if a + EPS < f < b - EPS]
-            if not inner:
-                continue
-            delta = abs(vals[i + 1] - vals[i])
-            err = max(abs(hermite(keys, vals, m, m, f) - samples[f]) for f in inner)
-            if delta <= 1e-12 or err / delta * 100.0 <= tol:
-                continue
-            mid = min(inner, key=lambda f: (abs(f - math.floor((a + b) / 2.0 + 0.5)), f))
-            keys = sorted(keys + [mid])
-            changed = True
-            break
-    return keys
+    vals = [samples[_near(samples, k)] for k in keys]
+    m = maya_tangents.slopes(keys, vals)
+    mi, mo = list(m), list(m)
+    for i, k in enumerate(keys):
+        got = (slopes or {}).get(round(k, 6))
+        if got:
+            if got[0] is not None:
+                mi[i] = got[0]
+            if got[1] is not None:
+                mo[i] = got[1]
+    add = []
+    for i in range(len(keys) - 1):
+        a, b = keys[i], keys[i + 1]
+        inner = [f for f in frames if a + EPS < f < b - EPS]
+        if not inner:
+            continue
+        delta = abs(vals[i + 1] - vals[i])
+        err = max(abs(hermite(keys, vals, mi, mo, f) - samples[f]) for f in inner)
+        if delta <= 1e-12 or err / delta * 100.0 <= tol:
+            continue
+        add.append(min(inner, key=lambda f: (abs(f - math.floor((a + b) / 2.0 + 0.5)), f)))
+    return sorted(keys + add)
+
+
+def fidelity_records(keys_out, samples, tolerance):
+    """``keys_out`` (write_keys records) plus the Auto keys Increase Fidelity adds (``fidelity_times``); ``samples``
+    = {frame: baked value}."""
+    if not samples:
+        return keys_out
+    slopes = {round(k[0], 6): (k[4] if k[2] == "fixed" else None, k[5] if k[3] == "fixed" else None)
+              for k in keys_out}
+    times = fidelity_times([k[0] for k in keys_out], samples, tolerance, slopes)
+    have = {round(k[0], 6) for k in keys_out}
+    extra = [(x, samples[_near(samples, x)], "auto", "auto", None, None) for x in times if round(x, 6) not in have]
+    return sorted(list(keys_out) + extra, key=lambda k: k[0])
 
 
 def _near(samples, t):
@@ -307,9 +330,53 @@ def smart_direct(orig, ev_orig, sample, lo, hi):
     return out
 
 
-def smart_upstream(times, sample, kinds_at=None):
+LAYER_FIX_AUTO = 0.5        # layered smart bake: |numerical - Auto slope| > 0.5 |Auto slope| ...
+LAYER_FIX_SECANT = 0.12     # ... and > 0.12 |secant to the neighbour key on that side| -> the key goes Fixed
+
+
+def layered_fixed(times, values, num):
+    """[bool]: the smart-bake keys of a layered channel the kit turns Fixed (module docstring). ``num`` = per key
+    (in, out) numerical slope."""
+    from . import maya_tangents
+    m = maya_tangents.slopes(times, values)
+    out = []
+    for k in range(len(times)):
+        hit = False
+        for side in (0, 1):
+            j = k - 1 if side == 0 else k + 1
+            if not 0 <= j < len(times):
+                continue
+            sec = (values[j] - values[k]) / (times[j] - times[k])
+            dm = abs(num[k][side] - m[k])
+            if dm > LAYER_FIX_AUTO * abs(m[k]) and dm > LAYER_FIX_SECANT * abs(sec):
+                hit = True
+        out.append(hit)
+    return out
+
+
+def layered_records(times, sample):
+    """Smart bake keys of a channel fed by animation layers: keys at ``times``, Auto, or Fixed on both existing
+    sides with the composite's numerical slopes where ``layered_fixed`` says so."""
+    values = [sample(t) for t in times]
+    num = [numeric_slopes(sample, t) for t in times]
+    fixed = layered_fixed(times, values, num)
+    out = []
+    n = len(times)
+    for k, t in enumerate(times):
+        if not fixed[k]:
+            out.append((t, values[k], "auto", "auto", None, None))
+            continue
+        ik = "fixed" if k > 0 else "auto"
+        ok = "fixed" if k < n - 1 else "auto"
+        out.append((t, values[k], ik, ok, num[k][0] if k > 0 else None, num[k][1] if k < n - 1 else None))
+    return out
+
+
+def smart_upstream(times, sample, kinds_at=None, layered=False):
     """Smart bake keys of a channel fed by other curves: Auto keys at ``times`` (a kind copied from ``kinds_at(t)``
-    = (in, out) or None)."""
+    = (in, out) or None); ``layered``: a channel fed by animation layers (``layered_records``)."""
+    if layered and kinds_at is None:
+        return layered_records(times, sample)
     out = []
     for t in times:
         ik, ok = ("auto", "auto")

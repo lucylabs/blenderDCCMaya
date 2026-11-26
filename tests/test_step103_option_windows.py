@@ -82,8 +82,12 @@ def test_windows_registered_with_maya_titles_and_buttons():
         # boxes open Maya's Tool Settings "Three / Two Point Arc Settings"
         # the uifix lane's windows (key c_...) carry the title GUI Maya 2027.3 shows (parity/ui): "Create Pond",
         # "Emitter Options (Create)" ...
-        assert (w.title.endswith(("Options", "Tool", "Arc Settings")) or w.key.startswith("c_")
-                or w.title in ("Render Sequence (Current Frame)", "Batch Render Frame", "Create Ocean")) \
+        assert (w.title.endswith(("Options", "Tool", "Arc Settings", "Option Box")) or w.key.startswith("c_")
+                or w.title in ("Render Sequence (Current Frame)", "Batch Render Frame", "Create Ocean",
+                               "Alembic Export", "Alembic Import", "Split mesh with projected curve options",
+                               "Hyper Graph Options (DG)", "Hyper Graph Options (DAG)", "Paint Hair Follicles Settings",
+                               "Emitter Options (Emit from Object)",
+                               "Smooth (Gaussian) Curve Filter")) \
             and w.action, w.key     # Fluids > Ocean: GUI Maya 2027.3's window is titled "Create Ocean" (parity/ui)
         rna = getattr(bpy.ops.allset, "opt_" + w.key).get_rna_type()
         for f in w.fields:

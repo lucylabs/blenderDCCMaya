@@ -206,7 +206,7 @@ def _insert(fc, t, value, rec=None):
 
 def copy_scope(context, scope, method="Keys", pad=0.0):
     """Maya copyKey: the scope's keys onto the animation clipboard. ``method`` Keys / Segments (Segments adds keys
-    where the curve crosses the range ends). The clipboard's time origin is the range start, or the first key with
+    where the curve crosses the range ends) / Range (the key at the range end stays out). The clipboard's time origin is the range start, or the first key with
     Time range All (a copy of 4..12 pasted at 30 puts the key at 5 on 31).
     Returns the number of keys copied."""
     _note_kit_copy()
@@ -224,6 +224,8 @@ def copy_scope(context, scope, method="Keys", pad=0.0):
     n = 0
     for ref in refs:
         pts = _points(ref, rng, pad)
+        if method == "Range" and rng is not None:      # Maya Range: the key at the range end stays out (-iub 0)
+            pts = [kp for kp in pts if kp.co.x < rng[1] - EPS]
         recs = [_key_record(kp, origin) for kp in pts]
         if method == "Segments" and rng is not None and len(ref.fc.keyframe_points):
             have = {round(kp.co.x, 4) for kp in pts}
@@ -352,6 +354,17 @@ def delete_scope(context, scope, method="Keys", adjustment="None", connect=False
             _drop_empty(ref)
             continue
         a, b = rng
+        if method == "Range":
+            # Maya Range (cutKey -option areaCollapse -includeUpperBound 0): the keys in [a, b) go and the keys from
+            # b on move left by the range length; no keys are added
+            pts = [kp for kp in _points(ref, rng) if kp.co.x < b - EPS]
+            n += len(pts)
+            _remove_points(fc, pts)
+            for kp in fc.keyframe_points:
+                if kp.co.x >= b - EPS:
+                    _move(kp, a - b)
+            _drop_empty(ref)
+            continue
         if not _points(ref, rng):
             if method != "Segments" or not len(fc.keyframe_points):
                 continue

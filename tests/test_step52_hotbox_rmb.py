@@ -15,7 +15,7 @@ modal = import_module(kit.MODULE + ".marking.modal")
 draw = import_module(kit.MODULE + ".marking.draw")
 
 # Maya hotbox rows (top to bottom). MASH is a plug-in menu (no kit data).
-MAYA_ABOVE = [["File", "Edit", "Create", "Select", "Modify", "Display", "Windows", "Cache", "Help"],
+MAYA_ABOVE = [["File", "Edit", "Create", "Select", "Modify", "Display", "Windows", "Cache", "Arnold", "Help"],
               ["View", "Shading", "Lighting", "Show", "Renderer", "Panels"]]
 MAYA_SIDES = ["Recent Commands", "Hotbox Controls"]
 MAYA_BELOW = [["Mesh", "Edit Mesh", "Mesh Tools", "Mesh Display", "Curves", "Surfaces", "Deform", "UV", "Generate"],

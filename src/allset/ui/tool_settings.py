@@ -758,6 +758,9 @@ def draw_dock(layout, context):
     if paint_weights.active(context):
         paint_weights.draw(layout, context)
         return
+    from . import tool_settings_uirest
+    if tool_settings_uirest.draw_dock(layout, context):     # sculpting tools / kit click tools (uirest lane d)
+        return
     tool = active_tool(context)
     if tool is None:
         layout.label(text="No tool settings in this mode")
@@ -802,7 +805,8 @@ def hides_blender_panels(context):
 
 
 def has_maya_sections(context):
-    return context.mode == 'PAINT_WEIGHT' or tool_kind(context) is not None
+    from . import tool_settings_uirest
+    return context.mode == 'PAINT_WEIGHT' or tool_kind(context) is not None or tool_settings_uirest.has_sections(context)
 
 
 classes = (ALLSET_OT_reset_tool, ALLSET_OT_ts_option, ALLSET_PT_tool_settings)

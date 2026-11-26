@@ -610,6 +610,10 @@ class ALLSET_MT_character_set_current(bpy.types.Menu):
             lay.separator()
         lay.operator(ALLSET_OT_character_set_current.bl_idname, text="None",
                      icon='RADIOBUT_ON' if cur is None else 'RADIOBUT_OFF').name = ""
+        # Maya's Character Set Editor item = the Relationship Editor on Character Sets (uirest lane c)
+        lay.separator()
+        op = lay.operator("allset.menu_run", text="Character Set Editor")
+        op.op = ALLSET_OT_character_editor.bl_idname
 
 
 def _redraw(context):

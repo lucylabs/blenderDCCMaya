@@ -232,11 +232,7 @@ def _fidelity(keys_out, baked, lo, hi, tol):
     samples = {x: v for x, v in baked.items() if bs.in_range(x, lo, hi)}
     if not samples:
         return keys_out
-    times = bs.fidelity_times([k[0] for k in keys_out], samples, tol)
-    have = {round(k[0], 6) for k in keys_out}
-    extra = [(x, samples[round(x, 6)] if round(x, 6) in samples else samples[min(samples, key=lambda f: abs(f - x))],
-              "auto", "auto", None, None) for x in times if round(x, 6) not in have]
-    return sorted(list(keys_out) + extra, key=lambda k: k[0])
+    return bs.fidelity_records(keys_out, samples, tol)
 
 
 # --- layered objects ----------------------------------------------------------------------------------------------
@@ -307,7 +303,7 @@ def _bake_layered(targets, lo, hi, step, pok, smart_on, tol, bol, ral, rba, dest
                     if v is None:
                         v = al.result(ob, path, idx, x, scene)
                     return v if v is not None else _static(ob, path, idx)
-                recs = bs.smart_upstream(times, sample_at)
+                recs = bs.smart_upstream(times, sample_at, layered=True)
                 if tol is not None:
                     recs = _fidelity(recs, samples, lo, hi, tol)
             else:

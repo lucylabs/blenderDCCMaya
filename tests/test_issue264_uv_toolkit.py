@@ -203,7 +203,12 @@ def test_uv_grid_window_sets_the_udim_tiles():
     menu_sets = import_module(kit.MODULE + ".ui.menu_sets")
     w = option_windows.find_path("UV Editor/View/Grid")
     assert w is not None and w.key == "uv_grid" and not w.click_saved
-    assert w.defaults() == {"tiles_u": 1, "tiles_v": 1}
+    # Maya 2027.3's UV Editor Grid Options (GUI recording): Length and width 10, Grid lines every 0.1
+    assert w.title == "UV Editor Grid Options"
+    assert w.defaults() == {"length": 10.0, "every": 0.1, "grid_lines": True, "tile_lines": True}
     assert menu_sets.option_kind("UV Editor/View/Grid") == "window"
     assert menu_map.MAP["UV Editor/View/Grid"][0] == "prop"
-    assert bpy.ops.allset.opt_uv_grid('EXEC_DEFAULT', tiles_u=3, tiles_v=2) == {'FINISHED'}
+    assert bpy.ops.allset.opt_uv_grid('EXEC_DEFAULT', length=3.0, every=0.25) == {'FINISHED'}
+    ows = import_module(kit.MODULE + ".operators.option_windows_uv")
+    assert ows.grid_tiles({"length": 3.0, "tile_lines": True}) == (3, 3)
+    assert ows.grid_tiles({"length": 3.0, "tile_lines": False}) == (1, 1)

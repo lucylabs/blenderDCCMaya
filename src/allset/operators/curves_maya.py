@@ -376,6 +376,19 @@ class ALLSET_OT_curve_detach(_CurveOp, bpy.types.Operator):
         return {'FINISHED'}
 
 
+def _pieces_with_points(ob, c, pieces):
+    """Cut Curve Keep "Segments with curve points": the pieces of ``ob`` (curve ``c``) whose parameter range holds a
+    selected point's curve point; every piece when none is selected or none holds one."""
+    sp = ob.data.splines[0]
+    pts = sp.points if sp.type != 'BEZIER' else sp.bezier_points
+    sel = [i for i, p in enumerate(pts) if (p.select if sp.type != 'BEZIER' else p.select_control_point)]
+    if not sel or len(pieces) < 2:
+        return pieces
+    us = [float(i) for i in sel] if sp.type == 'BEZIER' else [_greville(c, i) for i in sel]
+    kept = [p for p in pieces if any(p[1][0] - 1e-9 <= u <= p[1][-1] + 1e-9 for u in us)]
+    return kept or pieces
+
+
 @undo_steps.no_redo_panel
 class ALLSET_OT_curve_cut(_CurveOp, bpy.types.Operator):
     """Cut the selected curves where they cross, keeping all pieces (Maya Curves > Cut)"""
@@ -386,6 +399,9 @@ class ALLSET_OT_curve_cut(_CurveOp, bpy.types.Operator):
     # segments"; the last curve = the active one (Maya's last selected)
     last_only: BoolProperty(name="Using last curve", default=False, options={'SKIP_SAVE'})
     keep_longest: BoolProperty(name="Longest segments", default=False, options={'SKIP_SAVE'})
+    # Keep "Segments with curve points": only the pieces holding a selected curve point (a selected CV stands for
+    # the curve point at its Greville parameter, like Detach); a curve without picked points keeps every piece
+    keep_points: BoolProperty(name="Segments with curve points", default=False, options={'SKIP_SAVE'})
 
     def execute(self, context):
         self._object_mode(context)
@@ -399,11 +415,13 @@ class ALLSET_OT_curve_cut(_CurveOp, bpy.types.Operator):
             obs.append(active)
         world = [read_spline(o.data.splines[0], o.matrix_world) for o in obs]
         res = cm.cut_all([c.math() for c in world], last_only=self.last_only, keep_longest=self.keep_longest)
+        if self.keep_points:
+            res = [_pieces_with_points(ob, c, pieces) for ob, c, pieces in zip(obs, world, res)]
         cuts = 0
         made = []           # Maya selects each cut curve's new pieces, then the curve itself
         for ob, c, pieces in zip(obs, world, res):
             if len(pieces) < 2:
-                if self.keep_longest and pieces and (abs(pieces[0][1][0] - c.knots[0]) > 1e-9
+                if (self.keep_longest or self.keep_points) and pieces and (abs(pieces[0][1][0] - c.knots[0]) > 1e-9
                                                      or abs(pieces[0][1][-1] - c.knots[-1]) > 1e-9):  # longest kept
                     cuts += 1
                     ob.data.splines.clear()

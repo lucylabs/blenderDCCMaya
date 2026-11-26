@@ -177,8 +177,9 @@ def _turn(area, region, **kw):
 
 
 def test_turn_keys():
-    assert turntable.turn_keys(24, 'COUNTERCLOCKWISE') == [(1.0, 0.0), (24.0, 360.0)]
-    assert turntable.turn_keys(48, 'CLOCKWISE') == [(1.0, 0.0), (48.0, -360.0)]
+    # GUI Maya 2027.3: Clockwise (the default) keys Rotate Y 0 -> +360, Counterclockwise 0 -> -360
+    assert turntable.turn_keys(24, 'CLOCKWISE') == [(1.0, 0.0), (24.0, 360.0)]
+    assert turntable.turn_keys(48, 'COUNTERCLOCKWISE') == [(1.0, 0.0), (48.0, -360.0)]
 
 
 def test_turntable_group_camera_keys_and_view():
@@ -220,12 +221,12 @@ def test_turntable_group_camera_keys_and_view():
     assert bpy.context.scene.frame_end == end_before
 
 
-def test_turntable_clockwise_and_frames_and_two_objects():
+def test_turntable_counterclockwise_and_frames_and_two_objects():
     area, region, box = _turntable_scene()
     bpy.ops.mesh.primitive_cube_add(size=2.0, location=(-3.0, 5.0, 6.0))
     other = bpy.context.active_object
     box.select_set(True)
-    assert _turn(area, region, frames=48, direction='CLOCKWISE') == {'FINISHED'}
+    assert _turn(area, region, frames=48, direction='COUNTERCLOCKWISE') == {'FINISHED'}
     grp = next(o for o in bpy.data.objects if o.type == 'EMPTY' and o.name.startswith("group"))
     # pivot at the centre of the two boxes' bounding box
     assert (grp.matrix_world.translation - Vector((0.0, 2.0, 4.0))).length < 1e-5, grp.matrix_world.translation

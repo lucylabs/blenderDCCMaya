@@ -181,7 +181,13 @@ class ALLSET_MT_graph_bookmarks(bpy.types.Menu):
         lay = self.layout
         for action, label in (('OBJECTS', "Bookmark Current Objects"), ('CURVES', "Bookmark Selected Curves"),
                               ('REMOVE_ALL', "Remove All Bookmarks")):
-            lay.operator("allset.graph_bookmark", text=label).action = action
+            if action == 'REMOVE_ALL':
+                lay.operator("allset.graph_bookmark", text=label).action = action
+                continue
+            # Maya's option box: the Create Bookmark name prompt (operators/uirest_e_ops.ALLSET_OT_uirest_e_bookmark)
+            row = lay.row(align=True)
+            row.operator("allset.graph_bookmark", text=label).action = action
+            row.operator("allset.menu_option_box", text="", icon='WINDOW').item = f"Graph Editor/List/Bookmarks/{label}"
         items = bookmarks()
         if items:
             lay.separator()

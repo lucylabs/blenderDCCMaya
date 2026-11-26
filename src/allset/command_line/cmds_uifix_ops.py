@@ -14,8 +14,10 @@
 - Trax Editor > Modify > Match Clips (``performMatchClip 0``): Maya's checks with the saved Match Clips options: no
   match node -> "No match node specified for <character>", a match node that isn't one of the character's objects ->
   "Invalid character or match element selected.", no offset object (clip ghost root) -> "No offset object has been
-  specified for the selected character." (measured in mayapy, parity 2917). The matching itself needs clip offsets the
-  kit's Trax evaluation doesn't keep yet: it raises instead of changing the clips.
+  specified for the selected character." (measured in mayapy, parity 2917). Past the checks the two picked clips are
+  matched like ``clipMatching`` (cmds_gaps_trax_ops): the later one's start onto the earlier one's end at the match
+  node, with the option's Match Translation / Rotation (0 None, 1 Full, 2 Projected). Which clip moves and the
+  option defaults are the docs' description, not a GUI recording (the GUI run raised at the checks).
 
 Loaded by cmds_shim.py (``__all__`` are the commands it adds or wraps, ``_extend_shim`` keeps the wrapped ones)."""
 
@@ -34,12 +36,11 @@ _BASE = {}
 TS_SOUND = "allset_ts_sound"          # scene: the audio node (sound strip name) the Time Slider displays
 PUBLISH_DEFAULT = "name"              # Maya's Publish Node prompt text
 # Trax Editor > Modify > Match Clips options (Maya's factory values: no match node picked)
-MATCH_OPTIONS = {"match_node": ""}
+MATCH_OPTIONS = {"match_node": "", "translation": 1, "rotation": 1}
 MSG_NO_MATCH = "No match node specified for {}"
 MSG_BAD_MATCH = "Invalid character or match element selected."
 MSG_NO_OFFSET = "No offset object has been specified for the selected character."
-MSG_MATCH_LIMIT = ("Match Clips: the kit's Trax clips keep no translation / rotation offsets yet, so the clips can't "
-                   "be matched")
+MSG_MATCH_PICK = "Select two clips to match."
 
 
 def _extend_shim():
@@ -225,7 +226,19 @@ def match_clips(options=None):
         raise RuntimeError(MSG_BAD_MATCH)
     if not (scene.get(cmds_trax_ops.ROOT) or {}).get(char):
         raise RuntimeError(MSG_NO_OFFSET)
-    raise RuntimeError(MSG_MATCH_LIMIT)
+    from ..operators import trax_clips
+    from . import cmds_gaps_trax_ops
+    picked = []
+    for ob, _tr, st in trax_clips.clip_strips(scene):
+        if st.select and st.name not in [p.name for p in picked]:
+            picked.append(st)
+    if len(picked) != 2:
+        raise RuntimeError(MSG_MATCH_PICK)
+    dst, src = sorted(picked, key=lambda st: st.frame_start)
+    cmds_gaps_trax_ops.clipMatching(char, node, clipSrc=(src.name, 0.0), clipDst=(dst.name, 1.0),
+                                    matchTranslation=int(opts.get("translation", 1)),
+                                    matchRotation=int(opts.get("rotation", 1)))
+    return None
 
 
 def performMatchClip(option_box=0, *args):

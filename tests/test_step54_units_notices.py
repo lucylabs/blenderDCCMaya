@@ -138,11 +138,12 @@ def test_notice_in_tooltip_and_help_line():
     # a greyed item keeps allset.menu_unavailable, tooltip with the notice
     rec = _Rec()
     # (Batch Render is mapped)
-    path = "Windows/General Editors/Namespace Editor"
-    menu_sets.draw_item(rec, path, "Namespace Editor")
+    # (the Namespace Editor is mapped since the uirest lane: Windows > UI Elements > Time Slider is still greyed)
+    path = "Windows/UI Elements/Time Slider"
+    menu_sets.draw_item(rec, path, "Time Slider")
     assert rec.log[0][0] == "allset.menu_unavailable", rec.log
     tip = menu_sets.ALLSET_OT_menu_unavailable.description(bpy.context, types.SimpleNamespace(item=path))
-    assert "Namespace Editor" in tip and "namespaces" in tip, tip
+    assert "Time Slider" in tip and "Timeline" in tip, tip
     # items without a notice run the same action through allset.menu_item (Blender prints no shortcut
     # of its own beside it)
     rec = _Rec()

@@ -194,6 +194,8 @@ def _draw():
         if wm.allset_uv_hud_statistics or wm.allset_uv_hud_position:
             stats, pos = collect(context)
         if wm.allset_uv_hud_statistics and stats:
+            from ..operators import option_windows_uirest_e     # Maya UV Statistics HUD Options: the counts shown
+            stats = option_windows_uirest_e.hud_statistics(stats)
             w = blf.dimensions(font, stats)[0]
             blf.position(font, region.width - margin - w, base, 0)
             blf.draw(font, stats)

@@ -120,11 +120,26 @@ def member_keys(ob, layer):
 def add_attrs(scene, ob, layer, keys):
     """Maya Add to Selected Layers: the object joins ``layer`` with only these attributes, or gains them."""
     new = layer not in tracks(ob)
+    from .anim_layer_tracks import drop_static, set_static_values, STATIC
     if new:
-        add_object(scene, ob, layer)
+        add_object(scene, ob, layer)        # an Override layer: static values for every channel ...
         _set_attr_record(ob, layer, keys)
+        act = _strip(tracks(ob)[layer]).action
+        from ..ui import channel_box as cb
+        keep = set()
+        for k in keys:
+            try:
+                path, idx, _kind = cb.channel_path(k, ob)
+            except Exception:
+                continue
+            keep.add(f"{path}|{max(idx, 0)}")
+        for sk in list(act.get(STATIC, ())) if act is not None else ():
+            if sk not in keep:              # ... but only the added attributes keep theirs
+                path, _sep, idx = sk.rpartition("|")
+                drop_static(act, path, int(idx), remove=True)
     elif layer in _attr_record(ob):
         _set_attr_record(ob, layer, _attr_record(ob)[layer] + list(keys))
+        set_static_values(scene, ob, layer, list(keys))
 
 
 def remove_attrs(scene, ob, layer, keys):
@@ -141,6 +156,9 @@ def remove_attrs(scene, ob, layer, keys):
         else:
             path, idx, _kind = cb.channel_path(k, ob)
             fcs = [_fcurve(act, path, max(idx, 0))]
+            from .anim_layer_tracks import drop_static, static_curve
+            if static_curve(act, path, max(idx, 0)) is not None:
+                drop_static(act, path, max(idx, 0), remove=True)
         for fc in fcs:
             if fc is None:
                 continue

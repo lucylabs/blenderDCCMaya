@@ -18,6 +18,7 @@ uniformly scaled, in one tile (Shell Distribution Distribute, Tiles U / V 1) (op
 """
 
 import json
+import math
 
 import bpy
 
@@ -49,10 +50,17 @@ def _optimize_enabled(v, name):
 
 
 def _run_layout(context, v):
+    v = dict(v)
+    for pair, (lo, hi) in (("region_u", ("region_min_u", "region_max_u")),
+                           ("region_v", ("region_min_v", "region_max_v"))):
+        if pair in v:       # Maya's two fields on one row (U: from to / V: from to)
+            v.setdefault(lo, v[pair][0])
+            v.setdefault(hi, v[pair][1])
+            del v[pair]
     return bpy.ops.allset.uv_layout('EXEC_DEFAULT', options=json.dumps(v))
 
 
-_REGION_FIELDS = ("region_min_u", "region_max_u", "region_min_v", "region_max_v")
+_REGION_FIELDS = ("region_u", "region_v")
 _REGIONS = ("Full square", "Top half", "Top left", "Top right", "Bottom half", "Bottom left", "Bottom right",
             "Left half", "Right half", "Custom")
 
@@ -79,14 +87,31 @@ def _run_randomize(context, v):
         scale_up=v["scale_up"], scale_down=v["scale_down"], scale=v["scale"])
 
 
+def grid_tiles(v):
+    """Maya's UV grid Length and width with Tile Lines on -> Blender's UDIM tile grid (tiles across, up): the 0-1
+    tile lines over the grid's length from the origin up and right; Tile Lines off = the one 0-1 tile."""
+    n = max(1, min(100, int(math.ceil(float(v.get("length", 1.0)) - 1e-6))))
+    return (n, n) if v.get("tile_lines", True) else (1, 1)
+
+
 def _run_uv_grid(context, v):
-    """Every UV Editor shows the UDIM tile grid of the window's size (Blender's UDIM Grid overlay; an image with
-    UDIM tiles shows its own tiles)."""
+    """Every UV Editor shows the grid of the window: Grid lines = Blender's UV grid, Grid lines every = its custom
+    subdivisions per 0-1 tile, Length and width / Tile Lines = the UDIM tile grid (an image with UDIM tiles shows its
+    own tiles). Values saved before the Maya fields (tiles_u / tiles_v) keep their tile grid."""
     wm = context.window_manager
+    every = max(1e-3, float(v.get("every", 0.1)))
+    tiles = (v["tiles_u"], v["tiles_v"]) if "tiles_u" in v and "length" not in v else grid_tiles(v)
     for win in wm.windows if wm else ():
         for area in win.screen.areas:
             if area.type == 'IMAGE_EDITOR':
-                area.spaces.active.uv_editor.tile_grid_shape = (v["tiles_u"], v["tiles_v"])
+                space = area.spaces.active
+                space.uv_editor.tile_grid_shape = tiles
+                if "every" in v:
+                    space.uv_editor.grid_shape_source = 'FIXED'
+                    n = max(1, min(5000, int(round(1.0 / every))))
+                    space.uv_editor.custom_grid_subdivisions = (n, n)
+                if "grid_lines" in v:
+                    space.overlay.show_grid_background = bool(v["grid_lines"])
                 area.tag_redraw()
     return {'FINISHED'}
 
@@ -113,7 +138,7 @@ WINDOWS = [
     ], _run_optimize, paths=("UV Editor/Modify/Optimize",), enabled=_optimize_enabled,
         missing=("Fix non-manifold geometry", "Prevent self border intersections",
                  "Map size (Pixels), Room space (Pixels)")),
-    Window("uv_layout", "Layout UVs Options", "Layout", None, [
+    Window("uv_layout", "Layout UVs Options", "Layout UVs", None, [
         F("multi", "Multiple Objects:", "enum", MULTI[0], items=MULTI),
         F("stack_similar", "Stack Similar:", "bool", False),
         F("pre_rotate", "Shell Pre-Rotation:", "enum", "Off", items=PRE_ROTATE),
@@ -127,33 +152,37 @@ WINDOWS = [
         F("tile_padding", "Tile Padding:", "float", 0.0, lo=0.0, hi=64.0),
         F("distribution", "Shell Distribution:", "enum", DISTRIBUTIONS[0], items=DISTRIBUTIONS),
         F("tiles_u", "Tiles U:", "int", 1, lo=1, hi=10),
-        F("tiles_v", "Tiles V:", "int", 1, lo=1, hi=10),
+        F("tiles_v", "V:", "int", 1, lo=1, hi=10),      # Maya: "Tiles U:" [ ] "V:" [ ] on one row
         F("region", "Packing Region:", "enum", "Full square", items=_REGIONS),
-        F("region_min_u", "U from:", "float", 0.0, lo=0.0, hi=1.0),
-        F("region_max_u", "U to:", "float", 1.0, lo=0.0, hi=1.0),
-        F("region_min_v", "V from:", "float", 0.0, lo=0.0, hi=1.0),
-        F("region_max_v", "V to:", "float", 1.0, lo=0.0, hi=1.0),
+        F("region_u", "U:", "float2", (0.0, 1.0)),       # Maya's custom region: U from / to, V from / to
+        F("region_v", "V:", "float2", (0.0, 1.0)),
         F("scale_mode", "Scale Mode:", "enum", "Uniform", items=SCALE_MODES),
     ], _run_layout, paths=("UV Editor/Modify/Layout",), width=640, enabled=_layout_enabled,
         missing=("Method: Legacy", "Fix non-manifold geometry", "Packing Resolution, Packing Iterations",
-                 "Translate Shells (shells are always moved)", "Minimum / Maximum Shell Rotation")),
+                 "Translate Shells (shells are always moved)",
+                 "Minimum Shell Rotation, Maximum Shell Rotation (Rotation Steps only)")),
     Window("straighten_uvs", "Straighten UVs Options", "Straighten UVs", None, [
-        F("direction", "Straighten:", "enum", "UV", items=["UV", "U", "V"]),
-        F("angle", "Angle tolerance:", "float", tk.STRAIGHTEN_TOLERANCE, lo=0.0, hi=90.0),
+        F("direction", "Straighten Along:", "enum", "UV", items=["UV", "U", "V"]),
+        F("angle", "Angle:", "float", tk.STRAIGHTEN_TOLERANCE, lo=0.0, hi=90.0),
     ], _run_straighten, paths=("UV Editor/Modify/Straighten UVs",)),
     Window("randomize_shells", "Randomize Shells Options", "Randomize", None, [
         F("translate_u", "Translate:", "bool", True, text="U"),
         F("translate_v", "", "bool", True, text="V"),
         F("translate", "Units:", "float", tk.RANDOM_TRANSLATE, lo=0.001, hi=1.0),
         F("rotate_cw", "Rotate:", "bool", False, text="Clockwise"),
-        F("rotate_ccw", "", "bool", False, text="Counter-clockwise"),
+        F("rotate_ccw", "", "bool", False, text="Counterclockwise"),
         F("rotate", "Degrees:", "float", tk.RANDOM_ROTATE, lo=1.0, hi=180.0),
         F("scale_up", "Scale:", "bool", False, text="Up"),
         F("scale_down", "", "bool", False, text="Down"),
         F("scale", "Percent:", "float", tk.RANDOM_SCALE, lo=0.1, hi=100.0),
     ], _run_randomize, paths=("UV Editor/Modify/Randomize Shells",)),
-    Window("uv_grid", "UV Grid Options", "Apply and Close", None, [
-        F("tiles_u", "UDIM tiles across (U):", "int", 1, lo=1, hi=10),
-        F("tiles_v", "UDIM tiles up (V):", "int", 1, lo=1, hi=10),
-    ], _run_uv_grid, paths=("UV Editor/View/Grid",), click_saved=False),
+    Window("uv_grid", "UV Editor Grid Options", "Apply and Close", None, [
+        F("length", "Length and width:", "float", 10.0, lo=1.0, hi=100.0),
+        F("every", "Grid lines every:", "float", 0.1, lo=0.001, hi=1.0),
+        F("grid_lines", "", "bool", True, text="Grid lines"),
+        F("tile_lines", "", "bool", True, text="Tile Lines"),
+    ], _run_uv_grid, paths=("UV Editor/View/Grid",), click_saved=False,
+        missing=("Subdivisions: (Blender's UV grid draws one level of lines)", "Axes (Blender draws no UV axes)",
+                 "Subdivision lines", "Tile Labels (Blender's UDIM tiles are numbered only with a tiled image)",
+                 "Grid numbers: Hide / On axes / Along edge")),
 ]

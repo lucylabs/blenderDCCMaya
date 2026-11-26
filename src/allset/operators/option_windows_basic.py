@@ -25,9 +25,18 @@ def _run_group(context, v):
     grp = context.view_layer.objects.active
     if res == {'FINISHED'} and grp is not None:
         if v["group_under"] == "World" and grp.parent is not None:
-            world = grp.matrix_world.copy()
+            # Maya's group -world: the new group sits at the world origin (identity), its children keep their
+            # world positions (parity 3305: group under World with Center pivot)
+            from .parenting import parent_maya, unparent
+            kids = list(grp.children)
+            unparent(kids)
             grp.parent = None
-            grp.matrix_world = world
+            grp.matrix_parent_inverse.identity()
+            grp.matrix_basis.identity()
+            grp.delta_location = (0.0, 0.0, 0.0)
+            context.view_layer.update()
+            parent_maya(kids, grp)
+            context.view_layer.update()
         if v["pivot"] == "Center":
             from .freeze import center_pivot
             center_pivot(context, [grp])

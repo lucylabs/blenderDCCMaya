@@ -136,7 +136,7 @@ def test_menu_map_keys_are_in_the_data():
     paths = {p for p, _it in menu_sets.iter_items()}
     missing = [k for k in menu_map.MAP if k not in paths]
     assert not missing, f"mapped paths not in menu_data: {missing}"
-    assert len(menu_data.MENUS) == 43, len(menu_data.MENUS)      # Maya 2027 data: + the MASH menu
+    assert len(menu_data.MENUS) == 44, len(menu_data.MENUS)      # Maya 2027 data: + the MASH menu, + Arnold (MtoA)
     sets = [s[0] for s in menu_data.MENU_SETS]
     assert sets == ["commonMenuSet", "modelingMenuSet", "riggingMenuSet", "animationMenuSet",
                     "dynamicsMenuSet", "renderingMenuSet"], sets
@@ -193,7 +193,7 @@ def test_menu_set_switch_changes_menu_bar():
                                    "mainModifyMenu", "mainDisplayMenu", "mainWindowMenu")]
         assert menus[1:8] == common, menus
         assert mid("mainRigSkeletonsMenu") in menus and mid("mainMeshMenu") not in menus, menus
-        assert menus[-2:] == [mid("mainPipelineCacheMenu"), mid("MainHelpMenu")], menus
+        assert menus[-3:] == [mid("mainPipelineCacheMenu"), mid("mainArnoldMenu"), mid("MainHelpMenu")], menus
         assert ("prop", "menu_set", "") in log
         prefs.menu_set = 'modelingMenuSet'
         log.clear()

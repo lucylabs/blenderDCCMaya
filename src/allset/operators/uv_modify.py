@@ -11,7 +11,7 @@ import math
 
 import bmesh
 import bpy
-from bpy.props import EnumProperty, FloatProperty, IntProperty
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
 from mathutils import Vector
 
 from .. import compat, undo_steps
@@ -230,11 +230,15 @@ def _grid_v(y, cell):
     return lo + cell / 2 if y - lo <= hi - y else hi - cell / 2
 
 
-def match_grid(points, uv, grid_u=GRID, grid_v=GRID):
+def match_grid(points, uv, grid_u=GRID, grid_v=GRID, centre=True):
+    """centre False = Maya's Move UVs to Pixel border: the nearest grid line instead of the cell centre."""
     cu, cv = 1.0 / max(1, abs(grid_u)), 1.0 / max(1, abs(grid_v))
     for p in points:
         q = _get(p, uv)
-        _set(p, uv, Vector((_grid_u(q.x, cu), _grid_v(q.y, cv))))
+        if centre:
+            _set(p, uv, Vector((_grid_u(q.x, cu), _grid_v(q.y, cv))))
+        else:
+            _set(p, uv, Vector((round(q.x / cu) * cu, round(q.y / cv) * cv)))
     return len(points)
 
 
@@ -813,10 +817,17 @@ class ALLSET_OT_uv_match_grid(_ModOp, bpy.types.Operator):
     bl_label = "Match Grid"
     empty = "Select UVs"
 
+    # Match Grid Options (operators/option_windows_uirest_e.py): Grid U / V, Move UVs to Pixel center / border
+    grid_u: IntProperty(default=GRID, min=1, options={'SKIP_SAVE', 'HIDDEN'})
+    grid_v: IntProperty(default=GRID, min=1, options={'SKIP_SAVE', 'HIDDEN'})
+    centre: BoolProperty(default=True, options={'SKIP_SAVE', 'HIDDEN'})
+
     def run_points(self, context, ob, bm, uv, synced, pts, where):
         if synced and context.tool_settings.mesh_select_mode[2]:     # faces picked: their UVs only (like Maya)
-            return match_grid([p for p in pts if any(l.face.select and not l.face.hide for l in p)], uv)
-        return match_grid([pts[i] for i in selected_ids(bm, uv, synced, pts)], uv)
+            return match_grid([p for p in pts if any(l.face.select and not l.face.hide for l in p)], uv,
+                              self.grid_u, self.grid_v, self.centre)
+        return match_grid([pts[i] for i in selected_ids(bm, uv, synced, pts)], uv, self.grid_u, self.grid_v,
+                          self.centre)
 
 
 @undo_steps.no_redo_panel

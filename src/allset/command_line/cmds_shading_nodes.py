@@ -548,6 +548,8 @@ def new_node(maya_type, name=None, category=None):
     cat = category or TYPES[maya_type]["cat"]
     used = [list_entry(g) for g in all_nodes() if g is not group and g.get(LIST_PROP) is not None]
     index = 1 + max((u[1] for u in used if u[0] == cat), default=-1)
+    from . import cmds_arnold_ops     # Arnold nodes share Maya's default lists (tag arnold)
+    index = max(index, cmds_arnold_ops.list_floor(cat))
     group[LIST_PROP] = f"{cat}:{index}"
     _put(group, ATTRS_PROP, {})
     _put(group, IN_PROP, {})

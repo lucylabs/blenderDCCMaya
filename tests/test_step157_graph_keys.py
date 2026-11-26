@@ -89,8 +89,9 @@ def _window(path):
 
 def test_key_windows_bound_to_editor_edit_menus():
     for ed in ("Graph Editor", "Dope Sheet"):
-        for edit, key in (("Delete", "delete_keys"), ("Cut", "cut_keys"), ("Copy", "copy_keys"),
-                          ("Paste", "paste_keys"), ("Scale", "scale_keys"), ("Snap", "snap_keys")):
+        # the editors' own windows (no Objects / Hierarchy / Channels rows, GUI Maya 2027.3): option_windows_uirest_e
+        for edit, key in (("Delete", "e_delete_keys"), ("Cut", "e_cut_keys"), ("Copy", "e_copy_keys"),
+                          ("Paste", "paste_keys"), ("Scale", "e_scale_keys"), ("Snap", "e_snap_keys")):
             assert _window(f"{ed}/Edit/{edit}").key == key, (ed, edit)
 
 

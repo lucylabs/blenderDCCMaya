@@ -49,7 +49,7 @@ class FApplyColor(FColor):
     """Apply Color's colour: Maya stores the value as is (0.5 grey, any float)."""
 
     def __init__(self):
-        super().__init__("color", "Color value:", (0.5, 0.5, 0.5))
+        super().__init__("color", "Color:", (0.5, 0.5, 0.5))
 
 
 WINDOWS = [

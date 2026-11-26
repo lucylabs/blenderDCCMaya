@@ -337,22 +337,38 @@ _OPTION_BOX = BoolProperty(options={'HIDDEN', 'SKIP_SAVE'},
 
 
 class ALLSET_OT_open_scene(bpy.types.Operator):
-    """Open a scene; the file browser starts in the project's scenes folder (Maya Open Scene)"""
+    """Open a scene (.blend or Maya ASCII .ma) from the project's scenes folder (Maya Open Scene)"""
     bl_idname = "allset.open_scene"
     bl_label = "Open Scene"
 
     option_box: _OPTION_BOX
+    filepath: StringProperty(subtype='FILE_PATH', options={'SKIP_SAVE'})
+    filter_glob: StringProperty(default="*.blend;*.ma;*.mb", options={'HIDDEN'})
 
     def invoke(self, context, event):
         path = open_path(context)
         if path:
-            result = bpy.ops.wm.open_mainfile('INVOKE_DEFAULT', filepath=path)
-            browse_from_later(path)
-            return result
-        return bpy.ops.wm.open_mainfile('INVOKE_DEFAULT')
+            self.filepath = path
+        context.window_manager.fileselect_add(self)
+        return {'RUNNING_MODAL'}
 
     def execute(self, context):
-        return self.invoke(context, None)
+        path = bpy.path.abspath(self.filepath)
+        if not path or os.path.isdir(path):
+            return self.invoke(context, None)
+        ext = os.path.splitext(path)[1].lower()
+        if ext in (".ma", ".mb"):       # Maya ASCII: a new scene, then the file (mel/ma_io.open_ma)
+            from ..mel import ma_io
+            try:
+                b = ma_io.open_ma(path)
+            except Exception as ex:
+                self.report({'ERROR'}, str(ex))
+                return {'CANCELLED'}
+            for msg in b.skipped[:20]:
+                self.report({'WARNING'}, msg)
+            results.result(self, f"Opened {os.path.basename(path)}: {len(b.made)} object(s)")
+            return {'FINISHED'}
+        return bpy.ops.wm.open_mainfile('EXEC_DEFAULT', filepath=path)
 
 
 class ALLSET_OT_save_scene_as(bpy.types.Operator):

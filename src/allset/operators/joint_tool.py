@@ -231,6 +231,8 @@ class ALLSET_OT_joint_tool(bpy.types.Operator):
         return self._finish(context)
 
     def invoke(self, context, event):
+        from ..ui import tool_settings_uirest     # start with the Tool Settings (Maya's current context)
+        tool_settings_uirest.load(self, context)
         if context.window is None:
             return {'CANCELLED'}
         # Maya never branches from a joint selected before the tool starts (joint1 selected, two

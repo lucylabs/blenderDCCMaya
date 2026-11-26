@@ -64,6 +64,7 @@ class Writer:
         self.assign = {}
         self.count = {"groupId": 0}
         self.skipped = []
+        self.referenced = set()
 
     def emit(self, line):
         self.out.append(line)
@@ -72,6 +73,8 @@ class Writer:
     def transforms(self):
         c = self.c
         names = [n for n in (c.ls(type="transform") or []) if n not in STARTUP_CAMERAS]
+        # constraint nodes are transforms in Maya's ls too: written by ma_constraints under their owners
+        names = [n for n in names if not str(c.nodeType(n)).endswith("Constraint")]
         if self.selection:
             keep = set()
             for s in c.ls(selection=True, type="transform") or []:
@@ -259,6 +262,11 @@ class Writer:
                 self.emit(f'\tsetAttr ".los" -type "double3" {_nums(ls)} ;')
         elif typ == "nurbsCurve" and ob is not None and ob.type == 'CURVE':
             self.write_curve(name, shape, ob)
+        elif typ == "nurbsSurface" and ob is not None and ob.type == 'SURFACE':
+            from . import ma_surfaces
+            ma_surfaces.write(self, name, shape, ob)
+        elif _arnold().write_shape(self, name, shape, typ):
+            pass
         else:
             self.skipped.append(f"{typ} {shape}: not written")
 
@@ -605,7 +613,9 @@ class Writer:
 
     def write_materials(self):
         for sg, mat in self.materials_out:
-            if mat:
+            if mat and _arnold().write_material(self, sg, mat):
+                pass
+            elif mat:
                 mtype = self.c.nodeType(mat)
                 if mtype not in ma_build.SHADERS:
                     mtype = "lambert"
@@ -733,7 +743,13 @@ class Writer:
     # --- all ------------------------------------------------------------------------------------------------------
     def write(self, path):
         self.header(path)
+        from . import ma_refs
+        refs = ma_refs.plan(self)
+        ma_refs.write_head(self, refs)
         names, parent = self.transforms()
+        if self.referenced:     # Maya loads a reference's nodes from its file
+            names = [n for n in names if n not in self.referenced]
+            parent = {n: (p if p not in self.referenced else None) for n, p in parent.items()}
         self.later = []
         self.plan_shading(names)
         self.deformers = self.plan_deformers(names)
@@ -742,7 +758,11 @@ class Writer:
                 self.write_transform(n, parent[n])
             except Exception as ex:
                 self.skipped.append(f"{n}: {ex}")
+        ma_refs.write_nodes(self, refs)
+        from . import ma_constraints
+        ma_constraints.write(self, names)
         self.write_materials()
+        _arnold().write_rest(self, names)
         self.out.extend(self.later)
         self.animation(names)
         self.object_sets(names)
@@ -795,6 +815,11 @@ def _short(a):
     m = {"translateX": "tx", "translateY": "ty", "translateZ": "tz", "rotateX": "rx", "rotateY": "ry",
          "rotateZ": "rz", "scaleX": "sx", "scaleY": "sy", "scaleZ": "sz", "visibility": "v"}
     return m.get(a, a)
+
+
+def _arnold():
+    from . import ma_arnold          # Arnold (MtoA) nodes (tag arnold)
+    return ma_arnold
 
 
 def write(path, selection=False, cmds=None):

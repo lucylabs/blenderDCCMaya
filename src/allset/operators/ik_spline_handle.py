@@ -240,6 +240,8 @@ class ALLSET_OT_ik_spline_handle(bpy.types.Operator):
     # --- click tool: start joint, end joint, then (Auto create curve off) the curve ------------------------
 
     def invoke(self, context, event):
+        from ..ui import tool_settings_uirest     # start with the Tool Settings (Maya's current context)
+        tool_settings_uirest.load(self, context)
         from .skin import selected_pair
         pair = selected_pair(context)
         curve = self._existing_curve(context)

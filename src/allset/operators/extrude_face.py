@@ -346,7 +346,10 @@ def extrude(bm, faces, thickness=0.0, local_translate_z=0.0, offset=0.0, divisio
         v[src] = v.index + 1
     bm.faces.ensure_lookup_table()
     faces = [bm.faces[i] for i in picked]
+    walls = _wall_uv_plan(bm, faces, src, keep_faces_together)
+    old_faces = set(bm.faces)
     caps, levels, vectors = extrude_topology(bm, faces, divisions, keep_faces_together, direction, fallback)
+    _wall_uvs(bm, old_faces, caps, src, walls)
     # an inner vertex of a middle level is gone once the next level is extruded (Maya has only the cap's)
     levels = [{key: v for key, v in found.items() if v.is_valid} for found in levels]
     moved = moved_vertices(levels, vectors, unit)
@@ -377,6 +380,46 @@ def extrude(bm, faces, thickness=0.0, local_translate_z=0.0, offset=0.0, divisio
     bm.normal_update()
     harden_sides(caps, moved)
     return caps, moved
+
+
+def _wall_uv_plan(bm, faces, src, together):
+    """Per border edge of the extruded faces (keyed by its two source vertex ids): the extruded face's UVs at its
+    two ends. Maya's side walls take the extruded face's UVs, never the outer neighbour's (bmesh copies the
+    neighbour's corners, which differs on a UV seam: the cube's side edges; parity 3550_ma_history_chain)."""
+    layers = list(bm.loops.layers.uv)
+    if not layers:
+        return None
+    sel = set(faces)
+    plan = {}
+    for f in faces:
+        for lp in f.loops:
+            if together and sum(1 for g in lp.edge.link_faces if g in sel) != 1:
+                continue
+            nx = lp.link_loop_next
+            a, b = lp.vert[src], nx.vert[src]
+            uv = {a: [lp[l].uv.copy() for l in layers], b: [nx[l].uv.copy() for l in layers]}
+            plan.setdefault(frozenset((a, b)), []).append(uv)
+    return layers, plan
+
+
+def _wall_uvs(bm, old_faces, caps, src, walls):
+    """Give the new side walls the extruded face's UVs (``_wall_uv_plan``); a wall two extruded faces could own
+    (faces extruded apart along a shared edge) keeps bmesh's."""
+    if not walls:
+        return
+    layers, plan = walls
+    capset = set(caps)
+    for f in bm.faces:
+        if f in old_faces or f in capset:
+            continue
+        keys = {v[src] for v in f.verts}
+        got = plan.get(frozenset(keys)) if len(keys) == 2 else None
+        if not got or len(got) != 1:
+            continue
+        uv = got[0]
+        for lp in f.loops:
+            for k, layer in enumerate(layers):
+                lp[layer].uv = uv[lp.vert[src]][k]
 
 
 SMOOTHING_ANGLE = 30.0     # polyExtrudeFace smoothingAngle default

@@ -17,6 +17,13 @@ public "help" command of Maya 2027 (master/maya_dump_cmd_syntax.py). It holds
 no Autodesk documentation text; licensed GPL-3.0-or-later like the code.
 Review before any release (see CLAUDE.md, commercial release checklist).
 
+command_line/arnold_nodes.json (made by tools/gen_arnold_data.py) is the attribute
+table of the kit's Arnold (MtoA) layer: node type names, attribute names, types,
+default values, ranges and enum names, read through public maya.cmds queries
+(listAttr / attributeQuery / getAttr) in Maya 2027 with MtoA 5.6.4
+(master/maya_dump_arnold.py). It holds no Autodesk documentation text; licensed
+GPL-3.0-or-later like the code. Review before any release (see CLAUDE.md).
+
 i18n/template_en.json (made by tools/gen_i18n_template.py) lists the
 interface texts of the kit for translators and is licensed
 GPL-3.0-or-later like the code.

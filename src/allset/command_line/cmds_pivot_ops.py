@@ -100,14 +100,15 @@ _EDIT = (("rotatePivot", "rp"), ("scalePivot", "sp"), ("pivots", "piv"), ("rotat
          ("centerPivotsOnComponents", "cpc"), ("zeroTransformPivots", "ztp"))
 
 
-def _query(ob, flag, ws):
+def _query(ob, flag, ws, os_=False):
     bpy.context.view_layer.update()
     if flag in ("rp", "sp", "piv"):
         if ws:
             rp = _maya_point(_piv.world_rotate_pivot(ob))
             sp = _maya_point(_piv.world_scale_pivot(ob))
         else:
-            rp = _ui(_piv.get(ob, "rotatePivot"))
+            # -os: the object-space point under the rotate pivot; no flag: the attribute (Maya 2027, parity 3307)
+            rp = _ui(_piv.rotate_pivot_object(ob) if os_ else _piv.get(ob, "rotatePivot"))
             sp = _ui(_piv.get(ob, "scalePivot"))
         return rp if flag == "rp" else sp if flag == "sp" else sp + rp      # Maya: -piv = scale pivot, then rotate
     if flag == "ra":
@@ -125,7 +126,7 @@ def xform(*args, **kwargs):
         for long, short in _QUERY:
             if kw.get(long) or kw.get(short):
                 ws = bool(kw.get("worldSpace") or kw.get("ws"))
-                return _query(_shim._objects(args)[0], short, ws)
+                return _query(_shim._objects(args)[0], short, ws, bool(kw.get("objectSpace") or kw.get("os")))
         return _BASE["xform"](*args, **kwargs)
     if not any(_has(kw, long, short) for long, short in _EDIT):
         out = _BASE["xform"](*args, **kwargs)
@@ -167,7 +168,7 @@ def xform(*args, **kwargs):
                 _piv.set_pivots(ob, _world_point(v), which, world=True, relative=relative, preserve=preserve)
             else:
                 _piv.set_pivots(ob, _shim.from_maya(_bu(v)), which, world=False, relative=relative,
-                                preserve=preserve)
+                                preserve=preserve, object_space=bool(kw.get("objectSpace") or kw.get("os")))
             bpy.context.view_layer.update()
         if mine["cp"] or mine["cpc"]:
             from ..operators import freeze

@@ -9,7 +9,8 @@ import bpy
 
 from .. import compat
 from .anim_layer_members import bone_path, target_layer
-from .anim_layer_tracks import BASE, _evaluate, _fcurve, is_scale, layers, _leaf, _slot, _strip, strip_weight, tracks
+from .anim_layer_tracks import (BASE, drop_static, _evaluate, _fcurve, is_scale, layers, _leaf, _slot, static_curve,
+                                _strip, strip_weight, tracks)
 
 
 def settle_base(scene, ob, prefixes):
@@ -81,6 +82,8 @@ def _steps(ob, path, index, frame, scene, ev=None):
             continue
         st = _strip(tr)
         fc = _fcurve(st.action, path, index)
+        if fc is None and st.blend_type == 'REPLACE':
+            fc = static_curve(st.action, path, index)       # an Override layer's static value
         w = strip_weight(st, frame, ev)
         if st.blend_type == 'REPLACE':
             mode = 'REPLACE'
@@ -292,6 +295,11 @@ def key_pose_bone(pb, path, index, frame=None, scene=None):
 
 
 def _new_fcurve(ob, act, path, index):
+    if static_curve(act, path, index) is not None:     # an Override layer's static value becomes a real curve
+        drop_static(act, path, index)
+        return static_curve(act, path, index) or next(
+            (fc for fc in compat.action_fcurves(act, _slot(act)) if fc.data_path == path and fc.array_index == index),
+            None)
     ad = ob.animation_data
     keep, keep_slot = ad.action, getattr(ad, "action_slot", None)
     try:

@@ -166,18 +166,19 @@ def insert_key(ob, key, frame, value=None, breakdown=False):
 # where it is (a Free handle side, nothing stored)
 TANGENT_KINDS = {"auto": "AUTO", "spline": "SPLINE", "clamped": "CLAMPED", "linear": "LINEAR", "flat": "FLAT",
                  "step": "STEPPED", "stepnext": "STEPPED_NEXT", "plateau": "PLATEAU", "fixed": "FIXED",
-                 "autoease": "AUTOEASE", "automix": "AUTOMIX", "autocustom": "AUTOCUSTOM"}
+                 "autoease": "AUTOEASE", "automix": "AUTOMIX", "autocustom": "AUTOCUSTOM", "slow": "SLOW",
+                 "fast": "FAST"}
 TANGENT_NAMES = {k: n for n, k in TANGENT_KINDS.items()}
 _SIDE_HANDLE = {"AUTO": 'AUTO_CLAMPED', "CLAMPED": 'AUTO_CLAMPED', "PLATEAU": 'AUTO_CLAMPED', "SPLINE": 'AUTO',
                 "LINEAR": 'VECTOR', "FLAT": 'FREE', "FIXED": 'FREE', "AUTOEASE": 'AUTO_CLAMPED',
-                "AUTOMIX": 'AUTO_CLAMPED', "AUTOCUSTOM": 'AUTO_CLAMPED'}
+                "AUTOMIX": 'AUTO_CLAMPED', "AUTOCUSTOM": 'AUTO_CLAMPED', "SLOW": 'FREE', "FAST": 'FREE'}
 
 
 def tangent_kind(name):
     kind = TANGENT_KINDS.get(str(name))
     if kind is None:
         raise ValueError(f"Invalid tangent type '{name}' (auto, autoease, automix, autocustom, spline, clamped, "
-                         "linear, flat, step, stepnext, plateau, fixed)")
+                         "linear, flat, step, stepnext, plateau, fixed, slow, fast)")
     return kind
 
 

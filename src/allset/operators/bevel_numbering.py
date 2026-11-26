@@ -170,6 +170,12 @@ def _renumber(bm, plan, old_verts, flay, made, new_verts, merged=False):
         if len(hit) != 1:
             return
         long_edges.append(hit[0])
+        # its strip's other long edge follows at once (Maya: per bevelled edge both long edges, parity 3409: four
+        # parallel cube edges bevelled -> [1,3] [2,0] [4,6] [7,5] ...)
+        other = [e for e in bm.edges if e is not hit[0] and {owner[e.verts[0]], owner[e.verts[1]]} == {s, t}
+                 and any(g in made for g in e.link_faces)]
+        if len(other) == 1:
+            long_edges.append(other[0])
     starts = _strip_starts(plan, made_owners, owner)
     shift = plan.get("shift", {})
     for f in bm.faces:              # Maya starts such a face one corner earlier: at the bevelled edge's far end

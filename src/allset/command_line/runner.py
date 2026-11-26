@@ -99,18 +99,21 @@ def _remember(source):
 
 RENDER_SETUP = "maya.app.renderSetup.model.renderSetup"
 STEREO = "maya.app.stereo.stereoCameraRig"      # Maya's stereo camera rig API (stereo_camera_rig.py)
+MASH_API = "MASH.api"                          # Maya's MASH Python API (mash_api.py)
 
 
 def _maya_import(node):
     """Replacement text of an import statement that names ``maya`` / ``maya.cmds``, else None."""
     if isinstance(node, ast.Import):
-        if not any(a.name in ("maya", "maya.cmds", "maya.mel") or (a.name in (RENDER_SETUP, STEREO) and a.asname)
-                   for a in node.names):
+        if not any(a.name in ("maya", "maya.cmds", "maya.mel") or
+                   (a.name in (RENDER_SETUP, STEREO, MASH_API) and a.asname) for a in node.names):
             return None
         parts = []
         for a in node.names:
             if a.name == RENDER_SETUP and a.asname:        # Maya's Render Setup API (render_setup.py)
                 parts.append(f"from {_PKG} import render_setup as {a.asname}")
+            elif a.name == MASH_API and a.asname:          # Maya's MASH Python API (mash_api.py)
+                parts.append(f"from {_PKG} import mash_api as {a.asname}")
             elif a.name == STEREO and a.asname:
                 parts.append(f"from {_PKG} import stereo_camera_rig as {a.asname}")
             elif a.name == "maya.cmds" and a.asname:
@@ -125,6 +128,8 @@ def _maya_import(node):
     if isinstance(node, ast.ImportFrom) and node.level == 0:
         if node.module == "maya.app.stereo" and all(a.name == "stereoCameraRig" for a in node.names):
             return "; ".join(f"from {_PKG} import stereo_camera_rig as {a.asname or a.name}" for a in node.names)
+        if node.module == "MASH" and all(a.name == "api" for a in node.names):
+            return "; ".join(f"from {_PKG} import mash_api as {a.asname or a.name}" for a in node.names)
         if node.module == "maya.cmds":
             names = ", ".join(a.name + (f" as {a.asname}" if a.asname else "") for a in node.names)
             return f"from {_PKG}.cmds_shim import {names}"

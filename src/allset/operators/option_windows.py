@@ -136,6 +136,11 @@ def _extend():
         WINDOWS.extend(_m.WINDOWS)      # uifix lane: windows matched to GUI Maya 2027.3 (parity/ui)
     from . import anim_layer_merge
     WINDOWS.extend(anim_layer_merge.windows())    # alayer lane: Animation Layer Editor Merge Layers Options
+    from . import (option_windows_uirest_a, option_windows_uirest_b, option_windows_uirest_c,
+                   option_windows_uirest_d, option_windows_uirest_e)
+    for _m in (option_windows_uirest_a, option_windows_uirest_b, option_windows_uirest_c, option_windows_uirest_d,
+               option_windows_uirest_e):
+        WINDOWS.extend(_m.WINDOWS)      # uirest lane: the option boxes uifix left (parity/ui)
 
 
 _extend()

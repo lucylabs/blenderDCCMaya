@@ -248,6 +248,8 @@ class _CurveDrawTool:
         return {'FINISHED'} if ob is not None else {'CANCELLED'}
 
     def invoke(self, context, event):
+        from ..ui import tool_settings_uirest     # start with the Tool Settings (Maya's current context)
+        tool_settings_uirest.load(self, context)
         if context.window is None:
             return self.execute(context)
         self._drawing = Drawing(self.kind, self._degree())

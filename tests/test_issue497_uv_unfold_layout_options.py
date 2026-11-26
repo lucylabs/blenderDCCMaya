@@ -77,7 +77,7 @@ def _close(a, b, tol=1e-3):
 def test_windows_open_from_the_option_boxes():
     unfold, layout = ow.find_path(UNFOLD), ow.find_path(LAYOUT)
     assert unfold is not None and unfold.key == "uv_unfold" and unfold.action == "Unfold"
-    assert layout is not None and layout.key == "uv_layout" and layout.action == "Layout"
+    assert layout is not None and layout.key == "uv_layout" and layout.action == "Layout UVs"
     assert box.option_kind(UNFOLD) == box.option_kind(LAYOUT) == "window"
     assert hasattr(bpy.ops.allset, "opt_uv_unfold") and hasattr(bpy.ops.allset, "opt_uv_layout")
     d = unfold.defaults()
@@ -91,7 +91,7 @@ def test_windows_open_from_the_option_boxes():
     assert unfold.missing and layout.missing, "fields Blender has no counterpart for are listed greyed"
     # greyed until their switch is on (like Maya)
     assert not layout.enabled(d, "rotate_step") and layout.enabled({**d, "rotate": True}, "rotate_step")
-    assert not layout.enabled(d, "region_min_u") and layout.enabled({**d, "region": "Custom"}, "region_min_u")
+    assert not layout.enabled(d, "region_u") and layout.enabled({**d, "region": "Custom"}, "region_u")
 
 
 def test_layout_default_fills_0_1_without_turning():
@@ -122,8 +122,8 @@ def test_layout_packing_region_and_tile_padding():
 def test_layout_custom_region_and_non_uniform_scale():
     _reset()
     ob = _cube()
-    v = {**ow.current("uv_layout"), "region": "Custom", "region_min_u": 0.2, "region_max_u": 0.6,
-         "region_min_v": 0.1, "region_max_v": 0.9, "scale_mode": "Non-Uniform"}
+    v = {**ow.current("uv_layout"), "region": "Custom", "region_u": (0.2, 0.6),
+         "region_v": (0.1, 0.9), "scale_mode": "Non-Uniform"}
     assert bpy.ops.allset.opt_uv_layout('EXEC_DEFAULT', **v) == {'FINISHED'}
     lo_u, hi_u, lo_v, hi_v = _box(_uvs(ob))
     for got, want in ((lo_u, 0.2), (hi_u, 0.6), (lo_v, 0.1), (hi_v, 0.9)):

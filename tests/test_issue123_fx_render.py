@@ -273,7 +273,8 @@ def test_transform_constraint_is_hook_to_new_object():
     hook = next(m for m in cloth.modifiers if m.type == 'HOOK')
     new = set(bpy.data.objects) - before
     assert len(new) == 1 and hook.object in new and hook.object.type == 'EMPTY'
-    for label in ("Disable Collision", "Remove Dynamic Constraint", "Select Members", "Add Members",
+    for label in ("Remove Dynamic Constraint",       # Disable Collision: mapped by the uirest lane (cmds look-alike)
+                  "Select Members", "Add Members",
                   "Remove Members", "Replace Members"):
         path = f"nConstraint/{label}"
         assert path not in menu_map.MAP and notices.greyed_notice(path) is not None, path

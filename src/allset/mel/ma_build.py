@@ -28,7 +28,7 @@ import bpy
 from . import ma_file as F
 
 SHAPES = {"mesh", "camera", "pointLight", "spotLight", "directionalLight", "ambientLight", "areaLight", "locator",
-          "nurbsCurve", "volumeLight"}
+          "nurbsCurve", "volumeLight", "nurbsSurface"}
 CREATORS = {"polyCube": "polyCube", "polySphere": "polySphere", "polyCylinder": "polyCylinder",
             "polyCone": "polyCone", "polyPlane": "polyPlane", "polyTorus": "polyTorus", "polyPipe": "polyPipe",
             "polyPrism": "polyPrism", "polyPyramid": "polyPyramid", "polyHelix": "polyHelix",
@@ -60,6 +60,7 @@ TANGENTS = {1: "fixed", 2: "linear", 3: "flat", 5: "step", 6: "slow", 7: "fast",
 # (Autodesk Node and Attribute Reference, animCurve: keyTanInType / keyTanOutType / tangentType)
 SHADERS = {"lambert", "blinn", "phong", "phongE", "standardSurface", "openPBRSurface", "surfaceShader",
            "anisotropic", "rampShader", "aiStandardSurface"}
+DEFORMERS = {"skinCluster", "blendShape", "tweak", "cluster", "nonLinear", "ffd", "wire"}
 DEFAULT_NODES = {"persp", "top", "front", "side", "perspShape", "topShape", "frontShape", "sideShape"}
 TRANSFORM_LONG = {"t": "translate", "r": "rotate", "s": "scale", "sh": "shear", "ro": "rotateOrder",
                   "v": "visibility", "jo": "jointOrient", "radi": "radius", "ra": "rotateAxis"}
@@ -104,10 +105,14 @@ class Builder:
     def build(self):
         c = self.cmds
         self.units()
-        for st in self.sc.references:
-            self.warn("reference not loaded: file " + " ".join(str(t) for t in st))
+        from . import ma_refs
+        ma_refs.read(self)
         dag = [n for n in self.sc.order if self._is_dag_transform(n)]
+        from . import ma_arnold          # Arnold (MtoA) nodes (tag arnold)
+        ma_arnold.pre_objects(self)
         for n in dag:
+            if n.name in self.made:
+                continue
             try:
                 self.make_object(n)
             except Exception as ex:      # one node the kit can't make must not stop the file
@@ -127,7 +132,8 @@ class Builder:
         for n in dag:
             if n.name in self.made:
                 self.custom_attrs(n)
-        for n in self.sc.order:
+        # deformers in stack order: blend shapes first (Blender evaluates shape keys before the skin's modifier)
+        for n in sorted(self.sc.order, key=lambda n: n.type != "blendShape"):
             try:
                 if n.type == "skinCluster":
                     self.skin(n)
@@ -135,10 +141,14 @@ class Builder:
                     self.blend_shape(n)
             except Exception as ex:
                 self.warn(f"{n.type} {n.name}: {ex}")
+        from . import ma_constraints
+        ma_constraints.read(self)
+        ma_arnold.read(self)
         self.materials()
         self.sets_and_layers()
         self.animation()
         self.connections()
+        ma_arnold.connect(self)
         self.scene_settings()
         for plug in self.locks:
             try:
@@ -240,6 +250,9 @@ class Builder:
                 self._set(f"{obj}.localScale", ls)
         elif t == "nurbsCurve":
             self.make_curve(n, shape)
+        elif t == "nurbsSurface":
+            from . import ma_surfaces
+            ma_surfaces.make(self, n, shape)
         else:
             self.warn(f"{t} {shape.name}: not made")
             self.made[n.name] = c.group(em=True, n=n.name)
@@ -706,13 +719,23 @@ class Builder:
                     self.warn(f"setAttr {obj}.{ln}: {ex}")
 
     # --- deformers ------------------------------------------------------------------------------------------------
-    def _deformed_shape(self, node):
+    def _deformed_shape(self, node, seen=None):
+        """The shape a deformer's output reaches, through the deformers after it in a stack (Orig -> blendShape ->
+        skinCluster -> shape)."""
+        seen = seen if seen is not None else set()
+        seen.add(node.name)
         for src, dst in self.sc.outgoing(node.name):
             _n, a = _plug(src)
             if a.startswith("og[") or a.startswith("outputGeometry["):
-                shape = self.sc.node(_plug(dst)[0])
-                if shape is not None and shape.parent is not None:
-                    return shape
+                nxt = self.sc.node(_plug(dst)[0])
+                if nxt is None or nxt.name in seen:
+                    continue
+                if nxt.parent is not None:
+                    return nxt
+                if nxt.type in DEFORMERS:
+                    got = self._deformed_shape(nxt, seen)
+                    if got is not None:
+                        return got
         return None
 
     def skin(self, node):
@@ -868,9 +891,9 @@ class Builder:
     # --- materials ------------------------------------------------------------------------------------------------
     def materials(self):
         c = self.cmds
-        made_mats = {}
+        made_mats = dict(getattr(self, "ai_materials", {}))      # Arnold shaders made by ma_arnold.read
         for n in self.sc.order:
-            if n.type in SHADERS:
+            if n.type in SHADERS and n.name not in made_mats:
                 try:
                     m = c.shadingNode(n.type, asShader=True, n=n.name)
                     made_mats[n.name] = m

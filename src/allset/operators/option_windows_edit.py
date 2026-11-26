@@ -156,8 +156,21 @@ def _run_snap(context, v):
 
 
 def _paths(command, edit):
-    """Main-menu paths of a key window + the Graph Editor / Dope Sheet Edit menu box."""
-    return (f"Key/{command}", f"Edit/Keys/{command}", f"Graph Editor/Edit/{edit}", f"Dope Sheet/Edit/{edit}")
+    """Main-menu paths of a key window + the Graph Editor / Dope Sheet Edit menu box (Paste; the editors' Cut / Copy /
+    Delete / Scale / Snap windows have no Objects / Hierarchy / Channels rows: option_windows_uirest_e)."""
+    main = (f"Key/{command}", f"Edit/Keys/{command}")
+    return main if edit in ("Cut", "Copy", "Delete", "Scale", "Snap") else main + (
+        f"Graph Editor/Edit/{edit}", f"Dope Sheet/Edit/{edit}")
+
+
+def _cut_copy_enabled(values, name):
+    # Maya greys Start / End time unless Time range is Start/End, and Method / Adjustment / Connect with Time range
+    # All (uirest_a, GUI Maya 2027.3 recording); Range collapses by itself (cutKey -option areaCollapse)
+    if name in ("start", "end"):
+        return values["time_range"] == "Start/End"
+    if name in ("method", "adjustment", "connect"):
+        return values["time_range"] != "All" and (name == "method" or values["method"] != "Range")
+    return True
 
 
 _DELETE_TAIL = [
@@ -168,13 +181,12 @@ _DELETE_TAIL = [
 KEY_WINDOWS = [
     Window("delete_keys", "Delete Keys Options", "Delete Keys", None, _scope_fields() + _DELETE_TAIL, _run_delete,
            paths=_paths("Delete Keys", "Delete"), missing=(_CONTROL_POINTS,)),
-    Window("cut_keys", "Cut Keys Options", "Cut Keys", None, _scope_fields(objects=False) + _DELETE_TAIL, _run_cut,
-           paths=_paths("Cut Keys", "Cut"),
-           missing=(_CONTROL_POINTS, "Method: Range (cutKey has no area option)")),
+    Window("cut_keys", "Cut Keys Options", "Cut Keys", None, _scope_fields(objects=False) + [
+        F("method", "Method:", "enum", "Keys", items=("Keys", "Segments", "Range"))] + _DELETE_TAIL[1:], _run_cut,
+           paths=_paths("Cut Keys", "Cut"), missing=(_CONTROL_POINTS,), enabled=_cut_copy_enabled),
     Window("copy_keys", "Copy Keys Options", "Copy Keys", None, _scope_fields(objects=False) + [
-        F("method", "Method:", "enum", "Keys", items=("Keys", "Segments"))], _run_copy,
-        paths=_paths("Copy Keys", "Copy"),
-        missing=(_CONTROL_POINTS, "Method: Range (copyKey has no area option)")),
+        F("method", "Method:", "enum", "Keys", items=("Keys", "Segments", "Range"))], _run_copy,
+        paths=_paths("Copy Keys", "Copy"), missing=(_CONTROL_POINTS,), enabled=_cut_copy_enabled),
     Window("paste_keys", "Paste Keys Options", "Paste Keys", None, [
         F("time_range", "Time range:", "enum", "Current", items=("Start", "Start/End", "Current", "Clipboard")),
         F("start", "Start time:", "float", 0.0, lo=-1e6, hi=1e6), F("end", "End time:", "float", 10.0, lo=-1e6, hi=1e6),

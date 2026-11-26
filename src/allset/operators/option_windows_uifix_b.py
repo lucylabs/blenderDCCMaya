@@ -221,22 +221,32 @@ WINDOWS += [
     Window("orient_joint", "Orient Joint Options", "Orient", ("allset.orient_joint", {}), [
         F("to_world", "Orient Joint to World:", "bool", False),
         F("primary", "Primary Axis:", "enum", "X", items=("X", "Y", "Z")),
-        F("secondary", "Secondary Axis:", "enum", "Y", items=("X", "Y", "Z")),
+        F("secondary", "Secondary Axis:", "enum", "Y", items=("X", "Y", "Z", "None")),
         F("world_axis", "Secondary Axis World Orientation:", "enum", "Z", items=("X", "Y", "Z")),
         F("world_sign", "", "enum", "+", items=("+", "-")),
         # labelled (not check box text): Maya's unlabelled sign menus must not pair with them
         F("auto_secondary", "Auto orient secondary axis", "bool", True),
         F("children", "Orient children of selected joints", "bool", True)],
         _op_run("allset.orient_joint", to_world=lambda v: v["to_world"], primary=lambda v: v["primary"],
-                secondary=lambda v: v["secondary"], world=lambda v: v["world_axis"] + v["world_sign"],
+                secondary=lambda v: _secondary(v),
+                world=lambda v: "NONE" if v["secondary"] == "None" else v["world_axis"] + v["world_sign"],
                 auto_secondary=lambda v: v["auto_secondary"], children=lambda v: v["children"]),
         paths=("Skeleton/Orient Joint",),
-        enabled=lambda values, name: not values["to_world"] or name in ("to_world", "children"),
-        missing=("Primary Axis: - (the primary axis points down the chain)", "Secondary Axis: None",
+        enabled=lambda values, name: (not values["to_world"] or name in ("to_world", "children")) and not (
+            values["secondary"] == "None" and name in ("world_axis", "world_sign", "auto_secondary")),
+        missing=("Primary Axis: - (the primary axis points down the chain)",
                  "Reorient the local scale axes (a bone has no separate scale axes)"),
         # the world orientation is a scene direction: Maya's Y + = the scene's up (Blender Z +) with the Y-up display
         yup_axes=_signed_world),
 ]
+
+
+def _secondary(v):
+    """Secondary Axis None: Maya picks the secondary axis itself (the next axis after the primary: X -> xyz,
+    Y -> yzx, Z -> zxy) with no world orientation (sao none)."""
+    if v["secondary"] != "None":
+        return v["secondary"]
+    return {"X": "Y", "Y": "Z", "Z": "X"}[v["primary"]]
 
 
 # --- Deform > Blend Shape > Add (coordinator, uifix) -----------------------------------------------------------------

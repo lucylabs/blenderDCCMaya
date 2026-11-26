@@ -97,8 +97,8 @@ def test_double_click_event_and_ctrl_click():
 
 def test_double_click_redo_kind_takes_the_first_run_back():
     _fresh()
-    redo = next((p for p in menu_sets.menu_map.MAP if p.split("/")[0] == "Mesh"
-                 and menu_sets.option_kind(p) == "redo"), None)
+    # (every Mesh menu box opens a Maya window since the uirest lane: any menu's redo-kind item)
+    redo = next((p for p in menu_sets.menu_map.MAP if menu_sets.option_kind(p) == "redo"), None)
     assert redo is not None
     log = []
     saved = shelf_run.bpy

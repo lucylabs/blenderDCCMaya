@@ -25,7 +25,7 @@ from .modify_maya import selection_order
 KEY = "allset_nurbs"
 AXES = {'X': (1.0, 0.0, 0.0), 'Y': (0.0, 1.0, 0.0), 'Z': (0.0, 0.0, 1.0)}   # axis choice -> world direction
 RESOLUTION = 4          # Blender evaluates resolution x points per direction
-MAX_ORDER = 6           # Blender NURBS order 2..6: Maya degree 7 is drawn as degree 5
+MAX_ORDER = 6           # Blender NURBS order 2..6: Maya degree 7 is drawn as degree 5 (the record keeps 7)
 
 
 # --- Blender surface <-> Surf ---------------------------------------------------------------------------------
@@ -119,11 +119,13 @@ def _write_grid(context, data, grid):
 
 
 def _new_data(context, name, s):
+    exact = s           # the record keeps Maya's surface (degree 7 too); Blender draws order 6 at most
     s = _clamp_degrees(s)
     data = bpy.data.curves.new(name, 'SURFACE')
     data.dimensions = '3D'
     data.resolution_u = data.resolution_v = RESOLUTION
     sp = _write_grid(context, data, sm.blender_grid(s))
+    s = exact
     data[KEY] = json.dumps({"cvs": [[list(c) for c in col] for col in s.cvs], "knots_u": list(s.knots_u),
                             "knots_v": list(s.knots_v), "degree_u": s.degree_u, "degree_v": s.degree_v,
                             "periodic_u": s.periodic_u, "periodic_v": s.periodic_v, "sig": _signature(sp)})
@@ -214,8 +216,9 @@ class ALLSET_OT_loft(_SurfOp, bpy.types.Operator):
     auto_reverse: BoolProperty(name="Auto reverse", default=True, options={'SKIP_SAVE'})
     degree: EnumProperty(name="Surface degree", items=DEGREES, default='3', options={'SKIP_SAVE'})
     section_spans: IntProperty(name="Section spans", default=1, min=1, max=1000, options={'SKIP_SAVE'})
-    # Maya Output geometry (NURBS / Polygons; Bezier isn't made)
-    output: EnumProperty(name="Output geometry", items=[('NURBS', "NURBS", ""), ('POLYGONS', "Polygons", "")],
+    # Maya Output geometry (NURBS / Polygons / Bezier: the NURBS surface in Bezier form, every span its own patch)
+    output: EnumProperty(name="Output geometry", items=[('NURBS', "NURBS", ""), ('POLYGONS', "Polygons", ""),
+                                                        ('BEZIER', "Bezier", "")],
                          default='NURBS', options={'SKIP_SAVE'})
 
     def execute(self, context):
@@ -229,6 +232,8 @@ class ALLSET_OT_loft(_SurfOp, bpy.types.Operator):
         s = _loft_surf(obs, opts)
         if self.output == 'POLYGONS':
             return _done(self, context, [new_loft_mesh(context, s, [o.name for o in obs], opts)])
+        if self.output == 'BEZIER':
+            s = bezier_form(s)
         return _done(self, context, [new_surface(context, "loftedSurface", s, select=False)])
 
 
@@ -243,6 +248,21 @@ class ALLSET_OT_loft(_SurfOp, bpy.types.Operator):
 LOFT_KEY = "allset_loft"       # mesh object ID prop: {"curves", "opts", "sig"} while the mesh is the kit's result
 TESS_ALONG = 7                 # segments per span along the curves (kit Surf U)
 TESS_ACROSS = 4                # segments per span across the curves (kit Surf V)
+
+
+def bezier_form(s):
+    """``s`` in Bezier form (same shape): every interior knot inserted up to the degree in U and V (Boehm), so each
+    span is one Bezier patch (Maya's Bezier output geometry)."""
+    from . import surfaces_math_edit as sme
+    for direction in ("U", "V"):
+        knots, degree = (s.knots_u, s.degree_u) if direction == "U" else (s.knots_v, s.degree_v)
+        d0, d1 = sm.domain(knots, degree)
+        for k in sorted({k for k in knots if d0 + 1e-9 < k < d1 - 1e-9}):
+            knots = s.knots_u if direction == "U" else s.knots_v
+            m = sum(1 for x in knots if abs(x - k) <= 1e-9)
+            if m < degree:
+                s = sme.insert_knot(s, direction, k, degree - m)
+    return s
 
 
 def _loft_surf(obs, opts):
@@ -818,8 +838,8 @@ class ALLSET_OT_surface_rebuild(_ObjectSurfOp, bpy.types.Operator):
             return {'CANCELLED'}
         for ob in obs:
             s = read_surface(ob)
-            du = min(int(self.degree_u) or s.degree_u, MAX_ORDER - 1)     # Original (0): the surface's own
-            dv = min(int(self.degree_v) or s.degree_v, MAX_ORDER - 1)
+            du = int(self.degree_u) or s.degree_u     # Original (0): the surface's own; 7 kept in the record
+            dv = int(self.degree_v) or s.degree_v
             replace_surface(context, ob, sm.rebuild(s, self.spans_u, self.spans_v, du, dv))
         return _done(self, context, obs)
 

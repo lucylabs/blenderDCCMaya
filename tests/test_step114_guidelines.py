@@ -80,7 +80,8 @@ def test_every_asset_is_kit_made_and_cc0():
     listed = open(os.path.join(PKG, "ASSETS_LICENSE.txt"), encoding="utf-8").read()
     assets = _assets()
     assert assets == ["app_template/Maya_Workflow_Kit/splash.png", "app_template/Maya_Workflow_Kit/splash_2x.png",
-                      "app_template/Maya_Workflow_Kit/startup.blend", "i18n/template_en.json",
+                      "app_template/Maya_Workflow_Kit/startup.blend", "command_line/arnold_nodes.json",
+                      "i18n/template_en.json",
                       "icons/blender_icons.zip", "mel/syntax.json", "welcome.png"], assets   # no theme
     for rel in assets:
         assert rel in listed, f"{rel} missing from ASSETS_LICENSE.txt"

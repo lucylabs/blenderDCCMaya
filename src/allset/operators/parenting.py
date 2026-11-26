@@ -50,6 +50,16 @@ def set_parent_maya(child, parent):
     residual = local @ trs.inverted_safe()
     exact = all(abs(residual[i][j] - (1.0 if i == j else 0.0)) < EPS
                 for i in range(4) for j in range(4))
+    from .. import axis_display
+    if not exact and axis_display.on():
+        # shear (a turned child under a non-uniformly scaled parent): Maya's channels are its QR split with shear
+        # (maya_pivots.set_maya_world; parity 3307: rotate / scale / shearXY match), the child joins the pivot model
+        world_m = maya_pivots.maya_world(child)
+        maya_pivots.ensure(child)
+        child.parent = parent
+        child.matrix_parent_inverse = frame
+        maya_pivots.set_maya_world(child, world_m)
+        return
     child.parent = parent
     child.matrix_parent_inverse = frame if exact else frame @ residual
     child.matrix_world = world

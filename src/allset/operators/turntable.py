@@ -4,9 +4,10 @@
 Maya:
 - With objects selected, a copy of the active view's camera (``turnTableCamera<N>``, every camera setting and where
   it is) goes under a new group (``group<N>``, translate 0, pivot at the centre of the selection's bounding box);
-  the group's Rotate Y gets two keys, 0 at frame 1 and a full turn (+360, or -360 for the other direction) at the
-  last frame of the turn (the option box sets the number of frames, 24 to start with), with auto tangents and
-  constant infinity: one turn, then the camera stays where it started.
+  the group's Rotate Y gets two keys, 0 at frame 1 and a full turn at the last frame of the turn (the option box
+  sets the number of frames, 24 to start with, and the Direction: Clockwise, the default, keys +360 and
+  Counterclockwise -360; checked in GUI Maya 2027.3, option variable animTurntableDirection 1 / 2), with auto
+  tangents and constant infinity: one turn, then the camera stays where it started.
 - The active view then looks through the new camera; the selection, the time range and the current time don't
   change.
 - Nothing selected, or no 3D view to run it from: a message, and nothing is made.
@@ -28,14 +29,15 @@ from .. import i18n, results
 NOTHING_SELECTED = i18n.mark("Turntable: select one or more objects first.")
 NO_VIEW = i18n.mark("Turntable: run it from a 3D View.")
 START_FRAME = 1
-DIRECTIONS = (('COUNTERCLOCKWISE', "Counterclockwise", "The camera goes around counterclockwise seen from above"),
-              ('CLOCKWISE', "Clockwise", "The camera goes around clockwise seen from above"))
+# Maya's names and order (Clockwise first, the default): Clockwise keys Rotate Y +360, Counterclockwise -360
+DIRECTIONS = (('CLOCKWISE', "Clockwise", "Maya's Clockwise turn: the group's Rotate Y goes 0 to +360"),
+              ('COUNTERCLOCKWISE', "Counterclockwise", "Maya's Counterclockwise turn: the group's Rotate Y goes 0 to -360"))
 
 
 def turn_keys(frames, direction):
     """The group's two Rotate Y keys: [(frame, degrees)] for a turn of ``frames`` frames from frame 1."""
     frames = max(int(frames), 2)
-    end = 360.0 if direction == 'COUNTERCLOCKWISE' else -360.0
+    end = -360.0 if direction == 'COUNTERCLOCKWISE' else 360.0
     return [(float(START_FRAME), 0.0), (float(START_FRAME + frames - 1), end)]
 
 
@@ -68,7 +70,7 @@ def _view(context):
     return _view3d(context)
 
 
-def create_turntable(context, objects, frames=24, direction='COUNTERCLOCKWISE'):
+def create_turntable(context, objects, frames=24, direction='CLOCKWISE'):
     """Build the turntable around ``objects``; returns (group, camera) or raises ValueError with Maya's message."""
     if not objects:
         raise ValueError(NOTHING_SELECTED)
@@ -121,7 +123,7 @@ class ALLSET_OT_create_turntable(bpy.types.Operator):
 
     frames: IntProperty(name="Number of frames", default=24, min=2, soft_max=1000,
                         description="Frames for one full turn, from frame 1")
-    direction: EnumProperty(name="Direction", items=DIRECTIONS, default='COUNTERCLOCKWISE')
+    direction: EnumProperty(name="Direction", items=DIRECTIONS, default='CLOCKWISE')
 
     def execute(self, context):
         if context.mode != 'OBJECT':

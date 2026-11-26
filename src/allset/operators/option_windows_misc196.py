@@ -33,7 +33,8 @@ def _character(sub):
 
 def _run_cut(context, v):
     return bpy.ops.allset.curve_cut('EXEC_DEFAULT', last_only=v["cut"] == "Using last curve",
-                                    keep_longest=v["keep"] == "Longest segments")
+                                    keep_longest=v["keep"] == "Longest segments",
+                                    keep_points=v["keep"] == "Segments with curve points")
 
 
 def _run_detach(context, v):
@@ -170,10 +171,11 @@ WINDOWS = [
     # Cut Curve Options (default 1 / 2, Cut / Keep radios, title)
     Window("cut_curve", "Cut Curve Options", "Cut", None, [
         F("cut", "Cut:", "enum", "At all intersections", items=("At all intersections", "Using last curve")),
-        F("keep", "Keep:", "enum", "All curve segments", items=("Longest segments", "All curve segments")),
+        F("keep", "Keep:", "enum", "All curve segments",
+          items=("Longest segments", "All curve segments", "Segments with curve points")),
     ], _run_cut, paths=("Curves/Cut",),
         missing=("Find intersections: In 2D and 3D / In 3D only / Use direction (the kit finds 3D crossings)",
-                 "Keep: Segments with curve points", "Use tolerance: Global / Local, Tolerance 0.0001",
+                 "Use tolerance: Global / Local, Tolerance 0.0001",
                  _KEEP_ORIGINAL)),
     # Detach Curves Options
     Window("detach_curves", "Detach Curves Options", "Detach", None, [], _run_detach, paths=("Curves/Detach",),

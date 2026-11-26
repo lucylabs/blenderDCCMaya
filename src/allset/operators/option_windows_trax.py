@@ -23,14 +23,15 @@ def _run_create_clip(context, v):
 
 WINDOWS = [
     Window("create_clip", "Create Clip Options", "Create Clip", ("allset.trax_create_clip", {}), [
+        # GUI Maya 2027.3 order; the Clip choices as Maya lists them (Visor only first)
         FString("name", "Name:", "clip1"),
-        F("leave_keys", "Keys:", "bool", False, text="Leave keys in timeline"),
-        F("clip", "Clip:", "enum", tc.SCHEDULE[0], items=list(tc.SCHEDULE)),
         F("time_range", "Time range:", "enum", "Animation curve", items=list(tc.RANGES)),
         F("start", "Start time:", "float", 0.0),
         F("end", "End time:", "float", 10.0),
-        F("hierarchy", "", "bool", True, text="Include Hierarchy"),
         F("subcharacters", "Subcharacters:", "bool", True, text="Include subcharacters in clip"),
+        F("hierarchy", "", "bool", True, text="Include Hierarchy"),
+        F("leave_keys", "Keys:", "bool", False, text="Leave keys in timeline"),
+        F("clip", "Clip:", "enum", tc.SCHEDULE[0], items=[tc.SCHEDULE[1], tc.SCHEDULE[0]]),
     ], _run_create_clip, paths=("Trax Editor/Create/Animation Clip",),
         missing=("Offset: Relative", "Time warp")),
 ]

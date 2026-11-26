@@ -92,7 +92,7 @@ def setup(context, arm, ik_bone, con, end_point):
     if handle.name != con.name:
         con.name = handle.name
     handle.empty_display_type = 'PLAIN_AXES'
-    handle.empty_display_size = units.maya_unit(context.scene)
+    handle.empty_display_size = units.maya_unit(context.scene) * float(context.scene.get("allset_ik_handle_size", 1.0))
     handle.location = end_point
     handle[TWIST] = 0.0
     handle[ROLL] = 0.0

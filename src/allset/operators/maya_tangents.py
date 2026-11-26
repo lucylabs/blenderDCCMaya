@@ -46,7 +46,10 @@ AUTO = 'AUTO_CLAMPED'
 PROP = "allset_tangents"
 INF_PROP = "allset_infinity"
 CHARS = {"AUTO": "A", "SPLINE": "S", "CLAMPED": "C", "PLATEAU": "P", "FLAT": "F", "LINEAR": "L",
-         "AUTOEASE": "E", "AUTOMIX": "M", "AUTOCUSTOM": "U", "STEPPED_NEXT": "N"}
+         "AUTOEASE": "E", "AUTOMIX": "M", "AUTOCUSTOM": "U", "STEPPED_NEXT": "N", "SLOW": "W", "FAST": "Q"}
+# Maya's legacy Slow / Fast tangents: a fixed angle of 30 / 60 degrees in value units per second, whatever the keys
+# (measured in mayapy 2027.3: slope tan(30 deg) / fps and tan(60 deg) / fps per frame on every key, rising)
+SPEED_DEGREES = {"SLOW": 30.0, "FAST": 60.0}
 KINDS = {c: k for k, c in CHARS.items()}
 # Maya 2027's Auto Ease / Mix / Custom: the auto slope rule (their goldens match Auto Span on every tested curve)
 AUTO_KINDS = {"AUTO", "AUTOEASE", "AUTOMIX", "AUTOCUSTOM"}
@@ -143,7 +146,7 @@ def _plateau(times, values, k, m_prev, m_next, eps):
     return 0.0
 
 
-def solve(times, values, kinds, current=None, tol=CLAMP_TOL, eps=EQUAL_EPS):
+def solve(times, values, kinds, current=None, tol=CLAMP_TOL, eps=EQUAL_EPS, speeds=None):
     """[(in slope, out slope)] per key. ``kinds`` = [(in kind, out kind)] with 'AUTO' / 'SPLINE' / 'CLAMPED' /
     'PLATEAU' / 'FLAT' / 'LINEAR' or None (the side keeps ``current``'s slope, default 0); ``tol`` = the Clamped
     closeness and ``eps`` the Plateau equality in the curve's own value units."""
@@ -164,6 +167,8 @@ def solve(times, values, kinds, current=None, tol=CLAMP_TOL, eps=EQUAL_EPS):
                 m = clamped_slope(times, values, k, tol)
             elif kind in ("FLAT", "PLATEAU"):
                 m = 0.0
+            elif kind in SPEED_DEGREES:
+                m = (speeds or {}).get(kind, 0.0)
             elif kind == "LINEAR":
                 m = linear_slope(times, values, k, side)
             else:
@@ -310,6 +315,9 @@ def side_kind(kp, side, char, third=None):
     elif char == "F":
         if t in {'ALIGNED', 'FREE'} and _level(kp, side):
             return "FLAT"
+    elif char in ("W", "Q"):
+        if t in {'ALIGNED', 'FREE'}:
+            return KINDS[char]
     if t == 'VECTOR':
         return "LINEAR"
     if t == 'AUTO':
@@ -577,7 +585,19 @@ def apply(fc):
         kinds.append(tuple(pair))
         current.append((_slope(kp, 0), _slope(kp, 1)))
     tol, eps = tolerances(fc)
-    pairs = solve(times, values, kinds, current, tol, eps)
+    speeds = None
+    if any(k in SPEED_DEGREES for kk in kinds for k in kk):
+        import math
+        scene = bpy.context.scene
+        fps = scene.render.fps / (scene.render.fps_base or 1.0)
+        sign = 1.0                 # a Y-up channel stored negated (Maya translateZ = -Blender Y): its slope too
+        leaf = fc.data_path.rsplit(".", 1)[-1]
+        kind = {"location": "LOC", "delta_location": "LOC", "rotation_euler": "ROT", "scale": "SCALE"}.get(leaf)
+        if kind is not None and not fc.data_path.startswith("pose."):
+            from .. import axis_display
+            sign = float(axis_display.maya_index(kind, fc.array_index)[1])
+        speeds = {k: sign * math.tan(math.radians(d)) / fps * (tol / CLAMP_TOL) for k, d in SPEED_DEGREES.items()}
+    pairs = solve(times, values, kinds, current, tol, eps, speeds)
     pre_lin, post_lin = linear_sides(fc)
     level = fc.extrapolation == 'LINEAR' and not (pre_lin and post_lin)
     if level:

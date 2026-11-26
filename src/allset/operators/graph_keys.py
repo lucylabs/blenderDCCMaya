@@ -424,7 +424,7 @@ class ALLSET_OT_insert_key_tool(bpy.types.Operator):
     """Insert Key tool while held: MMB click / drag in the Graph Editor inserts a key on the selected curves at that
     frame, keeping the curve shape (Maya i)"""
     bl_idname = "allset.insert_key_tool"
-    bl_label = "Insert Key Tool (hold)"
+    bl_label = "Insert Keys Tool"     # Maya 2027.3 tool title (held: Maya i)
     bl_options = {'INTERNAL'}
 
     @classmethod

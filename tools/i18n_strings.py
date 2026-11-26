@@ -243,6 +243,34 @@ def _template(text):
         re.sub(r"\{[a-z_]+\}", "", text)) is not None
 
 
+# The Maya Tool Settings rows of the uirest lane: tables of labels / choices / greyed reasons (module-level names)
+_KINDS = {"bool", "enum", "num", "radio"}       # row kinds in ROWS, not texts
+_TOOL_TABLES = {"ui/tool_settings_uirest_data.py": ("ROWS",),
+                **{f"operators/option_windows_uirest_{x}.py": ("I18N_TEXTS",) for x in "abcde"},
+                "ui/tool_settings_uirest.py": ("TS", "DIRECTIONS", "SYMMETRY", "_DEGREES_EP", "_TWISTS", "REASONS",
+                                               "_STAMP", "_PRESSURE", "_DEFAULT_REASON", "SECTIONS_*")}
+
+
+def _tool_table_texts(path, rel):
+    names = _TOOL_TABLES.get(rel)
+    if not names:
+        return set()
+    out = set()
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for t in node.targets:
+            if isinstance(t, ast.Name) and any(t.id == n or (n.endswith("*") and t.id.startswith(n[:-1]))
+                                               for n in names):
+                for c in ast.walk(node.value):
+                    # an I18N_TEXTS entry is a shown text by declaration (Maya's "LOD_1" looks like an identifier)
+                    if isinstance(c, ast.Constant) and isinstance(c.value, str) \
+                            and (_ok(c.value) or (t.id == "I18N_TEXTS" and _LETTER.search(c.value))) \
+                            and not re.match(r"^[-+]?[0-9.]+$", c.value.strip()) and c.value not in _KINDS:
+                        out.add(c.value)
+    return out
+
+
 def ui():
     out = set()
     templates = set()
@@ -250,8 +278,9 @@ def ui():
         rel = path.relative_to(PKG).as_posix()
         if rel in _DATA or rel.startswith("i18n/") or rel.startswith("keymap/ic_"):
             continue
-        found = _literals(path)
-        templates |= {t for t in found if _template(t)}
+        declared = _tool_table_texts(path, rel)
+        found = _literals(path) | declared
+        templates |= {t for t in found if _template(t)} | {t for t in declared if not _ok(t)}
         out |= found
         if rel != "ui/notices.py":
             out |= _table_texts(path)
@@ -486,8 +515,9 @@ def sections():
         rel = path.relative_to(PKG).as_posix()
         if rel in _DATA or rel.startswith("i18n/") or rel.startswith("keymap/ic_"):
             continue
-        found = _literals(path)
-        put(f"Labels/{rel[:-3]}", {s for s in found if _ok(s) or _template(s)})
+        declared = _tool_table_texts(path, rel)
+        found = _literals(path) | declared
+        put(f"Labels/{rel[:-3]}", {s for s in found if _ok(s) or _template(s)} | declared)
         if rel != "ui/notices.py":
             put(f"Labels/{rel[:-3]}", _table_texts(path), True)
     for path in _window_files():

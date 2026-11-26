@@ -47,7 +47,10 @@ def region(v):
     """(min U, max U, min V, max V) of the packing region; an empty custom region = the 0-1 square."""
     if v["region"] != "Custom":
         return REGIONS.get(v["region"], REGIONS["Full square"])
-    box = (v["region_min_u"], v["region_max_u"], v["region_min_v"], v["region_max_v"])
+    if "region_u" in v:     # the window's Maya rows: U: from to, V: from to
+        box = (v["region_u"][0], v["region_u"][1], v["region_v"][0], v["region_v"][1])
+    else:
+        box = (v["region_min_u"], v["region_max_u"], v["region_min_v"], v["region_max_v"])
     return box if box[0] < box[1] and box[2] < box[3] else REGIONS["Full square"]
 
 

@@ -142,7 +142,8 @@ def create_ik(context, arm, start, end, solver="RP", solver_enable=True, weight=
     context.view_layer.active_layer_collection.collection.objects.link(handle)
     naming.apply_maya_name(handle, "ikHandle", rename_data=False)
     handle.empty_display_type = 'PLAIN_AXES'
-    handle.empty_display_size = units.maya_unit(context.scene)
+    # Display > Animation > IK Handle Size (operators/uirest_c_ops.py)
+    handle.empty_display_size = units.maya_unit(context.scene) * float(context.scene.get("allset_ik_handle_size", 1.0))
     from .. import axis_display
     handle.rotation_mode = axis_display.default_rotation_mode()     # Maya xyz
     if solver == "SC":
@@ -215,6 +216,8 @@ class ALLSET_OT_ik_handle(bpy.types.Operator):
         return self._make(context, *pair)
 
     def invoke(self, context, event):
+        from ..ui import tool_settings_uirest     # start with the Tool Settings (Maya's current context)
+        tool_settings_uirest.load(self, context)
         if selected_pair(context) is not None or context.window is None:
             return self.execute(context)
         self._start = None

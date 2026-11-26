@@ -966,7 +966,8 @@ MAP.update({
     "UV/Auto Seams": "allset.uv_auto_seams",  # Maya UV > Auto Seams
     # Generate (XGen -> hair curves)
     "Generate/Create Description...": "object.curves_empty_hair_add",
-    "Generate/Create Interactive Groom Splines": "object.curves_empty_hair_add",
+    "Generate/Create Interactive Groom Splines": "allset.xgen_create_groom_splines",   # xgmCreateSplineDescription
+    "Generate/Convert Interactive Groom to Polygons...": "allset.xgen_groom_to_polygons",  # xgmSplineGeometryConvert
     # Skeleton / Skin / Constrain
     "Skeleton/Insert Joints": "allset.insert_joint_tool",          # click a joint, drag
     "Skeleton/Connect Joint": "allset.connect_joint",              # connect / parent mode (option box)
@@ -1287,6 +1288,10 @@ MAP.update(_EDITOR_MAP)
 from . import menu_map_uifix_a, menu_map_uifix_b, menu_map_uifix_c, menu_map_uifix_d, menu_map_uifix_z  # noqa: E402
 for _m in (menu_map_uifix_a, menu_map_uifix_b, menu_map_uifix_c, menu_map_uifix_d, menu_map_uifix_z):
     MAP.update(_m.MAP)
+# uirest lane (parity/ui: the option boxes, tools, editor and window items uifix left): one module per worker
+from . import menu_map_uirest_a, menu_map_uirest_b, menu_map_uirest_c, menu_map_uirest_d, menu_map_uirest_e  # noqa: E402
+for _m in (menu_map_uirest_a, menu_map_uirest_b, menu_map_uirest_c, menu_map_uirest_d, menu_map_uirest_e):
+    MAP.update(_m.MAP)
 
 # the same Maya command greyed in one menu while it works in another
 # (same label and runTimeCommand / annotation) gets the working item's action.
@@ -1321,6 +1326,13 @@ TWINS = {
        for mode in ("Light-Centric", "Object-Centric")},
 }
 MAP.setdefault("UV/Delete UVs", "allset.uv_delete")   # main menu twin of the UV marking menu
+# MASH networks on Geometry Nodes (operators/mash_nodes.py, mash_ops.py)
+MAP.update({
+    "MASH/Create MASH Network": "allset.mash_create_network",
+    "MASH/MASH Editor": "allset.mash_editor",
+    "MASH/Utilities/Switch MASH Geometry Type": "allset.mash_switch_geometry",
+    "MASH/Utilities/Create Mesh from MASH Points": "allset.mash_mesh_from_points",
+})
 for _twin, _source in TWINS.items():
     if _twin not in MAP and _source in MAP:
         MAP[_twin] = MAP[_source]

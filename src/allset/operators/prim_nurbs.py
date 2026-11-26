@@ -179,7 +179,11 @@ def _revolve(profile, a, sweep_closed):
     if full and deg == 3:
         n = max(a["sections"], 4)
         f = _circle_factor(n)
-        angles = [s0 + 2 * math.pi / n * (i - 1) for i in range(n)]
+        ax = [abs(a.get("axis" + c, 0.0)) for c in "XYZ"]
+        # about an X axis Maya's CV 1 lies at -90 degrees (atan2(z, y)) whatever the section count (mayapy 2027.3:
+        # sphere -s 4 ... 10, CVs 1.. at -90 - 360 k / n); _finish's index shift lands it there for 8 sections only
+        turn = math.radians(720.0 / n - 90.0) if ax[0] > max(ax[1], ax[2]) + 1e-9 else 0.0
+        angles = [s0 + turn + 2 * math.pi / n * (i - 1) for i in range(n)]
         factors = [f] * n
         cyclic = True
     else:

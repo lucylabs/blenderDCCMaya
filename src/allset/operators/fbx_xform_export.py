@@ -74,10 +74,33 @@ def channels(ob, f):
     local = par_w.inverted_safe() @ shim.maya_world(ob) @ Matrix.Translation(pv)
     loc = Vector(ob.location)
     rpt = local.translation - loc - pv
-    return {"t": [x * f for x in axis_display.to_maya(loc)], "r": r,
-            "s": list(axis_display.to_maya(ob.scale, "SCALE")), "ro": ro,
-            "rp": [x * f for x in axis_display.to_maya(pv)], "rpt": [x * f for x in axis_display.to_maya(rpt)],
-            "dl": dl, "off": off}
+    out = {"t": [x * f for x in axis_display.to_maya(loc)], "r": r,
+           "s": list(axis_display.to_maya(ob.scale, "SCALE")), "ro": ro,
+           "rp": [x * f for x in axis_display.to_maya(pv)], "rpt": [x * f for x in axis_display.to_maya(rpt)],
+           "dl": dl, "off": off}
+    from .. import maya_pivots as mp
+    if mp.has_model(ob):
+        # separate pivots (maya_pivots): Maya's four pivot vectors, as Maya's exporter writes them (RotationPivot /
+        # RotationOffset / ScalingPivot / ScalingOffset; shear and rotateAxis are not FBX transform values)
+        out.update(model=True, **{k: [x * f for x in mp.get(ob, a)] for k, a in (
+            ("rp", "rotatePivot"), ("sp", "scalePivot"), ("rpt", "rotatePivotTranslate"),
+            ("spt", "scalePivotTranslate"))})
+    return out
+
+
+def _model_points(ob, pts, f):
+    """File points of a pivot-model mesh in Maya's object space (maya_pivots G^-1 of the Blender data), file axes
+    and units."""
+    from .. import maya_pivots as mp
+    c = mp._C()
+    gi = mp._g(ob).inverted_safe()
+    a = c.transposed() @ gi.to_3x3() @ c
+    t = (c.transposed() @ gi.translation) * f
+    out = array.array('d', pts)
+    for i in range(0, len(pts) - 2, 3):
+        q = a @ Vector((pts[i], pts[i + 1], pts[i + 2])) + t
+        out[i], out[i + 1], out[i + 2] = q
+    return out
 
 
 def _set(model, name, vals, kind=b"Vector3D", sub=b"Vector", flag=b""):
@@ -310,7 +333,17 @@ def rewrite(context, path, obs):
         fbx_rig.set_int(model, b"RotationActive", 1, b"bool", b"")
         fbx_rig.set_int(model, b"RotationOrder", _FBX_ORDER.get(ch["ro"], 0), b"enum", b"")
         tol = 1e-5 * max(1.0, *(abs(x) for x in ch["t"]))
-        if any(abs(x) > tol for x in ch["rp"]) or any(abs(x) > tol for x in ch["rpt"]):
+        if ch.get("model"):
+            _set(model, b"RotationPivot", ch["rp"])
+            _set(model, b"ScalingPivot", ch["sp"])
+            _set(model, b"RotationOffset", ch["rpt"])
+            _set(model, b"ScalingOffset", ch["spt"])
+            geom = _geometry(index, uid, objects)
+            if geom is not None and ob.type == 'MESH':
+                v = geom.first(b"Vertices")
+                if v is not None:
+                    v.props[0] = _model_points(ob, v.props[0], f)
+        elif any(abs(x) > tol for x in ch["rp"]) or any(abs(x) > tol for x in ch["rpt"]):
             _set(model, b"RotationPivot", ch["rp"])
             _set(model, b"ScalingPivot", ch["rp"])
             _set(model, b"RotationOffset", ch["rpt"])

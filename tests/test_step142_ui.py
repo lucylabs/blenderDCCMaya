@@ -197,7 +197,7 @@ def _ctx(scale):
 
 def test_menu_bar_overflows_a_1600_px_window_only_at_150():
     names = menu_sets.menus_for_set(menu_sets.DEFAULT_SET)
-    assert len(names) == 18, names
+    assert len(names) == 19, names      # + Arnold (MtoA), after Cache like Maya
     right = {}
     for s in SCALES:
         widths, fixed, more = status_line.menu_bar_widths(_ctx(s), names, False)

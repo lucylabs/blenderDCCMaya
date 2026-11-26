@@ -9,7 +9,8 @@
   ``.ict`` componentList, Maya's form for a target whose mesh was deleted), weights ``.w[i]``, target names as
   aliases (``.aal``).
 
-One deformer per mesh: a mesh with both is written with its skinCluster (the blend shape is reported as skipped).
+A mesh with both is written as Maya's deformer stack (``Stack``): Orig -> blendShape -> skinCluster -> shape (Maya's
+order when the blend shape is made before the skin, the only order Blender evaluates: shape keys before modifiers).
 """
 
 import bpy
@@ -31,7 +32,7 @@ class Skin:
     def __init__(self, name, joints):
         self.name, self.joints = name, joints
 
-    def write(self, w, name, shape, ob, me):
+    def write(self, w, name, shape, ob, me, inp=None, out=None):
         c = w.c
         joints = self.joints
         nv = len(me.vertices)
@@ -76,9 +77,7 @@ class Skin:
         if mi:
             w.emit(f'\tsetAttr ".mi" {mi};')
         w.emit('\tsetAttr ".ucm" yes;')
-        w.connects.append(f'connectAttr "{self.name}.og[0]" "{shape}.i";')
-        w.connects.append(f'connectAttr "{shape}Orig.w" "{self.name}.ip[0].ig";')
-        w.connects.append(f'connectAttr "{shape}Orig.o" "{self.name}.orggeom[0]";')
+        _chain(w, self.name, shape, inp, out)
         for i, j in enumerate(joints):
             w.connects.append(f'connectAttr "{j}.wm" "{self.name}.ma[{i}]";')
 
@@ -87,7 +86,7 @@ class Blend:
     def __init__(self, name, key):
         self.name, self.key = name, key
 
-    def write(self, w, name, shape, ob, me):
+    def write(self, w, name, shape, ob, me, inp=None, out=None):
         key = self.key
         try:
             from ..operators import blend_shapes_227 as helper
@@ -121,9 +120,30 @@ class Blend:
             alias += [_q(kb.name), _q(f"weight[{i}]")]
         if alias:
             w.emit(f'\tsetAttr ".aal" -type "attributeAlias" {len(alias)} ' + " ".join(alias) + " ;")
-        w.connects.append(f'connectAttr "{self.name}.og[0]" "{shape}.i";')
-        w.connects.append(f'connectAttr "{shape}Orig.w" "{self.name}.ip[0].ig";')
-        w.connects.append(f'connectAttr "{shape}Orig.o" "{self.name}.orggeom[0]";')
+        _chain(w, self.name, shape, inp, out)
+
+
+def _chain(w, node, shape, inp=None, out=None):
+    """A deformer's geometry connections: ``inp`` (default the Orig shape's world mesh) -> .ip[0].ig, .og[0] ->
+    ``out`` (default the shape's .i), the Orig mesh as .orggeom[0]."""
+    inp = inp or shape + "Orig.w"
+    if out is None:             # the last deformer feeds the shape; the others are the next one's input
+        w.connects.append(f'connectAttr "{node}.og[0]" "{shape}.i";')
+    w.connects.append(f'connectAttr "{inp}" "{node}.ip[0].ig";')
+    w.connects.append(f'connectAttr "{shape}Orig.o" "{node}.orggeom[0]";')
+
+
+class Stack:
+    """Several deformers on one mesh, first (next to Orig) to last (feeding the shape)."""
+    def __init__(self, items):
+        self.items = list(items)
+
+    def write(self, w, name, shape, ob, me):
+        n = len(self.items)
+        for k, d in enumerate(self.items):
+            inp = None if k == 0 else f"{self.items[k - 1].name}.og[0]"
+            out = None if k == n - 1 else f"{self.items[k + 1].name}.ip[0].ig"
+            d.write(w, name, shape, ob, me, inp, out)
 
 
 def plan(w, names):
@@ -151,9 +171,8 @@ def plan(w, names):
         key = ob.data.shape_keys
         if len(key.key_blocks) < 2:
             continue
-        if ob.name in out:
-            w.skipped.append(f"blendShape {key.name} on {ob.name}: not written (one deformer per mesh, the "
-                             "skinCluster is)")
+        if ob.name in out:          # Maya's stack: the blend shape before the skin
+            out[ob.name] = Stack([Blend(key.name, key), out[ob.name]])
             continue
         out[ob.name] = Blend(key.name, key)
     return out

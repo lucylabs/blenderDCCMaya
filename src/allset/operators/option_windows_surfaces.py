@@ -21,7 +21,8 @@ def _degree(label):
 
 def _run_loft(context, v):
     # Output geometry Polygons -> a mesh (the default NURBS output stays Maya's plain loft)
-    extra = {"output": 'POLYGONS'} if v.get("output") == "Polygons" else {}
+    extra = {"output": {"Polygons": 'POLYGONS', "Bezier": 'BEZIER'}[v["output"]]} if v.get("output") in (
+        "Polygons", "Bezier") else {}
     return bpy.ops.allset.loft('EXEC_DEFAULT', uniform=v["parameterization"] == "Uniform",
                                auto_reverse=v["auto_reverse"], close=v["close"], degree=_degree(v["degree"]),
                                section_spans=v["section_spans"], **extra)
@@ -97,9 +98,9 @@ WINDOWS = [
         F("degree", "Surface degree:", "enum", "Cubic", items=("Linear", "Cubic")),
         F("section_spans", "Section spans:", "int", 1, lo=1, hi=500),
         # Polygons = a mesh with UVs that follows the curves
-        F("output", "Output geometry:", "enum", "NURBS", items=("NURBS", "Polygons")),
+        F("output", "Output geometry:", "enum", "NURBS", items=("NURBS", "Polygons", "Bezier")),
     ], _run_loft, paths=("Surfaces/Loft",),
-        missing=(_RANGE, "Output geometry: Bezier not made",
+        missing=(_RANGE,
                  "Polygon tessellation options: the kit's grid only (Maya General / Standard fit not followed)")),
     # Surfaces > Revolve (default: axis Z = the scene's up, Object
     # pivot, 0 - 360, cubic, segments 8)

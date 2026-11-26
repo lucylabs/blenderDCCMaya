@@ -327,8 +327,9 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
     run = getattr(getattr(bpy.ops, mod), name)
     if maya and fmt == 'ABC':
         with _AbcMayaScale(context, args.get("global_scale", 1.0)):
-            run('EXEC_DEFAULT', filepath=path, **args)
-        _abc_rotate_orders(context, path, args)
+            with _AbcMayaPivots(context, args) as piv:
+                run('EXEC_DEFAULT', filepath=path, **args)
+        _abc_rotate_orders(context, path, args, piv.stacks)
         return
     run('EXEC_DEFAULT', filepath=path, **args)
     if not maya:
@@ -360,7 +361,122 @@ def _write_one(context, fmt, path, op, args, maya, k, rig=(True, True)):
                                                   meters_per_unit=k))
 
 
-def _abc_rotate_orders(context, path, args):
+class _AbcMayaPivots:
+    """Separate pivots / shear in the kit's Alembic (maya_pivots): while Blender writes, every static pivot-model
+    object whose stack Maya's AbcExport would write with pivots or shear gets Maya's own world matrix (the shear in
+    the parent inverse) and its mesh Maya's object-space points (a temporary copy through G^-1); its other children keep
+    their world matrices. ``stacks`` then holds the Maya channels ``file_io_abc.maya_xform_ops`` writes as Maya's
+    stack (parity 3307). Everything is put back afterwards."""
+
+    def __init__(self, context, args):
+        self.context, self.args = context, args
+        self.stacks, self.saved, self.temp = {}, [], []
+
+    def _picked(self):
+        from .. import axis_display, maya_pivots as mp
+        if not axis_display.on() or abs(self.args.get("global_scale", 1.0) - 1.0) > 1e-6:
+            return []
+        obs = self.context.selected_objects if self.args.get("selected") else list(self.context.view_layer.objects)
+        out = []
+        for ob in obs:
+            if ob is None or not mp.has_model(ob) or ob.type not in ('MESH', 'EMPTY'):
+                continue
+            ad = ob.animation_data
+            if (ad is not None and ad.action is not None) or (ob.type == 'MESH' and ob.data.users != 1):
+                continue
+            if any(abs(v) > 1e-9 for v in mp.get(ob, "rotateAxis")):
+                continue
+            vals = [mp.get(ob, a) for a in ("rotatePivot", "scalePivot", "rotatePivotTranslate",
+                                             "scalePivotTranslate", "shear")]
+            if all(abs(v) < 1e-9 for vec in vals for v in vec):
+                continue
+            out.append(ob)
+        return out
+
+    def __enter__(self):
+        from .. import maya_pivots as mp
+        from . import fbx_xform_export
+        picked = self._picked()
+        if not picked:
+            return self
+        self.context.view_layer.update()
+        rank = {}
+
+        def depth(o):
+            if o not in rank:
+                rank[o] = 0 if o.parent is None else depth(o.parent) + 1
+            return rank[o]
+        picked.sort(key=depth)
+        world = {ob: mp.maya_world(ob) for ob in picked}
+        old_world = {}
+        for ob in picked:
+            ch = fbx_xform_export.channels(ob, 1.0)
+            if ch is None:
+                continue
+            self.stacks[ob.name] = {"t": ch["t"], "r": ch["r"], "s": ch["s"], "ro": ch["ro"],
+                                    "rp": mp.get(ob, "rotatePivot"), "sp": mp.get(ob, "scalePivot"),
+                                    "rpt": mp.get(ob, "rotatePivotTranslate"),
+                                    "spt": mp.get(ob, "scalePivotTranslate"), "sh": mp.get(ob, "shear")}
+        done = [ob for ob in picked if ob.name in self.stacks]
+        kids = {c for ob in done for c in ob.children if c not in done}
+        for o in list(done) + list(kids):
+            old_world[o] = o.matrix_world.copy()
+        for ob in done:
+            ad = ob.animation_data
+            drivers = [(fc, fc.mute) for fc in ad.drivers] if ad is not None else []
+            cons = [(c, c.enabled) for c in ob.constraints]
+            self.saved.append((ob, ob.data, ob.matrix_parent_inverse.copy(), ob.matrix_basis.copy(),
+                               tuple(ob.delta_location), tuple(ob.delta_rotation_euler), tuple(ob.delta_scale),
+                               drivers, cons))
+            for fc, _m in drivers:
+                fc.mute = True
+            for c, _e in cons:
+                c.enabled = False
+            if ob.type == 'MESH':
+                orig = ob.data
+                name = orig.name
+                me = orig.copy()
+                me.transform(mp._g(ob).inverted_safe())
+                orig.name = name + ".allset_abc"       # the copy carries the shape's name into the file
+                me.name = name
+                self.temp.append((me, orig, name))
+                ob.data = me
+            ob.delta_location = (0.0, 0.0, 0.0)
+            ob.delta_rotation_euler = (0.0, 0.0, 0.0)
+            ob.delta_scale = (1.0, 1.0, 1.0)
+            ob.matrix_basis.identity()
+            pw = world.get(ob.parent, old_world.get(ob.parent)) if ob.parent is not None else None
+            if pw is None and ob.parent is not None:
+                pw = ob.parent.matrix_world.copy()
+            ob.matrix_parent_inverse = (pw.inverted_safe() @ world[ob]) if pw is not None else world[ob]
+        for c in kids:      # other children stay where they are under the parent's new matrix
+            self.saved.append((c, None, c.matrix_parent_inverse.copy(), None, None, None, None, [], []))
+            c.matrix_parent_inverse = (world[c.parent].inverted_safe() @ old_world[c]
+                                       @ c.matrix_basis.inverted_safe())
+        self.context.view_layer.update()
+        return self
+
+    def __exit__(self, *exc):
+        for ob, data, pinv, basis, dl, dr, ds, drivers, cons in reversed(self.saved):
+            if data is not None and ob.data is not data:
+                ob.data = data
+            ob.matrix_parent_inverse = pinv
+            if basis is not None:
+                ob.matrix_basis = basis
+                ob.delta_location, ob.delta_rotation_euler, ob.delta_scale = dl, dr, ds
+            for fc, m in drivers:
+                fc.mute = m
+            for c, e in cons:
+                c.enabled = e
+        for me, orig, name in self.temp:
+            me.name = name + ".allset_tmp"
+            orig.name = name
+            if me.users == 0:
+                bpy.data.meshes.remove(me)
+        self.context.view_layer.update()
+
+
+def _abc_rotate_orders(context, path, args, stacks=None):
     """Maya's rotate order in the Alembic file: the writer stores matrices only (``file_io_abc.maya_xform_ops``).
     Y-up display only (the kit's Maya rotate orders); cameras / lights (axis correction in the matrix) stay.
     Groups (empties, not locators) with a pivot get Maya's rotate / scale pivot ops back (the writer folds the pivot
@@ -386,10 +502,14 @@ def _abc_rotate_orders(context, path, args):
             pv, dl = Vector(rec[:3]), Vector(ob.delta_location)
             if pv.length > 1e-9 or dl.length > 1e-9:
                 pivots[ob.name] = (list(C3_INV @ pv * s), list(C3_INV @ dl * s))
-    if not orders and not pivots:
+    stacks = stacks or {}
+    for name in stacks:
+        orders.pop(name, None)
+        pivots.pop(name, None)
+    if not orders and not pivots and not stacks:
         return 0
     from . import file_io_abc
-    return file_io_abc.maya_xform_ops(path, orders, pivots)
+    return file_io_abc.maya_xform_ops(path, orders, pivots, stacks)
 
 
 def _exported(context, args):

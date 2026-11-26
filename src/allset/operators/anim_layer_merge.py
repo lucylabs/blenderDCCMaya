@@ -165,7 +165,7 @@ def merge(scene, names, to_bottom=True, result_mode="Automatic", delete=True, sa
                 def sample_at(x, path=path, idx=idx, samples=samples):
                     v = samples.get(round(x, 6))
                     return v if v is not None else _value(ob, path, idx, x, scene, merged, top_name, base_in, additive)
-                recs = bs.smart_upstream(ts, sample_at)
+                recs = bs.smart_upstream(ts, sample_at, layered=True)
                 if fidelity:
                     from ..command_line import cmds_alayer_ops
                     recs = cmds_alayer_ops._fidelity(recs, samples, lo, hi, tolerance)

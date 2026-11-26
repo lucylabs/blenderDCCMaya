@@ -633,14 +633,30 @@ def set_component(ob, attr, index, value):
     set(ob, **{attr: cur})
 
 
-def set_pivots(ob, point, which="both", world=True, relative=False, preserve=True):
+def rotate_pivot_object(ob):
+    """``xform -q -os -rp``: the object-space point under the rotate pivot (Maya axes): the inverse of the rotate
+    pivot's space, sp + (Sh S)^-1 (rp - spt - sp)."""
+    x = ensure(ob)
+    k = (x.Sh @ x.S).inverted_safe()
+    return tuple(_to_m(x.sp + k @ (x.rp - x.spt - x.sp)))
+
+
+def set_pivots(ob, point, which="both", world=True, relative=False, preserve=True, object_space=False):
     """Move rotate and / or scale pivot. ``world``: ``point`` is a world point (Blender axes, BU) and the pivots land on
     it the way Maya's ``xform -ws -piv`` / ``move obj.rotatePivot`` does (scale pivot: the object-space point under it,
-    rotate pivot: that point in the rotate pivot's space); else object-space values (``xform -piv``). ``relative``:
+    rotate pivot: that point in the rotate pivot's space); else the attribute values (``xform -piv``), or with
+    ``object_space`` (``xform -os -rp``) the object-space point, the rotate pivot then being that point in its own space
+    (Maya 2027: ``xform -os -rp 0.5 0.5 0`` on a cube scaled 1 2 1 sets rotatePivot 0.5 1 0). ``relative``:
     ``point`` is an offset (world: from the pivot's world position)."""
     x = ensure(ob)
     point = Vector(point)
     vals = {}
+    if not world and object_space and which in ("both", "rp"):
+        obj = (Vector(_to_b(rotate_pivot_object(ob))) + point) if relative else point
+        vals["rotatePivot"] = tuple(_to_m(x.rot_space(obj)))
+        if which == "rp":
+            return set(ob, preserve=preserve, **vals)
+        which = "sp"
     if world:
         if relative:
             base = world_rotate_pivot(ob) if which in ("both", "rp") else world_scale_pivot(ob)

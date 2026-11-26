@@ -96,6 +96,11 @@ _BIND_METHOD = {"Closest distance": "CLOSEST_DISTANCE", "Closest in hierarchy": 
 
 def _run_bind(context, v):
     # skinning method, dropoff and Maintain max influences are Bind Skin operator options
+    if v["bind_to"] == "Object hierarchy":
+        raise RuntimeError("Bind to Object hierarchy is not in Blender: an armature skins to bones only "
+                           "(use Joint hierarchy or Selected joints).")
+    if v.get("bind_method") == "Geodesic Voxel":
+        raise RuntimeError("Bind method Geodesic Voxel is not in Blender (use Heat Map or Closest distance).")
     return bpy.ops.allset.bind_skin('EXEC_DEFAULT', bind_to='SELECTED' if v["bind_to"] == "Selected joints" else
                                     'HIERARCHY', max_influences=v["max_influences"],
                                     bind_method=_BIND_METHOD.get(v.get("bind_method"), 'CLOSEST_DISTANCE'),
@@ -268,9 +273,11 @@ WINDOWS = [
                  "Root twist mode")),
     # Skin > Bind Skin; replaces option_windows "bind_skin"
     Window("bind_skin_maya", "Bind Skin Options", "Apply and Close", ("allset.bind_skin", {}), [
-        F("bind_to", "Bind to:", "enum", "Joint hierarchy", items=("Joint hierarchy", "Selected joints")),
+        # Object hierarchy / Geodesic Voxel: Maya's choices, refused with the reason when run (no Blender equivalent)
+        F("bind_to", "Bind to:", "enum", "Joint hierarchy",
+          items=("Joint hierarchy", "Selected joints", "Object hierarchy")),
         F("bind_method", "Bind method:", "enum", "Closest distance",
-          items=("Closest distance", "Closest in hierarchy", "Heat Map")),
+          items=("Closest distance", "Closest in hierarchy", "Heat Map", "Geodesic Voxel")),
         F("skinning", "Skinning method:", "enum", "Classic linear",
           items=("Classic linear", "Dual quaternion", "Weight blended")),
         F("normalize", "Normalize weights:", "enum", "Interactive", items=("None", "Interactive", "Post")),
@@ -280,7 +287,7 @@ WINDOWS = [
         F("remove_unused", "", "bool", True, text="Remove unused influences"),
         F("colorize", "", "bool", True, text="Colorize skeleton"),
         F("dropoff", "Dropoff rate:", "float", 4.0, lo=0.1, hi=100.0)], _run_bind, paths=("Skin/Bind Skin",),
-        missing=("Bind to: Object hierarchy (Blender skins to bones)", "Bind method: Geodesic Voxel",
+        missing=("Bind to: Object hierarchy (Blender skins to bones)", "Bind method: Geodesic Voxel (no voxel binding)",
                  "Weight distribution", "Initialize skin layers", "Allow multiple bind poses",
                  "Include hidden selections on creation", "Deformer node: Proximity Wrap")),
     # Skin > Unbind Skin: "Unbind Skin Options" / Unbind (GUI Maya 2027.3)

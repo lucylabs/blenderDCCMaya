@@ -153,6 +153,19 @@ def _bind_closest(arm, mesh, bones, max_influences, dropoff=DROPOFF, hierarchy=F
     me = mesh.data
     co = np.empty(len(me.vertices) * 3)
     me.vertices.foreach_get("co", co)
+    keys = me.shape_keys
+    if keys is not None and keys.use_relative and len(keys.key_blocks) > 1:
+        # Maya binds the skin to its input geometry: the mesh as the blendShape before it leaves it (parity 3554)
+        ref = keys.reference_key
+        base = np.empty(len(me.vertices) * 3)
+        ref.data.foreach_get("co", base)
+        co = base.copy()
+        tmp = np.empty(len(me.vertices) * 3)
+        for kb in keys.key_blocks:
+            if kb == ref or kb.mute or abs(kb.value) < 1e-12 or kb.relative_key != ref:
+                continue
+            kb.data.foreach_get("co", tmp)
+            co += kb.value * (tmp - base)
     mw = np.array(mesh.matrix_world)
     pts = co.reshape(-1, 3) @ mw[:3, :3].T + mw[:3, 3]
     segs = joint_segments(arm, bones, bound_children=True)

@@ -92,7 +92,7 @@ def test_menu_lists_the_bookmarks():
     gb.make([], ())
     rec = Recorder()
     gb.ALLSET_MT_graph_bookmarks.draw(types.SimpleNamespace(layout=rec), bpy.context)
-    assert rec.texts() == ["Bookmark Current Objects", "Bookmark Selected Curves", "Remove All Bookmarks", "Bookmark"]
+    assert [t for t in rec.texts() if t] == ["Bookmark Current Objects", "Bookmark Selected Curves", "Remove All Bookmarks", "Bookmark"]
     _clear()
 
 

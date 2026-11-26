@@ -46,7 +46,8 @@ RESULT = "allset_trax_result"           # action mark: the generated result of t
 TRACK_NAME = "Trax Result"
 EPS = 1e-6
 OFFSETS = ("", "allAbsolute", "allRelative", "defaultAbsolute", "rotationsAbsolute")
-DEFAULTS = {"weight": 1.0, "hold": 0.0, "pre": 0.0, "offset": "", "weightStyle": 0, "blendWith": ""}
+DEFAULTS = {"weight": 1.0, "hold": 0.0, "pre": 0.0, "offset": "", "weightStyle": 0, "blendWith": "",
+            "offsetXform": None}     # offsetXform: Match Clips' offset (16 floats, Maya row major; trax_match)
 
 _SIGS = {}          # object pointer -> signature of the clips the result was built from
 _BUSY = [False]
@@ -66,7 +67,7 @@ def attrs(scene, name):
         stored = data[name]
         for k in DEFAULTS:
             if k in stored:
-                rec[k] = stored[k]
+                rec[k] = list(stored[k]) if k == "offsetXform" else stored[k]
     return rec
 
 
@@ -116,7 +117,7 @@ def absolute(ob, path, index, offset=""):
 
 class _Clip:
     __slots__ = ("st", "fc", "order", "s0", "ss", "se", "scale", "post", "core_end", "rs", "re", "w", "absolute",
-                 "c_s", "c_e", "warp", "blend_with")
+                 "c_s", "c_e", "warp", "blend_with", "xf", "ob", "chan", "pose", "morder")
 
 
 def _clips(ob, scene, path, index, ev):
@@ -150,15 +151,53 @@ def _clips(ob, scene, path, index, ev):
             c.warp = st.fcurves.find("strip_time") if st.use_animated_time else None
             c.blend_with = str(a["blendWith"])
             c.order = (c.rs, ti, c.s0)
+            c.xf = None
+            if a["offsetXform"] and path in (_tm().LOC, _tm().ROT) and is_offset_object(scene, ob) \
+                    and not _tm().is_identity(a["offsetXform"]):
+                c.xf, c.ob, c.chan = a["offsetXform"], ob, (path, index)
+                c.morder = _tm().maya_order(ob)
+                c.pose = {(f.data_path, f.array_index): f for f in compat.action_fcurves(st.action, st.action_slot)
+                          if f.data_path in (_tm().LOC, _tm().ROT) and not f.mute}
+                c.c_s, c.c_e = _raw(c, c.ss, ev), _raw(c, c.se, ev)
             out.append(c)
     out.sort(key=lambda c: c.order)
     return out
 
 
+def _tm():
+    from . import trax_match
+    return trax_match
+
+
+def is_offset_object(scene, ob):
+    """Is ``ob`` a character's clip ghost root (Maya's offset object, Set Clip Ghost Root)?"""
+    from ..command_line import cmds_trax_ops
+    return ob.name in set((scene.get(cmds_trax_ops.ROOT) or {}).values())
+
+
+def pose_at(c, s, ev):
+    """The offset object's pose (Maya translate, rotate degrees) the clip gives at action time ``s``."""
+    vals = {}
+    for path in (_tm().LOC, _tm().ROT):
+        cur = getattr(c.ob, path)
+        vals[path] = [ev(c.pose[(path, i)], s) if (path, i) in c.pose else cur[i] for i in range(3)]
+    return _tm().to_maya_pose(vals[_tm().LOC], vals[_tm().ROT])
+
+
+def _raw(c, s, ev):
+    """The clip's curve value at action time ``s``, with its Match Clips offset when it has one."""
+    if c.xf is None:
+        return ev(c.fc, s)
+    t, r = _tm().apply(*pose_at(c, s, ev), c.xf, c.morder)
+    loc, rot = _tm().from_maya_pose(t, r)
+    path, index = c.chan
+    return (loc if path == _tm().LOC else rot)[index]
+
+
 def _value(c, t, ev):
     """The clip's own value at scene time ``t`` (``t`` inside its range)."""
     if c.warp is not None:
-        return ev(c.fc, c.warp.evaluate(min(max(t, c.s0), c.core_end)))
+        return _raw(c, c.warp.evaluate(min(max(t, c.s0), c.core_end)), ev)
     span = c.se - c.ss
     if span <= EPS:
         return c.c_s
@@ -170,7 +209,7 @@ def _value(c, t, ev):
     if r == 0.0 and k > 0 and u > 0:
         k -= 1
         r = span
-    raw = ev(c.fc, c.ss + r)
+    raw = _raw(c, c.ss + r, ev)
     return raw if c.absolute else raw + k * (c.c_e - c.c_s)
 
 
@@ -383,6 +422,9 @@ def rebuild(ob, scene=None):
     if not data:
         return False
     times = _sample_times([d[2] for d in data])
+    now = scene.frame_current + scene.frame_subframe       # exact at a sub-frame current time too (Match Clips
+    if times and times[0] < now < times[-1] and all(abs(now - t) > GAP / 2 for t in times):    # ends at one)
+        times = sorted(times + [now])
     act = bpy.data.actions.new(".TraxResult." + ob.name)
     act[RESULT] = 1
     act.use_frame_range = True

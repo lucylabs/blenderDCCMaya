@@ -164,6 +164,8 @@ def shape_of(ob):
     own = ob.get("allset_shape_name") if hasattr(ob, "get") else None
     if isinstance(own, str) and own:
         return own
+    if hasattr(ob, "get") and ob.get("allset_no_shape"):
+        return None                       # a MASH Instancer: Maya's instancer is a transform without a shape
     if is_image_plane(ob):
         return shape_name_for(ob.name)    # imagePlane1 -> imagePlaneShape1 (the empty's data is its image)
     if ob.data is not None:
@@ -188,7 +190,7 @@ def renamed_shape(old_name, old_shape, new_name):
 
 _LIGHT_TYPES = {'POINT': "pointLight", 'SUN': "directionalLight", 'SPOT': "spotLight", 'AREA': "areaLight"}
 _OBJECT_SHAPE = {'MESH': "mesh", 'CAMERA': "camera", 'CURVE': "nurbsCurve", 'SURFACE': "nurbsSurface",
-                 'LATTICE': "lattice"}
+                 'LATTICE': "lattice", 'CURVES': "xgmSplineDescription"}   # hair Curves: an interactive groom
 
 
 def _empty_shape(ob):
@@ -1741,6 +1743,45 @@ globals().update({_n: getattr(_alayer_ops, _n) for _n in _alayer_ops.__all__})
 __all__ += [_n for _n in _alayer_ops.__all__ if _n not in __all__]
 MEL_PROCS = MEL_PROCS + _alayer_ops.MEL_PROCS
 
+# mash lane: MASH networks (getAttr / setAttr / setKeyframe / connectAttr of MASH plugs, ls / nodeType / select /
+# delete of MASH nodes, createMeshFromPoints, CreateMashNetwork ...; cmds_mash_ops.py over operators/mash_nodes.py)
+from . import cmds_mash_ops as _mash_ops  # noqa: E402
+_mash_ops._extend_shim()
+globals().update({_n: getattr(_mash_ops, _n) for _n in _mash_ops.__all__})
+__all__ += [_n for _n in _mash_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _mash_ops.MEL_PROCS
+
+# groom lane: XGen Interactive Groom descriptions on hair Curves objects, their xgm* nodes and modifiers
+# (cmds_groom_ops.py)
+from . import cmds_groom_ops as _groom_ops  # noqa: E402
+_groom_ops._extend_shim()
+globals().update({_n: getattr(_groom_ops, _n) for _n in _groom_ops.__all__})
+__all__ += [_n for _n in _groom_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _groom_ops.MEL_PROCS
+
+# gaps lane: Trax Match Clips (clipMatching, clip offsetXform, select of character names) (cmds_gaps_trax_ops.py)
+from . import cmds_gaps_trax_ops as _gaps_trax_ops  # noqa: E402
+_gaps_trax_ops._extend_shim()
+globals().update({_n: getattr(_gaps_trax_ops, _n) for _n in _gaps_trax_ops.__all__})
+__all__ += [_n for _n in _gaps_trax_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _gaps_trax_ops.MEL_PROCS
+
+
+
+# gaps lane (.ma replay flags): polyExtrudeFacet -lsx / -lsy / -lsz / -lt, move -ls on objects (cmds_gaps_ma_ops.py)
+from . import cmds_gaps_ma_ops as _gaps_ma_ops  # noqa: E402
+_gaps_ma_ops._extend_shim()
+globals().update({_n: getattr(_gaps_ma_ops, _n) for _n in _gaps_ma_ops.__all__})
+__all__ += [_n for _n in _gaps_ma_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _gaps_ma_ops.MEL_PROCS
+# arnold lane: MtoA (Arnold for Maya) nodes, Arnold attributes on Maya nodes, their connections, lights and render
+# settings (cmds_arnold_ops.py over arnold_data.py; Blender side operators/arnold_build.py; ``mtoa`` package
+# mtoa_api.py)
+from . import cmds_arnold_ops as _arnold_ops  # noqa: E402
+_arnold_ops._extend_shim()
+globals().update({_n: getattr(_arnold_ops, _n) for _n in _arnold_ops.__all__})
+__all__ += [_n for _n in _arnold_ops.__all__ if _n not in __all__]
+
 
 def _guarded(fn):
     """Run a command in the script's window when a ``cmds.file`` load left the context without one."""
@@ -1772,3 +1813,9 @@ def _guarded(fn):
 for _name in __all__:
     globals()[_name] = _guarded(globals()[_name])
 del _name
+# uirest lane d: tool context commands (manipMoveContext, jointCtx, sculptMeshCacheCtx, ...) and contextInfo, bound
+# to the kit tools' Tool Settings (cmds_uirest_ops.py, ui/tool_settings_uirest.py)
+from . import cmds_uirest_ops as _uirest_ops  # noqa: E402
+globals().update({_n: _guarded(getattr(_uirest_ops, _n)) for _n in _uirest_ops.__all__})
+__all__ += [_n for _n in _uirest_ops.__all__ if _n not in __all__]
+MEL_PROCS = MEL_PROCS + _uirest_ops.MEL_PROCS

@@ -22,6 +22,8 @@ whose chain holds a baked bone and whose target is not baked gets influence 0 (i
 Visibility (rule 1) is not baked: Maya visibility = ``hide_viewport``, which no constraint drives.
 """
 
+import math
+
 import bpy
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty
 
@@ -191,6 +193,130 @@ def bake(context, objects=None, bones=None, start=1, end=10, step=1, keep_unbake
     return {"nodes": len(owners), "muted": muted, "drivers": drivers, "ik": iks}
 
 
+# --- pose mode: Smart Bake / Sparse curve bake / Oversampling on joints (bones) ---------------------------------
+# Maya's bakeResults options act on joints like on any transform (operators/anim_bake_smart.py rules): the kit bakes
+# the bones with ``bake`` on the whole samples, then rewrites each baked channel: Smart Bake keeps the key times of the
+# bone's own curve (direct channel) or of the constraint targets' curves, Increase Fidelity adds its keys, Sparse
+# curve bake keeps a direct channel's keys as they were; Oversampling adds the sub-frame samples (sample by /
+# rate), read from the evaluated pose before the bake mutes the constraints.
+
+_BONE_PATHS = ("location", "rotation_euler", "rotation_quaternion", "scale")
+
+
+def _bone_curves(arm, pb):
+    pre = pb.path_from_id() + "."
+    return [fc for fc in compat.id_fcurves(arm) if fc.data_path.startswith(pre)
+            and fc.data_path[len(pre):] in _BONE_PATHS]
+
+
+def _bone_upstream_times(pb):
+    """Key times of the curves feeding ``pb`` through its constraints (the target object's curves; a bone target:
+    that bone's curves)."""
+    out = set()
+    for con in pb.constraints:
+        if con.mute or con.type == 'IK':
+            continue
+        tg = getattr(con, "target", None)
+        if tg is None:
+            continue
+        sub = getattr(con, "subtarget", "")
+        for fc in compat.id_fcurves(tg) or ():
+            if sub and tg.type == 'ARMATURE' and not fc.data_path.startswith('pose.bones["%s"].' % sub):
+                continue
+            out |= {kp.co.x for kp in fc.keyframe_points}
+    return out
+
+
+def _bone_local(arm, pb):
+    """{(path, index): value} of the bone's evaluated pose as its own channels (visual keying)."""
+    m = arm.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL')
+    loc, rot, sca = m.decompose()
+    out = {("location", i): loc[i] for i in range(3)}
+    out.update({("scale", i): sca[i] for i in range(3)})
+    if pb.rotation_mode == 'QUATERNION':
+        out.update({("rotation_quaternion", i): rot[i] for i in range(4)})
+    elif pb.rotation_mode != 'AXIS_ANGLE':
+        e = rot.to_euler(pb.rotation_mode, pb.rotation_euler)
+        out.update({("rotation_euler", i): e[i] for i in range(3)})
+    return out
+
+
+def bake_bones_maya(context, bones, start, end, sample_by=1, keep_unbaked=True, disable_implicit=True, smart=False,
+                    tolerance=None, sparse=False, oversampling=1):
+    """Bake Simulation of pose bones with Smart Bake (``tolerance``: Increase Fidelity %), Sparse curve bake and
+    Oversampling (module notes above). Returns ``bake``'s summary."""
+    from . import anim_bake_smart as bs
+    from ..command_line import cmds_shim  # noqa: F401  (loads cmds_alayer_ops in its import order)
+    from ..command_line.cmds_alayer_ops import _eval_frozen, _frozen
+    scene = context.scene
+    lo, hi = float(start), float(end)
+    step = float(sample_by or 1) / max(1, int(oversampling or 1))
+    plan = {}
+    for pb in bones:
+        arm = pb.id_data
+        driven = any(not c.mute and c.type != 'IK' and not c.type.startswith("LIMIT_") for c in pb.constraints)
+        direct = {}
+        if not driven:
+            for fc in _bone_curves(arm, pb):
+                if len(fc.keyframe_points):
+                    direct[(fc.data_path, fc.array_index)] = (bs.key_records(fc), (_frozen(fc), fc.extrapolation),
+                                                              bs.snapshot(fc))
+        plan[(arm, pb.name)] = (direct, _bone_upstream_times(pb))
+    sub = {}
+    if int(oversampling or 1) > 1:
+        frame = scene.frame_current
+        for t in bs.sample_times(lo, hi, step):
+            if abs(t - round(t)) < 1e-6 and int(round(t - lo)) % max(1, int(sample_by)) == 0:
+                continue            # a whole sample: the bake keys it
+            scene.frame_set(int(math.floor(t)), subframe=t - math.floor(t))
+            for pb in bones:
+                sub.setdefault((pb.id_data, pb.name), {})[round(t, 6)] = _bone_local(pb.id_data, pb)
+        scene.frame_set(frame)
+    out = bake(context, bones=bones, start=start, end=end, step=sample_by, keep_unbaked=keep_unbaked,
+               disable_implicit=disable_implicit)
+    if out is None:
+        return None
+    for pb in bones:
+        arm = pb.id_data
+        direct, ups = plan[(arm, pb.name)]
+        extra = sub.get((arm, pb.name), {})
+        pre = pb.path_from_id() + "."
+        for fc in _bone_curves(arm, pb):
+            leaf = (fc.data_path[len(pre):], fc.array_index)
+            baked = {round(p.co.x, 6): p.co.y for p in fc.keyframe_points if bs.in_range(p.co.x, lo, hi)}
+            for t, vals in extra.items():
+                if leaf in vals:
+                    baked[t] = vals[leaf]
+
+            def sample_at(x, fc=fc, baked=baked):
+                v = baked.get(round(x, 6))
+                return fc.evaluate(x) if v is None else v
+            info = direct.get((fc.data_path, fc.array_index))
+            keys = None
+            if sparse and info is not None:
+                rec, _frozen_pts, snap = info
+                keys_out, _u = bs.sparse_direct([r[:4] for r in rec], sample_at, lo, hi, keep_unbaked)
+                have = {round(r[0], 6) for r in rec}
+                bs.restore(fc, snap, lo, hi, keep_unbaked,
+                           [(k[0], k[1]) for k in keys_out if round(k[0], 6) not in have])
+                continue
+            if smart:
+                if info is not None:
+                    rec, (pts, ext), _snap = info
+                    keys = bs.smart_direct(rec, lambda x, pts=pts, ext=ext: _eval_frozen(pts, ext, x), sample_at,
+                                           lo, hi)
+                else:
+                    keys = bs.smart_upstream(bs.smart_times(ups, lo, hi), sample_at)
+                if tolerance is not None:
+                    keys = bs.fidelity_records(keys, baked, tolerance)
+            elif extra:
+                keys = [(t, v, "auto", "auto", None, None) for t, v in sorted(baked.items())]
+            if keys is not None:
+                bs.write_keys(fc, keys, keep_outside=(lo, hi) if keep_unbaked else None)
+    scene.frame_set(scene.frame_current)
+    return out
+
+
 class ALLSET_OT_bake_simulation(bpy.types.Operator):
     """Maya Bake Simulation: key every transform channel of the selection on each sampled frame; constraints stop
     driving the baked channels (muted, kept)"""
@@ -252,8 +378,14 @@ class ALLSET_OT_bake_simulation(bpy.types.Operator):
                 if not bones:
                     self.report({'ERROR'}, "Select joints (bones) to bake.")
                     return {'CANCELLED'}
-                out = bake(context, bones=bones, start=start, end=end, step=self.sample_by,
-                           keep_unbaked=self.keep_unbaked, disable_implicit=self.disable_implicit)
+                if self.smart or self.sparse or self.oversampling != 1:
+                    out = bake_bones_maya(context, bones, start, end, self.sample_by, self.keep_unbaked,
+                                          self.disable_implicit, smart=self.smart,
+                                          tolerance=float(self.tolerance) if (self.smart and self.fidelity) else None,
+                                          sparse=self.sparse, oversampling=self.oversampling)
+                else:
+                    out = bake(context, bones=bones, start=start, end=end, step=self.sample_by,
+                               keep_unbaked=self.keep_unbaked, disable_implicit=self.disable_implicit)
             elif self._maya_flags():
                 return self._bake_results(context, start, end)
             else:

@@ -157,6 +157,7 @@ def add_object(scene, ob, layer):
     ensure_base(ob)
     if layer != BASE and layer not in tracks(ob):
         _add_track(ob, layer, _new_action(ob, layer))
+        set_static_values(scene, ob, layer)
     order_tracks(ob, [e.name for e in layers(scene)])
     sync(scene)
 
@@ -336,17 +337,103 @@ def _set_influence(st, w):
     st.influence = w
 
 
-def _fcurve(act, path, index):
+# Override layers hold a static value for every member attribute they have no curve for (Maya: the
+# animBlendNode's inputB, set to the attribute's value at the current time when the object joins the layer; parity
+# 3628). The kit keeps it as a one-key F-curve listed in the action's STATIC property: NLA evaluates it like Maya, the
+# kit's readers (``_fcurve``, ``layer_curves``, findCurveForPlug, Graph Editor lists) skip it, and a key set on that
+# attribute replaces it with a real curve (anim_layer_keys.key).
+STATIC = "allset_static"
+
+
+def _static_key(path, index):
+    return f"{path}|{index}"
+
+
+def is_static(act, fc):
+    return act is not None and _static_key(fc.data_path, fc.array_index) in set(act.get(STATIC, ()))
+
+
+def static_curve(act, path, index):
+    """The static-value F-curve of an Override layer's action for (path, index), or None."""
+    if act is None or _static_key(path, index) not in set(act.get(STATIC, ())):
+        return None
     for fc in compat.action_fcurves(act, _slot(act)):
         if fc.data_path == path and fc.array_index == index:
             return fc
     return None
 
 
+def drop_static(act, path, index, remove=False):
+    """Forget the static value of (path, index): its F-curve loses its key (``remove``: the curve goes)."""
+    keys = [k for k in act.get(STATIC, ()) if k != _static_key(path, index)]
+    fc = static_curve(act, path, index)
+    act[STATIC] = keys
+    if fc is None:
+        return
+    if remove:
+        for owner in compat.fcurve_owners(act):
+            if any(f == fc for f in owner.fcurves):
+                owner.fcurves.remove(fc)
+                return
+    else:
+        while len(fc.keyframe_points):
+            fc.keyframe_points.remove(fc.keyframe_points[0])
+        fc.hide = False
+
+
+def _fcurve(act, path, index):
+    static = set(act.get(STATIC, ())) if act is not None else set()
+    for fc in compat.action_fcurves(act, _slot(act)):
+        if fc.data_path == path and fc.array_index == index:
+            if static and _static_key(path, index) in static:
+                return None
+            return fc
+    return None
+
+
 def layer_curves(ob, layer):
-    """F-curves of ``ob`` on ``layer``."""
+    """F-curves of ``ob`` on ``layer`` (an Override layer's static values left out)."""
     tr = tracks(ob).get(layer)
     if tr is None:
         return []
     act = _strip(tr).action
-    return list(compat.action_fcurves(act, _slot(act))) if act is not None else []
+    if act is None:
+        return []
+    return [fc for fc in compat.action_fcurves(act, _slot(act)) if not is_static(act, fc)]
+
+
+def set_static_values(scene, ob, layer, keys=None):
+    """Give an Override ``layer`` the current value of every member attribute of ``ob`` it has no curve for
+    (``keys``: only those Channel Box keys)."""
+    info = {e.name: e for e in layers(scene)}
+    tr = tracks(ob).get(layer)
+    if layer == BASE or tr is None or layer not in info or not info[layer].override:
+        return
+    act = _strip(tr).action
+    if act is None:
+        return
+    from .anim_layer_members import member_keys
+    from ..ui import channel_box as cb
+    from .anim_layer_keys import _new_fcurve
+    statics = list(act.get(STATIC, ()))
+    for key in (keys if keys is not None else member_keys(ob, layer)):
+        try:
+            path, idx, kind = cb.channel_path(key, ob)
+        except Exception:
+            continue
+        if kind in ("VIS", "CUSTOM") or _leaf(path) not in ("location", "rotation_euler", "scale"):
+            continue
+        idx = max(idx, 0)
+        if _fcurve(act, path, idx) is not None or static_curve(act, path, idx) is not None:
+            continue
+        try:
+            value = float(ob.path_resolve(path)[idx])
+        except Exception:
+            continue
+        fc = _new_fcurve(ob, act, path, idx)
+        if fc is None:
+            continue
+        fc.keyframe_points.insert(scene.frame_current, value)
+        fc.hide = True
+        statics.append(_static_key(path, idx))
+    act[STATIC] = statics

@@ -277,6 +277,9 @@ class ALLSET_OT_sculpt_tool(bpy.types.Operator):
             # The essentials library loads in the background on the first use in a session (GUI:
             # the operator cancels with "Asset loading is unfinished"): try again for a few seconds.
             _retry_brush(self.brush)
+        elif res == {'FINISHED'}:
+            from ..ui import tool_settings_uirest      # Maya's factory Size / Strength on the first use
+            tool_settings_uirest.sculpt_defaults(context, self.brush)
         return {'FINISHED'}
 
 
@@ -347,6 +350,9 @@ def _retry_brush(brush, library=SCULPT_LIBRARY, mode='SCULPT'):
             done = _activate_brush(brush, win, library) == {'FINISHED'}
         except RuntimeError:
             done = False
+        if done and library == SCULPT_LIBRARY:
+            from ..ui import tool_settings_uirest      # Maya's factory Size / Strength on the first use
+            tool_settings_uirest.sculpt_defaults(bpy.context, brush)
         return None if done or left[0] <= 0 else BRUSH_RETRY_S
     bpy.app.timers.register(tick, first_interval=BRUSH_RETRY_S)
 

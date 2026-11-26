@@ -133,7 +133,7 @@ WINDOWS += [
     ], _run_distribute_shells, paths=(M + "Distribute Shells",), missing=("Direction: Towards Target",)),
     Window("uv_distribute_uvs", "Distribute UVs Options", "Distribute", None, [
         F("spacing", "Distribution Distance:", "enum", "Automatic", items=("Automatic", "Custom")),
-        F("distance", "Distance:", "float", 0.5, lo=0.0, hi=1.0),
+        F("distance", "", "float", 0.5, lo=0.0, hi=1.0),     # Maya: the Custom distance, unlabelled
         F("along", "Distribute Along:", "enum", "U", items=("U", "V")),
     ], _run_distribute_uvs, paths=(M + "Distribute UVs",),
         enabled=lambda v, name: name != "distance" or v["spacing"] == "Custom"),

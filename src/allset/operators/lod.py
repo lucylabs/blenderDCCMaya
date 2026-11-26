@@ -65,8 +65,9 @@ def create_group(context, objects, merge=False):
     return group
 
 
-def generate(context, objects):
-    """Maya Generate LOD Meshes, level 1: reduced duplicates of LOD_0's meshes under LOD_1; the new meshes."""
+def generate(context, objects, percent=None):
+    """Maya Generate LOD Meshes, level 1: reduced duplicates of LOD_0's meshes under LOD_1 (``percent`` of the
+    faces removed, Maya's Percentage; default ``REDUCE``); the new meshes."""
     groups = {lod_group_of(o) for o in objects} - {None}
     if len(groups) > 1:
         raise ValueError("The selection is in more than one LOD group.")
@@ -87,7 +88,7 @@ def generate(context, objects):
         dup.matrix_parent_inverse = src.matrix_parent_inverse.copy()
         naming.apply_maya_name(dup, naming.base_name(src.name))
         mod = dup.modifiers.new("polyReduce1", 'DECIMATE')
-        mod.ratio = 1.0 - REDUCE / 100.0
+        mod.ratio = 1.0 - (REDUCE if percent is None else percent) / 100.0
         out.append(dup)
     return out
 

@@ -47,6 +47,7 @@ class Node:
         self.ro = "xyz"
         self.rp, self.rpt = Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.0))
         self.sp, self.spt = Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.0))
+        self.sh = Vector((0.0, 0.0, 0.0))         # Maya shear xy, xz, yz (Alembic's mayaShear op)
         self.pre = None                           # 3x3 rotations (Maya axes) around rotate: pre @ R @ post
         self.post = None
         self.keys = {}                            # "t0" .. "s2" -> fbx_rig_import.curve_keys lists
@@ -198,6 +199,10 @@ def apply(context, pairs, unit):
         w_new[ob] = pw @ pinv @ basis
         pv_of[ob], off_of[ob] = pv, off
         d = w_new[ob].inverted_safe() @ w_old[ob]
+        if node.sh.length > 1e-9 and _bakeable_data(ob):
+            # a sheared Maya transform: the reader's matrix lost the shear, its data is the file's object space;
+            # keep that (only the one-pivot shift) and let _separate_pivots give the transform its shear back
+            d = Matrix.Translation(-pv)
         if not _identity(d):
             if _bakeable_data(ob):
                 if isinstance(ob.data, bpy.types.Mesh):
@@ -211,7 +216,30 @@ def apply(context, pairs, unit):
         if nodes[ob].keys:
             _key(context, ob, nodes[ob], unit)
     context.view_layer.update()
+    _separate_pivots(context, nodes, done, unit)
     return done
+
+
+def _separate_pivots(context, nodes, done, unit):
+    """The file's four pivot vectors as Maya's separate pivots (maya_pivots) where the one-pivot rewrite above folded
+    them (scale pivot apart from the rotate pivot, or a scale pivot translate): same world matrix, ``xform -q -sp``
+    now reads the file's scale pivot (Maya's FBX RotationPivot / RotationOffset / ScalingPivot / ScalingOffset,
+    Alembic's pivot ops; parity 3307)."""
+    from .. import maya_pivots
+    for ob in _parents_first(done):
+        node = nodes[ob]
+        if node.pre is not None or node.post is not None or not _bakeable_data(ob):
+            continue
+        sheared = node.sh.length > 1e-9
+        if (node.sp - node.rp).length < 1e-9 and node.spt.length < 1e-9 and not sheared:
+            continue
+        vals = dict(rotatePivot=tuple(x * unit for x in node.rp), scalePivot=tuple(x * unit for x in node.sp),
+                    rotatePivotTranslate=tuple(x * unit for x in node.rpt),
+                    scalePivotTranslate=tuple(x * unit for x in node.spt))
+        if sheared:     # the readers drop it (Blender channels hold none); the data is in the file's object space
+            vals["shear"] = tuple(node.sh)
+        maya_pivots.set(ob, preserve=False, **vals)
+    context.view_layer.update()
 
 
 # --- keys -----------------------------------------------------------------------------------------------------------
@@ -483,6 +511,7 @@ def _abc_node(info, frame):
     node.t, node.r, node.s = Vector(now["t"]), Vector(now["r"]), Vector(now["s"])
     node.ro = samples[0][1]["ro"]
     node.rp, node.rpt, node.sp, node.spt = (Vector(now[k]) for k in ("rp", "rpt", "sp", "spt"))
+    node.sh = Vector(now.get("sh", (0.0, 0.0, 0.0)))
     if now["ra"] is not None:
         node.post = now["ra"]
     if len(samples) > 1 and all(s[0] is not None for s in samples):
