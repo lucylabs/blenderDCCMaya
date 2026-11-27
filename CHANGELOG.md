@@ -3,6 +3,14 @@
 All notable changes to Maya Workflow Kit (earlier versions were called Allset for Maya Users and, before that, Maya Kit). Format: [Keep a Changelog](https://keepachangelog.com/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.23.0] — 2026-11-27
+
+**LucyMaya, checked against Maya 2027.3.** Renamed to LucyMaya (internal id stays `allset`). Y-up display, separate
+rotate/scale pivots, Maya ASCII (.ma) import/export, a MEL interpreter (Command Line, Script Editor, Source Script),
+Trax clip evaluation, Smooth Proxy, animation-layer Merge/Smart/Sparse bake, time settings kept across mode switches,
+Arnold nodes/shaders/lights/render settings (converted to Cycles/EEVEE), MASH networks on Geometry Nodes, XGen
+Interactive Groom and legacy descriptions, Maya option windows and Tool Settings. Menus follow Maya 2027.3.
+
 ## [0.22.0] — 2026-11-23
 
 **Materials, lights and render start values are Blender's own.** The kit keeps Maya's menus, hotkeys and Attribute
