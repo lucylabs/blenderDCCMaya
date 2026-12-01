@@ -1,4 +1,4 @@
-"""In the Maya Workflow Kit layout: one tool across object / component modes.
+"""In the LucyBridge layout: one tool across object / component modes.
 
 Maya keeps the current tool when the selection mode changes: W then F9 stays
 the Move tool, F8 back too; E + F10 = rotate, R + F11 = scale, Q + F9 = select, and W picked in component mode

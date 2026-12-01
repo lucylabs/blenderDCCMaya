@@ -10,7 +10,7 @@ from .time_slider_view import playback_range
 
 
 # --- Maya ruler -------------------------------------------
-# The Maya Workflow Kit layout's Time Slider is painted over Blender's timeline drawing: a dark background, one 2 px
+# The LucyBridge layout's Time Slider is painted over Blender's timeline drawing: a dark background, one 2 px
 # tick + label per step (the smallest step whose spacing fits the labels, like Maya), the bottom band and the
 # translucent current-time block with its white frame number. At UI scale 1.0 (a 32 px tall ruler): rows 1-8 labels
 # #757575, ticks rows 13-27 #7c7c7c, rows 29-31 #373737, background #2b2b2b, current time = white at 18.4 % over the

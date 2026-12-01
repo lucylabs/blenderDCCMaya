@@ -84,7 +84,7 @@ def read_all(path=None):
             with open(os.path.join(path, name), encoding="utf-8-sig") as fh:
                 data = json.load(fh)
         except (OSError, ValueError) as exc:
-            print(f"Maya Workflow Kit: could not read {name}: {exc}")
+            print(f"LucyBridge: could not read {name}: {exc}")
             LOADED.append((name, 0, NOT_READ))
             continue
         found = entries(data)

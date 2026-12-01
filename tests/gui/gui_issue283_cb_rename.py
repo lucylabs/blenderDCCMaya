@@ -1,4 +1,4 @@
-"""#283 in the Maya Workflow Kit layout: a click on the object's name at the top of the Channel Box edits it in place
+"""#283 in the LucyBridge layout: a click on the object's name at the top of the Channel Box edits it in place
 (type a new name, Enter), like Maya; the object and its shape are renamed and it stays selected."""
 
 import os

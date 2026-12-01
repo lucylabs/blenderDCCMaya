@@ -108,7 +108,7 @@ class ALLSET_OT_shelf_delete(bpy.types.Operator):
 class _ButtonProps:
     label: StringProperty(name="Label", default="Script")
     icon: StringProperty(name="Icon", default="SCRIPT", search=shelf_icons.icon_search,
-                         description="Blender, PNG, or Maya Workflow Kit icon identifier")
+                         description="Blender, PNG, or LucyBridge icon identifier")
     script: StringProperty(name="Python", default="print('hello')")
     from_text: BoolProperty(name="From Text Editor",
                             description="Use the text open in a Text Editor instead of the line above")
@@ -124,7 +124,7 @@ class _ButtonProps:
 
 
 def _valid_icon(name):
-    """Accept Blender built-in, PNG, and Maya Workflow Kit icon identifiers."""
+    """Accept Blender built-in, PNG, and LucyBridge icon identifiers."""
     name = str(name or "").strip()
     return name if shelf_icons.is_icon_name(name) else 'SCRIPT'
 
@@ -232,9 +232,9 @@ class ALLSET_MT_shelf_add_action(bpy.types.Menu):
         columns = (split.column(align=True), split.column(align=True))
         choices = (
             ("OPERATOR", "Operator", "CONSOLE", "Run a Blender Operator and optionally set its RNA properties"),
-            ("MENU", "Menu", "LINENUMBERS_ON", "Open a Maya Workflow Kit menu item or Blender menu"),
+            ("MENU", "Menu", "LINENUMBERS_ON", "Open a LucyBridge menu item or Blender menu"),
             ("POPUP", "Popup / UI", "WINDOW", "Open a Blender popup, pie menu, or custom UI operator"),
-            ("TOOL", "Tool", "TOOL_SETTINGS", "Activate a Blender or Maya Workflow Kit tool"),
+            ("TOOL", "Tool", "TOOL_SETTINGS", "Activate a Blender or LucyBridge tool"),
             ("PYTHON", "Python", "CONSOLE", "Run a custom Python command"),
             ("SEPARATOR", "Separator", "REMOVE", "Insert a visual separator in the Shelf"),
         )
@@ -255,13 +255,13 @@ class ALLSET_OT_shelf_add_action(bpy.types.Operator):
     help_text: StringProperty(options={'HIDDEN'})
     label: StringProperty(name="Label", default="New Button")
     icon: StringProperty(name="Icon", default="SCRIPT", search=shelf_icons.icon_search,
-                         description="Blender, PNG, or Maya Workflow Kit icon identifier")
+                         description="Blender, PNG, or LucyBridge icon identifier")
     tooltip: StringProperty(name="Tooltip")
     operator_id: StringProperty(name="Operator", description="Operator identifier, e.g. mesh.bevel")
     properties_json: StringProperty(name="Properties (JSON)", default="{}",
                                      description="Optional Operator properties as a JSON object")
     menu_kind: bpy.props.EnumProperty(name="Menu Type", items=(
-        ('MAYA', "Maya Menu Item", "Use a Maya Workflow Kit menu path"),
+        ('MAYA', "Maya Menu Item", "Use a LucyBridge menu path"),
         ('BLENDER', "Blender Menu", "Call a registered Blender Menu class"),
         ('PIE', "Blender Pie Menu", "Call a registered Blender Pie Menu class"),
         ('CUSTOM_UI', "Custom UI Operator", "Invoke an add-on Operator that opens its own UI"),
@@ -379,7 +379,7 @@ class ALLSET_OT_shelf_add_action(bpy.types.Operator):
             if self.menu_kind == 'MAYA':
                 from . import menu_map
                 if target not in menu_map.MAP:
-                    self.report({'ERROR'}, "Choose a valid Maya Workflow Kit menu item")
+                    self.report({'ERROR'}, "Choose a valid LucyBridge menu item")
                     return {'CANCELLED'}
                 record["menu"] = target
                 record["script"] = ""
@@ -406,7 +406,7 @@ class ALLSET_OT_shelf_add_action(bpy.types.Operator):
             if action_type == 'maya_menu':
                 from . import menu_map
                 if target not in menu_map.MAP:
-                    self.report({'ERROR'}, "Choose a valid Maya Workflow Kit menu item")
+                    self.report({'ERROR'}, "Choose a valid LucyBridge menu item")
                     return {'CANCELLED'}
                 record["menu"] = target
                 record["script"] = ""

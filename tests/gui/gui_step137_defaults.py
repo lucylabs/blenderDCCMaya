@@ -1,4 +1,4 @@
-"""In the Maya Workflow Kit layout: the shelf's material button makes Blender's new material (Principled BSDF,
+"""In the LucyBridge layout: the shelf's material button makes Blender's new material (Principled BSDF,
 named Material) whose Attribute Editor shows the Principled inputs by Blender's names; a new point light has
 Blender's power, shown in the Power row. Screenshots for a visual check."""
 

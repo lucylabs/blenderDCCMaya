@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): with a custom pivot on pCube1, hold D, hold RMB = the pivot menu (Maya
+"""In a real UI (LucyBridge layout): with a custom pivot on pCube1, hold D, hold RMB = the pivot menu (Maya
 RMB_EMPTY edit-mode branch), drag south + release = Reset Pivot (delta_location back to 0), release D =
 pivot edit off."""
 

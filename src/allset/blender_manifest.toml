@@ -2,8 +2,8 @@ schema_version = "1.0.0"
 
 # Template: <Blender 5.2>/5.2/scripts/templates_toml/blender_manifest.toml
 id = "allset"
-version = "0.23.0"
-name = "LucyMaya"
+version = "0.23.1"
+name = "LucyBridge"
 tagline = "Maya and Nuke workflows in Blender (fork of Maya Workflow Kit)"
 maintainer = "LucyLabs (fork of Maya Workflow Kit by 5hyuns)"
 type = "add-on"

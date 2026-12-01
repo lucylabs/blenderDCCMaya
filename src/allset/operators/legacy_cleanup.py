@@ -247,7 +247,7 @@ def _on_load(*_args):
         return
     if any(done[k] for k in ("default_light", "ambient_world", "maya_lights", "isolate",
                              "gravity", "cloth")):
-        print(f"Maya Workflow Kit: tidied what an older version left in this file ({done})")
+        print(f"LucyBridge: tidied what an older version left in this file ({done})")
 
 
 def register():

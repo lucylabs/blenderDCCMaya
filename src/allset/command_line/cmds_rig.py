@@ -209,7 +209,7 @@ def _set_attr(fn, args, kwargs):
             if rest_set(fn, owner, entry, name, values) is not NotImplemented:
                 return None
         if name not in aliases or not values:
-            raise RuntimeError(f"setAttr: '{n}.{name}' can't be set in Maya Workflow Kit")
+            raise RuntimeError(f"setAttr: '{n}.{name}' can't be set in LucyBridge")
         if entry.get("group"):
             from .cmds_rig_common import weight_prop
             from .cmds_constraints import _group_changed
@@ -234,7 +234,7 @@ def _set_attr(fn, args, kwargs):
         from .cmds_rig_ops5 import set_joint_channel       # translate / rotate / scale / jointOrient
         if set_joint_channel(arm, bone, name, values):
             return None
-        raise RuntimeError(f"setAttr: '{node}.{name}' of a joint can't be set by script in Maya Workflow Kit")
+        raise RuntimeError(f"setAttr: '{node}.{name}' of a joint can't be set by script in LucyBridge")
     if not values:
         return PASS
     try:
@@ -266,7 +266,7 @@ def _xform(fn, args, kwargs):
         return PASS
     arm, bone = find_joint(names[0])
     if not _flag(kwargs, "query", "q", False):
-        raise RuntimeError("xform: moving a joint by script is not supported in Maya Workflow Kit")
+        raise RuntimeError("xform: moving a joint by script is not supported in LucyBridge")
     _view_layer()
     ws = _flag(kwargs, "worldSpace", "ws", False)
     # a joint's frame here is world-aligned (jointOrient 0, the pose turn): Maya's axes conjugate it (Y-up display)

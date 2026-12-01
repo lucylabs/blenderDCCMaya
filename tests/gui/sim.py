@@ -48,7 +48,7 @@ def graph_value(fc, value):
 
 
 def view3d():
-    # the largest: the Maya Workflow Kit layout also has the narrow Tool Box 3D View
+    # the largest: the LucyBridge layout also has the narrow Tool Box 3D View
     area = max((a for a in win().screen.areas if a.type == 'VIEW_3D'), key=lambda a: a.width * a.height)
     region = next(r for r in area.regions if r.type == 'WINDOW')
     return area, region

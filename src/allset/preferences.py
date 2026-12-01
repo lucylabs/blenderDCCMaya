@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Large file, one preferences class that is mostly property declarations: grep the property name; draw() is near
 # the end of the class and the settings backup follows it.
-"""Add-on preferences (Preferences > Add-ons > Maya Workflow Kit).
+"""Add-on preferences (Preferences > Add-ons > LucyBridge).
 
 Options for Maya units and parent mode
 Only this add-on's own settings live here: no option writes Blender's
@@ -706,7 +706,7 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
     # Maya project (operators/project.py): Blender has no projects, so the current
     # project folder and the Recent Projects list live here, like Maya keeps the workspace in its prefs.
     project_root: bpy.props.StringProperty(name="Current Project", subtype='DIR_PATH',
-                                           description="Maya Workflow Kit project folder: file dialogs open in its scenes "
+                                           description="LucyBridge project folder: file dialogs open in its scenes "
                                                        "folder, renders go to its images folder")
     recent_projects: bpy.props.StringProperty(options={'HIDDEN'})   # newline-separated, newest first
     # Autosave (operators/autosave.py): copies of the open scene in the project's autosave folder, like Maya's
@@ -808,7 +808,7 @@ class ALLSET_AddonPreferences(bpy.types.AddonPreferences):
             row.operator("allset.switch_mode", text="Switch to Blender", icon='BLENDER').mode = 'BLENDER'
         else:
             # Nothing is changed until the user asks for it: the same dialog as the first start.
-            row.operator("allset.welcome", text="Make Blender feel like Maya", icon='EVENT_M')
+            row.operator("allset.welcome", text="Switch to Maya mode", icon='EVENT_M')
             row.operator("allset.switch_mode", text="Maya Mode Only").mode = 'MAYA'
         box.label(text="Ctrl+Alt+Shift+M or the Maya / Blender switch at the right of the top bar switches at any time. "
                        "Blender's own preferences are never changed.", icon='INFO')
@@ -968,7 +968,7 @@ def undo_hint(context=None):
     return UNDO_HINT.format(steps=steps) if steps < UNDO_RECOMMENDED else None
 
 
-ABOUT = ("Other tools give you one piece at a time: a pivot, a keymap, a shelf, a theme. Maya Workflow Kit brings the whole Maya "
+ABOUT = ("Other tools give you one piece at a time: a pivot, a keymap, a shelf, a theme. LucyBridge brings the whole Maya "
          "workflow into Blender in one install: hotbox and marking menus, Channel Box, Attribute Editor, Outliner, "
          "menu sets, shelves, option windows, Freeze / History concepts, centimetre units and pCube1-style naming.")
 TRADEMARK_NOTICE = (
@@ -988,9 +988,9 @@ def _wrapped(layout, text, width=110):
 
 
 def draw_about(layout):
-    """The About box of the preferences: what Maya Workflow Kit is, and the trademark notice."""
+    """The About box of the preferences: what LucyBridge is, and the trademark notice."""
     box = layout.box()
-    box.label(text="Maya Workflow Kit: the whole Maya workflow in Blender, in one install", icon='INFO')
+    box.label(text="LucyBridge: the whole Maya workflow in Blender, in one install", icon='INFO')
     _wrapped(box, ABOUT)
     sub = box.column()
     sub.scale_y = 0.8
@@ -1067,7 +1067,7 @@ def save_backup():
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=1, sort_keys=True)
     except Exception as ex:                   # never stop the add-on from unregistering
-        print("Maya Workflow Kit: could not back up the add-on preferences:", ex)
+        print("LucyBridge: could not back up the add-on preferences:", ex)
 
 
 def restore_backup():
@@ -1095,7 +1095,7 @@ def restore_backup():
                 except (TypeError, ValueError, AttributeError):
                     pass                      # an option that changed type or lost an enum item since the backup
     except Exception as ex:
-        print("Maya Workflow Kit: could not restore the add-on preferences:", ex)
+        print("LucyBridge: could not restore the add-on preferences:", ex)
     finally:
         _restoring[0] = False
     return done
@@ -1113,7 +1113,7 @@ def apply_up_axis(prefs=None):
         try:
             hook()
         except Exception as ex:          # a cache reset must never break the preference
-            print(f"DCC Workflows: up axis hook {hook!r} failed: {ex}")
+            print(f"LucyBridge: up axis hook {hook!r} failed: {ex}")
 
 
 # Called after the Up Axis changes (caches keyed by axis: graph channel names, ...).

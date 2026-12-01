@@ -394,7 +394,7 @@ def dagPose(*args, **kwargs):
     for long, short in (("reset", "rs"), ("addToPose", "a"), ("remove", "rm"), ("members", "m"),
                         ("worldParent", "wp")):
         if f.get(long, short):
-            raise RuntimeError(f"dagPose: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"dagPose: -{long} is not supported in LucyBridge")
     f.done()
     names = [str(n) for n in _flatten(args)]
     names = [n for n in names if not n.startswith("bindPose")] or \
@@ -438,7 +438,7 @@ def jointDisplayScale(*args, **kwargs):
     query = f.get("query", "q", False)
     f.get("absolute", "a", False)
     if f.get("ikfk", "ikfk") is not None:
-        raise RuntimeError("jointDisplayScale: -ikfk is not supported in Maya Workflow Kit")
+        raise RuntimeError("jointDisplayScale: -ikfk is not supported in LucyBridge")
     f.done()
     scene = bpy.context.scene
     if query:
@@ -526,7 +526,7 @@ def pointOnPolyConstraint(*args, **kwargs):
     f.get("layer", "l")
     for long, short in (("skip", "sk"), ("edit", "e"), ("remove", "rm")):
         if f.get(long, short):
-            raise RuntimeError(f"pointOnPolyConstraint: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"pointOnPolyConstraint: -{long} is not supported in LucyBridge")
     f.done()
     mtype = "pointOnPolyConstraint"
     names = [str(n) for n in _flatten(args)] or (_shim.ls(selection=True) or [])

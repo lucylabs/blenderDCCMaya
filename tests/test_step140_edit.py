@@ -18,7 +18,7 @@ menu_map = import_module(kit.MODULE + ".ui.menu_map")
 menu_sets = import_module(kit.MODULE + ".ui.menu_sets")
 notices = import_module(kit.MODULE + ".ui.notices")
 
-U = 0.01          # Blender metres per Maya cm (the Maya Workflow Kit template units)
+U = 0.01          # Blender metres per Maya cm (the LucyBridge template units)
 
 # window key -> Maya menu paths whose option box opens it
 PATHS = {

@@ -63,7 +63,7 @@ class _Screen(dict):
 
 
 def _ctx(outline=False):
-    """bpy.context with a stand-in 3D View (no real view in -b); a Maya Workflow Kit view has Blender's outline off."""
+    """bpy.context with a stand-in 3D View (no real view in -b); a LucyBridge view has Blender's outline off."""
     space = SimpleNamespace(type='VIEW_3D', overlay=SimpleNamespace(show_outline_selected=outline),
                             shading=None)
     c = bpy.context
@@ -77,7 +77,7 @@ def test_selection_highlighting_off_draws_no_wire():
         o.select_set(o is body)
     bpy.context.view_layer.objects.active = body
     ctx = _ctx()
-    # Maya Workflow Kit view: Blender's outline off, the row checked, the kit wire drawn
+    # LucyBridge view: Blender's outline off, the row checked, the kit wire drawn
     assert pm.state(ctx, "SELECTION_HILITE") is True
     assert [o.name for o, _l in wire.highlighted(ctx)] == ["body_geo"]
     pm.apply(ctx, "SELECTION_HILITE")

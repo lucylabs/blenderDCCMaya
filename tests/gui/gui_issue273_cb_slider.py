@@ -1,4 +1,4 @@
-"""Channel Box middle drag (#273) in the Maya Workflow Kit layout: a click on Translate X makes a middle drag in the
+"""Channel Box middle drag (#273) in the LucyBridge layout: a click on Translate X makes a middle drag in the
 viewport change it; after E (Rotate Tool) the channel stays highlighted but the middle drag is the tool's own and
 Translate X stays put; a new click on the channel gives the middle drag back; Ctrl+click on the channel, a click on
 the empty space under the channels and deselecting everything in the viewport deselect it, like Maya."""

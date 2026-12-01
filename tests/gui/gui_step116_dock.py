@@ -1,4 +1,4 @@
-"""In a real UI: Maya's docking model. The Maya Workflow Kit layout has the Channel Box / Layer Editor | Attribute Editor
+"""In a real UI: Maya's docking model. The LucyBridge layout has the Channel Box / Layer Editor | Attribute Editor
 | Modeling Toolkit tab stack in its own area right of the viewport (no sidebar, no overlap). Clicking the stack's
 ::::: handle tears the Channel Box off into a floating window that shows only it; Dock puts it back; a floating
 Attribute Editor closed by its window docks back by itself; Tool Settings opens as a floating window, docks left of
@@ -77,7 +77,7 @@ def s_setup():
 def s_layout():
     bpy.ops.allset.keymap_activate()
     s, v = stack(), view()
-    check("the Maya Workflow Kit layout has Maya's tab stack as its own area", s is not None)
+    check("the LucyBridge layout has Maya's tab stack as its own area", s is not None)
     check(f"the viewport has no sidebar and ends where the stack begins (view {v.x}+{v.width}, stack {s and s.x})",
           s is not None and not v.spaces.active.show_region_ui and v.x + v.width <= s.x)
     check("the viewport's main region covers the whole area (nothing drawn over it)",

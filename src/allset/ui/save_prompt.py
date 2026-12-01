@@ -66,7 +66,7 @@ def choose(context, choice):
         try:
             bpy.ops.wm.save_mainfile()
         except RuntimeError as ex:     # Maya: a failed save stops the action ("plenty of prompts" already)
-            print("Maya Workflow Kit: save failed:", ex)
+            print("LucyBridge: save failed:", ex)
             return {'CANCELLED'}
         run_later(proceed)
         return {'FINISHED'}

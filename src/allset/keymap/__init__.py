@@ -81,7 +81,7 @@ def generate_data():
     patch.DRIFT.clear()
     data = ic_data.for_platform(maya_patches.apply(ic_data.generate(), blender_keys()))
     if patch.DRIFT:
-        print(f"Maya Workflow Kit: {len(patch.DRIFT)} keymap patches don't apply to Blender {bpy.app.version_string} "
+        print(f"LucyBridge: {len(patch.DRIFT)} keymap patches don't apply to Blender {bpy.app.version_string} "
               "(made for 5.2 and 5.3):", *patch.DRIFT[:20], sep="\n  ")
     return data
 
@@ -380,7 +380,7 @@ def _user_keys_failed(ex):
     if isinstance(ex, ReferenceError) or bpy.context.window_manager is None:
         return                       # keyconfigs already freed (Blender quitting): what is saved stays as saved
     import traceback
-    print("Maya Workflow Kit: keeping your key edits failed:", ex)
+    print("LucyBridge: keeping your key edits failed:", ex)
     traceback.print_exc()
 
 

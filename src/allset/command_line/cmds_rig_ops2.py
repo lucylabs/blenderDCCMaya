@@ -122,7 +122,7 @@ def _surface_constraint(mtype, args, kwargs):
             from ..operators import constrain_199
             kind = "normal" if mtype == "normalConstraint" else "tangent"
             if entry["wut"] not in _WORLD_UP:
-                raise RuntimeError(f"{mtype}: world up type '{entry['wut']}' is not supported in Maya Workflow Kit")
+                raise RuntimeError(f"{mtype}: world up type '{entry['wut']}' is not supported in LucyBridge")
             con = constrain_199.add_surface_constraint(
                 bpy.context, kind, owner, t, tuple(_local(owner, entry["aim"])), tuple(_local(owner, entry["up"])),
                 _WORLD_UP[entry["wut"]], 1.0, world_up_vector=tuple(entry["wu"]))

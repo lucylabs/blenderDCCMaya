@@ -1,4 +1,4 @@
-"""#409 in a real UI (Maya Workflow Kit layout, a view that looks through a camera with an image plane):
+"""#409 in a real UI (LucyBridge layout, a view that looks through a camera with an image plane):
 
 - a right-click on the panel toolbar's Image Plane button opens its menu (Import Image..., Display Mode, Delete:
   imagePlane1); its Import Image... opens the file browser and leaves the camera's image plane shown;

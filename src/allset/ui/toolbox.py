@@ -11,7 +11,7 @@ buttons and an Outliner toggle. Here:
   activating tools that are not in the Tool Box (Multi-Cut, Quad Draw, ...). Modes without the Maya
   tools (sculpt and paint modes) keep Blender's list.
 - ``ALLSET_PT_toolbox_layouts`` adds the quick layout buttons under the tools.
-- The Maya Workflow Kit template has a Tool Box column: a narrow 3D View showing only its toolbar (``is_toolbox``),
+- The LucyBridge template has a Tool Box column: a narrow 3D View showing only its toolbar (``is_toolbox``),
   with every object type hidden in that view (nothing drawn behind the tools; box / lasso select there
   touch nothing). A click under the tools reaches that view's WINDOW region and ``view3d.select`` would
   still deselect everything, so ``allset.toolbox_guard`` sits in front of it in the

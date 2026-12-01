@@ -11,7 +11,7 @@ Blender has no such widget and Python can't tell where a header layout put an it
 mouse) and the header POST_PIXEL handler here finds that gap by reading one row of the header it has
 just drawn (``bar_span``), draws the bar there and remembers the rectangle for
 ``allset.range_bar_drag`` ("Screen" keymap: a click on an empty label reaches the window keymaps).
-Only in timelines whose transport buttons sit in the sidebar (the Maya Workflow Kit layout), where nothing
+Only in timelines whose transport buttons sit in the sidebar (the LucyBridge layout), where nothing
 stretches before the bar.
 """
 
@@ -286,7 +286,7 @@ def _set_playback_end(scene, value):
 def active(context):
     from . import time_slider
     space = context.space_data
-    # the Maya Workflow Kit layout's timeline (sidebar on; on 5.x it can't open — the bar stays in the header)
+    # the LucyBridge layout's timeline (sidebar on; on 5.x it can't open — the bar stays in the header)
     return (space is not None and getattr(space, "mode", None) == 'TIMELINE'
             and time_slider.has_slider_panel(space))
 

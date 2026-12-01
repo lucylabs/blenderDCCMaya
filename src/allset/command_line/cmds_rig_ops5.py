@@ -277,14 +277,14 @@ def aliasAttr(*args, **kwargs):
             out += [kb.name, f"weight[{i}]"]
         return out or None
     if remove:
-        raise RuntimeError("aliasAttr: -remove is not supported in Maya Workflow Kit (a target keeps its name)")
+        raise RuntimeError("aliasAttr: -remove is not supported in LucyBridge (a target keeps its name)")
     if len(names) != 2:
         raise RuntimeError("aliasAttr: give the new alias, then the attribute")
     new, plug = names
     node, _dot, attr = plug.partition(".")
     _key, kb = _bs_block(node, attr)
     if kb is None:
-        raise RuntimeError(f"aliasAttr: '{plug}' is not a blendShape target weight in Maya Workflow Kit")
+        raise RuntimeError(f"aliasAttr: '{plug}' is not a blendShape target weight in LucyBridge")
     kb.name = new
     _shim._view_layer()
     return None
@@ -344,7 +344,7 @@ def blendShape(*args, **kwargs):
     if axis not in _SYM_AXIS:
         raise RuntimeError(f"blendShape: invalid -symmetryAxis '{axis}' (x, y or z)")
     if space != 1:
-        raise RuntimeError("blendShape: only -symmetrySpace 1 (object space) is supported in Maya Workflow Kit")
+        raise RuntimeError("blendShape: only -symmetrySpace 1 (object space) is supported in LucyBridge")
     names = _flatten_names(args)
     if not names:
         raise RuntimeError("blendShape: name the blendShape node")
@@ -377,7 +377,7 @@ def sculptTarget(*args, **kwargs):
     f.get("inbetweenWeight", "ibw")
     f.done()
     if not regen:
-        raise RuntimeError("sculptTarget: only -regenerate is supported in Maya Workflow Kit")
+        raise RuntimeError("sculptTarget: only -regenerate is supported in LucyBridge")
     names = _flatten_names(args)
     if not names or target is None:
         raise RuntimeError("sculptTarget: name the blendShape node and -target")

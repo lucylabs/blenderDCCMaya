@@ -37,7 +37,7 @@ def draw_transport(layout, context, field=4.5, icons=1.0):
 
 
 def has_slider_panel(space, area=None):
-    """The timeline shows the Time Slider buttons in its sidebar (the Maya Workflow Kit layout). With ``area``, the
+    """The timeline shows the Time Slider buttons in its sidebar (the LucyBridge layout). With ``area``, the
     sidebar must also have room: Blender 5.x loads the 4.5 template's timeline sidebar 1 px wide,
     and then the buttons stay in the header."""
     if space is None or space.type != 'DOPESHEET_EDITOR' or not space.show_region_ui:
@@ -145,7 +145,7 @@ _plans = {}      # (header width, unit, UI scale, transport in the row, longest 
 def draw_header(context, layout):
     space, area = context.space_data, context.area
     if has_slider_panel(space) and not has_slider_panel(space, area):
-        # Maya Workflow Kit layout whose sidebar can't open (Blender 5.x: the Timeline mode keeps its sidebar 1 px, even in a
+        # LucyBridge layout whose sidebar can't open (Blender 5.x: the Timeline mode keeps its sidebar 1 px, even in a
         # factory file): one row, Range Slider first, the Time Slider buttons at the right end
         draw_range_slider(layout, context)
         layout.separator_spacer()
@@ -170,7 +170,7 @@ def draw_range_slider(layout, context):
     row = layout.row(align=True)
     row.ui_units_x = field
     row.prop(scene, "allset_playback_start", text="")
-    # Maya's range bar. In the Maya Workflow Kit layout an empty label holds its place and
+    # Maya's range bar. In the LucyBridge layout an empty label holds its place and
     # ui/range_bar.py draws the draggable bar there. Elsewhere Blender has no such
     # widget: the toggle = use the playback range (off = the whole animation range), the button frames it.
     from . import range_bar

@@ -1,4 +1,4 @@
-"""Issue #208 in a real UI (Maya Workflow Kit layout): snapping in the EP Curve Tool. curve1 = an EP curve on the
+"""Issue #208 in a real UI (LucyBridge layout): snapping in the EP Curve Tool. curve1 = an EP curve on the
 ground; EP Curve Tool again: hold C + click beside curve1 -> the point is on curve1, C + drag slides along it; hold V +
 click near curve1's end -> the point = its end CV; a plain click stays free on the ground; middle-drag moves the last
 point (with C: onto curve1); Ctrl+click inverts Blender's scene snapping (Vertex); Enter -> curve2 starts on curve1."""

@@ -1,4 +1,4 @@
-"""G1 / G2 in the Maya Workflow Kit layout: Edit > Group prints Maya's result in the
+"""G1 / G2 in the LucyBridge layout: Edit > Group prints Maya's result in the
 Command Line result field and puts no Blender report banner in the status bar (step-154 dogfood 05: "Grouped 2
 object(s) into group1" with Blender's info icon); the RMB list near the window bottom stays one column (Maya) instead
 of wrapping into three. Shots with ``--shots``."""

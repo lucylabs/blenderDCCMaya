@@ -1,7 +1,7 @@
 """Audit 128 (rig/anim lane) repro: Maya skinClusters normalize weights interactively (normalizeWeights 1, the Bind
 Skin default), so painting joint3 with Replace 1.0 makes the painted vertices follow joint3 only (joint1 drops to 0)
 and Flood Replace 1.0 assigns every vertex to joint3. In the kit, Skin > Paint Skin Weights paints with Blender's
-Auto Normalize off (tool_settings.use_auto_normalize is False in the factory scene and in the Maya Workflow Kit template)
+Auto Normalize off (tool_settings.use_auto_normalize is False in the factory scene and in the LucyBridge template)
 and the dock's Flood button is paint.weight_set, which never normalizes: joint1 keeps its weight, the vertex sum
 goes above 1 and the Armature modifier blends 50/50 instead of following the painted joint.
 Each check PASSES once painted / flooded vertices stay normalized (sum 1, painted joint 1.0)."""

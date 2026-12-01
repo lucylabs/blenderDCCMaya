@@ -262,7 +262,7 @@ def exportPalette(palette, path):
     """Generate > Export Collections: the collection as a .xgen file."""
     data = _store()
     pal = data[palette]
-    lines = ["# XGen Palette File", "#", "# Version:  LucyMaya", "# Author:   %s" % os.environ.get("USER", ""),
+    lines = ["# XGen Palette File", "#", "# Version:  LucyBridge", "# Author:   %s" % os.environ.get("USER", ""),
              "# Date:     %s" % datetime.datetime.now().strftime("%a %b %d %H:%M:%S %Y"), "FileVersion 18"]
     lines += _block("Palette", pal["attrs"])
     for name, d in pal["descs"].items():

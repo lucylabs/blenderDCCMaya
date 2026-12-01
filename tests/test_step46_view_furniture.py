@@ -1,5 +1,5 @@
 """Maya view furniture maths (ViewCube projection / hit test / face -> view axis, labels, sizes,
-layout) and the Maya Workflow Kit template flags (Blender navigation gizmo and text info off)."""
+layout) and the LucyBridge template flags (Blender navigation gizmo and text info off)."""
 
 import math
 from importlib import import_module

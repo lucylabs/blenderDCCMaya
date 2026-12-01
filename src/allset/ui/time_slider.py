@@ -20,7 +20,7 @@ animation end). Blender form:
 - The
   header is the Range Slider row in Maya's order; Blender's Playback / Keying / View / Marker menus move
   into the animation preferences menu at its right end (``DOPESHEET_MT_editor_menus.draw_collapsible`` is
-  overridden on the class for Timeline mode, deleted on unregister). A timeline with its sidebar shown (the Maya Workflow Kit
+  overridden on the class for Timeline mode, deleted on unregister). A timeline with its sidebar shown (the LucyBridge
   layout) draws the current frame field and the 8 transport buttons there, at the right end of the
   Time Slider row like Maya (``ALLSET_PT_time_slider``); other timelines keep them in the header.
 

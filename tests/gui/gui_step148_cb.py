@@ -1,4 +1,4 @@
-"""In the Maya Workflow Kit layout. Run at the default 1.25, ``--ui-scale 0.8``
+"""In the LucyBridge layout. Run at the default 1.25, ``--ui-scale 0.8``
 (1.0) and ``--ui-scale 1.2`` (1.5) in the 1600 x 900 test window; shots with ``--shots``.
 
 #87: RMB on a Channel Box channel name opens Maya's Channels menu (not Blender's button menu with its 15 rows on

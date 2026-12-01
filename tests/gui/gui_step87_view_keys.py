@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): Alt+A cycles X-ray joints / everything / meshes only, Alt+P toggles
+"""In a real UI (LucyBridge layout): Alt+A cycles X-ray joints / everything / meshes only, Alt+P toggles
 persp / ortho, Alt+Right moves the cube one pixel, ` held = Tweak tool then back to Move, \\ held + MMB drag pans
 the camera view."""
 

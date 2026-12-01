@@ -66,7 +66,7 @@ def forget_copies():
 
 
 def is_maya_workspace(ws):
-    """A workspace that already is the Maya layout (appended by the switch or a Maya Workflow Kit file)."""
+    """A workspace that already is the Maya layout (appended by the switch or a LucyBridge file)."""
     if ws is None or is_copy(ws):
         return False
     if PREV_KEY in ws or TEMPLATE_KEY in ws or USER_KEY in ws:     # TEMPLATE_KEY: any Maya workspace of the template
@@ -117,7 +117,7 @@ def enter_layout(window):
     own.sort(key=lambda ws: template_of(ws) != TEMPLATE_WORKSPACE)     # Maya Classic first
     own = own[0] if own else None
     if own is not None:
-        # the file's own Maya layout (a Maya Workflow Kit template file left by a switch to Blender): back to it,
+        # the file's own Maya layout (a LucyBridge template file left by a switch to Blender): back to it,
         # nothing appended twice (#19); the user's workspace is remembered for the way back (#185)
         if window.workspace is not None:
             own[BLENDER_PREV_KEY] = window.workspace.name
@@ -146,7 +146,7 @@ def keep_panels(window, ws, shown, fresh):
     try:
         switch_keep.restore(window, ws, switch_keep.find(template_of(ws), shown), fresh)
     except Exception as ex:          # never stop the switch for this
-        print("Maya Workflow Kit: Maya panels not laid out again:", ex)
+        print("LucyBridge: Maya panels not laid out again:", ex)
 
 
 

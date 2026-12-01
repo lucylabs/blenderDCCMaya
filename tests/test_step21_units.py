@@ -2,7 +2,7 @@
 
 A Maya length of 1 = one scene display unit: Create / shelf / menu / marking menu
 (``allset.create``), ``cmds.polyCube()`` and a Maya FBX import give the same size,
-with the Maya Workflow Kit template units (m + cm display), with "Maya Units" on and in a
+with the LucyBridge template units (m + cm display), with "Maya Units" on and in a
 factory (m) scene.
 """
 

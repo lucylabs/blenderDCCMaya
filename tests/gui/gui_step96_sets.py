@@ -1,4 +1,4 @@
-"""In a real UI: Maya object sets in the Maya Workflow Kit layout's Outliner.
+"""In a real UI: Maya object sets in the LucyBridge layout's Outliner.
 
 Three cubes, two selected -> Create > Sets > Set (the Maya menu item) -> a `set1` row after the DAG rows of the
 kit's Outliner tree (ui/outliner_tree.py) -> click = the members are selected, Ctrl+click toggles, the triangle shows

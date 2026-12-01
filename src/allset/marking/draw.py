@@ -482,7 +482,7 @@ def _draw_last():
 
 
 # Area borders (#56): Blender draws them after every region (ED_screen_draw_edges), so no POST_PIXEL
-# handler can draw over them. In the Maya Workflow Kit layout at UI scale 1.0 and 1.25
+# handler can draw over them. In the LucyBridge layout at UI scale 1.0 and 1.25
 # areas are 3 px apart and a 2 px rim is drawn over each area's
 # edge at both scales (the border width preference is in pixels, it does not follow the UI scale). +1 px for the
 # rim's anti-aliasing.

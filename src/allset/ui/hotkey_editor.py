@@ -35,7 +35,7 @@ from ..keymap import hotkey_import, hotkey_rows, mapping
 
 KIND = "HOTKEY_EDITOR"
 TITLE = "Hotkey Editor"
-SET_NAME = "Maya Workflow Kit"          # names.PRODUCT; Maya shows the current hotkey set's name ("Maya_Default")
+SET_NAME = "LucyBridge"          # names.PRODUCT; Maya shows the current hotkey set's name ("Maya_Default")
 COLUMNS = (("Command", 0.36), ("Maya Hotkey", 0.17), ("Kit Hotkey", 0.24), ("Status", 1.0))
 PERSIST_NOTE = "Changes are Blender keymap edits: Save Preferences (or auto-save) keeps them"
 CONFIRM_NOTE = "Return: assign it here (they lose it)    Esc: cancel"

@@ -408,12 +408,12 @@ def softMod(*args, **kwargs):
     _ignore(f)
     f.done()
     if rel:
-        raise RuntimeError("softMod: -relative is not supported in Maya Workflow Kit")
+        raise RuntimeError("softMod: -relative is not supported in LucyBridge")
     context = _ctx()
     targets = _targets("softMod", args)
     obs = [o for o in targets if o.type == 'MESH']
     if len(obs) != 1:
-        raise RuntimeError("softMod: one mesh per soft modification in Maya Workflow Kit")
+        raise RuntimeError("softMod: one mesh per soft modification in LucyBridge")
     ob = obs[0]
     before = {md.name for md in ob.modifiers}
     _activate(context, [ob], ob)
@@ -532,11 +532,11 @@ def wire(*args, **kwargs):
                         ("holder", "h"), ("wireCount", "wc")):
         v = f.get(long, short)
         if long in ("crossingEffect", "localInfluence") and v not in (None, 0, 0.0):
-            raise RuntimeError(f"wire: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"wire: -{long} is not supported in LucyBridge")
     _ignore(f)
     f.done()
     if not wires:
-        raise RuntimeError("wire: -wire <curve> is needed in Maya Workflow Kit")
+        raise RuntimeError("wire: -wire <curve> is needed in LucyBridge")
     crv = _shim._object(list(_flatten([wires]))[0])
     targets = {o: i for o, i in _targets("wire", args).items() if o.type == 'MESH'}
     if not targets:

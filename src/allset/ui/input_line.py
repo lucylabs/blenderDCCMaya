@@ -12,7 +12,7 @@ input field:
 - Select by name selects with ``*`` / ``?`` wildcards; nothing found = an error, the text stays.
 
 The fields are Scene string properties with get / set (set = Enter), so an entry is one undo step.
-Numbers are display units like the Channel Box (``ui/cb_entry.py``): ``5`` = 5 cm in the Maya Workflow Kit
+Numbers are display units like the Channel Box (``ui/cb_entry.py``): ``5`` = 5 cm in the LucyBridge
 layout, ``5 m`` and ``2*3`` work; rotations are degrees. X / Y / Z are the Channel Box letters: Maya's axes
 with the Y-up display (Y = Blender Z, Z = -Blender Y; ``axis_display``), Blender's with Z-up. Results and errors
 go to the Help Line.

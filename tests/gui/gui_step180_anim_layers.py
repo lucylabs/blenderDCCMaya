@@ -1,4 +1,4 @@
-"""In the Maya Workflow Kit layout: the Layer Editor Anim tab = Maya animation
+"""In the LucyBridge layout: the Layer Editor Anim tab = Maya animation
 layers on NLA tracks (ui/layer_editor_anim.draw_anim_tab, operators/anim_layers.py).
 
 A keyed pCube1 (translateX at frames 1 and 10), two layers made with Create Layer from Selected, AnimLayer1 muted:

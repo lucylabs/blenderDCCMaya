@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Maya viewport panel bar in the Maya Workflow Kit layout: the panel menu bar alone, and the panel toolbar under it.
+"""Maya viewport panel bar in the LucyBridge layout: the panel menu bar alone, and the panel toolbar under it.
 
 Maya: every model panel has a menu bar
 (View Shading Lighting Show Renderer Panels) and under it a toolbar of small icons in groups —
@@ -7,7 +7,7 @@ camera, gates and grid, shading modes and lights, effects, isolate / X-ray — t
 colour management view. Blender's 3D View header mixed Maya's menus with its own editor-type button, mode selector,
 transform orientation, pivot, snapping, proportional editing, overlays and shading.
 
-In 3D Views of the Maya Workflow Kit layout (a screen with the Maya strip, and a panel torn off it into a window of
+In 3D Views of the LucyBridge layout (a screen with the Maya strip, and a panel torn off it into a window of
 its own) the class's own draw of ``VIEW3D_HT_header`` is
 replaced by the Maya menu bar and the tool header's by the Maya panel toolbar (like ``editor_chrome``: only the
 class's own draw function, so UI appended by others still draws; restored on unregister). Other layouts keep
@@ -613,7 +613,7 @@ class ALLSET_OT_pt_camera_rmb(bpy.types.Operator):
 # --- header patch ---------------------------------------------------------------------------------------
 
 def torn_off(context):
-    """The window is a panel torn off the Maya Workflow Kit layout (Panels > Tear Off / Tear Off Copy): a window of
+    """The window is a panel torn off the LucyBridge layout (Panels > Tear Off / Tear Off Copy): a window of
     one area that shows a Maya workspace. Like a torn-off Maya panel it keeps the panel menu bar and toolbar."""
     window = getattr(context, "window", None)
     if window is None:
@@ -629,7 +629,7 @@ def torn_off(context):
 
 
 def maya_screen(context):
-    """The window shows the Maya Workflow Kit layout: its screen has the Maya strip or the shelf row (Status Line
+    """The window shows the LucyBridge layout: its screen has the Maya strip or the shelf row (Status Line
     off), or it is a panel torn off it."""
     from .shelf import shelf_row_area, strip_area
     screen = context.screen
@@ -638,7 +638,7 @@ def maya_screen(context):
 
 
 def maya_layout(context):
-    """A 3D View of the Maya Workflow Kit layout (its screen has the Maya strip, or a panel torn off it)."""
+    """A 3D View of the LucyBridge layout (its screen has the Maya strip, or a panel torn off it)."""
     area = context.area
     return (area is not None and area.type == 'VIEW_3D' and maya_screen(context)
             and panel_menus._enabled(context))

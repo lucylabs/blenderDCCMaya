@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): no parent relationship lines in the template views, the RMB marking-menu
+"""In a real UI (LucyBridge layout): no parent relationship lines in the template views, the RMB marking-menu
 list draws over the Adjust Last Operation (HUD) panel, and the dock stays one panel when Ctrl+A shows the Attribute
 Editor (the "Channel Box" sidebar tab no longer moves under "Item")."""
 

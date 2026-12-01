@@ -1,14 +1,19 @@
-Maya Workflow Kit - asset licence
+LucyBridge - asset licence
 
 The Python code of this extension is licensed GPL-3.0-or-later (see LICENSE).
 
-The following non-code files are the kit's own work, made by the scripts named
-here, and are dedicated to the public domain under CC0 1.0 Universal
-(https://creativecommons.org/publicdomain/zero/1.0/):
+The LucyBridge artwork below shows the LucyBridge and LUCYLABS names (set in Latin Modern, GUST Font License).
+Copyright LUCYLABS, all rights reserved. You may redistribute these files
+unmodified as part of this extension; any other use of the names needs
+LUCYLABS' permission (hello@lucylabs.in):
 
   app_template/Maya_Workflow_Kit/splash.png       tools/make_splash.py
   app_template/Maya_Workflow_Kit/splash_2x.png    tools/make_splash.py
-  welcome.png                                     tools/make_splash.py
+
+The following non-code file is the kit's own work, made by the script named
+here, and is dedicated to the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/):
+
   app_template/Maya_Workflow_Kit/startup.blend    tools/make_startup.py
 
 mel/syntax.json (made by tools/gen_mel_syntax.py) is the flag table of the

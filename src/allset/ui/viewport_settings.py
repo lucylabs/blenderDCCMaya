@@ -84,7 +84,7 @@ def save():
         settings_io._write(target, _data)
         _dirty = False
     except OSError as ex:
-        print("Maya Workflow Kit: could not save viewport settings:", ex)
+        print("LucyBridge: could not save viewport settings:", ex)
 
 
 def enabled():
@@ -135,7 +135,7 @@ def _tick():
     try:
         sample()
     except (AttributeError, ReferenceError, RuntimeError) as ex:
-        print("Maya Workflow Kit: could not remember viewport settings:", ex)
+        print("LucyBridge: could not remember viewport settings:", ex)
     return TICK
 
 

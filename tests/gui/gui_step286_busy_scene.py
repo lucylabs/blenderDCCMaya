@@ -1,4 +1,4 @@
-"""#191: in a real UI: the Maya Workflow Kit layout with a busy scene (a 102k-vertex grid skinned to a
+"""#191: in a real UI: the LucyBridge layout with a busy scene (a 102k-vertex grid skinned to a
 120-bone chain + 600 cubes, the qa_perf scene; the grid selected). For a few seconds one unselected cube is moved every
 20 ms while the views redraw; a profiler records every Python call in that time (timers, draw handlers, depsgraph
 handlers, panels). The same is done again after the 600 cubes are deleted. Reported: kit Python time per 3D View redraw

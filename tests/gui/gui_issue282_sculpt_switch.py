@@ -2,7 +2,7 @@
 1. Sculpting, Maya on, Blender: the workspace looks as before (regions, tool header, toolbar tools, panels, header
    draws, asset shelf).
 2. Maya on, Windows > Workspaces > Sculpting (Maya's), Blender: no Maya workspace is left in the file.
-3. A Maya Workflow Kit scene, Blender: the "Sculpting" tab is Blender's own; Maya's is "Sculpting (Maya)"."""
+3. A LucyBridge scene, Blender: the "Sculpting" tab is Blender's own; Maya's is "Sculpting (Maya)"."""
 
 import json
 import os
@@ -221,7 +221,7 @@ def s_template_wait():
 
 @step
 def s_template_blender():
-    check(f"a Maya Workflow Kit scene ({win().workspace.name})", sw().is_maya_workspace(win().workspace))
+    check(f"a LucyBridge scene ({win().workspace.name})", sw().is_maya_workspace(win().workspace))
     sw().set_mode(False)
 
 

@@ -47,7 +47,7 @@ def s_check():
     room = w.text_room() * scale
     lines = [ln for p in w.PARAGRAPHS for ln in w.wrap(p, room, size)]
     widest = max(w.text_width(ln, size) for ln in lines)
-    check(f"every body line fits the room left of the icon ({widest:.0f} / {room:.0f} px, {len(lines)} lines, "
+    check(f"every body line fits the dialog ({widest:.0f} / {room:.0f} px, {len(lines)} lines, "
           f"scale {scale})", widest <= room)
     words = " ".join(lines).split()
     check("no word lost by wrapping", words == " ".join(w.PARAGRAPHS).split())

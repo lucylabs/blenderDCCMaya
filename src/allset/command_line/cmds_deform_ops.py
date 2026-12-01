@@ -214,7 +214,7 @@ def skinCluster(*args, **kwargs):
         hit = find_joint(n)
         if hit is not None:
             if arm is not None and hit[0] != arm:
-                raise RuntimeError("skinCluster: the joints must be in one skeleton in Maya Workflow Kit")
+                raise RuntimeError("skinCluster: the joints must be in one skeleton in LucyBridge")
             arm = hit[0]
             joints.append(hit[1].name)
             continue
@@ -224,7 +224,7 @@ def skinCluster(*args, **kwargs):
         elif ob.type == 'MESH':
             meshes.append(ob)
         else:
-            raise RuntimeError(f"skinCluster: {ob.name} can't be bound in Maya Workflow Kit")
+            raise RuntimeError(f"skinCluster: {ob.name} can't be bound in LucyBridge")
     if arm is None or not meshes:
         raise RuntimeError("skinCluster: name the joints and the geometry to bind")
     from ..operators.skin_cluster import armature_modifier
@@ -288,7 +288,7 @@ def add_influences(mesh, value, weight=None, lock=False, dropoff=4.0):
     names = []
     for ob, bone in _joint_names("skinCluster", value):
         if ob is not arm:
-            raise RuntimeError(f"skinCluster: {bone.name} is not in the skin's skeleton in Maya Workflow Kit")
+            raise RuntimeError(f"skinCluster: {bone.name} is not in the skin's skeleton in LucyBridge")
         if bone.name in influences(mesh):
             raise RuntimeError(f"skinCluster: {bone.name} is already an influence of {mesh.name}")
         names.append(bone.name)
@@ -531,7 +531,7 @@ def copySkinWeights(*args, **kwargs):
     for long, short in (("uvSpace", "uv"), ("sampleSpace", "spa"), ("noBlendWeight", "nbw"), ("smooth", "sm")):
         v = f.get(long, short)
         if v not in (None, False) and long not in ("sampleSpace", "noBlendWeight", "smooth"):
-            raise RuntimeError(f"copySkinWeights: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"copySkinWeights: -{long} is not supported in LucyBridge")
     f.done()
     names = list(_flatten(args))
     if not no_mirror:
@@ -591,7 +591,7 @@ def _mirror_skin(ss, ds, names, mm, inverse, sa, ia, norm):
             raise RuntimeError("copySkinWeights: name the skin to mirror")
         src = dst = sel[0]
     if src is not dst:
-        raise RuntimeError("copySkinWeights: mirroring between two skins is not supported in Maya Workflow Kit")
+        raise RuntimeError("copySkinWeights: mirroring between two skins is not supported in LucyBridge")
     modes = []
     for m in ([ia] if isinstance(ia, str) else list(ia or ["closestJoint"])):
         k = {"closestJoint": "CLOSEST_JOINT", "label": "LABEL"}.get(m)
@@ -620,11 +620,11 @@ def cluster(*args, **kwargs):
         f.get(long, short)
     f.done()
     if rel:
-        raise RuntimeError("cluster: -relative is not supported in Maya Workflow Kit")
+        raise RuntimeError("cluster: -relative is not supported in LucyBridge")
     context = _ctx()
     targets = _points("cluster", args) if list(_flatten(args)) else {o: None for o in _shim._selection()}
     if len(targets) != 1:
-        raise RuntimeError("cluster: one object's points per cluster in Maya Workflow Kit")
+        raise RuntimeError("cluster: one object's points per cluster in LucyBridge")
     ob = next(iter(targets))
     before = {md.name for md in ob.modifiers}
     _select_points(context, targets)
@@ -786,7 +786,7 @@ def lattice(*args, **kwargs):
                         ("latticeReset", "lr")):
         v = f.get(long, short)
         if long in ("position", "scale", "rotation", "commonParent") and v not in (None, False):
-            raise RuntimeError(f"lattice: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"lattice: -{long} is not supported in LucyBridge")
     f.done()
     del ldv
     context = _ctx()
@@ -928,7 +928,7 @@ def blendShape(*args, **kwargs):
         raise RuntimeError("blendShape: name the target shape(s), then the base")
     base, targets = obs[-1], obs[:-1]
     if base.type != 'MESH' or any(t.type != 'MESH' for t in targets):
-        raise RuntimeError("blendShape: polygon meshes only in Maya Workflow Kit")
+        raise RuntimeError("blendShape: polygon meshes only in LucyBridge")
     new = base.data.shape_keys is None
     sel = _shim.ls(selection=True) or []
     node = str(name) if name else ""
@@ -1000,7 +1000,7 @@ def ikHandle(*args, **kwargs):
     if sj is None and ee is None and len(names) == 2:
         sj, ee = names
     if sj is None or ee is None:
-        raise RuntimeError("ikHandle: -startJoint and -endEffector are needed in Maya Workflow Kit")
+        raise RuntimeError("ikHandle: -startJoint and -endEffector are needed in LucyBridge")
     if solver not in _SOLVERS and solver != "ikSplineSolver":
         raise RuntimeError(f"ikHandle: solver {solver} is not supported (ikRPsolver, ikSCsolver, ikSplineSolver)")
     from ..operators import ik_handle
@@ -1164,7 +1164,7 @@ def poleVectorConstraint(*args, **kwargs):
     name = f.get("name", "n")
     for long, short in (("query", "q"), ("edit", "e"), ("remove", "rm")):
         if f.get(long, short):
-            raise RuntimeError(f"poleVectorConstraint: -{long} is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"poleVectorConstraint: -{long} is not supported in LucyBridge")
     f.done()
     obs = _shim._objects(args)
     if len(obs) < 2:
@@ -1199,7 +1199,7 @@ def aimConstraint(*args, **kwargs):
     wut = kw.get("worldUpType", kw.get("wut"))
     if wuo is None and str(wut or "").lower() != "object":
         if wuo is not None or str(wut or "").lower() == "objectrotation":
-            raise RuntimeError("aimConstraint: -worldUpType objectrotation is not supported in Maya Workflow Kit")
+            raise RuntimeError("aimConstraint: -worldUpType objectrotation is not supported in LucyBridge")
         return cmds_constraints.aimConstraint(*args, **kwargs)
     if any(kw.get(k) for k in ("query", "q", "edit", "e", "remove", "rm")):
         return cmds_constraints.aimConstraint(*args, **kwargs)
@@ -1301,7 +1301,7 @@ def _skin_set(mesh, md, name, v):
         mesh[skin_basics.MAINTAIN_MAX] = bool(v)
     elif name in ("envelope", "en"):
         if float(v) not in (0.0, 1.0):
-            raise RuntimeError("setAttr: a skinCluster envelope between 0 and 1 is not supported in Maya Workflow Kit")
+            raise RuntimeError("setAttr: a skinCluster envelope between 0 and 1 is not supported in LucyBridge")
         md.show_viewport = md.show_render = bool(v)
     else:
         md.use_deform_preserve_volume = int(v) == 1
@@ -1517,7 +1517,7 @@ def _key_constraint_weights(names, kwargs):
                 cons = _cons(owner, entry)
                 prop = constrain_multi.ensure_single_weight(cons[aliases.index(a)], owner) if cons else None
             if prop is None:
-                raise RuntimeError(f"setKeyframe: '{node}.{a}' can't be keyed in Maya Workflow Kit")
+                raise RuntimeError(f"setKeyframe: '{node}.{a}' can't be keyed in LucyBridge")
             if v is not None:
                 owner[prop] = max(0.0, float(v))
             for fr in frames:

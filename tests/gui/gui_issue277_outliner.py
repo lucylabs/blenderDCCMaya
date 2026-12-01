@@ -1,4 +1,4 @@
-"""#277: the Tool Box Outliner button is Maya's Outliner toggle. In the Maya Workflow Kit layout (Outliner docked
+"""#277: the Tool Box Outliner button is Maya's Outliner toggle. In the LucyBridge layout (Outliner docked
 right of the Tool Box column) a click hides that Outliner, the next click docks it back there; no second Outliner and
 no new window."""
 

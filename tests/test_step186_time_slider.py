@@ -1,4 +1,4 @@
-"""The Maya Time Slider ruler in the Maya Workflow Kit layout.
+"""The Maya Time Slider ruler in the LucyBridge layout.
 
 
 The step rule (frames between ticks / labels) against the steps Maya draws:

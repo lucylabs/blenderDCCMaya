@@ -2,7 +2,7 @@
 """Maya Outliner chrome on Blender's Outliner.
 
 Maya's Outliner has a menu bar Display / Show / Help and a search field on a row below it.
-Outliners set up the Maya way (the Maya Workflow Kit layout and Windows > Outliner:
+Outliners set up the Maya way (the LucyBridge layout and Windows > Outliner:
 View Layer mode, no collection rows; ``is_maya_outliner``) get that header: ``OUTLINER_HT_header.draw`` is swapped
 while the kit is enabled and restored on unregister; other Outliners draw as usual. The rows of an Outliner the kit
 set up are the kit's own (``ui/outliner_tree.py``: joints as rows under their parent joint, Maya's startup cameras

@@ -157,7 +157,7 @@ def _append_workspaces(path, names):
         with bpy.data.libraries.load(path, link=False) as (_src, dst):
             dst.workspaces = list(names)
     except (OSError, RuntimeError) as ex:
-        print("Maya Workflow Kit: workspaces not appended:", ex)
+        print("LucyBridge: workspaces not appended:", ex)
         return {}
     out = {}
     for name, ws in zip(names, dst.workspaces):
@@ -177,7 +177,7 @@ def _users_startup_workspaces(window):
         with bpy.data.libraries.load(path) as (src, _dst):
             names = list(src.workspaces)
     except (OSError, RuntimeError) as ex:
-        print("Maya Workflow Kit: startup file not read:", ex)
+        print("LucyBridge: startup file not read:", ex)
         return None
     got = _append_workspaces(path, names)
     for name in (START_WORKSPACE["name"], "Layout"):
@@ -210,7 +210,7 @@ def _blender_names():
 
 
 def _rename_maya_clashes():
-    """A Maya Workflow Kit file carries Maya workspaces with Blender's names (Sculpting, UV Editing, Animation): in
+    """A LucyBridge file carries Maya workspaces with Blender's names (Sculpting, UV Editing, Animation): in
     Blender mode those tabs would open a Maya layout with Blender's tools (#282). Rename them "<name> (Maya)" (the
     Maya menus find them by their template, not their name). Returns the freed names."""
     names = set(_blender_names())
@@ -237,7 +237,7 @@ def _append_counterparts(window, names):
             with bpy.context.temp_override(**_window_override(window)):
                 bpy.ops.workspace.append_activate(idname=name, filepath=EMBEDDED_STARTUP)
         except RuntimeError as ex:
-            print("Maya Workflow Kit: Blender workspace not appended:", ex)
+            print("LucyBridge: Blender workspace not appended:", ex)
 
 
 def _drop_new_scene_layouts(window):
@@ -272,7 +272,7 @@ def _append_blender_workspaces(window):
             with bpy.context.temp_override(**_window_override(window)):
                 bpy.ops.workspace.append_activate(idname=name, filepath=EMBEDDED_STARTUP)
         except RuntimeError as ex:
-            print("Maya Workflow Kit: Blender workspace not appended:", ex)
+            print("LucyBridge: Blender workspace not appended:", ex)
             continue
         if name == "Layout":
             for ws in bpy.data.workspaces:
@@ -299,7 +299,7 @@ def blender_target(window):
 
 
 def _leave_template_layout(window):
-    """The window shows the Maya layout of a Maya Workflow Kit template file (no workspace to go back to): give it
+    """The window shows the Maya layout of a LucyBridge template file (no workspace to go back to): give it
     the user's workspace (``blender_target``), appended once and reused. In a saved file the Maya one stays for the
     way back (``enter_layout``)."""
     target = blender_target(window)
@@ -391,7 +391,7 @@ last_error = [None]
 def _report_failure(ex):
     text = f"Maya mode could not start ({type(ex).__name__}: {ex}). Blender stays as it was; see the system console"
     last_error[0] = text
-    print("Maya Workflow Kit:", text)
+    print("LucyBridge:", text)
     if bpy.app.background:
         return
     try:
@@ -399,7 +399,7 @@ def _report_failure(ex):
             menu.layout.label(text="Maya mode could not start: Blender stays as it was.", icon='ERROR')
             menu.layout.label(text=f"{type(ex).__name__}: {ex}"[:160])
             menu.layout.label(text="Details: Window > Toggle System Console.")
-        bpy.context.window_manager.popup_menu(draw, title="Maya Workflow Kit", icon='ERROR')
+        bpy.context.window_manager.popup_menu(draw, title="LucyBridge", icon='ERROR')
     except Exception:
         pass
 
@@ -506,7 +506,7 @@ def _keep_panels():
         try:
             record = switch_keep.capture(window)
         except Exception as ex:      # never stop the switch for this
-            print("Maya Workflow Kit: Maya panels not kept:", ex)
+            print("LucyBridge: Maya panels not kept:", ex)
             continue
         if record is not None and record["template"] not in seen:
             seen.add(record["template"])
@@ -520,10 +520,10 @@ def _pending_hotkeys():
         from . import settings_io
         done = settings_io.apply_pending(bpy.context)
     except Exception as ex:         # never stop Maya mode for this
-        print("Maya Workflow Kit: kept hotkeys:", ex)
+        print("LucyBridge: kept hotkeys:", ex)
         return
     if done:
-        print(f"Maya Workflow Kit: {done} imported hotkey(s) given")
+        print(f"LucyBridge: {done} imported hotkey(s) given")
 
 
 def _redraw():
@@ -543,7 +543,7 @@ def _apply_pending():
         try:
             set_mode(on, layout=layout)
         except Exception as ex:   # never leave a timer raising forever
-            print("Maya Workflow Kit: switch failed:", ex)
+            print("LucyBridge: switch failed:", ex)
             import traceback
             traceback.print_exc()
     return None

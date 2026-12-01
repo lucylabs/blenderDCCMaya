@@ -16,7 +16,6 @@ view = import_module(kit.MODULE + ".operators.view")
 joints = import_module(kit.MODULE + ".operators.joints")
 create = import_module(kit.MODULE + ".operators.create")
 preferences = import_module(kit.MODULE + ".preferences")
-welcome = import_module(kit.MODULE + ".welcome")
 
 ROOT = Path(kit.__file__).resolve().parent.parent
 
@@ -122,7 +121,7 @@ def test_undo_hint_readme_and_app():
         assert hint and "Undo Steps" in hint and str(steps) in hint, hint
     else:
         assert hint is None
-    assert any("Undo" in p and "256" in p for p in welcome.PARAGRAPHS)
+    # the tip lives in the README and the Preferences hint; LucyBridge's short welcome dialog leaves it out
     assert bpy.context.preferences.edit.undo_steps == steps, "read only"
 
 

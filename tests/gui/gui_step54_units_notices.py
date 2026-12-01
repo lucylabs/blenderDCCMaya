@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit template = cm scene, maya_unit 0.01), Maya hand order:
+"""In a real UI (LucyBridge template = cm scene, maya_unit 0.01), Maya hand order:
 Create > Lights > Point Light -> intensity 1, No Decay (power = 4 pi^2 x 10^2 x maya_unit^2); Fields/Solvers > Gravity -> Blender's Wind field blowing down (not rescaled);
 Windows > Animation Editors > Trax Editor under the mouse -> tooltip + Help Line "NLA" notice.
 Menus are the kit's Maya menus, opened as menus and picked with the keyboard (accelerator / arrows).
@@ -49,7 +49,7 @@ def s_setup():
 def s_scene():
     bpy.ops.allset.keymap_activate()
     C["k"] = import_module(MODULE + ".operators.units").maya_unit()
-    check(f"Maya Workflow Kit template: a Maya unit is {C['k']} BU (cm)", abs(C["k"] - 0.01) < 1e-9)
+    check(f"LucyBridge template: a Maya unit is {C['k']} BU (cm)", abs(C["k"] - 0.01) < 1e-9)
     open_menu("Create/Lights")
 
 

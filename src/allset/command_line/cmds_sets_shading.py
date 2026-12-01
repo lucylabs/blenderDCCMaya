@@ -192,7 +192,7 @@ def shadingNode(*args, **kwargs):
             path = notices.NODE_SETUPS.get(maya_type)
             if path is not None:
                 raise RuntimeError(f"shadingNode: {notices.NOTICES[path][1]}")
-            raise RuntimeError(f"shadingNode: Maya Workflow Kit can't make a '{maya_type}' node"
+            raise RuntimeError(f"shadingNode: LucyBridge can't make a '{maya_type}' node"
                                + (" (texture nodes: file)" if as_texture else ""))
         # Maya Materials on: Maya's name (lambert2, standardSurface2 ...) and values; off: Blender's new material
         mat = material.new_material(maya_type if maya else None)

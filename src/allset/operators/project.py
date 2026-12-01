@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Maya projects, scene saving and references.
 
-Blender has no project system. A Maya Workflow Kit project is a root folder with Maya's standard sub-folders
+Blender has no project system. A LucyBridge project is a root folder with Maya's standard sub-folders
 (Project Window) and a marker file; the current project and Recent Projects live in
 the add-on preferences (like Maya keeps the workspace in its prefs). Effects:
 
@@ -37,7 +37,7 @@ RECENT_MAX = 10
 DIALOG_WIDTH = 420
 # Blender's factory render output ('/tmp\\' on Windows).
 DEFAULT_RENDER_PATHS = {"", "/tmp\\", "/tmp/", "//"}
-NOTICE = ("Blender has no project system: Maya Workflow Kit keeps this folder as your project. File dialogs open in its "
+NOTICE = ("Blender has no project system: LucyBridge keeps this folder as your project. File dialogs open in its "
           "scenes folder, renders go to its images folder and paths are saved relative (//).")
 
 
@@ -55,7 +55,7 @@ def _norm(path):
 
 # Like Maya, which keeps a default project under <Documents>/maya/projects, a dialog never starts in a
 # bare Documents folder. The kit's own default sits next to it
-# under "Maya Workflow Kit/" (the product name; the user's real Maya folder is never written);
+# under "LucyBridge/" (the product name; the user's real Maya folder is never written);
 # ALLSET_PROJECTS_DIR moves it (test sandboxes).
 DEFAULT_NAME = "default"
 

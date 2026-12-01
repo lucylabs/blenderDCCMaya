@@ -1,4 +1,4 @@
-"""Maya Workflow Kit layout Outliner (width, Maya DAG rows) and marking-menu toggle state in the
+"""LucyBridge layout Outliner (width, Maya DAG rows) and marking-menu toggle state in the
 Blender pie fallback. GUI: tests/gui/gui_step31_layout.py."""
 
 import sys

@@ -1,4 +1,4 @@
-"""Audit 128 dogfood session (modeling lane): Maya Workflow Kit layout, pCube1, keys as a Maya user types them.
+"""Audit 128 dogfood session (modeling lane): LucyBridge layout, pCube1, keys as a Maya user types them.
 Each check states the Maya behaviour (PASS = Maya-like). Prints AUDIT lines with observed values."""
 
 import os

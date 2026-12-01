@@ -1,7 +1,7 @@
 """In a real UI (Issue #111): Layer Editor multi-selection -> the
 Graph Editor shows every selected layer's curves.
 
-Maya Workflow Kit layout, pCube1 keyed on BaseAnimation (tx 0@1 5@12 0@24, ry 0 -> 90), AnimLayer1 (additive, tx
+LucyBridge layout, pCube1 keyed on BaseAnimation (tx 0@1 5@12 0@24, ry 0 -> 90), AnimLayer1 (additive, tx
 +2@6 -1@18) and AnimLayer2 (override, ty 1@6 3@18) made with the kit operators. Graph Editor opened from the Maya menu,
 then a click on AnimLayer1's row in the Layer Editor Anim tab and a Ctrl+click on AnimLayer2's row (Maya: both
 selected, two curves). Checks: selection, kit outliner rows, the curve drawn by ui/graph_layers.py (its line model and

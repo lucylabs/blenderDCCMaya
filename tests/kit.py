@@ -229,7 +229,7 @@ def snapshot():
                            for c in ("GRAPH_HT_header", "DOPESHEET_HT_header", "NLA_HT_header",
                                      # Render Settings / Script Editor windows
                                      "PROPERTIES_HT_header", "INFO_HT_header", "TEXT_HT_header",
-                                     # Maya panel bar / panel toolbar in the Maya Workflow Kit layout's 3D Views
+                                     # Maya panel bar / panel toolbar in the LucyBridge layout's 3D Views
                                      "VIEW3D_HT_header", "VIEW3D_HT_tool_header")]
     # Hypershade menus in the Shader Editor header; Blender's Render panels re-registered with a wrapped poll
     snap["ui_methods"].append("NODE_MT_editor_menus.draw_collapsible overridden: "

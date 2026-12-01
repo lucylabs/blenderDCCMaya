@@ -1,4 +1,4 @@
-"""#370 follow-up in a real UI (Maya Workflow Kit layout): a measurement made with Create > Measure Tools > Distance
+"""#370 follow-up in a real UI (LucyBridge layout): a measurement made with Create > Measure Tools > Distance
 Tool stays. Two clicks -> locator1, locator2 and distanceDimension1 in the Outliner and drawn in the view; then the
 Select Tool, the Distance Tool again (the menu item), Select again: after each switch the three objects are still there,
 listed in the Outliner and the distance is still drawn; a second measurement with the tool picked again adds

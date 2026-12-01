@@ -18,7 +18,7 @@ def _cm_scene():
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob)
     us = bpy.context.scene.unit_settings
-    us.system, us.length_unit, us.scale_length = 'METRIC', 'CENTIMETERS', 1.0     # the Maya Workflow Kit template
+    us.system, us.length_unit, us.scale_length = 'METRIC', 'CENTIMETERS', 1.0     # the LucyBridge template
     assert abs(units.maya_unit(bpy.context.scene) - 0.01) < 1e-9
 
 

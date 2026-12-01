@@ -475,7 +475,7 @@ def filterCurve(*args, **kwargs):
                 names_done += cmds_graph_ops.key_sync(ob, curves)
             done = {k: cb.fcurve(ob, k) for k in dict.fromkeys(names_done)}
         else:
-            raise RuntimeError(f"filterCurve: filter '{kind}' is not supported in Maya Workflow Kit")
+            raise RuntimeError(f"filterCurve: filter '{kind}' is not supported in LucyBridge")
         for k, fc in done.items():
             _rekey(fc)
             touched.append((ob, k))

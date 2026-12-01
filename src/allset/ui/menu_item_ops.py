@@ -85,7 +85,7 @@ class ALLSET_OT_menu_set_value(bpy.types.Operator):
 # --- operators -----------------------------------------------------------------
 
 class ALLSET_OT_menu_unavailable(bpy.types.Operator):
-    """Maya menu item without a Blender equivalent in Maya Workflow Kit (always greyed out)"""
+    """Maya menu item without a Blender equivalent in LucyBridge (always greyed out)"""
     bl_idname = "allset.menu_unavailable"
     bl_label = "Not Available"
     bl_options = {'INTERNAL'}
@@ -132,7 +132,7 @@ class ALLSET_OT_menu_item(bpy.types.Operator):
     def execute(self, context):
         action = menu_map.MAP.get(self.item)
         if action is None:
-            results.result(self, f"Maya: {self.item} has no Blender equivalent in Maya Workflow Kit yet")
+            results.result(self, f"Maya: {self.item} has no Blender equivalent in LucyBridge yet")
             return {'CANCELLED'}
         if self.clicked and add_to_shelf_if_asked(self, context, self.item):     # before Shift / Ctrl alone
             return {'FINISHED'}
@@ -169,7 +169,7 @@ class ALLSET_OT_menu_item(bpy.types.Operator):
 
 def _no_equivalent(path):
     """Tooltip of a greyed Maya item without a notice, in the tooltip language."""
-    return f"Maya: {i18n.path(path, i18n.tip)}\n" + i18n.tip("No Blender equivalent in Maya Workflow Kit yet")
+    return f"Maya: {i18n.path(path, i18n.tip)}\n" + i18n.tip("No Blender equivalent in LucyBridge yet")
 
 
 def _op_description(path):

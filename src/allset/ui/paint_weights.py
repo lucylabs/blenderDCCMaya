@@ -604,7 +604,7 @@ def hide_brush_shelf():
     try:
         _register_shelf(cls, set(cls.bl_options) - {'DEFAULT_VISIBLE'})
     except (RuntimeError, ValueError, TypeError) as ex:
-        print("Maya Workflow Kit: weight paint brush shelf left as it is:", ex)
+        print("LucyBridge: weight paint brush shelf left as it is:", ex)
         return
     _shelf.update(cls=cls, own=own)
 
@@ -616,7 +616,7 @@ def restore_brush_shelf():
     try:
         _register_shelf(cls, own)
     except (RuntimeError, ValueError, TypeError) as ex:
-        print("Maya Workflow Kit: could not give the weight paint brush shelf its options back:", ex)
+        print("LucyBridge: could not give the weight paint brush shelf its options back:", ex)
 
 
 def register():

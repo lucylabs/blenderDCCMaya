@@ -1,4 +1,4 @@
-"""In a real UI: Maya Workflow Kit layout = Maya General — Tool Box column (clicks set tools, a click under
+"""In a real UI: LucyBridge layout = Maya General — Tool Box column (clicks set tools, a click under
 the tools keeps the selection), the tab stack opens on the Channel Box, Help + Command row, Range Slider
 under the Time Slider, quick layout buttons; screenshot."""
 

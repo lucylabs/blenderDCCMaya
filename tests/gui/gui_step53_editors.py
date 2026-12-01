@@ -1,4 +1,4 @@
-"""In a real UI: with Maya Workflow Kit on (Maya keymap active), the other editors keep their own basic
+"""In a real UI: with LucyBridge on (Maya keymap active), the other editors keep their own basic
 operation (Maya add-ons that break Graph Editor navigation).
 
 - Text Editor: typing inserts text, including the keys the kit binds elsewhere (z = undo, h = hide,

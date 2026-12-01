@@ -87,7 +87,7 @@ def save():
             json.dump(_places, fh, indent=1, sort_keys=True)
         _state["dirty"] = False
     except OSError as ex:
-        print("Maya Workflow Kit: could not save window places:", ex)
+        print("LucyBridge: could not save window places:", ex)
 
 
 def place(kind):
@@ -363,7 +363,7 @@ class _Carve:
                     except RuntimeError:
                         op('INVOKE_DEFAULT', **kwargs)
         except (RuntimeError, TypeError, ReferenceError) as ex:
-            print("Maya Workflow Kit: reopening a window failed:", ex)
+            print("LucyBridge: reopening a window failed:", ex)
         finally:
             _ready.pop(self.kind, None)
         # the pieces are laid out: join them back now (the copy is made), and bring the four view back
@@ -409,10 +409,10 @@ def _join_back(window, joins):
                     source_xy=(keep.x + keep.width // 2, keep.y + keep.height // 2),
                     target_xy=(remove.x + remove.width // 2, remove.y + remove.height // 2))
                 if outcome != {'FINISHED'}:
-                    print('Maya Workflow Kit: window split join cancelled')
+                    print('LucyBridge: window split join cancelled')
                     return
             except RuntimeError as ex:
-                print("Maya Workflow Kit: window split join failed:", ex)
+                print("LucyBridge: window split join failed:", ex)
                 return
 
 

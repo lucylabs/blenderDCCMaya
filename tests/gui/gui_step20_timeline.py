@@ -1,4 +1,4 @@
-"""In a real UI: . , Alt+. Alt+, over the 3D View and the Timeline; Maya Workflow Kit template
+"""In a real UI: . , Alt+. Alt+, over the 3D View and the Timeline; LucyBridge template
 timeline shows the playback range and follows it; Range Slider header."""
 
 import os
@@ -105,7 +105,7 @@ def s_template_wait():
 @step
 def s_template_range():
     s = scene()
-    check(f"Maya Workflow Kit ranges: animation {s.frame_start}-{s.frame_end}, playback "
+    check(f"LucyBridge ranges: animation {s.frame_start}-{s.frame_end}, playback "
           f"{s.frame_preview_start}-{s.frame_preview_end}",
           (s.frame_start, s.frame_end, s.use_preview_range, s.frame_preview_start, s.frame_preview_end)
           == (1, 200, True, 1, 120))

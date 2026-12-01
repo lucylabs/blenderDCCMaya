@@ -215,7 +215,7 @@ def _user_tables():
     try:
         return user_files.read_all()
     except Exception as ex:          # a broken user folder must not stop the add-on
-        print("Maya Workflow Kit: could not read the translation files:", ex)
+        print("LucyBridge: could not read the translation files:", ex)
         return {}
 
 

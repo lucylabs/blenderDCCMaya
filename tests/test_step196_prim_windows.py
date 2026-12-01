@@ -150,7 +150,7 @@ def test_changed_fields_change_the_geometry():
 def test_lengths_follow_the_maya_unit():
     _clear()
     us = bpy.context.scene.unit_settings
-    us.system, us.length_unit, us.scale_length = 'METRIC', 'CENTIMETERS', 1.0     # Maya Workflow Kit template
+    us.system, us.length_unit, us.scale_length = 'METRIC', 'CENTIMETERS', 1.0     # LucyBridge template
     k = create.units.maya_unit(bpy.context.scene)
     ob = _run("poly_pipe", radius=3.0)
     bpy.context.view_layer.update()

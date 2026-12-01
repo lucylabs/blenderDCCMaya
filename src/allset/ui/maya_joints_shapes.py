@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Maya joint shapes one joint at a time: colours, circle segments, Radius default and display types; the ``Joint``
 record and its drawn radius / frame; selection and colours in Maya's terms; wire lines of spheres, bone pyramids,
-B-Bone / Envelope shapes and custom shapes. Main entry points: ``selection``, ``colours``, ``joint_segments``,
+B-Bone / Envelope shapes and custom shapes (mesh / curve / text geometry, or an Empty's display shape:
+``empty_segments``). Main entry points: ``selection``, ``colours``, ``joint_segments``,
 ``drawn_radius``. Related: ``maya_joints`` (``skeleton``), ``maya_joints_arrays``.
 """
 
@@ -242,8 +243,77 @@ def own_shape_lines(ob, kind):
     return out
 
 
+def _ring(r, plane, n=SEGMENTS, offset=(0.0, 0.0, 0.0)):
+    """Segment end points of a circle of radius ``r`` in ``plane`` ('XY', 'XZ', 'YZ') around ``offset``."""
+    a, b = {'XY': (0, 1), 'XZ': (0, 2), 'YZ': (1, 2)}[plane]
+    pts = []
+    for i in range(n):
+        for k in (i, (i + 1) % n):
+            v = list(offset)
+            v[a] += r * math.cos(2.0 * math.pi * k / n)
+            v[b] += r * math.sin(2.0 * math.pi * k / n)
+            pts.append(tuple(v))
+    return pts
+
+
+def empty_segments(ob):
+    """Segment end points (own space) of the shape Blender draws for an Empty used as a custom shape: its Display As
+    shape at its Size (the Empty's own transform is not used, like Blender's bone shapes). None: not an Empty. The kit
+    draws Maya-mode controls as wire lines, so an Empty control would otherwise vanish in Maya mode."""
+    if ob is None or ob.type != 'EMPTY':
+        return None
+    s = ob.empty_display_size
+    kind = ob.empty_display_type
+    if kind == 'PLAIN_AXES':
+        return [(-s, 0, 0), (s, 0, 0), (0, -s, 0), (0, s, 0), (0, 0, -s), (0, 0, s)]
+    if kind == 'ARROWS':
+        h = 0.1 * s
+        out = []
+        for i in range(3):
+            tip = [0.0, 0.0, 0.0]
+            tip[i] = s
+            out += [(0.0, 0.0, 0.0), tuple(tip)]
+            for j in range(3):
+                if j == i:
+                    continue
+                for sign in (1, -1):
+                    w = list(tip)
+                    w[i] -= 2 * h
+                    w[j] += sign * h
+                    out += [tuple(tip), tuple(w)]
+        return out
+    if kind == 'SINGLE_ARROW':
+        h = 0.035 * s
+        out = [(0.0, 0.0, 0.0), (0.0, 0.0, s)]
+        out += _ring(h, 'XY', 8, (0.0, 0.0, 0.925 * s))
+        for x, y in ((h, 0), (-h, 0), (0, h), (0, -h)):
+            out += [(x, y, 0.925 * s), (0.0, 0.0, s)]
+        return out
+    if kind == 'CIRCLE':                    # Blender's Empty circle lies in its X-Z plane
+        return _ring(s, 'XZ')
+    if kind == 'SPHERE':
+        return _ring(s, 'XY') + _ring(s, 'XZ') + _ring(s, 'YZ')
+    if kind == 'CONE':
+        out = _ring(s, 'XZ')
+        for x, z in ((s, 0), (-s, 0), (0, s), (0, -s)):
+            out += [(x, 0.0, z), (0.0, 2.0 * s, 0.0)]
+        return out
+    # CUBE, and IMAGE drawn as its frame
+    if kind == 'IMAGE':
+        c = [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)]
+        return [p for i in range(4) for p in (c[i], c[(i + 1) % 4])]
+    out = []
+    for a in (-s, s):
+        for b in (-s, s):
+            out += [(-s, a, b), (s, a, b), (a, -s, b), (a, s, b), (a, b, -s), (a, b, s)]
+    return out
+
+
 def shape_lines(ob, matrix, depsgraph):
-    """World line segments of a custom shape's edges."""
+    """World line segments of a custom shape's edges (an Empty: its display shape, ``empty_segments``)."""
+    pts = empty_segments(ob)
+    if pts is not None:
+        return [matrix @ Vector(p) for p in pts]
     try:
         ev = ob.evaluated_get(depsgraph)
         me = ev.to_mesh()

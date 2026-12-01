@@ -138,7 +138,7 @@ def load(window, name):
         with bpy.data.libraries.load(path) as (src, _dst):
             names = list(src.workspaces)
     except (OSError, RuntimeError) as ex:
-        print("Maya Workflow Kit: workspace not read:", ex)
+        print("LucyBridge: workspace not read:", ex)
         return None
     if not names:
         return None

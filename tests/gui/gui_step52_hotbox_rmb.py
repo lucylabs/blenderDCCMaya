@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout, Channel Box dock open): the hotbox shows Maya's rows (all menu sets,
+"""In a real UI (LucyBridge layout, Channel Box dock open): the hotbox shows Maya's rows (all menu sets,
 "Maya" in the centre) and draws over the sidebar too; RMB on pCube1 shows the Maya list under the ring.
 Screenshots: gui_step52_hotbox.png, gui_step52_rmb.png."""
 
@@ -79,7 +79,7 @@ def s_hotbox():
     for r, _k, label in lay.labels:
         rows.setdefault(r[1], []).append(label)
     check(f"{len(rows)} rows (Maya: 2 above, the centre row, 5 menu sets)", len(rows) == 8)
-    check("centre box says Maya Workflow Kit", lay.title == "Maya Workflow Kit")
+    check("centre box says LucyBridge", lay.title == "LucyBridge")
     check("four zone lines", len(lay.zone_lines) == 4)
     ui_x = C["ui"][0] - region.x
     check("rows reach over the sidebar dock (drawn there too)", max(r[2] for r, _k, _l in lay.labels) > ui_x)

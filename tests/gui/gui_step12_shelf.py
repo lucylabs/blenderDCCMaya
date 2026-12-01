@@ -1,4 +1,4 @@
-"""In a real UI: the Maya strip (Status Line + Shelf) of the Maya Workflow Kit layout,
+"""In a real UI: the Maya strip (Status Line + Shelf) of the LucyBridge layout,
 tab switching, UI Elements > Shelf toggle in the factory layout; screenshots."""
 
 import os
@@ -45,7 +45,7 @@ def s_loaded():
 def s_strip():
     scr = win().screen
     strip = C["shelf"].strip_area(scr)
-    check("Maya Workflow Kit layout has the Maya strip", strip is not None)
+    check("LucyBridge layout has the Maya strip", strip is not None)
     if strip is None:
         return
     area3d = max((a for a in scr.areas if a.type == 'VIEW_3D'), key=lambda a: a.width * a.height)

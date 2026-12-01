@@ -1,4 +1,4 @@
-"""#221: in Maya mode, a Maya Workflow Kit layout keeps other add-ons' UI in reach. A sample add-on registered
+"""#221: in Maya mode, a LucyBridge layout keeps other add-ons' UI in reach. A sample add-on registered
 here adds a top-bar menu, a toolbar tool, a 3D View header item, a sidebar tab and an object context-menu item:
 the Maya menu bar draws the top-bar menu after the Maya menus, the 3D View toolbar lists the tool after the Maya
 tools, the header item draws, Ctrl+] over the viewport shows the sidebar with the add-on's tab and the Menu key

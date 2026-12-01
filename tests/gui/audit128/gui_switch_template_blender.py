@@ -1,4 +1,4 @@
-"""Audit 128 repro (switch lane): Maya -> Blender while the Maya Workflow Kit template file is open (what
+"""Audit 128 repro (switch lane): Maya -> Blender while the LucyBridge template file is open (what
 "Make Blender feel like Maya" opens and what every Maya-mode start opens) must give a usable Blender
 screen: no empty Status Line / Shelf image-editor strips, no Tool-tab-only Properties dock without
 header, and File > New in Blender mode must not load the Maya template again.

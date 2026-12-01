@@ -17,7 +17,7 @@ TIME_SLIDER_PX = 36  # = tools/make_startup.py TIME_SLIDER_PX (the Time Slider r
 
 
 def time_slider_area(screen):
-    """The Maya Workflow Kit layout's Time Slider: a Timeline with its sidebar shown (Blender 5.x opens the
+    """The LucyBridge layout's Time Slider: a Timeline with its sidebar shown (Blender 5.x opens the
     template's sidebar 1 px wide and the Time Slider buttons sit in the header; it is the Time Slider all the same)."""
     from .time_slider import has_slider_panel
     return next((a for a in screen.areas if a.type == 'DOPESHEET_EDITOR' and a.ui_type == 'TIMELINE'

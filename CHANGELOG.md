@@ -3,6 +3,23 @@
 All notable changes to Maya Workflow Kit (earlier versions were called Allset for Maya Users and, before that, Maya Kit). Format: [Keep a Changelog](https://keepachangelog.com/), versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.23.1] — 2026-11-27
+
+**Renamed to LucyBridge** (was LucyMaya; zip `lucybridge-<version>.zip`, internal id stays `allset`, so settings and
+saved files carry over). Every user-visible "Maya Workflow Kit" (dialogs, Preferences, About, error messages) now
+reads LucyBridge; the manifest keeps the credit to 5hyuns' Maya Workflow Kit. Files written by the .ma exporter say
+`exportedBy "LucyBridge for Blender"`.
+
+**New welcome dialog and artwork.** The first-start dialog is LucyBridge's own: three short lines and a "Switch to
+Maya mode" button, no picture (`welcome.png` removed). The splash images are redrawn in the LucyBridge "Ink" style
+(Latin Modern serif, `tools/make_splash.py`, fonts in `tools/brand/fonts` under the GUST Font License, not shipped in
+the extension); they show the LucyBridge and LUCYLABS names and are no longer CC0 (see ASSETS_LICENSE.txt).
+
+**Fixed: rig controls shaped as Empties vanished in Maya mode.** In the Maya layout the kit draws bones and their
+custom shapes itself as Maya-style wire; a control whose custom shape is an Empty (cube, sphere, circle, arrows, plain
+axes, cone, image), as face-board markers often are, had no edges to draw and could not be seen or clicked. It now
+draws the Empty's display shape at its Size, like Blender mode. (Also in the original kit.)
+
 ## [0.23.0] — 2026-11-27
 
 **LucyMaya, checked against Maya 2027.3.** Renamed to LucyMaya (internal id stays `allset`). Y-up display, separate

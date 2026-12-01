@@ -161,7 +161,7 @@ def test_bad_files_are_refused_and_unknown_entries_skipped():
         try:
             bpy.ops.allset.settings_import(filepath=bad)
         except RuntimeError as exc:            # an ERROR report raises in Python
-            assert "not a Maya Workflow Kit settings file" in str(exc), exc
+            assert "not a LucyBridge settings file" in str(exc), exc
         else:
             raise AssertionError("a foreign file was imported")
         newer = {"format": sio.FORMAT, "version": sio.VERSION + 1}

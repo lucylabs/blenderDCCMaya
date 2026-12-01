@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): Ctrl+X cuts the cube, Ctrl+V pastes it back, Alt+X starts Walk (ESC ends it),
+"""In a real UI (LucyBridge layout): Ctrl+X cuts the cube, Ctrl+V pastes it back, Alt+X starts Walk (ESC ends it),
 Alt+2 hides meshes in the view under the mouse, Alt+\\ sets the playback range to the animation range."""
 
 import os

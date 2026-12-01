@@ -111,7 +111,7 @@ class Writer:
         tim = c.currentUnit(q=True, time=True)
         self.emit(f"currentUnit -l {LINEAR.get(lin, lin)} -a {ANGLE.get(ang, ang)} -t {tim};")
         self.emit('fileInfo "application" "maya";')
-        self.emit('fileInfo "exportedBy" "DCC Workflows for Blender";')
+        self.emit('fileInfo "exportedBy" "LucyBridge for Blender";')
 
     # --- nodes ----------------------------------------------------------------------------------------------------
     def write_transform(self, name, parent):

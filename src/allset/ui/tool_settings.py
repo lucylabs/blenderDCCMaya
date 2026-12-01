@@ -411,7 +411,7 @@ def draw_settings(layout, context, kind):
     elif kind == 'RESIZE':
         _labelled(layout, "").label(text="Step: 0.1")
     else:
-        # Blender's increment is the grid step: 1 Maya unit in the Maya Workflow Kit template.
+        # Blender's increment is the grid step: 1 Maya unit in the LucyBridge template.
         _labelled(layout, "").label(text="Step: one grid unit", icon='SNAP_INCREMENT')
         from .. import preferences
         # off: Ctrl+drag on an axis moves in the other two axes, like Maya

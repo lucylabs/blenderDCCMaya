@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): red key ticks on the Time Slider at the keyed frames, and the
+"""In a real UI (LucyBridge layout): red key ticks on the Time Slider at the keyed frames, and the
 Range Slider bar dragged like Maya's (segment = move, end handle = that end, double-click = whole range)."""
 
 import os

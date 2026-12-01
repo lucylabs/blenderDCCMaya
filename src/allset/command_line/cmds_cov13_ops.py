@@ -902,7 +902,7 @@ def joint(*args, **kwargs):
             raise RuntimeError("joint: -component goes with -edit -position on a joint")
         return _BASE["joint"](*args, **kwargs)
     if kwargs.get("relative") or kwargs.get("r"):
-        raise RuntimeError("joint: -edit -position -relative is not supported in Maya Workflow Kit")
+        raise RuntimeError("joint: -edit -position -relative is not supported in LucyBridge")
     kwargs.pop("position", None)
     kwargs.pop("p", None)
     kwargs.pop("absolute", None)

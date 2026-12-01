@@ -6,7 +6,7 @@ Maya's shelf behaviour, tab order and buttons.
 
 - The strip is an Image Editor area marked by the hidden Mask ``.AllsetStrip``
   (``space.mask``): its header row draws the Status Line, its tool header row the
-  shelf. The Maya Workflow Kit template uses two header-only areas instead, the strip
+  shelf. The LucyBridge template uses two header-only areas instead, the strip
   without its tool header and a shelf row marked ``.AllsetShelf`` whose header draws
   the shelf: Blender keeps every area at least one header high, so both rows follow
   the UI scale (a two-row area of fixed height lost its tool header at scale 1.25).

@@ -1,7 +1,7 @@
 """In a real UI: the display layer row's RMB menu (Maya: Add Selected Objects / Remove Selected Objects / Select
 Objects / Delete Layer on a layer row).
 
-Maya Workflow Kit layout, pCube1 in layer1 (Create Layer from Selected), pCube2 selected. RMB on layer1's V box
+LucyBridge layout, pCube1 in layer1 (Create Layer from Selected), pCube2 selected. RMB on layer1's V box
 in the Layer Editor opens the menu (Blender's own items first, then the layer items); the menu opens with
 Add Selected Objects under the mouse, Enter runs it -> pCube2 joins layer1.
 Shot ``gui_issue319_layer_menu.png`` with ``--shots``."""

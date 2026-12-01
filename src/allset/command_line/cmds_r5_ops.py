@@ -123,7 +123,7 @@ def _empty_blend_shape(ob, kwargs):
         f.get(long, short)
     f.done()
     if ob.type != 'MESH':
-        raise RuntimeError("blendShape: polygon meshes only in Maya Workflow Kit")
+        raise RuntimeError("blendShape: polygon meshes only in LucyBridge")
     if ob.data.shape_keys is not None:
         raise RuntimeError(f"blendShape: {ob.name} already has a blendShape ({ob.data.shape_keys.name}): Blender "
                            "keeps one per mesh")

@@ -152,7 +152,7 @@ def test_quit_style_disable_in_maya_mode_is_the_same():
 def _zip():
     text = open(os.path.join(ROOT, "src", "allset", "blender_manifest.toml"), encoding="utf-8").read()
     ver = next(line.split('"')[1] for line in text.splitlines() if line.startswith("version"))
-    path = os.path.join(ROOT, "dist", f"lucymaya-{ver}.zip")
+    path = os.path.join(ROOT, "dist", f"lucybridge-{ver}.zip")
     assert os.path.isfile(path), path
     return path
 

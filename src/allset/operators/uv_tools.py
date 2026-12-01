@@ -51,7 +51,7 @@ class ALLSET_PG_uv(bpy.types.PropertyGroup):
     map_size: IntProperty(name="Map Size", default=MAYA_MAP_SIZE, min=1, soft_max=8192,
                           description="Texture size in pixels for Texel Density")
     texel_density: FloatProperty(name="Texel Density", default=0.0, min=0.0, precision=3,
-                                 description="Pixels per Maya unit (px/cm in the Maya Workflow Kit template)")
+                                 description="Pixels per Maya unit (px/cm in the LucyBridge template)")
 
 
 def settings(context):

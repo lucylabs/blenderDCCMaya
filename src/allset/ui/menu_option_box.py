@@ -159,7 +159,7 @@ class ALLSET_OT_menu_option_box(bpy.types.Operator):
         from ..operators import option_windows
         label = props.item.rsplit('/', 1)[-1]
         if props.item not in menu_map.MAP:
-            return f"{label} options (greyed: no Blender equivalent in Maya Workflow Kit)"
+            return f"{label} options (greyed: no Blender equivalent in LucyBridge)"
         w = option_windows.find_path(props.item)
         if w is not None:
             return w.title
@@ -171,7 +171,7 @@ class ALLSET_OT_menu_option_box(bpy.types.Operator):
     def execute(self, context):
         action = menu_map.MAP.get(self.item)
         if action is None:
-            results.result(self, f"Maya: {self.item} has no Blender equivalent in Maya Workflow Kit yet")
+            results.result(self, f"Maya: {self.item} has no Blender equivalent in LucyBridge yet")
             return {'CANCELLED'}
         if self.from_hold and not bpy.app.background:
             _close_menu_then_open(context, self.item)

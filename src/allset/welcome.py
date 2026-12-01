@@ -3,7 +3,7 @@
 
 Part of CORE (registered whenever the extension is enabled, also in Blender mode). Enabling the extension only adds
 the Maya | Blender switch, an Edit menu item, Ctrl+Alt+Shift+M and, once in a GUI session, this welcome dialog. Its
-confirm button "Make Blender feel like Maya" (also in the add-on preferences) turns on Maya mode and Make Blender
+confirm button "Switch to Maya mode" (also in the add-on preferences) turns on Maya mode and Make Blender
 Maya (``first_start.make``: start in the Maya layout, the layout shown now). Cancelling changes nothing. Blender's
 preferences are never written.
 
@@ -15,23 +15,6 @@ import os
 import bpy
 
 from . import i18n, preferences
-
-# Square art made by tools/make_splash.py (icons are square; the 2:1 splash would letterbox).
-WELCOME_IMAGE = os.path.join(os.path.dirname(__file__), "welcome.png")
-_previews = None
-
-
-def _splash_icon():
-    global _previews
-    if not os.path.isfile(WELCOME_IMAGE):
-        return 0
-    if _previews is None:
-        import bpy.utils.previews
-        _previews = bpy.utils.previews.new()
-    if "splash" not in _previews:
-        _previews.load("splash", WELCOME_IMAGE, 'IMAGE')
-    return _previews["splash"].icon_id
-
 
 def _window():
     wm = bpy.context.window_manager
@@ -52,28 +35,21 @@ def opt_in(open_layout=True):
         first_start.show_layout(_window())
 
 
-# Body text, wrapped to the room left of the icon: fixed lines were cut ("the Maya colou...") at 125 %
-# UI scale.
+# Body text, wrapped to the dialog width at the current UI scale (fixed lines were cut at 125 %).
 PARAGRAPHS = (
-    i18n.mark("The whole Maya workflow in Blender, in one install."),
-    i18n.mark("Nothing has changed yet. Make Blender feel like Maya turns on the Maya-style keys: Alt+mouse, QWER, "
-              "Space hotbox, marking menus; the Maya layout, menus, Channel Box and shelf."),
-    i18n.mark("Your Blender preferences are never changed: the Maya | Blender switch at the top right or "
-              "Ctrl+Alt+Shift+M goes back to plain Blender at any time."),
-    # the kit may not raise Blender's undo depth itself
-    i18n.mark("Tip: Maya's undo is unlimited, Blender keeps 32 steps by default. Raise Edit > Preferences > System > "
-              "Undo Steps to 256 if you like Maya's long undo."),
+    i18n.mark("Work in Blender with Maya's keys, menus, Channel Box, Outliner and shelves."),
+    i18n.mark("Nothing changes until you switch. Switch back any time: top bar, Maya | Blender "
+              "(Ctrl+Alt+Shift+M)."),
+    i18n.mark("Your Blender preferences are never changed."),
 )
 WELCOME_SHOWS = 2       # starts the welcome dialog opens on until it is confirmed
-DIALOG_WIDTH = 640      # unscaled px
-ICON_SCALE = 7.0        # template_icon scale = 20 px units
-ICON_FACTOR = (ICON_SCALE * 20 + 16) / DIALOG_WIDTH     # icon column share of the split
+DIALOG_WIDTH = 460      # unscaled px
 TEXT_PAD = 40           # dialog margins + label padding, unscaled px (generous: a cut word is worse than a short line)
 
 
-def text_room(with_icon=True):
+def text_room():
     """Unscaled px a body line may take."""
-    return DIALOG_WIDTH * ((1.0 - ICON_FACTOR) if with_icon else 1.0) - TEXT_PAD
+    return DIALOG_WIDTH - TEXT_PAD
 
 
 def text_width(text, size):
@@ -105,7 +81,7 @@ class ALLSET_OT_welcome(bpy.types.Operator):
     """Turn on the Maya-style keys, layout and menus (asks first). Blender's preferences are not changed;
     Ctrl+Alt+Shift+M or the Maya / Blender switch turns it off again"""
     bl_idname = "allset.welcome"
-    bl_label = "Make Blender feel like Maya"
+    bl_label = "Switch to Maya mode"
     bl_options = {'INTERNAL'}
 
     open_layout: bpy.props.BoolProperty(name="Open Maya Layout", default=True, options={'SKIP_SAVE'})
@@ -119,21 +95,14 @@ class ALLSET_OT_welcome(bpy.types.Operator):
         if prefs.welcome_shown >= WELCOME_SHOWS:
             prefs.welcome_done = True
         return context.window_manager.invoke_props_dialog(
-            self, width=DIALOG_WIDTH, title=i18n.iface("Welcome to Maya Workflow Kit"),
-            confirm_text=i18n.iface("Make Blender feel like Maya"))
+            self, width=DIALOG_WIDTH, title="LucyBridge",
+            confirm_text=i18n.iface("Switch to Maya mode"))
 
     def draw(self, context):
-        icon = _splash_icon()
-        if icon:    # a plain row halves the dialog: give the icon only its own width
-            row = self.layout.split(factor=ICON_FACTOR)
-            row.template_icon(icon_value=icon, scale=ICON_SCALE)
-        else:
-            row = self.layout.row()
-        col = row.column()
-        col.label(text="Maya Workflow Kit")
+        col = self.layout.column()
         scale = context.preferences.system.ui_scale or 1.0      # 0 in background
         size = context.preferences.ui_styles[0].widget.points * scale
-        width = text_room(bool(icon)) * scale
+        width = text_room() * scale
         paras = PARAGRAPHS
         emulate = preferences.emulate_hint(context)
         if emulate:
@@ -143,6 +112,7 @@ class ALLSET_OT_welcome(bpy.types.Operator):
                 col.separator()
             for line in wrap(i18n.iface(para), width, size):      # translated before wrapping
                 col.label(text=line, translate=False)
+        col.separator()
 
     def execute(self, context):
         preferences.get(context).welcome_done = True
@@ -228,11 +198,7 @@ def register():
 
 
 def unregister():
-    global _previews
     if bpy.app.timers.is_registered(_show_welcome):
         bpy.app.timers.unregister(_show_welcome)
-    if _previews is not None:
-        bpy.utils.previews.remove(_previews)
-        _previews = None
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)

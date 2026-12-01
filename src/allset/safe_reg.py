@@ -9,7 +9,7 @@ switch back to Blender then unregistered nothing. ``register_all`` rolls back wh
 
 import traceback
 
-PREFIX = "Maya Workflow Kit:"
+PREFIX = "LucyBridge:"
 
 
 def _name(mod):

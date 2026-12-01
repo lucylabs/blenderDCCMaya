@@ -1,4 +1,4 @@
-"""In a real UI: Maya Workflow Kit layout Outliner (width, DAG rows), leaving four views keeps the
+"""In a real UI: LucyBridge layout Outliner (width, DAG rows), leaving four views keeps the
 picked view's name, W hold menu toggles show their state (engine and pie fallback), timeline;
 screenshots."""
 

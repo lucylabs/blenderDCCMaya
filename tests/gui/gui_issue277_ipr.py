@@ -1,4 +1,4 @@
-"""#277 IPR in a real UI: Maya Workflow Kit layout -> IPR (the Status Line / Render menu operator) opens a second
+"""#277 IPR in a real UI: LucyBridge layout -> IPR (the Status Line / Render menu operator) opens a second
 window with a 3D View in Rendered shading that looks where the main view looks, the main view keeps its own shading,
 the IPR view follows when the main view turns, the IPR button looks pressed, and IPR again closes the window.
 Screenshots: gui_issue277_ipr_window.png, gui_issue277_ipr_main.png."""

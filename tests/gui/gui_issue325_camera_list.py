@@ -1,4 +1,4 @@
-"""#325: in the Maya Workflow Kit layout a right-click on the camera icon at the left of the viewport panel toolbar
+"""#325: in the LucyBridge layout a right-click on the camera icon at the left of the viewport panel toolbar
 lists the scene's cameras (like Maya); picking one looks through it in that view. A right-click on another toolbar
 button keeps Blender's own button menu (the camera list stays closed)."""
 

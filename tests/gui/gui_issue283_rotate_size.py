@@ -1,6 +1,6 @@
 """In a real UI (#283): = / - make the Rotate manipulator bigger and smaller like Move / Scale.
 
-Maya Workflow Kit layout, a cube, Rotate tool, front view: the ring size is read from the screen (outermost drawn pixel to
+LucyBridge layout, a cube, Rotate tool, front view: the ring size is read from the screen (outermost drawn pixel to
 the right of the centre = the view ring), = twice grows them, - twice brings them back. A drag on the Y ring (the
 full circle facing the front view) rotates about Y only and is remembered as the active handle; a drag inside the
 trackball rotates freely. From above, the Z ring is drawn on its front half only."""

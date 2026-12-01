@@ -1,4 +1,4 @@
-"""Headless test harness for Maya Workflow Kit.
+"""Headless test harness for LucyBridge.
 
     python tests/run.py [-k PATTERN] [--no-build] [--blender PATH | VERSION]
     python tests/run.py --blenders 5.2,5.3        # the same files on each supported Blender, one after the other
@@ -7,7 +7,7 @@
 ``--blenders``: one run per Blender, each in its own sandbox ``<ALLSET_SANDBOX or test_env>_<version>``; the
 extension is built once.
 
-1. Builds dist/lucymaya-<version>.zip with tools/build.py (skip: --no-build).
+1. Builds dist/lucybridge-<version>.zip with tools/build.py (skip: --no-build).
 2. Recreates a sandbox tmp/test_env/{config,scripts,extensions} and points
    BLENDER_USER_CONFIG / BLENDER_USER_SCRIPTS / BLENDER_USER_EXTENSIONS at it,
    so the real %APPDATA%/Blender Foundation is never touched.
@@ -59,7 +59,7 @@ def make_sandbox(box=None):
     (box / "logs").mkdir()
     (box / "results").mkdir()
     env["ALLSET_TEST_BOX"] = str(box)
-    # the default Maya Workflow Kit project (operators/project.default_root) lives in the sandbox, not in Documents
+    # the default LucyBridge project (operators/project.default_root) lives in the sandbox, not in Documents
     env["ALLSET_PROJECTS_DIR"] = str(box / "projects")
     env["ALLSET_MODULE"] = MODULE
     env["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -224,7 +224,7 @@ def run_files(args, files, env):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run Maya Workflow Kit headless tests")
+    ap = argparse.ArgumentParser(description="Run LucyBridge headless tests")
     ap.add_argument("-k", default="", help="only test files whose name contains this (comma-separated: any of them)")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--blender", default=os.environ.get("BLENDER", build.DEFAULT_BLENDER),

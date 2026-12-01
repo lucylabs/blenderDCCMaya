@@ -1,4 +1,4 @@
-"""#200: in a real UI: Maya Workflow Kit layout, a cube, Scale tool (R).
+"""#200: in a real UI: LucyBridge layout, a cube, Scale tool (R).
 
 - Centre handle: press on it, drag left (with some vertical wobble, which Maya ignores) until the factor is 0.1:
   the cube's scale is 1 + dx * wpp / R (horizontal px since the press, world length of a px at the pivot, pivot to

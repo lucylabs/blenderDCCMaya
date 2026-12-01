@@ -1,5 +1,5 @@
 """#57: Ctrl+N with unsaved changes asks Maya's Save Changes question (ui/save_prompt.py) — Save / Don't Save
-/ Cancel — in the Maya Workflow Kit layout:
+/ Cancel — in the LucyBridge layout:
 cube -> Ctrl+N -> prompt "Warning: Scene Not Saved" / "Save changes to untitled scene?" -> Cancel keeps the cube;
 again -> Don't Save = a new empty Maya scene; a saved file + a change -> Ctrl+N -> "Save changes to <path>?" -> Save
 writes the file, then the new scene; an untitled scene -> Save = the Save As browser: cancelled = nothing, saved = the

@@ -121,7 +121,7 @@ class ALLSET_UL_shelf_editor_icon_grid(bpy.types.UIList):
 
 
 class ALLSET_OT_shelf_editor_icon_picker(bpy.types.Operator):
-    """Browse Blender, PNG, and Maya Workflow Kit shelf icons."""
+    """Browse Blender, PNG, and LucyBridge shelf icons."""
     bl_idname = "allset.shelf_editor_icon_picker"
     bl_label = "Choose Icon"
     bl_description = "Choose Icon"
@@ -135,10 +135,10 @@ class ALLSET_OT_shelf_editor_icon_picker(bpy.types.Operator):
     source: EnumProperty(
         name="Icon Source",
         items=(
-            ("ALL", "All Icons", "Blender icons, PNG files, and Maya Workflow Kit drawings"),
+            ("ALL", "All Icons", "Blender icons, PNG files, and LucyBridge drawings"),
             ("BLENDER", "Blender Built-in", "Blender's built-in UI icon identifiers"),
             ("PNG", "PNG Files", "Packaged and user Shelf PNG files"),
-            ("MWK", "Maya Workflow Kit", "Procedural icons drawn by Maya Workflow Kit"),
+            ("MWK", "LucyBridge", "Procedural icons drawn by LucyBridge"),
         ),
         default="BLENDER",
         update=_refresh_icon_picker_rows,
@@ -195,7 +195,7 @@ class ALLSET_OT_shelf_editor_icon_picker(bpy.types.Operator):
             "ALL": "All Icons",
             "BLENDER": "Blender Icons",
             "PNG": "PNG Icons",
-            "MWK": "Maya Workflow Kit Icons",
+            "MWK": "LucyBridge Icons",
         }[self.source]
 
     def _draw_icon_history_row(self, layout, names, context):

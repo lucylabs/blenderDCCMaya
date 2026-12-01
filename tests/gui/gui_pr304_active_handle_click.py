@@ -1,6 +1,6 @@
 """#304: in a real UI, a click (no drag) on a manipulator handle makes it the active handle, like Maya.
 
-Maya Workflow Kit layout, a cube in the perspective view:
+LucyBridge layout, a cube in the perspective view:
 - Move tool: click the X arrow -> MMB drag anywhere moves along X only; click the centre -> MMB drag moves freely.
 - Scale tool: click the Y handle -> MMB drag anywhere scales Y only.
 - Rotate tool: click the Z ring -> it is drawn in the active colour #fdff88 and MMB drag anywhere rotates about Z

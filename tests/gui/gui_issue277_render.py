@@ -1,4 +1,4 @@
-"""#277 in a real UI: Maya Workflow Kit layout -> new scene (no scene camera) -> Cube -> Render > Render Current Frame
+"""#277 in a real UI: LucyBridge layout -> new scene (no scene camera) -> Cube -> Render > Render Current Frame
 (the Maya menu item) -> a Render window (Image Editor on Render Result) whose image shows the cube, rendered through
 the scene's startup persp placed where the view looks from, instead of Blender's "No camera found". The Status Line
 Render button's operator renders again through the same persp. Screenshots: gui_issue277_render_view.png,

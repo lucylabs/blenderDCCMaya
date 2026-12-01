@@ -18,7 +18,7 @@ def _enabled(context):
 
 
 def is_toolbox(space):
-    """True for the Maya Workflow Kit template's Tool Box column (= tools/make_startup.py is_toolbox_space). Not keyed on
+    """True for the LucyBridge template's Tool Box column (= tools/make_startup.py is_toolbox_space). Not keyed on
     its overlays: a column whose overlays got turned on is still the column (``settle`` turns them off again)."""
     return (space is not None and space.type == 'VIEW_3D' and space.show_region_toolbar
             and not space.show_region_header and not space.show_region_ui and not space.show_object_viewport_mesh)

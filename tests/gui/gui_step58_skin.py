@@ -1,4 +1,4 @@
-"""In a real UI, Maya rigging_04 hand order on the Maya Workflow Kit layout: a cylinder + a three-joint skeleton ->
+"""In a real UI, Maya rigging_04 hand order on the LucyBridge layout: a cylinder + a three-joint skeleton ->
 click the skeleton, Shift+click the cylinder (joints first, mesh last) -> Skin > Bind Skin -> Armature modifier + three
 joint groups -> Skin > Paint Skin Weights -> pick joint2 in the influence list -> paint on the mesh -> joint2's weights go
 up."""

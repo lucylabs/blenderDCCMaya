@@ -1,4 +1,4 @@
-"""#252 in a real UI: Maya Workflow Kit layout -> new Maya scene -> cube + two cameras (one with Renderable off) ->
+"""#252 in a real UI: LucyBridge layout -> new Maya scene -> cube + two cameras (one with Renderable off) ->
 Render > Render Sequence ❒ (the Maya window, All Render-Enabled Cameras on) -> Return -> one Blender render job
 after another, each renderable camera's frames in its own folder (persp, camA), the off camera not rendered, the
 output path and render camera restored. Then a second sequence cancelled during the first camera's job: the

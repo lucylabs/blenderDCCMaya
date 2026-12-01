@@ -1,4 +1,4 @@
-"""Non-weighted tangents in a real UI (Maya Workflow Kit layout, the big view switched to the Graph Editor): dragging
+"""Non-weighted tangents in a real UI (LucyBridge layout, the big view switched to the Graph Editor): dragging
 a tangent handle of a non-weighted curve only turns it (the arm keeps a third of its key interval in time while the
 mouse moves and after the release), Esc puts it back, one Ctrl+Z undoes the drag, and a weighted curve's handle still
 follows the mouse in length."""

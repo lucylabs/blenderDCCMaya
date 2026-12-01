@@ -70,7 +70,7 @@ def FlipMesh(*args, **kwargs):
     """Edit Mesh > Flip: on an object selection Maya leaves the mesh as it is (a warning only)."""
     _runtime("FlipMesh", args, kwargs)
     if _components_picked():
-        raise RuntimeError("FlipMesh: flipping picked components is not supported in Maya Workflow Kit; use the "
+        raise RuntimeError("FlipMesh: flipping picked components is not supported in LucyBridge; use the "
                            "Edit Mesh > Flip menu item")
     print("# Warning: FlipMesh: select the components to flip")
     return None

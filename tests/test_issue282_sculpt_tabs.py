@@ -1,6 +1,6 @@
 """#282: after Maya mode, Blender's Sculpting tab must be Blender's own workspace.
 
-A Maya Workflow Kit scene carries Maya workspaces named like Blender's (Sculpting, UV Editing, Animation). Switching
+A LucyBridge scene carries Maya workspaces named like Blender's (Sculpting, UV Editing, Animation). Switching
 to Blender used to leave them under those names, so the Sculpting tab opened a Maya layout with Blender's sculpt
 tools. Now in a saved file they become "<name> (Maya)" and the file gets Blender's own workspace of that name."""
 

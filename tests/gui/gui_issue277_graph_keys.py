@@ -1,4 +1,4 @@
-"""Graph Editor keys (#277): in the Maya Workflow Kit layout a keyed pCube1's keys read as bigger dots (Key Size
+"""Graph Editor keys (#277): in the LucyBridge layout a keyed pCube1's keys read as bigger dots (Key Size
 preference) in their own colour, selected keys in the selected colour; Key Size 0 = Blender's own keys."""
 
 import os

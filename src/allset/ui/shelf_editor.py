@@ -387,7 +387,7 @@ def register():
         name="Command Type",
         items=(
             ("OPERATOR", "Blender Operator", "Run a Blender Operator"),
-            ("MAYA_MENU_ITEM", "Maya Menu Item", "Run a Maya Workflow Kit menu item"),
+            ("MAYA_MENU_ITEM", "Maya Menu Item", "Run a LucyBridge menu item"),
             ("MENU", "Menu", "Open a Blender native or MayaWorkflow Menu by Menu ID"),
             ("TOOL", "Tool", "Activate a Blender Tool"),
             ("PYTHON", "Python", "Run a Python command"),

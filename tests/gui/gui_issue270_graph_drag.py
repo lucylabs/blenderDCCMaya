@@ -1,4 +1,4 @@
-"""Graph Editor key drags past the last key (#270) in a real UI (Maya Workflow Kit layout, the big view switched to
+"""Graph Editor key drags past the last key (#270) in a real UI (LucyBridge layout, the big view switched to
 the Graph Editor): a left drag and a middle drag that carry a key past its neighbour keep the key count, land the
 key where the mouse went and come back with one undo; r / e / w over the Graph Editor pick the key tools."""
 

@@ -67,7 +67,7 @@ class ALLSET_MT_shelf_editor_add_action(bpy.types.Menu):
         flow = self.layout.column_flow(columns=ADD_MENU_COLUMNS, align=True)
         choices = (
             ("OPERATOR", "Operator", "CONSOLE", "Blender Operator"),
-            ("MAYA_MENU_ITEM", "Maya Menu Item", "LINENUMBERS_ON", "Maya Workflow Kit menu path"),
+            ("MAYA_MENU_ITEM", "Maya Menu Item", "LINENUMBERS_ON", "LucyBridge menu path"),
             ("MENU", "Menu", "MENU_PANEL", "Blender native Menu or MayaWorkflow Menu ID"),
             ("TOOL", "Tool", "TOOL_SETTINGS", "Activate a Blender Tool"),
             ("PYTHON", "Python", "CONSOLE", "Python command"),

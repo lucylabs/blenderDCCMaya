@@ -431,7 +431,7 @@ def _constrain(mtype, args, kwargs):
     if not targets:
         raise RuntimeError(f"{mtype}: Select the target(s) and then the object to constrain")
     if mo and mtype == "aimConstraint":
-        raise RuntimeError("aimConstraint -maintainOffset is not supported in Maya Workflow Kit")
+        raise RuntimeError("aimConstraint -maintainOffset is not supported in LucyBridge")
     want = _requested_keys(mtype, skip, skip_t, skip_r)
     busy = want & _foreign_keys(owner, node)
     if busy:
@@ -448,7 +448,7 @@ def _constrain(mtype, args, kwargs):
             if entry["wut"] == "scene":
                 entry["wu"] = [0.0, 1.0, 0.0]
             elif entry["wut"] not in ("vector", "none"):
-                raise RuntimeError(f"aimConstraint: world up type '{wut}' is not supported in Maya Workflow Kit")
+                raise RuntimeError(f"aimConstraint: world up type '{wut}' is not supported in LucyBridge")
         if offset is not None and not mo and mtype in ("pointConstraint", "orientConstraint"):
             entry["offset"] = [float(x) for x in offset]
     else:

@@ -1,7 +1,7 @@
 """The finest perspective grid step (and so X-hold grid snap) is one Maya unit.
 
 Blender skips grid steps below 1 m in user perspective views and divides by scale_length,
-so ``units.grid_scale`` = metres per display unit. The Maya Workflow Kit template has it on every 3D
+so ``units.grid_scale`` = metres per display unit. The LucyBridge template has it on every 3D
 view; Maya Units sets and restores it. The snap itself is
 checked in tests/gui/gui_step25_grid_snap.py.
 """
@@ -22,7 +22,7 @@ def _set(system, unit, scale):
 
 
 def test_grid_scale_per_unit_setting():
-    for setting, want in ((('METRIC', 'CENTIMETERS', 1.0), 0.01),     # Maya Workflow Kit template
+    for setting, want in ((('METRIC', 'CENTIMETERS', 1.0), 0.01),     # LucyBridge template
                           (('METRIC', 'CENTIMETERS', 0.01), 0.01),    # Maya Units
                           (('METRIC', 'METERS', 1.0), 1.0),           # factory
                           (('METRIC', 'MILLIMETERS', 1.0), 0.001),

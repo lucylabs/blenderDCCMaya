@@ -122,7 +122,7 @@ def test_interface_language_shows_it():
             assert bpy.app.translations.pgettext_iface(s) == table[s], s
             assert i18n.iface(s) == table[s], s
         assert bpy.app.translations.pgettext_iface(SAMPLES[0], "Operator") == table[SAMPLES[0]]
-        tip = "No Blender equivalent in Maya Workflow Kit yet"
+        tip = "No Blender equivalent in LucyBridge yet"
         assert bpy.app.translations.pgettext_tip(tip) == table[tip]
         assert i18n.tip(tip) == table[tip]
         _rows, texts = oc.rows("File")

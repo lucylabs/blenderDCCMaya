@@ -140,7 +140,7 @@ def load(path=None):
             with open(path, encoding="utf-8") as fh:
                 data = json.load(fh)
         except (OSError, ValueError) as ex:     # the kit's menus then; the file stays until the next edit
-            print(f"Maya Workflow Kit: marking menus file not read ({path}): {ex}")
+            print(f"LucyBridge: marking menus file not read ({path}): {ex}")
     _data.clear()
     _data.update(normalized(data))
     return _data

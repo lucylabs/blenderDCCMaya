@@ -1,4 +1,4 @@
-"""The hand-check items that event simulation can prove, run in one Maya Workflow Kit session.
+"""The hand-check items that event simulation can prove, run in one LucyBridge session.
 
 Each check name starts with the item's id ``[M<step>-<n>]`` (n = its place in that step's list); an item counts as
 done only when all of its checks pass. Keys, clicks and drags are simulated events; a few Enter-in-a-field
@@ -1563,7 +1563,7 @@ def _m72_3_setup():
 @named("m72_3_group")
 def _m72_3_group():
     space = view3d()[0].spaces.active
-    check(f"[M72-3] Ctrl+G message top left in the Maya Workflow Kit view ({message()!r}, "
+    check(f"[M72-3] Ctrl+G message top left in the LucyBridge view ({message()!r}, "
           f"{vm().placement(vm()._state['pos'], space)})",
           "grouped" in message() and vm().placement(vm()._state["pos"], space) == 'TOP_LEFT')
     space.overlay.show_text = True

@@ -1,6 +1,6 @@
 """Issue #355 in a real UI: a display layer made from a picked joint holds that joint only (like Maya).
 
-Maya Workflow Kit layout, front view, joint1 > joint2 > joint3 of a kit skeleton. A click picks joint2, the Layer
+LucyBridge layout, front view, joint1 > joint2 > joint3 of a kit skeleton. A click picks joint2, the Layer
 Editor's Create Layer from Selected button makes layer1 with it. V off: joint2 and joint3 are no longer drawn while
 joint1 and its bone to joint2 stay, joint1 is still picked by a click and a click on joint3's place picks nothing; the
 skeleton object stays shown and no joint's own Visibility changes. V on, the type box to Template: joint2 / joint3 draw

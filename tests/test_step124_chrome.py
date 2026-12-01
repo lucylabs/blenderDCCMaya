@@ -57,5 +57,5 @@ def test_welcome_wrap():
     for para in welcome.PARAGRAPHS:
         got = welcome.wrap(para, 300, 11, measure=width)
         assert " ".join(got).split() == para.split()
-    # room left of the icon is what the dialog really leaves (unscaled px)
-    assert 0 < welcome.text_room() < welcome.text_room(with_icon=False) < welcome.DIALOG_WIDTH
+    # the text has the dialog's width less its margins (unscaled px); no picture beside it
+    assert 0 < welcome.text_room() < welcome.DIALOG_WIDTH

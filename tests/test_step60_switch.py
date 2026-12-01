@@ -1,7 +1,7 @@
 """Maya ⇄ Blender switch, without any snapshot.
 
 In one process: factory → the user's own changes (a key edit, theme colour, navigation, splash,
-another add-on) → Maya Workflow Kit on → Make Blender Maya → Blender's preferences unchanged even in Maya mode
+another add-on) → LucyBridge on → Make Blender Maya → Blender's preferences unchanged even in Maya mode
 (nothing to restore) → switch to Blender → everything as before → Maya again → Blender again → as
 before → disable → as before.
 Across processes (saved preferences re-read by a new Blender): the same round trip, the saved

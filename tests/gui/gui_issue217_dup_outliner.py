@@ -1,4 +1,4 @@
-"""#217 in a real UI: Maya Workflow Kit layout (Maya Outliner shown), a cube, Move tool. Shift+drag on the X arrow
+"""#217 in a real UI: LucyBridge layout (Maya Outliner shown), a cube, Move tool. Shift+drag on the X arrow
 duplicates it (Smart Duplicate); afterwards, for some seconds, the Outliner link order, the selection and the lead
 stay put (before: the copy and the original swapped rows every 0.25 s and the selection flickered). A click on the
 original then selects it, and a plain drag on its X arrow moves it.

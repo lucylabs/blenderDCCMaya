@@ -1,4 +1,4 @@
-"""In a real UI, Maya rigging_01 hand order on the Maya Workflow Kit layout: Skeleton > Create Joints -> three clicks in
+"""In a real UI, Maya rigging_01 hand order on the LucyBridge layout: Skeleton > Create Joints -> three clicks in
 the persp view (ground plane) -> Enter -> pose mode, joint1 > joint2 > joint3, Channel Box lead joint1 (Maya 2026: the root) -> Down Down
 -> joint3 -> Up Up (pick-walk) -> joint1 -> Skeleton > Mirror Joints (default XY) -> six joints."""
 

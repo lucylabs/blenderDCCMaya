@@ -1,4 +1,4 @@
-"""Audit 128 (UI lane): exploratory Maya-user session in the Maya Workflow Kit layout, screenshots only plus a few
+"""Audit 128 (UI lane): exploratory Maya-user session in the LucyBridge layout, screenshots only plus a few
 size / state checks: menu sets F2-F6, hotbox, RMB / Shift+RMB marking menus, Windows > Hypershade / Script Editor /
 Render Settings window sizes, shelf tab switch, Help Line, Ctrl+A. Screenshots: audit128_x_*.png."""
 

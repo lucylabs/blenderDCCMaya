@@ -8,7 +8,7 @@ panel layout and each panel's display settings, the switch to Blender keeps them
 workspaces (``KEY``, one record per Maya template workspace; saved with the file, no area pointers); the switch back
 lays the main viewport out again in the fresh workspace (Blender's ``screen.area_split``, one split per tick: a new
 area gets its size on the next tick) and gives each panel its settings back, then opens the Four View again when it
-was on. A Maya workspace that stayed in the file (a Maya Workflow Kit file) keeps its panels: only its Four View,
+was on. A Maya workspace that stayed in the file (a LucyBridge file) keeps its panels: only its Four View,
 folded by the switch, comes back. GUI only (``screen.area_split`` needs a window).
 """
 
@@ -278,7 +278,7 @@ def restore(window, ws, record, fresh):
                 if record.get("four"):
                     _reopen_four(bpy.context, win, st["done"].get("four"), record)
         except (ReferenceError, RuntimeError) as ex:
-            print("Maya Workflow Kit: Maya panels not laid out again:", ex)
+            print("LucyBridge: Maya panels not laid out again:", ex)
         _forget_timer(tick)
         return None
     _timers.append(tick)

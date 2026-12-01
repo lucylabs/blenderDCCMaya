@@ -1,4 +1,4 @@
-"""2D Pan/Zoom in a real UI (Maya Workflow Kit layout): the \\ key and View > Camera Tools > 2D Pan/Zoom Tool.
+"""2D Pan/Zoom in a real UI (LucyBridge layout): the \\ key and View > Camera Tools > 2D Pan/Zoom Tool.
 
 Persp view (Blender's own view): a \\ tap turns 2D Pan/Zoom on (nothing moves), a second tap turns it off; \\ held +
 middle drag right 80 px moves the picture 80 px with the mouse and 2D Pan/Zoom stays on after the key is let go; \\

@@ -1,6 +1,6 @@
 """#5: a marking menu / hotbox opened low in the viewport stays open while the cursor goes down into the
 Time Slider (the timeline area under the view), and releasing / clicking over an item drawn there runs it.
-Part 1: factory layout, RMB drag south into the timeline = Face. Part 2: Maya Workflow Kit layout, RMB drag down
+Part 1: factory layout, RMB drag south into the timeline = Face. Part 2: LucyBridge layout, RMB drag down
 through the list (past the Paint cascade row) onto a row drawn over the Time Slider; the hotbox opened low, a menu
 row drawn over the Time Slider is clicked."""
 
@@ -140,7 +140,7 @@ def s_closed():
     load_maya_layout()
 
 
-# --- part 2: Maya Workflow Kit layout --------------------------------------------------------------------------------
+# --- part 2: LucyBridge layout --------------------------------------------------------------------------------
 
 @step
 def s_kit_scene():

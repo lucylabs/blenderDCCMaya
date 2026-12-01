@@ -1,4 +1,4 @@
-"""Graph Editor controls (#211) in a real UI (Maya Workflow Kit layout, the big view switched to the Graph Editor):
+"""Graph Editor controls (#211) in a real UI (LucyBridge layout, the big view switched to the Graph Editor):
 a plain middle drag counts from the press, Shift+LMB drag on an already selected key moves it along one axis (a
 Shift+click still toggles it off), r / e / w pick the Scale / Rotate / Move key tool for middle drags, Unconstrained
 drag off locks a plain middle drag to its first axis, and l turns the value lines on."""

@@ -241,7 +241,7 @@ def record_tooltip(b):
     where = i18n.compose("Maya menu: {path}", path=i18n.path(path.split("#")[0], i18n.tip).replace("/", " > "))
     label = i18n.tip(b['label'])
     if path not in menu_map.MAP:
-        return i18n.compose("{label} (greyed: no Blender equivalent in Maya Workflow Kit)", label=label) + "\n" + where
+        return i18n.compose("{label} (greyed: no Blender equivalent in LucyBridge)", label=label) + "\n" + where
     return f"{label}\n{where}\n" + i18n.tip(OPTIONS_TIP)
 
 
@@ -491,7 +491,7 @@ class ALLSET_OT_shelf_button(bpy.types.Operator):
         path = b["menu"]
         if path not in menu_map.MAP:
             from . import notices
-            text = f"{b['label']}: no Blender equivalent in Maya Workflow Kit"
+            text = f"{b['label']}: no Blender equivalent in LucyBridge"
             notices.show(text)
             results.result(self, text)
             return {'CANCELLED'}

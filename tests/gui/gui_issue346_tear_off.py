@@ -1,4 +1,4 @@
-"""#346: a viewport torn off the Maya Workflow Kit layout keeps its Maya panel menu bar and panel toolbar.
+"""#346: a viewport torn off the LucyBridge layout keeps its Maya panel menu bar and panel toolbar.
 
 Panels > Tear Off Copy... and Panels > Tear Off... open the view in a window of its own. Like a torn-off Maya model
 panel, that window's 3D View shows the panel menu bar (View Shading Lighting Show Renderer Panels) and the panel

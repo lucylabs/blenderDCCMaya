@@ -1,4 +1,4 @@
-"""Joint Tool feedback while placing joints (#230), in a factory scene (metres) and in the Maya Workflow Kit layout
+"""Joint Tool feedback while placing joints (#230), in a factory scene (metres) and in the LucyBridge layout
 (cm scene): a press places the joint and, while the button is held, dragging moves it with the pointer (release fixes
 it); while the tool runs a preview shows the placed joints, the bones between them and the next bone from the last
 joint to the pointer; the preview is gone after Enter."""

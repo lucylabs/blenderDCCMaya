@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): the Maya display / mode keys (1/2/3, 4-7, F8, F9-F11,
+"""In a real UI (LucyBridge layout): the Maya display / mode keys (1/2/3, 4-7, F8, F9-F11,
 Alt+A) leave no Adjust Last Operation panel (#58), and 3 draws the Maya cube smooth shaded while 1 draws it faceted
 (#61): the shading is read along a line across the cube in screenshots."""
 

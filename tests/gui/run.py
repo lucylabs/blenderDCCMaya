@@ -102,7 +102,7 @@ def file_args(path):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run Maya Workflow Kit GUI event tests")
+    ap = argparse.ArgumentParser(description="Run LucyBridge GUI event tests")
     ap.add_argument("-k", default="", help="only files whose name contains this (comma-separated: any)")
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--shots", default="", help="directory for screenshots")

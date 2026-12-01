@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The mouse on the Time Slider's bookmark strip (Maya Workflow Kit layout, ``ui/time_slider_ruler.py`` draws it), like
+"""The mouse on the Time Slider's bookmark strip (LucyBridge layout, ``ui/time_slider_ruler.py`` draws it), like
 Maya:
 
 - hovering a bookmark draws its two end lines down through the ruler in its colour and shows its name and range

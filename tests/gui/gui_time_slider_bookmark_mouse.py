@@ -1,4 +1,4 @@
-"""The Time Slider's bookmark strip in the Maya Workflow Kit layout, driven by simulated mouse events (like Maya):
+"""The Time Slider's bookmark strip in the LucyBridge layout, driven by simulated mouse events (like Maya):
 
 - the mouse over a bookmark shows its name and range; it goes when the mouse moves below the strip or out of the
   Time Slider;

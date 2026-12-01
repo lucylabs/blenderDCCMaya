@@ -1,4 +1,4 @@
-"""#318 Universal Manipulator in a real UI: Maya Workflow Kit layout, a 1 x 4 x 1 box, Ctrl+T.
+"""#318 Universal Manipulator in a real UI: LucyBridge layout, a 1 x 4 x 1 box, Ctrl+T.
 
 - Ctrl+T picks the Universal Manipulator tool; the box, corner boxes, edge arrows, centre handles and lengths show.
 - A corner drag along one box axis scales that axis only, the opposite face staying; Ctrl: about the box centre;

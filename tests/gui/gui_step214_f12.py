@@ -1,4 +1,4 @@
-"""F12 in a real UI: Maya Workflow Kit layout, a cube, no lights, a camera -> F12 over the Outliner = Blender's own
+"""F12 in a real UI: LucyBridge layout, a cube, no lights, a camera -> F12 over the Outliner = Blender's own
 Render Image (render.render): the Render window opens and the render adds no light. Render > Render Current Frame
 runs the same Blender render. F12 over the 3D View in object mode stays Maya's UV selection mask (no render).
 Screenshots: gui_step214_f12_render.png (Render window), gui_step214_f12_main.png."""

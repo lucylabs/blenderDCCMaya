@@ -1,4 +1,4 @@
-"""In the Maya Workflow Kit layout: a kit material's colour edit shows in the default shaded
+"""In the LucyBridge layout: a kit material's colour edit shows in the default shaded
 viewport (Solid / Material colour reads the display colour the kit keeps in sync)."""
 
 import os

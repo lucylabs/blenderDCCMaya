@@ -1,4 +1,4 @@
-"""Graph Editor tangent handles like Maya (#296) in a real UI (Maya Workflow Kit layout, the big view switched to the
+"""Graph Editor tangent handles like Maya (#296) in a real UI (LucyBridge layout, the big view switched to the
 Graph Editor): the kit draws the handles (Blender's are off), a non-weighted handle sits at a fixed length on screen;
 a click selects it, a left drag only turns it (its time length stays), Esc puts it back, one undo takes a drag back;
 a weighted handle follows the mouse; a middle drag moves a selected handle; a marquee picks a handle end; a click on a

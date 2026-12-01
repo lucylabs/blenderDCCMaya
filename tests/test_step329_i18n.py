@@ -148,7 +148,7 @@ def test_tooltips_follow_the_tooltip_language():
         top = path.split("/")[0]
         assert bpy.app.translations.pgettext_tip(top) in text, text       # the Maya menu path in the tooltip language
         greyed = ms._no_equivalent("File/Archive Scene")
-        assert table["No Blender equivalent in Maya Workflow Kit yet"] in greyed, greyed
+        assert table["No Blender equivalent in LucyBridge yet"] in greyed, greyed
 
 
 def test_cjk_wrap():

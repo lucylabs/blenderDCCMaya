@@ -1,4 +1,4 @@
-"""Graph Editor tools in a real UI (Maya Workflow Kit layout, the big view switched to the Graph Editor), driven by
+"""Graph Editor tools in a real UI (LucyBridge layout, the big view switched to the Graph Editor), driven by
 simulated mouse events:
 
 - Region Keys tool: a marquee leaves its region as a box; dragging the box's right side scales the keys inside about

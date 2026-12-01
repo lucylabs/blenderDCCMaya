@@ -207,6 +207,8 @@ def shape_moves(shape):
     (Bevel, Solidify ...) modifier alone can't."""
     if getattr(shape, "particle_systems", None):
         return True
+    if shape.type == 'EMPTY':                       # its display size can be keyed or driven
+        return shape.animation_data is not None
     if shape.modifiers and (shape.animation_data is not None
                             or any(m.type not in _STILL_MODIFIERS for m in shape.modifiers)):
         return True

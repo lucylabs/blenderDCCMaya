@@ -246,9 +246,9 @@ def collect(context, parts=PARTS):
 
 def check(data):
     if not isinstance(data, dict) or data.get("format") != FORMAT:
-        raise ValueError("not a Maya Workflow Kit settings file")
+        raise ValueError("not a LucyBridge settings file")
     if not isinstance(data.get("version"), int) or data["version"] > VERSION:
-        raise ValueError("written by a newer Maya Workflow Kit: update the kit to import it")
+        raise ValueError("written by a newer LucyBridge: update the kit to import it")
 
 
 def apply(context, data, parts=PARTS):
@@ -297,7 +297,7 @@ def _say(op, text):
         from . import results
         results.result(op, text)
     else:
-        print("Maya Workflow Kit:", text)
+        print("LucyBridge:", text)
 
 
 class _Parts:

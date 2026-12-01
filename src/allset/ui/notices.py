@@ -122,7 +122,7 @@ NOTICES = {
     "Windows/General Editors/Hypergraph: Connections": (
         "Drivers", "Blender has no connection graph: attribute links are drivers (Expression Editor)."),
     "Windows/General Editors/Namespace Editor": (
-        "ns: name prefix", "Blender has no namespaces: Maya Workflow Kit keeps them as a \"ns:\" prefix in names."),
+        "ns: name prefix", "Blender has no namespaces: LucyBridge keeps them as a \"ns:\" prefix in names."),
     # Rendering
     "Windows/Rendering Editors/Light Editor": (
         "Outliner (lights)", "Blender has no Light Editor: an Outliner window lists the scene lights; its eye and "
@@ -238,13 +238,13 @@ NOTICES = {
     # Scene / files (W3: Reference -> link + library override, Set Project -> relative paths)
     # Scene management (operators/project.py)
     "File/Create Reference...": (
-        "Link + Library Override", "Blender references are linked .blend files: Maya Workflow Kit makes them editable "
+        "Link + Library Override", "Blender references are linked .blend files: LucyBridge makes them editable "
         "(library override) and prefixes the names with the namespace (ns:name)."),
     "File/Set Project...": (
-        "Maya Workflow Kit project", "Blender has no projects: Maya Workflow Kit keeps this folder, opens file dialogs in its scenes "
+        "LucyBridge project", "Blender has no projects: LucyBridge keeps this folder, opens file dialogs in its scenes "
         "folder and renders to its images folder."),
     "File/Project Window": (
-        "Maya Workflow Kit project", "Blender has no projects: Maya Workflow Kit makes Maya's project folders and keeps the folder "
+        "LucyBridge project", "Blender has no projects: LucyBridge makes Maya's project folders and keeps the folder "
         "as your project."),
     # UV: Blender cuts / sews UVs in the UV Editor only
     # Modeling: the Crease Tool works, with Blender's 0-1 crease underneath
@@ -399,7 +399,7 @@ NOTICES.update({
     **{f"Cache/GPU Cache/{item}": ("Alembic", "Blender has no GPU cache node: GPU caches are Alembic files.")
        for item in ("Import...", "Export All...", "Export Selection...")},
     "Help/Maya Help": ("Blender Manual", "Blender's manual opens in the web browser."),
-    "Help/About Maya": ("About Blender", "Blender's About shows its version (Maya Workflow Kit is an extension)."),
+    "Help/About Maya": ("About Blender", "Blender's About shows its version (LucyBridge is an extension)."),
 })
 
 # #123: Maya FX / Rendering / Hypershade items that run Blender's own system (tooltip: which one, in Maya terms)
@@ -576,7 +576,7 @@ NOTICES.update({
         "Material copy", "Blender copies a material with its whole node tree, the inputs included."),
 })
 
-# Greyed items (no Blender action in Maya Workflow Kit) by Maya menu path prefix: (closest Blender feature, one line).
+# Greyed items (no Blender action in LucyBridge) by Maya menu path prefix: (closest Blender feature, one line).
 # notices.category picks the longest matching prefix; tests/test_step101_menu_honesty.py checks that every
 # greyed menu item has a notice and that every rule here matches at least one greyed item.
 # (Create Description... is mapped to a new hair Curves object, Create Interactive Groom Splines / Convert Interactive
@@ -590,7 +590,7 @@ _XGEN_ITEMS = ("XGen Editor", "XGen Library", "Import Collections or Description
 CATEGORIES = {
     # whole Maya-only systems
     "Surfaces": ("NURBS surface edit mode", "Blender's NURBS surfaces can't be trimmed and have no Fillet, Stitch "
-                 "or surface Booleans (Maya Workflow Kit builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, "
+                 "or surface Booleans (LucyBridge builds Loft, Revolve, Extrude, Birail 1, Boundary, Square, "
                  "Attach, Detach, Rebuild and Reverse as NURBS surfaces): edit CVs in Edit Mode or model with "
                  "polygons."),
     "Generate": ("Grease Pencil / Geometry Nodes", "Blender has no Paint Effects: draw strokes with Grease Pencil, "

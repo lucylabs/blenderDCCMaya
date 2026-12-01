@@ -1,4 +1,4 @@
-"""#370 in a real UI (Maya Workflow Kit layout): Create > Measure Tools > Distance Tool. Two clicks on the ground ->
+"""#370 in a real UI (LucyBridge layout): Create > Measure Tools > Distance Tool. Two clicks on the ground ->
 locator1, locator2 and distanceDimension1 (the distance in Maya units, drawn in the view); the tool stays on: a click on
 locator2 then a free click -> distanceDimension2 from locator2; Ctrl+Z takes that measurement back in one step; moving
 locator1 changes the drawn number; a click on a dimension line with the Select Tool selects the dimension; Esc after

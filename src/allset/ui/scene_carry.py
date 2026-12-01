@@ -249,7 +249,7 @@ def _layout_tick():
     try:
         show_maya_layout(window)
     except Exception as ex:      # a timer that raises is dropped silently: say why
-        print("Maya Workflow Kit: Maya layout on open failed:", ex)
+        print("LucyBridge: Maya layout on open failed:", ex)
     return None
 
 

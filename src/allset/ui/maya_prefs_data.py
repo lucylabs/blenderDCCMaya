@@ -273,7 +273,7 @@ KEYS = tuple(p[0] for p in PAGES)
 BY_KEY = {p[0]: p for p in PAGES}
 
 # Default values of the scene rows (Settings / Time Slider pages; units = the
-# Maya Workflow Kit template's display units) — Edit > Restore Default Settings.
+# LucyBridge template's display units) — Edit > Restore Default Settings.
 MAYA_START_VALUES = {
     "unit_settings.length_unit": 'CENTIMETERS',
     "unit_settings.system_rotation": 'DEGREES',

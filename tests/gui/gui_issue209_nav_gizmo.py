@@ -1,5 +1,5 @@
 """Issue #209 in a real UI: add-on preference Viewport Navigation = Blender Navigation Gizmo shows Blender's
-navigation gizmo instead of the Maya ViewCube in the Maya Workflow Kit layout, and the ViewCube comes back when the
+navigation gizmo instead of the Maya ViewCube in the LucyBridge layout, and the ViewCube comes back when the
 preference goes back (screenshots)."""
 
 import os

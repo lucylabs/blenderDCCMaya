@@ -130,7 +130,7 @@ status_line = import_module(MODULE + ".ui.status_line")
 
 def file_handle():
     # the File group's collapse arrow (after the menu set combo and the five file / undo icons;
-    # at x 296 in a scale 1.25 shot of the Maya Workflow Kit layout)
+    # at x 296 in a scale 1.25 shot of the LucyBridge layout)
     strip = next(a for a in win().screen.areas if a.type == 'IMAGE_EDITOR' and shelf.is_strip(a.spaces.active))
     hdr = next(r for r in strip.regions if r.type == 'HEADER')
     return hdr.x + round(237 * scale()), hdr.y + hdr.height // 2

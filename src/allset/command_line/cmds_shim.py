@@ -48,7 +48,7 @@ __all__ = ["ls", "select", "move", "rotate", "scale", "setAttr", "getAttr", "add
 def __getattr__(name):
     if name.startswith("__"):
         raise AttributeError(name)
-    raise AttributeError(f"maya.cmds.{name} is not available in Maya Workflow Kit (cmds_shim)")
+    raise AttributeError(f"maya.cmds.{name} is not available in LucyBridge (cmds_shim)")
 
 
 # --- units, flags, objects ----------------------------------------------------------

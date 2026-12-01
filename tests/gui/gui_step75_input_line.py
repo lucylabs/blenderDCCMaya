@@ -1,4 +1,4 @@
-"""In a real UI (Maya Workflow Kit layout): type into the Status Line input line like a Maya user —
+"""In a real UI (LucyBridge layout): type into the Status Line input line like a Maya user —
 Absolute X = 10 moves pCube1 to x = 10 cm, Rename "crate", Select by name "pSph*".
 
 Python can't tell where a header layout put a field, so the test finds it: it moves the mouse along the

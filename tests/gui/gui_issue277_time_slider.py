@@ -1,4 +1,4 @@
-"""#277 in the Maya Workflow Kit layout Time Slider:
+"""#277 in the LucyBridge layout Time Slider:
 - a key at the current frame is marked one frame cell wide (red above and below Blender's current-frame box, nothing
   wider), so the neighbouring keys' ticks stay visible;
 - after deselecting everything (the cube stays Blender's active object) no key ticks are drawn.

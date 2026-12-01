@@ -41,8 +41,8 @@ from .maya_joints_views import (armatures, _ARMS, is_maya_view, _LAYER_GEN, maya
 from .maya_joints_shapes import (AXIS_COLORS, bbone_lines, bone_lines, _box_lines, _coll_hidden, colours, _COS,
                                  drawn_radius, envelope_lines, _HIDDEN, Joint, joint_segments, LEAD, _maya_q,
                                  MAYA_RADIUS, own_shape_lines, _radius_scale, SEGMENTS, SELECTED, selection,
-                                 shape_lines, _shape_matrix, SHAPE_TYPES, _shown, _SIN, sphere_lines, STICK_TYPES,
-                                 UNSELECTED)  # noqa: F401
+                                 shape_lines, empty_segments, _shape_matrix, SHAPE_TYPES, _shown, _SIN, sphere_lines,
+                                 STICK_TYPES, UNSELECTED)  # noqa: F401
 from .maya_joints_arrays import (_BONE_INDEX, _bone_index, _bone_rows, _BONE_SEGMENTS, _box_array, _COLOURS,
                                  _control_placement, _control_points, _distinct_points, _euler_xyz,
                                  _FORMATS, _join, _join_view, joined_segments, _joint_rgba, _joint_selection,
@@ -441,8 +441,12 @@ def _pose_arrays(ob, scene, playing=False):
 
 
 def _read_widget(shape, depsgraph):
-    """(2E, 3) end points of the edges of custom shape object ``shape``'s evaluated geometry, in its own space."""
+    """(2E, 3) end points of the edges of custom shape object ``shape``'s evaluated geometry, in its own space (an
+    Empty: its display shape, ``empty_segments``)."""
     import numpy as np
+    pts = empty_segments(shape)
+    if pts is not None:
+        return np.array(pts, np.float64).reshape(-1, 3)
     try:
         ev = shape.evaluated_get(depsgraph)
         me = ev.to_mesh()
@@ -465,7 +469,8 @@ def _widget_segments(shape, depsgraph):
     read once and kept until its geometry is edited (``_depsgraph_post``), something is edited (``changed``) or
     undone; one that can (``shape_moves``) is read every time."""
     uid, data = shape.session_uid, shape.data
-    dptr = data.as_pointer() if data is not None else 0
+    # an Empty has no data: its display shape and size key the kept lines
+    dptr = data.as_pointer() if data is not None else hash((shape.empty_display_type, shape.empty_display_size))
     got = _WIDGETS.get(uid)
     if got is not None and got[0] == dptr:
         return got[1], False

@@ -1,4 +1,4 @@
-"""Issues #37, #38 in the Maya Workflow Kit layout: S over the viewport keys the cube and the Time
+"""Issues #37, #38 in the LucyBridge layout: S over the viewport keys the cube and the Time
 Slider shows a red tick at that frame even while it is the current frame (Blender's playhead box drew over it);
 the Auto Key button is Maya's key button and keys a changed, already keyed channel on another frame."""
 

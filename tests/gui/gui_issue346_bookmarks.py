@@ -1,4 +1,4 @@
-"""#346: the viewport panel toolbar's Bookmarks and 2D Pan/Zoom buttons in a real UI (Maya Workflow Kit layout, a view
+"""#346: the viewport panel toolbar's Bookmarks and 2D Pan/Zoom buttons in a real UI (LucyBridge layout, a view
 that looks through a camera).
 
 \\ + MMB drag pans the camera view and lights the 2D Pan/Zoom button; a click on the button shows the whole camera
